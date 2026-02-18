@@ -235,5 +235,10 @@ class LenderQuoteAlgorithmBaseData
             'lender_slug' => 'azora',
             'lender_submission_connector_type_id' => null,
         ],
+        [
+            'slug' => 'nod-asset-money-tech-commercial',
+            'lender_slug' => 'money-tech',
+            'lender_submission_connector_type_id' => null,
+        ],
     ];
 }
