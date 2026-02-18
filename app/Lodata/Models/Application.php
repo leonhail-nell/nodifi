@@ -32,6 +32,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     LodataString(name: 'description', source: 'description'),
     LodataInt64(name: 'user_id', source: 'owner_user_id'),
     LodataInt64(name: 'group_id', source: 'group_id'),
+    LodataInt64(name: 'referred_by_id', source: 'referred_by_id'),
     LodataGuid(name: 'guid', source: 'guid'),
     LodataDate(name: 'submitted_to_lender_date', source: 'submitted_to_lender_date'),
     LodataDate(name: 'approval_date', source: 'approval_date'),
@@ -91,6 +92,7 @@ class Application extends NodifiApplication
         'user_id',
         'group_id',
         'owner_user_id',
+        'referred_by_id',
         'source_application_id',
         'actual_partner_split',
     ];
@@ -170,6 +172,12 @@ class Application extends NodifiApplication
     public function group(): BelongsTo
     {
         return parent::group();
+    }
+
+    #[LodataRelationship(name: 'ReferredBy')]
+    public function referredBy(): BelongsTo
+    {
+        return parent::referredBy();
     }
 
     #[LodataRelationship(name: 'FinancialLogs')]
