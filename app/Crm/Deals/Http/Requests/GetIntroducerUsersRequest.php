@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Deals\Http\Requests;
 
-use App\Models\Crm\Organisation;
+use App\Models\Application\Group;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -12,15 +12,11 @@ final class GetIntroducerUsersRequest extends FormRequest
 {
     public function rules(): array
     {
-        $owningBrokerGroupId = $this->authenticatedUser()->defaultGroupOrFail()->id;
-
         return [
-            'organisationId' => [
+            'groupId' => [
                 'required',
                 'string',
-                Rule::exists(Organisation::class, 'id')
-                    ->where('owning_broker_group_id', $owningBrokerGroupId)
-                    ->whereNotNull('introducer_group_id'),
+                Rule::exists(Group::class, 'id'),
             ],
         ];
     }

@@ -13,19 +13,27 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 final class IntroducerUserData extends Data
 {
     public function __construct(
-        public readonly string $id,
-        public readonly string $name,
-        public readonly string $email,
+        public string $userId,
+        public string $individualId,
+        public string $name,
+        public string $email,
     ) {}
 
     public static function fromUser(User $user, Group $brokerGroup): self
     {
+        $individual = $user
+            ->individuals
+            ->first(fn ($individual) => $individual->owning_broker_group_id === $brokerGroup->id);
+
         return new self(
-            id: $user->id,
-            name: ($user->individual?->owning_broker_group_id === $brokerGroup->id
-                ? $user->individual->display_name
-                : $user->name) ?: '',
-            email: $user->userSetting?->introducer_email ?: $user->email,
+            userId: $user->id,
+            individualId: $individual?->id ?: '',
+            name: $individual?->display_name
+                ?: $user->name
+                ?: '',
+            email: $user->userSetting?->introducer_email
+                ?: $individual?->email
+                ?: $user->email,
         );
     }
 }

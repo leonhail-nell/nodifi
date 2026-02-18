@@ -386,7 +386,7 @@ export { useOrganisationsInfinite } from './Organisations/useOrganisationsInfini
 
 // Deals
 export { useCreateDeal } from './Applications/useCreateDeal';
-export { useIntroducerOrganisations } from './Applications/useIntroducerOrganisations';
+export { useIntroducerGroups } from './Applications/useIntroducerGroups';
 export { useIntroducerUsers } from './Applications/useIntroducerUsers';
 
 // Individual Marketing

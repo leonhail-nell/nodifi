@@ -15,7 +15,8 @@ import SwapHorizOutlined from '@mui/icons-material/SwapHorizOutlined';
 import UploadFileOutlined from '@mui/icons-material/UploadFileOutlined';
 import { Divider, Stack, StackProps, SvgIcon, SxProps, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { applications, applications as applicationsPaths } from '@nodifi/paths/shared/applications.paths';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
+import { applications as applicationsPaths } from '@nodifi/paths/shared/applications.paths';
 import { individuals as individualsPaths } from '@nodifi/paths/shared/individuals.paths';
 import { organisations as organisationsPaths } from '@nodifi/paths/shared/organisations.paths';
 import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@nodifi/types';
@@ -27,6 +28,8 @@ import {
   useApplicationType,
   useBugReport,
   useFeatureAccess,
+  useGetIndividual,
+  useGetOrganisation,
   useModal,
   usePrintIndividualApplication,
   useRouteHandle,
@@ -93,7 +96,7 @@ const ActionButton = memo(
 );
 
 export const ActionsContent = () => {
-  const { application } = useParams();
+  const { application, individual, organisation } = useParams();
   const { bugReportUrl } = useBugReport();
   const { isCommercial, isBusiness } = useApplicationType();
   const { currentUser } = useFeatureAccess();
@@ -101,6 +104,8 @@ export const ActionsContent = () => {
   const { context } = useRouteHandle();
 
   const { data: applicationData } = useApplication(application);
+  const { data: individualData } = useGetIndividual(individual);
+  const { data: organisationData } = useGetOrganisation(organisation);
   const { mutateAsync: printIndividualApplication, isPending: isPrintingIndividualPdf } =
     usePrintIndividualApplication(application);
   const { mutate: toggleFactFindAccess, isPending: isFactAccessPending } = useToggleFactFindAccess();
@@ -284,12 +289,18 @@ export const ActionsContent = () => {
     }
   }, [openDirectIntegrationDrawer, applicationData?.isDirectSubmissionSupported, applicationData?.guid, navigate]);
 
-  const handleCreateNewApplication = useCallback(() => navigate(applications.applications.create.href()), [navigate]);
+  const handleCreateNewApplication = useCallback(() => navigate(paths.applications.createDeal.href()), [navigate]);
 
-  const handleCreateNewReferral = useCallback(() => {
-    // TODO: do this when working on the new create application page
-    console.log('handleCreateNewReferral');
-  }, []);
+  const handleCreateNewReferral = useCallback(
+    () =>
+      navigate(paths.applications.createDeal.href(), {
+        state: {
+          introducerGroupId: organisationData?.introducerGroupId ?? individualData?.introducerGroupId ?? null,
+          introducerUserId: individualData?.introducerUserId ?? null,
+        },
+      }),
+    [navigate, organisationData?.introducerGroupId, individualData?.introducerGroupId, individualData?.introducerUserId]
+  );
 
   const handleLinkToIntroducer = useCallback(() => {
     openLinkToIntroducerDrawer();
@@ -368,7 +379,7 @@ export const ActionsContent = () => {
 
       <Stack>
         <ActionButton
-          label={'New Application'}
+          label={'New Deal'}
           icon={AddOutlined}
           onClick={handleCreateNewApplication}
           show={contextNeedsAction('new-application')}
@@ -378,7 +389,14 @@ export const ActionsContent = () => {
           label={'New Referral'}
           icon={ForwardToInboxOutlined}
           onClick={handleCreateNewReferral}
-          show={contextNeedsAction('new-referral')}
+          show={
+            contextNeedsAction('new-referral') &&
+            !!(
+              individualData?.isActiveIntroducer ||
+              individualData?.isActiveIntroducerContact ||
+              organisationData?.isActiveIntroducer
+            )
+          }
         />
 
         <ActionButton

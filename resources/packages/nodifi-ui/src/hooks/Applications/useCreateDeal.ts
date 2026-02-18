@@ -12,13 +12,13 @@ export const useCreateDeal = () => {
       let individualApplicantId: string | undefined;
       let organisationApplicantId: string | undefined;
 
-      if (applicant.isCreatingNew && applicant.type === 'individual' && applicant.newContact) {
+      if (applicant.isCreatingNew && applicant.type === 'individual' && applicant.newIndividual) {
         const newIndividual = await clientApi.post<App.Crm.Individuals.Data.Responses.IndividualData>('individuals', {
-          firstName: applicant.newContact.firstName,
-          middleName: applicant.newContact.middleName ?? null,
-          lastName: applicant.newContact.lastName,
-          phone: applicant.newContact.phone ?? null,
-          email: applicant.newContact.email ?? null,
+          firstName: applicant.newIndividual.firstName,
+          middleName: applicant.newIndividual.middleName ?? null,
+          lastName: applicant.newIndividual.lastName,
+          phone: applicant.newIndividual.phone ?? null,
+          email: applicant.newIndividual.email ?? null,
           duplicatesChecked: applicant.duplicatesChecked ?? false,
         });
         individualApplicantId = newIndividual.id;

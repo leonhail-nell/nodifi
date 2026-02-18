@@ -39,6 +39,8 @@ class OrganisationData extends Data
         public string $website,
         public ?string $phoneNumber,
         public bool $isIntroducer,
+        public bool $isActiveIntroducer,
+        public string $introducerGroupId,
         public string $introducerPrimaryEmail,
         public string $introducerSecondaryEmail,
         public string $introducerBankAccountNumber,
@@ -73,6 +75,9 @@ class OrganisationData extends Data
             website: $organisation->website ?: '',
             phoneNumber: $organisation->phone?->value(),
             isIntroducer: $organisation->isIntroducer(),
+            isActiveIntroducer: $organisation->isIntroducer()
+                && $organisation->introducer_agreement_type?->isIntroducer(),
+            introducerGroupId: $organisation->introducer_group_id ?: '',
             introducerPrimaryEmail: $organisation->introducer_primary_email ?: '',
             introducerSecondaryEmail: $organisation->introducer_secondary_email ?: '',
             introducerBankAccountName: $organisation->introducer_bank_account_name ?: '',

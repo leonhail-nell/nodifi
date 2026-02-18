@@ -58,7 +58,6 @@ use Spatie\Activitylog\Traits\CausesActivity;
  * @property string|null $external_identifier
  * @property-read string|null $name
  * @property string|null $password
- * @property-read Individual|null $individual
  */
 #[
     LodataIdentifier('Users'),

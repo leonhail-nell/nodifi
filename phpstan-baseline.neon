@@ -2827,6 +2827,18 @@ parameters:
 			path: app/Contracts/Nameable.php
 
 		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:notArchived\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: app/Crm/Deals/Http/Controllers/GetIntroducerGroupsController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:notArchived\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: app/Crm/Deals/Http/Controllers/GetIntroducerUsersController.php
+
+		-
 			message: '#^Property App\\Csp\\AutomaticPolicy\:\:\$config is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1

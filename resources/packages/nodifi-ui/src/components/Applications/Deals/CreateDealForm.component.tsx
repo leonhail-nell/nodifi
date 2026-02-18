@@ -1,10 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { EnumsApplicationsApplicationFormType, EnumsLeadsSource, TypeOfEnumsLeadsSource } from '@nodifi/types';
+import { AccessibleUsersField, PageLoader } from '@nodifi/ui/src/components';
 import { useCallback, useEffect, useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
+import { useLocation } from 'react-router-dom';
 import { leadPurposeOptions, leadSourceOptions, productTypeOptionsForApplication } from '../../../constants';
-import { useAccessibleUsers, useCurrentUser, useIntroducerOrganisations, useIntroducerUsers } from '../../../hooks';
+import { useCurrentUser, useIntroducerGroups, useIntroducerUsers } from '../../../hooks';
 import { createDealSchema, CreateDealSchemaType } from '../../../schemas/CreateDeal.schema';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
@@ -15,7 +17,6 @@ import { ApplicantForm } from './ApplicantForm.component';
 
 export interface CreateDealFormProps {
   onSubmit?: (data: CreateDealSchemaType) => void;
-  isSubmitting?: boolean;
 }
 
 export interface CreateDealFormRef {
@@ -23,9 +24,13 @@ export interface CreateDealFormRef {
   isValid: boolean;
 }
 
-export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) => {
+export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
+  const { state } = useLocation();
+  const { data: currentUserData } = useCurrentUser();
+
   const {
     control,
+    watch,
     handleSubmit,
     setValue,
     register,
@@ -42,17 +47,38 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
         type: 'individual',
         id: '',
         isCreatingNew: false,
-        newContact: undefined,
+        newIndividual: undefined,
         newOrganisation: undefined,
         duplicatesChecked: false,
       },
-      primaryContactId: null,
       lead: {
-        source: null,
+        source: state?.introducerGroupId ? EnumsLeadsSource.ReferralPrivateIntroducer : null,
         amount: null,
         purpose: null,
-        introducerOrganisationId: null,
-        introducerContactId: null,
+        introducerGroupId: state?.introducerGroupId ? state.introducerGroupId : null,
+        introducerUserId: state?.introducerUserId ? state.introducerUserId : null,
+        notes: null,
+      },
+    },
+    values: {
+      assignTo: currentUserData ? currentUserData.user.id : '',
+      applicationType: EnumsApplicationsApplicationFormType.Individual,
+      isForBusiness: false,
+      productType: null,
+      applicant: {
+        type: 'individual',
+        id: '',
+        isCreatingNew: false,
+        newIndividual: undefined,
+        newOrganisation: undefined,
+        duplicatesChecked: false,
+      },
+      lead: {
+        source: state?.introducerGroupId ? EnumsLeadsSource.ReferralPrivateIntroducer : null,
+        amount: null,
+        purpose: null,
+        introducerGroupId: state?.introducerGroupId ? state.introducerGroupId : null,
+        introducerUserId: state?.introducerUserId ? state.introducerUserId : null,
         notes: null,
       },
     },
@@ -61,16 +87,13 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
   const applicationType = useWatch({ control, name: 'applicationType' });
   const isForBusiness = useWatch({ control, name: 'isForBusiness' });
   const leadSource = useWatch({ control, name: 'lead.source' });
-  const introducerOrganisationId = useWatch({ control, name: 'lead.introducerOrganisationId' });
+  const introducerGroupId = useWatch({ control, name: 'lead.introducerGroupId' });
 
-  // Data fetching hooks
-  const { data: currentUserData } = useCurrentUser();
-  const { data: accessibleUsers } = useAccessibleUsers({ canOwnApplications: true });
-  const { data: introducerOrganisations } = useIntroducerOrganisations({
+  const { data: introducerGroups } = useIntroducerGroups({
     enabled: leadSource === EnumsLeadsSource.ReferralPrivateIntroducer,
   });
   const { data: introducerUsers } = useIntroducerUsers({
-    organisationId: introducerOrganisationId,
+    groupId: introducerGroupId,
   });
 
   // Show introducer fields when source is "Referral - Private Introducer"
@@ -82,37 +105,42 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
     [applicationType, isForBusiness]
   );
 
-  // Clear introducer contact when organisation changes
+  // Automatically set the introducer contact if there is only one.
   useEffect(() => {
-    if (introducerOrganisationId) {
-      setValue('lead.introducerContactId', null);
+    if (introducerUsers?.length === 1) {
+      setValue('lead.introducerUserId', introducerUsers[0].userId);
     }
-  }, [introducerOrganisationId, setValue]);
+  }, [introducerUsers, setValue]);
 
-  // Reset applicant type based on application type
   useEffect(() => {
-    if (applicationType === EnumsApplicationsApplicationFormType.Individual) {
-      setValue('applicant.type', 'individual');
-      setValue('applicant.newOrganisation', undefined);
-    } else {
-      setValue('applicant.type', 'organisation');
-      setValue('applicant.newContact', undefined);
-    }
-    setValue('applicant.id', '');
-    setValue('applicant.isCreatingNew', false);
-    setValue('primaryContactId', null);
-  }, [applicationType, setValue]);
-
-  // Auto-populate assignTo with current user if they can own applications
-  useEffect(() => {
-    if (currentUserData?.user?.id && accessibleUsers?.data) {
-      // Check if current user is in the accessible users list (can own applications)
-      const currentUserCanOwn = accessibleUsers.data.find((user) => user.id === currentUserData.user.id);
-      if (currentUserCanOwn) {
-        setValue('assignTo', currentUserData.user.id);
+    const sub = watch((value, { name }) => {
+      // Clear introducer contact when organisation changes
+      if (name === 'lead.introducerGroupId' && value.lead?.introducerGroupId === null) {
+        setValue('lead.introducerUserId', null);
       }
-    }
-  }, [currentUserData?.user?.id, accessibleUsers?.data, setValue]);
+
+      // Clear introducer data if the lead source is changed.
+      if (name === 'lead.source') {
+        setValue('lead.introducerGroupId', null);
+        setValue('lead.introducerUserId', null);
+      }
+
+      // Set defaults for each application type.
+      if (name === 'applicationType') {
+        if (value.applicationType === EnumsApplicationsApplicationFormType.Individual) {
+          setValue('applicant.type', 'individual');
+          setValue('applicant.newOrganisation', undefined);
+        } else {
+          setValue('applicant.type', 'organisation');
+          setValue('applicant.newIndividual', undefined);
+        }
+        setValue('applicant.id', '');
+        setValue('applicant.isCreatingNew', false);
+      }
+    });
+
+    return () => sub.unsubscribe();
+  }, [watch, setValue]);
 
   const handleFormSubmit = useCallback(
     (data: CreateDealSchemaType) => {
@@ -123,7 +151,7 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
 
   // Form submission handler for external triggering
   const submitForm = useCallback(() => {
-    handleSubmit(handleFormSubmit)();
+    handleSubmit(handleFormSubmit, (errors) => console.error(errors))();
   }, [handleSubmit, handleFormSubmit]);
 
   // Expose submit method via data attribute for parent access
@@ -139,6 +167,10 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
     };
   }, [submitForm]);
 
+  if (!currentUserData) {
+    return <PageLoader isLoading={true} />;
+  }
+
   return (
     <Stack id="create-deal-form" component="form" onSubmit={handleSubmit(handleFormSubmit)} spacing={3}>
       <LayoutGrid container spacing={2}>
@@ -148,21 +180,17 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
             label="Assign To"
             error={!!errors.assignTo}
             errorMessage={errors.assignTo?.message}
-            renderField={(error, id) => (
+            renderField={(error) => (
               <Controller
                 control={control}
-                name="assignTo"
-                render={({ field: { ref, onChange, value, ...field } }) => (
-                  <Autocomplete
-                    id={id}
-                    disabled={isSubmitting}
-                    noOptionsText="No assignees found"
-                    getOptionLabel={(option) => option.name ?? ''}
-                    onChange={(_, data) => onChange(data?.id ?? '')}
-                    value={accessibleUsers?.data.find((u) => u.id === value) ?? null}
-                    isOptionEqualToValue={(option, val) => option.id === val?.id}
-                    options={accessibleUsers?.data ?? []}
-                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                name={'assignTo'}
+                render={({ field: { ref, onChange, ...field } }) => (
+                  <AccessibleUsersField
+                    {...field}
+                    onChange={(_, user) => onChange(user?.id ?? '')}
+                    renderInput={(params) => <TextField {...params} error={!!error} inputRef={ref} />}
+                    defaultSelectedUser={currentUserData?.user || null}
+                    canOwnApplications
                   />
                 )}
               />
@@ -190,7 +218,6 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
                       }
                     }}
                     exclusive
-                    disabled={isSubmitting}
                   >
                     <ToggleButton value={EnumsApplicationsApplicationFormType.Individual}>Individual</ToggleButton>
                     <ToggleButton value={EnumsApplicationsApplicationFormType.Business}>Business</ToggleButton>
@@ -224,7 +251,6 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
                         }
                       }}
                       exclusive
-                      disabled={isSubmitting}
                     >
                       <ToggleButton value={false}>No</ToggleButton>
                       <ToggleButton value={true}>Yes</ToggleButton>
@@ -253,7 +279,6 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
                   render={({ field: { ref, onChange, value, ...field } }) => (
                     <Autocomplete
                       id={id}
-                      disabled={isSubmitting}
                       getOptionLabel={(option) => option.label}
                       onChange={(_, data) => onChange(data?.value ?? null)}
                       value={productTypeOptions.find((o) => o.value === value) ?? null}
@@ -274,7 +299,6 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
         register={register}
         setValue={setValue}
         applicationType={applicationType}
-        isSubmitting={isSubmitting}
         errors={errors}
       />
 
@@ -292,7 +316,6 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id={id}
-                  disabled={isSubmitting}
                   getOptionLabel={(option) => option.label}
                   onChange={(_, data) => onChange((data?.value as TypeOfEnumsLeadsSource) ?? null)}
                   value={leadSourceOptions.find((o) => o.value === value) ?? null}
@@ -318,7 +341,6 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
               decimalScale={0}
               placeholder="0"
               allowNegative={false}
-              disabled={isSubmitting}
             />
           )}
         />
@@ -334,7 +356,6 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id={id}
-                  disabled={isSubmitting}
                   getOptionLabel={(option) => option.label}
                   onChange={(_, data) => onChange(data?.value ?? null)}
                   value={leadPurposeOptions.find((o) => o.value === value) ?? null}
@@ -351,27 +372,23 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
           <>
             <LayoutGridItem breakPoints={{ xs: 12 }}>
               <FieldWrapper
-                fieldId="lead.introducerOrganisationId"
+                fieldId="lead.introducerGroupId"
                 label="Introducer Organisation"
-                error={!!errors.lead?.introducerOrganisationId}
-                errorMessage={errors.lead?.introducerOrganisationId?.message}
+                error={!!errors.lead?.introducerGroupId}
+                errorMessage={errors.lead?.introducerGroupId?.message}
                 renderField={(error, id) => (
                   <Controller
                     control={control}
-                    name="lead.introducerOrganisationId"
+                    name="lead.introducerGroupId"
                     render={({ field: { ref, onChange, value, ...field } }) => (
                       <Autocomplete
                         id={id}
-                        disabled={isSubmitting}
+                        noOptionsText="No introducer contacts for this organisation."
                         getOptionLabel={(option) => option.name ?? ''}
-                        onChange={(_, data) => onChange(data?.id ?? null)}
-                        value={
-                          introducerOrganisations?.data.find(
-                            (o: App.Crm.Deals.Data.Responses.IntroducerOrganisationData) => o.id === value
-                          ) ?? null
-                        }
-                        isOptionEqualToValue={(option, val) => option.id === val?.id}
-                        options={introducerOrganisations?.data ?? []}
+                        onChange={(_, data) => onChange(data?.groupId ?? null)}
+                        value={introducerGroups?.find((o) => o.groupId === value) ?? null}
+                        isOptionEqualToValue={(option, val) => option.groupId === val?.groupId}
+                        options={introducerGroups ?? []}
                         renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                       />
                     )}
@@ -381,26 +398,26 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
             </LayoutGridItem>
             <LayoutGridItem breakPoints={{ xs: 12 }}>
               <FieldWrapper
-                fieldId="lead.introducerContactId"
+                fieldId="lead.introducerUserId"
                 label="Introducer Contact"
-                error={!!errors.lead?.introducerContactId}
-                errorMessage={errors.lead?.introducerContactId?.message}
+                error={!!errors.lead?.introducerUserId}
+                errorMessage={errors.lead?.introducerUserId?.message}
                 renderField={(error, id) => (
                   <Controller
                     control={control}
-                    name="lead.introducerContactId"
+                    name="lead.introducerUserId"
                     render={({ field: { ref, onChange, value, ...field } }) => (
                       <Autocomplete
                         id={id}
-                        disabled={isSubmitting || !introducerOrganisationId}
+                        disabled={!introducerGroupId}
                         getOptionLabel={(option) => option.name ?? ''}
-                        onChange={(_, data) => onChange(data?.id ?? null)}
+                        onChange={(_, data) => onChange(data?.userId ?? null)}
                         value={
                           introducerUsers?.find(
-                            (c: App.Crm.Deals.Data.Responses.IntroducerUserData) => c.id === value
+                            (c: App.Crm.Deals.Data.Responses.IntroducerUserData) => c.userId === value
                           ) ?? null
                         }
-                        isOptionEqualToValue={(option, val) => option.id === val?.id}
+                        isOptionEqualToValue={(option, val) => option.userId === val?.userId}
                         options={introducerUsers ?? []}
                         renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                       />
@@ -426,7 +443,6 @@ export const CreateDealForm = ({ onSubmit, isSubmitting }: CreateDealFormProps) 
                 render={({ field: { onChange, value } }) => (
                   <TextEditorField
                     error={error}
-                    editable={!isSubmitting}
                     height="100%"
                     value={value ?? ''}
                     onChange={onChange}

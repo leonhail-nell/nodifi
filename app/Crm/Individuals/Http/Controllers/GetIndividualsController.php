@@ -9,6 +9,7 @@ use App\Crm\Individuals\Data\Responses\IndividualRowData;
 use App\Crm\Individuals\Http\Requests\GetIndividualsRequest;
 use App\Models\Crm\Individual;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 use Spatie\Activitylog\Models\Activity;
 
 final readonly class GetIndividualsController
@@ -93,15 +94,23 @@ final readonly class GetIndividualsController
                     fn (Builder $query) => $query->where('created_at', '<=', $request->date('createdTo'))
                 )
                 ->when(
-                    $request->has('filter') && filled($request->input('filter')),
-                    fn (Builder $query) => $query->where(
-                        fn (Builder $query) => $query
-                            ->orWhereRaw('LOWER(first_name) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
-                            ->orWhereRaw('LOWER(middle_name) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
-                            ->orWhereRaw('LOWER(last_name) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
-                            ->orWhereLike('phone', '%'.$request->input('filter', '').'%')
-                            ->orWhereRaw('LOWER(email) LIKE ?', '%'.strtolower($request->input('filter', '')).'%')
-                    )
+                    $request->filled('filter'),
+                    function (Builder $query) use ($request) {
+                        $normalizedFilter = Str::of($request->input('filter') ?: '')
+                            ->trim()
+                            ->lower();
+
+                        return $query->where(fn ($query) => $query
+                            ->orWhereRaw('LOWER(first_name) LIKE ?', '%'.$normalizedFilter.'%')
+                            ->orWhereRaw('LOWER(last_name) LIKE ?', '%'.$normalizedFilter.'%')
+                            ->orWhereRaw('CONCAT(LOWER(first_name), " ", LOWER(last_name)) LIKE ?', '%'.$normalizedFilter.'%')
+                            ->orWhereRaw('CONCAT(LOWER(first_name), " ", LOWER(middle_name), " ", LOWER(last_name)) LIKE ?', '%'.$normalizedFilter.'%')
+                            ->orWhereLike('phone', '%'.$normalizedFilter.'%')
+                            ->orWhereRaw('LOWER(email) LIKE ?', '%'.$normalizedFilter.'%')
+                            ->orWhereRaw('LOWER(introducer_primary_email) LIKE ?', '%'.$normalizedFilter.'%')
+                            ->orWhereRaw('LOWER(introducer_secondary_email) LIKE ?', '%'.$normalizedFilter.'%')
+                        );
+                    }
                 )
                 ->paginate(
                     perPage: $request->rowsPerPage(),

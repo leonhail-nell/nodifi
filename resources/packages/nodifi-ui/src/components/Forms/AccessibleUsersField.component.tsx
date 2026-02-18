@@ -22,7 +22,7 @@ export const AccessibleUsersField = ({
   const [inputValue, setInputValue] = useState(defaultSelectedUser?.name || '');
   const debouncedFilter = useDebounce(inputValue, 400);
 
-  const { data: users } = useAccessibleUsers({
+  const { data: users, isFetching } = useAccessibleUsers({
     filter: debouncedFilter,
     groupId,
     canOwnApplications,
@@ -33,6 +33,8 @@ export const AccessibleUsersField = ({
   return (
     <Autocomplete
       {...props}
+      loading={isFetching}
+      filterOptions={(x) => x}
       isOptionEqualToValue={(option, value) => option.id === value.id}
       getOptionLabel={(option) => option.name || option.email || 'Unknown User'}
       onInputChange={(_, newInputValue) => setInputValue(newInputValue)}

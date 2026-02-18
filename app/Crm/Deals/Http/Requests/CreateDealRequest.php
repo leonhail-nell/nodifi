@@ -8,6 +8,7 @@ use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\ProductType;
 use App\Enums\Leads\Purpose;
 use App\Enums\Leads\Source;
+use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Rules\UserAccessible;
@@ -63,13 +64,6 @@ final class CreateDealRequest extends FormRequest
                 Rule::exists(Organisation::class, 'id')
                     ->where('owning_broker_group_id', $owningBrokerGroupId),
             ],
-            'primaryContactId' => [
-                'nullable',
-                'required_if:applicationType,business',
-                'string',
-                Rule::exists(Individual::class, 'id')
-                    ->where('owning_broker_group_id', $owningBrokerGroupId),
-            ],
             'lead' => [
                 'nullable',
                 'array',
@@ -87,14 +81,13 @@ final class CreateDealRequest extends FormRequest
                 'nullable',
                 Rule::enum(Purpose::class),
             ],
-            'lead.introducerOrganisationId' => [
+            'lead.introducerGroupId' => [
                 'nullable',
                 'required_if:lead.source,'.Source::ReferralPrivateIntroducer->value,
                 'string',
-                Rule::exists(Organisation::class, 'id')
-                    ->where('owning_broker_group_id', $owningBrokerGroupId),
+                Rule::exists(Group::class, 'id'),
             ],
-            'lead.introducerContactId' => [
+            'lead.introducerUserId' => [
                 'nullable',
                 'required_if:lead.source,'.Source::ReferralPrivateIntroducer->value,
                 'string',

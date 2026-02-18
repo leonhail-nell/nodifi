@@ -27,69 +27,74 @@ export const NewContactForm = ({ control, register, errors, isSubmitting }: NewC
       <Stack spacing={2}>
         <LayoutGrid container columnSpacing={2} breakPoints={{ xs: 12, sm: 4 }}>
           <FieldWrapper
-            fieldId="applicant.newContact.firstName"
+            fieldId="applicant.newIndividual.firstName"
             label="First Name"
-            error={!!errors.applicant?.newContact?.firstName}
-            errorMessage={errors.applicant?.newContact?.firstName?.message}
+            error={!!errors.applicant?.newIndividual?.firstName}
+            errorMessage={errors.applicant?.newIndividual?.firstName?.message}
             renderField={(error, id) => (
               <TextField
                 id={id}
                 error={error}
                 disabled={isSubmitting}
-                {...register('applicant.newContact.firstName')}
+                {...register('applicant.newIndividual.firstName')}
               />
             )}
           />
           <FieldWrapper
-            fieldId="applicant.newContact.middleName"
+            fieldId="applicant.newIndividual.middleName"
             label="Middle Name"
-            error={!!errors.applicant?.newContact?.middleName}
-            errorMessage={errors.applicant?.newContact?.middleName?.message}
+            error={!!errors.applicant?.newIndividual?.middleName}
+            errorMessage={errors.applicant?.newIndividual?.middleName?.message}
             renderField={(error, id) => (
               <TextField
                 id={id}
                 error={error}
                 disabled={isSubmitting}
-                {...register('applicant.newContact.middleName')}
+                {...register('applicant.newIndividual.middleName')}
               />
             )}
           />
           <FieldWrapper
-            fieldId="applicant.newContact.lastName"
+            fieldId="applicant.newIndividual.lastName"
             label="Last Name"
-            error={!!errors.applicant?.newContact?.lastName}
-            errorMessage={errors.applicant?.newContact?.lastName?.message}
+            error={!!errors.applicant?.newIndividual?.lastName}
+            errorMessage={errors.applicant?.newIndividual?.lastName?.message}
             renderField={(error, id) => (
-              <TextField id={id} error={error} disabled={isSubmitting} {...register('applicant.newContact.lastName')} />
+              <TextField
+                id={id}
+                error={error}
+                disabled={isSubmitting}
+                {...register('applicant.newIndividual.lastName')}
+              />
             )}
           />
           <FieldWrapper
-            fieldId="applicant.newContact.phone"
+            fieldId="applicant.newIndividual.phone"
             label="Phone"
-            error={!!errors.applicant?.newContact?.phone}
-            errorMessage={errors.applicant?.newContact?.phone?.message}
+            error={!!errors.applicant?.newIndividual?.phone}
+            errorMessage={errors.applicant?.newIndividual?.phone?.message}
             renderField={(error) => (
               <MaskedPhoneField
-                id="applicant.newContact.phone"
+                id="applicant.newIndividual.phone"
                 control={control}
-                name="applicant.newContact.phone"
+                name="applicant.newIndividual.phone"
                 error={error}
                 disabled={isSubmitting}
               />
             )}
           />
           <FieldWrapper
-            fieldId="applicant.newContact.email"
+            fieldId="applicant.newIndividual.email"
             label="Email"
-            error={!!errors.applicant?.newContact?.email}
-            errorMessage={errors.applicant?.newContact?.email?.message}
+            error={!!errors.applicant?.newIndividual?.email}
+            errorMessage={errors.applicant?.newIndividual?.email?.message}
             renderField={(error, id) => (
               <TextField
                 id={id}
                 error={error}
                 disabled={isSubmitting}
                 type="email"
-                {...register('applicant.newContact.email')}
+                {...register('applicant.newIndividual.email')}
               />
             )}
           />

@@ -56,7 +56,7 @@ const CreateDeal = () => {
         <PageTitle startAdornment={<NavigationBack title="Deals" to="../" />} title="Create Deal" />
       </PageHeader>
       <PageContent>
-        <CreateDealForm onSubmit={handleSubmit} isSubmitting={isPending} />
+        <CreateDealForm onSubmit={handleSubmit} />
       </PageContent>
       <PageActions
         primaryAction={{

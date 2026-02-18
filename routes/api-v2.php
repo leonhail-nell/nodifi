@@ -834,8 +834,8 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
     Route::middleware(RequireCrmAccess::class)->prefix('deals')->name('deals.')->group(function () {
         Route::post('/', Deals\CreateDealController::class)->name('store');
 
-        Route::get('introducer-organisations', Deals\GetIntroducerOrganisationsController::class)
-            ->name('introducer-organisations');
+        Route::get('introducer-groups', Deals\GetIntroducerGroupsController::class)
+            ->name('introducer-groups');
         Route::get('introducer-users', Deals\GetIntroducerUsersController::class)
             ->name('introducer-users');
 

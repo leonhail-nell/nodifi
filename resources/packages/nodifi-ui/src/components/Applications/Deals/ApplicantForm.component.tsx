@@ -1,8 +1,10 @@
-import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
+import { Stack, TextField, Typography } from '@mui/material';
 import { EnumsApplicationsApplicationFormType, TypeOfEnumsApplicationsApplicationFormType } from '@nodifi/types';
+import { SelectIndividualField } from '@nodifi/ui/src/components/Forms/SelectIndividualField.component';
+import { SelectOrganisationField } from '@nodifi/ui/src/components/Forms/SelectOrganisationField.coponent';
 import { useMemo } from 'react';
 import { Control, Controller, FieldErrors, UseFormRegister, UseFormSetValue, useWatch } from 'react-hook-form';
-import { useDebounce, useGetCrmOrganisations, useGetDuplicateIndividuals, useGetIndividuals } from '../../../hooks';
+import { useDebounce, useGetDuplicateIndividuals, useGetIndividual, useGetOrganisation } from '../../../hooks';
 import { CreateDealSchemaType } from '../../../schemas/CreateDeal.schema';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { DuplicateRecordsFound } from './DuplicateRecordsFound.component';
@@ -10,12 +12,6 @@ import { IndividualContactDetails } from './IndividualContactDetails.component';
 import { NewContactForm } from './NewContactForm.component';
 import { NewOrganisationForm } from './NewOrganisationForm.component';
 import { OrganisationContactDetails } from './OrganisationContactDetails.component';
-
-// Special option to represent "Create New" in the autocomplete
-const CREATE_NEW_OPTION = { id: '__CREATE_NEW__', name: '+ Create New' } as const;
-type CreateNewOption = typeof CREATE_NEW_OPTION;
-type IndividualOption = App.Crm.Individuals.Data.Responses.IndividualRowData | CreateNewOption;
-type OrganisationOption = App.Crm.Organisations.Data.Responses.OrganisationRowData | CreateNewOption;
 
 interface ApplicantFormProps {
   applicationType?: TypeOfEnumsApplicationsApplicationFormType;
@@ -51,16 +47,18 @@ export const ApplicantForm = ({
   const isCreatingNew = useWatch({ control, name: 'applicant.isCreatingNew' });
 
   // Watch new contact form fields for duplicate detection
-  const newContactFirstName = useWatch({ control, name: 'applicant.newContact.firstName' });
-  const newContactLastName = useWatch({ control, name: 'applicant.newContact.lastName' });
-  const newContactPhone = useWatch({ control, name: 'applicant.newContact.phone' });
-  const newContactEmail = useWatch({ control, name: 'applicant.newContact.email' });
+  const newIndividualFirstName = useWatch({ control, name: 'applicant.newIndividual.firstName' });
+  const newIndividualLastName = useWatch({ control, name: 'applicant.newIndividual.lastName' });
+  const newIndividualPhone = useWatch({ control, name: 'applicant.newIndividual.phone' });
+  const newIndividualEmail = useWatch({ control, name: 'applicant.newIndividual.email' });
+
+  const applicantId = useWatch({ control, name: 'applicant.id' });
 
   // Debounce the values to avoid excessive API calls
-  const debouncedFirstName = useDebounce(newContactFirstName, 500);
-  const debouncedLastName = useDebounce(newContactLastName, 500);
-  const debouncedPhone = useDebounce(newContactPhone, 500);
-  const debouncedEmail = useDebounce(newContactEmail, 500);
+  const debouncedFirstName = useDebounce(newIndividualFirstName, 500);
+  const debouncedLastName = useDebounce(newIndividualLastName, 500);
+  const debouncedPhone = useDebounce(newIndividualPhone, 500);
+  const debouncedEmail = useDebounce(newIndividualEmail, 500);
 
   // Only query for duplicates when creating a new contact and have enough data
   const shouldCheckDuplicates = useMemo((): boolean => {
@@ -83,21 +81,14 @@ export const ApplicantForm = ({
     }
   );
 
-  // Fetch individuals and organisations (non-archived)
-  const { data: individuals } = useGetIndividuals({ showArchived: 0 });
-  const { data: organisations } = useGetCrmOrganisations({ showArchived: 0 });
-
-  // Add "Create New" option at the top of the individuals list
-  const individualOptions = useMemo((): IndividualOption[] => {
-    const options = individuals?.data ?? [];
-    return [CREATE_NEW_OPTION, ...options];
-  }, [individuals?.data]);
-
-  // Add "Create New" option at the top of the organisations list
-  const organisationOptions = useMemo((): OrganisationOption[] => {
-    const options = organisations?.data ?? [];
-    return [CREATE_NEW_OPTION, ...options];
-  }, [organisations?.data]);
+  const { data: individual, isFetching: isFetchingIndividual } = useGetIndividual(
+    applicantId,
+    !!(applicantId && isIndividual)
+  );
+  const { data: organisation, isFetching: isFetchingOrganisation } = useGetOrganisation(
+    applicantId,
+    !!(applicantId && (isBusiness || isCommercial))
+  );
 
   return (
     <Stack spacing={3}>
@@ -112,8 +103,6 @@ export const ApplicantForm = ({
             control={control}
             name="applicant.id"
             render={({ field: { ref, onChange, value, ...field } }) => {
-              const selectedIndividual: IndividualOption | null =
-                isCreatingNew === true ? CREATE_NEW_OPTION : (individuals?.data.find((i) => i.id === value) ?? null);
               return (
                 <>
                   <FieldWrapper
@@ -121,92 +110,71 @@ export const ApplicantForm = ({
                     label="Individual"
                     error={!!errors.applicant?.id}
                     errorMessage={errors.applicant?.id?.message}
-                    renderField={(error, id) => (
-                      <Autocomplete<IndividualOption>
-                        id={id}
-                        disabled={isSubmitting}
-                        getOptionLabel={(option) => option.name || 'Unknown'}
-                        onChange={(_, data) => {
-                          if (data?.id === CREATE_NEW_OPTION.id) {
-                            // User selected "Create New"
-                            setValue('applicant.isCreatingNew', true);
-                            setValue('applicant.id', '');
-                            setValue('applicant.duplicatesChecked', false);
-                            setValue('applicant.newContact', {
-                              firstName: '',
-                              middleName: null,
-                              lastName: '',
-                              phone: null,
-                              email: null,
-                            });
-                          } else {
-                            // User selected an existing individual
-                            setValue('applicant.isCreatingNew', false);
-                            setValue('applicant.newContact', undefined);
-                            setValue('applicant.duplicatesChecked', false);
-                            onChange(data?.id ?? '');
-                          }
+                    renderField={(error) => (
+                      <SelectIndividualField
+                        {...field}
+                        value={{ id: value ?? '', name: '' }}
+                        displayCreateNew
+                        onChange={(individual) => {
+                          onChange(individual?.id ?? '');
+                          setValue('applicant.isCreatingNew', false);
+                          setValue('applicant.newIndividual', undefined);
+                          setValue('applicant.duplicatesChecked', false);
                         }}
-                        value={selectedIndividual}
-                        isOptionEqualToValue={(option, val) => option.id === val?.id}
-                        options={individualOptions}
-                        renderOption={(props, option) => (
-                          <li
-                            {...props}
-                            key={option.id}
-                            style={{
-                              fontWeight: option.id === CREATE_NEW_OPTION.id ? 600 : 400,
-                              color: option.id === CREATE_NEW_OPTION.id ? 'primary' : undefined,
-                            }}
-                          >
-                            {option.name}
-                          </li>
-                        )}
-                        renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                        onCreateNew={() => {
+                          setValue('applicant.id', '');
+                          setValue('applicant.isCreatingNew', true);
+                          setValue('applicant.duplicatesChecked', false);
+                          setValue('applicant.newIndividual', {
+                            firstName: '',
+                            middleName: null,
+                            lastName: '',
+                            phone: null,
+                            email: null,
+                          });
+                        }}
+                        onClear={() => {
+                          setValue('applicant.id', '');
+                          setValue('applicant.isCreatingNew', undefined);
+                          setValue('applicant.duplicatesChecked', undefined);
+                          setValue('applicant.newIndividual', undefined);
+                        }}
+                        renderInput={(params) => <TextField {...params} error={!!error} inputRef={ref} />}
                       />
                     )}
                   />
-                  {isCreatingNew ? (
-                    <>
-                      <NewContactForm
-                        control={control}
-                        register={register}
-                        errors={errors}
-                        isSubmitting={isSubmitting}
-                      />
-                      {duplicateIndividuals && duplicateIndividuals.length > 0 && (
-                        <DuplicateRecordsFound duplicates={duplicateIndividuals} type="individual" control={control} />
-                      )}
-                    </>
-                  ) : (
-                    <IndividualContactDetails
-                      individual={
-                        selectedIndividual && selectedIndividual.id !== CREATE_NEW_OPTION.id
-                          ? (selectedIndividual as App.Crm.Individuals.Data.Responses.IndividualRowData)
-                          : null
-                      }
-                    />
-                  )}
                 </>
               );
             }}
           />
+
+          {isCreatingNew ? (
+            <>
+              <NewContactForm control={control} register={register} errors={errors} isSubmitting={isSubmitting} />
+              {duplicateIndividuals && duplicateIndividuals.length > 0 && (
+                <DuplicateRecordsFound duplicates={duplicateIndividuals} type="individual" control={control} />
+              )}
+            </>
+          ) : (
+            applicantId && (
+              <IndividualContactDetails
+                isLoading={isFetchingIndividual}
+                phone={individual?.phone}
+                email={individual?.email}
+              />
+            )
+          )}
         </Stack>
       )}
 
       {(isBusiness || isCommercial) && (
         <Stack spacing={2}>
           <Typography variant="h3">Organisation</Typography>
+
           <Controller
             control={control}
             name="applicant.id"
             render={({ field: { ref, onChange, value, ...field } }) => {
-              const selectedOrganisation: OrganisationOption | null =
-                isCreatingNew === true
-                  ? CREATE_NEW_OPTION
-                  : (organisations?.data.find(
-                      (o: App.Crm.Organisations.Data.Responses.OrganisationRowData) => o.id === value
-                    ) ?? null);
               return (
                 <>
                   <FieldWrapper
@@ -214,148 +182,61 @@ export const ApplicantForm = ({
                     label="Organisation"
                     error={!!errors.applicant?.id}
                     errorMessage={errors.applicant?.id?.message}
-                    renderField={(error, id) => (
-                      <Autocomplete<OrganisationOption>
-                        id={id}
-                        disabled={isSubmitting}
-                        getOptionLabel={(option) => option.name || 'Unknown'}
-                        onChange={(_, data) => {
-                          if (data?.id === CREATE_NEW_OPTION.id) {
-                            // User selected "Create New" organisation
-                            setValue('applicant.isCreatingNew', true);
-                            setValue('applicant.id', '');
-                            setValue('applicant.newContact', undefined);
-                            setValue('applicant.newOrganisation', {
-                              entityType: undefined as never,
-                              trustType: null,
-                              abn: '',
-                              legalName: '',
-                              businessName: '',
-                              duplicatesChecked: false,
-                            });
-                          } else {
-                            // User selected an existing organisation
-                            setValue('applicant.isCreatingNew', false);
-                            setValue('applicant.newOrganisation', undefined);
-                            setValue('applicant.newContact', undefined);
-                            onChange(data?.id ?? '');
-                          }
+                    renderField={(error) => (
+                      <SelectOrganisationField
+                        {...field}
+                        value={value ?? ''}
+                        displayCreateNew
+                        onChange={(value) => {
+                          onChange(value?.id ?? '');
+                          setValue('applicant.isCreatingNew', false);
+                          setValue('applicant.newOrganisation', undefined);
                         }}
-                        value={selectedOrganisation}
-                        isOptionEqualToValue={(option, val) => option.id === val?.id}
-                        options={organisationOptions}
-                        renderOption={(props, option) => (
-                          <li
-                            {...props}
-                            key={option.id}
-                            style={{
-                              fontWeight: option.id === CREATE_NEW_OPTION.id ? 600 : 400,
-                              color: option.id === CREATE_NEW_OPTION.id ? 'primary' : undefined,
-                            }}
-                          >
-                            {option.name}
-                          </li>
-                        )}
-                        renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                        onCreateNew={() => {
+                          setValue('applicant.id', '');
+                          setValue('applicant.isCreatingNew', true);
+                          setValue('applicant.newOrganisation', {
+                            entityType: null,
+                            trustType: null,
+                            abn: '',
+                            legalName: '',
+                            businessName: '',
+                            duplicatesChecked: false,
+                          });
+                        }}
+                        onClear={() => {
+                          setValue('applicant.id', '');
+                          setValue('applicant.isCreatingNew', undefined);
+                          setValue('applicant.newOrganisation', undefined);
+                        }}
+                        renderInput={(params) => <TextField {...params} error={!!error} inputRef={ref} />}
                       />
                     )}
                   />
-                  {isCreatingNew ? (
-                    <NewOrganisationForm
-                      control={control}
-                      register={register}
-                      setValue={setValue}
-                      errors={errors}
-                      isSubmitting={isSubmitting}
-                    />
-                  ) : (
-                    <OrganisationContactDetails
-                      organisation={
-                        selectedOrganisation && selectedOrganisation.id !== CREATE_NEW_OPTION.id
-                          ? (selectedOrganisation as App.Crm.Organisations.Data.Responses.OrganisationRowData)
-                          : null
-                      }
-                    />
-                  )}
                 </>
               );
             }}
           />
-        </Stack>
-      )}
 
-      {isBusiness && (
-        <Stack spacing={2}>
-          <Typography variant="h3">Primary Contact</Typography>
-          <Controller
-            control={control}
-            name="primaryContactId"
-            render={({ field: { ref, onChange, value, ...field } }) => {
-              const selectedContact = individuals?.data.find((i) => i.id === value) ?? null;
-              return (
-                <>
-                  <FieldWrapper
-                    fieldId="primaryContactId"
-                    label="Primary Contact"
-                    error={!!errors.primaryContactId}
-                    errorMessage={errors.primaryContactId?.message}
-                    renderField={(error, id) => (
-                      <Autocomplete
-                        id={id}
-                        disabled={isSubmitting}
-                        getOptionLabel={(option) => option.name || 'Unknown'}
-                        onChange={(_, data) => onChange(data?.id ?? null)}
-                        value={selectedContact}
-                        isOptionEqualToValue={(option, val) => option.id === val?.id}
-                        options={individuals?.data ?? []}
-                        renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                      />
-                    )}
-                  />
-                  <IndividualContactDetails individual={selectedContact} />
-                </>
-              );
-            }}
-          />
-        </Stack>
-      )}
-
-      {isCommercial && (
-        <Stack spacing={2}>
-          <Typography variant="h3">Individual</Typography>
-          <Typography variant="body2" color="textSecondary">
-            Select an individual to associate with this commercial application.
-          </Typography>
-          <Controller
-            control={control}
-            name="primaryContactId"
-            render={({ field: { ref, onChange, value, ...field } }) => {
-              const selectedContact = individuals?.data.find((i) => i.id === value) ?? null;
-              return (
-                <>
-                  <FieldWrapper
-                    fieldId="primaryContactId"
-                    label="Individual"
-                    error={!!errors.primaryContactId}
-                    errorMessage={errors.primaryContactId?.message}
-                    renderField={(error, id) => (
-                      <Autocomplete
-                        id={id}
-                        disabled={isSubmitting}
-                        getOptionLabel={(option) => option.name || 'Unknown'}
-                        onChange={(_, data) => onChange(data?.id ?? null)}
-                        value={selectedContact}
-                        isOptionEqualToValue={(option, val) => option.id === val?.id}
-                        options={individuals?.data ?? []}
-                        renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                      />
-                    )}
-                  />
-                  <IndividualContactDetails individual={selectedContact} />
-                </>
-              );
-            }}
-          />
+          {isCreatingNew ? (
+            <NewOrganisationForm
+              control={control}
+              register={register}
+              setValue={setValue}
+              errors={errors}
+              isSubmitting={isSubmitting}
+            />
+          ) : (
+            applicantId && (
+              <OrganisationContactDetails
+                isLoading={isFetchingOrganisation}
+                legalName={organisation?.legalEntityName}
+                businessName={organisation?.businessName}
+                abn={organisation?.abn}
+                acn={organisation?.acn}
+              />
+            )
+          )}
         </Stack>
       )}
     </Stack>

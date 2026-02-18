@@ -2,14 +2,14 @@ import { clientApi } from '@nodifi/client-api';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 interface UseIntroducerUsersProps {
-  organisationId?: string | null;
+  groupId?: string | null;
 }
 
-export const useIntroducerUsers = ({ organisationId }: UseIntroducerUsersProps) => {
+export const useIntroducerUsers = ({ groupId }: UseIntroducerUsersProps) => {
   return useQuery<App.Crm.Deals.Data.Responses.IntroducerUserData[]>({
-    queryKey: ['introducer-users', organisationId],
-    queryFn: () => clientApi.get(`deals/introducer-users?organisationId=${organisationId}`),
-    enabled: !!organisationId,
+    queryKey: ['deals', 'introducer-users', groupId],
+    queryFn: () => clientApi.get(`deals/introducer-users?groupId=${groupId}`),
+    enabled: !!groupId,
     placeholderData: keepPreviousData,
   });
 };

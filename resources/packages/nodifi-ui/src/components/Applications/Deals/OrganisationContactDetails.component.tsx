@@ -1,14 +1,23 @@
 import { Stack } from '@mui/material';
+import { formatAbn, formatAcn } from '@nodifi/utils';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 
 interface OrganisationContactDetailsProps {
-  organisation?: App.Crm.Organisations.Data.Responses.OrganisationRowData | null;
+  isLoading: boolean;
+  legalName?: string | null;
+  businessName?: string | null;
+  abn?: string | null;
+  acn?: string | null;
 }
 
-export const OrganisationContactDetails = ({ organisation }: OrganisationContactDetailsProps) => {
-  if (!organisation) return null;
-
+export const OrganisationContactDetails = ({
+  isLoading,
+  legalName,
+  businessName,
+  abn,
+  acn,
+}: OrganisationContactDetailsProps) => {
   return (
     <Stack
       sx={(theme) => ({
@@ -19,11 +28,13 @@ export const OrganisationContactDetails = ({ organisation }: OrganisationContact
     >
       <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 4 }}>
         <KeyValue
+          showSkeleton
+          isLoading={isLoading}
           keyText="Legal Entity Name"
-          valueText={organisation.legalEntityName || organisation.name || 'Not provided'}
+          valueText={legalName || businessName || 'Not provided'}
         />
-        <KeyValue keyText="ABN" valueText={organisation.abn || 'Not provided'} />
-        <KeyValue keyText="ACN" valueText={organisation.acn || 'Not provided'} />
+        <KeyValue showSkeleton isLoading={isLoading} keyText="ABN" valueText={abn ? formatAbn(abn) : 'Not provided'} />
+        <KeyValue showSkeleton isLoading={isLoading} keyText="ACN" valueText={acn ? formatAcn(acn) : 'Not provided'} />
       </LayoutGrid>
     </Stack>
   );

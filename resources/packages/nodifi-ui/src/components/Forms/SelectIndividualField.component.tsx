@@ -1,0 +1,83 @@
+import { Autocomplete, AutocompleteProps } from '@mui/material';
+import { CrmEnumsListViewOption } from '@nodifi/types';
+import { useMemo, useState } from 'react';
+import { useDebounce, useGetIndividuals } from '../../hooks';
+
+const CREATE_NEW_OPTION = { id: '__CREATE_NEW__', name: '+ Create New' } as const;
+type IndividualOption = Pick<App.Crm.Individuals.Data.Responses.IndividualRowData, 'id' | 'name'>;
+
+interface SelectIndividualFieldProps extends Omit<
+  AutocompleteProps<IndividualOption, false, boolean | undefined, false>,
+  'loading' | 'getOptionLabel' | 'onInputChange' | 'options' | 'filterOptions' | 'renderOption' | 'onChange'
+> {
+  displayCreateNew: boolean;
+  onChange?: (value: IndividualOption) => void;
+  onCreateNew?: () => void;
+  onClear?: () => void;
+  defaultSelectedIndividual?: IndividualOption | null;
+  groupId?: string;
+}
+
+export const SelectIndividualField = ({
+  displayCreateNew = false,
+  defaultSelectedIndividual = null,
+  onChange,
+  onCreateNew,
+  onClear,
+  ...props
+}: SelectIndividualFieldProps) => {
+  const [inputValue, setInputValue] = useState(defaultSelectedIndividual?.name || '');
+  const debouncedFilter = useDebounce(inputValue, 400);
+
+  const { data: individuals, isFetching } = useGetIndividuals({
+    view: CrmEnumsListViewOption.All,
+    filter: debouncedFilter,
+    sort: 'name',
+    order: 1,
+    per_page: 20,
+  });
+
+  const individualOptions = useMemo((): IndividualOption[] => {
+    const options = individuals?.data ?? [];
+    return displayCreateNew ? [CREATE_NEW_OPTION, ...options] : options;
+  }, [individuals?.data, displayCreateNew]);
+
+  const [selectedIndividual, setSelectedIndividual] = useState<IndividualOption | null>(defaultSelectedIndividual);
+
+  return (
+    <Autocomplete
+      {...props}
+      loading={isFetching}
+      filterOptions={(x) => x}
+      isOptionEqualToValue={(option, value) => option.id === value.id}
+      getOptionKey={(option) => option.id}
+      getOptionLabel={(option) => option.name || 'Unknown Individual'}
+      onInputChange={(_, newInputValue) => setInputValue(newInputValue)}
+      options={individualOptions || []}
+      value={selectedIndividual || null}
+      onChange={(_, newValue) => {
+        setSelectedIndividual(newValue);
+        setInputValue('');
+        if (newValue?.id === CREATE_NEW_OPTION.id) {
+          onCreateNew?.();
+        } else if (newValue) {
+          onChange?.(newValue);
+        } else {
+          onClear?.();
+        }
+      }}
+      renderOption={(props, option) => (
+        <li
+          {...props}
+          key={option.id}
+          style={{
+            fontWeight: option.id === CREATE_NEW_OPTION.id ? 600 : 400,
+            color: option.id === CREATE_NEW_OPTION.id ? 'primary' : undefined,
+          }}
+        >
+          {option.name}
+        </li>
+      )}
+    />
+  );
+};

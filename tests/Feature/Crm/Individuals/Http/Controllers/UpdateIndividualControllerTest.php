@@ -202,6 +202,8 @@ it('can update an individual', function () {
                 ->where('gstRegistrationDate', '2020-01-01')
                 ->where('businessBackground', 'New Business Background')
                 ->where('isIntroducer', true)
+                ->where('isActiveIntroducer', true)
+                ->where('isActiveIntroducerContact', false)
                 ->where('introducerAgreementType', IntroducerAgreementType::PrivatePaid->value)
                 ->where('introducerCategory', IntroducerCategory::Accountant->value)
                 ->where('introducerOtherCategory', null)
@@ -211,6 +213,7 @@ it('can update an individual', function () {
                 ->where('introducerBankAccountBsb', '654321')
                 ->where('introducerBankAccountNumber', '0987654321')
                 ->where('fullname', 'First (Preferred) Middle Last')
+                ->etc()
         );
 
     expect($individual->refresh())

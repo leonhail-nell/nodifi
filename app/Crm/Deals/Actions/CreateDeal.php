@@ -11,6 +11,7 @@ use App\Enums\Leads\Purpose;
 use App\Enums\Leads\Source;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Group;
 use App\Models\Application\Person;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
@@ -32,12 +33,11 @@ final readonly class CreateDeal
         ApplicationFormType $applicationType,
         ?ProductType $productType,
         Individual|Organisation $applicant,
-        ?Individual $primaryContact,
         ?Source $leadSource,
         ?Money $leadAmount,
         ?Purpose $leadPurpose,
-        ?Organisation $introducerOrganisation,
-        ?User $introducerContact,
+        ?Group $introducerGroup,
+        ?User $introducerUser,
         ?string $leadNotes,
     ): Application {
         // Create the application using the existing action
@@ -49,8 +49,8 @@ final readonly class CreateDeal
         );
 
         // Set the referral user if an introducer contact was provided
-        if (filled($introducerContact)) {
-            $application->forceFill(['referred_by_id' => $introducerContact->id])->save();
+        if (filled($introducerUser)) {
+            $application->forceFill(['referred_by_id' => $introducerUser->id])->save();
         }
 
         // Associate the CRM entity with the application
@@ -58,7 +58,6 @@ final readonly class CreateDeal
             application: $application,
             applicationType: $applicationType,
             applicant: $applicant,
-            primaryContact: $primaryContact,
         );
 
         // Create or update the lead information
@@ -67,8 +66,8 @@ final readonly class CreateDeal
             source: $leadSource,
             amount: $leadAmount,
             purpose: $leadPurpose,
-            introducerOrganisation: $introducerOrganisation,
-            introducerContact: $introducerContact,
+            introducerGroup: $introducerGroup,
+            introducerUser: $introducerUser,
             notes: $leadNotes,
         );
 
@@ -79,12 +78,11 @@ final readonly class CreateDeal
         Application $application,
         ApplicationFormType $applicationType,
         Individual|Organisation $applicant,
-        ?Individual $primaryContact,
     ): void {
         match (true) {
             $applicationType === ApplicationFormType::Individual && $applicant instanceof Individual => $this->linkIndividualApplicant($application, $applicant),
-            $applicationType === ApplicationFormType::Business && $applicant instanceof Organisation => $this->linkBusinessApplicant($application, $applicant, $primaryContact),
-            $applicationType === ApplicationFormType::Commercial => $this->linkCommercialApplicant($application, $applicant, $primaryContact),
+            $applicationType === ApplicationFormType::Business && $applicant instanceof Organisation => $this->linkBusinessApplicant($application, $applicant),
+            $applicationType === ApplicationFormType::Commercial => $this->linkCommercialApplicant($application, $applicant),
             default => null,
         };
     }
@@ -100,29 +98,14 @@ final readonly class CreateDeal
     private function linkBusinessApplicant(
         Application $application,
         Organisation $applicant,
-        ?Individual $primaryContact,
     ): void {
         $business = $application->businesses()->first();
         $business?->update($this->businessDataFromOrganisation($applicant));
-
-        if (filled($primaryContact) && filled($business)) {
-            $person = Person::create(array_merge(
-                ['kind_id' => Kinds\Person::individual()],
-                $this->personDataFromIndividual($primaryContact),
-            ));
-
-            AddApplicationPart::make($application)
-                ->add($person)
-                ->to($business)
-                ->as(Kinds\Part::applicant())
-                ->save();
-        }
     }
 
     private function linkCommercialApplicant(
         Application $application,
         Individual|Organisation $applicant,
-        ?Individual $primaryContact,
     ): void {
         if ($applicant instanceof Organisation) {
             $business = Business::create(array_merge(
@@ -135,19 +118,6 @@ final readonly class CreateDeal
                 ->toLoan()
                 ->asPrimaryApplicant()
                 ->save();
-
-            if (filled($primaryContact)) {
-                $person = Person::create(array_merge(
-                    ['kind_id' => Kinds\Person::individual()],
-                    $this->personDataFromIndividual($primaryContact),
-                ));
-
-                AddApplicationPart::make($application)
-                    ->add($person)
-                    ->to($business)
-                    ->as(Kinds\Part::applicant())
-                    ->save();
-            }
 
             return;
         }
@@ -201,8 +171,8 @@ final readonly class CreateDeal
         ?Source $source,
         ?Money $amount,
         ?Purpose $purpose,
-        ?Organisation $introducerOrganisation,
-        ?User $introducerContact,
+        ?Group $introducerGroup,
+        ?User $introducerUser,
         ?string $notes,
     ): void {
         $leadData = [
@@ -213,19 +183,33 @@ final readonly class CreateDeal
             'expanded' => true,
         ];
 
-        // If source is ReferralPrivateIntroducer, add introducer information
-        if ($source === Source::ReferralPrivateIntroducer && filled($introducerOrganisation)) {
-            $leadData['introducer_business_name'] = $introducerOrganisation->display_name;
-            $leadData['introducer_business_abn'] = $introducerOrganisation->abn;
+        // Add referral information to the lead for private introducers.
+        if ($source === Source::ReferralPrivateIntroducer && filled($introducerGroup)) {
+            $organisation = $introducerGroup
+                ->introducerOrganisations
+                ->first(fn ($organisation) => $organisation->owning_broker_group_id === $application->group_id);
 
-            if (filled($introducerContact)) {
-                $leadData['introducer_first_name'] = $introducerContact->first_name;
-                $leadData['introducer_last_name'] = $introducerContact->last_name;
-                $leadData['introducer_email'] = $introducerContact->userSetting?->introducer_email ?: $introducerContact->email;
-                $leadData['introducer_phone'] = $introducerContact->userSetting?->introducer_phone ?: $introducerContact->phone;
+            $individual = $introducerUser
+                ?->individuals
+                ->first(fn ($individual) => $individual->owning_broker_group_id === $application->group_id);
+
+            $leadData['introducer_business_name'] = $organisation?->display_name
+                ?: $individual?->display_name
+                ?: $introducerGroup->name;
+            $leadData['introducer_business_abn'] = $organisation?->abn
+                ?: $individual?->abn
+                ?: $introducerGroup->abn;
+
+            if (filled($introducerUser)) {
+                $leadData['introducer_first_name'] = $individual?->first_name ?: $introducerUser->first_name;
+                $leadData['introducer_last_name'] = $individual?->last_name ?: $introducerUser->last_name;
+                $leadData['introducer_email'] = $introducerUser->userSetting?->introducer_email ?: $introducerUser->email;
+                $leadData['introducer_phone'] = $introducerUser->userSetting?->introducer_phone ?: $introducerUser->phone;
             }
         }
 
-        $application->leads()->updateOrCreate([], $leadData);
+        $application
+            ->leads()
+            ->updateOrCreate([], $leadData);
     }
 }

@@ -39,6 +39,10 @@ final class IndividualData extends Data
         public readonly ?CarbonInterface $gstRegistrationDate,
         public readonly ?string $businessBackground,
         public bool $isIntroducer,
+        public bool $isActiveIntroducer,
+        public bool $isActiveIntroducerContact,
+        public string $introducerUserId,
+        public string $introducerGroupId,
         public readonly ?IntroducerAgreementType $introducerAgreementType,
         public readonly ?IntroducerCategory $introducerCategory,
         public readonly ?string $introducerOtherCategory,
@@ -81,6 +85,25 @@ final class IndividualData extends Data
             gstRegistrationDate: $individual->gst_registration_date,
             businessBackground: $individual->business_background,
             isIntroducer: $individual->isIntroducer(),
+            isActiveIntroducer: $individual->isIntroducer()
+                && $individual->is_sole_trader
+                && $individual->introducer_agreement_type?->isIntroducer(),
+            isActiveIntroducerContact: $individual
+                ->introducerUsers
+                ->map->defaultGroup
+                ->flatMap(fn ($group) => $group?->introducerOrganisations ?: [])
+                ->contains(fn ($organisation) => $organisation->owning_broker_group_id === $individual->owning_broker_group_id),
+            introducerUserId: $individual
+                ->introducerUsers
+                ->reject->isAfxUser()
+                ->first()
+                ?->id ?: '',
+            introducerGroupId: $individual
+                ->introducerUsers
+                ->reject->isAfxUser()
+                ->first()
+                ?->defaultGroupOrFail()
+                ->id ?: '',
             introducerAgreementType: $individual->introducer_agreement_type,
             introducerCategory: $individual->introducer_category,
             introducerOtherCategory: $individual->introducer_other_category,

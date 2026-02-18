@@ -7,12 +7,15 @@ interface UseGetIndividualsProps {
   view?: TypeOfCrmEnumsListViewOption;
   showArchived?: number;
   filter?: string;
+  sort?: string;
+  order?: 1 | 0 | -1;
+  per_page?: 20;
 }
 
-export const useGetIndividuals = ({ view, showArchived, filter }: UseGetIndividualsProps) => {
+export const useGetIndividuals = ({ view, showArchived, filter, sort, order, per_page }: UseGetIndividualsProps) => {
   return useQuery<Paginator<App.Crm.Individuals.Data.Responses.IndividualRowData>>({
-    queryKey: ['individuals', view, showArchived, filter],
-    queryFn: () => clientApi.get('individuals', { view, showArchived, filter }),
+    queryKey: ['individuals', view, showArchived, filter, sort, order, per_page],
+    queryFn: () => clientApi.get('individuals', { view, showArchived, filter, sort, order, per_page }),
     placeholderData: keepPreviousData,
   });
 };

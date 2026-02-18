@@ -12,6 +12,7 @@ use App\Enums\Applications\ProductType;
 use App\Enums\Leads\Purpose;
 use App\Enums\Leads\Source;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Money\Money;
@@ -41,18 +42,11 @@ final readonly class CreateDealController
                 applicant: $request->filled('individualApplicantId')
                     ? Individual::query()->findOrFail($request->string('individualApplicantId')->toString())
                     : Organisation::query()->findOrFail($request->string('organisationApplicantId')->toString()),
-                primaryContact: $request->filled('primaryContactId')
-                    ? Individual::query()->findOrFail($request->string('primaryContactId')->toString())
-                    : null,
                 leadSource: $request->enum('lead.source', Source::class),
                 leadAmount: Money::makeWhen($request->input('lead.amount')),
                 leadPurpose: $request->enum('lead.purpose', Purpose::class),
-                introducerOrganisation: $request->filled('lead.introducerOrganisationId')
-                    ? Organisation::query()->findOrFail($request->string('lead.introducerOrganisationId')->toString())
-                    : null,
-                introducerContact: $request->filled('lead.introducerContactId')
-                    ? User::query()->findOrFail($request->string('lead.introducerContactId')->toString())
-                    : null,
+                introducerGroup: Group::find($request->string('lead.introducerGroupId')),
+                introducerUser: User::find($request->string('lead.introducerUserId')),
                 leadNotes: $request->input('lead.notes'),
             )
         );
