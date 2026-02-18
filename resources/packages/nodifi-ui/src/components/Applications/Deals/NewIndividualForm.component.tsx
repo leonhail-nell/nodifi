@@ -1,18 +1,19 @@
 import { Box, Stack, TextField } from '@mui/material';
+import { LayoutGridItem } from '@nodifi/ui/src/components';
 import { Control, FieldErrors, UseFormRegister } from 'react-hook-form';
 import { CreateDealSchemaType } from '../../../schemas/CreateDeal.schema';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedPhoneField } from '../../Forms/MaskedPhoneField.component';
 
-interface NewContactFormProps {
+interface NewIndividualFormProps {
   control: Control<CreateDealSchemaType>;
   register: UseFormRegister<CreateDealSchemaType>;
   errors: FieldErrors<CreateDealSchemaType>;
   isSubmitting?: boolean;
 }
 
-export const NewContactForm = ({ control, register, errors, isSubmitting }: NewContactFormProps) => {
+export const NewIndividualForm = ({ control, register, errors, isSubmitting }: NewIndividualFormProps) => {
   return (
     <Box
       sx={(theme) => ({
@@ -25,7 +26,7 @@ export const NewContactForm = ({ control, register, errors, isSubmitting }: NewC
       })}
     >
       <Stack spacing={2}>
-        <LayoutGrid container columnSpacing={2} breakPoints={{ xs: 12, sm: 4 }}>
+        <LayoutGrid container rowSpacing={1} columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
           <FieldWrapper
             fieldId="applicant.newIndividual.firstName"
             label="First Name"
@@ -83,21 +84,23 @@ export const NewContactForm = ({ control, register, errors, isSubmitting }: NewC
               />
             )}
           />
-          <FieldWrapper
-            fieldId="applicant.newIndividual.email"
-            label="Email"
-            error={!!errors.applicant?.newIndividual?.email}
-            errorMessage={errors.applicant?.newIndividual?.email?.message}
-            renderField={(error, id) => (
-              <TextField
-                id={id}
-                error={error}
-                disabled={isSubmitting}
-                type="email"
-                {...register('applicant.newIndividual.email')}
-              />
-            )}
-          />
+          <LayoutGridItem size={'grow'}>
+            <FieldWrapper
+              fieldId="applicant.newIndividual.email"
+              label="Email"
+              error={!!errors.applicant?.newIndividual?.email}
+              errorMessage={errors.applicant?.newIndividual?.email?.message}
+              renderField={(error, id) => (
+                <TextField
+                  id={id}
+                  error={error}
+                  disabled={isSubmitting}
+                  type="email"
+                  {...register('applicant.newIndividual.email')}
+                />
+              )}
+            />
+          </LayoutGridItem>
         </LayoutGrid>
       </Stack>
     </Box>

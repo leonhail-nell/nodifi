@@ -1,4 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
+import { CrmEnumsEntityType } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { CreateDealSchemaType } from '../../schemas/CreateDeal.schema';
 
@@ -12,7 +13,7 @@ export const useCreateDeal = () => {
       let individualApplicantId: string | undefined;
       let organisationApplicantId: string | undefined;
 
-      if (applicant.isCreatingNew && applicant.type === 'individual' && applicant.newIndividual) {
+      if (applicant.isCreatingNew && applicant.type === CrmEnumsEntityType.Individual && applicant.newIndividual) {
         const newIndividual = await clientApi.post<App.Crm.Individuals.Data.Responses.IndividualData>('individuals', {
           firstName: applicant.newIndividual.firstName,
           middleName: applicant.newIndividual.middleName ?? null,
@@ -22,7 +23,11 @@ export const useCreateDeal = () => {
           duplicatesChecked: applicant.duplicatesChecked ?? false,
         });
         individualApplicantId = newIndividual.id;
-      } else if (applicant.isCreatingNew && applicant.type === 'organisation' && applicant.newOrganisation) {
+      } else if (
+        applicant.isCreatingNew &&
+        applicant.type === CrmEnumsEntityType.Organisation &&
+        applicant.newOrganisation
+      ) {
         const newOrganisation = await clientApi.post<App.Crm.Organisations.Data.Responses.OrganisationData>(
           'organisations',
           {
@@ -35,7 +40,7 @@ export const useCreateDeal = () => {
           }
         );
         organisationApplicantId = newOrganisation.id;
-      } else if (applicant.type === 'individual') {
+      } else if (applicant.type === CrmEnumsEntityType.Individual) {
         individualApplicantId = applicant.id;
       } else {
         organisationApplicantId = applicant.id;

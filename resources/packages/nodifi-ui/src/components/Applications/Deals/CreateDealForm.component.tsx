@@ -1,6 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { EnumsApplicationsApplicationFormType, EnumsLeadsSource, TypeOfEnumsLeadsSource } from '@nodifi/types';
+import {
+  CrmEnumsEntityType,
+  EnumsApplicationsApplicationFormType,
+  EnumsLeadsSource,
+  TypeOfEnumsLeadsSource,
+} from '@nodifi/types';
 import { AccessibleUsersField, PageLoader } from '@nodifi/ui/src/components';
 import { useCallback, useEffect, useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
@@ -44,7 +49,7 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
       isForBusiness: false,
       productType: null,
       applicant: {
-        type: 'individual',
+        type: CrmEnumsEntityType.Individual,
         id: '',
         isCreatingNew: false,
         newIndividual: undefined,
@@ -66,7 +71,7 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
       isForBusiness: false,
       productType: null,
       applicant: {
-        type: 'individual',
+        type: CrmEnumsEntityType.Individual,
         id: '',
         isCreatingNew: false,
         newIndividual: undefined,
@@ -125,13 +130,20 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
         setValue('lead.introducerUserId', null);
       }
 
+      if (name === 'applicant.type') {
+        setValue('applicant.id', '');
+        setValue('applicant.isCreatingNew', false);
+        setValue('applicant.newOrganisation', undefined);
+        setValue('applicant.newIndividual', undefined);
+      }
+
       // Set defaults for each application type.
       if (name === 'applicationType') {
         if (value.applicationType === EnumsApplicationsApplicationFormType.Individual) {
-          setValue('applicant.type', 'individual');
+          setValue('applicant.type', CrmEnumsEntityType.Individual);
           setValue('applicant.newOrganisation', undefined);
         } else {
-          setValue('applicant.type', 'organisation');
+          setValue('applicant.type', CrmEnumsEntityType.Organisation);
           setValue('applicant.newIndividual', undefined);
         }
         setValue('applicant.id', '');
@@ -172,8 +184,8 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
   }
 
   return (
-    <Stack id="create-deal-form" component="form" onSubmit={handleSubmit(handleFormSubmit)} spacing={3}>
-      <LayoutGrid container spacing={2}>
+    <Stack id="create-deal-form" component="form" onSubmit={handleSubmit(handleFormSubmit)} spacing={1}>
+      <LayoutGrid container rowSpacing={1} columnSpacing={3}>
         <LayoutGridItem breakPoints={{ xs: 12, sm: 4 }}>
           <FieldWrapper
             fieldId="assignTo"
@@ -292,18 +304,47 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
             />
           </LayoutGridItem>
         )}
+
+        {applicationType === EnumsApplicationsApplicationFormType.Commercial && (
+          <LayoutGridItem breakPoints={{ xs: 12, sm: 4 }}>
+            <FieldWrapper
+              fieldId="applicant.type"
+              label="Primary Applicant Type"
+              error={!!errors.applicant?.type}
+              errorMessage={errors.applicant?.type?.message}
+              renderField={(_, id) => (
+                <Controller
+                  control={control}
+                  name="applicant.type"
+                  render={({ field: { onChange, value } }) => (
+                    <ToggleButtonGroup
+                      id={id}
+                      fullWidth
+                      value={value}
+                      onChange={(_, newValue) => {
+                        if (newValue !== null) {
+                          onChange(newValue);
+                        }
+                      }}
+                      exclusive
+                    >
+                      <ToggleButton value={CrmEnumsEntityType.Organisation}>Organisation</ToggleButton>
+                      <ToggleButton value={CrmEnumsEntityType.Individual}>Individual</ToggleButton>
+                    </ToggleButtonGroup>
+                  )}
+                />
+              )}
+            />
+          </LayoutGridItem>
+        )}
       </LayoutGrid>
 
-      <ApplicantForm
-        control={control}
-        register={register}
-        setValue={setValue}
-        applicationType={applicationType}
-        errors={errors}
-      />
+      <ApplicantForm control={control} register={register} setValue={setValue} errors={errors} />
 
-      <Typography variant="h3">Lead Information</Typography>
-      <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 4 }}>
+      <Typography variant="h3" mt={1}>
+        Lead Information
+      </Typography>
+      <LayoutGrid container rowSpacing={1} columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
         <FieldWrapper
           fieldId="lead.source"
           label="Source"

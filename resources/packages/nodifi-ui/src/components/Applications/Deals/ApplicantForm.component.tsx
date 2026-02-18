@@ -1,5 +1,5 @@
 import { Stack, TextField, Typography } from '@mui/material';
-import { EnumsApplicationsApplicationFormType, TypeOfEnumsApplicationsApplicationFormType } from '@nodifi/types';
+import { CrmEnumsEntityType } from '@nodifi/types';
 import { SelectIndividualField } from '@nodifi/ui/src/components/Forms/SelectIndividualField.component';
 import { SelectOrganisationField } from '@nodifi/ui/src/components/Forms/SelectOrganisationField.coponent';
 import { useMemo } from 'react';
@@ -9,12 +9,11 @@ import { CreateDealSchemaType } from '../../../schemas/CreateDeal.schema';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { DuplicateRecordsFound } from './DuplicateRecordsFound.component';
 import { IndividualContactDetails } from './IndividualContactDetails.component';
-import { NewContactForm } from './NewContactForm.component';
+import { NewIndividualForm } from './NewIndividualForm.component';
 import { NewOrganisationForm } from './NewOrganisationForm.component';
 import { OrganisationContactDetails } from './OrganisationContactDetails.component';
 
 interface ApplicantFormProps {
-  applicationType?: TypeOfEnumsApplicationsApplicationFormType;
   control: Control<CreateDealSchemaType>;
   register: UseFormRegister<CreateDealSchemaType>;
   setValue: UseFormSetValue<CreateDealSchemaType>;
@@ -22,29 +21,10 @@ interface ApplicantFormProps {
   errors: FieldErrors<CreateDealSchemaType>;
 }
 
-export const ApplicantForm = ({
-  applicationType,
-  control,
-  register,
-  setValue,
-  isSubmitting,
-  errors,
-}: ApplicantFormProps) => {
-  const isIndividual = useMemo(
-    () => applicationType === EnumsApplicationsApplicationFormType.Individual,
-    [applicationType]
-  );
-  const isBusiness = useMemo(
-    () => applicationType === EnumsApplicationsApplicationFormType.Business,
-    [applicationType]
-  );
-  const isCommercial = useMemo(
-    () => applicationType === EnumsApplicationsApplicationFormType.Commercial,
-    [applicationType]
-  );
-
-  // Watch the isCreatingNew flag to show/hide the new contact form
+export const ApplicantForm = ({ control, register, setValue, isSubmitting, errors }: ApplicantFormProps) => {
   const isCreatingNew = useWatch({ control, name: 'applicant.isCreatingNew' });
+  const applicantType = useWatch({ control, name: 'applicant.type' });
+  const applicantId = useWatch({ control, name: 'applicant.id' });
 
   // Watch new contact form fields for duplicate detection
   const newIndividualFirstName = useWatch({ control, name: 'applicant.newIndividual.firstName' });
@@ -52,9 +32,6 @@ export const ApplicantForm = ({
   const newIndividualPhone = useWatch({ control, name: 'applicant.newIndividual.phone' });
   const newIndividualEmail = useWatch({ control, name: 'applicant.newIndividual.email' });
 
-  const applicantId = useWatch({ control, name: 'applicant.id' });
-
-  // Debounce the values to avoid excessive API calls
   const debouncedFirstName = useDebounce(newIndividualFirstName, 500);
   const debouncedLastName = useDebounce(newIndividualLastName, 500);
   const debouncedPhone = useDebounce(newIndividualPhone, 500);
@@ -76,29 +53,29 @@ export const ApplicantForm = ({
       email: debouncedEmail ?? undefined,
     },
     {
-      enabled: shouldCheckDuplicates && isIndividual,
+      enabled: shouldCheckDuplicates && applicantType === CrmEnumsEntityType.Individual,
       throwOnError: false,
     }
   );
 
   const { data: individual, isFetching: isFetchingIndividual } = useGetIndividual(
     applicantId,
-    !!(applicantId && isIndividual)
+    !!(applicantId && applicantType === CrmEnumsEntityType.Individual)
   );
   const { data: organisation, isFetching: isFetchingOrganisation } = useGetOrganisation(
     applicantId,
-    !!(applicantId && (isBusiness || isCommercial))
+    !!(applicantId && applicantType === CrmEnumsEntityType.Organisation)
   );
 
   return (
-    <Stack spacing={3}>
-      <Stack spacing={1}>
+    <Stack spacing={2}>
+      <Stack spacing={0.5}>
         <Typography variant="h3">Applicant</Typography>
-        <Typography>Select a contact to associate this application with.</Typography>
+        <Typography color="text.secondary">Select or create a contact to associate this application with.</Typography>
       </Stack>
 
-      {isIndividual && (
-        <Stack spacing={2}>
+      {applicantType === CrmEnumsEntityType.Individual && (
+        <Stack spacing={1}>
           <Controller
             control={control}
             name="applicant.id"
@@ -107,7 +84,6 @@ export const ApplicantForm = ({
                 <>
                   <FieldWrapper
                     fieldId="applicant.id"
-                    label="Individual"
                     error={!!errors.applicant?.id}
                     errorMessage={errors.applicant?.id?.message}
                     renderField={(error) => (
@@ -150,7 +126,7 @@ export const ApplicantForm = ({
 
           {isCreatingNew ? (
             <>
-              <NewContactForm control={control} register={register} errors={errors} isSubmitting={isSubmitting} />
+              <NewIndividualForm control={control} register={register} errors={errors} isSubmitting={isSubmitting} />
               {duplicateIndividuals && duplicateIndividuals.length > 0 && (
                 <DuplicateRecordsFound duplicates={duplicateIndividuals} type="individual" control={control} />
               )}
@@ -167,10 +143,8 @@ export const ApplicantForm = ({
         </Stack>
       )}
 
-      {(isBusiness || isCommercial) && (
-        <Stack spacing={2}>
-          <Typography variant="h3">Organisation</Typography>
-
+      {applicantType === CrmEnumsEntityType.Organisation && (
+        <Stack spacing={1}>
           <Controller
             control={control}
             name="applicant.id"
@@ -179,7 +153,6 @@ export const ApplicantForm = ({
                 <>
                   <FieldWrapper
                     fieldId="applicant.id"
-                    label="Organisation"
                     error={!!errors.applicant?.id}
                     errorMessage={errors.applicant?.id?.message}
                     renderField={(error) => (

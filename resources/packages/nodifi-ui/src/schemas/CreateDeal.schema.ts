@@ -1,4 +1,5 @@
 import {
+  CrmEnumsEntityType,
   EnumsApplicationsApplicationFormType,
   EnumsApplicationsProductType,
   EnumsLeadsPurpose,
@@ -30,7 +31,7 @@ const newOrganisationSchema = z.object({
 });
 
 const applicantSchema = z.object({
-  type: z.enum(['individual', 'organisation']),
+  type: z.enum(CrmEnumsEntityType),
   id: z.string().optional(),
   isCreatingNew: z.boolean().optional(),
   newIndividual: newIndividualSchema.optional(),
@@ -99,7 +100,7 @@ export const createDealSchema = z
 
     // Applicant validation: either existing ID or new contact/organisation fields required
     if (data.applicant.isCreatingNew) {
-      if (data.applicant.type === 'individual') {
+      if (data.applicant.type === CrmEnumsEntityType.Individual) {
         // When creating new individual, validate new contact fields
         if (!data.applicant.newIndividual?.firstName) {
           ctx.addIssue({
@@ -115,7 +116,7 @@ export const createDealSchema = z
             path: ['applicant', 'newIndividual', 'lastName'],
           });
         }
-      } else if (data.applicant.type === 'organisation') {
+      } else if (data.applicant.type === CrmEnumsEntityType.Organisation) {
         // When creating new organisation, validate organisation fields
         if (!data.applicant.newOrganisation?.entityType) {
           ctx.addIssue({

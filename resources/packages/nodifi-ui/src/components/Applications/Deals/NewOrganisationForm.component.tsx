@@ -60,7 +60,7 @@ export const NewOrganisationForm = ({
       })}
     >
       <Stack spacing={2}>
-        <LayoutGrid container columnSpacing={2} breakPoints={{ xs: 12, sm: 4 }}>
+        <LayoutGrid container rowSpacing={1} columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
           <FieldWrapper
             fieldId="applicant.newOrganisation.entityType"
             label="Entity Type"

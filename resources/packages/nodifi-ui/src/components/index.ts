@@ -640,7 +640,6 @@ export { BulkEditApplicationsDialog } from './Applications/BulkEditApplicationsD
 export { ApplicantForm } from './Applications/Deals/ApplicantForm.component';
 export { CreateDealForm } from './Applications/Deals/CreateDealForm.component';
 export { DuplicateRecordsFound } from './Applications/Deals/DuplicateRecordsFound.component';
-export { NewContactForm } from './Applications/Deals/NewContactForm.component';
 export { DealsContent } from './Applications/DealsContent.component';
 export { EditEnquirySummaryDrawer } from './Applications/Summary/EditEnquirySummaryDrawer.component';
 export { EnquirySummaryContent } from './Applications/Summary/EnquirySummaryContent.component';
