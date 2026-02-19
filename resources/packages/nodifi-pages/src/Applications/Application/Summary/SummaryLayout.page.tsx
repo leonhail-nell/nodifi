@@ -80,7 +80,7 @@ const SummaryLayout = (): ReactElement => {
             backgroundColor: theme.palette.grey[50],
             position: 'sticky',
             top: 0,
-            zIndex: 20,
+            zIndex: 4,
           })}
         >
           {tabs.map((tab) => (

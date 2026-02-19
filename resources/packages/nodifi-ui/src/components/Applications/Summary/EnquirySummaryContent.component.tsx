@@ -51,7 +51,7 @@ export const EnquirySummaryContent = ({
           <Typography variant={'body2'} color={'textSecondary'}>
             Other Lead Information
           </Typography>
-          <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }} columnSpacing={2} rowSpacing={2}>
+          <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 6, lg: 6, xl: 4 }} columnSpacing={2} rowSpacing={2}>
             <KeyValue keyText={'Original Lead Source'} valueText={summary?.originalLeadSource} />
             <KeyValue keyText={'Best Time to Contact'} valueText={summary?.bestTimeToContact} />
             <KeyValue keyText={'Number of Attempts'} valueText={summary?.numberOfAttempts} />
@@ -61,7 +61,7 @@ export const EnquirySummaryContent = ({
           <Typography variant={'body2'} color={'textSecondary'}>
             Key Dates
           </Typography>
-          <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }} columnSpacing={2} rowSpacing={2}>
+          <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 6, lg: 6, xl: 4 }} columnSpacing={2} rowSpacing={2}>
             <KeyValue keyText={'Created Date'} valueText={summary?.createdDate} />
             <KeyValue keyText={'Closed Date'} valueText={summary?.closedDate} />
             <KeyValue keyText={'Last Updated Date'} valueText={summary?.lastUpdatedDate} />

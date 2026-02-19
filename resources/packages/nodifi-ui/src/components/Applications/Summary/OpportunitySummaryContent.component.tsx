@@ -238,7 +238,7 @@ export const OpportunitySummaryContent = ({ application, summary }: OpportunityS
       </LayoutGrid>
 
       <Typography variant={'h4'}>Loan Details Summary</Typography>
-      <LayoutGrid container breakPoints={{ xs: 6, sm: 3, md: 2 }} rowSpacing={2} columnSpacing={2}>
+      <LayoutGrid container breakPoints={{ xs: 6, sm: 4, md: 4, lg: 3, xl: 2 }} rowSpacing={2} columnSpacing={2}>
         {summary.lender && (
           <LenderLogo slug={summary.lender?.slug} name={summary.lender?.name} maxWidth={200} maxHeight={25} />
         )}
