@@ -17,6 +17,7 @@ final readonly class UpdateOpportunitySummaryController
         $application->update([
             'approval_conditions' => $request->input('approvalConditions'),
             'settlement_conditions' => $request->input('settlementConditions'),
+            'approval_date' => $request->localDate('approvalDate'),
         ]);
 
         return OpportunitySummaryData::fromApplication($application);

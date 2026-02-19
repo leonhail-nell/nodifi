@@ -21,6 +21,11 @@ class UpdateOpportunitySummaryRequest extends FormRequest
                 'nullable',
                 'string',
             ],
+            'approvalDate' => [
+                'nullable',
+                'date',
+                'before_or_equal:tomorrow',
+            ],
         ];
     }
 }

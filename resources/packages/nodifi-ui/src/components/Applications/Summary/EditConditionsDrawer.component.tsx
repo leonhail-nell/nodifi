@@ -1,48 +1,27 @@
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { Control, Controller } from 'react-hook-form';
 import { Modal } from '../../../constants';
 import { useModal } from '../../../hooks';
-import { editConditionsSchema, EditConditionsSchemaType } from '../../../schemas';
+import { EditOpportunitySummarySchemaType } from '../../../schemas';
 import { BaseDrawer } from '../../common/BaseDrawer/BaseDrawer.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { TextEditorField } from '../../Forms/TextEditorField/TextEditorField.component';
 
 interface EditConditionsDrawerProps {
-  approvalConditions: string | null;
-  settlementConditions: string | null;
-  onSave: (data: EditConditionsSchemaType) => void;
+  control: Control<EditOpportunitySummarySchemaType>;
+  onReset: () => void;
+  onSave: () => void;
   isSaving?: boolean;
 }
 
-export const EditConditionsDrawer = ({
-  approvalConditions,
-  settlementConditions,
-  onSave,
-  isSaving,
-}: EditConditionsDrawerProps) => {
+export const EditConditionsDrawer = ({ onSave, control, onReset, isSaving }: EditConditionsDrawerProps) => {
   const [, close, isOpen] = useModal(Modal.EditConditionsDrawer);
-  const { control, handleSubmit, reset } = useForm<EditConditionsSchemaType>({
-    resolver: zodResolver(editConditionsSchema),
-    mode: 'onBlur',
-    defaultValues: {
-      approvalConditions: null,
-      settlementConditions: null,
-    },
-    values: {
-      approvalConditions: approvalConditions,
-      settlementConditions: settlementConditions,
-    },
-  });
 
   const handleClose = useCallback(() => {
     close();
-    reset({
-      approvalConditions: approvalConditions,
-      settlementConditions: settlementConditions,
-    });
-  }, [close, reset, approvalConditions, settlementConditions]);
+    onReset();
+  }, [close, onReset]);
 
   return (
     <BaseDrawer
@@ -55,7 +34,7 @@ export const EditConditionsDrawer = ({
       }}
       primaryAction={{
         text: 'Save',
-        onClick: handleSubmit(onSave),
+        onClick: onSave,
         buttonProps: { loading: isSaving },
       }}
       size={1230}

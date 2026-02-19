@@ -39,10 +39,12 @@ it('can update deal conditions with safe html', function () {
         ]), [
             'approvalConditions' => $htmlContent,
             'settlementConditions' => $htmlContent,
+            'approvalDate' => '2020-06-24T00:00:00.000Z',
         ])
         ->assertOk();
 
     expect($application->refresh())
         ->settlement_conditions->toBe('<p>This is <strong>bold</strong> text with <br> line breaks and malicious content</p>')
-        ->approval_conditions->toBe('<p>This is <strong>bold</strong> text with <br> line breaks and malicious content</p>');
+        ->approval_conditions->toBe('<p>This is <strong>bold</strong> text with <br> line breaks and malicious content</p>')
+        ->approval_date->toDateString()->toBe('2020-06-24');
 });

@@ -1,9 +1,11 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import CheckCircleOutlineOutlined from '@mui/icons-material/CheckCircleOutlineOutlined';
+import CheckOutlined from '@mui/icons-material/CheckOutlined';
 import Edit from '@mui/icons-material/Edit';
 import MonetizationOnOutlined from '@mui/icons-material/MonetizationOnOutlined';
 import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
-import { Box, Button, IconButton, Stack, Typography } from '@mui/material';
+import { Box, Button, IconButton, Popover, Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import {
   EnumsApplicationsProductType,
@@ -15,16 +17,20 @@ import { fromIsoDate } from '@nodifi/utils';
 import { CrmSummaryPageUnlinkedApplicantExpansion } from '@nodifi/utils/src/storageKeys';
 import { format } from 'date-fns';
 import { marked } from 'marked';
-import { useCallback, useMemo } from 'react';
+import { MouseEvent, useCallback, useMemo, useRef, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { DateFormat, Modal } from '../../../constants';
 import { useModal, useUpdateOpportunitySummary } from '../../../hooks';
 import { useLocalStorage } from '../../../hooks/useLocalStorage';
-import { EditConditionsSchemaType } from '../../../schemas';
+import { useNotifications } from '../../../providers';
+import { editOpportunitySummarySchema, EditOpportunitySummarySchemaType } from '../../../schemas';
 import { IconTile } from '../../common/IconTile.component';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LenderLogo } from '../../common/LenderLogo.component';
 import { PageAlert } from '../../common/Page/PageAlert.component';
+import { DatePickerField } from '../../Forms/DatePickerField.component';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { ContentSection } from '../ContentSection.component';
 import { EditConditionsDrawer } from './EditConditionsDrawer.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
@@ -36,14 +42,85 @@ interface OpportunitySummaryContentProps {
 }
 
 export const OpportunitySummaryContent = ({ application, summary }: OpportunitySummaryContentProps) => {
+  const { addNotification } = useNotifications();
   const [openEditConditionsDrawer, closeEditConditionsDrawer] = useModal(Modal.EditConditionsDrawer);
   const [expanded, setExpanded] = useLocalStorage<boolean>(CrmSummaryPageUnlinkedApplicantExpansion(application), true);
-  const { mutate: updateConditions, isPending: isSavingConditions } = useUpdateOpportunitySummary();
+  const { mutate: updateOpportunitySummary, isPending: isSavingOpportunity } = useUpdateOpportunitySummary();
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const showEditApprovalDate = useRef(false);
 
-  const handleSaveConditions = (data: EditConditionsSchemaType) => {
-    updateConditions({ application, data });
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<EditOpportunitySummarySchemaType>({
+    resolver: zodResolver(editOpportunitySummarySchema),
+    mode: 'onBlur',
+    defaultValues: {
+      approvalConditions: null,
+      settlementConditions: null,
+      approvalDate: null,
+    },
+    values: {
+      approvalConditions: summary.approvalConditions,
+      settlementConditions: summary.settlementConditions,
+      approvalDate: summary.approvalDate ? new Date(summary.approvalDate) : null,
+    },
+  });
+
+  const handleSaveOpportunitySummary = useCallback(
+    (data: EditOpportunitySummarySchemaType) => {
+      updateOpportunitySummary(
+        { application, data },
+        {
+          onSuccess: () => {
+            addNotification({
+              title: 'Opportunity summary updated successfully',
+              severity: 'success',
+            });
+          },
+          onError: () => {
+            addNotification({
+              title: 'Failed to update opportunity summary',
+              severity: 'error',
+            });
+          },
+        }
+      );
+    },
+    [application, updateOpportunitySummary, addNotification]
+  );
+
+  const handleUpdateConditions = useCallback(() => {
+    handleSubmit(handleSaveOpportunitySummary)();
     closeEditConditionsDrawer();
-  };
+  }, [handleSubmit, handleSaveOpportunitySummary, closeEditConditionsDrawer]);
+
+  const handleUpdateApprovalDate = useCallback(() => {
+    handleSubmit(handleSaveOpportunitySummary)();
+    showEditApprovalDate.current = false;
+    setAnchorEl(null);
+  }, [handleSubmit, handleSaveOpportunitySummary, setAnchorEl]);
+
+  const handleShowEditApprovalDatePopover = useCallback((event: MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+    showEditApprovalDate.current = true;
+  }, []);
+
+  const handleResetForm = useCallback(() => {
+    reset({
+      approvalConditions: summary.approvalConditions,
+      settlementConditions: summary.settlementConditions,
+      approvalDate: summary.approvalDate ? new Date(summary.approvalDate) : null,
+    });
+  }, [reset, summary.approvalConditions, summary.settlementConditions, summary.approvalDate]);
+
+  const handleHideEditApprovalDatePopover = useCallback(() => {
+    setAnchorEl(null);
+    showEditApprovalDate.current = false;
+    handleResetForm();
+  }, [setAnchorEl, handleResetForm]);
 
   const formatDate = useCallback((date: string | null) => {
     const parsed = fromIsoDate(date);
@@ -94,7 +171,55 @@ export const OpportunitySummaryContent = ({ application, summary }: OpportunityS
             <IconButton color={'grey'}>
               <CheckCircleOutlineOutlined />
             </IconButton>
-            <KeyValue keyText={'First Approval Date'} valueText={formatDate(summary.approvalDate)} />
+            <KeyValue
+              keyText={'First Approval Date'}
+              valueText={formatDate(summary.approvalDate)}
+              valueEndIcon={<Edit fontSize={'small'} color={'info'} />}
+              onClickEndIcon={handleShowEditApprovalDatePopover}
+            />
+            <Popover
+              id={'approval-date'}
+              open={showEditApprovalDate.current}
+              anchorEl={anchorEl}
+              onClose={handleHideEditApprovalDatePopover}
+              anchorOrigin={{
+                vertical: 'bottom',
+                horizontal: 'right',
+              }}
+              transformOrigin={{
+                vertical: 'top',
+                horizontal: 'right',
+              }}
+            >
+              <Stack direction={'row'} spacing={1} padding={1.5} alignContent={'center'}>
+                <FieldWrapper
+                  fieldId={'approvalDate'}
+                  error={!!errors.approvalDate}
+                  errorMessage={errors.approvalDate?.message}
+                  disableHelperText
+                  renderField={(error, id) => (
+                    <DatePickerField
+                      id={id}
+                      control={control}
+                      name={'approvalDate'}
+                      format={DateFormat.DAY_MONTH_YEAR}
+                      error={error}
+                    />
+                  )}
+                />
+                <IconButton
+                  sx={{
+                    borderRadius: 1,
+                    marginTop: 0.4,
+                    height: 40,
+                    backgroundColor: (theme) => theme.palette.grey[50],
+                  }}
+                  onClick={handleUpdateApprovalDate}
+                >
+                  <CheckOutlined />
+                </IconButton>
+              </Stack>
+            </Popover>
           </Stack>
         ) : (
           <Stack direction={'row'} spacing={1} alignItems={'center'}>
@@ -222,10 +347,10 @@ export const OpportunitySummaryContent = ({ application, summary }: OpportunityS
       </Stack>
 
       <EditConditionsDrawer
-        approvalConditions={summary.approvalConditions}
-        settlementConditions={summary.settlementConditions}
-        onSave={handleSaveConditions}
-        isSaving={isSavingConditions}
+        control={control}
+        onReset={handleResetForm}
+        onSave={handleUpdateConditions}
+        isSaving={isSavingOpportunity}
       />
     </Stack>
   );
