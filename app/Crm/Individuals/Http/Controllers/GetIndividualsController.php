@@ -27,12 +27,7 @@ final readonly class GetIndividualsController
                 ->individuals()
                 ->when(
                     $view->isAllIntroducers(),
-                    fn (Builder $query) => $query->whereHas('introducerUsers', fn (Builder $query) => $query
-                        ->where('users.active', true)
-                        ->whereHas('defaultGroup', fn (Builder $query) => $query
-                            ->where('groups.active', true)
-                        )
-                    )
+                    fn (Builder $query) => $query->whereHas('introducerUsers')
                 )
                 ->when(
                     $view->isUpcomingBirthdays(),
