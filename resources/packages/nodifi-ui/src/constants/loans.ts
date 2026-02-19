@@ -117,6 +117,14 @@ export const LoanPaymentFrequencyOptions = (
 ): { label: string; value: TypeOfNodifiEnumValuesFrequency }[] => {
   switch (type) {
     case EnumsApplicationsProductType.ChattelMortgageSSA:
+      return [
+        { label: 'Weekly', value: NodifiEnumValuesFrequency.Weekly },
+        { label: 'Monthly', value: NodifiEnumValuesFrequency.Monthly },
+        { label: 'Quarterly', value: NodifiEnumValuesFrequency.Quarterly },
+        { label: 'Half Yearly', value: NodifiEnumValuesFrequency.HalfYearly },
+        { label: 'Yearly', value: NodifiEnumValuesFrequency.Annual },
+        { label: 'Structured', value: NodifiEnumValuesFrequency.Structured },
+      ];
     case EnumsApplicationsProductType.LeaseNovatedLease:
     case EnumsApplicationsProductType.RentalOperatingLease:
       return [
