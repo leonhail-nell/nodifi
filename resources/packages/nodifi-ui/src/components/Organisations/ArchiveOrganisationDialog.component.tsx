@@ -42,7 +42,7 @@ export const ArchiveOrganisationDialog = ({ organisation }: ArchiveOrganisationD
       {
         onSuccess: () => {
           addNotification({
-            title: `${organisationName} ${archivedText} successfully.`,
+            title: `${organisationName} ${archivedText.toLowerCase()}d successfully.`,
             severity: 'success',
           });
           close();
@@ -62,7 +62,7 @@ export const ArchiveOrganisationDialog = ({ organisation }: ArchiveOrganisationD
     <BaseDialog
       onClose={close}
       open={isOpen}
-      title={'Archive Organisation?'}
+      title={`${archivedText} Organisation?`}
       primaryAction={{
         text: archivedText,
         onClick: handleClickArchive,
