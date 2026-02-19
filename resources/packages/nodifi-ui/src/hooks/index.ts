@@ -436,7 +436,7 @@ export { useEntityStructureRemoveRelationship } from './useEntityStructureRemove
 export { useGetApplicableIndividualRelationships } from './useGetApplicableIndividualRelationships';
 export { useGetApplicableIndividuals } from './useGetApplicableIndividuals';
 export { useGetApplicableIndividualsInfinite } from './useGetApplicableIndividualsInfinite';
-export { useGetApplicableKeyContacts } from './useGetApplicableKeyContacts';
+export { useGetApplicableKeyContactsInfinite } from './useGetApplicableKeyContactsInfinite';
 export { useGetApplicableOrganisationRelationships } from './useGetApplicableOrganisationRelationships';
 export { useGetApplicableOrganisations } from './useGetApplicableOrganisations';
 export { useGetApplicableOrganisationsInfinite } from './useGetApplicableOrganisationsInfinite';

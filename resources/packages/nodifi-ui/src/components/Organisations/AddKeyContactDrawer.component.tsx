@@ -14,12 +14,13 @@ import {
   Typography,
   styled,
 } from '@mui/material';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { useInView } from 'react-intersection-observer';
 import { BaseDrawerSizes, Modal } from '../../constants';
 import {
   useAddOrganisationKeyContact,
   useDebounce,
-  useGetApplicableKeyContacts,
+  useGetApplicableKeyContactsInfinite,
   useModal,
   useValidatedParams,
 } from '../../hooks';
@@ -37,26 +38,26 @@ const StyledAvatar = styled(Avatar)(({ theme }) => ({
 export const AddKeyContactDrawer = () => {
   const { addNotification } = useNotifications();
   const { organisation } = useValidatedParams(['organisation']);
+  const [filter, setFilter] = useState('');
+  const { ref: inViewRef, inView } = useInView();
   const [selectedContacts, setSelectedContacts] = useState<string[]>([]);
-  const [filters, setFilters] = useState('');
   const [, close, isOpen] = useModal(Modal.AddKeyContactDrawer);
   const { mutate: addKeyContact, isPending: isAddingMember } = useAddOrganisationKeyContact();
-  const debouncedFilters = useDebounce(filters, 400);
-  const { data: organisationContacts } = useGetApplicableKeyContacts(organisation);
+  const debouncedFilters = useDebounce(filter, 400);
+  const { items, fetchNextPage, hasNextPage, isFetchingNextPage, isFetching } = useGetApplicableKeyContactsInfinite({
+    organisation,
+    filter: debouncedFilters,
+  });
 
   const transformSubtitles = useCallback((subtitles: string[]) => {
     return subtitles.join(' • ');
   }, []);
 
-  const filteredContacts = useMemo(
-    () =>
-      organisationContacts?.data.filter(
-        (contact) =>
-          contact.title.toLowerCase().includes(debouncedFilters.toLowerCase()) ||
-          transformSubtitles(contact.subtitles).toLowerCase().includes(debouncedFilters.toLowerCase())
-      ),
-    [organisationContacts, debouncedFilters, transformSubtitles]
-  );
+  const handleClose = useCallback(() => {
+    setSelectedContacts([]);
+    setFilter('');
+    close();
+  }, [close, setFilter, setSelectedContacts]);
 
   const handleSave = useCallback(() => {
     if (!organisation) return;
@@ -65,34 +66,41 @@ export const AddKeyContactDrawer = () => {
       { organisation, data: { individuals: selectedContacts } },
       {
         onSuccess: () => {
-          close();
+          handleClose();
           addNotification({ title: 'Successfully Key Contact Added', severity: 'success' });
         },
         onError: () => {
           addNotification({ title: 'Failed to add key contact', severity: 'error' });
+          handleClose();
         },
       }
     );
-  }, [selectedContacts, addNotification, organisation, addKeyContact, close]);
+  }, [selectedContacts, addNotification, organisation, addKeyContact, handleClose]);
+
+  useEffect(() => {
+    if (inView && hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
+    }
+  }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   return (
     <BaseDrawer
       data-testid={'add-member-drawer'}
       open={isOpen}
       title={'Add Contact'}
-      onClose={close}
+      onClose={handleClose}
       primaryAction={{
         text: 'Save',
         onClick: handleSave,
         buttonProps: {
           variant: 'contained',
-          loading: isAddingMember,
+          loading: isAddingMember || isFetching,
           disabled: selectedContacts.length === 0,
         },
       }}
       secondaryAction={{
         text: 'Cancel',
-        onClick: close,
+        onClick: handleClose,
         buttonProps: {
           variant: 'light',
         },
@@ -105,14 +113,14 @@ export const AddKeyContactDrawer = () => {
           <TextField
             fullWidth
             placeholder="Search this list"
-            value={filters}
-            onChange={(e) => setFilters(e.target.value)}
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
             slotProps={{ input: { startAdornment: <SearchOutlined sx={{ color: 'text.secondary' }} /> } }}
           />
         </Stack>
         <Stack>
           <Divider />
-          {filteredContacts?.map((contact) => (
+          {items?.map((contact) => (
             <ListItem key={contact.id} disablePadding divider>
               <ListItemButton
                 onClick={() =>
@@ -158,6 +166,7 @@ export const AddKeyContactDrawer = () => {
               </ListItemButton>
             </ListItem>
           ))}
+          <ListItem ref={inViewRef} sx={{ height: 1, '&:hover': { background: 'none' }, cursor: 'auto' }} />
         </Stack>
       </Stack>
     </BaseDrawer>

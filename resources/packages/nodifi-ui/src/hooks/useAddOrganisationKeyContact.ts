@@ -17,6 +17,7 @@ export const useAddOrganisationKeyContact = () => {
       clientApi.post(`organisations/${organisation}/home/add-key-contact`, data),
     onSuccess: (_, { organisation }) => {
       queryClient.invalidateQueries({ queryKey: ['organisations', organisation, 'home'] });
+      queryClient.invalidateQueries({ queryKey: ['applicable-key-contacts-infinite', organisation] });
     },
   });
 };
