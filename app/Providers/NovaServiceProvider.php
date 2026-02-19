@@ -193,6 +193,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
             MenuItem::resource(Rates\AnzOtherWheelsBaseRate::class)->name('ANZ Other Wheels'),
             MenuItem::resource(Rates\AutopayBaseRate::class)->name('Autopay'),
             MenuItem::resource(Rates\AzoraBaseRate::class)->name('Azora'),
+            MenuItem::resource(Rates\AzoraConsumerBaseRate::class)->name('Azora Consumer'),
             MenuItem::resource(Rates\BrandedCommercialBaseRate::class)->name('Branded Commercial'),
             MenuItem::resource(Rates\BrandedConsumerBaseRate::class)->name('Branded Consumer'),
             MenuItem::resource(Rates\CapitalBaseRate::class)->name('Capital'),
