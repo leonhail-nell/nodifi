@@ -31,7 +31,7 @@ export const useApplicationTabs = (): DetailsTab[] => {
   const isNewCRM = currentUser?.user?.defaultGroup?.crm === EnumsCrm.NewCRM;
 
   const summaryTab = useMemo(() => {
-    if (!isNewCRM || isCommercial) {
+    if (!isNewCRM) {
       return [];
     }
 
@@ -52,7 +52,7 @@ export const useApplicationTabs = (): DetailsTab[] => {
         icon: SummarizeOutlined,
       },
     ];
-  }, [isNewCRM, isCommercial, applicationData?.status]);
+  }, [isNewCRM, applicationData?.status]);
 
   const filterCrmTabs = useCallback(
     (tabs: DetailsTab[]) => {
@@ -92,6 +92,7 @@ export const useApplicationTabs = (): DetailsTab[] => {
 
   if (isCommercial) {
     return [
+      ...summaryTab,
       ...(isSuccessPrimaryScenario ? PrimaryScenarioDetailsTabs : []),
       ...filterCrmTabs(CommercialTabs),
       ...(includeSubmissions ? ApiSubmissionsTabs : []),

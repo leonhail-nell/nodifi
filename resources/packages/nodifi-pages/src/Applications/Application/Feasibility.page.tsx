@@ -1,11 +1,11 @@
 import Add from '@mui/icons-material/Add';
-import { Button, Stack } from '@mui/material';
-import { FeasibilityTable, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
+import { Button } from '@mui/material';
+import { FeasibilityTable, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
 import { Link } from 'react-router';
 
 const Feasibility = () => {
   return (
-    <Stack>
+    <PageContainer disableGutters={false}>
       <PageHeader>
         <PageTitle
           variant={'flexible'}
@@ -22,7 +22,7 @@ const Feasibility = () => {
       <PageContent>
         <FeasibilityTable />
       </PageContent>
-    </Stack>
+    </PageContainer>
   );
 };
 
