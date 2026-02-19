@@ -1,8 +1,9 @@
-import { createSerializer, parseAsArrayOf, parseAsIsoDate, parseAsNativeArrayOf, parseAsString } from 'nuqs';
+import { createSerializer, parseAsArrayOf, parseAsNativeArrayOf, parseAsString } from 'nuqs';
 import {
   type FilterOption,
   parseAsEnumOption,
   parseAsFilterOption,
+  parseAsLocalDate,
   parseAsOptionId,
   parseAsSortField,
   parseAsSortOrder,
@@ -17,8 +18,8 @@ export const dealsQueryState = {
   product: parseAsArrayOf(parseAsEnumOption),
   lenders: parseAsArrayOf(parseAsFilterOption),
   statuses: parseAsArrayOf(parseAsEnumOption),
-  dateFrom: parseAsIsoDate,
-  dateTo: parseAsIsoDate,
+  dateFrom: parseAsLocalDate,
+  dateTo: parseAsLocalDate,
   sort: parseAsString,
   order: parseAsSortOrderLiteral,
 };
@@ -55,8 +56,8 @@ export const dealsFilterSerializer = createSerializer(
     product: parseAsNativeArrayOf(parseAsOptionId),
     lenders: parseAsNativeArrayOf(parseAsOptionId),
     statuses: parseAsNativeArrayOf(parseAsOptionId),
-    dateFrom: parseAsIsoDate,
-    dateTo: parseAsIsoDate,
+    dateFrom: parseAsLocalDate,
+    dateTo: parseAsLocalDate,
     sort: parseAsSortField(sortFieldMap),
     order: parseAsSortOrder,
   },

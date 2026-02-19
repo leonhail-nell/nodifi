@@ -1,3 +1,4 @@
+import { fromIsoDate, toIsoDate } from '@nodifi/utils';
 import { createParser } from 'nuqs';
 
 export type FilterOption = { id: string; label: string };
@@ -78,4 +79,9 @@ export const parseAsSortOrder = createParser({
     return null;
   },
   serialize: (value: string) => (value === 'asc' ? '1' : '0'),
+});
+
+export const parseAsLocalDate = createParser<Date>({
+  parse: (value: string) => fromIsoDate(value),
+  serialize: (value: Date) => toIsoDate(value) ?? value.toISOString().slice(0, 10),
 });

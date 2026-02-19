@@ -1,7 +1,8 @@
-import { createSerializer, parseAsBoolean, parseAsIsoDate, parseAsString } from 'nuqs';
+import { createSerializer, parseAsBoolean, parseAsString } from 'nuqs';
 import {
   type FilterOption,
   parseAsBooleanInteger,
+  parseAsLocalDate,
   parseAsSortField,
   parseAsSortOrder,
   parseAsSortOrderLiteral,
@@ -11,8 +12,8 @@ export type IndividualsFilterOption = FilterOption;
 
 export const individualsQueryState = {
   filter: parseAsString,
-  createdFrom: parseAsIsoDate,
-  createdTo: parseAsIsoDate,
+  createdFrom: parseAsLocalDate,
+  createdTo: parseAsLocalDate,
   showArchived: parseAsBoolean,
   sort: parseAsString,
   order: parseAsSortOrderLiteral,
@@ -48,8 +49,8 @@ const sortFieldMap: Record<string, string> = {
  */
 export const individualsFilterSerializer = createSerializer({
   filter: parseAsString,
-  createdFrom: parseAsIsoDate,
-  createdTo: parseAsIsoDate,
+  createdFrom: parseAsLocalDate,
+  createdTo: parseAsLocalDate,
   showArchived: parseAsBooleanInteger,
   sort: parseAsSortField(sortFieldMap),
   order: parseAsSortOrder,

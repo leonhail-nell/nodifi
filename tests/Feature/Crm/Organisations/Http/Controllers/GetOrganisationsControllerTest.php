@@ -201,6 +201,44 @@ it('filters organisations by date range', function () {
         );
 });
 
+it('includes organisations created later in the day when filtering by createdTo', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'legal_name' => 'Morning Org',
+            'created_at' => '2021-06-15 08:00:00',
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'legal_name' => 'Evening Org',
+            'created_at' => '2021-06-15 18:45:00',
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'legal_name' => 'Next Day Org',
+            'created_at' => '2021-06-16 09:00:00',
+        ]);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', ['createdTo' => '2021-06-15']))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(2)
+            ->data->{0}->name->toBe('Evening Org')
+            ->data->{1}->name->toBe('Morning Org')
+        );
+});
+
 it('filters organisations by entity type', function () {
     $user = User::factory()
         ->active()

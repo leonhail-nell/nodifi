@@ -34,7 +34,7 @@ class GetOrganisationsController
                 )
                 ->when(
                     $request->date('createdTo'),
-                    fn ($query) => $query->where('created_at', '<=', $request->date('createdTo'))
+                    fn ($query) => $query->where('created_at', '<=', $request->date('createdTo')?->endOfDay())
                 )
                 ->when(
                     $request->array('entityType'),

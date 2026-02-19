@@ -91,7 +91,7 @@ final readonly class GetIndividualsController
                 )
                 ->when(
                     $request->date('createdTo'),
-                    fn (Builder $query) => $query->where('created_at', '<=', $request->date('createdTo'))
+                    fn (Builder $query) => $query->where('created_at', '<=', $request->date('createdTo')?->endOfDay())
                 )
                 ->when(
                     $request->filled('filter'),
