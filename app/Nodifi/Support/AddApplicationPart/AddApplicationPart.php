@@ -29,6 +29,8 @@ class AddApplicationPart
 
     protected ?int $priority = null;
 
+    protected bool $skipEnsureParentIsInPartTree = false;
+
     public function __construct(
         protected Application $application,
     ) {
@@ -91,23 +93,29 @@ class AddApplicationPart
         return $this;
     }
 
-    protected function handleSave(): Part
+    /**
+     * Skips the check that prevents parts being added between different
+     * application entity structures. This should only be used when
+     * creating parts that are not yet attached to a loan, usually
+     * because a tree structure is being created bottom-to-top.
+     */
+    public function skipEnsureParentIsInPartTree(): self
     {
-        return tap($this->createPart()
-            ->kind()->associate($this->kind)
-            ->parent()->associate($this->parent)
-            ->child()->associate($this->child))
-            ->save();
+        $this->skipEnsureParentIsInPartTree = true;
+
+        return $this;
     }
 
-    protected function createPart(): Part
+    protected function handleSave(): Part
     {
-        return tap(
-            Part::create([
-                'priority' => $this->priority,
-            ]),
-            fn (Part $part) => $this->application->parts()->save($part)
-        );
+        return tap(Part::make([
+            'priority' => $this->priority,
+        ])
+            ->kind()->associate($this->kind)
+            ->parent()->associate($this->parent)
+            ->child()->associate($this->child)
+            ->application()->associate($this->application))
+            ->save();
     }
 
     private function ensureNotCyclicDependency(): self
@@ -122,6 +130,10 @@ class AddApplicationPart
 
     private function ensureParentIsInPartTree(): self
     {
+        if ($this->skipEnsureParentIsInPartTree) {
+            return $this;
+        }
+
         $loan = $this->findTreeRoot($this->parent);
 
         if (is_null($loan) || $loan->isNot($this->application->loan)) {

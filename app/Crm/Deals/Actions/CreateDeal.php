@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Crm\Deals\Actions;
 
 use App\Actions\Applications\CreateApplication;
+use App\Crm\Actions\SaveBusinessFromOrganisation;
+use App\Crm\Actions\SavePersonFromIndividual;
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\ProductType;
 use App\Enums\Leads\Purpose;
@@ -12,12 +14,16 @@ use App\Enums\Leads\Source;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
+use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\Nodifi\Support\PartTree\Enums\CyclicDependencyStrategy;
+use App\Nodifi\Support\PartTree\PartGroup;
+use App\Nodifi\Support\PartTree\PartTree;
 use App\User;
 use Illuminate\Support\Str;
 use Mews\Purifier\Facades\Purifier;
@@ -26,6 +32,8 @@ final readonly class CreateDeal
 {
     public function __construct(
         private CreateApplication $createApplication,
+        private SaveBusinessFromOrganisation $saveBusiness,
+        private SavePersonFromIndividual $savePerson,
     ) {}
 
     public function __invoke(
@@ -72,7 +80,7 @@ final readonly class CreateDeal
             notes: $leadNotes,
         );
 
-        return $application->refresh();
+        return $application;
     }
 
     private function associateCrmEntity(
@@ -90,29 +98,45 @@ final readonly class CreateDeal
 
     private function linkIndividualApplicant(
         Application $application,
-        Individual $applicant,
+        Individual $individual,
     ): void {
-        $application->primaryApplicant()
-            ?->update($this->personDataFromIndividual($applicant));
+        $applicant = $application->primaryApplicant();
+
+        if (filled($applicant)) {
+            $this->savePerson->__invoke(
+                individual: $individual,
+                application: $application,
+                person: $applicant,
+            );
+        }
     }
 
     private function linkBusinessApplicant(
         Application $application,
-        Organisation $applicant,
+        Organisation $organisation,
     ): void {
-        $business = $application->businesses()->first();
-        $business?->update($this->businessDataFromOrganisation($applicant));
+        $applicant = $application->primaryBusiness();
+
+        if (filled($applicant)) {
+            $this->saveBusiness->__invoke(
+                organisation: $organisation,
+                application: $application,
+                business: $applicant,
+            );
+        }
+
+        $this->hydrateBusinessStructure($application);
     }
 
     private function linkCommercialApplicant(
         Application $application,
-        Individual|Organisation $applicant,
+        Individual|Organisation $entity,
     ): void {
-        if ($applicant instanceof Organisation) {
-            $business = Business::create(array_merge(
-                ['kind_id' => Kinds\Business::company()],
-                $this->businessDataFromOrganisation($applicant),
-            ));
+        if ($entity instanceof Organisation) {
+            $business = $this->saveBusiness->__invoke(
+                organisation: $entity,
+                application: $application,
+            );
 
             AddApplicationPart::make($application)
                 ->add($business)
@@ -120,51 +144,21 @@ final readonly class CreateDeal
                 ->asPrimaryApplicant()
                 ->save();
 
+            $this->hydrateBusinessStructure($application);
+
             return;
         }
 
-        $person = Person::create(array_merge(
-            ['kind_id' => Kinds\Person::individual()],
-            $this->personDataFromIndividual($applicant),
-        ));
+        $person = $this->savePerson->__invoke(
+            individual: $entity,
+            application: $application,
+        );
 
         AddApplicationPart::make($application)
             ->add($person)
             ->toLoan()
             ->asPrimaryApplicant()
             ->save();
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function personDataFromIndividual(Individual $individual): array
-    {
-        return [
-            'individual_id' => $individual->id,
-            'first_name' => $individual->first_name,
-            'middle_name' => $individual->middle_name,
-            'last_name' => $individual->last_name,
-            'email' => $individual->email,
-            'mobile_phone' => $individual->phone?->value(),
-            'date_of_birth' => $individual->date_of_birth,
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function businessDataFromOrganisation(Organisation $organisation): array
-    {
-        return [
-            'organisation_id' => $organisation->id,
-            'kind_id' => $organisation->kind_id,
-            'business_legal_name' => $organisation->legal_name,
-            'registered_business_name' => $organisation->business_name,
-            'abn_number' => $organisation->abn,
-            'acn_number' => $organisation->acn,
-            'trust_type' => $organisation->trust_type,
-        ];
     }
 
     private function createOrUpdateLead(
@@ -212,5 +206,84 @@ final readonly class CreateDeal
         $application
             ->leads()
             ->updateOrCreate([], $leadData);
+    }
+
+    private function hydrateBusinessStructure(Application $application): void
+    {
+        $applicationEntity = $application->primaryBusiness();
+
+        $crmEntity = $applicationEntity?->organisation;
+
+        if (is_null($crmEntity)) {
+            return;
+        }
+
+        $crmTree = PartTree::make($crmEntity)
+            ->withCyclicDependencyStrategy(CyclicDependencyStrategy::Stop)
+            ->withTraversalOfParts(PartGroup::entityStructure());
+
+        /** @var \Illuminate\Support\Collection<array-key, \App\Models\Application\Business|\App\Models\Application\Person> */
+        $entities = collect();
+
+        $crmTree->mapAndReduce(
+            mapFn: function (Part $part) use ($application, $crmEntity, $applicationEntity, &$entities) {
+                $child = $part->child;
+
+                // The cyclic dependency strategy includes the root node when
+                // we circle back to it. So, if we encounter it, we should
+                // simply omit it.
+                if ($child?->id === $crmEntity->id) {
+                    return null;
+                }
+
+                $existing = $entities
+                    ->first(fn ($entity) => ($entity->getAttribute('individual_id') ?: $entity->getAttribute('organisation_id')) === $child?->id);
+
+                $created = match (true) {
+                    // We only want to create each entity once, even if
+                    // they appear in the tree multiple times.
+                    filled($existing) => $existing,
+                    $child instanceof Individual => $this->savePerson->__invoke(
+                        individual: $child,
+                        application: $application,
+                    ),
+                    $child instanceof Organisation => $this->saveBusiness->__invoke(
+                        organisation: $child,
+                        application: $application,
+                    ),
+                    default => null,
+                };
+
+                $entities = $entities
+                    ->concat([$created])
+                    ->unique->id
+                    ->filter()
+                    ->values();
+
+                if ($part->parent_partable_id === $crmEntity->id) {
+                    AddApplicationPart::make($application)
+                        ->add($created)
+                        ->to($applicationEntity)
+                        ->as(Kinds\Part::from($part->kind_id ?: ''))
+                        ->withPriority($part->priority)
+                        ->save();
+                }
+
+                return $created;
+            },
+            reduceFn: function (Person|Business|null $parent, Person|Business|null $child, Part $part) use ($application) {
+                if (filled($parent) && filled($child)) {
+                    AddApplicationPart::make($application)
+                        ->add($child)
+                        ->to($parent)
+                        ->as(Kinds\Part::from($part->kind_id ?: ''))
+                        ->withPriority($part->priority)
+                        ->skipEnsureParentIsInPartTree()
+                        ->save();
+                }
+
+                return $parent;
+            },
+        );
     }
 }

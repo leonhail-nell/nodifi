@@ -12,6 +12,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\Nodifi\Support\PartTree\PartTree;
 use App\User;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TenantedTestCase;
@@ -366,6 +367,83 @@ describe(CreateDealController::class, function () {
             ->introducer_business_abn->toBe($introducerGroup->abn)
             ->introducer_first_name->toBe($introducerUser->first_name)
             ->introducer_last_name->toBe($introducerUser->last_name);
+    });
+
+    it('hydrates entity structure when creating a business application from an organisation', function () {
+        $wineBrothers = Organisation::factory()
+            ->wineBrothers($this->brokerGroup)
+            ->create();
+
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Business->value,
+            'productType' => ProductType::ChattelMortgageSSA->value,
+            'organisationApplicantId' => $wineBrothers->id,
+        ])
+            ->assertCreated();
+
+        expect(Application::query()->count())->toBe(1);
+
+        $application = Application::first();
+        $business = $application->primaryBusiness();
+
+        expect($business)
+            ->not->toBeNull()
+            ->organisation_id->toBe($wineBrothers->id);
+
+        $partTree = PartTree::make($application);
+
+        $people = $partTree->people();
+        $businesses = $partTree->businesses();
+
+        expect($people->count())->toBe(4);
+        expect($businesses->count())->toBe(4);
+
+        expect($people->pluck('first_name')->toArray())
+            ->toContain('Judy')
+            ->toContain('George')
+            ->toContain('Sally')
+            ->toContain('Jason');
+
+        expect($businesses->pluck('business_legal_name')->toArray())
+            ->toContain('Wine Brothers Pty Ltd')
+            ->toContain('Wine Brothers Trust Pty Ltd')
+            ->toContain('Grapes Co. Pty Ltd')
+            ->toContain('Grapes Pty Ltd');
+    });
+
+    it('does not create multiple instances of the same entity when hydrating the role tree', function () {
+        $wineBrothers = Organisation::factory()
+            ->wineBrothers($this->brokerGroup)
+            ->create();
+
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Business->value,
+            'productType' => ProductType::ChattelMortgageSSA->value,
+            'organisationApplicantId' => Organisation::firstWhere('business_name', 'Wine Brothers Trust')->id,
+        ])
+            ->assertCreated();
+
+        $application = Application::first();
+        $partTree = PartTree::make($application);
+        $people = $partTree->people();
+        $businesses = $partTree->businesses();
+
+        expect($people->count())->toBe(4);
+        expect($businesses->count())->toBe(4);
+
+        expect($people->pluck('first_name')->toArray())
+            ->toContain('Judy')
+            ->toContain('George')
+            ->toContain('Sally')
+            ->toContain('Jason');
+
+        expect($businesses->pluck('business_legal_name')->toArray())
+            ->toContain('Wine Brothers Pty Ltd')
+            ->toContain('Wine Brothers Trust Pty Ltd')
+            ->toContain('Grapes Co. Pty Ltd')
+            ->toContain('Grapes Pty Ltd');
     });
 
     it('validates assignTo is required', function () {

@@ -24,6 +24,11 @@ final class CreateDealData extends Data
 
     public static function fromApplication(Application $application): self
     {
+        $application->load([
+            'people.parentParts',
+            'businesses.parentParts',
+        ]);
+
         return new self(
             id: $application->id,
             guid: $application->guid,

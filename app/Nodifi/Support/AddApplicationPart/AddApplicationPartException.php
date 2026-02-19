@@ -17,7 +17,7 @@ class AddApplicationPartException extends Exception
     public static function parentNotInPartTree(): self
     {
         return new static(
-            "Cannot add application part as it's parent is not in the application's part tree!",
+            "Cannot add application part as its parent is not in the application's part tree!",
             static::PARENT_NOT_IN_PART_TREE
         );
     }

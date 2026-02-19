@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
+use App\Casts\Wysiwyg;
 use App\DataTransferObjects\Lender\Business as LenderBusiness;
 use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\TrustType;
@@ -147,7 +148,7 @@ class Business extends Model implements CanHaveInsights, FamResource
         'lender' => 'array',
         'anzsic_code' => AnzsicCode::class,
         'website' => 'string',
-        'notes' => 'string',
+        'notes' => Wysiwyg::class,
         'trust_type' => TrustType::class,
     ];
 

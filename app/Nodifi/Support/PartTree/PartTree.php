@@ -128,7 +128,7 @@ final readonly class PartTree
      * @template TReturnType
      *
      * @param  callable(\App\Models\Application\Part $part): TReturnType  $mapFn
-     * @param  callable(TReturnType $parent, TReturnType $child): TReturnType  $reduceFn
+     * @param  callable(TReturnType $parent, TReturnType $child, \App\Models\Application\Part $part): TReturnType  $reduceFn
      * @return \Illuminate\Support\Collection<array-key, TReturnType>
      */
     public function mapAndReduce(callable $mapFn, callable $reduceFn): Collection
@@ -277,7 +277,7 @@ final readonly class PartTree
      * @template TReturnType
      *
      * @param  callable(\App\Models\Application\Part $part): TReturnType  $mapFn
-     * @param  callable(TReturnType $parent, TReturnType $child): TReturnType  $reduceFn
+     * @param  callable(TReturnType $parent, TReturnType $child, \App\Models\Application\Part $part): TReturnType  $reduceFn
      * @return TReturnType
      */
     private function traverse(
@@ -325,7 +325,8 @@ final readonly class PartTree
             ->reduce(
                 fn ($acc, $child) => $reduceFn(
                     $acc,
-                    $this->traverse($child, $mapFn, $reduceFn, $visited, $depth + 1)
+                    $this->traverse($child, $mapFn, $reduceFn, $visited, $depth + 1),
+                    $child,
                 ),
                 $traveller
             ) ?: $traveller;
