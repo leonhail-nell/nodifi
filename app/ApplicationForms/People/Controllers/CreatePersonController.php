@@ -27,7 +27,8 @@ final readonly class CreatePersonController
         AssociatePersonWithIndividual $associatePersonWithIndividual,
         ReattachPersonToLoan $attachPerson,
     ) {
-        $brokerGroup = $request->authenticatedUser()->defaultGroupOrFail();
+        $activeUser = $request->authenticatedUser();
+        $brokerGroup = $activeUser->defaultGroupOrFail();
 
         throw_if(
             $application->loanOrFail()->childParts->filter->isPeople()->count() > 1,
@@ -44,7 +45,8 @@ final readonly class CreatePersonController
         );
 
         throw_if(
-            $brokerGroup->can_access_new_crm
+            $activeUser->isNodifiUser()
+                && $brokerGroup->can_access_new_crm
                 && $request->boolean('selectExisting') === false
                 && $request->boolean('duplicateChecked') === false
                 && $checkForDuplicates->__invoke(
@@ -67,7 +69,7 @@ final readonly class CreatePersonController
                 : null,
         );
 
-        if ($brokerGroup->can_access_new_crm && $request->isNotFilled('existingContact')) {
+        if ($activeUser->isNodifiUser() && $brokerGroup->can_access_new_crm && $request->isNotFilled('existingContact')) {
             $associatePersonWithIndividual->__invoke(
                 owner: $request->authenticatedUser(),
                 ownerGroup: $brokerGroup,

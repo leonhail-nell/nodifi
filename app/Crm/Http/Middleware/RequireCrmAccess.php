@@ -19,7 +19,7 @@ class RequireCrmAccess
         $user = $request->authenticatedUser();
 
         throw_unless(
-            condition: $user->defaultGroup?->can_access_new_crm ?: false,
+            condition: $user->isNodifiUser() && ($user->defaultGroup?->can_access_new_crm ?: false),
             exception: new AuthorizationException('You do not have access to the NewCRM.'),
         );
 

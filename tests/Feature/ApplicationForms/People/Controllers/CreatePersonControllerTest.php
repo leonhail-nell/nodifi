@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\ApplicationForms\Data\Responses\PersonData;
+use App\Enums\Crm;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
@@ -704,5 +705,119 @@ describe('NewCRM specific functionality', function () {
             ->and($this->application->people->first())
             ->id->toBe($person->id)
             ->individual_id->toBeNull();
+    });
+});
+
+describe('customer portal user access', function () {
+    beforeEach(function () {
+        $this->actor = tap(User::factory()->active()->customer()->create(), function (User $user) {
+            $group = Group::factory()
+                ->newcrm()
+                ->create();
+
+            $user->defaultGroup()->associate($group);
+            $user->groups()->attach($group);
+        });
+
+        Passport::actingAs($this->actor);
+
+        $this->application = Application::factory()
+            ->withLoan()
+            ->hasAttached($this->actor)
+            ->create();
+    });
+
+    it('can create a person without NewCRM access', function () {
+        $this->actor->defaultGroup->forceFill([
+            'crm' => Crm::MyCRM,
+        ])->save();
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'personalDetails' => [
+                    'firstName' => 'Portal',
+                    'lastName' => 'User',
+                    'phone' => '0411111111',
+                    'email' => 'portal@example.com',
+                ],
+            ]
+        )
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response)
+                    ->toHaveDataStructure(PersonData::class)
+                    ->and($response->json())
+                    ->name->toBe('Portal User')
+                    ->phone->toBe('0411111111')
+                    ->email->toBe('portal@example.com');
+            });
+    });
+
+    it('does not create an individual when creating a person even with NewCRM access', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'personalDetails' => [
+                    'firstName' => 'Portal',
+                    'lastName' => 'User',
+                    'phone' => '0411111111',
+                    'email' => 'portal@example.com',
+                ],
+            ]
+        )
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response)
+                    ->toHaveDataStructure(PersonData::class)
+                    ->and($response->json())
+                    ->name->toBe('Portal User')
+                    ->phone->toBe('0411111111')
+                    ->email->toBe('portal@example.com');
+            });
+
+        expect($this->actor->defaultGroup->individuals()->count())
+            ->toBe(0)
+            ->and($this->application->people->first())
+            ->individual_id->toBeNull();
+    });
+
+    it('skips duplicate checking for newcrm groups if for a customer user', function () {
+        Individual::factory()
+            ->ownedByBrokerGroup($this->actor->defaultGroup)
+            ->create([
+                'first_name' => 'Duplicate',
+                'last_name' => 'Person',
+            ]);
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+                'personalDetails' => [
+                    'firstName' => 'Duplicate',
+                    'lastName' => 'Person',
+                ],
+            ]
+        )
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response)
+                    ->toHaveDataStructure(PersonData::class)
+                    ->and($response->json())
+                    ->name->toBe('Duplicate Person');
+            });
+
+        expect($this->application->people)
+            ->toHaveCount(1)
+            ->first()->individual_id->toBeNull();
     });
 });
