@@ -84,6 +84,8 @@ describe('Create individual applicant engagement', function () {
     });
 
     it('dispatches correct request for an individual application', function () {
+        config(['services.mycrm.sync_enabled' => true]);
+
         Queue::fake([
             SyncApplicationToNodifiCrm::class,
             SyncTRODataToNodifiCrm::class,

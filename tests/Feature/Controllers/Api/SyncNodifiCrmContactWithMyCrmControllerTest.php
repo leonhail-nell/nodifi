@@ -2,15 +2,16 @@
 
 declare(strict_types=1);
 
+use App\Enums\Crm;
 use App\Enums\RequestHeader;
-use App\Events\NodifiCrm\ContactCreated;
-use App\Events\NodifiCrm\ContactUpdated;
 use App\Http\Controllers\Api\Application\SyncNodifiCrmContactWithMyCrmController;
 use App\Http\Responses\BadRequestResponse;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
 use App\MyCRM\Enums\ContactType;
 use App\MyCRM\Enums\EntityType;
+use App\MyCRM\Enums\Gender;
 use App\MyCRM\Requests\Contacts\CreateEntityContactRequest;
 use App\MyCRM\Requests\Contacts\CreatePersonContactRequest;
 use App\MyCRM\Requests\Contacts\UpdateEntityContactRequest;
@@ -18,7 +19,6 @@ use App\MyCRM\Requests\Contacts\UpdatePersonContactRequest;
 use App\MyCRM\Requests\Contacts\UpdatePersonSegmentationRequest;
 use App\Salesforce\Enums\SalesforceObject;
 use App\User;
-use Illuminate\Support\Facades\Event;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
 use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
@@ -29,7 +29,6 @@ use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
 
-use function Pest\Laravel\assertDatabaseMissing;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class)->group(
@@ -39,6 +38,10 @@ uses(TenantedTestCase::class)->group(
 );
 
 describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
+    beforeEach(function () {
+        config(['services.mycrm.sync_enabled' => true]);
+    });
+
     it('authorises the contact sync endpoint', function () {
         postJson(route('api.v2.salesforce.contacts.store'), [])->assertUnauthorized();
     });
@@ -257,7 +260,6 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                         'MiddleName' => 'Test',
                         'LastName' => 'Broker',
                         'Birthdate' => '1990-01-02',
-                        'Title' => 'Principal',
                         'HasOptedOutOfEmail' => false,
                         'CampaignMembers' => [
                             'totalSize' => 1,
@@ -271,6 +273,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                         ],
                         'Owner' => [
                             'NodifiUserId__c' => 1033915807815364608,
+                            'BrokerGroupId__c' => 1033915807815364600,
                         ],
                     ],
                 ],
@@ -288,7 +291,10 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
 
         Passport::actingAs(test()->resolveActor('user'));
 
-        User::factory()->active()->create([
+        User::factory()->withDefaultGroup([
+            'id' => 1033915807815364600,
+            'crm' => Crm::NodifiCRM,
+        ])->active()->create([
             'id' => 1033915807815364608,
             'mycrm_id' => 12093487,
         ]);
@@ -317,7 +323,6 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                     ->where('middleName', 'Test')
                     ->where('lastName', 'Broker')
                     ->where('dateOfBirth', '1990-01-02')
-                    ->where('title', 'Principal')
                     ->where('addresses', [])
                     ->has('consentOptions', fn (AssertableJson $json) => $json
                         ->where('consentMarketing', true)
@@ -392,9 +397,9 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                 'records' => [
                     [
                         'MyCRM_ID__c' => '102938475',
-                        'Owner' => [
-                            'NodifiUserId__c' => 1033915807815364608,
-                        ],
+                    ],
+                    'Owner' => [
+                        'NodifiUserId__c' => 1033915807815364608,
                     ],
                 ],
             ]),
@@ -446,7 +451,6 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                         'MiddleName' => 'Test',
                         'LastName' => 'Broker',
                         'Birthdate' => '1990-01-02',
-                        'Title' => 'Principal',
                         'HasOptedOutOfEmail' => false,
                         'CampaignMembers' => [
                             'totalSize' => 0,
@@ -454,6 +458,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                         ],
                         'Owner' => [
                             'NodifiUserId__c' => 1033915807815364608,
+                            'BrokerGroupId__c' => 1033915807815364600,
                         ],
                     ],
                 ],
@@ -470,7 +475,10 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
 
         Passport::actingAs(test()->resolveActor('user'));
 
-        User::factory()->active()->create([
+        User::factory()->withDefaultGroup([
+            'id' => 1033915807815364600,
+            'crm' => Crm::NodifiCRM,
+        ])->active()->create([
             'id' => 1033915807815364608,
             'mycrm_id' => 12093487,
         ]);
@@ -516,7 +524,6 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                         'MiddleName' => 'Test',
                         'LastName' => 'Broker',
                         'Birthdate' => '1990-01-02',
-                        'Title' => 'Principal',
                         'HasOptedOutOfEmail' => true,
                         'CampaignMembers' => [
                             'totalSize' => 1,
@@ -530,6 +537,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                         ],
                         'Owner' => [
                             'NodifiUserId__c' => 1033915807815364608,
+                            'BrokerGroupId__c' => 1033915807815364600,
                         ],
                     ],
                 ],
@@ -543,10 +551,21 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
 
         Passport::actingAs(test()->resolveActor('user'));
 
-        User::factory()->active()->create([
+        $owner = User::factory()->withDefaultGroup([
+            'id' => 1033915807815364600,
+            'crm' => Crm::NodifiCRM,
+        ])->active()->create([
             'id' => 1033915807815364608,
             'mycrm_id' => 12093487,
         ]);
+
+        Individual::factory()
+            ->ownedBy($owner)
+            ->ownedByBrokerGroup($owner->defaultGroup)
+            ->create([
+                'mycrm_id' => 102938475,
+                'external_id' => '0039200000lVvn4AAC',
+            ]);
 
         postJson(route('api.v2.salesforce.contacts.store'), [
             'id' => '0039200000lVvn4AAC',
@@ -563,13 +582,12 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
 
                 AssertableJson::fromArray($request->body()->all())
                     ->where('email', 'existing.broker@nodifi.test')
-                    ->where('gender', null)
+                    ->where('gender', Gender::Unknown->value)
                     ->where('mobilePhone', '0498765432')
                     ->where('firstName', 'Existing')
                     ->where('middleName', 'Test')
                     ->where('lastName', 'Broker')
                     ->where('dateOfBirth', '1990-01-02')
-                    ->where('title', 'Principal')
                     ->has('consentOptions', fn (AssertableJson $json) => $json
                         ->where('consentMarketing', false)
                         ->where('electronicMessaging', false)
@@ -610,7 +628,6 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                         'MiddleName' => 'Test',
                         'LastName' => 'Broker',
                         'Birthdate' => '1990-01-02',
-                        'Title' => 'Principal',
                         'HasOptedOutOfEmail' => true,
                         'CampaignMembers' => [
                             'totalSize' => 0,
@@ -618,6 +635,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                         ],
                         'Owner' => [
                             'NodifiUserId__c' => 1033915807815364608,
+                            'BrokerGroupId__c' => 1033915807815364600,
                         ],
                     ],
                 ],
@@ -631,10 +649,21 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
 
         Passport::actingAs(test()->resolveActor('user'));
 
-        User::factory()->active()->create([
+        $owner = User::factory()->withDefaultGroup([
+            'id' => 1033915807815364600,
+            'crm' => Crm::NodifiCRM,
+        ])->active()->create([
             'id' => 1033915807815364608,
             'mycrm_id' => 12093487,
         ]);
+
+        Individual::factory()
+            ->ownedBy($owner)
+            ->ownedByBrokerGroup($owner->defaultGroup)
+            ->create([
+                'external_id' => '0039200000lVvn4AAC',
+                'mycrm_id' => 102938475,
+            ]);
 
         postJson(route('api.v2.salesforce.contacts.store'), [
             'id' => '0039200000lVvn4AAC',
@@ -672,6 +701,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                 'BusinessName__c' => 'Testing Widgets',
                 'Owner' => [
                     'NodifiUserId__c' => 1033915807815364608,
+                    'BrokerGroupId__c' => 1033915807815364600,
                 ],
             ]),
             GetClientCredentialsTokenRequest::class => MockResponse::make([
@@ -685,7 +715,10 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
 
         Passport::actingAs(test()->resolveActor('user'));
 
-        User::factory()->active()->create([
+        User::factory()->withDefaultGroup([
+            'id' => 1033915807815364600,
+            'crm' => Crm::NodifiCRM,
+        ])->active()->create([
             'id' => 1033915807815364608,
             'mycrm_id' => 12093487,
         ]);
@@ -711,7 +744,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                     ->where('businessNumber', null)
                     ->where('companyNumber', null)
                     ->where('industryCode', null)
-                    ->where('email', 'widget.testing@nodifi.test')
+                    ->where('email', null)
                     ->where('phoneNumber', '0498765432')
                     ->where('notes', null)
                     ->where('addresses', []);
@@ -737,6 +770,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                 'BusinessName__c' => 'Updating Widgets',
                 'Owner' => [
                     'NodifiUserId__c' => 1033915807815364608,
+                    'BrokerGroupId__c' => 1033915807815364600,
                 ],
             ]),
             GetClientCredentialsTokenRequest::class => MockResponse::make([
@@ -747,10 +781,21 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
 
         Passport::actingAs(test()->resolveActor('user'));
 
-        User::factory()->active()->create([
+        $owner = User::factory()->withDefaultGroup([
+            'id' => 1033915807815364600,
+            'crm' => Crm::NodifiCRM,
+        ])->active()->create([
             'id' => 1033915807815364608,
             'mycrm_id' => 12093487,
         ]);
+
+        Organisation::factory()
+            ->ownedBy($owner)
+            ->ownedByBrokerGroup($owner->defaultGroup)
+            ->create([
+                'mycrm_id' => 384756,
+                'external_id' => '0019200000jDcahAAC',
+            ]);
 
         postJson(route('api.v2.salesforce.contacts.store'), [
             'id' => '0019200000jDcahAAC',
@@ -769,7 +814,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                     ->where('businessNumber', null)
                     ->where('companyNumber', null)
                     ->where('industryCode', null)
-                    ->where('email', 'widget.updates@nodifi.test')
+                    ->where('email', null)
                     ->where('phoneNumber', '0498765432')
                     ->where('notes', null);
 
@@ -796,7 +841,6 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                         'MiddleName' => 'Test',
                         'LastName' => '',
                         'Birthdate' => '1990-01-02',
-                        'Title' => 'Principal',
                         'HasOptedOutOfEmail' => false,
                         'CampaignMembers' => [
                             'totalSize' => 0,
@@ -804,6 +848,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                         ],
                         'Owner' => [
                             'NodifiUserId__c' => 1033915807815364608,
+                            'BrokerGroupId__c' => 1033915807815364600,
                         ],
                     ],
                 ],
@@ -821,7 +866,10 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
 
         Passport::actingAs(test()->resolveActor('user'));
 
-        User::factory()->active()->create([
+        User::factory()->withDefaultGroup([
+            'id' => 1033915807815364600,
+            'crm' => Crm::NodifiCRM,
+        ])->active()->create([
             'id' => 1033915807815364608,
             'mycrm_id' => 12093487,
         ]);
@@ -832,263 +880,6 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
         ])->assertBadRequest()->assertJson(function (AssertableJson $json) {
             $json->where('message', 'Validation Error: LastName is required');
         });
-    });
-
-    it('dispatches ContactCreated event when creating a new person', function () {
-        $brokerGroup = Group::factory()->nodifiCrm()->create();
-
-        Event::fake([
-            ContactCreated::class,
-        ]);
-
-        Saloon::fake([
-            LoginApiUser::class => MockResponse::make([
-                'instance_url' => 'https://salesforce.test',
-                'access_token' => 'salesforce_access_token',
-            ]),
-            ExecuteQuery::class => MockResponse::make([
-                'totalSize' => 1,
-                'records' => [
-                    [
-                        'Id' => '0039200000lVvn4AAC',
-                        'MyCRMID__c' => null,
-                        'Email' => 'event.test@nodifi.test',
-                        'Phone' => '',
-                        'MobilePhone' => '0498765432',
-                        'FirstName' => 'Event',
-                        'MiddleName' => 'Test',
-                        'LastName' => 'User',
-                        'Birthdate' => '1990-01-02',
-                        'Title' => 'Principal',
-                        'HasOptedOutOfEmail' => false,
-                        'CampaignMembers' => [
-                            'totalSize' => 0,
-                            'records' => [],
-                        ],
-                        'Owner' => [
-                            'NodifiUserId__c' => 1033915807815364608,
-                            'BrokerGroupId__c' => (string) $brokerGroup->id,
-                        ],
-                    ],
-                ],
-            ]),
-            GetClientCredentialsTokenRequest::class => MockResponse::make([
-                'access_token' => 'mycrm_access_token',
-            ]),
-            CreatePersonContactRequest::class => MockResponse::make([
-                'personId' => 29384756,
-                'type' => ContactType::Person->value,
-            ]),
-            UpdatePersonSegmentationRequest::class => MockResponse::make(status: 204),
-        ]);
-
-        Passport::actingAs(test()->resolveActor('user'));
-
-        User::factory()->active()->create([
-            'id' => 1033915807815364608,
-            'mycrm_id' => 12093487,
-        ]);
-
-        postJson(route('api.v2.salesforce.contacts.store'), [
-            'id' => '0039200000lVvn4AAC',
-            'type' => SalesforceObject::Contact->value,
-        ])->assertCreated();
-
-        Event::assertDispatched(ContactCreated::class, function ($event) {
-            return $event->contact->id === '0039200000lVvn4AAC'
-                && $event->contact->firstName === 'Event'
-                && $event->contact->lastName === 'User';
-        });
-    });
-
-    it('dispatches ContactUpdated event when updating an existing person', function () {
-        $brokerGroup = Group::factory()->nodifiCrm()->create();
-
-        Event::fake([
-            ContactUpdated::class,
-        ]);
-
-        Saloon::fake([
-            LoginApiUser::class => MockResponse::make([
-                'instance_url' => 'https://salesforce.test',
-                'access_token' => 'salesforce_access_token',
-            ]),
-            ExecuteQuery::class => MockResponse::make([
-                'totalSize' => 1,
-                'records' => [
-                    [
-                        'Id' => '0039200000lVvn4AAC',
-                        'MyCRMID__c' => '102938475',
-                        'Email' => 'update.event@nodifi.test',
-                        'Phone' => '',
-                        'MobilePhone' => '0498765432',
-                        'FirstName' => 'Updated',
-                        'MiddleName' => 'Event',
-                        'LastName' => 'User',
-                        'Birthdate' => '1990-01-02',
-                        'Title' => 'Principal',
-                        'HasOptedOutOfEmail' => false,
-                        'CampaignMembers' => [
-                            'totalSize' => 0,
-                            'records' => [],
-                        ],
-                        'Owner' => [
-                            'NodifiUserId__c' => 1033915807815364608,
-                            'BrokerGroupId__c' => (string) $brokerGroup->id,
-                        ],
-                    ],
-                ],
-            ]),
-            GetClientCredentialsTokenRequest::class => MockResponse::make([
-                'access_token' => 'mycrm_access_token',
-            ]),
-            UpdatePersonContactRequest::class => MockResponse::make(status: 204),
-            UpdatePersonSegmentationRequest::class => MockResponse::make(status: 204),
-        ]);
-
-        Passport::actingAs(test()->resolveActor('user'));
-
-        User::factory()->active()->create([
-            'id' => 1033915807815364608,
-            'mycrm_id' => 12093487,
-        ]);
-
-        postJson(route('api.v2.salesforce.contacts.store'), [
-            'id' => '0039200000lVvn4AAC',
-            'type' => SalesforceObject::Contact->value,
-        ])->assertNoContent();
-
-        Event::assertDispatched(ContactUpdated::class, function ($event) {
-            return $event->contact->id === '0039200000lVvn4AAC'
-                && $event->contact->firstName === 'Updated'
-                && $event->contact->lastName === 'User';
-        });
-    });
-
-    it('does not create Individual records for NewCRM groups', function () {
-        $newCrmGroup = Group::factory()->newcrm()->create();
-
-        Saloon::fake([
-            LoginApiUser::class => MockResponse::make([
-                'instance_url' => 'https://salesforce.test',
-                'access_token' => 'salesforce_access_token',
-            ]),
-            ExecuteQuery::class => MockResponse::make([
-                'totalSize' => 1,
-                'records' => [
-                    [
-                        'Id' => '0039200000NEWCRM',
-                        'MyCRMID__c' => null,
-                        'Email' => 'newcrm@example.test',
-                        'Phone' => '',
-                        'MobilePhone' => '0412345678',
-                        'FirstName' => 'NewCRM',
-                        'MiddleName' => 'Test',
-                        'LastName' => 'User',
-                        'Birthdate' => '1990-01-02',
-                        'Title' => 'Principal',
-                        'HasOptedOutOfEmail' => false,
-                        'CampaignMembers' => [
-                            'totalSize' => 0,
-                            'records' => [],
-                        ],
-                        'Owner' => [
-                            'NodifiUserId__c' => 1033915807815364608,
-                            'BrokerGroupId__c' => (string) $newCrmGroup->id,
-                        ],
-                    ],
-                ],
-            ]),
-            GetClientCredentialsTokenRequest::class => MockResponse::make([
-                'access_token' => 'mycrm_access_token',
-            ]),
-            CreatePersonContactRequest::class => MockResponse::make([
-                'personId' => 29384756,
-                'type' => ContactType::Person->value,
-            ]),
-            UpdatePersonSegmentationRequest::class => MockResponse::make(status: 204),
-        ]);
-
-        Passport::actingAs(test()->resolveActor('user'));
-
-        User::factory()->active()->create([
-            'id' => 1033915807815364608,
-            'mycrm_id' => 12093487,
-        ]);
-
-        // MyCRM sync should succeed
-        postJson(route('api.v2.salesforce.contacts.store'), [
-            'id' => '0039200000NEWCRM',
-            'type' => SalesforceObject::Contact->value,
-        ])->assertCreated();
-
-        // But no Individual should be created
-        assertDatabaseMissing('individuals', [
-            'external_id' => '0039200000NEWCRM',
-        ]);
-    });
-
-    it('does not create Individual records for MyCRM groups', function () {
-        $myCrmGroup = Group::factory()->mycrm()->create();
-
-        Saloon::fake([
-            LoginApiUser::class => MockResponse::make([
-                'instance_url' => 'https://salesforce.test',
-                'access_token' => 'salesforce_access_token',
-            ]),
-            ExecuteQuery::class => MockResponse::make([
-                'totalSize' => 1,
-                'records' => [
-                    [
-                        'Id' => '0039200000MYCRM',
-                        'MyCRMID__c' => null,
-                        'Email' => 'mycrm@example.test',
-                        'Phone' => '',
-                        'MobilePhone' => '0412345678',
-                        'FirstName' => 'MyCRM',
-                        'MiddleName' => 'Test',
-                        'LastName' => 'User',
-                        'Birthdate' => '1990-01-02',
-                        'Title' => 'Principal',
-                        'HasOptedOutOfEmail' => false,
-                        'CampaignMembers' => [
-                            'totalSize' => 0,
-                            'records' => [],
-                        ],
-                        'Owner' => [
-                            'NodifiUserId__c' => 1033915807815364608,
-                            'BrokerGroupId__c' => (string) $myCrmGroup->id,
-                        ],
-                    ],
-                ],
-            ]),
-            GetClientCredentialsTokenRequest::class => MockResponse::make([
-                'access_token' => 'mycrm_access_token',
-            ]),
-            CreatePersonContactRequest::class => MockResponse::make([
-                'personId' => 29384756,
-                'type' => ContactType::Person->value,
-            ]),
-            UpdatePersonSegmentationRequest::class => MockResponse::make(status: 204),
-        ]);
-
-        Passport::actingAs(test()->resolveActor('user'));
-
-        User::factory()->active()->create([
-            'id' => 1033915807815364608,
-            'mycrm_id' => 12093487,
-        ]);
-
-        // MyCRM sync should succeed
-        postJson(route('api.v2.salesforce.contacts.store'), [
-            'id' => '0039200000MYCRM',
-            'type' => SalesforceObject::Contact->value,
-        ])->assertCreated();
-
-        // But no Individual should be created
-        assertDatabaseMissing('individuals', [
-            'external_id' => '0039200000MYCRM',
-        ]);
     });
 
     it('creates Individual records for NodifiCRM groups', function () {
@@ -1112,7 +903,6 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                         'MiddleName' => 'Test',
                         'LastName' => 'User',
                         'Birthdate' => '1990-01-02',
-                        'Title' => 'Principal',
                         'HasOptedOutOfEmail' => false,
                         'CampaignMembers' => [
                             'totalSize' => 0,

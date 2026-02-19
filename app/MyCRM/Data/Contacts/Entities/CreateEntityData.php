@@ -30,7 +30,7 @@ final class CreateEntityData extends Data
     public static function fromNodifiCrm(AccountData $data): static
     {
         return new self(
-            type: EntityType::fromNodifiCrm($data->entityType),
+            type: EntityType::fromLabel($data->entityType),
             businessNumber: null,
             companyNumber: null,
             name: $data->name,

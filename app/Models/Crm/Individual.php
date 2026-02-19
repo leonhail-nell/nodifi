@@ -70,6 +70,7 @@ class Individual extends Model
         'owning_broker_group_id' => 'string',
         'owning_user_id' => 'string',
         'external_id' => 'string',
+        'mycrm_id' => 'integer',
         'is_sole_trader' => 'boolean',
         'phone' => AustralianPhoneNumber::class,
         'date_of_birth' => 'date:Y-m-d',

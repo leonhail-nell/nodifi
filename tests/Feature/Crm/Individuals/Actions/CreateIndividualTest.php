@@ -6,7 +6,11 @@ use App\Crm\Individuals\Actions\CreateIndividual;
 use App\Crm\Individuals\Exceptions\UnacknowledgedDuplicateIndividualException;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
+use App\MyCRM\MyCrm;
+use App\MyCRM\Requests\Contacts\CreatePersonContactRequest;
 use App\User;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -361,4 +365,77 @@ it('creates a complete sole trader individual with all fields', function () {
 
     expect($individual->residentialAddress->suburb)->toBe('Brisbane');
     expect($individual->postalAddress->suburb)->toBe('Brisbane');
+});
+
+it('creates an individual with mycrm sync when owner has mycrm_id', function () {
+    config(['services.mycrm.sync_enabled' => true]);
+
+    $broker = User::factory()->create(['mycrm_id' => '12345']);
+
+    $brokerGroup = Group::factory()->newcrm()->create();
+
+    $mockedClient = test()->mycrmClient([
+        GetClientCredentialsTokenRequest::class => MockResponse::make([
+            'access_token' => 'test_access_token',
+        ], status: 200),
+        CreatePersonContactRequest::class => MockResponse::make([
+            'personId' => 999,
+            'firstName' => 'John',
+            'lastName' => 'Smith',
+        ], status: 201),
+    ]);
+
+    app()->instance(MyCrm::class, $mockedClient);
+
+    $individual = app(CreateIndividual::class)->__invoke(
+        ownedByUser: $broker,
+        ownedByBrokerGroup: $brokerGroup,
+        firstName: 'John',
+        lastName: 'Smith',
+        email: 'john@example.test',
+        phone: '0445786315',
+        marketingConsent: true,
+    );
+
+    // Assert the MyCRM requests were sent
+    $mockedClient->getMockClient()->assertSent(GetClientCredentialsTokenRequest::class);
+    $mockedClient->getMockClient()->assertSent(CreatePersonContactRequest::class);
+
+    expect($individual)
+        ->toBeInstanceOf(Individual::class)
+        ->mycrm_id->toBe(999)
+        ->first_name->toBe('John')
+        ->last_name->toBe('Smith')
+        ->email->toBe('john@example.test');
+});
+
+it('creates an individual without MyCRM sync when owner lacks mycrm_id', function () {
+    config(['services.mycrm.sync_enabled' => true]);
+
+    $broker = User::factory()->create(['mycrm_id' => null]);
+
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    // Mock MyCRM client to ensure no requests are sent
+    app()->instance(MyCrm::class, $mockedClient = test()->mycrmClient([]));
+
+    $individual = app(CreateIndividual::class)->__invoke(
+        ownedByUser: $broker,
+        ownedByBrokerGroup: $brokerGroup,
+        firstName: 'Jane',
+        lastName: 'Doe',
+        email: 'jane@example.test',
+    );
+
+    // Assert no MyCRM requests were sent
+    $mockedClient->getMockClient()->assertNothingSent();
+
+    expect($individual)
+        ->toBeInstanceOf(Individual::class)
+        ->mycrm_id->toBeNull()
+        ->first_name->toBe('Jane')
+        ->last_name->toBe('Doe')
+        ->email->toBe('jane@example.test');
 });

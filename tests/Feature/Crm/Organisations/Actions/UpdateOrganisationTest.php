@@ -6,8 +6,13 @@ use App\Crm\Organisations\Actions\UpdateOrganisation;
 use App\Enums\TrustType;
 use App\Models\Application\Group;
 use App\Models\Crm\Organisation;
+use App\MyCRM\MyCrm;
+use App\MyCRM\Requests\Contacts\UpdateEntityContactRequest;
 use App\Nodifi\Enum\Kinds;
+use App\User;
 use App\Values\AustralianPhoneNumber;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -366,6 +371,78 @@ describe(UpdateOrganisation::class, function () {
             expect($updated)
                 ->trust_type->toBeNull()
                 ->kind_id->toEqual(Kinds\Business::trust());
+        });
+    });
+
+    describe('MyCRM sync', function () {
+        it('updates MyCRM entity when organisation has mycrm_id and owner has mycrm_id', function () {
+            config(['services.mycrm.sync_enabled' => true]);
+
+            $mockedClient = test()->mycrmClient([
+                GetClientCredentialsTokenRequest::class => MockResponse::make([
+                    'access_token' => 'test_access_token',
+                ], status: 200),
+                UpdateEntityContactRequest::class => MockResponse::make(status: 204),
+            ]);
+
+            app()->instance(MyCrm::class, $mockedClient);
+
+            $owner = User::factory()->create(['mycrm_id' => '98765']);
+            $group = Group::factory()->create();
+            $organisation = Organisation::factory()
+                ->ownedBy($owner)
+                ->ownedByBrokerGroup($group)
+                ->create(['mycrm_id' => 12345678]);
+
+            app(UpdateOrganisation::class)->__invoke(
+                organisation: $organisation,
+                entityType: Kinds\Business::company(),
+                legalName: 'Updated Company Name',
+            );
+
+            $mockedClient->getMockClient()->assertSent(UpdateEntityContactRequest::class);
+        });
+
+        it('does not sync to MyCRM when organisation has no mycrm_id', function () {
+            // Mock MyCRM client to ensure no requests are sent
+            app()->instance(MyCrm::class, $mockedClient = test()->mycrmClient([]));
+
+            $owner = User::factory()->create(['mycrm_id' => '98765']);
+            $group = Group::factory()->create();
+            $organisation = Organisation::factory()
+                ->ownedBy($owner)
+                ->ownedByBrokerGroup($group)
+                ->create(['mycrm_id' => null]);
+
+            app(UpdateOrganisation::class)->__invoke(
+                organisation: $organisation,
+                entityType: Kinds\Business::company(),
+                legalName: 'Updated Company Name',
+            );
+
+            // Assert no MyCRM requests were sent
+            $mockedClient->getMockClient()->assertNothingSent();
+        });
+
+        it('does not sync to MyCRM when owner lacks mycrm_id', function () {
+            // Mock MyCRM client to ensure no requests are sent
+            app()->instance(MyCrm::class, $mockedClient = test()->mycrmClient([]));
+
+            $owner = User::factory()->create(['mycrm_id' => null]);
+            $group = Group::factory()->create();
+            $organisation = Organisation::factory()
+                ->ownedBy($owner)
+                ->ownedByBrokerGroup($group)
+                ->create(['mycrm_id' => 12345678]);
+
+            app(UpdateOrganisation::class)->__invoke(
+                organisation: $organisation,
+                entityType: Kinds\Business::company(),
+                legalName: 'Updated Company Name',
+            );
+
+            // Assert no MyCRM requests were sent
+            $mockedClient->getMockClient()->assertNothingSent();
         });
     });
 });

@@ -172,6 +172,11 @@ scaffold:
       value: ""
       file: .env.testing
 
+    - name: env.write
+      key: SF_MOCK_GATEWAY_ENABLED
+      value: false
+      file: .env.testing
+
     # Copy phpunit.xml.dist to phpunit.xml and update database variables
     - name: bash.run
       command: |
@@ -229,6 +234,10 @@ scaffold:
         ('1067684405925519360', NULL, 'customer.{{ .SiteName }}.test', NOW(), NOW())
         ON DUPLICATE KEY UPDATE updated_at=NOW();
         EOSQL
+
+    # Write IDE helpers
+    - name: php.composer
+      args: ["run", "helpers"]
 
     # Use Bun instead of npm (preset handles npm at priority ~15)
     - name: node.bun

@@ -6,6 +6,7 @@ namespace App\MyCRM\Jobs;
 
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
+use App\MyCRM\Concerns\InteractsWithMyCrm;
 use App\MyCRM\Data\Engagements\CreateEngagementWithEntityData;
 use App\MyCRM\Data\Engagements\CreateEngagementWithPersonData;
 use App\MyCRM\MyCrm;
@@ -19,7 +20,7 @@ use RuntimeException;
 
 final class CreateEngagementForApplication implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
+    use Dispatchable, InteractsWithMyCrm, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     public function __construct(
         private readonly Application $application,
@@ -27,6 +28,14 @@ final class CreateEngagementForApplication implements ShouldQueue
 
     public function handle(): void
     {
+        if (! $this->shouldSync()) {
+            Log::debug('MyCRM sync disabled: skipping engagement creation', [
+                'application_id' => $this->application->id,
+            ]);
+
+            return;
+        }
+
         if (! $this->application->group?->usesNodifiCrm()) {
             return;
         }

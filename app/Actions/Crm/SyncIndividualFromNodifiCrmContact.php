@@ -27,7 +27,7 @@ final readonly class SyncIndividualFromNodifiCrmContact
             return null;
         }
 
-        if (is_null($brokerGroup = Group::query()->nodifiCrm()->find($contact->brokerGroupId))) {
+        if (is_null($brokerGroup = Group::query()->with('users:id,mycrm_id')->nodifiCrm()->find($contact->brokerGroupId))) {
             return null;
         }
 

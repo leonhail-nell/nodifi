@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Actions;
 
+use App\Actions\MyCrm\SyncIndividualWithMyCrm;
 use App\Crm\Individuals\Exceptions\UnacknowledgedDuplicateIndividualException;
 use App\Data\FullAddress;
 use App\Models\Application\Address;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
+use App\MyCRM\Data\Contacts\People\CreatePersonData;
 use App\User;
 use App\Values\AustralianPhoneNumber;
 use Carbon\CarbonInterface;
@@ -17,6 +19,7 @@ final readonly class CreateIndividual
 {
     public function __construct(
         private CheckForDuplicates $checkForDuplicates,
+        private SyncIndividualWithMyCrm $syncIndividualWithMyCrm,
     ) {}
 
     public function __invoke(
@@ -52,7 +55,19 @@ final readonly class CreateIndividual
             throw new UnacknowledgedDuplicateIndividualException();
         }
 
+        $mycrmId = $this->createInMyCrm(
+            ownedByUser: $ownedByUser,
+            firstName: $firstName,
+            lastName: $lastName,
+            middleName: $middleName,
+            phone: $phone,
+            email: $email,
+            dateOfBirth: $dateOfBirth,
+            marketingConsent: $marketingConsent,
+        );
+
         $individual = Individual::create([
+            'mycrm_id' => $mycrmId,
             'owning_user_id' => $ownedByUser->id,
             'owning_broker_group_id' => $ownedByBrokerGroup->id,
             'first_name' => $firstName,
@@ -84,5 +99,41 @@ final readonly class CreateIndividual
         }
 
         return $individual;
+    }
+
+    /**
+     * Create the individual in MyCRM if the owner has a MyCRM account.
+     *
+     * @return int|null The MyCRM person ID, or null if not synced
+     */
+    private function createInMyCrm(
+        User $ownedByUser,
+        string $firstName,
+        string $lastName,
+        ?string $middleName,
+        ?string $phone,
+        ?string $email,
+        ?CarbonInterface $dateOfBirth,
+        bool $marketingConsent,
+    ): ?int {
+        if (blank($ownedByUser->mycrm_id)) {
+            return null;
+        }
+
+        return $this->syncIndividualWithMyCrm->createPerson(
+            adviserId: (int) $ownedByUser->mycrm_id,
+            data: new CreatePersonData(
+                email: $email ?? '',
+                allocatedAdviserId: (int) $ownedByUser->mycrm_id,
+                gender: null,
+                mobilePhone: $phone ?? '',
+                firstName: $firstName,
+                middleName: $middleName ?? '',
+                lastName: $lastName,
+                dateOfBirth: $dateOfBirth,
+                addresses: [],
+                consentMarketing: $marketingConsent,
+            ),
+        );
     }
 }

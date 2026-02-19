@@ -169,6 +169,8 @@ describe('Create entity applicant engagement', function () {
     });
 
     it('dispatches correct request for a commercial company application', function () {
+        config(['services.mycrm.sync_enabled' => true]);
+
         Queue::fake([
             SyncApplicationToNodifiCrm::class,
             SyncTRODataToNodifiCrm::class,
@@ -207,6 +209,8 @@ describe('Create entity applicant engagement', function () {
     });
 
     it('dispatches correct request for a commercial trust application', function () {
+        config(['services.mycrm.sync_enabled' => true]);
+
         Queue::fake([
             SyncApplicationToNodifiCrm::class,
             SyncTRODataToNodifiCrm::class,
@@ -244,6 +248,8 @@ describe('Create entity applicant engagement', function () {
     });
 
     it('dispatches correct request for a commercial partnertship application', function () {
+        config(['services.mycrm.sync_enabled' => true]);
+
         Queue::fake([
             SyncApplicationToNodifiCrm::class,
             SyncTRODataToNodifiCrm::class,

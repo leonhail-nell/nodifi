@@ -21,7 +21,31 @@ uses(
 )->group('MyCRM', 'AssetFinance-Engagement');
 
 describe('Create engagement for application', function () {
+    it('skips engagement creation when sync is disabled', function () {
+        config(['services.mycrm.sync_enabled' => false]);
+
+        Saloon::fake([]);
+
+        $application = Models\Application::factory()->owned(
+            User::factory()->create([
+                'mycrm_id' => 'partner-reference',
+            ])
+        )->withPrimaryIndividualApplicant()->create();
+
+        $application->group()->associate(
+            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+        )->save();
+
+        CreateEngagementForApplication::dispatch($application);
+
+        Saloon::assertNothingSent();
+
+        expect($application->fresh())->engagement_external_reference->toBeNull();
+    });
+
     it('handles failure creating asset finance engagement', function () {
+        config(['services.mycrm.sync_enabled' => true]);
+
         Saloon::fake([
             GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
             CreateEngagementWithPersonRequest::class => new MockResponse(status: 400),
@@ -47,6 +71,8 @@ describe('Create engagement for application', function () {
     })->throws(RuntimeException::class);
 
     it('handles empty engagement id', function () {
+        config(['services.mycrm.sync_enabled' => true]);
+
         Saloon::fake([
             GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
             CreateEngagementWithPersonRequest::class => new MockResponse([
@@ -99,6 +125,8 @@ describe('Create engagement for application', function () {
     ]);
 
     it('does not create engagement if mycrm id is not set', function () {
+        config(['services.mycrm.sync_enabled' => true]);
+
         Saloon::fake([
             GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
             CreateEngagementWithPersonRequest::class => new MockResponse([
@@ -167,6 +195,8 @@ describe('Create engagement for application', function () {
     });
 
     it('ensures mycrm id stored in engagement external reference', function () {
+        config(['services.mycrm.sync_enabled' => true]);
+
         Queue::fake([
             SyncApplicationToNodifiCrm::class,
             SyncTRODataToNodifiCrm::class,

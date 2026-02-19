@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Actions;
 
+use App\Actions\MyCrm\SyncIndividualWithMyCrm;
 use App\Crm\Actions\ConfigurePartnerPortal;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Data\FullAddress;
 use App\Models\Application\Address;
 use App\Models\Crm\Individual;
+use App\MyCRM\Data\Contacts\People\UpdatePersonData;
 use App\Nodifi\Enum\Values\Country;
+use App\User;
 use App\Values\AustralianPhoneNumber;
 use Carbon\CarbonInterface;
 
@@ -18,6 +21,7 @@ final readonly class UpdateIndividual
 {
     public function __construct(
         private ConfigurePartnerPortal $configurePartnerPortal,
+        private SyncIndividualWithMyCrm $syncIndividualWithMyCrm,
     ) {}
 
     public function __invoke(
@@ -49,8 +53,9 @@ final readonly class UpdateIndividual
         ?string $introducerBankAccountBsb = null,
         ?string $introducerBankAccountNumber = null,
         bool $marketingConsent = false,
+        ?User $ownedByUser = null,
     ): Individual {
-        $individual->update([
+        $attributes = [
             'first_name' => $firstName,
             'middle_name' => $middleName,
             'last_name' => $lastName,
@@ -77,7 +82,13 @@ final readonly class UpdateIndividual
             'introducer_bank_account_bsb' => $introducerBankAccountBsb,
             'introducer_bank_account_number' => $introducerBankAccountNumber,
             'marketing_consent' => $marketingConsent,
-        ]);
+        ];
+
+        if (! is_null($ownedByUser)) {
+            $attributes['owning_user_id'] = $ownedByUser->id;
+        }
+
+        $individual->update($attributes);
 
         if (filled($residentialAddress)) {
             $residentialAddressModel = Address::updateOrCreate(
@@ -110,7 +121,32 @@ final readonly class UpdateIndividual
 
         $this->configurePartnerPortal->__invoke($individual);
 
-        return $individual->refresh();
+        $individual->refresh();
+
+        $this->updateInMyCrm($individual);
+
+        return $individual;
+    }
+
+    private function updateInMyCrm(Individual $individual): void
+    {
+        if (blank($individual->mycrm_id) || blank($individual->owner?->mycrm_id)) {
+            return;
+        }
+
+        $this->syncIndividualWithMyCrm->updatePerson(
+            mycrmId: $individual->mycrm_id,
+            adviserId: (int) $individual->owner->mycrm_id,
+            data: new UpdatePersonData(
+                email: $individual->email ?? '',
+                mobilePhone: $individual->phone?->value() ?? '',
+                firstName: $individual->first_name,
+                middleName: $individual->middle_name ?? '',
+                lastName: $individual->last_name ?? '',
+                dateOfBirth: $individual->date_of_birth,
+                consentMarketing: $individual->marketing_consent,
+            ),
+        );
     }
 
     /**

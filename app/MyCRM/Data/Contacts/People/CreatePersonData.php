@@ -29,8 +29,8 @@ final class CreatePersonData extends Data
         public string $lastName,
         #[Context([DateTimeNormalizer::FORMAT_KEY => 'Y-m-d'])]
         public ?CarbonInterface $dateOfBirth,
-        public string $title,
         public array $addresses,
+        public string $title = '',
         #[SerializedPath('[consentOptions][consentMarketing]')]
         public bool $consentMarketing = false,
         #[SerializedPath('[consentOptions][electronicMessaging]')]

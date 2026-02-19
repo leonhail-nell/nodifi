@@ -30,6 +30,7 @@ return [
     ],
 
     'mycrm' => [
+        'sync_enabled' => env('MYCRM_SYNC_ENABLED', false),
         'base_url' => env('MYCRM_BASE_URL') ?: 'https://mycrm.test',
         'auth' => [
             'url' => env('MYCRM_AUTH_URL') ?: 'https://auth.mycrm.test',

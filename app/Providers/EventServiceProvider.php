@@ -15,7 +15,6 @@ use App\Listeners\BidSubscriber;
 use App\Listeners\CommitmentEventSubscriber;
 use App\Listeners\EventLogEventSubscriber;
 use App\Listeners\FlowEventSubscriber;
-use App\Listeners\NodifiCrmEventSubscriber;
 use App\Listeners\QuoteSettingEventSubscriber;
 use App\Listeners\StepEventSubscriber;
 use App\Listeners\UserEventSubscriber;
@@ -76,7 +75,6 @@ class EventServiceProvider extends ServiceProvider
         BidSubscriber::class,
         WebhookEventSubscriber::class,
         AFXLeadSubscriber::class,
-        NodifiCrmEventSubscriber::class,
     ];
 
     /**

@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Actions;
 
+use App\Actions\MyCrm\SyncOrganisationWithMyCrm;
 use App\Crm\Organisations\Exceptions\UnacknowledgedDuplicateOrganisationException;
 use App\Enums\TrustType;
 use App\Models\Application\Group;
 use App\Models\Crm\Organisation;
+use App\MyCRM\Data\Contacts\Entities\CreateEntityData;
+use App\MyCRM\Enums\EntityType;
 use App\Nodifi\Enum\Kinds;
 use App\User;
 use App\Values\AustralianPhoneNumber;
@@ -16,6 +19,7 @@ final readonly class CreateOrganisation
 {
     public function __construct(
         private CheckForDuplicates $checkForDuplicates,
+        private SyncOrganisationWithMyCrm $syncOrganisationWithMyCrm,
     ) {}
 
     public function __invoke(
@@ -53,7 +57,18 @@ final readonly class CreateOrganisation
             throw new UnacknowledgedDuplicateOrganisationException();
         }
 
+        $mycrmId = $this->createInMyCrm(
+            ownedByUser: $ownedByUser,
+            entityType: $entityType,
+            abn: $abn,
+            acn: $acn,
+            legalName: $legalName,
+            businessName: $businessName,
+            phone: $phone,
+        );
+
         return Organisation::create([
+            'mycrm_id' => $mycrmId,
             'owning_user_id' => $ownedByUser->id,
             'owning_broker_group_id' => $ownedByBrokerGroup->id,
             'kind_id' => $entityType,
@@ -65,5 +80,41 @@ final readonly class CreateOrganisation
             'phone' => $phone ? AustralianPhoneNumber::make($phone) : null,
             'external_id' => $externalId,
         ]);
+    }
+
+    /**
+     * Create the organisation in MyCRM if the owner has a MyCRM account.
+     *
+     * @return int|null The MyCRM entity ID, or null if not synced
+     */
+    private function createInMyCrm(
+        User $ownedByUser,
+        Kinds\Business $entityType,
+        ?string $abn,
+        ?string $acn,
+        ?string $legalName,
+        ?string $businessName,
+        ?string $phone,
+    ): ?int {
+        if (blank($ownedByUser->mycrm_id)) {
+            return null;
+        }
+
+        return $this->syncOrganisationWithMyCrm->createEntity(
+            adviserId: (int) $ownedByUser->mycrm_id,
+            data: new CreateEntityData(
+                type: EntityType::fromLabel($entityType->label),
+                businessNumber: $abn,
+                companyNumber: $acn,
+                name: $legalName ?? '',
+                companyName: $businessName,
+                industryCode: null,
+                email: null,
+                phoneNumber: $phone,
+                notes: null,
+                allocatedAdviserId: (int) $ownedByUser->mycrm_id,
+                addresses: [],
+            ),
+        );
     }
 }

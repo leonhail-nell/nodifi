@@ -5,8 +5,8 @@ declare(strict_types=1);
 use App\MyCRM\Enums\EntityType;
 
 describe(EntityType::class, function () {
-    it('maps nodifi crm values to mycrm entity type', function (?string $entityType, EntityType $expected) {
-        expect(EntityType::fromNodifiCrm($entityType))->toBe($expected);
+    it('maps label to entity type', function (?string $entityType, EntityType $expected) {
+        expect(EntityType::fromLabel($entityType))->toBe($expected);
     })->with([
         'Empty string' => ['', EntityType::Company],
         'Null' => [null, EntityType::Company],

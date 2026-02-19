@@ -6,7 +6,12 @@ use App\Crm\Individuals\Actions\AttachMarketingTags;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Models\Crm\MarketingTag;
+use App\MyCRM\MyCrm;
+use App\MyCRM\Requests\Contacts\UpdatePersonSegmentationRequest;
+use App\User;
 use Illuminate\Support\Collection;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -317,5 +322,211 @@ describe(AttachMarketingTags::class, function () {
             ->toBeInstanceOf(Collection::class)
             ->toHaveCount(2)
             ->toContainOnlyInstancesOf(MarketingTag::class);
+    });
+
+    it('syncs segmentation to MyCRM when individual has mycrm_id and owner has mycrm_id', function () {
+        config(['services.mycrm.sync_enabled' => true]);
+
+        $owner = User::factory()->create(['mycrm_id' => '12345']);
+        $group = Group::factory()->newcrm()->create();
+
+        $individual = Individual::factory()
+            ->ownedByBrokerGroup($group)
+            ->ownedBy($owner)
+            ->create([
+                'mycrm_id' => 999,
+            ]);
+
+        $mockedClient = test()->mycrmClient([
+            GetClientCredentialsTokenRequest::class => MockResponse::make([
+                'access_token' => 'test_access_token',
+            ], status: 200),
+            UpdatePersonSegmentationRequest::class => MockResponse::make([
+                'success' => true,
+            ], status: 200),
+        ]);
+
+        app()->instance(MyCrm::class, $mockedClient);
+
+        app(AttachMarketingTags::class)(
+            individual: $individual,
+            group: $group,
+            tagNames: ['VIP Customer', 'Newsletter Subscriber'],
+            replace: false
+        );
+
+        // Assert the segmentation sync was sent
+        $mockedClient->getMockClient()->assertSent(GetClientCredentialsTokenRequest::class);
+        $mockedClient->getMockClient()->assertSent(UpdatePersonSegmentationRequest::class);
+
+        expect($individual->refresh()->marketingTags)
+            ->toHaveCount(2);
+    });
+
+    it('does not sync segmentation to MyCRM when individual lacks mycrm_id', function () {
+        config(['services.mycrm.sync_enabled' => true]);
+
+        $owner = User::factory()->create(['mycrm_id' => '12345']);
+        $group = Group::factory()->newcrm()->create();
+
+        $individual = Individual::factory()
+            ->ownedByBrokerGroup($group)
+            ->ownedBy($owner)
+            ->create([
+                'mycrm_id' => null,
+            ]);
+
+        // Mock MyCRM client to ensure no requests are sent
+        app()->instance(MyCrm::class, $mockedClient = test()->mycrmClient([]));
+
+        app(AttachMarketingTags::class)(
+            individual: $individual,
+            group: $group,
+            tagNames: ['VIP Customer'],
+            replace: false
+        );
+
+        // Assert no MyCRM requests were sent
+        $mockedClient->getMockClient()->assertNothingSent();
+
+        expect($individual->refresh()->marketingTags)->toHaveCount(1);
+    });
+
+    it('does not sync segmentation to MyCRM when owner lacks mycrm_id', function () {
+        config(['services.mycrm.sync_enabled' => true]);
+
+        $owner = User::factory()->create(['mycrm_id' => null]);
+        $group = Group::factory()->newcrm()->create();
+
+        $individual = Individual::factory()
+            ->ownedByBrokerGroup($group)
+            ->ownedBy($owner)
+            ->create([
+                'mycrm_id' => 999,
+            ]);
+
+        // Action should complete without making MyCRM requests
+        app(AttachMarketingTags::class)(
+            individual: $individual,
+            group: $group,
+            tagNames: ['VIP Customer'],
+            replace: false
+        );
+
+        // Marketing tag should be attached despite not syncing to MyCRM
+        expect($individual->refresh()->marketingTags)->toHaveCount(1);
+    });
+
+    it('does not sync segmentation to MyCRM when individual has no owner', function () {
+        config(['services.mycrm.sync_enabled' => true]);
+
+        $group = Group::factory()->newcrm()->create();
+
+        $individual = Individual::factory()
+            ->ownedByBrokerGroup($group)
+            ->create([
+                'mycrm_id' => 999,
+                'owning_user_id' => null,
+            ]);
+
+        // Mock MyCRM client to ensure no requests are sent
+        app()->instance(MyCrm::class, $mockedClient = test()->mycrmClient([]));
+
+        app(AttachMarketingTags::class)(
+            individual: $individual,
+            group: $group,
+            tagNames: ['VIP Customer'],
+            replace: false
+        );
+
+        // Assert no MyCRM requests were sent
+        $mockedClient->getMockClient()->assertNothingSent();
+
+        expect($individual->refresh()->marketingTags)->toHaveCount(1);
+    });
+
+    it('does syncs segmentation to MyCRM when no tags are attached', function () {
+        config(['services.mycrm.sync_enabled' => true]);
+
+        $owner = User::factory()->create(['mycrm_id' => '12345']);
+        $group = Group::factory()->newcrm()->create();
+
+        $individual = Individual::factory()
+            ->ownedByBrokerGroup($group)
+            ->ownedBy($owner)
+            ->create([
+                'mycrm_id' => 999,
+            ]);
+
+        $mockedClient = test()->mycrmClient([
+            GetClientCredentialsTokenRequest::class => MockResponse::make([
+                'access_token' => 'test_access_token',
+            ], status: 200),
+            UpdatePersonSegmentationRequest::class => MockResponse::make([
+                'success' => true,
+            ], status: 200),
+        ]);
+
+        app()->instance(MyCrm::class, $mockedClient);
+
+        app(AttachMarketingTags::class)(
+            individual: $individual,
+            group: $group,
+            tagNames: [],
+            replace: false
+        );
+
+        // Assert no MyCRM requests were sent
+        $mockedClient->getMockClient()->assertSent(UpdatePersonSegmentationRequest::class);
+
+        expect($individual->refresh()->marketingTags)->toHaveCount(0);
+    });
+
+    it('syncs all current tags to MyCRM including previously attached tags when replace is false', function () {
+        config(['services.mycrm.sync_enabled' => true]);
+
+        $owner = User::factory()->create(['mycrm_id' => '12345']);
+        $group = Group::factory()->newcrm()->create();
+
+        $individual = Individual::factory()
+            ->ownedByBrokerGroup($group)
+            ->ownedBy($owner)
+            ->create([
+                'mycrm_id' => 999,
+            ]);
+
+        // Attach an existing tag first
+        $existingTag = MarketingTag::factory()->create([
+            'owning_broker_group_id' => $group->id,
+            'name' => 'Existing Tag',
+        ]);
+        $individual->marketingTags()->attach($existingTag->id);
+
+        $mockedClient = test()->mycrmClient([
+            GetClientCredentialsTokenRequest::class => MockResponse::make([
+                'access_token' => 'test_access_token',
+            ], status: 200),
+            UpdatePersonSegmentationRequest::class => MockResponse::make([
+                'success' => true,
+            ], status: 200),
+        ]);
+
+        app()->instance(MyCrm::class, $mockedClient);
+
+        app(AttachMarketingTags::class)(
+            individual: $individual,
+            group: $group,
+            tagNames: ['New Tag'],
+            replace: false
+        );
+
+        // Assert the segmentation sync was sent with ALL tags (existing + new)
+        $mockedClient->getMockClient()->assertSent(UpdatePersonSegmentationRequest::class);
+
+        expect($individual->refresh()->marketingTags)
+            ->toHaveCount(2)
+            ->pluck('name')->toArray()
+            ->toContain('Existing Tag')
+            ->toContain('New Tag');
     });
 });

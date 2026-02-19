@@ -75,6 +75,7 @@ class Organisation extends Model
         'kind_id' => 'string',
         'primary_business_location_id' => 'string',
         'external_id' => 'string',
+        'mycrm_id' => 'integer',
         'trust_type' => TrustType::class,
         'legal_name' => 'string',
         'business_name' => 'string',

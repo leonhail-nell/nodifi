@@ -7,6 +7,7 @@ namespace App\Actions\Group;
 use App\Data\Groups\GroupListData;
 use App\Models\Application\Group;
 use App\User;
+use Illuminate\Contracts\Database\Eloquent\Builder;
 
 class GetAccessibleGroups
 {
@@ -15,18 +16,16 @@ class GetAccessibleGroups
      */
     public function __invoke(User $user, ?int $userFilter = null, ?string $nameFilter = null)
     {
+        $forUser = filled($userFilter)
+            ? User::accessible($user)->with('roles')->firstWhere('id', $userFilter)
+            : null;
+
         $query = Group::query()
             ->accessible($user)
             ->orderByDesc('updated_at')
-            ->limit(20);
-
-        if (filled($userFilter) && $forUser = User::find($userFilter)) {
-            $query->accessible($forUser);
-        }
-
-        if (filled($nameFilter)) {
-            $query->whereNameLike($nameFilter);
-        }
+            ->limit(20)
+            ->when(! is_null($forUser), fn (Builder $query) => $query->accessible($forUser))
+            ->when(filled($nameFilter), fn (Builder $query) => $query->whereNameLike((string) $nameFilter));
 
         return GroupListData::collection($query->get());
     }

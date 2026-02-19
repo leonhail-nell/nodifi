@@ -7,8 +7,13 @@ use App\Crm\Organisations\Exceptions\UnacknowledgedDuplicateOrganisationExceptio
 use App\Enums\TrustType;
 use App\Models\Application\Group;
 use App\Models\Crm\Organisation;
+use App\MyCRM\Enums\ContactType;
+use App\MyCRM\MyCrm;
+use App\MyCRM\Requests\Contacts\CreateEntityContactRequest;
 use App\Nodifi\Enum\Kinds;
 use App\User;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -206,6 +211,68 @@ describe(CreateOrganisation::class, function () {
             expect($organisation)
                 ->trust_type->toBeNull()
                 ->kind_id->toBe(Kinds\Business::partnership()->value);
+        });
+    });
+
+    describe('MyCRM sync', function () {
+        it('creates organisation with MyCRM sync when owner has mycrm_id', function () {
+            config(['services.mycrm.sync_enabled' => true]);
+
+            $mockedClient = test()->mycrmClient([
+                GetClientCredentialsTokenRequest::class => MockResponse::make([
+                    'access_token' => 'test_access_token',
+                ], status: 200),
+                CreateEntityContactRequest::class => MockResponse::make([
+                    'entityId' => 12345678,
+                    'type' => ContactType::Entity->value,
+                ], status: 201),
+            ]);
+
+            app()->instance(MyCrm::class, $mockedClient);
+
+            $owner = User::factory()->create(['mycrm_id' => '98765']);
+            $group = Group::factory()->create();
+
+            $organisation = app(CreateOrganisation::class)->__invoke(
+                ownedByUser: $owner,
+                ownedByBrokerGroup: $group,
+                entityType: Kinds\Business::company(),
+                legalName: 'Test Company Pty Ltd',
+                abn: '12345678901',
+                acn: '123456789',
+                businessName: 'Test Company',
+                phone: '0412345678',
+            );
+
+            expect($organisation)
+                ->mycrm_id->toBe(12345678)
+                ->owning_user_id->toBe($owner->id)
+                ->legal_name->toBe('Test Company Pty Ltd');
+
+            $mockedClient->getMockClient()->assertSent(CreateEntityContactRequest::class);
+        });
+
+        it('creates organisation without MyCRM sync when owner lacks mycrm_id', function () {
+            // Mock MyCRM client to ensure no requests are sent
+            app()->instance(MyCrm::class, $mockedClient = test()->mycrmClient([]));
+
+            $owner = User::factory()->create(['mycrm_id' => null]);
+            $group = Group::factory()->create();
+
+            $organisation = app(CreateOrganisation::class)->__invoke(
+                ownedByUser: $owner,
+                ownedByBrokerGroup: $group,
+                entityType: Kinds\Business::company(),
+                legalName: 'Test Company Pty Ltd',
+            );
+
+            // Assert no MyCRM requests were sent
+            $mockedClient->getMockClient()->assertNothingSent();
+
+            expect($organisation)
+                ->mycrm_id->toBeNull()
+                ->owning_user_id->toBe($owner->id)
+                ->legal_name->toBe('Test Company Pty Ltd');
         });
     });
 });

@@ -4,17 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\Application;
 
-use App\Events\NodifiCrm\AccountCreated;
-use App\Events\NodifiCrm\AccountUpdated;
-use App\Events\NodifiCrm\ContactCreated;
-use App\Events\NodifiCrm\ContactUpdated;
+use App\Actions\Crm\SyncIndividualFromNodifiCrmContact;
+use App\Actions\Crm\SyncOrganisationFromNodifiCrmAccount;
 use App\Http\Requests\Api\SyncNodifiCrmContactWithMyCrmRequest;
 use App\Http\Responses\BadRequestResponse;
 use App\Http\Responses\NoContentResponse;
-use App\MyCRM\Data\Contacts\Entities\CreateEntityData;
-use App\MyCRM\Data\Contacts\Entities\UpdateEntityData;
-use App\MyCRM\Data\Contacts\People\CreatePersonData;
-use App\MyCRM\Data\Contacts\People\UpdatePersonData;
+use App\MyCRM\Data\Contacts\ContactCreatedData;
+use App\MyCRM\Enums\ContactType;
 use App\MyCRM\MyCrm;
 use App\MyCRM\Responses\ResourceCreatedResponse;
 use App\Salesforce\Actions\GetAccountFromSalesforceAction;
@@ -24,7 +20,6 @@ use App\Salesforce\Data\ContactData;
 use App\Salesforce\Enums\SalesforceObject;
 use App\User;
 use Illuminate\Contracts\Support\Responsable;
-use Illuminate\Support\Arr;
 use InvalidArgumentException;
 
 class SyncNodifiCrmContactWithMyCrmController
@@ -36,6 +31,8 @@ class SyncNodifiCrmContactWithMyCrmController
         protected MyCrm $mycrm,
         protected GetAccountFromSalesforceAction $getSalesforceAccount,
         protected GetContactFromSalesforceAction $getSalesforceContact,
+        protected SyncIndividualFromNodifiCrmContact $syncIndividual,
+        protected SyncOrganisationFromNodifiCrmAccount $syncOrganisation,
     ) {}
 
     /**
@@ -63,6 +60,29 @@ class SyncNodifiCrmContactWithMyCrmController
             : $this->createNewEntity($account);
     }
 
+    private function createNewEntity(AccountData $account): Responsable
+    {
+        // Sync organisation to local database (handles MyCRM sync internally)
+        $organisation = $this->syncOrganisation->__invoke($account);
+
+        if (is_null($organisation?->mycrm_id)) {
+            return new NoContentResponse();
+        }
+
+        return new ResourceCreatedResponse(new ContactCreatedData(
+            id: $organisation->mycrm_id,
+            type: ContactType::Entity
+        ));
+    }
+
+    private function updateExistingEntity(AccountData $account): Responsable
+    {
+        // Sync organisation to local database (handles MyCRM sync internally)
+        $this->syncOrganisation->__invoke($account);
+
+        return new NoContentResponse();
+    }
+
     private function syncPersonWithMyCrm(): Responsable
     {
         $contact = $this->getSalesforceContact->__invoke($this->request->input('id'));
@@ -74,34 +94,26 @@ class SyncNodifiCrmContactWithMyCrmController
             : $this->createNewPerson($contact);
     }
 
-    private function createNewEntity(AccountData $account): ResourceCreatedResponse
+    private function createNewPerson(ContactData $contact): Responsable
     {
-        $entity = $this->mycrm->onBehalfOfUser($this->adviser)->entities()->create(
-            CreateEntityData::fromNodifiCrm($account)->withAdviserId($this->adviser)
-        );
+        // Sync individual to local database (creates Individual record for NodifiCRM groups)
+        // This also handles marketing tag attachment and segmentation sync to MyCRM
+        $individual = $this->syncIndividual->__invoke($contact);
 
-        AccountCreated::dispatch($account);
+        if (is_null($individual?->mycrm_id)) {
+            return new NoContentResponse();
+        }
 
-        return new ResourceCreatedResponse($entity);
-    }
-
-    private function createNewPerson(ContactData $contact): ResourceCreatedResponse
-    {
-        $person = $this->mycrm->onBehalfOfUser($this->adviser)->people()->create(
-            CreatePersonData::fromNodifiCrm($contact)->withAdviserId($this->adviser)
-        );
-
-        $this->syncSegmentationData($person->id, $contact);
-
-        ContactCreated::dispatch($contact);
-
-        return new ResourceCreatedResponse($person);
+        return new ResourceCreatedResponse(new ContactCreatedData(
+            id: $individual->mycrm_id,
+            type: ContactType::Person
+        ));
     }
 
     private function fetchMyCrmUserId(?int $nodifiUserId): int
     {
         if (is_null($nodifiUserId)) {
-            throw new BadRequestResponse('Unable to sync entity. No owner reference.');
+            throw BadRequestResponse::inactiveOrMissingMyCrmReference();
         }
 
         if (is_null($id = User::active()->where('id', $nodifiUserId)->value('mycrm_id'))) {
@@ -111,39 +123,13 @@ class SyncNodifiCrmContactWithMyCrmController
         return (int) $id;
     }
 
-    private function syncSegmentationData(int $mycrmId, ContactData $contact): void
-    {
-        $this->mycrm->onBehalfOfUser($this->adviser)
-            ->people()
-            ->segmentation($mycrmId, Arr::pluck($contact->campaigns, 'name'));
-    }
-
-    private function updateExistingEntity(AccountData $account): Responsable
-    {
-        throw_if(blank($account->mycrmId), BadRequestResponse::inactiveOrMissingMyCrmReference());
-
-        $this->mycrm->onBehalfOfUser($this->adviser)->entities()->update(
-            $account->mycrmId,
-            UpdateEntityData::fromNodifiCrm($account)
-        );
-
-        AccountUpdated::dispatch($account);
-
-        return new NoContentResponse();
-    }
-
     private function updateExistingPerson(ContactData $contact): Responsable
     {
         throw_if(blank($contact->mycrmId), BadRequestResponse::inactiveOrMissingMyCrmReference());
 
-        $this->mycrm->onBehalfOfUser($this->adviser)->people()->update(
-            $contact->mycrmId,
-            UpdatePersonData::fromNodifiCrm($contact)
-        );
-
-        $this->syncSegmentationData($contact->mycrmId, $contact);
-
-        ContactUpdated::dispatch($contact);
+        // Sync individual to local database (updates Individual record for NodifiCRM groups)
+        // This also handles marketing tag attachment and segmentation sync to MyCRM
+        $this->syncIndividual->__invoke($contact);
 
         return new NoContentResponse();
     }
