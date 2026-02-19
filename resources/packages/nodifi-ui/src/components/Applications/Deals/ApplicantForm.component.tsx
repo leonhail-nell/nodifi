@@ -2,9 +2,16 @@ import { Stack, TextField, Typography } from '@mui/material';
 import { CrmEnumsEntityType } from '@nodifi/types';
 import { SelectIndividualField } from '@nodifi/ui/src/components/Forms/SelectIndividualField.component';
 import { SelectOrganisationField } from '@nodifi/ui/src/components/Forms/SelectOrganisationField.coponent';
+import { formatAbnAcn, formatPhoneWithPattern } from '@nodifi/utils';
 import { useEffect, useMemo } from 'react';
 import { Control, Controller, FieldErrors, UseFormRegister, UseFormSetValue, useWatch } from 'react-hook-form';
-import { useDebounce, useGetDuplicateIndividuals, useGetIndividual, useGetOrganisation } from '../../../hooks';
+import {
+  useDebounce,
+  useGetDuplicateIndividuals,
+  useGetDuplicateOrganisations,
+  useGetIndividual,
+  useGetOrganisation,
+} from '../../../hooks';
 import { CreateDealSchemaType } from '../../../schemas/CreateDeal.schema';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { DuplicateRecordsFound } from './DuplicateRecordsFound.component';
@@ -32,28 +39,58 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
   const newIndividualPhone = useWatch({ control, name: 'applicant.newIndividual.phone' });
   const newIndividualEmail = useWatch({ control, name: 'applicant.newIndividual.email' });
 
+  const newOrganisationAbn = useWatch({ control, name: 'applicant.newOrganisation.abn' });
+  const newOrganisationLegalName = useWatch({ control, name: 'applicant.newOrganisation.legalName' });
+  const newOrganisationBusinessName = useWatch({ control, name: 'applicant.newOrganisation.businessName' });
+
   const debouncedFirstName = useDebounce(newIndividualFirstName, 500);
   const debouncedLastName = useDebounce(newIndividualLastName, 500);
   const debouncedPhone = useDebounce(newIndividualPhone, 500);
   const debouncedEmail = useDebounce(newIndividualEmail, 500);
 
-  // Only query for duplicates when creating a new contact and have enough data
+  const debouncedAbn = useDebounce(newOrganisationAbn, 500);
+  const debouncedLegalName = useDebounce(newOrganisationLegalName, 500);
+  const debouncedBusinessName = useDebounce(newOrganisationBusinessName, 500);
+
+  // Only query for duplicates when creating a new contact and when we
+  // have enough data.
   const shouldCheckDuplicates = useMemo((): boolean => {
     return (
-      isCreatingNew === true && Boolean((debouncedFirstName && debouncedLastName) || debouncedPhone || debouncedEmail)
+      !!isCreatingNew &&
+      (!!((debouncedFirstName && debouncedLastName) || debouncedPhone || debouncedEmail) ||
+        !!(debouncedAbn || debouncedLegalName || debouncedBusinessName))
     );
-  }, [isCreatingNew, debouncedFirstName, debouncedLastName, debouncedPhone, debouncedEmail]);
+  }, [
+    isCreatingNew,
+    debouncedFirstName,
+    debouncedLastName,
+    debouncedPhone,
+    debouncedEmail,
+    debouncedAbn,
+    debouncedLegalName,
+    debouncedBusinessName,
+  ]);
 
-  // Query for duplicate individuals when creating a new individual
   const { data: duplicateIndividuals } = useGetDuplicateIndividuals(
     {
-      firstName: debouncedFirstName ?? undefined,
-      lastName: debouncedLastName ?? undefined,
+      firstName: debouncedFirstName,
+      lastName: debouncedLastName,
       phone: debouncedPhone ?? undefined,
       email: debouncedEmail ?? undefined,
     },
     {
       enabled: shouldCheckDuplicates && applicantType === CrmEnumsEntityType.Individual,
+      throwOnError: false,
+    }
+  );
+  const { data: duplicateOrganisations } = useGetDuplicateOrganisations(
+    {
+      abn: debouncedAbn,
+      legalName: debouncedLegalName,
+      businessName: debouncedBusinessName,
+    },
+    {
+      enabled: shouldCheckDuplicates && applicantType === CrmEnumsEntityType.Organisation,
       throwOnError: false,
     }
   );
@@ -68,8 +105,16 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
   );
 
   useEffect(() => {
-    setValue('applicant.hasDuplicates', !!(shouldCheckDuplicates && duplicateIndividuals?.length));
-  }, [shouldCheckDuplicates, duplicateIndividuals, setValue]);
+    setValue(
+      'applicant.hasDuplicates',
+      !!(shouldCheckDuplicates && (duplicateIndividuals?.length || duplicateOrganisations?.length))
+    );
+
+    setValue(
+      'applicant.hasStrictDuplicates',
+      !!(shouldCheckDuplicates && duplicateOrganisations?.filter((d) => d.isStrict).length)
+    );
+  }, [shouldCheckDuplicates, duplicateIndividuals, duplicateOrganisations, setValue]);
 
   return (
     <Stack spacing={2}>
@@ -133,7 +178,12 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
               <NewIndividualForm control={control} register={register} errors={errors} isSubmitting={isSubmitting} />
               {duplicateIndividuals && duplicateIndividuals.length > 0 && (
                 <DuplicateRecordsFound
-                  duplicates={duplicateIndividuals}
+                  duplicates={duplicateIndividuals.map((d) => ({
+                    id: d.id,
+                    name: d.name,
+                    text1: d.email ?? '',
+                    text2: formatPhoneWithPattern(d.phone ?? ''),
+                  }))}
                   type="individual"
                   control={control}
                   errors={errors}
@@ -200,13 +250,28 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
           />
 
           {isCreatingNew ? (
-            <NewOrganisationForm
-              control={control}
-              register={register}
-              setValue={setValue}
-              errors={errors}
-              isSubmitting={isSubmitting}
-            />
+            <Stack spacing={2}>
+              <NewOrganisationForm
+                control={control}
+                register={register}
+                setValue={setValue}
+                errors={errors}
+                isSubmitting={isSubmitting}
+              />
+              {duplicateOrganisations && duplicateOrganisations.length > 0 && (
+                <DuplicateRecordsFound
+                  duplicates={duplicateOrganisations.map((d) => ({
+                    id: d.id,
+                    name: d.name,
+                    text1: d.abn ? 'ABN ' + formatAbnAcn(d.abn) : '',
+                    text2: d.acn ? 'ACN ' + formatAbnAcn(d.acn) : '',
+                  }))}
+                  type="organisation"
+                  control={control}
+                  errors={errors}
+                />
+              )}
+            </Stack>
           ) : (
             applicantId && (
               <OrganisationContactDetails

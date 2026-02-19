@@ -1,3 +1,4 @@
+import { t } from '@nodifi/i18n';
 import {
   CrmEnumsEntityType,
   EnumsApplicationsApplicationFormType,
@@ -24,7 +25,11 @@ const newOrganisationSchema = z.object({
     })
     .nullable(),
   trustType: z.enum(EnumsTrustType).nullable().optional(),
-  abn: z.string().optional(),
+  abn: z
+    .string()
+    .min(11, { error: t('maskedNumber.abn', { ns: 'fields' }) })
+    .or(z.literal(''))
+    .optional(),
   legalName: z.string().optional(),
   businessName: z.string().optional(),
 });
@@ -36,6 +41,7 @@ const applicantSchema = z.object({
   newIndividual: newIndividualSchema.optional(),
   newOrganisation: newOrganisationSchema.optional(),
   hasDuplicates: z.boolean().optional(),
+  hasStrictDuplicates: z.boolean().optional(),
   duplicatesChecked: z.boolean().optional(),
 });
 
@@ -138,7 +144,12 @@ export const createDealSchema = z
         }
       }
 
-      if (data.applicant.hasDuplicates && !data.applicant.duplicatesChecked) {
+      if (data.applicant.hasStrictDuplicates) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Cannot create a new applicant with a duplicate ABN.',
+        });
+      } else if (data.applicant.hasDuplicates && !data.applicant.duplicatesChecked) {
         ctx.addIssue({
           code: 'custom',
           message: 'Potential duplicates must be acknowledged.',

@@ -16,6 +16,7 @@ class DuplicateData extends Data
         public string $name,
         public string $abn,
         public string $acn,
+        public bool $isStrict,
     ) {}
 
     public static function fromOrganisation(Organisation $organisation): self
@@ -25,6 +26,18 @@ class DuplicateData extends Data
             name: $organisation->display_name,
             abn: $organisation->abn ?: '',
             acn: $organisation->acn ?: '',
+            isStrict: false,
+        );
+    }
+
+    public function strict(): self
+    {
+        return new self(
+            id: $this->id,
+            name: $this->name,
+            abn: $this->abn,
+            acn: $this->acn,
+            isStrict: true,
         );
     }
 }

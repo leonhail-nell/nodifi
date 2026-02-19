@@ -1,35 +1,30 @@
 import OpenInNewOutlined from '@mui/icons-material/OpenInNewOutlined';
-import { FormControlLabel, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
+import { Alert, FormControlLabel, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 import { individuals as individualPaths } from '@nodifi/paths/shared/individuals.paths';
 import { organisations as organisationPaths } from '@nodifi/paths/shared/organisations.paths';
 import { FieldWrapper } from '@nodifi/ui/src/components';
-import { Control, FieldErrors } from 'react-hook-form';
+import { Control, FieldErrors, useWatch } from 'react-hook-form';
 import { CreateDealSchemaType } from '../../../schemas/CreateDeal.schema';
 import { CheckboxField } from '../../Forms/CheckboxField.component';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
-interface DuplicateIndividual {
+interface DuplicateRecord {
   id: string;
   name: string;
-  email?: string | null;
-  phone?: string | null;
-}
-
-interface DuplicateOrganisation {
-  id: string;
-  name: string;
-  email?: string | null;
-  phone?: string | null;
+  text1: string;
+  text2: string;
 }
 
 interface DuplicateRecordsFoundProps {
-  duplicates: DuplicateIndividual[] | DuplicateOrganisation[];
+  duplicates: DuplicateRecord[];
   type: 'individual' | 'organisation';
   control: Control<CreateDealSchemaType>;
   errors: FieldErrors<CreateDealSchemaType>;
 }
 
 export const DuplicateRecordsFound = ({ duplicates, type, control, errors }: DuplicateRecordsFoundProps) => {
+  const hasStrictDuplicates = useWatch({ control, name: 'applicant.hasStrictDuplicates' });
+
   if (duplicates.length === 0) {
     return null;
   }
@@ -64,17 +59,17 @@ export const DuplicateRecordsFound = ({ duplicates, type, control, errors }: Dup
               >
                 <TableCell>
                   <Typography noWrap variant="body2">
-                    {record.name}
+                    {record.name || '-'}
                   </Typography>
                 </TableCell>
                 <TableCell sx={{ maxWidth: 250 }}>
                   <Typography variant="small" noWrap>
-                    {record.email ?? '-'}
+                    {record.text1 || '-'}
                   </Typography>
                 </TableCell>
                 <TableCell sx={{ maxWidth: 120 }}>
                   <Typography variant="small" noWrap>
-                    {record.phone ?? '-'}
+                    {record.text2 || '-'}
                   </Typography>
                 </TableCell>
                 <TableCell width={10}>
@@ -85,17 +80,23 @@ export const DuplicateRecordsFound = ({ duplicates, type, control, errors }: Dup
           </TableBody>
         </Table>
       </TableContainer>
-      <FieldWrapper
-        fieldId={'applicant.duplicatesChecked'}
-        error={!!errors.applicant?.duplicatesChecked}
-        errorMessage={errors.applicant?.duplicatesChecked?.message}
-        renderField={() => (
-          <FormControlLabel
-            label="Duplicates checked"
-            control={<CheckboxField control={control} name="applicant.duplicatesChecked" />}
-          />
-        )}
-      />
+      {hasStrictDuplicates ? (
+        <Alert severity="warning">
+          <Typography variant="body2">Organisations with the same ABN or ACN are not allowed.</Typography>
+        </Alert>
+      ) : (
+        <FieldWrapper
+          fieldId={'applicant.duplicatesChecked'}
+          error={!!errors.applicant?.duplicatesChecked}
+          errorMessage={errors.applicant?.duplicatesChecked?.message}
+          renderField={() => (
+            <FormControlLabel
+              label="Duplicates checked"
+              control={<CheckboxField control={control} name="applicant.duplicatesChecked" />}
+            />
+          )}
+        />
+      )}
     </Stack>
   );
 };

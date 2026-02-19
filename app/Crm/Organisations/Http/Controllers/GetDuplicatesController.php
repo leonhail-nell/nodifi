@@ -14,14 +14,25 @@ class GetDuplicatesController
         GetDuplicatesRequest $request,
         CheckForDuplicates $checkForDuplicates,
     ) {
-        return $checkForDuplicates
+        $duplicates = $checkForDuplicates
             ->__invoke(
                 ownedByBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
-                abn: $request->input('abn'),
-                acn: $request->input('acn'),
                 legalName: $request->input('legalName'),
                 businessName: $request->input('businessName'),
             )
             ->map(DuplicateData::fromOrganisation(...));
+
+        $strictDuplicates = $checkForDuplicates
+            ->__invoke(
+                ownedByBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
+                abn: $request->input('abn'),
+                acn: $request->input('acn'),
+            )
+            ->map(fn ($organisation) => DuplicateData::fromOrganisation($organisation)->strict());
+
+        return $strictDuplicates
+            ->concat($duplicates)
+            ->unique->id
+            ->values();
     }
 }

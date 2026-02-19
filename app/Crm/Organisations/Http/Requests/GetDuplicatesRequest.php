@@ -14,12 +14,10 @@ class GetDuplicatesRequest extends FormRequest
             'abn' => [
                 'nullable',
                 'string',
-                'size:11',
             ],
             'acn' => [
                 'nullable',
                 'string',
-                'size:9',
             ],
             'legalName' => [
                 'nullable',

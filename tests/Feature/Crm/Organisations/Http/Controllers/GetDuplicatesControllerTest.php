@@ -21,7 +21,7 @@ it('returns an empty array if there are no duplicates', function () {
     actingAs($user);
 
     CheckForDuplicates::shouldBeInvoked()
-        ->once()
+        ->twice()
         ->andReturn(collect());
 
     getJson(route('api.v2.organisations.duplicates', [
@@ -38,15 +38,12 @@ it('returns a list if there are duplicates', function () {
 
     actingAs($user);
 
-    CheckForDuplicates::shouldBeInvoked()
-        ->once()
-        ->withArgs([$user->defaultGroup, '11111111111', '222222222', 'foo', 'bar'])
-        ->andReturn(Organisation::factory()
-            ->times(3)
-            ->create([
-                'owning_broker_group_id' => $user->defaultGroup->id,
-            ])
-        );
+    Organisation::factory()
+        ->times(3)
+        ->create([
+            'owning_broker_group_id' => $user->defaultGroup->id,
+            'legal_name' => 'foo',
+        ]);
 
     getJson(route('api.v2.organisations.duplicates', [
         'entityType' => Kinds\Business::company()->value,
@@ -57,4 +54,44 @@ it('returns a list if there are duplicates', function () {
     ]))
         ->assertOk()
         ->assertJsonCount(3);
+});
+
+it('does not override strict duplicates', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create();
+
+    actingAs($user);
+
+    Organisation::factory()
+        ->create([
+            'owning_broker_group_id' => $user->defaultGroup->id,
+            'abn' => '11111111111',
+            'legal_name' => 'foo',
+        ]);
+
+    Organisation::factory()
+        ->times(3)
+        ->create([
+            'owning_broker_group_id' => $user->defaultGroup->id,
+            'legal_name' => 'foo',
+        ]);
+
+    $response = getJson(route('api.v2.organisations.duplicates', [
+        'entityType' => Kinds\Business::company()->value,
+        'abn' => '11111111111',
+        'acn' => '222222222',
+        'legalName' => 'foo',
+        'businessName' => 'bar',
+    ]))
+        ->assertOk()
+        ->assertJsonCount(4);
+
+    expect(collect($response->json()))
+        ->filter->isStrict
+        ->toHaveCount(1);
+
+    expect(collect($response->json()))
+        ->reject->isStrict
+        ->toHaveCount(3);
 });

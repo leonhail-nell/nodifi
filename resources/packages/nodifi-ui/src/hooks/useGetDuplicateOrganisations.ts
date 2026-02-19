@@ -8,15 +8,13 @@ interface UseGetDuplicateOrganisationsProps {
   businessName?: string;
 }
 
-export const useGetDuplicateOrganisations = ({
-  abn,
-  acn,
-  legalName,
-  businessName,
-}: UseGetDuplicateOrganisationsProps) => {
+export const useGetDuplicateOrganisations = (
+  { abn, acn, legalName, businessName }: UseGetDuplicateOrganisationsProps,
+  options?: { enabled: boolean; throwOnError: boolean }
+) => {
   return useQuery<App.Crm.Organisations.Data.Responses.DuplicateData[]>({
     queryKey: ['organisations', 'duplicates', abn, acn, legalName, businessName],
     queryFn: () => clientApi.get('organisations/duplicates', { abn, acn, legalName, businessName }),
-    enabled: !!legalName || !!businessName || !!abn || !!acn,
+    ...options,
   });
 };
