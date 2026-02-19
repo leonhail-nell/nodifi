@@ -6,22 +6,22 @@ namespace App\Quotes\Institutions\Autopay\Enums;
 
 enum CreditScoreRange: string
 {
-    case OverEightHundredFifty = '850+';
+    case Excellent = '800+';
 
-    case BetweenSevenHundredFiftyAndEightHundredFortyNine = '750-849';
+    case VeryGood = '650-799';
 
-    case BetweenSixHundredFiftyAndSevenHundredFortyNine = '650-749';
+    case Good = '550-649';
 
-    case BetweenFiveHundredFiftyAndSixHundredFortyNine = '550-649';
+    case Poor = '400-549';
 
     public static function fromCreditScore(int $creditScore): self
     {
         return match (true) {
-            $creditScore >= 850 => self::OverEightHundredFifty,
-            $creditScore >= 750 => self::BetweenSevenHundredFiftyAndEightHundredFortyNine,
-            $creditScore >= 650 => self::BetweenSixHundredFiftyAndSevenHundredFortyNine,
-            $creditScore >= 550 => self::BetweenFiveHundredFiftyAndSixHundredFortyNine,
-            default => self::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+            $creditScore >= 800 => self::Excellent,
+            $creditScore >= 650 => self::VeryGood,
+            $creditScore >= 550 => self::Good,
+            $creditScore >= 400 => self::Poor,
+            default => self::Good,
         };
     }
 }

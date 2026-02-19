@@ -12,6 +12,8 @@ enum AgeTerm: string
 
     case AbnOverTwoYearsEotTwenty = 'ABN > 2 - EOT 20';
 
+    case AbnOverTwoYearsEotTwentyFive = 'ABN > 2 years - EOT 25';
+
     case AbnOverTwoYearsNoGst = 'ABN > 2 years, < 1 year or no GST';
 
     case AbnUnderTwoYearsEotFifteen = 'ABN < 2 - EOT 15';

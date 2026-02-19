@@ -176,7 +176,7 @@ class Calculations implements Definitions
         };
     }
 
-    public function maxLend(): float
+    public function maxLendBeforeAdjustment(): float
     {
         return min([
             $this->maxLendLvrAndDeposit(),
@@ -187,6 +187,11 @@ class Calculations implements Definitions
             $this->maxLendAbnGst(),
             $this->maxLendIncomeVerificationType(),
         ]);
+    }
+
+    public function maxLend(): float
+    {
+        return min($this->maxLendBeforeAdjustment(), $this->getMaxLendAdjustedCreditScore());
     }
 
     public function maxLendLvrAndDeposit(): float
@@ -214,8 +219,8 @@ class Calculations implements Definitions
     {
         return match (true) {
             $this->input->creditScoreRange === 0 => self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_DEFAULT,
-            $this->input->businessIncomeVerificationMethod()?->isSelfDeclaration() => $this->selfDeclarationCreditScoreLendingAmount(),
-            $this->input->creditScoreRange < 650 => self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_UNDER_650,
+            $this->input->businessIncomeVerificationMethod()?->isSelfDeclaration() => $this->selfDeclarationCreditScoreLendingAmount(600),
+            $this->input->creditScoreRange < 550 => self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_UNDER_650,
             default => self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_DEFAULT,
         };
     }
@@ -236,7 +241,13 @@ class Calculations implements Definitions
 
     public function maxLendAbnGst(): float
     {
-        return $this->input->abnRegisteredTerm >= 0.25 && $this->input->gstRegisteredTerm >= 0.25
+        if ($this->input->businessIncomeVerificationMethod()?->isSelfDeclaration()) {
+            return $this->input->abnRegisteredTerm >= 0.25 && $this->input->gstRegisteredTerm >= 0.25
+            ? self::MAXIMUM_LENDING_AMOUNT_ABN_AND_GST_OVER_1
+            : self::MAXIMUM_LENDING_AMOUNT_ABN_AND_GST_UNDER_1;
+        }
+
+        return $this->input->abnRegisteredTerm >= 0.25
             ? self::MAXIMUM_LENDING_AMOUNT_ABN_AND_GST_OVER_1
             : self::MAXIMUM_LENDING_AMOUNT_ABN_AND_GST_UNDER_1;
     }
@@ -244,14 +255,27 @@ class Calculations implements Definitions
     public function maxLendIncomeVerificationType(): float
     {
         return match (true) {
-            $this->input->businessIncomeVerificationMethod()?->isSelfDeclaration() => $this->selfDeclarationCreditScoreLendingAmount(),
-            default => self::MAXIMUM_LENDING_AMOUNT_NON_SELF_DECLARATION,
+            $this->input->businessIncomeVerificationMethod()?->isSelfDeclaration() => $this->selfDeclarationCreditScoreLendingAmount(600),
+            default => $this->selfDeclarationCreditScoreLendingAmount(550),
         };
     }
 
-    private function selfDeclarationCreditScoreLendingAmount(): float
+    private function getMaxLendAdjustedCreditScore(): float
     {
-        return $this->input->creditScoreRange >= 700 ? self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_OVER_700 : self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_UNDER_700;
+        if ($this->maxLendBeforeAdjustment() < 150000) {
+            if ($this->input->creditScoreRange < 650) {
+                return 75000;
+            }
+
+            return 100000;
+        }
+
+        return 150000;
+    }
+
+    private function selfDeclarationCreditScoreLendingAmount(int $creditScore): float
+    {
+        return $this->input->creditScoreRange >= $creditScore ? self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_OVER_700 : self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_UNDER_700;
     }
 
     private function deposit(): float

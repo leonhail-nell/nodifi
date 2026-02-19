@@ -75,10 +75,10 @@ describe('Pepper commercial scenarios', function () {
     it('returns correct data for scenario 8', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_8'))['lenders'])
             ->has('nod-asset-pepper.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 13.04,
-                'customer-rate' => 13.11,
+                'base-rate' => 9.99,
+                'customer-rate' => 10.05,
                 'term-in-months' => 84,
-                'monthly-payment' => 930.86,
+                'monthly-payment' => 848.18,
                 'commission-inc-gst' => 110.0,
                 'bank-fees' => 505.0,
                 'broker-fee' => 500.0,

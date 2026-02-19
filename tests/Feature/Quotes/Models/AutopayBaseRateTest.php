@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Quotes\Enums\BrokerType;
+use App\Quotes\Institutions\Autopay\Enums\CreditScoreRange;
 use App\Quotes\Models\Rates\AutopayBaseRate;
 use Tests\QuoteTestCase;
 
@@ -19,7 +20,7 @@ describe(AutopayBaseRate::class, function () {
         $hasProperty = AutopayBaseRate::create([
             'has_property' => true,
             'broker_type' => null,
-            'credit_score' => '850+',
+            'credit_score' => CreditScoreRange::Excellent,
             'age' => 'New',
             'lvr' => '<=90%',
             'rate' => 7.35,
@@ -29,7 +30,7 @@ describe(AutopayBaseRate::class, function () {
             [
                 'has_property' => false,
                 'broker_type' => BrokerType::AssetBroker,
-                'credit_score' => '750-849',
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => 'New',
                 'lvr' => '>110%-130%',
                 'rate' => 1.23,
@@ -37,7 +38,7 @@ describe(AutopayBaseRate::class, function () {
             [
                 'has_property' => false,
                 'broker_type' => BrokerType::AssetBroker,
-                'credit_score' => '650-749',
+                'credit_score' => CreditScoreRange::Good,
                 'age' => 'New',
                 'lvr' => '>90%-110%',
                 'rate' => 4.56,
@@ -45,7 +46,7 @@ describe(AutopayBaseRate::class, function () {
             [
                 'has_property' => false,
                 'broker_type' => BrokerType::AssetBroker,
-                'credit_score' => '550-649',
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => 'New',
                 'lvr' => '<=90%',
                 'rate' => 7.89,
@@ -63,7 +64,7 @@ describe(AutopayBaseRate::class, function () {
         $nonPropertyOwner = AutopayBaseRate::create([
             'has_property' => false,
             'broker_type' => BrokerType::AssetBroker,
-            'credit_score' => '850+',
+            'credit_score' => CreditScoreRange::Excellent,
             'age' => 'New',
             'lvr' => '<=90%',
             'rate' => 7.35,
@@ -73,7 +74,7 @@ describe(AutopayBaseRate::class, function () {
             [
                 'has_property' => true,
                 'broker_type' => null,
-                'credit_score' => '750-849',
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => 'New',
                 'lvr' => '>110%-130%',
                 'rate' => 1.23,
@@ -81,7 +82,7 @@ describe(AutopayBaseRate::class, function () {
             [
                 'has_property' => true,
                 'broker_type' => null,
-                'credit_score' => '650-749',
+                'credit_score' => CreditScoreRange::Good,
                 'age' => 'New',
                 'lvr' => '>90%-110%',
                 'rate' => 4.56,
@@ -89,7 +90,7 @@ describe(AutopayBaseRate::class, function () {
             [
                 'has_property' => true,
                 'broker_type' => null,
-                'credit_score' => '550-649',
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => 'New',
                 'lvr' => '<=90%',
                 'rate' => 7.89,
@@ -107,7 +108,7 @@ describe(AutopayBaseRate::class, function () {
         $assetBroker = AutopayBaseRate::create([
             'has_property' => true,
             'broker_type' => BrokerType::AssetBroker,
-            'credit_score' => '850+',
+            'credit_score' => CreditScoreRange::Excellent,
             'age' => 'New',
             'lvr' => '<=90%',
             'rate' => 7.35,
@@ -117,7 +118,7 @@ describe(AutopayBaseRate::class, function () {
             [
                 'has_property' => true,
                 'broker_type' => BrokerType::MortgageBroker,
-                'credit_score' => '750-849',
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => 'New',
                 'lvr' => '>110%-130%',
                 'rate' => 1.23,
@@ -125,7 +126,7 @@ describe(AutopayBaseRate::class, function () {
             [
                 'has_property' => true,
                 'broker_type' => null,
-                'credit_score' => '650-749',
+                'credit_score' => CreditScoreRange::Good,
                 'age' => 'New',
                 'lvr' => '>90%-110%',
                 'rate' => 4.56,
@@ -143,7 +144,7 @@ describe(AutopayBaseRate::class, function () {
         $mortagageBrokers = AutopayBaseRate::create([
             'has_property' => true,
             'broker_type' => BrokerType::MortgageBroker,
-            'credit_score' => '850+',
+            'credit_score' => CreditScoreRange::Excellent,
             'age' => 'New',
             'lvr' => '<=90%',
             'rate' => 7.35,
@@ -153,7 +154,7 @@ describe(AutopayBaseRate::class, function () {
             [
                 'has_property' => true,
                 'broker_type' => BrokerType::AssetBroker,
-                'credit_score' => '750-849',
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => 'New',
                 'lvr' => '>110%-130%',
                 'rate' => 1.23,
@@ -161,7 +162,7 @@ describe(AutopayBaseRate::class, function () {
             [
                 'has_property' => true,
                 'broker_type' => null,
-                'credit_score' => '650-749',
+                'credit_score' => CreditScoreRange::Good,
                 'age' => 'New',
                 'lvr' => '>90%-110%',
                 'rate' => 4.56,

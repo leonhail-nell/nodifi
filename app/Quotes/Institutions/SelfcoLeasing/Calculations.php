@@ -2,6 +2,10 @@
 
 namespace App\Quotes\Institutions\SelfcoLeasing;
 
+use App\Enums\Quote\AssetType;
+use App\Enums\Quote\AssetTypeHeavyVehicle;
+use App\Enums\Quote\AssetTypeLeisure;
+use App\Enums\Quote\AssetTypeOtherEquipment;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
@@ -35,16 +39,13 @@ class Calculations implements Definitions
 
     public function getMaxAgeEotAsset(): int
     {
-        $subAssetType = $this->input['sub_asset_type'] ?? '';
-        $assetType = $this->input['asset_type'] ?? '';
-
         return match (true) {
-            in_array($subAssetType, ['POS Systems', 'Solar Equipment', 'Other - Not Listed', 'Office Equipment - Copiers, Printers, etc', 'Computer Hardware']) => 5,
-            in_array($subAssetType, ['Prime Mover', 'Rigid Truck (> 4.5t)', 'Crane']) || in_array($assetType, ['Agricultural Machinery', 'Yellow Goods']) => 25,
-            in_array($subAssetType, ['Medical Equipment', 'Bus']) || $assetType === 'Motor Vehicle' => 15,
-            in_array($subAssetType, ['Material Handling - Fork Lifts, Scissor Lifts, etc', 'Industrial Pant - Lathes,Presses, etc']) => 20,
-            $subAssetType === 'Trailer (truck)' => 30,
-            default => 0
+            $this->isShortLifeOtherEquipment() => 5,
+            $this->isLongLifeHeavyVehicleOrMachinery() => 25,
+            $this->isMediumLifeMotorVehicleOrSpecialEquipment() => 15,
+            $this->isStandardLifeEquipment() => 20,
+            $this->isTrailerTruck() => 30,
+            default => 0,
         };
     }
 
@@ -568,6 +569,55 @@ class Calculations implements Definitions
     public function isMotorVehicle(): bool
     {
         return $this->input['asset_type'] === 'Motor Vehicle';
+    }
+
+    private function isShortLifeOtherEquipment(): bool
+    {
+        return in_array($this->input->subAssetType, [
+            AssetTypeOtherEquipment::POSSystems->value,
+            AssetTypeOtherEquipment::SolarEquipment->value,
+            AssetTypeOtherEquipment::OtherNotListed->value,
+            AssetTypeOtherEquipment::OfficeEquipmentCopiersEtc->value,
+            AssetTypeOtherEquipment::ComputerHardware->value,
+        ], true);
+    }
+
+    private function isLongLifeHeavyVehicleOrMachinery(): bool
+    {
+        return in_array($this->input->subAssetType, [
+            AssetTypeHeavyVehicle::PrimeMover->value,
+            AssetTypeHeavyVehicle::RigidTruck45t->value,
+            AssetTypeHeavyVehicle::Crane->value,
+        ], true)
+        || in_array($this->input->assetType, [
+            AssetType::AgriculturalMachinery->value,
+            AssetType::YellowGoods->value,
+        ], true);
+    }
+
+    private function isMediumLifeMotorVehicleOrSpecialEquipment(): bool
+    {
+        return $this->input->assetType === AssetType::MotorVehicle->value
+            || in_array($this->input->subAssetType, [
+                AssetTypeHeavyVehicle::Bus->value,
+                AssetTypeOtherEquipment::MedicalEquipment->value,
+            ], true);
+    }
+
+    private function isStandardLifeEquipment(): bool
+    {
+        return in_array($this->input->subAssetType, [
+            AssetTypeOtherEquipment::MaterialHandlingForkLiftsEtc->value,
+            AssetTypeOtherEquipment::IndustrialPlantLathesEtc->value,
+            AssetTypeLeisure::Caravan->value,
+            AssetTypeLeisure::MotorHome->value,
+            AssetTypeLeisure::CamperTrailer->value,
+        ], true);
+    }
+
+    private function isTrailerTruck(): bool
+    {
+        return $this->input->subAssetType === AssetTypeHeavyVehicle::TrailerTruck->value;
     }
 
     private function getActualRates($lenderRate, $writingRate)

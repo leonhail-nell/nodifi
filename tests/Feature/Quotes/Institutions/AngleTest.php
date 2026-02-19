@@ -44,8 +44,8 @@ describe(Calculations::class, function () {
         'ABN >2years, <1 or no GST' => ['Motor Vehicle', '', 2, 0, 'Mortgage - Owner Occupied', 900, 'Full Time', 2020, 'ABN > 2 years, < 1 year or no GST'],
         'ABN >2 - EOT 10' => ['Motor Vehicle', '', 4, 4, 'Renter - Agent', 500, 'Full Time', 2025, 'ABN > 2 - EOT 10'],
         'ABN >2 - EOT 15' => ['Motor Vehicle', '', 4, 4, 'Renter - Agent', 500, 'Full Time', 2013, 'ABN > 2 - EOT 15'],
-        'ABN >2 - EOT 20' => ['', '', 4, 4, '', 0, '', 2004, 'ABN > 2 - EOT 20'],
-        'ABN >2 - EOT 20' => ['', '', 4, 4, '', '', '', 2005, 'ABN > 2 - EOT 20'],
+        'ABN >2years - EOT 25' => ['', '', 4, 4, '', 0, '', 2004, 'ABN > 2 years - EOT 25'],
+        'ABN >2years - EOT 25' => ['', '', 4, 4, '', '', '', 2005, 'ABN > 2 years - EOT 25'],
     ]);
 
     it('correctly identifies rate column based on end of term age', function (
@@ -69,7 +69,8 @@ describe(Calculations::class, function () {
     })->with([
         'EOT 10' => [2025, 'ABN > 2 - EOT 10'],
         'EOT 15' => [2013, 'ABN > 2 - EOT 15'],
-        'EOT 20' => [2005, 'ABN > 2 - EOT 20'],
+        'EOT 20' => [2010, 'ABN > 2 - EOT 20'],
+        'EOT 25' => [2004, 'ABN > 2 years - EOT 25'],
     ]);
 
     it('correctly determines A+ eligibility', function (
@@ -138,7 +139,7 @@ describe(Calculations::class, function () {
             'property_owner' => $propertyOwner,
         ]));
 
-        expect($angle->getAssetCategory())->toBe($expected);
+        expect($angle->getAssetCategory()?->value)->toBe($expected);
     })->with([
         'Property owner with primary asset' => ['Motor Vehicle', '', true, 'MV & Primary (Property Owner)'],
         'Property owner with secondary asset' => ['Other Equipment', 'Medical Equipment', true, 'Secondary (Property Owner)'],
@@ -311,5 +312,71 @@ describe(KnockOuts::class, function () {
         'Negative input values' => ['Full Documentation', -900, -1, -10_000, -35_000, -35_000, 'Fail'],
         'Extremely large input values' => ['Full Documentation', 990, 1, 10_000, 999_999_999, 999_999_999, 'Fail'],
         'Missing fields' => ['Full Documentation', null, 3, null, 35_000, 35_000, 'Pass'],
+    ]);
+
+    it('correctly assesses prime mover', function (
+        ?string $subAssetType,
+        ?int $abnRegisteredTerm,
+        ?int $gstRegisteredTerm,
+        ?string $propertyOwner,
+        ?string $businessIncomeVerification,
+        ?int $vehicleYear,
+        string $expected,
+    ) {
+        test()->travelTo('2025-05-06');
+        $calc = new Calculations($input = Input::fromArray([
+            'asset_type' => 'Heavy Vehicle',
+            'sub_asset_type' => $subAssetType,
+            'abn_registered_term' => $abnRegisteredTerm,
+            'gst_registered_term' => $gstRegisteredTerm,
+            'property_owner' => $propertyOwner,
+            'business_income_verification_method' => $businessIncomeVerification,
+            'vehicle_year' => $vehicleYear,
+            'term_requested' => 60,
+        ]));
+        $knockouts = new KnockOuts($input, $calc);
+        $knockouts->assessPrimeMover();
+
+        expect($knockouts->summary())->{'assessPrimeMover'}->toBe($expected);
+    })->with([
+        'Prime mover eligible' => ['Prime Mover', 5, 5, 'Yes', 'Full Documentation', 2010, 'Pass'],
+        'Prime mover insufficient ABN' => ['Prime Mover', 4, 5, 'Yes', 'Full Documentation', 2010, 'Fail'],
+        'Prime mover insufficient GST' => ['Prime Mover', 5, 4, 'Yes', 'Full Documentation', 2010, 'Fail'],
+        'Prime mover not property owner' => ['Prime Mover', 5, 5, 'No', 'Full Documentation', 2010, 'Fail'],
+        'Prime mover self declaration' => ['Prime Mover', 5, 5, 'Yes', 'Self Declaration', 2010, 'Fail'],
+        'Prime mover age EOT too high' => ['Prime Mover', 5, 5, 'Yes', 'Full Documentation', 2004, 'Fail'],
+        'Non prime mover asset' => ['Motor Vehicle', 5, 5, 'Yes', 'Full Documentation', 2010, 'Pass'],
+        'Missing fields' => [null, 5, 5, 'Yes', 'Full Documentation', 2010, 'Pass'],
+        'Zero input values' => ['Prime Mover', 0, 0, 'Yes', 'Full Documentation', 2010, 'Fail'],
+        'Negative input values' => ['Prime Mover', -5, -5, 'No', 'Self Declaration', 2010, 'Fail'],
+    ]);
+
+    it('correctly assesses tertiary age', function (
+        ?string $assetType,
+        ?string $subAssetType,
+        ?string $propertyOwner,
+        ?int $vehicleYear,
+        string $expected,
+    ) {
+        test()->travelTo('2025-05-06');
+        $calc = new Calculations($input = Input::fromArray([
+            'asset_type' => $assetType,
+            'sub_asset_type' => $subAssetType,
+            'property_owner' => $propertyOwner,
+            'vehicle_year' => $vehicleYear,
+        ]));
+        $knockouts = new KnockOuts($input, $calc);
+        $knockouts->assessTertiaryAge();
+
+        expect($knockouts->summary())->{'assessTertiaryAge'}->toBe($expected);
+    })->with([
+        'Tertiary property owner within age' => ['Other Equipment', 'Solar Equipment', 'Yes', 2020, 'Pass'],
+        'Tertiary property owner exceeds age' => ['Other Equipment', 'Solar Equipment', 'Yes', 2019, 'Fail'],
+        'Tertiary non property owner within age' => ['Other Equipment', 'Solar Equipment', 'No', 2020, 'Pass'],
+        'Tertiary non property owner exceeds age' => ['Other Equipment', 'Solar Equipment', 'No', 2019, 'Fail'],
+        'Non tertiary asset' => ['Motor Vehicle', '', 'Yes', 2019, 'Pass'],
+        'Missing sub asset type' => ['Other Equipment', null, 'Yes', 2020, 'Pass'],
+        'Zero input values' => ['Other Equipment', 'Solar Equipment', 'Yes', 0, 'Pass'],
+        'Negative input values' => ['Other Equipment', 'Solar Equipment', 'Yes', -100, 'Fail'],
     ]);
 });

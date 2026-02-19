@@ -114,7 +114,7 @@ class Calculations implements Definitions
 
     public function getNaf(): float
     {
-        return $this->input->amountRequired + $this->getActualBrokerFee();
+        return $this->input->amountRequired + $this->getActualBrokerFee() + $this->getChattelMortgageLenderFee();
     }
 
     public function getRetailValue(): float
@@ -392,31 +392,32 @@ class Calculations implements Definitions
         $naf = $this->getNaf();
         $rates = $this->getRates();
         $commissions = $this->getCommissionIncGst();
+        $asPercentageB = $this->getAsPercentageB();
 
         return [
-            'actual' => $this->input->hasRequestedWritingRate()
+            'actual' => ($this->input->hasRequestedWritingRate()
                 ? CommonHelper::pmt(
                     $rates['actual']['base_rate'] / 12,
                     $actualTerm,
-                    $naf + ($commissions['actual'] / 1.1),
+                    $naf + $commissions['actual'],
                     $residualAmount,
                     $paymentTerms
                 )
-                : $this->getPaymentIncludingUnclaimableGst(),
+                : $asPercentageB['payment']) + $this->getMonthlyAccountFee(),
             'base' => CommonHelper::pmt(
                 $rates['base']['base_rate'] / 12,
                 $actualTerm,
                 $this->input->amountRequired,
                 $residualAmount,
                 $paymentTerms
-            ),
+            ) + $this->getMonthlyAccountFee(),
             'max' => CommonHelper::pmt(
                 $rates['max']['base_rate'] / 12,
                 $actualTerm,
-                $naf + ($commissions['max'] / 1.1),
+                $naf + $commissions['max'],
                 $residualAmount,
                 $paymentTerms
-            ),
+            ) + $this->getMonthlyAccountFee(),
         ];
     }
 
@@ -519,12 +520,11 @@ class Calculations implements Definitions
         $lenderRate = $baseRate + $rateOffset;
         $maxEarnNetGst = $nafBeforeFees * $earnRate / 100;
         $maxEarnNaf = $naf + $maxEarnNetGst;
-        $unclaimableGst = $this->getUnclaimableGst($maxEarnNetGst);
 
         $payment = CommonHelper::pmt(
             $lenderRate / 12,
             $actualTerm,
-            $maxEarnNaf + $unclaimableGst,
+            $maxEarnNaf,
             $residualAmount,
             $paymentTerms
         );
@@ -532,7 +532,7 @@ class Calculations implements Definitions
         $customerRate = floor((CommonHelper::rate(
             $actualTerm,
             $payment,
-            ($naf - $unclaimableGst),
+            $naf,
             $residualAmount,
             $paymentTerms
         ) * 12) * 100) / 100;
@@ -541,7 +541,6 @@ class Calculations implements Definitions
             'lender_rate' => $lenderRate,
             'max_earn_net_gst' => $maxEarnNetGst,
             'max_earn_naf' => $maxEarnNaf,
-            'unclaimable_gst' => $unclaimableGst,
             'max_earn_payment' => $payment,
             'max_rate_to_customer' => $customerRate,
         ];

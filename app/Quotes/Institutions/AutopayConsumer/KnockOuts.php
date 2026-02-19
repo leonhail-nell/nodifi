@@ -94,12 +94,12 @@ class KnockOuts
     public function assessCreditScore(int $creditScore, string $employmentType): void
     {
         if ($employmentType === EmploymentType::Casual->value) {
-            $this->creditScore = ($creditScore >= 650 || $creditScore === 0);
+            $this->creditScore = ($creditScore >= 550 || $creditScore === 0);
 
             return;
         }
 
-        $this->creditScore = ($creditScore >= 550 || $creditScore === 0);
+        $this->creditScore = ($creditScore >= 400 || $creditScore === 0);
     }
 
     public function assessTotalLoanAmount($naf, $maxLend)

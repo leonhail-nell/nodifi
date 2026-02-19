@@ -21,38 +21,43 @@ class AngleBaseRatesTableSeeder extends Seeder
             [
                 'asset_category' => AssetCategory::MotorVehicleAndPrimaryPropertyOwner,
                 'age' => AgeTerm::AbnOverTwoYearsEotFifteen,
-                'rate' => 9.75,
+                'rate' => 9.25,
             ],
             [
                 'asset_category' => AssetCategory::MotorVehicleAndPrimaryPropertyOwner,
                 'age' => AgeTerm::AbnOverTwoYearsEotTwenty,
-                'rate' => 10.75,
+                'rate' => 10.25,
+            ],
+            [
+                'asset_category' => AssetCategory::MotorVehicleAndPrimaryPropertyOwner,
+                'age' => AgeTerm::AbnOverTwoYearsEotTwentyFive,
+                'rate' => 12.25,
             ],
             [
                 'asset_category' => AssetCategory::MotorVehicleAndPrimaryPropertyOwner,
                 'age' => AgeTerm::AbnUnderTwoYearsEotFifteen,
-                'rate' => 12.95,
+                'rate' => 10.95,
             ],
             [
                 'asset_category' => AssetCategory::MotorVehicleAndPrimaryPropertyOwner,
                 'age' => AgeTerm::APlusRate,
-                'rate' => 7.49,
+                'rate' => 7.89,
             ],
             [
                 'asset_category' => AssetCategory::MotorVehicleAndPrimaryPropertyOwner,
                 'age' => AgeTerm::ADoublePlus,
-                'rate' => 6.99,
+                'rate' => 7.39,
             ],
             [
                 'asset_category' => AssetCategory::MotorVehicleAndPrimaryPropertyOwner,
                 'age' => AgeTerm::AbnOverTwoYearsNoGst,
-                'rate' => 11.95,
+                'rate' => 10.95,
             ],
 
             [
                 'asset_category' => AssetCategory::MotorVehicleAndPrimaryNonPropertyOwner,
                 'age' => AgeTerm::AbnOverTwoYearsEotTen,
-                'rate' => 10.05,
+                'rate' => 10.55,
             ],
             [
                 'asset_category' => AssetCategory::MotorVehicleAndPrimaryNonPropertyOwner,
@@ -66,18 +71,23 @@ class AngleBaseRatesTableSeeder extends Seeder
             ],
             [
                 'asset_category' => AssetCategory::MotorVehicleAndPrimaryNonPropertyOwner,
+                'age' => AgeTerm::AbnOverTwoYearsEotTwentyFive,
+                'rate' => 0,
+            ],
+            [
+                'asset_category' => AssetCategory::MotorVehicleAndPrimaryNonPropertyOwner,
                 'age' => AgeTerm::AbnUnderTwoYearsEotFifteen,
                 'rate' => 16.95,
             ],
             [
                 'asset_category' => AssetCategory::MotorVehicleAndPrimaryNonPropertyOwner,
                 'age' => AgeTerm::APlusRate,
-                'rate' => 8.49,
+                'rate' => 8.89,
             ],
             [
                 'asset_category' => AssetCategory::MotorVehicleAndPrimaryNonPropertyOwner,
                 'age' => AgeTerm::ADoublePlus,
-                'rate' => 7.99,
+                'rate' => 8.39,
             ],
             [
                 'asset_category' => AssetCategory::MotorVehicleAndPrimaryNonPropertyOwner,
@@ -88,43 +98,48 @@ class AngleBaseRatesTableSeeder extends Seeder
             [
                 'asset_category' => AssetCategory::SecondaryPropertyOwner,
                 'age' => AgeTerm::AbnOverTwoYearsEotTen,
-                'rate' => 10.45,
+                'rate' => 10.95,
             ],
             [
                 'asset_category' => AssetCategory::SecondaryPropertyOwner,
                 'age' => AgeTerm::AbnOverTwoYearsEotFifteen,
-                'rate' => 0,
+                'rate' => 12.95,
             ],
             [
                 'asset_category' => AssetCategory::SecondaryPropertyOwner,
                 'age' => AgeTerm::AbnOverTwoYearsEotTwenty,
+                'rate' => 0,
+            ],
+            [
+                'asset_category' => AssetCategory::SecondaryPropertyOwner,
+                'age' => AgeTerm::AbnOverTwoYearsEotTwentyFive,
                 'rate' => 0,
             ],
             [
                 'asset_category' => AssetCategory::SecondaryPropertyOwner,
                 'age' => AgeTerm::AbnUnderTwoYearsEotFifteen,
-                'rate' => 12.95,
+                'rate' => 10.95,
             ],
             [
                 'asset_category' => AssetCategory::SecondaryPropertyOwner,
                 'age' => AgeTerm::APlusRate,
-                'rate' => 7.49,
+                'rate' => 7.89,
             ],
             [
                 'asset_category' => AssetCategory::SecondaryPropertyOwner,
                 'age' => AgeTerm::ADoublePlus,
-                'rate' => 6.99,
+                'rate' => 7.39,
             ],
             [
                 'asset_category' => AssetCategory::SecondaryPropertyOwner,
                 'age' => AgeTerm::AbnOverTwoYearsNoGst,
-                'rate' => 11.95,
+                'rate' => 10.95,
             ],
 
             [
                 'asset_category' => AssetCategory::SecondaryNonPropertyOwner,
                 'age' => AgeTerm::AbnOverTwoYearsEotTen,
-                'rate' => 11.25,
+                'rate' => 11.75,
             ],
             [
                 'asset_category' => AssetCategory::SecondaryNonPropertyOwner,
@@ -134,6 +149,11 @@ class AngleBaseRatesTableSeeder extends Seeder
             [
                 'asset_category' => AssetCategory::SecondaryNonPropertyOwner,
                 'age' => AgeTerm::AbnOverTwoYearsEotTwenty,
+                'rate' => 0,
+            ],
+            [
+                'asset_category' => AssetCategory::SecondaryNonPropertyOwner,
+                'age' => AgeTerm::AbnOverTwoYearsEotTwentyFive,
                 'rate' => 0,
             ],
             [
@@ -144,12 +164,12 @@ class AngleBaseRatesTableSeeder extends Seeder
             [
                 'asset_category' => AssetCategory::SecondaryNonPropertyOwner,
                 'age' => AgeTerm::APlusRate,
-                'rate' => 8.49,
+                'rate' => 8.89,
             ],
             [
                 'asset_category' => AssetCategory::SecondaryNonPropertyOwner,
                 'age' => AgeTerm::ADoublePlus,
-                'rate' => 7.99,
+                'rate' => 8.39,
             ],
             [
                 'asset_category' => AssetCategory::SecondaryNonPropertyOwner,
@@ -160,7 +180,7 @@ class AngleBaseRatesTableSeeder extends Seeder
             [
                 'asset_category' => AssetCategory::TertiaryPropertyOwner,
                 'age' => AgeTerm::AbnOverTwoYearsEotTen,
-                'rate' => 12.95,
+                'rate' => 11.45,
             ],
             [
                 'asset_category' => AssetCategory::TertiaryPropertyOwner,
@@ -174,8 +194,13 @@ class AngleBaseRatesTableSeeder extends Seeder
             ],
             [
                 'asset_category' => AssetCategory::TertiaryPropertyOwner,
+                'age' => AgeTerm::AbnOverTwoYearsEotTwentyFive,
+                'rate' => 0,
+            ],
+            [
+                'asset_category' => AssetCategory::TertiaryPropertyOwner,
                 'age' => AgeTerm::AbnUnderTwoYearsEotFifteen,
-                'rate' => 12.95,
+                'rate' => 10.95,
             ],
             [
                 'asset_category' => AssetCategory::TertiaryPropertyOwner,
@@ -190,13 +215,13 @@ class AngleBaseRatesTableSeeder extends Seeder
             [
                 'asset_category' => AssetCategory::TertiaryPropertyOwner,
                 'age' => AgeTerm::AbnOverTwoYearsNoGst,
-                'rate' => 11.95,
+                'rate' => 10.95,
             ],
 
             [
                 'asset_category' => AssetCategory::TertiaryNonPropertyOwner,
                 'age' => AgeTerm::AbnOverTwoYearsEotTen,
-                'rate' => 16.95,
+                'rate' => 17.95,
             ],
             [
                 'asset_category' => AssetCategory::TertiaryNonPropertyOwner,
@@ -206,6 +231,11 @@ class AngleBaseRatesTableSeeder extends Seeder
             [
                 'asset_category' => AssetCategory::TertiaryNonPropertyOwner,
                 'age' => AgeTerm::AbnOverTwoYearsEotTwenty,
+                'rate' => 0,
+            ],
+            [
+                'asset_category' => AssetCategory::TertiaryNonPropertyOwner,
+                'age' => AgeTerm::AbnOverTwoYearsEotTwentyFive,
                 'rate' => 0,
             ],
             [

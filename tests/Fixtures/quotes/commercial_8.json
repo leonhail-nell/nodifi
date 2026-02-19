@@ -1,8 +1,8 @@
 {
   "asset_broker": "Yes",
   "loan_product": "Commercial Asset",
-  "asset_type": "Other Equipment",
-  "sub_asset_type": "Computer Hardware",
+  "asset_type": "Leisure Goods",
+  "sub_asset_type": "Caravan",
   "vendor_type": "Dealer",
   "vehicle_condition": "New",
   "vehicle_year": "2024",

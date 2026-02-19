@@ -31,6 +31,8 @@ class Angle extends Institution implements Definitions
         $knockouts->assessMotorVehicleCost();
         $knockouts->assessIncomeVerification();
         $knockouts->assessStartUpRules();
+        $knockouts->assessPrimeMover();
+        $knockouts->assessTertiaryAge();
 
         $output = [];
         $output['name'] = $this->lender->name;

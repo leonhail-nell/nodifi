@@ -79,10 +79,10 @@ describe('Selfco Leasing commercial scenarios', function () {
     it('returns correct data for scenario 8', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_8'))['lenders'])
             ->has('nod-asset-selfco-leasing.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 9.6,
-                'customer-rate' => 9.68,
-                'term-in-months' => 48,
-                'monthly-payment' => 1_028.54,
+                'base-rate' => 8.74,
+                'customer-rate' => 8.79,
+                'term-in-months' => 84,
+                'monthly-payment' => 728.6,
                 'commission-inc-gst' => 110.0,
                 'bank-fees' => 495.0,
                 'broker-fee' => 500.0,

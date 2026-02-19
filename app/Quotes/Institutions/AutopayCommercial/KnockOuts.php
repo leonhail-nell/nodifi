@@ -96,7 +96,7 @@ class KnockOuts
 
     public function assessCreditScore($creditScore)
     {
-        $this->creditScore = ($creditScore >= 550 || $creditScore == 0);
+        $this->creditScore = ($creditScore >= 400 || $creditScore == 0);
     }
 
     public function assessTotalLoanAmount($naf, $maxLend)

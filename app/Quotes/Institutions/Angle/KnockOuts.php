@@ -3,8 +3,10 @@
 namespace App\Quotes\Institutions\Angle;
 
 use App\Enums\Quote\AssetType;
+use App\Enums\Quote\AssetTypeHeavyVehicle;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Quotes\Data\Input;
+use App\Quotes\Institutions\Angle\Enums\AssetCategory;
 
 class KnockOuts
 {
@@ -38,6 +40,10 @@ class KnockOuts
 
     protected $assessIncomeVerification = false;
 
+    protected $assessPrimeMover = false;
+
+    protected $assessTertiaryAge = false;
+
     public function __construct(protected Input $input, protected Calculations $calc) {}
 
     public function proceed()
@@ -49,7 +55,9 @@ class KnockOuts
             && $this->assessStartUpRules
             && $this->assessMotorVehicleCost
             && $this->assessVendorType
-            && $this->assessIncomeVerification) {
+            && $this->assessIncomeVerification
+            && $this->assessPrimeMover
+            && $this->assessTertiaryAge) {
             return true;
         }
 
@@ -74,6 +82,8 @@ class KnockOuts
             'assessMotorVehicleCost' => $this->assessMotorVehicleCost ? 'Pass' : 'Fail',
             'assessIncomeVerification' => $this->assessIncomeVerification ? 'Pass' : 'Fail',
             'assessStartUpRules' => $this->assessStartUpRules ? 'Pass' : 'Fail',
+            'assessPrimeMover' => $this->assessPrimeMover ? 'Pass' : 'Fail',
+            'assessTertiaryAge' => $this->assessTertiaryAge ? 'Pass' : 'Fail',
         ];
     }
 
@@ -182,6 +192,32 @@ class KnockOuts
         };
     }
 
+    public function assessPrimeMover(): void
+    {
+        $this->assessPrimeMover = true;
+
+        if ($this->input->subAssetType === AssetTypeHeavyVehicle::PrimeMover->value) {
+            $this->assessPrimeMover = collect([
+                $this->abnLengthPrimeMoverRule(),
+                $this->propertyOwnerPrimeMoverRule(),
+                $this->selfDeclarationPrimeMoverRule(),
+                $this->ageEotPrimeMoverRule(),
+            ])->every(fn ($value) => $value === true);
+        }
+    }
+
+    public function assessTertiaryAge(): void
+    {
+        $this->assessTertiaryAge = true;
+
+        if (in_array($this->calc->getAssetCategory(), [
+            AssetCategory::TertiaryPropertyOwner,
+            AssetCategory::TertiaryNonPropertyOwner,
+        ])) {
+            $this->assessTertiaryAge = $this->input->securityAge() <= 5;
+        }
+    }
+
     private function incomeVerificationRules(): bool
     {
         $incomeVerification = $this->input->businessIncomeVerificationMethod();
@@ -216,5 +252,25 @@ class KnockOuts
                 && $this->input->creditScoreRange > 499 => true,
             default => false,
         };
+    }
+
+    private function abnLengthPrimeMoverRule(): bool
+    {
+        return $this->input->abnRegisteredTerm >= 5 && $this->input->gstRegisteredTerm >= 5;
+    }
+
+    private function propertyOwnerPrimeMoverRule(): bool
+    {
+        return $this->input->isPropertyOwner();
+    }
+
+    private function selfDeclarationPrimeMoverRule(): bool
+    {
+        return ! ($this->input->businessIncomeVerificationMethod()?->isSelfDeclaration());
+    }
+
+    private function ageEotPrimeMoverRule(): bool
+    {
+        return $this->calc->getAdjustedAgeEOT() <= 20;
     }
 }

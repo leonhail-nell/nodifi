@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Quotes\Data\Input;
 use App\Quotes\Enums\BrokerType;
+use App\Quotes\Institutions\Autopay\Enums\CreditScoreRange;
 use App\Quotes\Institutions\AutopayConsumer\Calculations;
 use App\Quotes\Institutions\AutopayConsumer\KnockOuts;
 use App\Quotes\Models\Rates\AutopayBaseRate;
@@ -54,7 +55,7 @@ describe(Calculations::class, function () {
         AutopayBaseRate::create([
             'has_property' => true,
             'broker_type' => BrokerType::AssetBroker,
-            'credit_score' => '650-749',
+            'credit_score' => CreditScoreRange::VeryGood,
             'age' => '10+',
             'lvr' => '>90%-110%',
             'rate' => 1.23,
@@ -72,7 +73,7 @@ describe(Calculations::class, function () {
         AutopayBaseRate::create([
             'has_property' => true,
             'broker_type' => BrokerType::AssetBroker,
-            'credit_score' => '650-749',
+            'credit_score' => CreditScoreRange::VeryGood,
             'age' => '10+',
             'lvr' => '>90%-110%',
             'rate' => 1.23,
@@ -90,7 +91,7 @@ describe(Calculations::class, function () {
         AutopayBaseRate::create([
             'has_property' => true,
             'broker_type' => BrokerType::MortgageBroker,
-            'credit_score' => '650-749',
+            'credit_score' => CreditScoreRange::VeryGood,
             'age' => '10+',
             'lvr' => '>90%-110%',
             'rate' => 1.23,
@@ -121,6 +122,7 @@ describe(Calculations::class, function () {
         'Negative numbers' => [-600, 50_000],
         'Zero inputs' => [0, 150_000],
         'Null inputs' => [null, 150_000],
+        'A credit score with less than 550' => [549, 50_000],
     ]);
 
     it('correctly gets the max lend for casuals', function (
@@ -136,7 +138,7 @@ describe(Calculations::class, function () {
             'credit_score_range' => '900',
         ]));
 
-        expect($autopay->getMaxLend())->toBe($expected);
+        expect($autopay->getMaxLendBeforeAdjustment())->toBe($expected);
     })->with([
         'A Casual employment with property' => ['Casual', 'Yes', 100_000],
         'A Casual employment but non property owner' => ['Casual', 'No', 50_000],
@@ -194,10 +196,10 @@ describe(KnockOuts::class, function () {
 
         expect($knockouts->summary())->{'creditScore'}->toBe($expected);
     })->with([
-        'Casual with minimum 650 credit score' => ['Casual', 650, 'Pass'],
-        'Non casual with minimum 550 credit score' => ['Full-Time', 550, 'Pass'],
-        'Casual with less than 650' => ['Casual', 550, 'Fail'],
-        'Non casual with less than 550 credit score' => ['Full-Time', 500, 'Fail'],
+        'Casual with minimum 550 credit score' => ['Casual', 550, 'Pass'],
+        'Non casual with minimum 400 credit score' => ['Full-Time', 400, 'Pass'],
+        'Casual with less than 550' => ['Casual', 500, 'Fail'],
+        'Non casual with less than 400 credit score' => ['Full-Time', 390, 'Fail'],
         'No input' => ['', 0, 'Pass'],
     ]);
 

@@ -103,7 +103,7 @@ class Calculations implements Definitions
         return $this->getVehicleAge() + ($this->actualTerm / 12);
     }
 
-    public function getMaxLend(): float
+    public function getMaxLendBeforeAdjustment(): float
     {
         $maxLend = [
             'age' => $this->maxLendAge(),
@@ -115,6 +115,11 @@ class Calculations implements Definitions
         ];
 
         return min($maxLend);
+    }
+
+    public function getMaxLend()
+    {
+        return min($this->getMaxLendBeforeAdjustment(), $this->getMaxLendAdjustedCreditScore());
     }
 
     public function deposit(): float
@@ -251,6 +256,19 @@ class Calculations implements Definitions
         };
     }
 
+    private function getMaxLendAdjustedCreditScore(): float
+    {
+        if ($this->getMaxLendBeforeAdjustment() < 150000) {
+            if ($this->input->creditScoreRange < 650) {
+                return 75000;
+            }
+
+            return 100000;
+        }
+
+        return 150000;
+    }
+
     private function maxLendAge(): float
     {
         return match (true) {
@@ -263,9 +281,9 @@ class Calculations implements Definitions
     private function maxLendCreditScore(): float
     {
         return match (true) {
-            $this->input->creditScoreRange === 0,
-            $this->input->creditScoreRange >= 650 => self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_OVER_650,
-            default => self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_UNDER_650,
+            $this->input->creditScoreRange === 0 => 150000,
+            $this->input->creditScoreRange < 550 => self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_UNDER_650,
+            default => self::MAXIMUM_LENDING_AMOUNT_CREDIT_SCORE_OVER_650,
         };
     }
 

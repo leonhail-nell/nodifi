@@ -99,7 +99,7 @@ describe(SelfcoLeasing::class, function () {
         'Yellow Goods' => ['Yellow Goods', '', 25],
         'Motor Vehicle' => ['Motor Vehicle', '', 15],
         'Heavy Vehicles - Bus' => ['Heavy Vehicles', 'Bus', 15],
-        'Other Equipment - Industrial Pant - Lathes,Presses, etc' => ['Other Equipment', 'Industrial Pant - Lathes,Presses, etc', 20],
+        'Other Equipment - Industrial Pant - Lathes,Presses, etc' => ['Other Equipment', 'Industrial Plant - Lathes, Presses, etc', 20],
         'Heavy Vehicles - Bus' => ['Heavy Vehicles', 'Trailer (truck)', 30],
         'No inputs' => ['', '', 0],
     ]);

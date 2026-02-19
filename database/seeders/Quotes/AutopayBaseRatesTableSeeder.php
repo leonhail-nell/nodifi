@@ -18,7 +18,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 6.75,
@@ -26,7 +26,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 7.15,
@@ -34,7 +34,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 7.35,
@@ -42,7 +42,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 7.70,
@@ -50,7 +50,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 8.45,
@@ -58,7 +58,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 8.55,
@@ -66,7 +66,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 6.95,
@@ -74,7 +74,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 7.35,
@@ -82,7 +82,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 7.55,
@@ -90,7 +90,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 7.95,
@@ -98,7 +98,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 8.70,
@@ -106,7 +106,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 8.80,
@@ -114,7 +114,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 7.55,
@@ -122,7 +122,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 7.95,
@@ -130,7 +130,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 8.15,
@@ -138,7 +138,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.60,
@@ -146,7 +146,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.35,
@@ -154,7 +154,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 9.45,
@@ -162,7 +162,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 9.35,
@@ -170,7 +170,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.75,
@@ -178,7 +178,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 9.95,
@@ -186,7 +186,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 10.45,
@@ -194,7 +194,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 11.20,
@@ -202,7 +202,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 11.30,
@@ -210,7 +210,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 7.10,
@@ -218,7 +218,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 7.30,
@@ -226,7 +226,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 7.55,
@@ -234,7 +234,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.05,
@@ -242,7 +242,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 8.60,
@@ -250,7 +250,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 8.80,
@@ -258,7 +258,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 7.35,
@@ -266,7 +266,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 7.55,
@@ -274,7 +274,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 7.80,
@@ -282,7 +282,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.35,
@@ -290,7 +290,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 8.90,
@@ -298,7 +298,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 9.10,
@@ -306,7 +306,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 7.90,
@@ -314,7 +314,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 8.10,
@@ -322,7 +322,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 8.35,
@@ -330,7 +330,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.95,
@@ -338,7 +338,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.50,
@@ -346,7 +346,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 9.70,
@@ -354,7 +354,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 9.90,
@@ -362,7 +362,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 10.10,
@@ -370,7 +370,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 10.35,
@@ -378,7 +378,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 11.00,
@@ -386,7 +386,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 11.55,
@@ -394,7 +394,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 11.75,
@@ -402,7 +402,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 7.30,
@@ -410,7 +410,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 7.68,
@@ -418,7 +418,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 8.03,
@@ -426,7 +426,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.35,
@@ -434,7 +434,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.08,
@@ -442,7 +442,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 9.43,
@@ -450,7 +450,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 7.55,
@@ -458,7 +458,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 7.93,
@@ -466,7 +466,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 8.28,
@@ -474,7 +474,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.65,
@@ -482,7 +482,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.38,
@@ -490,7 +490,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 9.73,
@@ -498,7 +498,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.25,
@@ -506,7 +506,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 8.63,
@@ -514,7 +514,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 8.98,
@@ -522,7 +522,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 9.10,
@@ -530,7 +530,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.83,
@@ -538,7 +538,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 10.18,
@@ -546,7 +546,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 10.15,
@@ -554,7 +554,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 10.53,
@@ -562,7 +562,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 10.88,
@@ -570,7 +570,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 11.35,
@@ -578,7 +578,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 12.08,
@@ -586,7 +586,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 12.43,
@@ -594,7 +594,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 7.70,
@@ -602,7 +602,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 8.80,
@@ -610,7 +610,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 9.80,
@@ -618,7 +618,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.75,
@@ -626,7 +626,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 10.15,
@@ -634,7 +634,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 11.00,
@@ -642,7 +642,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.55,
@@ -650,7 +650,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.10,
@@ -658,7 +658,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 10.10,
@@ -666,7 +666,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 9.65,
@@ -674,7 +674,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 10.50,
@@ -682,7 +682,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 11.35,
@@ -690,7 +690,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 9.45,
@@ -698,7 +698,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.90,
@@ -706,7 +706,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 10.90,
@@ -714,7 +714,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 10.55,
@@ -722,7 +722,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 11.30,
@@ -730,7 +730,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 12.15,
@@ -738,7 +738,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 10.70,
@@ -746,7 +746,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 11.80,
@@ -754,7 +754,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 12.80,
@@ -762,7 +762,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 11.90,
@@ -770,7 +770,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 13.30,
@@ -778,7 +778,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::AssetBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 14.15,
@@ -786,7 +786,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 7.55,
@@ -794,7 +794,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 7.95,
@@ -802,7 +802,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 8.15,
@@ -810,7 +810,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.50,
@@ -818,7 +818,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.25,
@@ -826,7 +826,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 9.35,
@@ -834,7 +834,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 7.75,
@@ -842,7 +842,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 8.15,
@@ -850,7 +850,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 8.35,
@@ -858,7 +858,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.75,
@@ -866,7 +866,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.50,
@@ -874,7 +874,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 9.60,
@@ -882,7 +882,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.35,
@@ -890,7 +890,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 8.75,
@@ -898,7 +898,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 8.95,
@@ -906,7 +906,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 9.40,
@@ -914,7 +914,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 10.15,
@@ -922,7 +922,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 10.25,
@@ -930,7 +930,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 10.15,
@@ -938,7 +938,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 10.55,
@@ -946,7 +946,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 10.75,
@@ -954,7 +954,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 11.25,
@@ -962,7 +962,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 12.00,
@@ -970,7 +970,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::OverEightHundredFifty,
+                'credit_score' => CreditScoreRange::Excellent,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 12.10,
@@ -978,7 +978,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 7.90,
@@ -986,7 +986,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 8.10,
@@ -994,7 +994,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 8.35,
@@ -1002,7 +1002,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.85,
@@ -1010,7 +1010,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.40,
@@ -1018,7 +1018,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 9.60,
@@ -1026,7 +1026,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.15,
@@ -1034,7 +1034,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 8.35,
@@ -1042,7 +1042,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 8.60,
@@ -1050,7 +1050,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 9.15,
@@ -1058,7 +1058,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.70,
@@ -1066,7 +1066,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 9.90,
@@ -1074,7 +1074,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.70,
@@ -1082,7 +1082,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 8.90,
@@ -1090,7 +1090,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 9.15,
@@ -1098,7 +1098,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 9.75,
@@ -1106,7 +1106,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 10.30,
@@ -1114,7 +1114,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 10.50,
@@ -1122,7 +1122,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 10.70,
@@ -1130,7 +1130,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 10.90,
@@ -1138,7 +1138,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 11.15,
@@ -1146,7 +1146,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 11.80,
@@ -1154,7 +1154,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 12.35,
@@ -1162,7 +1162,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSevenHundredFiftyAndEightHundredFortyNine,
+                'credit_score' => CreditScoreRange::VeryGood,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 12.55,
@@ -1170,7 +1170,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.10,
@@ -1178,7 +1178,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 8.48,
@@ -1186,7 +1186,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 8.83,
@@ -1194,7 +1194,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 9.15,
@@ -1202,7 +1202,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.88,
@@ -1210,7 +1210,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 10.23,
@@ -1218,7 +1218,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.35,
@@ -1226,7 +1226,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 8.73,
@@ -1234,7 +1234,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 9.08,
@@ -1242,7 +1242,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 9.45,
@@ -1250,7 +1250,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 10.18,
@@ -1258,7 +1258,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 10.53,
@@ -1266,7 +1266,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 9.05,
@@ -1274,7 +1274,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.43,
@@ -1282,7 +1282,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 9.78,
@@ -1290,7 +1290,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 9.90,
@@ -1298,7 +1298,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 10.63,
@@ -1306,7 +1306,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 10.98,
@@ -1314,7 +1314,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 10.95,
@@ -1322,7 +1322,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 11.33,
@@ -1330,7 +1330,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 11.68,
@@ -1338,7 +1338,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 12.15,
@@ -1346,7 +1346,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 12.88,
@@ -1354,7 +1354,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenSixHundredFiftyAndSevenHundredFortyNine,
+                'credit_score' => CreditScoreRange::Good,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 13.23,
@@ -1362,7 +1362,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 8.50,
@@ -1370,7 +1370,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.60,
@@ -1378,7 +1378,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 10.60,
@@ -1386,7 +1386,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 9.55,
@@ -1394,7 +1394,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 10.95,
@@ -1402,7 +1402,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::New,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 11.80,
@@ -1410,7 +1410,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 9.35,
@@ -1418,7 +1418,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 9.90,
@@ -1426,7 +1426,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 10.90,
@@ -1434,7 +1434,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 10.45,
@@ -1442,7 +1442,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 11.30,
@@ -1450,7 +1450,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToFiveYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 12.15,
@@ -1458,7 +1458,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 10.25,
@@ -1466,7 +1466,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 10.70,
@@ -1474,7 +1474,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 11.70,
@@ -1482,7 +1482,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 11.35,
@@ -1490,7 +1490,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 12.10,
@@ -1498,7 +1498,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::ZeroToNineYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 12.95,
@@ -1506,7 +1506,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 11.50,
@@ -1514,7 +1514,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 12.60,
@@ -1522,7 +1522,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => true,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 13.60,
@@ -1530,7 +1530,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::Standard,
                 'rate' => 12.70,
@@ -1538,7 +1538,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::High,
                 'rate' => 14.10,
@@ -1546,7 +1546,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             [
                 'broker_type' => BrokerType::MortgageBroker,
                 'has_property' => false,
-                'credit_score' => CreditScoreRange::BetweenFiveHundredFiftyAndSixHundredFortyNine,
+                'credit_score' => CreditScoreRange::Poor,
                 'age' => VehicleAgeRange::OverTenYears,
                 'lvr' => LoanToValueRatio::VeryHigh,
                 'rate' => 14.95,

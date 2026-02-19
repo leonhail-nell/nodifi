@@ -78,7 +78,15 @@ describe('Metro commercial scenarios', function () {
 
     it('returns correct data for scenario 8', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_8'))['lenders'])
-            ->missing('nod-asset-metro');
+            ->has('nod-asset-metro.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 8.45,
+                'customer-rate' => 8.54,
+                'term-in-months' => 60,
+                'monthly-payment' => 1_045.4,
+                'commission-inc-gst' => 110.0,
+                'bank-fees' => 450.0,
+                'broker-fee' => 495.0,
+            ])->etc());
     });
 
     it('returns correct data for scenario 9', function () {

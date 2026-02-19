@@ -88,8 +88,8 @@ describe(Calculations::class, function () {
         ]));
         expect($autopay->maxLendCreditScore())->toBe($expected);
     })->with([
-        'Credit score more than 700 with self dec' => [850, 'Self Declaration', 150_000],
-        'Credit score less than 700 with self dec' => [650, 'Self Declaration', 100_000],
+        'Credit score more than 550 with self dec' => [650, 'Self Declaration', 150_000],
+        'Credit score less than 550 with self dec' => [500, 'Self Declaration', 100_000],
         'Credit score less than 600' => [500, 'Full Documentation', 50_000],
         'Extremely large inputs' => [999_999_999, 'Full Documentation', 150_000],
         'Negative inputs' => [-500, 'Full Documentation', 50_000],
@@ -108,32 +108,35 @@ describe(Calculations::class, function () {
         ]));
         expect($autopay->maxLendIncomeVerificationType())->toBe($expected);
     })->with([
-        'Credit score more than 700 with self dec' => [850, 'Self Declaration', 150_000],
-        'Credit score less than 700 with self dec' => [650, 'Self Declaration', 100_000],
-        'Credit score less than 600' => [500, 'Full Documentation', 150_000],
+        'Credit score more than 600 with self dec' => [650, 'Self Declaration', 150_000],
+        'Credit score less than 600 with self dec' => [500, 'Self Declaration', 100_000],
+        'Credit score more than 550' => [550, 'Full Documentation', 150_000],
+        'Credit score less than 550' => [500, 'Full Documentation', 100_000],
         'Extremely large inputs' => [999_999_999, 'Full Documentation', 150_000],
-        'Negative inputs' => [-500, 'Full Documentation', 150_000],
-        'Empty inputs' => [0, '', 150_000],
-        'Missing inputs' => [null, null, 150_000],
+        'Negative inputs' => [-500, 'Full Documentation', 100_000],
+        'Empty inputs' => [0, '', 100_000],
+        'Missing inputs' => [null, null, 100_000],
     ]);
 
     it('includes maximum lending amount for abn and gst correctly', function (
+        ?string $incomeVerificationMethod,
         ?float $abn,
         ?float $gst,
         float $expected,
     ) {
         $autopay = new Calculations(Input::fromArray([
+            'business_income_verification_method' => $incomeVerificationMethod,
             'abn_registered_term' => $abn,
             'gst_registered_term' => $gst,
         ]));
         expect($autopay->maxLendAbnGst())->toBe($expected);
     })->with([
-        'Abn and gst are more than 1' => [2.5, 2.5, 150_000],
-        'Abn and gst are less than 0.25' => [0.10, 0.10, 100_000],
-        'Extremely large inputs' => [999_999_999, 999_999_999, 150_000],
-        'Negative inputs' => [-1, -1, 100_000],
-        'Empty inputs' => [0, 0, 100_000],
-        'Missing inputs' => [null, null, 100_000],
+        'Abn and gst are more than 1 self dec' => ['Self Declaration', 2.5, 2.5, 150_000],
+        'Abn and gst are less than 0.25 self dec' => ['Self Declaration', 0.10, 0.10, 100_000],
+        'Extremely large inputs' => ['Full Documentation', 999_999_999, 999_999_999, 150_000],
+        'Negative inputs' => ['Full Documentation', -1, -1, 100_000],
+        'Empty inputs' => ['Full Documentation', 0, 0, 100_000],
+        'Missing inputs' => ['Full Documentation', null, null, 100_000],
     ]);
 
     it('includes maximum lending amount for vehicle age correctly', function (?int $vehicleYear, float $expected) {

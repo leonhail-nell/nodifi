@@ -44,20 +44,19 @@ class Calculations implements Definitions
         return min(static::MAXIMUM_BROKER_FEE, $this->input['requested_broker_fee']);
     }
 
-    public function getMaxAgeEOT()
+    public function getMaxAgeEOT(): int
     {
-        if (in_array($this->getAssetCategory(), [
-            'Secondary (Property Owner)',
-            'Secondary (Non Property Owner)',
-            'Tertiary (Property Owner)',
-            'Tertiary (Non Property Owner)',
-        ])) {
-            return 10;
-        } elseif ($this->input['abn_registered_term'] < 2 && $this->input['abn_registered_term'] > 0) {
-            return 15;
-        }
+        $assetCategory = $this->getAssetCategory();
 
-        return 20;
+        return match (true) {
+            $assetCategory === AssetCategory::SecondaryNonPropertyOwner,
+            $assetCategory === AssetCategory::TertiaryPropertyOwner,
+            $assetCategory === AssetCategory::TertiaryNonPropertyOwner => self::MAX_AGE_EOT_LOW,
+            $this->input->abnRegisteredTerm < 2 && $this->input->abnRegisteredTerm > 0,
+            $assetCategory === AssetCategory::SecondaryPropertyOwner => self::MAX_AGE_EOT_MEDIUM,
+            $assetCategory === AssetCategory::MotorVehicleAndPrimaryNonPropertyOwner => self::MAX_AGE_EOT_HIGH,
+            default => self::MAX_AGE_EOT_VERY_HIGH
+        };
     }
 
     public function getRequestedAgeEOT()
@@ -92,7 +91,7 @@ class Calculations implements Definitions
             return 84;
         }
 
-        if ($this->getAssetCategory() == 'MV & Primary (Property Owner)') {
+        if ($this->getAssetCategory() === AssetCategory::MotorVehicleAndPrimaryPropertyOwner) {
             return 72;
         }
 
@@ -211,19 +210,23 @@ class Calculations implements Definitions
         return ($this->input['sub_asset_type'] == 'Boat - Trailered' || $this->input['sub_asset_type'] == 'Boat - Moared' || $this->input['sub_asset_type'] == 'Jetski') ? 4 : 0;
     }
 
-    public function getAssetCategory(): ?string
+    public function getAssetCategory(): ?AssetCategory
     {
+        if ($this->input->isPropertyOwner()) {
+            return match (true) {
+                $this->isPrimaryAssets(),
+                $this->input->subAssetType === AssetTypeHeavyVehicle::PrimeMover->value => AssetCategory::MotorVehicleAndPrimaryPropertyOwner,
+                $this->isSecondaryAssets() => AssetCategory::SecondaryPropertyOwner,
+                $this->isTertiaryAssets() => AssetCategory::TertiaryPropertyOwner,
+                default => null,
+            };
+        }
+
         return match (true) {
-            $this->input->subAssetType === AssetTypeHeavyVehicle::PrimeMover->value => null,
-            $this->isPrimaryAssets() => $this->input->isPropertyOwner()
-                ? AssetCategory::MotorVehicleAndPrimaryPropertyOwner->value
-                : AssetCategory::MotorVehicleAndPrimaryNonPropertyOwner->value,
-            $this->isSecondaryAssets() => $this->input->isPropertyOwner()
-                ? AssetCategory::SecondaryPropertyOwner->value
-                : AssetCategory::SecondaryNonPropertyOwner->value,
-            $this->isTertiaryAssets() => $this->input->isPropertyOwner()
-                ? AssetCategory::TertiaryPropertyOwner->value
-                : AssetCategory::TertiaryNonPropertyOwner->value,
+            $this->isPrimaryAssets(),
+            $this->input->subAssetType === AssetTypeHeavyVehicle::PrimeMover->value => AssetCategory::MotorVehicleAndPrimaryNonPropertyOwner,
+            $this->isSecondaryAssets() => AssetCategory::SecondaryNonPropertyOwner,
+            $this->isTertiaryAssets() => AssetCategory::TertiaryNonPropertyOwner,
             default => null,
         };
     }
@@ -237,7 +240,8 @@ class Calculations implements Definitions
             $this->input->abnRegisteredTerm >= 2 && $this->input->gstRegisteredTerm < 1 => AgeTerm::AbnOverTwoYearsNoGst,
             $this->getAdjustedAgeEOT() <= 10 => AgeTerm::AbnOverTwoYearsEotTen,
             $this->getAdjustedAgeEOT() <= 15 => AgeTerm::AbnOverTwoYearsEotFifteen,
-            default => AgeTerm::AbnOverTwoYearsEotTwenty
+            $this->getAdjustedAgeEOT() <= 20 => AgeTerm::AbnOverTwoYearsEotTwenty,
+            default => AgeTerm::AbnOverTwoYearsEotTwentyFive
         };
     }
 
@@ -282,7 +286,7 @@ class Calculations implements Definitions
             'age' => $this->getRateColumn(),
         ])->value('rate') ?: 0;
 
-        return $rate > 0 ? $rate : 0.0;
+        return $rate > 0 ? ($rate + $this->primeMoverRateLoading()) : 0.0;
     }
 
     public function getBrokerageLoading()
@@ -407,7 +411,7 @@ class Calculations implements Definitions
             && $this->input->gstRegisteredTerm >= 2
             && $this->getRequestedAgeEOT() <= 10
             && $this->input->creditScoreRange >= 600
-            && AssetCategory::tryFromNull($this->getAssetCategory())?->isNonTertiaryAssets();
+            && AssetCategory::tryFromNull($this->getAssetCategory()?->value)?->isNonTertiaryAssets();
     }
 
     public function isAPlusDoubleEligible()
@@ -416,7 +420,7 @@ class Calculations implements Definitions
             && $this->input->gstRegisteredTerm >= 4
             && $this->input->securityAge() <= 3
             && $this->input->creditScoreRange >= 600
-            && AssetCategory::tryFromNull($this->getAssetCategory())?->isNonTertiaryAssets();
+            && AssetCategory::tryFromNull($this->getAssetCategory()?->value)?->isNonTertiaryAssets();
     }
 
     public function getMaxLend(): float
@@ -425,7 +429,15 @@ class Calculations implements Definitions
             $this->maxLendAsset(),
             $this->maxLendCreditScore(),
             $this->maxLendPropertyOwnership(),
+            $this->maxLendAbnLength(),
         ]);
+    }
+
+    private function primeMoverRateLoading(): float
+    {
+        return ($this->input->subAssetType === AssetTypeHeavyVehicle::PrimeMover->value)
+            ? self::RATE_LOADING_PRIME_MOVER
+            : 0.0;
     }
 
     private function maxLendAsset(): float
@@ -469,6 +481,17 @@ class Calculations implements Definitions
         }
 
         return self::MAX_LEND_PROPERTY_OWNER_DEFAULT;
+    }
+
+    private function maxLendAbnLength(): float
+    {
+        if ($this->input->businessIncomeVerificationMethod()?->isSelfDeclaration()) {
+            return $this->input->abnRegisteredTerm >= 3
+                ? self::MAX_LEND_ABN_HIGH
+                : self::MAX_LEND_ABN_LOW;
+        }
+
+        return self::MAX_LEND_ABN_STANDARD;
     }
 
     private function isPrimaryAssets(): bool

@@ -13,7 +13,7 @@ uses(
 )->group('Quotes', 'Quotes-Scenarios', 'Quotes-Scenarios-Commercial', 'Quotes-Autopay-Commercial');
 
 beforeEach(function () {
-    test()->travelTo('2025-05-20');
+    test()->travelTo('2026-02-12');
 });
 
 describe('Auto Commercial commercial scenarios', function () {
@@ -37,7 +37,15 @@ describe('Auto Commercial commercial scenarios', function () {
 
     it('returns correct data for scenario 3', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_3'))['lenders'])
-            ->missing('nod-asset-autopay-commercial.actual-payment');
+            ->has('nod-asset-autopay-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 12.03,
+                'customer-rate' => 14.03,
+                'term-in-months' => 60,
+                'monthly-payment' => 1_689.87,
+                'commission-inc-gst' => 3_602.0,
+                'bank-fees' => 550.0,
+                'broker-fee' => 1_490.0,
+            ])->etc());
     });
 
     it('returns correct data for scenario 4', function () {

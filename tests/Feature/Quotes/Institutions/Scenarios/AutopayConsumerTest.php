@@ -13,7 +13,7 @@ uses(
 )->group('Quotes', 'Quotes-Scenarios', 'Quotes-Scenarios-Consumer', 'Autopay-Consumer');
 
 beforeEach(function () {
-    test()->travelTo('2025-05-20');
+    test()->travelTo('2026-02-12');
 });
 
 describe('Autopay Consumer consumer scenarios', function () {
@@ -58,10 +58,10 @@ describe('Autopay Consumer consumer scenarios', function () {
     it('returns correct data for scenario 7', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_7'))['lenders'])
             ->has('nod-asset-autopay-consumer.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 9.18,
-                'customer-rate' => 9.18,
+                'base-rate' => 9.30,
+                'customer-rate' => 9.30,
                 'term-in-months' => 36,
-                'monthly-payment' => 1_034.05,
+                'monthly-payment' => 1_035.84,
                 'commission-inc-gst' => 640.80,
                 'bank-fees' => 550.0,
                 'broker-fee' => 1_490.0,
@@ -75,7 +75,15 @@ describe('Autopay Consumer consumer scenarios', function () {
 
     it('returns correct data for scenario 9', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_9'))['lenders'])
-            ->missing('nod-asset-autopay-consumer');
+            ->has('nod-asset-autopay-consumer.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 10.33,
+                'customer-rate' => 10.33,
+                'term-in-months' => 84,
+                'monthly-payment' => 876.94,
+                'commission-inc-gst' => 0.0,
+                'bank-fees' => 550.0,
+                'broker-fee' => 990.0,
+            ])->etc());
     });
 
     it('returns correct data for scenario 10', function () {
@@ -83,8 +91,8 @@ describe('Autopay Consumer consumer scenarios', function () {
             ->has('nod-asset-autopay-consumer.actual-payment', fn (AssertableJson $json) => $json->whereAll([
                 'base-rate' => 13.58,
                 'customer-rate' => 15.18,
-                'term-in-months' => 60,
-                'monthly-payment' => 538.91,
+                'term-in-months' => 48,
+                'monthly-payment' => 627.9,
                 'commission-inc-gst' => 881.60,
                 'bank-fees' => 550.0,
                 'broker-fee' => 1_490.0,
