@@ -46,7 +46,7 @@ import { GenerateBrokerAcknowledgementDialog } from '../../Applications/Generate
 import { SendBankStatementRequestDrawer } from '../../Applications/SendBankStatementRequestDrawer/SendBankStatementRequestDrawer.component';
 import { SendPrivacyPolicyAndCreditGuideDialog } from '../../Applications/SendPrivacyPolicyAndCreditGuideDialog.component';
 import { SubmitCoPilotDialog } from '../../Applications/SubmitCoPilotDialog.component';
-import { LinkToIntroducerDrawer } from '../../NewCRM/Organisations/LinkToIntroducerDrawer.component';
+import { LinkToIntroducerDrawer } from '../../Individuals/IndividualIntroducer/LinkToIntroducerDrawer.component';
 import { CoPilotIcon } from '../Icons/CoPilotIcon.component';
 
 interface ActionButtonProps extends StackProps {

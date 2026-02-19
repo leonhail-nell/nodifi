@@ -24,9 +24,10 @@ export const individuals = {
       introducer: {
         path: 'introducer',
         href: (individual: string) => `/individuals/${individual}/introducer` as const,
-        edit: {
-          path: 'edit',
-          href: (individual: string) => `/individuals/${individual}/introducer/edit` as const,
+        introducer: {
+          path: ':introducer',
+          href: (individual: string, introducer: string) =>
+            `/individuals/${individual}/introducer/${introducer}` as const,
         },
       },
       relationships: {

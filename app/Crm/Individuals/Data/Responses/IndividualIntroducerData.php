@@ -17,6 +17,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class IndividualIntroducerData extends Data
 {
     public function __construct(
+        public string $id,
         public bool $isActive,
         public bool $isAfx,
         public bool $isPrincipalAgreementHolder,
@@ -42,6 +43,7 @@ class IndividualIntroducerData extends Data
         $applications = $user->referredApplications;
 
         return new self(
+            id: $user->id,
             isActive: $user->active && $group->active,
             isAfx: $group->usesAfx(),
             isPrincipalAgreementHolder: $group
@@ -53,7 +55,7 @@ class IndividualIntroducerData extends Data
             roles: collect([
                 $user->userSetting?->introducer ? 'Introducer' : '',
                 $user->userSetting?->introducer_support ? 'Support' : '',
-            ])->filter()->all(),
+            ])->filter()->values()->all(),
             numberOfReferrals: $applications->count() ?: 0,
             totalLending: $applications
                 ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false)
@@ -73,14 +75,14 @@ class IndividualIntroducerData extends Data
             introducerPhone: $user->userSetting?->introducer_phone ?: '',
             applications: $applications
                 ->filter(fn (Application $application) => ! ($application->status?->isClosedWon() ?: false))
-                ->values()
                 ->sortByDesc->created_at
+                ->values()
                 ->map(ApplicationRowData::fromApplication(...))
                 ->all(),
             loans: $applications
                 ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false)
-                ->values()
                 ->sortByDesc->created_at
+                ->values()
                 ->map(LoanRowData::fromApplication(...))
                 ->all(),
         );

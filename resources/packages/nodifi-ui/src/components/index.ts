@@ -671,6 +671,7 @@ export { EditIndividualDetailsForm } from './Individuals/EditIndividualDetailsFo
 export { HomeContent } from './Individuals/HomeContent.component';
 export { IndividualApplicationsTable } from './Individuals/IndividualApplicationsTable.component';
 export { IndividualDocuments } from './Individuals/IndividualDocuments.component';
+export { IndividualIntroducerContent } from './Individuals/IndividualIntroducer/IndividualIntroducerContent.component';
 export { IndividualLoansTable } from './Individuals/IndividualLoansTable.component';
 export { IndividualPersonalDetails } from './Individuals/IndividualPersonalDetails.component';
 export { IndividualRelatedApplicationsTable } from './Individuals/IndividualRelatedApplicationsTable.component';
@@ -680,7 +681,6 @@ export { DealDataContent } from './NewCRM/DealDataContent.component';
 export { DealSummaryHeading } from './NewCRM/DealSummaryHeading.component';
 export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
-export { IndividualIntroducerContent } from './NewCRM/IndividualIntroducerContent.component';
 export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
 export { AddConnectionDrawer } from './Organisations/AddConnectionDrawer/AddConnectionDrawer.component';
 export { AddEntityDrawer, type AddEntityDrawerContact } from './Organisations/AddEntityDrawer.component';

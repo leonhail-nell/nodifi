@@ -3,7 +3,6 @@ import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
 import LoginIcon from '@mui/icons-material/Login';
 import { Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
-import { useGetOrganisationIntroducers, useValidatedParams } from '../../hooks';
 import { NewCrmInsightItem } from '../../types';
 import { ApplicationsTable } from '../common/ApplicationsTable.component';
 import { IconTile } from '../common/IconTile.component';
@@ -11,28 +10,24 @@ import { InsightsSection } from '../common/InsightsSection.component';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LoansTable } from '../common/LoansTable.component';
-import { PageLoader } from '../common/Page/PageLoader';
 import { IntroducerContactsTable } from './IntroducerContactsTable.component';
 
-export const OrganisationIntroducerContent = () => {
-  const { organisation } = useValidatedParams('organisation');
-  const { data: introducerData, isSuccess } = useGetOrganisationIntroducers(organisation, { throwOnError: true });
-
+export const OrganisationIntroducerContent = ({
+  introducerData,
+}: {
+  introducerData: App.Crm.Organisations.Data.Responses.OrganisationIntroducerData;
+}) => {
   const insightsData: NewCrmInsightItem[] = useMemo(
     () =>
       introducerData
         ? [
-            { label: 'Number of Referrals', value: introducerData?.numberOfReferrals },
-            { label: 'Total Lending', value: introducerData?.totalLending.currency },
-            { label: 'Total Commission', value: introducerData?.totalCommissions.currency },
+            { label: 'Number of Referrals', value: introducerData.numberOfReferrals },
+            { label: 'Total Lending', value: introducerData.totalLending.currency },
+            { label: 'Total Commission', value: introducerData.totalCommissions.currency },
           ]
         : [],
     [introducerData]
   );
-
-  if (!isSuccess) {
-    return <PageLoader isLoading />;
-  }
 
   return (
     <Stack spacing={3}>
@@ -49,7 +44,7 @@ export const OrganisationIntroducerContent = () => {
             height={'32px'}
             iconSize="small"
           />
-          <KeyValue keyText={'Agreement Type'} valueText={introducerData?.agreementType ?? '-'} />
+          <KeyValue keyText={'Agreement Type'} valueText={introducerData.agreementType ?? '-'} />
         </Stack>
         <Stack spacing={1} direction={'row'} alignItems={'center'}>
           <IconTile
@@ -60,7 +55,7 @@ export const OrganisationIntroducerContent = () => {
             height={'32px'}
             iconSize="small"
           />
-          <KeyValue keyText={'Introducer Category'} valueText={introducerData?.introducerCategory ?? '-'} />
+          <KeyValue keyText={'Introducer Category'} valueText={introducerData.introducerCategory ?? '-'} />
         </Stack>
         <Stack spacing={1} direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
           <Stack spacing={1} direction={'row'} alignItems={'center'}>
@@ -74,7 +69,7 @@ export const OrganisationIntroducerContent = () => {
             />
             <KeyValue
               keyText={'Referral Portal'}
-              valueText={introducerData?.isReferralPortalActive ? 'Active' : 'Inactive'}
+              valueText={introducerData.isReferralPortalActive ? 'Active' : 'Inactive'}
             />
           </Stack>
         </Stack>
@@ -84,13 +79,13 @@ export const OrganisationIntroducerContent = () => {
           Accounts Payable
         </Typography>
         <LayoutGrid container breakPoints={{ xs: 12, sm: 3, md: 3 }}>
-          <KeyValue keyText={'Account Name'} valueText={introducerData?.introducerBankAccountName || '-'} />
+          <KeyValue keyText={'Account Name'} valueText={introducerData.introducerBankAccountName || '-'} />
           <Stack direction={'row'} spacing={3}>
-            <KeyValue keyText={'BSB'} valueText={introducerData?.introducerBankAccountBsb || '-'} />
-            <KeyValue keyText={'Account Number'} valueText={introducerData?.introducerBankAccountNumber || '-'} />
+            <KeyValue keyText={'BSB'} valueText={introducerData.introducerBankAccountBsb || '-'} />
+            <KeyValue keyText={'Account Number'} valueText={introducerData.introducerBankAccountNumber || '-'} />
           </Stack>
-          <KeyValue keyText={'Primary Accounts Email'} valueText={introducerData?.introducerPrimaryEmail || '-'} />
-          <KeyValue keyText={'Secondary Accounts Email'} valueText={introducerData?.introducerSecondaryEmail || '-'} />
+          <KeyValue keyText={'Primary Accounts Email'} valueText={introducerData.introducerPrimaryEmail || '-'} />
+          <KeyValue keyText={'Secondary Accounts Email'} valueText={introducerData.introducerSecondaryEmail || '-'} />
         </LayoutGrid>
       </Stack>
       <IntroducerContactsTable contacts={introducerData.introducerContacts} />

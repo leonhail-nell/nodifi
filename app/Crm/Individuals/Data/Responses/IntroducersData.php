@@ -28,8 +28,8 @@ class IntroducersData extends Data
             introducerUsers: $individual
                 ->introducerUsers
                 ->filter(fn (User $user) => $user->defaultGroupOrFail()->introducerOrganisations->isNotEmpty())
-                ->values()
                 ->sortByDesc->created_at
+                ->values()
                 ->map(IndividualIntroducerData::fromUser(...))
                 ->all()
         );
