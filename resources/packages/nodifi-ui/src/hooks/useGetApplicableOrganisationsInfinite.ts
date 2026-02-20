@@ -10,7 +10,7 @@ export const useGetApplicableOrganisationsInfinite = (
   perPage: number = 100,
   options?: { throwOnError: boolean }
 ) => {
-  return usePaginatedInfiniteScroll<App.Crm.Organisations.Data.Responses.ApplicableEntityData>({
+  return usePaginatedInfiniteScroll<App.Data.ApplicableEntityData>({
     queryKey: ['organisations', organisation, 'entity-structure', 'applicable-organisations-infinite', data, perPage],
     queryFn: ({ pageParam }) =>
       clientApi.get(`organisations/${organisation}/entity-structure/applicable-organisations`, {

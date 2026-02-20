@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Http\Requests;
 
+use App\Models\Application\Part;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 final class GetAvailableContactsRequest extends FormRequest
 {
-    /**
-     * @return array<string, array<int, string>>
-     */
     public function rules(): array
     {
         return [
@@ -38,6 +37,17 @@ final class GetAvailableContactsRequest extends FormRequest
                 'nullable',
                 'string',
                 'max:255',
+            ],
+            'parentPartId' => [
+                'nullable',
+                'required_with:partKindId',
+                Rule::exists(Part::class, 'id')
+                    ->where('application_id', $this->application?->id),
+            ],
+            'partKindId' => [
+                'nullable',
+                'required_with:parentPartId',
+                'string',
             ],
         ];
     }

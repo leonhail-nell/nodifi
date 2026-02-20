@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
-use App\ApplicationForms\Enums\ContactType;
+use App\Enums\ApplicableEntityType;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
@@ -16,7 +19,7 @@ uses(TenantedTestCase::class)
 beforeEach(function () {
     $this->actor = $this->resolveActor('user');
 
-    $this->application = Application::factory()->create([
+    $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
         'group_id' => $this->actor->default_group_id,
     ]);
@@ -52,12 +55,10 @@ it('returns the expected json structure', function () {
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())
             ->toHaveCount(1)
-            ->{0}->contactType->toBe(ContactType::Person->value)
-            ->{0}->firstName->toBe('John')
-            ->{0}->lastName->toBe('Doe')
-            ->{0}->middleName->toBe('William')
-            ->{0}->email->toBe('john.doe@example.com')
-            ->{0}->phone->toBe('0412345678')
+            ->{0}->type->toBe(ApplicableEntityType::Person->value)
+            ->{0}->title->toBe('John William Doe')
+            ->{0}->subtitles->toContain('0412345678')
+            ->{0}->subtitles->toContain('john.doe@example.com')
         );
 });
 
@@ -84,5 +85,79 @@ it('accepts filter query parameters', function () {
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())
             ->toHaveCount(1)
+        );
+});
+
+it('validates parentPartId is required when partKindId is provided', function () {
+    actingAs($this->actor);
+
+    getJson(
+        route('api.v2.applications.available-contacts', [
+            'application' => $this->application->guid,
+            'partKindId' => (string) Part::director(),
+        ]),
+    )
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['parentPartId']);
+});
+
+it('validates partKindId is required when parentPartId is provided', function () {
+    actingAs($this->actor);
+
+    $person = Person::factory()->for($this->application)->create();
+
+    $part = AddApplicationPart::make($this->application)
+        ->add($person)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    getJson(
+        route('api.v2.applications.available-contacts', [
+            'application' => $this->application->guid,
+            'parentPartId' => $part->id,
+        ]),
+    )
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['partKindId']);
+});
+
+it('accepts both parentPartId and partKindId together', function () {
+    actingAs($this->actor);
+
+    $person = Person::factory()->for($this->application)->create([
+        'first_name' => 'John',
+        'last_name' => 'Doe',
+    ]);
+
+    $part = AddApplicationPart::make($this->application)
+        ->add(Business::factory()
+            ->for($this->application)
+            ->commercialCompany()
+            ->create()
+        )
+        ->toLoan()
+        ->as(Part::specialPurposeVehicle())
+        ->save();
+
+    AddApplicationPart::make($this->application)
+        ->add($person)
+        ->toLoan()
+        ->as(Part::specialPurposeVehicle())
+        ->save();
+
+    getJson(
+        route('api.v2.applications.available-contacts', [
+            'application' => $this->application->guid,
+            'parentPartId' => $part->id,
+            'partKindId' => (string) Part::director(),
+        ]),
+    )
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->toHaveCount(1)
+            ->{0}->type->toBe(ApplicableEntityType::Person->value)
+            ->{0}->title->toContain('John')
+            ->{0}->title->toContain('Doe')
         );
 });

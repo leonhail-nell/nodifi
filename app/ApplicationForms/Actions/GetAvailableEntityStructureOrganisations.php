@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Actions;
 
-use App\ApplicationForms\Enums\OrganisationType;
-use App\Enums\Crm;
+use App\Enums\ApplicableEntityType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
@@ -26,6 +25,7 @@ final readonly class GetAvailableEntityStructureOrganisations
     public function __invoke(
         Application $application,
         Group $brokerGroup,
+        bool $isNodifiUser = false,
         bool $excludeRootBusinesses = false,
         ?Part $parentPart = null,
         ?string $name = null,
@@ -39,8 +39,8 @@ final readonly class GetAvailableEntityStructureOrganisations
             ->filter(fn (Business $business) => $business->detectCyclicDependency($parentPart?->child))
             ->pluck('id');
 
-        return match ($brokerGroup->crm) {
-            Crm::NewCRM => $this->getNewCrmOrganisations(
+        return match (true) {
+            $isNodifiUser && $brokerGroup->can_access_new_crm => $this->getNewCrmOrganisations(
                 $application,
                 $brokerGroup,
                 $excludeRootBusinesses,
@@ -108,7 +108,7 @@ final readonly class GetAvailableEntityStructureOrganisations
             ->notArchived()
             ->select([
                 'id',
-                DB::raw("'".OrganisationType::Organisation->value."' as entity_type"),
+                DB::raw("'".ApplicableEntityType::Organisation->value."' as entity_type"),
                 DB::raw('COALESCE(legal_name, business_name) as name'),
                 'abn',
                 'acn',
@@ -141,7 +141,7 @@ final readonly class GetAvailableEntityStructureOrganisations
             )
             ->select([
                 'id',
-                DB::raw("'".OrganisationType::Business->value."' as entity_type"),
+                DB::raw("'".ApplicableEntityType::Business->value."' as entity_type"),
                 DB::raw('COALESCE(business_legal_name, registered_business_name) as name'),
                 'abn_number as abn',
                 'acn_number as acn',
@@ -168,6 +168,7 @@ final readonly class GetAvailableEntityStructureOrganisations
                 filled($kindId),
                 fn ($q) => $q->where('kind_id', $kindId)
             )
+            ->orderBy('entity_type')
             ->orderBy('name')
             ->limit(self::LIMIT)
             ->get();

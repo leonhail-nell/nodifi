@@ -10,7 +10,7 @@ export const useGetApplicableApplicationFormOrganisationsInfinite = (
   enabled: boolean = false,
   perPage: number = 100
 ) => {
-  return usePaginatedInfiniteScroll<App.Crm.Organisations.Data.Responses.ApplicableEntityData>({
+  return usePaginatedInfiniteScroll<App.Data.ApplicableEntityData>({
     queryKey: [
       'applications',
       application,

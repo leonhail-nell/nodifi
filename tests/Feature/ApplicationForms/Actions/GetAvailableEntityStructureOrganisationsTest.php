@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\ApplicationForms\Actions\GetAvailableEntityStructureOrganisations;
-use App\ApplicationForms\Enums\OrganisationType;
+use App\Enums\ApplicableEntityType;
 use App\Enums\Crm;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -90,6 +90,7 @@ it('returns a collection of stdClass rows for newcrm groups', function () {
     $result = $this->action->__invoke(
         application: $this->application,
         brokerGroup: $group->refresh(),
+        isNodifiUser: true,
     );
 
     expect($result)
@@ -97,7 +98,7 @@ it('returns a collection of stdClass rows for newcrm groups', function () {
         ->toHaveCount(1)
         ->and($result->first())
         ->toBeInstanceOf(stdClass::class)
-        ->entity_type->toBe(OrganisationType::Organisation->value)
+        ->entity_type->toBe(ApplicableEntityType::Organisation->value)
         ->name->toBe('CRM Organisation Pty Ltd');
 });
 
@@ -132,13 +133,54 @@ it('combines organisations and businesses for newcrm groups', function () {
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
+        isNodifiUser: true,
     );
 
     expect($result)
         ->toHaveCount(2)
         ->sequence(
-            fn ($item) => $item->entity_type->toBe(OrganisationType::Business->value),
-            fn ($item) => $item->entity_type->toBe(OrganisationType::Organisation->value),
+            fn ($item) => $item->entity_type->toBe(ApplicableEntityType::Business->value),
+            fn ($item) => $item->entity_type->toBe(ApplicableEntityType::Organisation->value),
+        );
+});
+
+it('orders by entity type first then by name', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Delta Corp']);
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Beta Corp']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create(['legal_name' => 'Alpha Corp']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create(['legal_name' => 'Charlie Corp']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        isNodifiUser: true,
+    );
+
+    expect($result)
+        ->toHaveCount(4)
+        ->sequence(
+            fn ($item) => $item->entity_type->toBe(ApplicableEntityType::Business->value)->name->toBe('Beta Corp'),
+            fn ($item) => $item->entity_type->toBe(ApplicableEntityType::Business->value)->name->toBe('Delta Corp'),
+            fn ($item) => $item->entity_type->toBe(ApplicableEntityType::Organisation->value)->name->toBe('Alpha Corp'),
+            fn ($item) => $item->entity_type->toBe(ApplicableEntityType::Organisation->value)->name->toBe('Charlie Corp'),
         );
 });
 
@@ -161,6 +203,7 @@ it('excludes archived organisations', function () {
     $result = $this->action->__invoke(
         application: $this->application,
         brokerGroup: $group->refresh(),
+        isNodifiUser: true,
     );
 
     expect($result)
@@ -186,6 +229,7 @@ it('only returns organisations owned by the application group', function () {
     $result = $this->action->__invoke(
         application: $this->application,
         brokerGroup: $group->refresh(),
+        isNodifiUser: true,
     );
 
     expect($result)
@@ -216,12 +260,13 @@ it('does not duplicate when an organisation is linked to an application business
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
+        isNodifiUser: true,
     );
 
     expect($result)
         ->toHaveCount(1)
         ->and($result->first())
-        ->entity_type->toBe(OrganisationType::Organisation->value)
+        ->entity_type->toBe(ApplicableEntityType::Organisation->value)
         ->name->toBe('Linked Org');
 });
 
@@ -415,6 +460,7 @@ it('filters organisations and businesses by name for newcrm groups', function ()
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
+        isNodifiUser: true,
         name: 'acme',
     );
 
@@ -455,6 +501,7 @@ it('filters organisations and businesses by abn for newcrm groups', function () 
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
+        isNodifiUser: true,
         abn: '123',
     );
 
@@ -495,6 +542,7 @@ it('filters organisations and businesses by acn for newcrm groups', function () 
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
+        isNodifiUser: true,
         acn: '123',
     );
 
@@ -528,6 +576,7 @@ it('filters organisations and businesses by kindId for newcrm groups', function 
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
+        isNodifiUser: true,
         kindId: (string) BusinessKind::company(),
     );
 
@@ -596,6 +645,7 @@ it('excludes root businesses for newcrm groups when excludeRootBusinesses is tru
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
+        isNodifiUser: true,
         excludeRootBusinesses: true,
     );
 
@@ -686,14 +736,15 @@ it('excludes cyclic businesses for newcrm groups', function () {
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
+        isNodifiUser: true,
         parentPart: $parentPart,
     );
 
     expect($result)
         ->toHaveCount(2)
         ->sequence(
-            fn ($item) => $item->name->toBe('Some Organisation'),
             fn ($item) => $item->name->toBe('Unrelated Business'),
+            fn ($item) => $item->name->toBe('Some Organisation'),
         );
 });
 
@@ -737,4 +788,35 @@ it('limits returned results to 100', function () {
         application: $this->application->refresh(),
         brokerGroup: $this->actor->defaultGroup,
     ))->toHaveCount(100);
+});
+
+it('returns only businesses for non-nodifi users on newcrm groups', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create([
+            'business_legal_name' => 'Acme Corp',
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create([
+            'legal_name' => 'CRM Organisation',
+        ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application,
+        brokerGroup: $group->refresh(),
+        isNodifiUser: false,
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->toBeInstanceOf(Business::class)
+        ->business_legal_name->toBe('Acme Corp');
 });

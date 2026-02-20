@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Http\Controllers;
 
-use App\Crm\Organisations\Data\Responses\ApplicableEntityData;
 use App\Crm\Organisations\Http\Requests\GetIntroducerApplicableIndividualsRequest;
+use App\Data\ApplicableEntityData;
 use App\Models\Crm\Organisation;
 use Illuminate\Http\Response;
 

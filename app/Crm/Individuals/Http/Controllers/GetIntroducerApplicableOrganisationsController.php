@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Crm\Individuals\Http\Controllers;
 
 use App\Crm\Individuals\Http\Requests\GetIntroducerApplicableOrganisationsRequest;
-use App\Crm\Organisations\Data\Responses\ApplicableEntityData;
+use App\Data\ApplicableEntityData;
 use App\Enums\Platform;
 use App\Models\Crm\Individual;
 

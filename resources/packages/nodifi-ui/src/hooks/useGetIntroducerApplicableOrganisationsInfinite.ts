@@ -8,7 +8,7 @@ export const useGetIntroducerApplicableOrganisationsInfinite = (
   perPage: number = 100,
   options?: { throwOnError: boolean }
 ) => {
-  return usePaginatedInfiniteScroll<App.Crm.Organisations.Data.Responses.ApplicableEntityData>({
+  return usePaginatedInfiniteScroll<App.Data.ApplicableEntityData>({
     queryKey: ['individuals', individual, 'introducers', 'applicable-organisations', { filter, perPage }],
     queryFn: ({ pageParam }) =>
       clientApi.get(`individuals/${individual}/introducers/applicable-organisations`, {

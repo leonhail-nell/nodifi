@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\ApplicationForms\Enums\OrganisationType;
+use App\Enums\ApplicableEntityType;
 use App\Enums\Crm;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -57,10 +57,10 @@ it('returns the expected business json structure', function () {
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())
             ->toHaveCount(1)
-            ->{0}->entityType->toBe(OrganisationType::Business->value)
-            ->{0}->name->toBe('Acme Corp')
-            ->{0}->abn->toBe('12345678901')
-            ->{0}->acn->toBe('123456789')
+            ->{0}->type->toBe(ApplicableEntityType::Business->value)
+            ->{0}->title->toBe('Acme Corp')
+            ->{0}->subtitles->toContain('ABN 12345678901')
+            ->{0}->subtitles->toContain('ACN 123456789')
         );
 });
 
@@ -98,14 +98,14 @@ it('returns the expected ordered union json structure', function () {
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())
             ->toHaveCount(2)
-            ->{0}->entityType->toBe(OrganisationType::Business->value)
-            ->{0}->name->toBe('Acme Corp')
-            ->{0}->abn->toBe('12345678901')
-            ->{0}->acn->toBe('123456789')
-            ->{1}->entityType->toBe(OrganisationType::Organisation->value)
-            ->{1}->name->toBe('ZZZ Organisation')
-            ->{1}->abn->toBe('98765432109')
-            ->{1}->acn->toBe('987654321')
+            ->{0}->type->toBe(ApplicableEntityType::Business->value)
+            ->{0}->title->toBe('Acme Corp')
+            ->{0}->subtitles->toContain('ABN 12345678901')
+            ->{0}->subtitles->toContain('ACN 123456789')
+            ->{1}->type->toBe(ApplicableEntityType::Organisation->value)
+            ->{1}->title->toBe('ZZZ Organisation')
+            ->{1}->subtitles->toContain('ABN 98765432109')
+            ->{1}->subtitles->toContain('ACN 987654321')
         );
 });
 
@@ -141,8 +141,8 @@ it('accepts multiple filter query parameters', function () {
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())
             ->toHaveCount(2)
-            ->{0}->name->toBe('Beta Corp')
-            ->{1}->name->toBe('Beta Industries')
+            ->{0}->title->toBe('Beta Corp')
+            ->{1}->title->toBe('Beta Industries')
         );
 });
 
@@ -183,9 +183,9 @@ it('accepts multiple filter query parameters across multiple entity types', func
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())
             ->toHaveCount(2)
-            ->{0}->entityType->toBe(OrganisationType::Business->value)
-            ->{0}->name->toBe('Beta Corp')
-            ->{1}->entityType->toBe(OrganisationType::Organisation->value)
-            ->{1}->name->toBe('Beta Industries')
+            ->{0}->type->toBe(ApplicableEntityType::Business->value)
+            ->{0}->title->toBe('Beta Corp')
+            ->{1}->type->toBe(ApplicableEntityType::Organisation->value)
+            ->{1}->title->toBe('Beta Industries')
         );
 });

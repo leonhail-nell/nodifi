@@ -12,7 +12,7 @@ export const useGetApplicableKeyContactsInfinite = ({
   filter = '',
   rowsPerPage = 50,
 }: useGetApplicableKeyContactsInfiniteParams) => {
-  return usePaginatedInfiniteScroll<App.Crm.Organisations.Data.Responses.ApplicableEntityData>({
+  return usePaginatedInfiniteScroll<App.Data.ApplicableEntityData>({
     queryKey: ['applicable-key-contacts-infinite', organisation, filter, rowsPerPage],
     queryFn: async ({ pageParam }) => {
       return await clientApi.get(`organisations/${organisation}/home/applicable-key-contacts`, {

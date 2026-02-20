@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Http\Controllers;
 
 use App\ApplicationForms\Actions\GetAvailableEntityStructureOrganisations;
-use App\ApplicationForms\Data\Responses\AvailableOrganisationData;
 use App\ApplicationForms\Http\Requests\GetAvailableEntityStructureOrganisationsRequest;
+use App\Data\ApplicableEntityData;
 use App\Models\Application\Application;
 use App\Models\Application\Part;
 
@@ -20,6 +20,7 @@ final readonly class GetAvailableEntityStructureOrganisationsController
         return $getAvailableOrganisations->__invoke(
             application: $application,
             brokerGroup: $application->groupOrFail(),
+            isNodifiUser: $request->authenticatedUser()->isNodifiUser(),
             parentPart: $request->filled('parentPartId')
                 ? Part::findOrFail($request->string('parentPartId'))
                 : null,
@@ -29,7 +30,7 @@ final readonly class GetAvailableEntityStructureOrganisationsController
             acn: $request->input('acn'),
             kindId: $request->input('kindId'),
         )
-            ->map(AvailableOrganisationData::fromBusinessOrRow(...))
+            ->map(ApplicableEntityData::fromBusinessOrRow(...))
             ->all();
     }
 }

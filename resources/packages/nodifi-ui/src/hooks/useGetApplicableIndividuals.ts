@@ -8,7 +8,7 @@ export const useGetApplicableIndividuals = (
   data?: GetApplicableEntitySchemaType,
   enabled: boolean = false
 ) => {
-  return useQuery<Paginator<App.Crm.Organisations.Data.Responses.ApplicableEntityData>>({
+  return useQuery<Paginator<App.Data.ApplicableEntityData>>({
     queryKey: ['organisations', organisation, 'entity-structure', 'applicable-individuals', data],
     queryFn: () => clientApi.get(`organisations/${organisation}/entity-structure/applicable-individuals`, data),
     enabled: !!organisation && enabled,
