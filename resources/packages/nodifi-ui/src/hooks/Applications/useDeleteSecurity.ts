@@ -14,6 +14,8 @@ export const useDeleteSecurity = () => {
       clientApi.delete(`applications/${application}/enablement/securities/${security}`),
     onSuccess: (_, { application }) => {
       queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'deal-summary'] });
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'opportunity-summary'] });
     },
   });
 };

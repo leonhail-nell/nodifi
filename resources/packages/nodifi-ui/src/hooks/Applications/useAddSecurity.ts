@@ -66,6 +66,8 @@ export const useAddSecurity = () => {
       ),
     onSuccess: (_, { application }) => {
       queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'deal-summary'] });
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'opportunity-summary'] });
     },
   });
 };
