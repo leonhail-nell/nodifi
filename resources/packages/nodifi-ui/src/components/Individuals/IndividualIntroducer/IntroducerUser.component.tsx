@@ -43,20 +43,22 @@ export const IntroducerUser = ({
   return (
     <Stack spacing={3}>
       <Typography variant={'h2'}>{introducer.organisationName}</Typography>
-      <Stack spacing={2}>
-        {!introducer.isActive && (
-          <Stack spacing={1}>
-            <PageAlert severity="error" label={'Introducer is no longer active'} />
-          </Stack>
-        )}
-        {introducer.isAfx && (
-          <Alert icon={false}>
-            <Stack direction={'row'} alignItems={'center'}>
-              <Box component={'img'} width={98} src={AssetFinanceExchangeLogo} loading={'lazy'} />
+      {(!introducer.isActive || introducer.isAfx) && (
+        <Stack spacing={1}>
+          {!introducer.isActive && (
+            <Stack spacing={1}>
+              <PageAlert severity="error" label={'Introducer is no longer active'} />
             </Stack>
-          </Alert>
-        )}
-      </Stack>
+          )}
+          {introducer.isAfx && (
+            <Alert icon={false}>
+              <Stack direction={'row'} alignItems={'center'}>
+                <Box component={'img'} width={98} src={AssetFinanceExchangeLogo} loading={'lazy'} />
+              </Stack>
+            </Alert>
+          )}
+        </Stack>
+      )}
 
       <InsightsSection insights={getInsightsData} />
 

@@ -1,8 +1,10 @@
 import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
 import LoginIcon from '@mui/icons-material/Login';
-import { Stack, Typography } from '@mui/material';
+import { Alert, Box, Stack, Typography } from '@mui/material';
+import { CrmEnumsIntroducerCategory } from '@nodifi/types';
 import { useMemo } from 'react';
+import { AssetFinanceExchangeLogo } from '../../constants';
 import { NewCrmInsightItem } from '../../types';
 import { ApplicationsTable } from '../common/ApplicationsTable.component';
 import { IconTile } from '../common/IconTile.component';
@@ -10,6 +12,7 @@ import { InsightsSection } from '../common/InsightsSection.component';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LoansTable } from '../common/LoansTable.component';
+import { PageAlert } from '../common/Page/PageAlert.component';
 import { IntroducerContactsTable } from './IntroducerContactsTable.component';
 
 export const OrganisationIntroducerContent = ({
@@ -29,11 +32,32 @@ export const OrganisationIntroducerContent = ({
     [introducerData]
   );
 
+  const introducerCategoryText = useMemo(() => {
+    return introducerData.introducerCategory === CrmEnumsIntroducerCategory.Other
+      ? `${introducerData.introducerCategory} - ${introducerData.introducerOtherCategory}`
+      : introducerData.introducerCategory;
+  }, [introducerData.introducerOtherCategory, introducerData.introducerCategory]);
+
   return (
     <Stack spacing={3}>
+      {(!introducerData.isActive || introducerData.isAfx) && (
+        <Stack spacing={1}>
+          {!introducerData.isActive && (
+            <Stack spacing={1}>
+              <PageAlert severity="error" label={'Introducer is no longer active'} />
+            </Stack>
+          )}
+          {introducerData.isAfx && (
+            <Alert icon={false}>
+              <Stack direction={'row'} alignItems={'center'}>
+                <Box component={'img'} width={98} src={AssetFinanceExchangeLogo} loading={'lazy'} />
+              </Stack>
+            </Alert>
+          )}
+        </Stack>
+      )}
       <InsightsSection insights={insightsData} />
       <Typography variant={'h4'}>Introducer Details</Typography>
-
       <LayoutGrid breakPoints={{ xs: 12, sm: 3 }}>
         <Stack spacing={1} direction={'row'} alignItems={'center'}>
           <IconTile
@@ -55,7 +79,7 @@ export const OrganisationIntroducerContent = ({
             height={'32px'}
             iconSize="small"
           />
-          <KeyValue keyText={'Introducer Category'} valueText={introducerData.introducerCategory ?? '-'} />
+          <KeyValue keyText={'Introducer Category'} valueText={introducerCategoryText ?? '-'} />
         </Stack>
         <Stack spacing={1} direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
           <Stack spacing={1} direction={'row'} alignItems={'center'}>
@@ -88,7 +112,10 @@ export const OrganisationIntroducerContent = ({
           <KeyValue keyText={'Secondary Accounts Email'} valueText={introducerData.introducerSecondaryEmail || '-'} />
         </LayoutGrid>
       </Stack>
-      <IntroducerContactsTable contacts={introducerData.introducerContacts} />
+      <IntroducerContactsTable
+        contacts={introducerData.introducerContacts}
+        showAddIntroducerContact={!introducerData.isAfx}
+      />
       <ApplicationsTable applications={introducerData.applications} />
       <LoansTable loans={introducerData.loans} showStartDate={false} showMaturityDate={false} />
     </Stack>

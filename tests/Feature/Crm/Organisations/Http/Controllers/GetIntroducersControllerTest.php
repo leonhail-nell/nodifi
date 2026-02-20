@@ -23,7 +23,8 @@ it('returns the organisation introducer data when there is no introducer', funct
         ->ownedByBrokerGroup($user->defaultGroup)
         ->create([
             'introducer_agreement_type' => IntroducerAgreementType::None,
-            'introducer_category' => IntroducerCategory::Accountant,
+            'introducer_category' => IntroducerCategory::Other,
+            'introducer_other_category' => 'Other text',
         ]);
 
     actingAs($user)
@@ -40,7 +41,8 @@ it('returns the organisation introducer data when there is no introducer', funct
             ->totalCommissions->value->toBe('0.00')
             ->totalCommissions->currency->toBe('$0.00')
             ->agreementType->toBe(IntroducerAgreementType::None->value)
-            ->introducerCategory->toBe(IntroducerCategory::Accountant->value)
+            ->introducerCategory->toBe(IntroducerCategory::Other->value)
+            ->introducerOtherCategory->toBe('Other text')
             ->isReferralPortalActive->toBeFalse()
             ->introducerContacts->toBe([])
             ->applications->toBe([])

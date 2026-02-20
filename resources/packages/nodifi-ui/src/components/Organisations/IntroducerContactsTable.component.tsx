@@ -14,9 +14,15 @@ interface IntroducerContactsTableProps {
   contacts?: App.Crm.Organisations.Data.Responses.OrganisationIntroducerContactRowData[];
   isLoading?: boolean;
   onViewContact?: (contactId: string) => void;
+  showAddIntroducerContact?: boolean;
 }
 
-export const IntroducerContactsTable = ({ contacts = [], isLoading, onViewContact }: IntroducerContactsTableProps) => {
+export const IntroducerContactsTable = ({
+  contacts = [],
+  isLoading,
+  onViewContact,
+  showAddIntroducerContact = true,
+}: IntroducerContactsTableProps) => {
   const [openAddIntroducerDrawer] = useModal(Modal.AddIntroducerDrawer);
 
   const columnHelper = createColumnHelper<App.Crm.Organisations.Data.Responses.OrganisationIntroducerContactRowData>();
@@ -83,9 +89,11 @@ export const IntroducerContactsTable = ({ contacts = [], isLoading, onViewContac
     <Stack spacing={1}>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant={'h4'}>Introducer Contacts</Typography>
-        <Button variant={'text'} color={'info'} startIcon={<Add />} onClick={openAddIntroducerDrawer}>
-          Introducer Contact
-        </Button>
+        {showAddIntroducerContact && (
+          <Button variant={'text'} color={'info'} startIcon={<Add />} onClick={openAddIntroducerDrawer}>
+            Introducer Contact
+          </Button>
+        )}
       </Stack>
       <NodifiTable
         isLoading={isLoading}
