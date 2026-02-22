@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\People\Requests;
 
 use App\Enums\Applications\BankruptcyClaimed;
+use App\Models\Crm\Individual;
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Country;
@@ -230,6 +231,12 @@ class UpdatePersonRequest extends FormRequest
             'creditInformation.bankruptcyDischargedDate' => [
                 'nullable',
                 'date',
+            ],
+            'individualId' => [
+                'nullable',
+                'string',
+                Rule::exists(Individual::class, 'id')
+                    ->where('owning_broker_group_id', $this->application->group_id),
             ],
         ];
     }

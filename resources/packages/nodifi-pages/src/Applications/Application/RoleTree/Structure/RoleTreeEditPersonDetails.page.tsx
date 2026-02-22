@@ -71,10 +71,6 @@ const RoleTreeEditPersonDetails = () => {
     Modal.ApplicationPersonLinkedPreviewDrawer
   );
 
-  // TODO: replace when backend adds fields to PersonEntityData/NodeData
-  const isLinkedToContact = false; // TODO: !!node?.entity.individualId
-  const individualId = undefined; // TODO: Add when it exists
-
   const methods = useForm<EditPersonDetailsSchemaType>({
     defaultValues: RoleTreeEditPersonFormDefaults,
     ...(isSuccess ? { values: person } : {}),
@@ -280,6 +276,8 @@ const RoleTreeEditPersonDetails = () => {
     );
   }, [deleteNode, addNotification, application, node, setClose, navigate]);
 
+  const isLinkedToContact = person?.linkedIndividual?.id;
+
   const handleLinkStatusClick = useCallback(() => {
     if (isLinkedToContact) {
       openPreviewDrawer();
@@ -295,8 +293,7 @@ const RoleTreeEditPersonDetails = () => {
       {
         application,
         person: node.entity.id,
-        // TODO: Add when backend done
-        // data: { individual_id: null },
+        data: { individualId: null },
       },
       {
         onSuccess: () => {
@@ -334,21 +331,23 @@ const RoleTreeEditPersonDetails = () => {
                 {isNewCrm && (
                   <>
                     <LinkStatusChip
-                      isLinked={isLinkedToContact}
-                      linkedContactName={node?.entity.name}
+                      isLinked={!!isLinkedToContact}
+                      linkedContactName={person?.linkedIndividual?.displayName}
                       onClick={handleLinkStatusClick}
                     />
 
-                    <Tooltip title="View Contact" placement={'top'}>
-                      <IconButton
-                        href={`/individuals/${individualId}`}
-                        component={'a'}
-                        target={'_blank'}
-                        rel={'noopener noreferrer'}
-                      >
-                        <OpenInNew />
-                      </IconButton>
-                    </Tooltip>
+                    {person?.linkedIndividual?.id && (
+                      <Tooltip title="View Contact" placement={'top'}>
+                        <IconButton
+                          href={`/individuals/${person?.linkedIndividual?.id}`}
+                          component={'a'}
+                          target={'_blank'}
+                          rel={'noopener noreferrer'}
+                        >
+                          <OpenInNew />
+                        </IconButton>
+                      </Tooltip>
+                    )}
                   </>
                 )}
                 <PageTitleActionButtons actions={pageActions} />
@@ -383,19 +382,20 @@ const RoleTreeEditPersonDetails = () => {
             open={!!isNewCrm && isLinkDrawerOpen}
             onClose={closeLinkDrawer}
             application={application!}
-            personId={node?.entity.id ?? ''}
+            personId={person?.id ?? ''}
             defaultSearchValues={defaultSearchValues}
           />
           <LinkedContactPreviewDrawer
-            type={'organisation'}
+            id={person?.linkedIndividual?.id}
+            type={'individual'}
             open={!!isNewCrm && isPreviewDrawerOpen}
             onClose={closePreviewDrawer}
             onUnlink={handleUnlink}
             isUnlinking={updatePersonIsPending}
-            firstName={''}
-            lastName={''}
-            phone={''}
-            email={''}
+            name={person?.linkedIndividual?.displayName ?? ''}
+            phone={person?.linkedIndividual?.phone ?? ''}
+            email={person?.linkedIndividual?.email ?? ''}
+            dateOfBirth={person?.linkedIndividual?.dateOfBirth ?? ''}
           />
         </>
       )}

@@ -32,6 +32,7 @@ class UpdateBusinessData extends Data
         public TrustType|Optional|null $trust_type,
         public CarbonImmutable|Optional|null $date_registered_abn,
         public CarbonImmutable|Optional|null $date_registered_gst,
+        public Optional|string|null $organisation_id,
     ) {}
 
     public static function fromUpdateBusinessRequest(
@@ -64,6 +65,7 @@ class UpdateBusinessData extends Data
             'kind_id' => $request instanceof UpdateBusinessRequest
                 ? $request->optional('entityType')
                 : Optional::create(),
+            'organisation_id' => $request->optional('organisationId'),
         ]);
     }
 

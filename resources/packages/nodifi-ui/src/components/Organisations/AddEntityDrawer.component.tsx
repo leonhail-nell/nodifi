@@ -17,7 +17,7 @@ import {
   Typography,
 } from '@mui/material';
 import { CrmEnumsEntityType, NodifiEnumKindsBusiness, TypeOfCrmEnumsEntityType } from '@nodifi/types';
-import { formatPhoneWithPattern } from '@nodifi/utils';
+import { formatAbn, formatPhoneWithPattern } from '@nodifi/utils';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useOnInView } from 'react-intersection-observer';
@@ -121,21 +121,18 @@ export const AddEntityDrawer = ({
     setIsCreatingNew(false);
   }, [onClose, setSelectedEntity]);
 
-  const onSubmit = useCallback(
-    (data: GetApplicableEntitySchemaType) => {
-      if (isCreatingNew && onCreateNew) {
-        onCreateNew({
-          ...data,
-        });
-        return;
-      }
-      const selected = contacts.find((c) => c.id === selectedEntity);
-      if (selected) {
-        onLinkExisting(selected);
-      }
-    },
-    [isCreatingNew, onCreateNew, selectedEntity, contacts, onLinkExisting]
-  );
+  const onSubmit = useCallback(() => {
+    if (isCreatingNew && onCreateNew) {
+      onCreateNew({ ...defaultValues });
+      return;
+    }
+
+    const selected = contacts.find((c) => c.id === selectedEntity);
+
+    if (selected) {
+      onLinkExisting(selected);
+    }
+  }, [isCreatingNew, onCreateNew, contacts, defaultValues, selectedEntity, onLinkExisting]);
 
   const entityTypeOptions = useMemo(
     () =>
@@ -146,8 +143,8 @@ export const AddEntityDrawer = ({
   );
 
   const entityTypeLabel = useMemo(
-    () => entityTypeOptions.find((o) => o.value === entityType)?.label ?? '',
-    [entityTypeOptions, entityType]
+    () => entityTypeOptions.find((o) => o.value === defaultValues?.entityType)?.label ?? '',
+    [entityTypeOptions, defaultValues?.entityType]
   );
 
   const handleAddContactClick = useCallback(() => {
@@ -162,10 +159,10 @@ export const AddEntityDrawer = ({
 
   const isCreateDisabled = useMemo(() => {
     if (type === CrmEnumsEntityType.Individual) {
-      return !firstName || !lastName;
+      return !defaultValues?.firstName || !defaultValues.lastName;
     }
-    return !entityName;
-  }, [type, firstName, lastName, entityName]);
+    return !defaultValues?.entityName;
+  }, [type, defaultValues?.entityName, defaultValues?.firstName, defaultValues?.lastName]);
 
   const isButtonDisabled = isCreatingNew
     ? isCreateDisabled || isMutating || isCreating || hasHardDuplicates
@@ -197,7 +194,7 @@ export const AddEntityDrawer = ({
       size={BaseDrawerSizes.lg}
     >
       <Stack sx={{ height: '100%', overflow: 'auto' }}>
-        <Stack px={3} pt={3} pb={2}>
+        <Stack px={3} pb={2}>
           {type === CrmEnumsEntityType.Individual ? (
             <LayoutGrid container rowSpacing={1} columnSpacing={2} breakPoints={{ xs: 12, sm: 6 }}>
               <FieldWrapper
@@ -264,6 +261,7 @@ export const AddEntityDrawer = ({
               <FieldWrapper
                 fieldId={'entityType'}
                 label={'Organisation Type'}
+                disableHelperText
                 renderField={() => (
                   <Controller
                     control={control}
@@ -300,10 +298,12 @@ export const AddEntityDrawer = ({
         <Stack flexGrow={1} overflow={'auto'}>
           {onCreateNew && (
             <ListItem divider disablePadding>
-              <ListItemButton onClick={handleAddContactClick} sx={{ px: 3 }}>
-                <Stack direction={'row'} spacing={2} alignItems={'center'} width={'100%'}>
-                  <Radio checked={isCreatingNew} tabIndex={-1} disableRipple sx={{ p: 0 }} />
-                  <Stack direction={'column'} spacing={2} justifyItems={'center'} width={'100%'}>
+              <ListItemButton onClick={handleAddContactClick} disableRipple>
+                <ListItemIcon sx={{ minWidth: 60, alignSelf: 'center', justifyContent: 'center' }}>
+                  <Radio edge="start" checked={isCreatingNew} tabIndex={-1} />
+                </ListItemIcon>
+                <ListItemText>
+                  <Stack direction={'column'} spacing={2} width={'100%'}>
                     <Stack>
                       <Typography color={'info'} fontWeight={500}>
                         Add Contact
@@ -317,26 +317,28 @@ export const AddEntityDrawer = ({
                     <Collapse in={isCreatingNew} timeout={'auto'} unmountOnExit>
                       {type === CrmEnumsEntityType.Individual ? (
                         <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 6 }}>
-                          <KeyValue keyText={'First Name'} valueText={firstName || ''} />
-                          <KeyValue keyText={'Last Name'} valueText={lastName || ''} />
-                          <KeyValue keyText={'Phone'} valueText={formatPhoneWithPattern(phone || '')} />
-                          <KeyValue keyText={'Email'} valueText={email || ''} />
+                          <KeyValue keyText={'First Name'} valueText={defaultValues?.firstName || ''} />
+                          <KeyValue keyText={'Last Name'} valueText={defaultValues?.lastName || ''} />
+                          <KeyValue keyText={'Phone'} valueText={formatPhoneWithPattern(defaultValues?.phone || '')} />
+                          <KeyValue keyText={'Email'} valueText={defaultValues?.email || ''} />
                         </LayoutGrid>
                       ) : (
                         <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 6 }}>
-                          <KeyValue keyText={'Entity Name'} valueText={entityName || ''} />
+                          <KeyValue keyText={'Entity Name'} valueText={defaultValues?.entityName || ''} />
                           <KeyValue keyText={'Entity Type'} valueText={entityTypeLabel || ''} />
-                          <KeyValue keyText={'ABN'} valueText={abn || ''} />
+                          <KeyValue keyText={'ABN'} valueText={formatAbn(defaultValues?.abn ?? '')} />
                         </LayoutGrid>
                       )}
                       {(hasHardDuplicates || hasSoftDuplicates) && (
-                        <Stack spacing={1}>
-                          <Typography color={'error.main'}>{duplicateErrorText}</Typography>
+                        <Stack spacing={1} mt={1}>
+                          <Typography color={'error.main'} variant={'small'}>
+                            {duplicateErrorText}
+                          </Typography>
                         </Stack>
                       )}
                     </Collapse>
                   </Stack>
-                </Stack>
+                </ListItemText>
               </ListItemButton>
             </ListItem>
           )}

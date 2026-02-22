@@ -39,5 +39,6 @@ export const transformBusinessDataResponse = (data: App.ApplicationForms.Data.Re
     selectExisting: false,
     financialScorecardId: data.financialScorecardId,
     availableReports: data.availableReports,
+    linkedOrganisation: data.linkedOrganisation ?? undefined,
   };
 };

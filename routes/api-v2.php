@@ -350,6 +350,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::prefix('businesses')->name('businesses.')->group(function () {
                     Route::get('{business:id}', Businesses\GetBusinessController::class)->name('show');
                     Route::patch('{business:id}', Businesses\UpdateBusinessController::class)->name('update');
+                    Route::get('{business:id}/applicable-organisations', Businesses\GetApplicableOrganisationsController::class)->name('applicable-organisations');
                 });
 
                 Route::prefix('commercial-scenarios')->name('commercial-scenarios.')->group(function () {
@@ -500,6 +501,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::get('{person:id}/expenses/living', Expenses\GetLivingExpensesForPersonController::class)->name('expenses.living');
                     Route::patch('{person:id}/expenses/living', Expenses\UpdateLivingExpenseForPersonController::class)->name('expenses.living.update');
                     Route::delete('{person:id}/id-information/delete', People\DeletePersonIdInformationController::class)->name('id-information.delete');
+                    Route::get('{person:id}/applicable-individuals', People\GetApplicableIndividualsController::class)->name('applicable-individuals');
                 });
 
                 Route::prefix('preferences-and-priorities')->name('preferences-and-priorities.')->group(function () {

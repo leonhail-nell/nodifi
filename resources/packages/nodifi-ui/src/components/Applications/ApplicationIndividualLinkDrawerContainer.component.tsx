@@ -29,6 +29,7 @@ export const ApplicationIndividualLinkDrawerContainer = ({
 }: ApplicationIndividualLinkDrawerContainerProps) => {
   const { addNotification } = useNotifications();
   const [filters, setFilters] = useState<GetApplicableEntitySchemaType>({});
+  const debouncedFilters = useDebounce(filters, 400);
 
   const {
     items: applicableContacts,
@@ -39,7 +40,12 @@ export const ApplicationIndividualLinkDrawerContainer = ({
   } = useGetApplicableApplicationFormIndividualsInfinite(
     application,
     personId,
-    { abn: filters.abn, acn: filters.acn, entityName: filters.entityName, entityType: filters.entityType },
+    {
+      firstName: debouncedFilters.firstName,
+      lastName: debouncedFilters.lastName,
+      phone: debouncedFilters.phone,
+      email: debouncedFilters.email,
+    },
     open,
     50
   );
@@ -60,31 +66,34 @@ export const ApplicationIndividualLinkDrawerContainer = ({
     setFilters(searchFilters);
   }, []);
 
-  const debouncedFirstName = useDebounce(filters.firstName, 800);
-  const debouncedLastName = useDebounce(filters.lastName, 800);
-  const debouncedPhone = useDebounce(filters.phone, 800);
-  const debouncedEmail = useDebounce(filters.email, 800);
-
-  const { data: individualDuplicateData } = useGetDuplicateIndividuals({
-    firstName: debouncedFirstName ?? undefined,
-    lastName: debouncedLastName ?? undefined,
-    phone: debouncedPhone ?? undefined,
-    email: debouncedEmail ?? undefined,
-  });
+  const { data: individualDuplicateData } = useGetDuplicateIndividuals(
+    {
+      firstName: debouncedFilters.firstName ?? undefined,
+      lastName: debouncedFilters.lastName ?? undefined,
+      phone: debouncedFilters.phone ?? undefined,
+      email: debouncedFilters.email ?? undefined,
+    },
+    {
+      enabled: !!debouncedFilters.firstName && !!debouncedFilters.lastName,
+      throwOnError: false,
+    }
+  );
 
   const hasPossibleDuplicates = useMemo(
     () => individualDuplicateData && individualDuplicateData.length > 0,
     [individualDuplicateData]
   );
 
-  // TODO: Update to use contact
-  const handleLinkExisting = useCallback(() => {
-    updatePerson({
-      application,
-      person: personId,
-      // data: { individual_id: contact.id },
-    });
-  }, [updatePerson, application, personId]);
+  const handleLinkExisting = useCallback(
+    (contact: AddEntityDrawerContact) => {
+      updatePerson({
+        application,
+        person: personId,
+        data: { individualId: contact.id },
+      });
+    },
+    [updatePerson, application, personId]
+  );
 
   const handleCreateNew = useCallback(
     async (data: GetApplicableEntitySchemaType & { duplicatesChecked?: boolean }) => {
@@ -97,7 +106,7 @@ export const ApplicationIndividualLinkDrawerContainer = ({
           duplicatesChecked: data.duplicatesChecked ?? false,
         });
         updatePerson(
-          { application, person: personId, data: { individual_id: individual.id } as never },
+          { application, person: personId, data: { individualId: individual.id } },
           {
             onSuccess: () => {
               addNotification({ severity: 'success', title: 'Contact created and linked successfully' });

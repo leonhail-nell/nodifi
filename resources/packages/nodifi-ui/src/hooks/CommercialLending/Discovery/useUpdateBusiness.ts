@@ -19,7 +19,7 @@ export const useUpdateBusiness = ({ onSuccess, onError }: UseUpdateBusiness = {}
     }: {
       application: string;
       business?: string;
-      data?: CommercialEntitySchemaType;
+      data?: Partial<CommercialEntitySchemaType> & { organisationId?: string | null };
     }) =>
       clientApi.patch<App.ApplicationForms.Data.Responses.BusinessData, unknown>(
         `applications/${application}/forms/businesses/${business}`,

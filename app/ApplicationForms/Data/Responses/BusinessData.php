@@ -35,6 +35,7 @@ class BusinessData extends Data
         public string $financialScorecardId,
         /** @var \App\Equifax\Data\ProductData[] $availableReports */
         public array $availableReports = [],
+        public ?LinkedOrganisationData $linkedOrganisation = null,
     ) {}
 
     public static function fromBusiness(Business $business): self
@@ -60,6 +61,7 @@ class BusinessData extends Data
                     ->map(ProductData::fromProduct(...))
                     ->all()
                 : [],
+            linkedOrganisation: LinkedOrganisationData::tryFromOrganisation($business->organisation),
         );
     }
 }

@@ -29,6 +29,7 @@ export const ApplicationBusinessLinkDrawerContainer = ({
 }: ApplicationBusinessLinkDrawerContainerProps) => {
   const { addNotification } = useNotifications();
   const [filters, setFilters] = useState<GetApplicableEntitySchemaType>({});
+  const debouncedFilters = useDebounce(filters, 400);
 
   const {
     items: applicableOrganisations,
@@ -39,7 +40,12 @@ export const ApplicationBusinessLinkDrawerContainer = ({
   } = useGetApplicableApplicationFormOrganisationsInfinite(
     application,
     businessId,
-    { abn: filters.abn, acn: filters.acn, entityName: filters.entityName, entityType: filters.entityType },
+    {
+      abn: debouncedFilters.abn,
+      acn: debouncedFilters.acn,
+      entityName: debouncedFilters.entityName,
+      entityType: debouncedFilters.entityType,
+    },
     open,
     50
   );
@@ -60,40 +66,32 @@ export const ApplicationBusinessLinkDrawerContainer = ({
     setFilters(searchFilters);
   }, []);
 
-  const debouncedEntityName = useDebounce(filters.entityName, 800);
-  const debouncedAbn = useDebounce(filters.abn, 800);
-  const debouncedAcn = useDebounce(filters.acn, 800);
-
   const { data: orgDuplicateData } = useGetDuplicateOrganisations({
-    legalName: debouncedEntityName ?? undefined,
-    abn: debouncedAbn ?? undefined,
-    acn: debouncedAcn ?? undefined,
+    legalName: debouncedFilters.entityName ?? undefined,
+    abn: debouncedFilters.abn ?? undefined,
+    acn: debouncedFilters.acn ?? undefined,
   });
 
   const hasHardDuplicates = useMemo(
-    () =>
-      orgDuplicateData &&
-      orgDuplicateData.length > 0 &&
-      orgDuplicateData.some((v) => v.abn === filters.abn || v.acn === filters.acn),
-    [filters.abn, filters.acn, orgDuplicateData]
+    () => orgDuplicateData && orgDuplicateData.length > 0 && orgDuplicateData.some((v) => v.isStrict),
+    [orgDuplicateData]
   );
 
   const hasSoftDuplicates = useMemo(
-    () =>
-      orgDuplicateData &&
-      orgDuplicateData.length > 0 &&
-      orgDuplicateData.some((v) => v.name.toLocaleLowerCase() === filters.entityName?.toLocaleLowerCase()),
-    [filters.entityName, orgDuplicateData]
+    () => orgDuplicateData && orgDuplicateData.length > 0 && !hasHardDuplicates,
+    [orgDuplicateData, hasHardDuplicates]
   );
 
-  // TODO: Update to use contact
-  const handleLinkExisting = useCallback(() => {
-    updateBusiness({
-      application,
-      business: businessId,
-      // data: { organisation_id: contact.id },
-    });
-  }, [updateBusiness, application, businessId]);
+  const handleLinkExisting = useCallback(
+    (contact: AddEntityDrawerContact) => {
+      updateBusiness({
+        application,
+        business: businessId,
+        data: { organisationId: contact.id },
+      });
+    },
+    [updateBusiness, application, businessId]
+  );
 
   const handleCreateNew = useCallback(
     async (data: GetApplicableEntitySchemaType & { duplicatesChecked?: boolean }) => {
@@ -106,7 +104,7 @@ export const ApplicationBusinessLinkDrawerContainer = ({
           duplicatesChecked: data.duplicatesChecked,
         });
         updateBusiness(
-          { application, business: businessId, data: { organisation_id: organisation.id } as never },
+          { application, business: businessId, data: { organisationId: organisation.id } },
           {
             onSuccess: () => {
               addNotification({ severity: 'success', title: 'Contact created and linked successfully' });

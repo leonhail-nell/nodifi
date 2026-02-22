@@ -16,9 +16,10 @@ export const LinkStatusChip = ({ isLinked, linkedContactName, onClick }: LinkSta
         label={linkedContactName}
         size={'small'}
         color={'success'}
-        variant={'filled'}
+        variant={'light'}
         clickable
         onClick={onClick}
+        sx={{ textTransform: 'capitalize' }}
       />
     );
   }

@@ -2,19 +2,21 @@ import LinkOff from '@mui/icons-material/LinkOff';
 import OpenInNew from '@mui/icons-material/OpenInNew';
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { formatAbn, formatAcn, formatPhoneWithPattern } from '@nodifi/utils';
-import { BaseDrawerSizes } from '../../constants';
+import { format } from 'date-fns';
+import { BaseDrawerSizes, DateFormat } from '../../constants';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 
 type LinkedContactPreviewDrawerProps = {
   open: boolean;
   onClose: () => void;
   onUnlink: () => void;
+  id?: string;
   isUnlinking?: boolean;
   type: 'individual' | 'organisation';
-  firstName?: string;
-  lastName?: string;
+  name?: string;
   phone?: string;
   email?: string;
+  dateOfBirth?: string;
   abn?: string;
   acn?: string;
   entityType?: string;
@@ -28,10 +30,11 @@ export const LinkedContactPreviewDrawer = ({
   onUnlink,
   isUnlinking,
   type,
-  firstName,
-  lastName,
+  id,
+  name,
   phone,
   email,
+  dateOfBirth,
   abn,
   acn,
   entityType,
@@ -55,7 +58,23 @@ export const LinkedContactPreviewDrawer = ({
       <Stack spacing={3}>
         <Stack spacing={1.5}>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
-            <Typography variant={'label'}>Contact Details</Typography>
+            <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} width={'100%'}>
+              <Typography variant={'label'}>Contact Details</Typography>
+
+              {id && (
+                <Button
+                  endIcon={<OpenInNew />}
+                  color={'info'}
+                  variant={'text'}
+                  href={`/${type === 'organisation' ? 'organisations' : 'individuals'}/${id}`}
+                  component={'a'}
+                  target={'_blank'}
+                  rel={'noopener noreferrer'}
+                >
+                  View Contact
+                </Button>
+              )}
+            </Stack>
 
             {contactHref && (
               <Button
@@ -115,10 +134,16 @@ export const LinkedContactPreviewDrawer = ({
               })}
             >
               <Typography variant={'body2'} marginBottom={0.5} textTransform={'capitalize'}>
-                {(firstName || '') + (lastName || '') || '-'}
+                {name || '-'}
               </Typography>
 
               <Stack spacing={0.5}>
+                <Stack direction="row" spacing={1}>
+                  <Typography flexBasis={150}>Date of birth:</Typography>
+
+                  <Typography>{dateOfBirth ? format(dateOfBirth, DateFormat.DAY_MONTH_YEAR) : '-'}</Typography>
+                </Stack>
+
                 <Stack direction="row" spacing={1}>
                   <Typography flexBasis={150}>Phone:</Typography>
 

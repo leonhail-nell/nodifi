@@ -71,6 +71,7 @@ class UpdatePersonData extends Data
         public Optional|DateTimeInterface|null $abn_registration_date,
         public Optional|DateTimeInterface|null $gst_registration_date,
         public Optional|AnzsicCode|null $anzsic_code,
+        public Optional|string|null $individual_id,
     ) {}
 
     public static function fromUpdatePersonRequest(UpdatePersonRequest $request): self
@@ -179,6 +180,7 @@ class UpdatePersonData extends Data
             abn_registration_date: Optional::create(),
             gst_registration_date: Optional::create(),
             anzsic_code: Optional::create(),
+            individual_id: $request->optional('individualId'),
         );
     }
 

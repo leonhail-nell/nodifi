@@ -6,7 +6,11 @@ import { EditPersonDetailsSchemaType } from '../../../schemas';
 
 const transformResponse = (
   data: App.ApplicationForms.People.Data.Responses.PersonData
-): EditPersonDetailsSchemaType & { id: string | null; availableReports: App.Equifax.Data.ProductData[] } => {
+): EditPersonDetailsSchemaType & {
+  id: string | null;
+  availableReports: App.Equifax.Data.ProductData[];
+  linkedIndividual?: App.ApplicationForms.People.Data.Responses.LinkedIndividualData;
+} => {
   return {
     id: data.id,
     personalDetails: {
@@ -97,6 +101,7 @@ const transformResponse = (
         : null,
     },
     availableReports: data.availableReports,
+    linkedIndividual: data.linkedIndividual ?? undefined,
   };
 };
 

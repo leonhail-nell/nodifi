@@ -23,6 +23,7 @@ class PersonData extends Data
         public CreditInformationData $creditInformation,
         /** @var \App\Equifax\Data\ProductData[] $availableReports */
         public array $availableReports = [],
+        public ?LinkedIndividualData $linkedIndividual = null,
     ) {}
 
     public static function fromPerson(Person $person): self
@@ -40,6 +41,7 @@ class PersonData extends Data
                     ->map(ProductData::fromProduct(...))
                     ->all()
                 : [],
+            linkedIndividual: LinkedIndividualData::tryFromIndividual($person->individual),
         );
     }
 }

@@ -64,10 +64,6 @@ const RoleTreeEditBusinessDetails = () => {
     Modal.ApplicationBusinessLinkedPreviewDrawer
   );
 
-  // TODO: replace when backend adds fields to BusinessEntityData/NodeData
-  const isLinkedToContact = false; // TODO: !!node?.entity.organisationId
-  const organisationId = undefined; // TODO: Add when it exists
-
   const methods = useForm<CommercialEntitySchemaType>({
     resolver: zodResolver(commercialEntityFormSchema),
     defaultValues: RoleTreeEditBusinessFormDefaults,
@@ -160,6 +156,8 @@ const RoleTreeEditBusinessDetails = () => {
     );
   }, [deleteNode, addNotification, application, node, setClose, navigate]);
 
+  const isLinkedToContact = !!business?.linkedOrganisation?.id;
+
   const handleLinkStatusClick = useCallback(() => {
     if (isLinkedToContact) {
       openPreviewDrawer();
@@ -175,8 +173,7 @@ const RoleTreeEditBusinessDetails = () => {
       {
         application,
         business: node.entity.id,
-        // TODO: Add when backend done
-        // data: { organisation_id: null },
+        data: { organisationId: null },
       },
       {
         onSuccess: () => {
@@ -210,20 +207,22 @@ const RoleTreeEditBusinessDetails = () => {
                   <>
                     <LinkStatusChip
                       isLinked={isLinkedToContact}
-                      linkedContactName={node?.entity.name}
+                      linkedContactName={business?.linkedOrganisation?.displayName}
                       onClick={handleLinkStatusClick}
                     />
 
-                    <Tooltip title="View Contact" placement={'top'}>
-                      <IconButton
-                        href={`/organisations/${organisationId}`}
-                        component={'a'}
-                        target={'_blank'}
-                        rel={'noopener noreferrer'}
-                      >
-                        <OpenInNew />
-                      </IconButton>
-                    </Tooltip>
+                    {business?.linkedOrganisation?.id && (
+                      <Tooltip title="View Contact" placement={'top'}>
+                        <IconButton
+                          href={`/organisations/${business?.linkedOrganisation?.id}`}
+                          component={'a'}
+                          target={'_blank'}
+                          rel={'noopener noreferrer'}
+                        >
+                          <OpenInNew />
+                        </IconButton>
+                      </Tooltip>
+                    )}
                   </>
                 )}
                 <PageTitleActionButtons actions={pageActions} />
@@ -258,19 +257,20 @@ const RoleTreeEditBusinessDetails = () => {
             open={!!isNewCrm && isLinkDrawerOpen}
             onClose={closeLinkDrawer}
             application={application!}
-            businessId={node?.entity.id ?? ''}
+            businessId={business?.id ?? ''}
             defaultSearchValues={defaultSearchValues}
           />
           <LinkedContactPreviewDrawer
+            id={business?.linkedOrganisation?.id}
             type={'organisation'}
             open={!!isNewCrm && isPreviewDrawerOpen}
             onClose={closePreviewDrawer}
             onUnlink={handleUnlink}
             isUnlinking={updateBusinessIsPending}
-            entityName={''}
-            entityType={''}
-            abn={''}
-            acn={''}
+            entityName={business?.linkedOrganisation?.displayName ?? ''}
+            entityType={business?.linkedOrganisation?.entityType?.name ?? ''}
+            abn={business?.linkedOrganisation?.abn ?? ''}
+            acn={business?.linkedOrganisation?.acn ?? ''}
           />
         </>
       )}
