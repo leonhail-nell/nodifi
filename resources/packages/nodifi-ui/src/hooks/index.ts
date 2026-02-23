@@ -642,7 +642,10 @@ export { useYTDPayCalculator } from './useYTDPayCalculator';
 
 // Deals / CRM
 export { useDealSummary } from './useDealSummary';
+export { useDecrementContactAttempts } from './useDecrementContactAttempts';
 export { useEnquirySummary } from './useEnquirySummary';
+export { useIncrementContactAttempts } from './useIncrementContactAttempts';
 export { useOpportunitySummary } from './useOpportunitySummary';
+export { useThrottle } from './useThrottle';
 export { useUpdateEnquirySummary } from './useUpdateEnquirySummary';
 export { useUpdateOpportunitySummary } from './useUpdateOpportunitySummary';

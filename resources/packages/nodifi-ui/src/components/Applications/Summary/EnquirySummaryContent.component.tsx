@@ -1,6 +1,8 @@
+import AddOutlined from '@mui/icons-material/AddOutlined';
 import AddShoppingCartOutlined from '@mui/icons-material/AddShoppingCartOutlined';
 import AttachMoneyOutlined from '@mui/icons-material/AttachMoneyOutlined';
 import BeachAccessOutlined from '@mui/icons-material/BeachAccessOutlined';
+import RemoveOutlined from '@mui/icons-material/RemoveOutlined';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
 import { Box, IconButton, Stack, Typography } from '@mui/material';
 import { NodifiEnumApplicantType } from '@nodifi/types';
@@ -8,7 +10,9 @@ import { CrmSummaryPageUnlinkedApplicantExpansion } from '@nodifi/utils/src/stor
 import { marked } from 'marked';
 import { useCallback, useMemo, useState } from 'react';
 import { Modal } from '../../../constants';
-import { useBusiness, useLocalStorage, useModal, usePerson } from '../../../hooks';
+import { useBusiness, useLocalStorage, useModal, usePerson, useThrottle } from '../../../hooks';
+import { useDecrementContactAttempts } from '../../../hooks/useDecrementContactAttempts';
+import { useIncrementContactAttempts } from '../../../hooks/useIncrementContactAttempts';
 import { IconTile } from '../../common/IconTile.component';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
@@ -18,14 +22,36 @@ import { ContentSection } from '../ContentSection.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
 import { UnlinkedApplicantList } from './UnlinkedApplicantList.component';
 
-export const EnquirySummaryContent = ({
-  summary,
-  application,
-}: {
+const attemptAction = {
+  increment: 'Increment',
+  decrement: 'Decrement',
+} as const;
+type KeyOfAttemptAction = keyof typeof attemptAction;
+type TypeOfAttemptAction = (typeof attemptAction)[KeyOfAttemptAction];
+
+interface EnquirySummaryContentProps {
   summary?: App.Crm.Deals.Data.Responses.EnquirySummaryData;
   application: string;
-}) => {
+}
+
+export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryContentProps) => {
   const [expanded, setExpanded] = useLocalStorage<boolean>(CrmSummaryPageUnlinkedApplicantExpansion(application), true);
+
+  const increment = useIncrementContactAttempts();
+  const decrement = useDecrementContactAttempts();
+
+  const handleContactAttemptChange = useCallback(
+    (action: TypeOfAttemptAction) => {
+      if (!application) return;
+
+      const mutation = action === attemptAction.increment ? increment : decrement;
+
+      mutation.mutate({ application });
+    },
+    [application, increment, decrement]
+  );
+
+  const [handleContactAttempt, isThrottled] = useThrottle(handleContactAttemptChange, 30000);
 
   const [selectedApplicant, setSelectedApplicant] = useState<{ id: string; isBusiness: boolean } | null>(null);
 
@@ -86,7 +112,7 @@ export const EnquirySummaryContent = ({
 
   return (
     <Stack spacing={2}>
-      <LayoutGrid container breakPoints={{ xs: 6, md: 4 }} columnSpacing={2} rowSpacing={2}>
+      <LayoutGrid container variant={'container'} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
           <IconButton color={'grey'}>
             <AddShoppingCartOutlined />
@@ -115,7 +141,38 @@ export const EnquirySummaryContent = ({
           <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 6, lg: 6, xl: 4 }} columnSpacing={2} rowSpacing={2}>
             <KeyValue keyText={'Original Lead Source'} valueText={summary?.originalLeadSource} />
             <KeyValue keyText={'Best Time to Contact'} valueText={summary?.bestTimeToContact} />
-            <KeyValue keyText={'Number of Attempts'} valueText={summary?.numberOfAttempts} />
+            <Stack>
+              <Typography color={'text.secondary'}>Number of Attempts</Typography>
+              <Stack direction="row" alignItems="center" spacing={1.5}>
+                {application && (
+                  <IconButton
+                    aria-label="Decrement contact attempts"
+                    color="info"
+                    size="small"
+                    onClick={() => handleContactAttempt(attemptAction.decrement)}
+                    disabled={isThrottled || !summary?.numberOfAttempts}
+                    sx={{ bgcolor: 'lightBlue.50', borderRadius: 1 }}
+                  >
+                    <RemoveOutlined sx={{ fontSize: 10 }} />
+                  </IconButton>
+                )}
+                <Typography sx={{ color: (theme) => theme.palette.text.primary }} fontWeight={500}>
+                  {summary?.numberOfAttempts ?? '-'}
+                </Typography>
+                {application && (
+                  <IconButton
+                    aria-label="Increment contact attempts"
+                    color="info"
+                    size="small"
+                    onClick={() => handleContactAttempt(attemptAction.increment)}
+                    disabled={isThrottled}
+                    sx={{ bgcolor: 'lightBlue.50', borderRadius: 1 }}
+                  >
+                    <AddOutlined sx={{ fontSize: 10 }} />
+                  </IconButton>
+                )}
+              </Stack>
+            </Stack>
           </LayoutGrid>
         </Stack>
         <Stack sx={{ width: '50%' }} spacing={1}>
