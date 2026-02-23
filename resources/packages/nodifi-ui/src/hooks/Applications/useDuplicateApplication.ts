@@ -13,6 +13,7 @@ export const useDuplicateApplication = () => {
       clientApi.post(`applications/${application}/duplicate`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['applications'] });
+      queryClient.invalidateQueries({ queryKey: ['applications-infinite'] });
     },
   });
 };

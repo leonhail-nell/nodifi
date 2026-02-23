@@ -15,6 +15,7 @@ export const useChangeApplicationOwner = () => {
       clientApi.patch(`applications/${application}/enablement/change-application-owner`, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['applications'] });
+      queryClient.invalidateQueries({ queryKey: ['applications-infinite'] });
     },
   });
 };
