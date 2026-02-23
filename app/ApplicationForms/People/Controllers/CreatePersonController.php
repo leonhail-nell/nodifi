@@ -9,7 +9,8 @@ use App\ApplicationForms\Data\Models\UpdatePersonData;
 use App\ApplicationForms\Data\Responses\PersonData;
 use App\ApplicationForms\People\Actions\ReattachPersonToLoan;
 use App\ApplicationForms\People\Requests\CreatePersonRequest;
-use App\Crm\Individuals\Actions\AssociatePersonWithIndividual;
+use App\Crm\Actions\SaveIndividualFromPerson;
+use App\Crm\Actions\SavePersonFromIndividual;
 use App\Crm\Individuals\Actions\CheckForDuplicates;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
@@ -24,7 +25,8 @@ final readonly class CreatePersonController
         Application $application,
         CheckForDuplicates $checkForDuplicates,
         SavePersonForApplication $savePerson,
-        AssociatePersonWithIndividual $associatePersonWithIndividual,
+        SaveIndividualFromPerson $saveIndividualFromPerson,
+        SavePersonFromIndividual $savePersonFromIndividual,
         ReattachPersonToLoan $attachPerson,
     ) {
         $activeUser = $request->authenticatedUser();
@@ -70,15 +72,20 @@ final readonly class CreatePersonController
         );
 
         if ($activeUser->isNodifiUser() && $brokerGroup->can_access_new_crm && $request->isNotFilled('existingContact')) {
-            $associatePersonWithIndividual->__invoke(
-                owner: $request->authenticatedUser(),
-                ownerGroup: $brokerGroup,
-                person: $person,
-                individual: $request->boolean('selectExisting') && $request->filled('existingIndividual')
-                    ? Individual::whereKey($request->input('existingIndividual'))->firstOrFail()
-                    : null,
-                duplicateChecked: $request->boolean('duplicateChecked')
-            );
+            if ($request->boolean('selectExisting') && $request->filled('existingIndividual')) {
+                $savePersonFromIndividual->__invoke(
+                    individual: Individual::whereKey($request->input('existingIndividual'))->firstOrFail(),
+                    application: $application,
+                    person: $person
+                );
+            } else {
+                $saveIndividualFromPerson->__invoke(
+                    person: $person,
+                    owner: $activeUser,
+                    ownerGroup: $brokerGroup,
+                    duplicateChecked: $request->boolean('duplicateChecked'),
+                );
+            }
         }
 
         $attachPerson->__invoke($person, Part::from($request->input('partKind')));

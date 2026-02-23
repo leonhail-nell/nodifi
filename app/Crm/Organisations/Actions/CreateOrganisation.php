@@ -14,6 +14,7 @@ use App\MyCRM\Enums\EntityType;
 use App\Nodifi\Enum\Kinds;
 use App\User;
 use App\Values\AustralianPhoneNumber;
+use Carbon\CarbonInterface;
 
 final readonly class CreateOrganisation
 {
@@ -33,6 +34,10 @@ final readonly class CreateOrganisation
         ?string $legalName = null,
         ?string $businessName = null,
         ?string $externalId = null,
+        ?CarbonInterface $abnRegistrationDate = null,
+        ?CarbonInterface $gstRegistrationDate = null,
+        ?string $businessBackground = null,
+        ?string $website = null,
         ?string $phone = null,
     ): Organisation {
         $hasAllowableDuplicates = $this->checkForDuplicates
@@ -79,6 +84,10 @@ final readonly class CreateOrganisation
             'business_name' => $businessName,
             'phone' => $phone ? AustralianPhoneNumber::make($phone) : null,
             'external_id' => $externalId,
+            'abn_registration_date' => $abnRegistrationDate,
+            'gst_registration_date' => $gstRegistrationDate,
+            'business_background' => $businessBackground,
+            'website' => $website,
         ]);
     }
 

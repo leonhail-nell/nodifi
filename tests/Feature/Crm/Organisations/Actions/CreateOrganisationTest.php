@@ -102,6 +102,10 @@ describe(CreateOrganisation::class, function () {
             acn: '123456789',
             legalName: 'Test Business Pty Ltd',
             businessName: 'Test Business',
+            abnRegistrationDate: Date::parse('2020-01-15'),
+            gstRegistrationDate: Date::parse('2020-06-01'),
+            businessBackground: 'A test business background.',
+            website: 'https://testbusiness.com.au',
         ))
             ->toBeInstanceOf(Organisation::class)
             ->owning_user_id->toBe($owner->id)
@@ -110,7 +114,11 @@ describe(CreateOrganisation::class, function () {
             ->abn->toBe('12345678901')
             ->acn->toBe('123456789')
             ->legal_name->toBe('Test Business Pty Ltd')
-            ->business_name->toBe('Test Business');
+            ->business_name->toBe('Test Business')
+            ->abn_registration_date->toDateString()->toBe('2020-01-15')
+            ->gst_registration_date->toDateString()->toBe('2020-06-01')
+            ->business_background->toBe('A test business background.')
+            ->website->toBe('https://testbusiness.com.au');
     });
 
     it('creates an organisation with trust type', function () {
