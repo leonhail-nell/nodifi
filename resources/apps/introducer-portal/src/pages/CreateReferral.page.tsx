@@ -14,7 +14,7 @@ import {
   useCreateReferral,
   useNotifications,
 } from '@nodifi/ui';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { z } from 'zod';
@@ -25,8 +25,11 @@ const formSchema = z.object({
 
 const CreateReferral = () => {
   const { mutate: createReferral, isPending } = useCreateReferral();
+  const [files, setFiles] = useState<File[]>([]);
+
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
+
   const methods = useForm<{ createReferralForm: CreateReferralFormSchemaType }>({
     defaultValues: {
       createReferralForm: {
@@ -48,20 +51,23 @@ const CreateReferral = () => {
   });
   const { handleSubmit } = methods;
 
-  const handleSubmitForm = useCallback(async () => {
+  const handleSubmitForm = useCallback(() => {
     handleSubmit((data) => {
-      createReferral(data.createReferralForm, {
-        onSuccess: (response: App.PartnerPortal.Referrals.Data.Responses.ReferralData) => {
-          navigate(paths.dashboard.referralId.href(response.applicationGuid));
-        },
-        onError: () =>
-          addNotification({
-            title: 'Failed to create referral',
-            severity: 'error',
-          }),
-      });
+      createReferral(
+        { ...data.createReferralForm, ...(files.length > 0 && { files }) },
+        {
+          onSuccess: (response: App.PartnerPortal.Referrals.Data.Responses.ReferralData) => {
+            navigate(paths.dashboard.referralId.href(response.applicationGuid));
+          },
+          onError: () =>
+            addNotification({
+              title: 'Failed to create referral',
+              severity: 'error',
+            }),
+        }
+      );
     })();
-  }, [addNotification, createReferral, handleSubmit, navigate]);
+  }, [addNotification, createReferral, files, handleSubmit, navigate]);
 
   return (
     <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
@@ -71,7 +77,7 @@ const CreateReferral = () => {
 
       <PageContent>
         <FormProvider {...methods}>
-          <CreateReferralForm disableNovatedLease />
+          <CreateReferralForm disableNovatedLease files={files} onFilesChange={setFiles} />
         </FormProvider>
       </PageContent>
 

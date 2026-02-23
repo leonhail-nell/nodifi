@@ -25,17 +25,18 @@ trait StoresFiles
             : $file->getFilename();
 
         $storageName = Str::trim(Str::remove(['/', '\\'], $name)) ?: $originalName;
+        $uniqueName = $this->resolveUniqueFilename($storageName);
 
         Log::info('Saving file to disk for eloquent model.', [
             'model' => static::class,
             'path' => $this->storageDirectory(),
             'filename' => $file->getFilename(),
             'originalFilename' => $originalName,
-            'storageName' => $storageName,
+            'storageName' => $uniqueName,
             'filesize' => $file->getSize(),
         ]);
 
-        return Storage::putFileAs($this->storageDirectory(), $file, $storageName);
+        return Storage::putFileAs($this->storageDirectory(), $file, $uniqueName);
     }
 
     /**
@@ -55,10 +56,32 @@ trait StoresFiles
             ->first();
     }
 
+    private function resolveUniqueFilename(string $filename): string
+    {
+        $directory = $this->storageDirectory();
+
+        if (! Storage::exists("{$directory}/{$filename}")) {
+            return $filename;
+        }
+
+        $extension = pathinfo($filename, PATHINFO_EXTENSION);
+        $name = pathinfo($filename, PATHINFO_FILENAME);
+
+        return retry(100, function (int $attempt) use ($directory, $name, $extension) {
+            $candidate = filled($extension) ? "{$name} ({$attempt}).{$extension}" : "{$name} ({$attempt})";
+
+            if (Storage::exists("{$directory}/{$candidate}")) {
+                throw new RuntimeException("Filename collision: {$candidate}");
+            }
+
+            return $candidate;
+        });
+    }
+
     private function storageDirectory(): string
     {
         throw_if(
-            (! method_exists($this, 'getKey')) || is_null($this->getKey()),
+            is_null($this->getKey()),
             new RuntimeException('A model must be persisted to resolve a storage directory.'),
         );
 

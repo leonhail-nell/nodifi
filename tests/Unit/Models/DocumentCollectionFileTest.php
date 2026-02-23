@@ -59,7 +59,7 @@ it('can store multiple files, and retrieve the most recent', function () {
         ]);
 });
 
-it('overrides files with the same name', function () {
+it('stores files with unique names when duplicates exist', function () {
     /** @var \App\Models\Application\DocumentCollectionFile $documentCollectionFile */
     $documentCollectionFile = DocumentCollectionFile::factory()->create([
         'id' => 123,
@@ -74,11 +74,14 @@ it('overrides files with the same name', function () {
     $documentCollectionFile->storeFile($file1);
     $documentCollectionFile->storeFile($file2);
 
-    expect(Storage::get($documentCollectionFile->getFile()))
-        ->toBe('content2');
-
     expect($documentCollectionFile->getFiles())
-        ->toHaveCount(1);
+        ->toHaveCount(2);
+
+    expect(Storage::exists('document-collection-files/123/file.txt'))
+        ->toBeTrue();
+
+    expect(Storage::exists('document-collection-files/123/file (1).txt'))
+        ->toBeTrue();
 });
 
 it('can store files with a name', function () {

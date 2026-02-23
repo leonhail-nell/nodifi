@@ -3,8 +3,10 @@
 namespace App\Models\Application;
 
 use App\Enums\Leads;
+use App\Exceptions\ApplicationException;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CastsEnums;
+use App\Models\Concerns\StoresFiles;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
@@ -25,6 +27,7 @@ class Lead extends Model implements FamResource
     use CastsEnums;
     use HasFactory;
     use HasSnowflakes;
+    use StoresFiles;
 
     const EVENTS = [
         'created' => 'leads.created',
@@ -226,6 +229,16 @@ class Lead extends Model implements FamResource
     public function getApplicationTypeAttribute(): ?ApplicationType
     {
         return $this->getEnum(ApplicationType::class, data_get($this->attributes, 'application_type'));
+    }
+
+    /**
+     * @throws \App\Exceptions\ApplicationException
+     */
+    public function applicationOrFail(): Application
+    {
+        return filled($this->application)
+            ? $this->application
+            : throw ApplicationException::noApplication($this);
     }
 
     protected function leadName(): Attribute

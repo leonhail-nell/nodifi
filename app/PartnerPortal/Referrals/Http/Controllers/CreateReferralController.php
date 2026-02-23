@@ -22,7 +22,7 @@ final class CreateReferralController extends Controller
 
         $referredToGroup = match (true) {
             filled($user->introducerGroup?->destinationGroup) => $user->introducerGroup->destinationGroup,
-            $request->has('referredById') && $request->has('groupId') => $request->user()->defaultGroup,
+            $request->has('referredById') && $request->has('groupId') => $request->authenticatedUser()->defaultGroup,
             $request->filled('referralHubId') => ReferralHub::whereKey($request->input('referralHubId'))->first()?->group,
             default => null,
         };
@@ -34,7 +34,8 @@ final class CreateReferralController extends Controller
 
         return ReferralData::fromApplication(
             $createReferral(
-                Referral::fromCreateReferralRequest($request, $referredToGroup)
+                Referral::fromCreateReferralRequest($request, $referredToGroup),
+                $request->file('files'),
             )
         );
     }

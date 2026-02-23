@@ -167,6 +167,7 @@ use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubAgreementsController;
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubController;
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubGroupsController;
 use App\ReferralHubs\Http\Controllers\GetPrivateIntroducerGroupsController;
+use App\ReferralHubs\Http\Controllers\GetPrivateIntroducersController;
 use App\ReferralHubs\Http\Controllers\GetReferralHubController;
 use App\ReferralHubs\Http\Controllers\GetReferralHubsController;
 use App\ReferralHubs\Http\Controllers\TerminateOwnedReferralHubAgreementController;
@@ -1021,6 +1022,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::put('/agreements/{referralHubAgreement}', TerminateOwnedReferralHubAgreementController::class)->name('agreements.terminate');
             Route::get('/available-groups', GetOwnedReferralHubGroupsController::class)->name('available-groups');
             Route::get('/available-referrers/{group}', GetOwnedGroupReferrersController::class)->name('available-referrers');
+            Route::get('/available-introducers/{group}', GetPrivateIntroducersController::class)->name('available-introducers');
             Route::patch('/settings', UpdateOwnedReferralHubSettingsController::class)->name('settings.update');
             Route::post('/toggle-availability', ToggleOwnedReferralHubAvailabilityController::class)->name('toggle-availability');
             Route::get('/private-introducer-groups', GetPrivateIntroducerGroupsController::class)->name('private-introducer-groups');

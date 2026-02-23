@@ -1,5 +1,7 @@
+import Add from '@mui/icons-material/Add';
 import {
   Autocomplete,
+  Box,
   Divider,
   FormControlLabel,
   FormHelperText,
@@ -13,12 +15,21 @@ import {
 } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsPurchase } from '@nodifi/types';
-import { useMemo } from 'react';
+import { ChangeEvent, useCallback, useMemo, useRef, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { CommercialLoanPurposeOptions, ConsumerLoanPurposeOptions, MAX_LOAN_AMOUNT } from '../../constants';
+import {
+  CommercialLoanPurposeOptions,
+  ConsumerLoanPurposeOptions,
+  DOCUMENT_UPLOAD_ACCEPTED_EXTENSIONS,
+  DOCUMENT_UPLOAD_MAX_FILE_SIZE,
+  MAX_LOAN_AMOUNT,
+  REFERRAL_MAX_FILES,
+  REFERRAL_VALID_MIME_TYPES,
+} from '../../constants';
 import { CreateReferralFormSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
+import { UploadDocumentFile } from '../DocumentCollection/UploadDocumentFile.component';
 import { CheckboxField } from '../Forms/CheckboxField.component';
 import { CurrencyField } from '../Forms/CurrencyField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
@@ -27,9 +38,15 @@ import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
 type CreateReferralFormProps = {
   disableNovatedLease?: boolean;
+  files?: File[];
+  onFilesChange?: (files: File[]) => void;
 };
 
-export const CreateReferralForm = ({ disableNovatedLease = false }: CreateReferralFormProps) => {
+export const CreateReferralForm = ({
+  disableNovatedLease = false,
+  files: controlledFiles,
+  onFilesChange,
+}: CreateReferralFormProps) => {
   const {
     register,
     control,
@@ -40,6 +57,32 @@ export const CreateReferralForm = ({ disableNovatedLease = false }: CreateReferr
   } = useFormContext<{ createReferralForm: CreateReferralFormSchemaType }>();
 
   const { loanPurpose, isNovatedLease, isForBusiness } = watch('createReferralForm');
+
+  const [internalFiles, setInternalFiles] = useState<File[]>([]);
+  const files = controlledFiles ?? internalFiles;
+  const updateFiles = onFilesChange ?? setInternalFiles;
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleAddFiles = useCallback(
+    (event: ChangeEvent<HTMLInputElement>): void => {
+      const newFiles = Array.from(event.target.files ?? []);
+      const validFiles = newFiles.filter(
+        (file) =>
+          (REFERRAL_VALID_MIME_TYPES as readonly string[]).includes(file.type) &&
+          file.size <= DOCUMENT_UPLOAD_MAX_FILE_SIZE
+      );
+      updateFiles([...files, ...validFiles].slice(0, REFERRAL_MAX_FILES));
+      event.target.value = '';
+    },
+    [files, updateFiles]
+  );
+
+  const handleRemoveFile = useCallback(
+    (fileToRemove: File): void => {
+      updateFiles(files.filter((file) => file !== fileToRemove));
+    },
+    [files, updateFiles]
+  );
 
   const loanPurposeOptions = useMemo(
     () => (isForBusiness ? CommercialLoanPurposeOptions : ConsumerLoanPurposeOptions),
@@ -267,26 +310,69 @@ export const CreateReferralForm = ({ disableNovatedLease = false }: CreateReferr
               )}
             />
           </LayoutGridItem>
-
-          <LayoutGridItem breakPoints={{ xs: 12 }}>
-            <FormControlLabel
-              label={'I have obtained permission to supply these client details'}
-              control={
-                <CheckboxField
-                  control={control}
-                  onChange={() => {
-                    trigger('createReferralForm.hasClientsConsent');
-                  }}
-                  name={'createReferralForm.hasClientsConsent'}
-                />
-              }
-            />
-            {errors.createReferralForm?.hasClientsConsent && (
-              <FormHelperText error>{errors.createReferralForm?.hasClientsConsent?.message}</FormHelperText>
-            )}
-          </LayoutGridItem>
         </LayoutGrid>
       </Stack>
+      <Stack spacing={2}>
+        <Typography variant="h4">File Upload</Typography>
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={3}>
+          <Box sx={{ flex: { md: '0 0 40%' } }}>
+            <Typography color="text.secondary">
+              If you have documents for the receiving broker, please upload them here.
+            </Typography>
+          </Box>
+          <Box sx={{ flex: 1 }}>
+            <Stack spacing={1}>
+              <Stack
+                component="label"
+                p={1}
+                direction="row"
+                alignItems="center"
+                sx={(theme) => ({
+                  justifyContent: 'center',
+                  cursor: files.length >= REFERRAL_MAX_FILES ? 'default' : 'pointer',
+                  borderRadius: '4px',
+                  borderWidth: 2,
+                  borderStyle: 'dashed',
+                  borderColor: theme.palette.info.main,
+                })}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <Typography display="flex" alignItems="center" gap={1} variant="body2" color="info">
+                  <Add /> Add Files
+                </Typography>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  multiple
+                  accept={DOCUMENT_UPLOAD_ACCEPTED_EXTENSIONS.join(',')}
+                  onChange={handleAddFiles}
+                  hidden
+                />
+              </Stack>
+              {files.map((file) => (
+                <Box key={`${file.name}-${file.lastModified}`} sx={{ borderBottom: 1, borderColor: 'divider', pb: 1 }}>
+                  <UploadDocumentFile file={file} onFileDeleted={handleRemoveFile} />
+                </Box>
+              ))}
+            </Stack>
+          </Box>
+        </Stack>
+      </Stack>
+      <FormControlLabel
+        label={'I have obtained permission to supply these client details'}
+        control={
+          <CheckboxField
+            control={control}
+            onChange={() => {
+              trigger('createReferralForm.hasClientsConsent');
+            }}
+            name={'createReferralForm.hasClientsConsent'}
+          />
+        }
+      />
+      {errors.createReferralForm?.hasClientsConsent && (
+        <FormHelperText error>{errors.createReferralForm?.hasClientsConsent?.message}</FormHelperText>
+      )}
     </Stack>
   );
 };

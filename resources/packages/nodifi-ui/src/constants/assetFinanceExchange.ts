@@ -143,6 +143,15 @@ export const AssetFinanceExchangeLogo = `${import.meta.env.VITE_S3_URL}/img/asse
 
 export const MAX_LOAN_AMOUNT = 99_999_999;
 
+export const REFERRAL_MAX_FILES = 10;
+export const REFERRAL_VALID_MIME_TYPES = [
+  'application/pdf',
+  'image/jpeg',
+  'image/png',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+] as const;
+
 export const ReferralTypeOptions = (referralHub?: App.ReferralHubs.Data.ReferralHubData) => [
   {
     title: 'Tick’n’Flick',

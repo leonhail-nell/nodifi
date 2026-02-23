@@ -14,12 +14,13 @@ import {
   PageTitle,
   createReferralSchema,
   useCreateReferral,
+  useGetGroupIntroducers,
   useGetGroupReferrers,
   useGetPrivateIntroducerGroups,
   useGetReferralPartners,
   useNotifications,
 } from '@nodifi/ui';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -27,13 +28,16 @@ const CreatePrivateIntroducerReferral = () => {
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
   const { mutate: createReferral, isPending } = useCreateReferral();
-  const { data: afxGroups, isFetching: isAfxFetching } = useGetReferralPartners({ throwOnError: true });
-  const { data: introducerGroups, isFetching: isPiFetching } = useGetPrivateIntroducerGroups({ throwOnError: true });
+  const [files, setFiles] = useState<File[]>([]);
+  const { data: afxGroups, isFetching: isAfxFetching } = useGetReferralPartners({ throwOnError: false });
+  const { data: introducerGroups, isFetching: isPiFetching } = useGetPrivateIntroducerGroups({ throwOnError: false });
 
   const groupList = useMemo(() => [...(introducerGroups ?? []), ...(afxGroups ?? [])], [introducerGroups, afxGroups]);
   const isFetching = isAfxFetching || isPiFetching;
 
   const afxGroupIds = useMemo(() => new Set((afxGroups ?? []).map((group) => group.id)), [afxGroups]);
+
+  const isAFXGroup = useCallback((id: string) => afxGroupIds.has(id), [afxGroupIds]);
 
   const renderGroupOption = useCallback(
     (props: React.HTMLAttributes<HTMLLIElement> & { key: string }, option: App.Data.Groups.GroupListData) => {
@@ -43,14 +47,14 @@ const CreatePrivateIntroducerReferral = () => {
         <ListItem key={key} {...restProps} disablePadding>
           <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} sx={{ width: '100%' }}>
             <ListItemText primary={option.name} />
-            {afxGroupIds.has(option.id) && (
+            {isAFXGroup(option.id) && (
               <img src="/assets/img/afx-logo-small.svg" alt="AFX" style={{ height: 13, flexShrink: 0 }} />
             )}
           </Stack>
         </ListItem>
       );
     },
-    [afxGroupIds]
+    [isAFXGroup]
   );
 
   const methods = useForm<CreateReferralSchemaType>({
@@ -81,7 +85,8 @@ const CreatePrivateIntroducerReferral = () => {
 
   const groupId = useWatch({ control: control, name: 'createReferringPartnerForm.groupId' });
 
-  const { data: referrersList } = useGetGroupReferrers(groupId);
+  const { data: referrersList } = useGetGroupReferrers(groupId, { enabled: isAFXGroup(groupId) });
+  const { data: introducerList } = useGetGroupIntroducers(groupId, { enabled: !isAFXGroup(groupId) });
 
   const handleSubmitReferral = useCallback(() => {
     handleSubmit(
@@ -90,6 +95,7 @@ const CreatePrivateIntroducerReferral = () => {
           {
             ...data.createReferringPartnerForm,
             ...data.createReferralForm,
+            files,
           },
           {
             onSuccess: (data) =>
@@ -104,7 +110,7 @@ const CreatePrivateIntroducerReferral = () => {
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [handleSubmit, createReferral, navigate, addNotification]);
+  }, [handleSubmit, createReferral, navigate, addNotification, files]);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
@@ -116,12 +122,12 @@ const CreatePrivateIntroducerReferral = () => {
         <FormProvider {...methods}>
           <CreateReferringPartnerForm
             groupsFetching={isFetching}
-            referrersList={referrersList ?? []}
+            referrersList={(isAFXGroup(groupId) ? referrersList : introducerList) ?? []}
             groupListData={groupList}
             renderGroupOption={renderGroupOption}
           />
           <Divider />
-          <CreateReferralForm />
+          <CreateReferralForm files={files} onFilesChange={setFiles} />
         </FormProvider>
       </PageContent>
 

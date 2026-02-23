@@ -18,7 +18,7 @@ class CreateReferralRequest extends FormRequest
     {
         $isForBusiness = $this->boolean('isForBusiness');
         $referralHub = match (true) {
-            $this->has('referredById') && $this->has('groupId') => $this->user()->defaultGroup?->referralHub,
+            $this->has('referredById') && $this->has('groupId') => $this->authenticatedUser()->defaultGroup?->referralHub,
             default => ReferralHub::firstWhere('id', $this->input('referralHubId')),
         };
 
@@ -85,6 +85,16 @@ class CreateReferralRequest extends FormRequest
                 'email',
                 'max:255',
             ],
+            'files' => [
+                'nullable',
+                'array',
+                'max:10',
+            ],
+            'files.*' => [
+                'file',
+                'max:20000',
+                'mimes:jpg,jpeg,png,pdf,doc,docx',
+            ],
             'hasClientsConsent' => [
                 'required',
                 'boolean',
@@ -123,6 +133,26 @@ class CreateReferralRequest extends FormRequest
                 },
             ],
         ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'files.*.max' => 'File is larger than 20MB.',
+        ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $casted = [];
+
+        foreach (['isForBusiness', 'isNovatedLease', 'hasClientsConsent'] as $field) {
+            if ($this->has($field)) {
+                $casted[$field] = filter_var($this->input($field), FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+            }
+        }
+
+        $this->merge($casted);
     }
 
     private function acceptedLoanPurpose(bool $isForBusiness): array

@@ -10,8 +10,11 @@ use App\Enums\YesNo;
 use App\Events\Application\Created;
 use App\Events\Lead\Created as LeadCreated;
 use App\Models\Application\Application;
+use App\Models\Application\Lead;
 use App\Models\Application\ReferralHub;
+use App\PartnerPortal\Referrals\Jobs\UploadReferralFilesToBox;
 use App\User;
+use Illuminate\Http\UploadedFile;
 
 final readonly class CreateReferral
 {
@@ -19,7 +22,10 @@ final readonly class CreateReferral
         private CreateCrmEntitiesForReferralHub $createCrmEntitiesForReferralHub,
     ) {}
 
-    public function __invoke(ReferralData $referralData): Application
+    /**
+     * @param  array<int, \Illuminate\Http\UploadedFile>|null  $files
+     */
+    public function __invoke(ReferralData $referralData, ?array $files = null): Application
     {
         $application = Application::forceCreate([
             'group_id' => $referralData->groupId,
@@ -45,7 +51,7 @@ final readonly class CreateReferral
             'purchase_1_purchase_price' => $referralData->loanAmount?->toFloat(),
             'purchase_1_kind' => $referralData->purchase?->value,
             'external_id' => $referralData->externalId,
-            'notes' => $referralData->notes,
+            'notes' => $this->buildNotes($referralData->notes, $files),
             'employer_name' => $referralData->employerName,
             'client_permission_given' => $referralData->clientPermissionGiven,
         ]);
@@ -58,7 +64,42 @@ final readonly class CreateReferral
             $referralData->referredToId
         );
 
+        $this->processFiles($files, $lead);
+
         return $application->refresh();
+    }
+
+    /**
+     * @param  array<int, \Illuminate\Http\UploadedFile>|null  $files
+     */
+    private function buildNotes(string $notes, ?array $files): string
+    {
+        if (blank($files)) {
+            return $notes;
+        }
+
+        $fileCount = count($files);
+        $fileMessage = $fileCount === 1
+            ? '1 file has been included with this referral; these are available within Documents > Referral Files.'
+            : "{$fileCount} files have been included with this referral; these are available within Documents > Referral Files.";
+
+        return filled($notes)
+            ? $notes."\n\n".$fileMessage
+            : $fileMessage;
+    }
+
+    /**
+     * @param  array<int, \Illuminate\Http\UploadedFile>|null  $files
+     */
+    private function processFiles(?array $files, Lead $lead): void
+    {
+        if (blank($files)) {
+            return;
+        }
+
+        collect($files)->each(fn (UploadedFile $file) => $lead->storeFile($file));
+
+        UploadReferralFilesToBox::dispatch($lead);
     }
 
     private function manageCrmEntities(

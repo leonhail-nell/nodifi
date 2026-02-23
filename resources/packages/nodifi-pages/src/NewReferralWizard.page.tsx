@@ -35,8 +35,24 @@ import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
+type Step = {
+  stepName: CreateReferralWizardStepsType;
+};
+
+const CreateReferralWizardSteps = {
+  createReferralForm: 'createReferralForm',
+  createReferralSummaryForm: 'createReferralSummaryForm',
+} as const;
+
+type CreateReferralWizardStepsType = keyof typeof CreateReferralWizardSteps;
+
+type CreateReferralWizardStepper = {
+  [Key in CreateReferralWizardStepsType]: Step;
+};
+
 const NewReferralWizard = () => {
   const [loanType, setLoanType] = useState<TypeOfEnumsReferralHubsReferralHubLoanType | undefined>();
+  const [files, setFiles] = useState<File[]>([]);
   const { mutate: createReferral, isPending } = useCreateReferral();
   const { addNotification } = useNotifications();
   const {
@@ -72,21 +88,6 @@ const NewReferralWizard = () => {
     mode: 'onBlur',
   });
 
-  type Step = {
-    stepName: CreateReferralWizardStepsType;
-  };
-
-  const CreateReferralWizardSteps = {
-    createReferralForm: 'createReferralForm',
-    createReferralSummaryForm: 'createReferralSummaryForm',
-  } as const;
-
-  type CreateReferralWizardStepsType = keyof typeof CreateReferralWizardSteps;
-
-  type CreateReferralWizardStepper = {
-    [Key in CreateReferralWizardStepsType]: Step;
-  };
-
   const { handleSubmit, trigger, watch } = methods;
 
   const { isForBusiness, isNovatedLease, loanPurpose } = watch('createReferralForm');
@@ -117,11 +118,11 @@ const NewReferralWizard = () => {
     [referralHubs]
   );
 
-  const handleSubmitWizard = useCallback(async () => {
+  const handleSubmitWizard = useCallback(() => {
     handleSubmit(
       (data) => {
         createReferral(
-          { ...data.createReferralForm, ...data.createReferralFormSummary },
+          { ...data.createReferralForm, ...data.createReferralFormSummary, ...(files.length > 0 && { files }) },
           {
             onSuccess: (data) =>
               isAfx
@@ -137,7 +138,7 @@ const NewReferralWizard = () => {
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [addNotification, createReferral, handleSubmit, isAfx]);
+  }, [addNotification, createReferral, handleSubmit, isAfx, files]);
 
   const stepper = useStepper<CreateReferralWizardStepper>({
     createReferralForm: {
@@ -201,7 +202,9 @@ const NewReferralWizard = () => {
 
       <PageContent>
         <FormProvider {...methods}>
-          {stepper.isCurrent(CreateReferralWizardSteps.createReferralForm) && <CreateReferralForm />}
+          {stepper.isCurrent(CreateReferralWizardSteps.createReferralForm) && (
+            <CreateReferralForm files={files} onFilesChange={setFiles} />
+          )}
           {stepper.isCurrent(CreateReferralWizardSteps.createReferralSummaryForm) && (
             <CreateReferralSummaryForm
               selectedReferralHub={selectedReferralHub}

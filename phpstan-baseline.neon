@@ -11695,12 +11695,6 @@ parameters:
 			path: app/Models/Application/ConnectorType.php
 
 		-
-			message: '#^Call to function method_exists\(\) with \$this\(App\\Models\\Application\\DocumentCollectionFile\) and ''getKey'' will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: app/Models/Application/DocumentCollectionFile.php
-
-		-
 			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:current\(\)\.$#'
 			identifier: method.notFound
 			count: 1
@@ -11821,15 +11815,15 @@ parameters:
 			path: app/Models/Application/Lead.php
 
 		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Models/Application/Lead.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function call_user_func_array expects callable\(\)\: mixed, array\{class\-string\<T\>, ''from''\} given\.$#'
 			identifier: argument.type
 			count: 2
+			path: app/Models/Application/Lead.php
+
+		-
+			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
+			identifier: ergebnis.declareStrictTypes
+			count: 1
 			path: app/Models/Application/Lead.php
 
 		-
@@ -16243,12 +16237,6 @@ parameters:
 			path: app/PartnerPortal/Referrals/Data/Responses/ReferralData.php
 
 		-
-			message: '#^Cannot access property \$defaultGroup on App\\User\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/PartnerPortal/Referrals/Http/Controllers/CreateReferralController.php
-
-		-
 			message: '#^Parameter \$referralHub of callable App\\PartnerPortal\\Referrals\\Actions\\GetTotalReferrals expects App\\Models\\Application\\ReferralHub\|null, App\\Models\\Application\\ReferralHub\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\ReferralHub\>\|null given\.$#'
 			identifier: argument.type
 			count: 3
@@ -16289,12 +16277,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: app/PartnerPortal/Referrals/Http/Controllers/ListReferralsController.php
-
-		-
-			message: '#^Cannot access property \$defaultGroup on App\\User\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/PartnerPortal/Referrals/Http/Requests/CreateReferralRequest.php
 
 		-
 			message: '#^Parameter \#1 \$keys of method Illuminate\\Support\\Collection\<int,int\|string\>\:\:except\(\) expects array\<int\>\|Illuminate\\Support\\Enumerable\<\(int\|string\), int\>\|string, array\{int\|string, int\|string, int\|string, int\|string, int\|string, int\|string, int\|string, int\|string, \.\.\.\} given\.$#'

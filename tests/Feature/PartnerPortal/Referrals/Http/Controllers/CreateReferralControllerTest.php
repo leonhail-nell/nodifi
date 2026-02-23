@@ -6,6 +6,7 @@ use App\Enums\ReferralType;
 use App\Events\Application\Created as ApplicationCreated;
 use App\Events\Lead\Created as LeadCreated;
 use App\Models\Application\Group;
+use App\Models\Application\Lead;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Nodifi\Enum\Kinds\Purchase;
@@ -13,11 +14,16 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Money\Money;
 use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
+use App\PartnerPortal\Referrals\Jobs\UploadReferralFilesToBox;
 use App\User;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\post;
 use function Pest\Laravel\postJson;
 use function Pest\Laravel\withoutExceptionHandling;
 
@@ -507,6 +513,298 @@ describe(CreateReferralController::class, function () {
 
         Event::assertDispatched(ApplicationCreated::class);
         Event::assertDispatched(LeadCreated::class);
+    });
+
+    it('creates a referral without files preserving existing behaviour', function () {
+        Event::fake([ApplicationCreated::class, LeadCreated::class]);
+        Bus::fake([UploadReferralFilesToBox::class]);
+
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorVehicle()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+                'submissionNotes' => 'Test note',
+            ],
+            $this->authenticateAs($this->actor),
+        )
+            ->assertCreated()
+            ->tap(fn ($response) => expect($response->json())
+                ->notes->toBe('Test note')
+            );
+
+        Bus::assertNotDispatched(UploadReferralFilesToBox::class);
+    });
+
+    it('creates a referral with valid files', function () {
+        Event::fake([ApplicationCreated::class, LeadCreated::class]);
+        Bus::fake([UploadReferralFilesToBox::class]);
+        Storage::fake();
+
+        post(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorVehicle()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+                'submissionNotes' => 'Test note',
+                'files' => [
+                    UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'),
+                    UploadedFile::fake()->image('photo.jpg', 100, 100),
+                ],
+            ],
+            [...$this->authenticateAs($this->actor), 'Accept' => 'application/json'],
+        )
+            ->assertCreated();
+
+        $lead = Lead::first();
+
+        Storage::assertExists("/leads/{$lead->id}/document.pdf");
+        Storage::assertExists("/leads/{$lead->id}/photo.jpg");
+
+        Bus::assertDispatched(UploadReferralFilesToBox::class, function (UploadReferralFilesToBox $job) use ($lead) {
+            return (new \ReflectionProperty($job, 'lead'))->getValue($job)->is($lead);
+        });
+    });
+
+    it('stores files with unique names when duplicates are uploaded', function () {
+        Event::fake([ApplicationCreated::class, LeadCreated::class]);
+        Bus::fake([UploadReferralFilesToBox::class]);
+        Storage::fake();
+
+        post(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorVehicle()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+                'files' => [
+                    UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'),
+                    UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'),
+                ],
+            ],
+            [...$this->authenticateAs($this->actor), 'Accept' => 'application/json'],
+        )
+            ->assertCreated();
+
+        $lead = Lead::first();
+
+        Storage::assertExists("/leads/{$lead->id}/document.pdf");
+        Storage::assertExists("/leads/{$lead->id}/document (1).pdf");
+    });
+
+    it('rejects invalid file types', function () {
+        post(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorVehicle()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+                'files' => [
+                    UploadedFile::fake()->create('script.exe', 100),
+                ],
+            ],
+            [...$this->authenticateAs($this->actor), 'Accept' => 'application/json'],
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('files.0');
+    });
+
+    it('rejects files exceeding size limit', function () {
+        post(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorVehicle()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+                'files' => [
+                    UploadedFile::fake()->create('large.pdf', 21_000, 'application/pdf'),
+                ],
+            ],
+            [...$this->authenticateAs($this->actor), 'Accept' => 'application/json'],
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('files.0');
+    });
+
+    it('appends singular file message to submission notes', function () {
+        Event::fake([ApplicationCreated::class, LeadCreated::class]);
+        Bus::fake([UploadReferralFilesToBox::class]);
+        Storage::fake();
+
+        post(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorVehicle()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+                'submissionNotes' => 'User notes here',
+                'files' => [
+                    UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'),
+                ],
+            ],
+            [...$this->authenticateAs($this->actor), 'Accept' => 'application/json'],
+        )
+            ->assertCreated()
+            ->tap(fn ($response) => expect($response->json())
+                ->notes->toBe("User notes here\n\n1 file has been included with this referral; these are available within Documents > Referral Files.")
+            );
+    });
+
+    it('appends plural file message to submission notes', function () {
+        Event::fake([ApplicationCreated::class, LeadCreated::class]);
+        Bus::fake([UploadReferralFilesToBox::class]);
+        Storage::fake();
+
+        post(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorVehicle()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+                'submissionNotes' => 'User notes here',
+                'files' => [
+                    UploadedFile::fake()->create('doc1.pdf', 100, 'application/pdf'),
+                    UploadedFile::fake()->create('doc2.pdf', 100, 'application/pdf'),
+                    UploadedFile::fake()->image('photo.jpg', 100, 100),
+                ],
+            ],
+            [...$this->authenticateAs($this->actor), 'Accept' => 'application/json'],
+        )
+            ->assertCreated()
+            ->tap(fn ($response) => expect($response->json())
+                ->notes->toBe("User notes here\n\n3 files have been included with this referral; these are available within Documents > Referral Files.")
+            );
+    });
+
+    it('sets file message as notes when no submission notes provided', function () {
+        Event::fake([ApplicationCreated::class, LeadCreated::class]);
+        Bus::fake([UploadReferralFilesToBox::class]);
+        Storage::fake();
+
+        post(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorVehicle()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+                'files' => [
+                    UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'),
+                ],
+            ],
+            [...$this->authenticateAs($this->actor), 'Accept' => 'application/json'],
+        )
+            ->assertCreated()
+            ->tap(fn ($response) => expect($response->json())
+                ->notes->toBe('1 file has been included with this referral; these are available within Documents > Referral Files.')
+            );
+    });
+
+    it('dispatches UploadReferralFilesToBox with a Lead when files are present', function () {
+        Event::fake([ApplicationCreated::class, LeadCreated::class]);
+        Bus::fake([UploadReferralFilesToBox::class]);
+        Storage::fake();
+
+        post(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorVehicle()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+                'files' => [
+                    UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'),
+                ],
+            ],
+            [...$this->authenticateAs($this->actor), 'Accept' => 'application/json'],
+        )
+            ->assertCreated();
+
+        $lead = Lead::first();
+
+        Storage::assertExists("/leads/{$lead->id}/document.pdf");
+
+        Bus::assertDispatched(UploadReferralFilesToBox::class, function (UploadReferralFilesToBox $job) use ($lead) {
+            return (new \ReflectionProperty($job, 'lead'))->getValue($job)->is($lead);
+        });
+    });
+
+    it('does not dispatch UploadReferralFilesToBox when no files are present', function () {
+        Event::fake([ApplicationCreated::class, LeadCreated::class]);
+        Bus::fake([UploadReferralFilesToBox::class]);
+
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorVehicle()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+            ],
+            $this->authenticateAs($this->actor),
+        )
+            ->assertCreated();
+
+        Bus::assertNotDispatched(UploadReferralFilesToBox::class);
     });
 
     it('ignores a referral hub id if the referral is created from the referral hub manager', function () {
