@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace App\Crm\Deals\Data\Responses;
 
 use App\Data\Data;
+use App\Enums\Applications\ClosedReason;
 use App\Enums\Leads;
 use App\Enums\ProductType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\PartTree\PartTree;
 use Carbon\CarbonInterface;
@@ -19,6 +21,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 final class EnquirySummaryData extends Data
 {
     public function __construct(
+        public readonly ?ApplicationStatus $status,
+        public readonly ?ClosedReason $closedReason,
         public readonly ?Leads\Purpose $leadPurpose,
         public readonly ?Money $enquiryAmount,
         public readonly ?ProductType $loanType,
@@ -43,6 +47,8 @@ final class EnquirySummaryData extends Data
         $latestNote = $application->brokerNotes()->latest()->first();
 
         return new self(
+            status: $application->status,
+            closedReason: $application->closed_reason,
             leadPurpose: $lead?->purpose,
             enquiryAmount: $lead?->purchase_1_purchase_price ? Money::make($lead->purchase_1_purchase_price) : null,
             loanType: $lead?->loan_type ? ProductType::fromLead($lead) : null,

@@ -15,6 +15,7 @@ use App\Models\Crm\Organisation;
 use App\Models\Crm\RelatedContact;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\Values\AustralianPhoneNumber;
@@ -176,6 +177,8 @@ it('returns an enquiry summary', function () {
     )
         ->assertOk()
         ->assertJson(fn (AssertableJson $json) => $json
+            ->where('status', ApplicationStatus::new()->value)
+            ->where('closedReason', null)
             ->where('leadPurpose', Leads\Purpose::MotorVehicle->value)
             ->where('enquiryAmount.value', '50000.00')
             ->where('loanType', ProductType::Unsecured->value)

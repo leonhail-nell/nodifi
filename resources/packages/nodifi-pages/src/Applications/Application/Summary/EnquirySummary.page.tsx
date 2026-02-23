@@ -7,6 +7,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   useEnquirySummary,
   useModal,
   useValidatedParams,
@@ -14,9 +15,13 @@ import {
 
 const EnquirySummary = () => {
   const { application } = useValidatedParams('application');
-  const { data } = useEnquirySummary({ application });
+  const { data, isLoading } = useEnquirySummary({ application });
 
   const [openEnquiryDrawer] = useModal(Modal.EditEnquirySummaryDrawer);
+
+  if (isLoading) {
+    return <PageLoader isLoading />;
+  }
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
@@ -37,7 +42,7 @@ const EnquirySummary = () => {
       </PageHeader>
 
       <PageContent spacing={2}>
-        <EnquirySummaryContent summary={data} application={application} />
+        {data && <EnquirySummaryContent summary={data} application={application} />}
       </PageContent>
 
       <EditEnquirySummaryDrawer />

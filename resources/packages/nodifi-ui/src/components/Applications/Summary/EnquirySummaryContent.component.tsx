@@ -5,7 +5,7 @@ import BeachAccessOutlined from '@mui/icons-material/BeachAccessOutlined';
 import RemoveOutlined from '@mui/icons-material/RemoveOutlined';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
 import { Box, IconButton, Stack, Typography } from '@mui/material';
-import { NodifiEnumApplicantType } from '@nodifi/types';
+import { NodifiEnumApplicantType, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
 import { CrmSummaryPageUnlinkedApplicantExpansion } from '@nodifi/utils/src/storageKeys';
 import { marked } from 'marked';
 import { useCallback, useMemo, useState } from 'react';
@@ -16,6 +16,7 @@ import { useIncrementContactAttempts } from '../../../hooks/useIncrementContactA
 import { IconTile } from '../../common/IconTile.component';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { PageAlert } from '../../common/Page/PageAlert.component';
 import { ApplicationBusinessLinkDrawerContainer } from '../ApplicationBusinessLinkDrawerContainer.component';
 import { ApplicationIndividualLinkDrawerContainer } from '../ApplicationIndividualLinkDrawerContainer.component';
 import { ContentSection } from '../ContentSection.component';
@@ -30,7 +31,7 @@ type KeyOfAttemptAction = keyof typeof attemptAction;
 type TypeOfAttemptAction = (typeof attemptAction)[KeyOfAttemptAction];
 
 interface EnquirySummaryContentProps {
-  summary?: App.Crm.Deals.Data.Responses.EnquirySummaryData;
+  summary: App.Crm.Deals.Data.Responses.EnquirySummaryData;
   application: string;
 }
 
@@ -88,6 +89,11 @@ export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryCo
     };
   }, [personData]);
 
+  const closedLostReason = useMemo(
+    () => (summary.closedReason ? `Closed Lost. ${summary.closedReason}` : `Closed Lost`),
+    [summary.closedReason]
+  );
+
   const handleLinkClick = useCallback(
     (applicant: { id: string; isBusiness: boolean }) => {
       setSelectedApplicant(applicant);
@@ -112,6 +118,9 @@ export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryCo
 
   return (
     <Stack spacing={2}>
+      {summary.status === NodifiEnumValuesApplicationStatus.ClosedLost && (
+        <PageAlert severity="error" variant="standard" label={closedLostReason} />
+      )}
       <LayoutGrid container variant={'container'} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
           <IconButton color={'grey'}>
