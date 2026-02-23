@@ -84,6 +84,29 @@ export const ApplicationIndividualLinkDrawerContainer = ({
     [individualDuplicateData]
   );
 
+  const isCreateDisabled = useMemo(
+    () => !defaultSearchValues?.firstName || !defaultSearchValues?.lastName,
+    [defaultSearchValues?.firstName, defaultSearchValues?.lastName]
+  );
+
+  const errorText = useMemo(() => {
+    const missingFields = [
+      !defaultSearchValues?.firstName && 'first name',
+      !defaultSearchValues?.lastName && 'last name',
+    ].filter(Boolean);
+
+    if (missingFields.length > 0) {
+      const message = missingFields.join(', ');
+      return `${message.charAt(0).toUpperCase()}${message.slice(1)} required. Please edit the individual and try again.`;
+    }
+
+    if (hasPossibleDuplicates) {
+      return 'Duplicate individual record found.';
+    }
+
+    return undefined;
+  }, [defaultSearchValues?.firstName, defaultSearchValues?.lastName, hasPossibleDuplicates]);
+
   const handleLinkExisting = useCallback(
     (contact: AddEntityDrawerContact) => {
       updatePerson({
@@ -103,7 +126,7 @@ export const ApplicationIndividualLinkDrawerContainer = ({
           lastName: data.lastName ?? '',
           phone: data.phone ?? undefined,
           email: data.email ?? '',
-          duplicatesChecked: data.duplicatesChecked ?? false,
+          duplicatesChecked: true,
         });
         updatePerson(
           { application, person: personId, data: { individualId: individual.id } },
@@ -142,8 +165,8 @@ export const ApplicationIndividualLinkDrawerContainer = ({
       onLinkExisting={handleLinkExisting}
       onCreateNew={handleCreateNew}
       isCreating={isCreatingIndividual}
-      hasSoftDuplicates={hasPossibleDuplicates}
-      duplicateErrorText={'Duplicate individual record found.'}
+      isCreateDisabled={isCreateDisabled}
+      errorText={errorText}
       contacts={applicableContacts}
       isLoading={isLoading}
       fetchNextPage={fetchNextPage}

@@ -22,6 +22,8 @@ import {
 import { useNotifications } from '../../../providers';
 import { editPersonDetailsSchema, EditPersonDetailsSchemaType } from '../../../schemas';
 import { EquifaxApplyPersonData } from '../../../types';
+import { ApplicationIndividualLinkDrawerContainer } from '../../Applications/ApplicationIndividualLinkDrawerContainer.component';
+import { LinkedContactPreviewDrawer } from '../../Applications/LinkedContactPreviewDrawer.component';
 import { AddressHistory } from '../../Blocks/People/AddressHistory.component';
 import { CitizenshipInformation } from '../../Blocks/People/CitizenshipInformation.component';
 import { CopyApplicantAddressHistoryDrawer } from '../../Blocks/People/CopyApplicantAddressHistoryDrawer.component';
@@ -92,6 +94,8 @@ export const PeopleContent = () => {
   const [openAddAddress] = useModal(Modal.PeopleAddAddress);
   const [openCopyApplicantDrawer] = useModal(Modal.PeopleCopyApplicantAddressHistory);
   const [openCopyExistingDrawer] = useModal(Modal.PeopleCopyExistingAddress);
+  const [, closeLinkDrawer, isLinkDrawerOpen] = useModal(Modal.ApplicationPersonLinkDrawer);
+  const [, closePreviewDrawer, isPreviewDrawerOpen] = useModal(Modal.ApplicationPersonLinkedPreviewDrawer);
   const [editAddressId, setEditAddressId] = useState<string>();
   const { application: applicationId, person: personId } = useParams();
   const {
@@ -100,7 +104,7 @@ export const PeopleContent = () => {
     isSuccess: personIsSuccess,
   } = usePerson(applicationId, personId, { throwOnError: true });
   const { data: personOccupancyHistory } = usePersonAddresses(applicationId, personId);
-  const { mutate: updatePerson } = useUpdatePerson({
+  const { mutate: updatePerson, isPending: updatePersonIsPending } = useUpdatePerson({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved people details' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save people details' }),
   });
@@ -110,7 +114,7 @@ export const PeopleContent = () => {
   const navigate = useNavigate();
   const applicants = useApplicants(applicationId);
   const { mutate: removePerson } = useRemovePerson();
-  const { data: currentUser } = useCurrentUser();
+  const { data: currentUser, isNewCrm } = useCurrentUser();
 
   const methods = useForm<EditPersonDetailsSchemaType>({
     defaultValues: {
@@ -168,6 +172,7 @@ export const PeopleContent = () => {
   });
 
   const {
+    watch,
     control,
     handleSubmit,
     trigger,
@@ -354,6 +359,42 @@ export const PeopleContent = () => {
     [addresses, dateOfBirth, driversLicenceNumber, firstName, middleName, lastName, gender, personId]
   );
 
+  const [watchedFirstName, watchedLastName, watchedPhone, watchedEmail] = watch([
+    'personalDetails.firstName',
+    'personalDetails.lastName',
+    'personalDetails.phone',
+    'personalDetails.email',
+  ]);
+
+  const defaultSearchValues = useMemo(
+    () => ({
+      firstName: watchedFirstName ?? '',
+      lastName: watchedLastName ?? '',
+      phone: watchedPhone ?? '',
+      email: watchedEmail ?? '',
+    }),
+    [watchedEmail, watchedFirstName, watchedLastName, watchedPhone]
+  );
+
+  const handleUnlink = useCallback(() => {
+    if (!personId) return;
+
+    updatePerson(
+      {
+        application: applicationId!,
+        person: personId,
+        data: { individualId: null },
+      },
+      {
+        onSuccess: () => {
+          addNotification({ title: 'Contact unlinked successfully', severity: 'success' });
+          closePreviewDrawer();
+        },
+        onError: () => addNotification({ title: 'Failed to unlink contact', severity: 'error' }),
+      }
+    );
+  }, [addNotification, applicationId, closePreviewDrawer, personId, updatePerson]);
+
   if (personIsLoading) {
     return <PageLoader isLoading />;
   }
@@ -428,6 +469,29 @@ export const PeopleContent = () => {
         />
       )}
       <EquifaxEnableIntegrationDrawer />
+      {isNewCrm && (
+        <>
+          <ApplicationIndividualLinkDrawerContainer
+            open={!!isNewCrm && isLinkDrawerOpen}
+            onClose={closeLinkDrawer}
+            application={applicationId!}
+            personId={personId ?? ''}
+            defaultSearchValues={defaultSearchValues}
+          />
+          <LinkedContactPreviewDrawer
+            id={person?.linkedIndividual?.id}
+            type="individual"
+            open={!!isNewCrm && isPreviewDrawerOpen}
+            onClose={closePreviewDrawer}
+            onUnlink={handleUnlink}
+            isUnlinking={updatePersonIsPending}
+            name={person?.linkedIndividual?.displayName ?? ''}
+            phone={person?.linkedIndividual?.phone ?? ''}
+            email={person?.linkedIndividual?.email ?? ''}
+            dateOfBirth={person?.linkedIndividual?.dateOfBirth ?? ''}
+          />
+        </>
+      )}
     </Stack>
   );
 };

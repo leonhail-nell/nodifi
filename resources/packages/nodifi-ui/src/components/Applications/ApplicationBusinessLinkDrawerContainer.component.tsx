@@ -82,6 +82,18 @@ export const ApplicationBusinessLinkDrawerContainer = ({
     [orgDuplicateData, hasHardDuplicates]
   );
 
+  const isCreateDisabled = useMemo(() => !defaultSearchValues?.entityName, [defaultSearchValues?.entityName]);
+
+  const errorText = useMemo(() => {
+    if (hasHardDuplicates) {
+      return 'Duplicate organisation record found. Unable to add contact.';
+    }
+    if (hasSoftDuplicates) {
+      return 'Duplicate organisation record found.';
+    }
+    return undefined;
+  }, [hasHardDuplicates, hasSoftDuplicates]);
+
   const handleLinkExisting = useCallback(
     (contact: AddEntityDrawerContact) => {
       updateBusiness({
@@ -101,7 +113,7 @@ export const ApplicationBusinessLinkDrawerContainer = ({
           legalName: data.entityName ?? '',
           abn: data.abn,
           acn: data.acn,
-          duplicatesChecked: data.duplicatesChecked,
+          duplicatesChecked: true,
         });
         updateBusiness(
           { application, business: businessId, data: { organisationId: organisation.id } },
@@ -139,13 +151,9 @@ export const ApplicationBusinessLinkDrawerContainer = ({
       onLinkExisting={handleLinkExisting}
       onCreateNew={handleCreateNew}
       isCreating={isCreatingOrganisation}
+      isCreateDisabled={isCreateDisabled}
       hasHardDuplicates={hasHardDuplicates}
-      hasSoftDuplicates={hasSoftDuplicates}
-      duplicateErrorText={
-        hasHardDuplicates
-          ? 'Duplicate organisation record found. Unable to add contact.'
-          : 'Duplicate organisation record found.'
-      }
+      errorText={errorText}
       contacts={applicableOrganisations}
       isLoading={isLoading}
       fetchNextPage={fetchNextPage}

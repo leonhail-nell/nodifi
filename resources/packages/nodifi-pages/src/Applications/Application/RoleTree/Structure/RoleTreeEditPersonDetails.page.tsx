@@ -79,6 +79,7 @@ const RoleTreeEditPersonDetails = () => {
   });
 
   const {
+    watch,
     control,
     handleSubmit,
     trigger,
@@ -305,19 +306,21 @@ const RoleTreeEditPersonDetails = () => {
     );
   }, [addNotification, application, closePreviewDrawer, node?.entity.id, updatePerson]);
 
+  const [firstname, lastname, phone, email] = watch([
+    'personalDetails.firstName',
+    'personalDetails.lastName',
+    'personalDetails.phone',
+    'personalDetails.email',
+  ]);
+
   const defaultSearchValues = useMemo(
     () => ({
-      firstName: person?.personalDetails.firstName ?? '',
-      lastName: person?.personalDetails.lastName ?? '',
-      phone: person?.personalDetails.phone ?? '',
-      email: person?.personalDetails.email ?? '',
+      firstName: firstname ?? '',
+      lastName: lastname ?? '',
+      phone: phone ?? '',
+      email: email ?? '',
     }),
-    [
-      person?.personalDetails.firstName,
-      person?.personalDetails.lastName,
-      person?.personalDetails.phone,
-      person?.personalDetails.email,
-    ]
+    [email, firstname, lastname, phone]
   );
 
   return (

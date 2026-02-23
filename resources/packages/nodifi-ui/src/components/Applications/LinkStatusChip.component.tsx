@@ -19,7 +19,13 @@ export const LinkStatusChip = ({ isLinked, linkedContactName, onClick }: LinkSta
         variant={'light'}
         clickable
         onClick={onClick}
-        sx={{ textTransform: 'capitalize' }}
+        sx={(theme) => ({
+          textTransform: 'capitalize',
+          '&:hover': {
+            backgroundColor: theme.palette.green[900],
+            color: theme.palette.green[100],
+          },
+        })}
       />
     );
   }
@@ -33,6 +39,12 @@ export const LinkStatusChip = ({ isLinked, linkedContactName, onClick }: LinkSta
       color={'warning'}
       clickable
       onClick={onClick}
+      sx={(theme) => ({
+        '&:hover': {
+          backgroundColor: theme.palette.orange[900],
+          color: theme.palette.orange[100],
+        },
+      })}
     />
   );
 };

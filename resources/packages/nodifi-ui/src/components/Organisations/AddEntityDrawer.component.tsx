@@ -55,9 +55,9 @@ type AddEntityDrawerProps = {
   defaultValues?: Partial<GetApplicableEntitySchemaType>;
   onCreateNew?: (data: GetApplicableEntitySchemaType) => void;
   isCreating?: boolean;
+  isCreateDisabled?: boolean;
   hasHardDuplicates?: boolean;
-  hasSoftDuplicates?: boolean;
-  duplicateErrorText?: string;
+  errorText?: string;
 };
 
 export const AddEntityDrawer = ({
@@ -77,9 +77,9 @@ export const AddEntityDrawer = ({
   defaultValues,
   onCreateNew,
   isCreating,
+  isCreateDisabled,
   hasHardDuplicates,
-  hasSoftDuplicates,
-  duplicateErrorText,
+  errorText,
 }: AddEntityDrawerProps) => {
   const [selectedEntity, setSelectedEntity] = useState('');
   const [isCreatingNew, setIsCreatingNew] = useState(false);
@@ -156,13 +156,6 @@ export const AddEntityDrawer = ({
     setSelectedEntity(id);
     setIsCreatingNew(false);
   }, []);
-
-  const isCreateDisabled = useMemo(() => {
-    if (type === CrmEnumsEntityType.Individual) {
-      return !defaultValues?.firstName || !defaultValues.lastName;
-    }
-    return !defaultValues?.entityName;
-  }, [type, defaultValues?.entityName, defaultValues?.firstName, defaultValues?.lastName]);
 
   const isButtonDisabled = isCreatingNew
     ? isCreateDisabled || isMutating || isCreating || hasHardDuplicates
@@ -268,7 +261,7 @@ export const AddEntityDrawer = ({
                     name={'entityType'}
                     render={({ field: { ref, onChange, value, ...field } }) => (
                       <Autocomplete
-                        onChange={(_, value) => onChange(value?.value)}
+                        onChange={(_, value) => onChange(value?.value ?? null)}
                         value={entityTypeOptions?.find((i) => i.value === value) ?? null}
                         getOptionKey={(option) => option.value}
                         getOptionLabel={(option) => option.label}
@@ -329,10 +322,10 @@ export const AddEntityDrawer = ({
                           <KeyValue keyText={'ABN'} valueText={formatAbn(defaultValues?.abn ?? '')} />
                         </LayoutGrid>
                       )}
-                      {(hasHardDuplicates || hasSoftDuplicates) && (
+                      {errorText && (
                         <Stack spacing={1} mt={1}>
                           <Typography color={'error.main'} variant={'small'}>
-                            {duplicateErrorText}
+                            {errorText}
                           </Typography>
                         </Stack>
                       )}

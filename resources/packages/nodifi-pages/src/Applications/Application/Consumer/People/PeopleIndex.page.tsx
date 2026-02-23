@@ -3,9 +3,7 @@ import OpenInNew from '@mui/icons-material/OpenInNew';
 import { Button, IconButton, Stack, Tab, Tabs, Tooltip, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import {
-  ApplicationIndividualLinkDrawerContainer,
   EquifaxThemeProvider,
-  LinkedContactPreviewDrawer,
   LinkStatusChip,
   Modal,
   PageActions,
@@ -20,10 +18,8 @@ import {
   useCurrentUser,
   useEquifaxIntegration,
   useModal,
-  useNotifications,
   useOrphanEntities,
   usePerson,
-  useUpdatePerson,
   useValidatedParams,
 } from '@nodifi/ui';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -41,14 +37,10 @@ const PeopleIndex = () => {
   const { handleOpenEquifaxDrawer, showEquifaxButton } = useEquifaxIntegration(Modal.EquifaxPersonReportDrawer);
 
   const { isNewCrm } = useCurrentUser();
-  const { addNotification } = useNotifications();
   const { data: personData } = usePerson(application, person);
-  const { mutate: updatePerson, isPending: updatePersonIsPending } = useUpdatePerson();
 
-  const [openLinkDrawer, closeLinkDrawer, isLinkDrawerOpen] = useModal(Modal.ApplicationPersonLinkDrawer);
-  const [openPreviewDrawer, closePreviewDrawer, isPreviewDrawerOpen] = useModal(
-    Modal.ApplicationPersonLinkedPreviewDrawer
-  );
+  const [openLinkDrawer] = useModal(Modal.ApplicationPersonLinkDrawer);
+  const [openPreviewDrawer] = useModal(Modal.ApplicationPersonLinkedPreviewDrawer);
 
   const isLinkedToContact = personData?.linkedIndividual?.id;
 
@@ -59,40 +51,6 @@ const PeopleIndex = () => {
       openLinkDrawer();
     }
   }, [isLinkedToContact, openPreviewDrawer, openLinkDrawer]);
-
-  const handleUnlink = useCallback(() => {
-    if (!person) return;
-
-    updatePerson(
-      {
-        application,
-        person,
-        data: { individualId: null },
-      },
-      {
-        onSuccess: () => {
-          addNotification({ title: 'Contact unlinked successfully', severity: 'success' });
-          closePreviewDrawer();
-        },
-        onError: () => addNotification({ title: 'Failed to unlink contact', severity: 'error' }),
-      }
-    );
-  }, [addNotification, application, closePreviewDrawer, person, updatePerson]);
-
-  const defaultSearchValues = useMemo(
-    () => ({
-      firstName: personData?.personalDetails.firstName ?? '',
-      lastName: personData?.personalDetails.lastName ?? '',
-      phone: personData?.personalDetails.phone ?? '',
-      email: personData?.personalDetails.email ?? '',
-    }),
-    [
-      personData?.personalDetails.firstName,
-      personData?.personalDetails.lastName,
-      personData?.personalDetails.phone,
-      personData?.personalDetails.email,
-    ]
-  );
 
   const canAddApplicant = useMemo(
     () => applicants && applicants?.length < 2 && !applicationData?.isCommercial,
@@ -226,30 +184,6 @@ const PeopleIndex = () => {
           },
         })}
       />
-
-      {isNewCrm && (
-        <>
-          <ApplicationIndividualLinkDrawerContainer
-            open={!!isNewCrm && isLinkDrawerOpen}
-            onClose={closeLinkDrawer}
-            application={application}
-            personId={person ?? ''}
-            defaultSearchValues={defaultSearchValues}
-          />
-          <LinkedContactPreviewDrawer
-            id={personData?.linkedIndividual?.id}
-            type="individual"
-            open={!!isNewCrm && isPreviewDrawerOpen}
-            onClose={closePreviewDrawer}
-            onUnlink={handleUnlink}
-            isUnlinking={updatePersonIsPending}
-            name={personData?.linkedIndividual?.displayName ?? ''}
-            phone={personData?.linkedIndividual?.phone ?? ''}
-            email={personData?.linkedIndividual?.email ?? ''}
-            dateOfBirth={personData?.linkedIndividual?.dateOfBirth ?? ''}
-          />
-        </>
-      )}
     </PageContainer>
   );
 };
