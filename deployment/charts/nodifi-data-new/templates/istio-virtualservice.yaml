@@ -79,6 +79,8 @@ spec:
             {{- if (.Values.nodifi.headers.hsts.enabled | default false) }}
             'Strict-Transport-Security': 'max-age={{ .Values.nodifi.headers.hsts.maxAge }}; includeSubDomains;'
             {{- end }}
+          remove:
+            - 'X-Powered-By'
     - name: {{ .Chart.Name }}
       route:
       - destination:
