@@ -1,7 +1,7 @@
 import AddLinkOutlined from '@mui/icons-material/AddLinkOutlined';
 import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
 import PermIdentityOutlined from '@mui/icons-material/PermIdentityOutlined';
-import { Avatar, Box, Stack, styled, Typography } from '@mui/material';
+import { Avatar, Box, IconButton, Stack, styled, Typography } from '@mui/material';
 import { BusinessTypes } from '../../../constants';
 
 const StyledAvatar = styled(Avatar)(({ theme }) => ({
@@ -15,9 +15,11 @@ const StyledAvatar = styled(Avatar)(({ theme }) => ({
 export const UnlinkedApplicantList = ({
   applicant,
   isBusiness,
+  onLinkClick,
 }: {
   applicant: App.Crm.Deals.Data.Responses.PersonData | App.Crm.Deals.Data.Responses.BusinessData;
   isBusiness: boolean;
+  onLinkClick?: () => void;
 }) => {
   const getBusinessDisplayTitle = (business: App.Crm.Deals.Data.Responses.BusinessData) => {
     return business.businessType || business.abn
@@ -58,9 +60,18 @@ export const UnlinkedApplicantList = ({
             </Typography>
           </Stack>
         </Stack>
-        <StyledAvatar>
+        <IconButton
+          onClick={onLinkClick}
+          color={'success'}
+          sx={(theme) => ({
+            backgroundColor: theme.palette.success.lighter,
+            '.MuiSvgIcon-root': {
+              fill: theme.palette.success.main,
+            },
+          })}
+        >
           <AddLinkOutlined color={'success'} />
-        </StyledAvatar>
+        </IconButton>
       </Stack>
     </Box>
   );

@@ -106,12 +106,8 @@ const transformResponse = (
 };
 
 export const usePerson = (application?: string, person?: string, options?: { throwOnError: boolean }) => {
-  if (!application || !person) {
-    throw new Error('Application and person are required');
-  }
-
   return useQuery({
-    queryKey: queryKeys.applications.forms.people.show(application, person),
+    queryKey: queryKeys.applications.forms.people.show(application ?? '', person ?? ''),
     queryFn: (): Promise<App.ApplicationForms.People.Data.Responses.PersonData> =>
       clientApi.get(`applications/${application}/forms/people/${person}`),
     enabled: !!application && !!person,

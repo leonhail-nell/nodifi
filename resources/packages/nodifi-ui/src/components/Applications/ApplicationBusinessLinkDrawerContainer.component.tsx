@@ -28,7 +28,7 @@ export const ApplicationBusinessLinkDrawerContainer = ({
   defaultSearchValues,
 }: ApplicationBusinessLinkDrawerContainerProps) => {
   const { addNotification } = useNotifications();
-  const [filters, setFilters] = useState<GetApplicableEntitySchemaType>({});
+  const [filters, setFilters] = useState<GetApplicableEntitySchemaType>(defaultSearchValues ?? {});
   const debouncedFilters = useDebounce(filters, 400);
 
   const {

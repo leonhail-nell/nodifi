@@ -6,10 +6,14 @@ import { Box, IconButton, Stack, Typography } from '@mui/material';
 import { NodifiEnumApplicantType } from '@nodifi/types';
 import { CrmSummaryPageUnlinkedApplicantExpansion } from '@nodifi/utils/src/storageKeys';
 import { marked } from 'marked';
-import { useLocalStorage } from '../../../hooks';
+import { useCallback, useMemo, useState } from 'react';
+import { Modal } from '../../../constants';
+import { useBusiness, useLocalStorage, useModal, usePerson } from '../../../hooks';
 import { IconTile } from '../../common/IconTile.component';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { ApplicationBusinessLinkDrawerContainer } from '../ApplicationBusinessLinkDrawerContainer.component';
+import { ApplicationIndividualLinkDrawerContainer } from '../ApplicationIndividualLinkDrawerContainer.component';
 import { ContentSection } from '../ContentSection.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
 import { UnlinkedApplicantList } from './UnlinkedApplicantList.component';
@@ -22,6 +26,63 @@ export const EnquirySummaryContent = ({
   application: string;
 }) => {
   const [expanded, setExpanded] = useLocalStorage<boolean>(CrmSummaryPageUnlinkedApplicantExpansion(application), true);
+
+  const [selectedApplicant, setSelectedApplicant] = useState<{ id: string; isBusiness: boolean } | null>(null);
+
+  const [openBusinessDrawer, closeBusinessDrawer, isBusinessDrawerOpen] = useModal(Modal.ApplicationBusinessLinkDrawer);
+  const [openIndividualDrawer, closeIndividualDrawer, isIndividualDrawerOpen] = useModal(
+    Modal.ApplicationPersonLinkDrawer
+  );
+
+  const { data: personData } = usePerson(
+    application,
+    !selectedApplicant?.isBusiness ? selectedApplicant?.id : undefined
+  );
+  const { data: businessData } = useBusiness(
+    application,
+    selectedApplicant?.isBusiness ? selectedApplicant?.id : undefined
+  );
+
+  const defaultBusinessSearchValues = useMemo(() => {
+    if (!businessData) return undefined;
+    return {
+      entityName: businessData.legalEntityName ?? undefined,
+      abn: businessData.abn ?? undefined,
+      entityType: businessData.entityType ?? undefined,
+    };
+  }, [businessData]);
+
+  const defaultIndividualSearchValues = useMemo(() => {
+    if (!personData) return undefined;
+    return {
+      firstName: personData.personalDetails.firstName ?? undefined,
+      lastName: personData.personalDetails.lastName ?? undefined,
+      phone: personData.personalDetails.phone ?? undefined,
+      email: personData.personalDetails.email ?? undefined,
+    };
+  }, [personData]);
+
+  const handleLinkClick = useCallback(
+    (applicant: { id: string; isBusiness: boolean }) => {
+      setSelectedApplicant(applicant);
+      if (applicant.isBusiness) {
+        openBusinessDrawer();
+      } else {
+        openIndividualDrawer();
+      }
+    },
+    [openBusinessDrawer, openIndividualDrawer]
+  );
+
+  const handleBusinessDrawerClose = useCallback(() => {
+    closeBusinessDrawer();
+    setSelectedApplicant(null);
+  }, [closeBusinessDrawer]);
+
+  const handleIndividualDrawerClose = useCallback(() => {
+    closeIndividualDrawer();
+    setSelectedApplicant(null);
+  }, [closeIndividualDrawer]);
 
   return (
     <Stack spacing={2}>
@@ -111,7 +172,14 @@ export const EnquirySummaryContent = ({
           {summary?.unlinkedApplicants.map((applicant) => {
             const isBusiness = applicant.applicantType === NodifiEnumApplicantType.Business;
 
-            return <UnlinkedApplicantList key={applicant.id} applicant={applicant} isBusiness={isBusiness} />;
+            return (
+              <UnlinkedApplicantList
+                key={applicant.id}
+                applicant={applicant}
+                isBusiness={isBusiness}
+                onLinkClick={() => handleLinkClick({ id: applicant.id, isBusiness })}
+              />
+            );
           })}
         </ContentSection>
       ) : null}
@@ -119,6 +187,24 @@ export const EnquirySummaryContent = ({
         involvedParties={summary?.involvedParties ?? []}
         relatedContacts={summary?.relatedContacts ?? []}
       />
+      {isBusinessDrawerOpen && defaultBusinessSearchValues && (
+        <ApplicationBusinessLinkDrawerContainer
+          open
+          onClose={handleBusinessDrawerClose}
+          application={application}
+          businessId={selectedApplicant?.isBusiness ? selectedApplicant.id : ''}
+          defaultSearchValues={defaultBusinessSearchValues}
+        />
+      )}
+      {isIndividualDrawerOpen && defaultIndividualSearchValues && (
+        <ApplicationIndividualLinkDrawerContainer
+          open
+          onClose={handleIndividualDrawerClose}
+          application={application}
+          personId={!selectedApplicant?.isBusiness ? (selectedApplicant?.id ?? '') : ''}
+          defaultSearchValues={defaultIndividualSearchValues}
+        />
+      )}
     </Stack>
   );
 };

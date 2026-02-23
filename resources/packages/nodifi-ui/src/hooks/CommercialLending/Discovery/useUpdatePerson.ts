@@ -47,6 +47,8 @@ export const useUpdatePerson = ({ onSuccess, onError }: IUseUpdatePerson = {}) =
         queryKey: queryKeys.applications.forms.roleTree.all(application),
       });
 
+      queryClient.invalidateQueries({ queryKey: ['deals', application, 'enquiry-summary'] });
+
       onSuccess?.();
     },
     onError: () => onError?.(),
