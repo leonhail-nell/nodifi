@@ -30,7 +30,13 @@ export const EditBidDocumentContent = () => {
   const { data: bidDetails, isLoading: isGetBidDetailsLoading, isSuccess } = useGetBidDetails(application);
   const { data: loanDetails } = useGetLoanSpecificDetails(application, { throwOnError: true });
   const { mutate: updateBidDetails, isPending: isUpdateBidDetailsLoading } = useUpdateBidDetails();
-  const { mutate: sendBid, isPending: isSendBidLoading, isError: isSendBidError, error: sendBidError } = useSendBid();
+  const {
+    mutate: sendBid,
+    isPending: isSendBidLoading,
+    isError: isSendBidError,
+    error: sendBidError,
+    isSuccess: isSuccessSendBid,
+  } = useSendBid();
   const {
     mutateAsync: resendBid,
     isPending: isResendBidPending,
@@ -105,7 +111,10 @@ export const EditBidDocumentContent = () => {
     );
   }, [addNotification, application, methods, updateBidDetails]);
 
-  const bidSent = useMemo(() => !!bidDetails?.documentSentAt, [bidDetails?.documentSentAt]);
+  const bidSent = useMemo(
+    () => !!bidDetails?.documentSentAt || isSuccessSendBid,
+    [bidDetails?.documentSentAt, isSuccessSendBid]
+  );
 
   const handleSend = useCallback(() => {
     if (!application) {

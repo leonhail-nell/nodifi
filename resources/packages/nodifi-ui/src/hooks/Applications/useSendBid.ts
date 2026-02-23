@@ -18,8 +18,8 @@ export const useSendBid = () => {
     },
     onSuccess: (data, { application }) => {
       if (!data.uri) return;
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'enablement', 'bid'] });
       window.open(data.uri, '_tab');
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'enablement', 'bid'] });
     },
   });
 };
