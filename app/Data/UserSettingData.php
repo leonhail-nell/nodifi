@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
+use App\Enums\Platform;
 use App\Models\Application\UserSetting;
 use Illuminate\Support\Facades\Gate;
 use Spatie\LaravelData\Data;
@@ -35,6 +36,7 @@ class UserSettingData extends Data
         public readonly bool $canSelectAppInspector,
         public readonly bool $canSelectIntegrations,
         public readonly bool $canSelectCreditPapers,
+        public readonly bool $canImpersonateUsers,
         public readonly bool $assetBroker,
         public readonly bool $internal,
         public readonly bool $canViewGroups,
@@ -66,6 +68,7 @@ class UserSettingData extends Data
             (bool) ($userSetting->can_select_app_inspector),
             (bool) ($userSetting->can_select_integrations),
             (bool) ($userSetting->can_select_credit_papers),
+            (bool) ($userSetting->can_impersonate_users && Platform::tryFrom($userSetting->owner?->platform ?: '') === Platform::Nodifi),
             (bool) ($userSetting->asset_broker),
             (bool) ($userSetting->owner->isInternal()),
             (bool) (Gate::forUser($userSetting->owner)

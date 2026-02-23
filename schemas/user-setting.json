@@ -227,6 +227,20 @@
             0
           ]
         },
+        "can-impersonate-users": {
+          "type": [
+            "integer",
+            "boolean",
+            "null"
+          ],
+          "enum": [
+            null,
+            0,
+            1,
+            true,
+            false
+          ]
+        },
         "asset-broker": {
           "type": "integer",
           "enum": [

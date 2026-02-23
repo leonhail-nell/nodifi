@@ -913,6 +913,7 @@ export { SortableTableHead } from './common/SortableTableHead.component';
 export { SplitButton } from './common/SplitButton.component';
 export { Steps } from './common/Steps.component';
 export { StyledListItem } from './common/StyledListItem.component';
+export { SwitchUserMenu } from './common/SwitchUserMenu/SwitchUserMenu.component';
 export { TooltipWrapper } from './common/TooltipWrapper.component';
 export { UnorderedList, UnorderedListItem } from './common/UnorderedList.component';
 

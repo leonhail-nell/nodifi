@@ -137,6 +137,7 @@ class InitPageService extends Service
                     'updated_at',
                     'can_use_application_forms',
                     'can_execute_referral_hub_agreement',
+                    'can_impersonate_users',
                     'introducer',
                     'introducer_support',
                     'introducer_email',

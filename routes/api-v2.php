@@ -135,6 +135,9 @@ use App\Http\Controllers\Api\Portal\GetPortalThemeController;
 use App\Http\Controllers\Api\Quotes\QuotesController;
 use App\Http\Controllers\Api\User\CurrentUser;
 use App\Http\Controllers\Api\User\DefaultGroupUsersController;
+use App\Http\Controllers\Api\User\GetImpersonatableUsersController;
+use App\Http\Controllers\Api\User\StartImpersonationController;
+use App\Http\Controllers\Api\User\StopImpersonationController;
 use App\Http\Controllers\Auth\ResendTwoFactorController;
 use App\Http\Controllers\Auth\ResetTwoFactorAuthenticationController;
 use App\Http\Controllers\Auth\SetupTwoFactorAuthenticationController;
@@ -1071,6 +1074,12 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
         Route::prefix('/two-factor')->name('two-factor.')->group(function () {
             Route::post('/reset', ResetTwoFactorAuthenticationController::class)->middleware(['password.require'])->name('reset');
+        });
+
+        Route::prefix('impersonation')->name('impersonation.')->group(function () {
+            Route::get('users', GetImpersonatableUsersController::class)->name('users');
+            Route::post('start/{user}', StartImpersonationController::class)->name('start');
+            Route::post('stop', StopImpersonationController::class)->name('stop');
         });
 
         Route::get('available-owners', Crm\GetAvailableOwnersController::class)

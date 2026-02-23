@@ -591,6 +591,7 @@ export { useCookie } from './useCookie';
 export { useCreateApplication } from './useCreateApplication';
 export { useCreateCreditPaperApplication } from './useCreateCreditPaperApplication';
 export { useCurrentUser } from './useCurrentUser';
+export type { ImpersonationState } from './useCurrentUser';
 export { useDealSummaryTabs } from './useDealSummaryTabs';
 export { useDebounce } from './useDebounce';
 export { useDefaultGroupUsers } from './useDefaultGroupUsers';
@@ -612,6 +613,9 @@ export {
   useGlassesGuideVehicleSpec,
   useGlassesGuideYears,
 } from './useGlassesGuide';
+export { useImpersonatableUsers } from './useImpersonatableUsers';
+export type { ImpersonatableGroup, ImpersonatableUser } from './useImpersonatableUsers';
+export { useImpersonation } from './useImpersonation';
 export { useIncludesApplicationPath } from './useIncludesApplicationPath';
 export { useIndividualDetails } from './useIndividualDetails';
 export { useIndividualTabs } from './useIndividualTabs';

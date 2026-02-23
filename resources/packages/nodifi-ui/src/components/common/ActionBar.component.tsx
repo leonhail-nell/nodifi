@@ -1,11 +1,12 @@
 import AddIcon from '@mui/icons-material/Add';
 import MenuIcon from '@mui/icons-material/Menu';
-import { Avatar, Button, IconButton, Menu, MenuItem, Stack, Typography, useMediaQuery } from '@mui/material';
+import { Avatar, Button, Chip, IconButton, Menu, MenuItem, Stack, Typography, useMediaQuery } from '@mui/material';
 import { NavigationItem } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { useCurrentUser } from '../../hooks';
+import { useCurrentUser, useImpersonation } from '../../hooks';
 import { useLayoutProvider } from '../../providers';
+import { SwitchUserMenu } from './SwitchUserMenu/SwitchUserMenu.component';
 
 interface ActionBarProps {
   items: NavigationItem[];
@@ -13,13 +14,18 @@ interface ActionBarProps {
 
 export const ActionBar = ({ items }: ActionBarProps) => {
   const { data: currentUser } = useCurrentUser();
+  const { isImpersonating } = useImpersonation();
   const {
     navigationControl: { isNavigationOpen, handleOpenNavigation },
   } = useLayoutProvider();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [userMenuAnchorEl, setUserMenuAnchorEl] = useState<null | HTMLElement>(null);
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
   const open = Boolean(anchorEl);
+  const userMenuOpen = Boolean(userMenuAnchorEl);
   const navigate = useNavigate();
+
+  const canImpersonate = currentUser?.user?.userSettings?.canImpersonateUsers ?? false;
 
   const userInitials = useMemo(() => {
     if (!currentUser?.user.firstName && !currentUser?.user.lastName) return '?';
@@ -46,6 +52,21 @@ export const ActionBar = ({ items }: ActionBarProps) => {
     setAnchorEl(event.currentTarget);
   }, []);
 
+  const handleAvatarClick = useCallback(
+    (event: React.MouseEvent<HTMLElement>) => {
+      if (canImpersonate || isImpersonating) {
+        setUserMenuAnchorEl(event.currentTarget);
+      } else {
+        navigate('/account-settings');
+      }
+    },
+    [canImpersonate, isImpersonating, navigate]
+  );
+
+  const handleCloseUserMenu = useCallback(() => {
+    setUserMenuAnchorEl(null);
+  }, []);
+
   return (
     <Stack
       direction={'row'}
@@ -63,7 +84,9 @@ export const ActionBar = ({ items }: ActionBarProps) => {
         <MenuIcon fontSize={'medium'} color={'primary'} />
       </IconButton>
 
-      <Stack direction={'row'} spacing={2} sx={{ flexGrow: 1, justifyContent: 'flex-end' }}>
+      <Stack direction={'row'} spacing={2} sx={{ flexGrow: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
+        {isImpersonating && <Chip label="Impersonation Active" variant="light" color="warning" size="medium" />}
+
         {!isMobile && (
           <>
             <Button variant={'contained'} onClick={handleOpenMenu}>
@@ -83,15 +106,15 @@ export const ActionBar = ({ items }: ActionBarProps) => {
           </>
         )}
 
-        <Avatar
-          variant={'rounded'}
-          sx={{ bgcolor: 'grey.300', cursor: 'pointer' }}
-          onClick={() => navigate('/account-settings')}
-        >
+        <Avatar variant={'rounded'} sx={{ bgcolor: 'grey.300', cursor: 'pointer' }} onClick={handleAvatarClick}>
           <Typography variant={'body1'} sx={{ color: 'text.primary' }}>
             {userInitials}
           </Typography>
         </Avatar>
+
+        {(canImpersonate || isImpersonating) && (
+          <SwitchUserMenu anchorEl={userMenuAnchorEl} open={userMenuOpen} onClose={handleCloseUserMenu} />
+        )}
       </Stack>
     </Stack>
   );

@@ -99,13 +99,14 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
   const navigationBuffer = useMemo(() => (isLargeOrLarger ? '-440px' : '-425px'), [isLargeOrLarger]);
   const sidebarStretchAnimationValue = useMemo(() => (isLargeOrLarger ? 380 : 43), [isLargeOrLarger]);
   const sidebarAppIcon = useMemo(() => (isLargeOrLarger ? 46 : 32), [isLargeOrLarger]);
+  const defaultLogo = `${import.meta.env.VITE_S3_URL}/img/nodifi-logo.svg`;
   const smallLogo = useMemo(
-    () => getThemeLogo({ logos, size: 'small', preference: theme.palette.sidebar.logoPreference }),
-    [logos, theme.palette.sidebar.logoPreference]
+    () => getThemeLogo({ logos, size: 'small', preference: theme.palette.sidebar.logoPreference }) ?? defaultLogo,
+    [logos, theme.palette.sidebar.logoPreference, defaultLogo]
   );
   const largeLogo = useMemo(
-    () => getThemeLogo({ logos, size: 'large', preference: theme.palette.sidebar.logoPreference }),
-    [logos, theme.palette.sidebar.logoPreference]
+    () => getThemeLogo({ logos, size: 'large', preference: theme.palette.sidebar.logoPreference }) ?? defaultLogo,
+    [logos, theme.palette.sidebar.logoPreference, defaultLogo]
   );
 
   return (

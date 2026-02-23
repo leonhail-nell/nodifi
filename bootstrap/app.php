@@ -83,6 +83,11 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web([
             \App\Http\Middleware\HandleEmbedding::class,
+            \App\Http\Middleware\HandleImpersonation::class,
+        ]);
+
+        $middleware->api([
+            \App\Http\Middleware\HandleImpersonation::class,
         ]);
 
         $middleware->replace(
@@ -117,6 +122,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->priority([
             \Illuminate\Session\Middleware\StartSession::class,
             \App\Http\Middleware\HandleEmbedding::class,
+            \App\Http\Middleware\HandleImpersonation::class,
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\AuthToken::class,
             \Illuminate\Auth\Middleware\Authenticate::class,

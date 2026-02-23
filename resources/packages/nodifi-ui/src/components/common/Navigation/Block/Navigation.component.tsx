@@ -60,7 +60,11 @@ export const Navigation = ({ logos, pattern, items, footer, onLogout }: Navigati
   const navigationSlideAnimation = useMemo(() => (isNavigationOpen ? LARGE_WIDTH : 0), [isNavigationOpen]);
   const navigationPadding = useMemo(() => (isLargeOrLarger ? LARGE_PADDING : SMALL_PADDING), [isLargeOrLarger]);
   const sidebarStretchAnimationValue = useMemo(() => (isLargeOrLarger ? LARGE_WIDTH : SMALL_WIDTH), [isLargeOrLarger]);
-  const largeLogo = useMemo(() => getThemeLogo({ logos, size: 'large', preference: 'dark' }), [logos]);
+  const defaultLogo = `${import.meta.env.VITE_S3_URL}/img/nodifi-logo.svg`;
+  const largeLogo = useMemo(
+    () => getThemeLogo({ logos, size: 'large', preference: 'dark' }) ?? defaultLogo,
+    [logos, defaultLogo]
+  );
 
   useLayoutEffect(() => {
     if (isLargeOrLarger) {
@@ -117,17 +121,15 @@ export const Navigation = ({ logos, pattern, items, footer, onLogout }: Navigati
           >
             <StyledSidebarNavigation pattern={pattern} width={navigationWidth} px={navigationPadding}>
               <Stack p={1.5} maxHeight={'64px'} height={'64px'} justifyContent={'flex-start'} width={'100%'}>
-                {largeLogo && (
-                  <Box
-                    component="img"
-                    src={largeLogo}
-                    alt={'sidebar-logo'}
-                    height={'auto'}
-                    maxHeight={'100%'}
-                    maxWidth={'80%'}
-                    alignSelf={'flex-start'}
-                  />
-                )}
+                <Box
+                  component="img"
+                  src={largeLogo}
+                  alt={'sidebar-logo'}
+                  height={'auto'}
+                  maxHeight={'100%'}
+                  maxWidth={'80%'}
+                  alignSelf={'flex-start'}
+                />
               </Stack>
 
               <Stack spacing={0} flexGrow={1} sx={{ overflowY: 'auto' }}>

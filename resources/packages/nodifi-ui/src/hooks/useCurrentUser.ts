@@ -3,8 +3,19 @@ import { EnumsCrm } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
+export interface ImpersonationState {
+  active: boolean;
+  impersonatorName: string;
+}
+
+export interface CurrentUserResponse {
+  user: App.Data.UserData;
+  tenant: App.Data.TenantData;
+  impersonation: ImpersonationState | null;
+}
+
 export const useCurrentUser = (enabled = true) => {
-  const currentUser = useQuery<{ user: App.Data.UserData; tenant: App.Data.TenantData }>({
+  const currentUser = useQuery<CurrentUserResponse>({
     queryKey: ['users', 'current-user'],
     queryFn: () => clientApi.get('users/current-user'),
     enabled: enabled,
@@ -26,5 +37,7 @@ export const useCurrentUser = (enabled = true) => {
     return !!isNodifiCRM || !!isMyCRM;
   }, [isNodifiCRM, isMyCRM]);
 
-  return { ...currentUser, isMyCRM, isNodifiCRM, isCRM, isNewCrm };
+  const impersonation = currentUser.data?.impersonation ?? null;
+
+  return { ...currentUser, isMyCRM, isNodifiCRM, isCRM, isNewCrm, impersonation };
 };
