@@ -13,7 +13,11 @@ type UseAddIntroducerToIndividualRequest = {
 export const useAddIntroducerToIndividual = () => {
   const queryClient = useQueryClient();
 
-  return useMutation<unknown, AxiosError<ValidationErrorResponse>, UseAddIntroducerToIndividualRequest>({
+  return useMutation<
+    App.Crm.Individuals.Data.Responses.IndividualIntroducerData,
+    AxiosError<ValidationErrorResponse>,
+    UseAddIntroducerToIndividualRequest
+  >({
     mutationFn: ({ individual, data }: UseAddIntroducerToIndividualRequest) =>
       clientApi.post(`individuals/${individual}/introducers`, data),
     onSuccess: (_, { individual }) => {

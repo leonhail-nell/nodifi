@@ -44,7 +44,8 @@ it('creates an introducer user', function () {
         ->postJson(route('api.v2.individuals.introducers.store', $individual), [
             'organisationId' => $organisation->id,
         ])
-        ->assertNoContent();
+        ->assertSuccessful()
+        ->assertJsonPath('id', $individual->refresh()->introducerUsers->first()->id);
 
     expect($individual->refresh()->introducerUsers)
         ->toHaveCount(1)
@@ -90,7 +91,8 @@ it('creates user settings with b2b enabled', function () {
         ->postJson(route('api.v2.individuals.introducers.store', $individual), [
             'organisationId' => $organisation->id,
         ])
-        ->assertNoContent();
+        ->assertSuccessful()
+        ->assertJsonPath('id', $individual->refresh()->introducerUsers->first()->id);
 
     $introducerUser = $individual->refresh()->introducerUsers->first();
 
@@ -141,13 +143,13 @@ it('allows multiple introducers to be added to the same individual', function ()
         ->postJson(route('api.v2.individuals.introducers.store', $individual), [
             'organisationId' => $organisation1->id,
         ])
-        ->assertNoContent();
+        ->assertSuccessful();
 
     actingAs($user)
         ->postJson(route('api.v2.individuals.introducers.store', $individual), [
             'organisationId' => $organisation2->id,
         ])
-        ->assertNoContent();
+        ->assertSuccessful();
 
     expect($individual->refresh()->introducerUsers)->toHaveCount(2);
 });
@@ -375,7 +377,8 @@ it('handles individuals with null phone numbers', function () {
         ->postJson(route('api.v2.individuals.introducers.store', $individual), [
             'organisationId' => $organisation->id,
         ])
-        ->assertNoContent();
+        ->assertSuccessful()
+        ->assertJsonPath('id', $individual->refresh()->introducerUsers->first()->id);
 
     $introducerUser = $individual->refresh()->introducerUsers->first();
 

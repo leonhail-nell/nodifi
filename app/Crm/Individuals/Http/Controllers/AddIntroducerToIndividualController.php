@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Crm\Individuals\Http\Controllers;
 
 use App\Crm\Http\Requests\AddIntroducerToIndividualRequest;
+use App\Crm\Individuals\Data\Responses\IndividualIntroducerData;
 use App\Enums\Platform;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
@@ -62,6 +63,6 @@ class AddIntroducerToIndividualController
             'introducer' => 1,
         ]);
 
-        return response()->noContent();
+        return IndividualIntroducerData::fromUser($user);
     }
 }

@@ -14,9 +14,10 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import { individuals as individualPaths } from '@nodifi/paths/shared/individuals.paths';
 import { useCallback, useState } from 'react';
 import { useOnInView } from 'react-intersection-observer';
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { BaseDrawerSizes, Modal } from '../../../constants';
 import {
   useAddIntroducerToIndividual,
@@ -32,6 +33,7 @@ export const LinkToIntroducerDrawer = () => {
   const [filters, setFilters] = useState('');
   const debouncedFilters = useDebounce(filters, 500);
   const [selectedContact, setSelectedContact] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   const {
     items: introducers,
@@ -59,10 +61,17 @@ export const LinkToIntroducerDrawer = () => {
 
   const handleSave = useCallback(() => {
     if (individual && selectedContact) {
-      addIntroducer({ individual, data: { organisationId: selectedContact } });
-      handleClose();
+      addIntroducer(
+        { individual, data: { organisationId: selectedContact } },
+        {
+          onSuccess: (data) => {
+            handleClose();
+            navigate(individualPaths.individuals.individual.introducer.introducer.href(individual, data.id));
+          },
+        }
+      );
     }
-  }, [addIntroducer, handleClose, individual, selectedContact]);
+  }, [addIntroducer, handleClose, navigate, individual, selectedContact]);
 
   return (
     <BaseDrawer
