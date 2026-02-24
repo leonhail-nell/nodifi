@@ -17431,24 +17431,6 @@ parameters:
 			path: app/Rules/ValidLixiPackage.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Application\\Application\:\:\$smsSender\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/SMS/Actions/SendAndSaveSmsMessage.php
-
-		-
-			message: '#^Parameter \#1 \$string of static method Illuminate\\Support\\Str\:\:of\(\) expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/SMS/Actions/SendAndSaveSmsMessage.php
-
-		-
-			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\Application\\Person\. Use \-\> instead\.$#'
-			identifier: nullsafe.neverNull
-			count: 1
-			path: app/SMS/Actions/SendAndSaveSmsMessage.php
-
-		-
 			message: '#^Parameter \#1 \$collection of method Illuminate\\Pagination\\AbstractPaginator\<\(int\|string\),App\\Models\\Application\\SmsMessage\>\:\:setCollection\(\) expects Illuminate\\Support\\Collection\<\(int\|string\), App\\Models\\Application\\SmsMessage\>, Illuminate\\Support\\Collection\<int, App\\SMS\\Data\\Responses\\SmsData\> given\.$#'
 			identifier: argument.type
 			count: 1
@@ -17479,28 +17461,10 @@ parameters:
 			path: app/SMS/Controllers/GetTemplatesController.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Application\\Person\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Person\>\:\:\$mobile_phone\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/SMS/Controllers/SendSmsMessageController.php
-
-		-
-			message: '#^Parameter \$person of callable App\\SMS\\Actions\\SendAndSaveSmsMessage expects App\\Models\\Application\\Person\|null, App\\Models\\Application\\Person\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Person\>\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/SMS/Controllers/SendSmsMessageController.php
-
-		-
 			message: '#^Unsafe usage of new static\(\)\.$#'
 			identifier: new.static
 			count: 1
 			path: app/SMS/Data/Responses/SmsData.php
-
-		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 1
-			path: app/SMS/Data/Responses/SmsListData.php
 
 		-
 			message: '#^Access to an undefined property App\\Models\\Application\\SmsMessage\:\:\$created_at\.$#'

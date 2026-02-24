@@ -6,9 +6,11 @@ use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Models\Application\SmsMessage;
+use App\Models\Crm\Individual;
 use App\SMS\Actions\SendAndSaveSmsMessage;
 use App\SMS\Enums\SmsStatus;
 use App\SMS\SaloonRequests\SendSMSRequest;
+use App\Values\AustralianPhoneNumber;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Saloon;
 use Tests\TenantedTestCase;
@@ -29,9 +31,9 @@ describe(SendAndSaveSmsMessage::class, function () {
         $application = Application::factory()->create();
 
         $persistedSms = $this->action->__invoke(
+            message: 'This is a test of the computers navigational systems.',
             application: $application,
             mobileNumber: '0423350768',
-            message: 'This is a test of the computers navigational systems.'
         );
 
         expect($application->refresh()->smsMessages)
@@ -58,9 +60,9 @@ describe(SendAndSaveSmsMessage::class, function () {
         );
 
         $persistedSms = $this->action->__invoke(
+            message: 'This is a test of the computers navigational systems.',
             application: $application,
             person: $person,
-            message: 'This is a test of the computers navigational systems.'
         );
 
         expect($application->refresh()->smsMessages)
@@ -85,9 +87,9 @@ describe(SendAndSaveSmsMessage::class, function () {
         );
 
         $this->action->__invoke(
+            message: 'This is a test of the computers navigational systems.',
             application: $application,
             person: $person,
-            message: 'This is a test of the computers navigational systems.'
         );
     })->throws(RuntimeException::class);
 
@@ -99,10 +101,9 @@ describe(SendAndSaveSmsMessage::class, function () {
         $application = Application::factory()->create();
 
         $persistedSms = $this->action->__invoke(
+            message: 'This is a test of the computers navigational systems.',
             application: $application,
-            person: null,
             mobileNumber: '+61423350768',
-            message: 'This is a test of the computers navigational systems.'
         );
 
         expect($application->refresh()->smsMessages)
@@ -127,10 +128,10 @@ describe(SendAndSaveSmsMessage::class, function () {
         );
 
         $persistedSms = $this->action->__invoke(
+            message: 'This is a test of the computers navigational systems.',
             application: $application,
             person: $person,
             mobileNumber: '0423350768',
-            message: 'This is a test of the computers navigational systems.'
         );
 
         expect($application->refresh()->smsMessages)
@@ -147,9 +148,94 @@ describe(SendAndSaveSmsMessage::class, function () {
         $person = Person::factory()->create();
 
         $this->action->__invoke(
+            message: 'This is a test of the computers navigational systems.',
             application: $application,
             person: $person,
-            message: 'This is a test of the computers navigational systems.'
         );
     })->throws(ApplicationException::class);
+
+    it('sends SMS to an individual with a phone number', function () {
+        Saloon::fake([
+            SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),
+        ]);
+
+        $individual = Individual::factory()->ownedByBrokerGroup()->create(['phone' => AustralianPhoneNumber::make('0431111111')]);
+
+        $persistedSms = $this->action->__invoke(
+            message: 'Hello from the CRM.',
+            individual: $individual,
+        );
+
+        expect($individual->refresh()->smsMessages)
+            ->toHaveCount(1)
+            ->and($persistedSms)
+            ->toBeInstanceOf(SmsMessage::class)
+            ->message->toBe('Hello from the CRM.')
+            ->status->toBe(SmsStatus::Sending)
+            ->mobile_number->toBe('0431111111')
+            ->individual_id->toBe($individual->id)
+            ->application_id->toBeNull()
+            ->recipient->toBeNull();
+
+        Saloon::assertSentCount(1);
+    });
+
+    it('rejects an individual without a phone number', function () {
+        $individual = Individual::factory()->ownedByBrokerGroup()->create(['phone' => null]);
+
+        $this->action->__invoke(
+            message: 'Hello from the CRM.',
+            individual: $individual,
+        );
+    })->throws(RuntimeException::class, 'Individual does not have a phone number.');
+
+    it('rejects invocation with both a person and an individual', function () {
+        $application = Application::factory()->create();
+        $application->people()->save(
+            $person = Person::factory()->create()
+        );
+        $individual = Individual::factory()->ownedByBrokerGroup()->create(['phone' => AustralianPhoneNumber::make('0431111111')]);
+
+        $this->action->__invoke(
+            message: 'Hello from the CRM.',
+            application: $application,
+            individual: $individual,
+            person: $person,
+        );
+    })->throws(RuntimeException::class, 'A person and individual cannot both be provided.');
+
+    it('rejects invocation with neither application nor individual', function () {
+        $this->action->__invoke(
+            message: 'Hello from the CRM.',
+        );
+    })->throws(RuntimeException::class, 'An application or individual is required.');
+
+    it('throws when a mobile number cannot be resolved', function () {
+        $application = Application::factory()->create();
+
+        $this->action->__invoke(
+            message: 'This is a test of the computers navigational systems.',
+            application: $application,
+        );
+    })->throws(RuntimeException::class, 'Unable to resolve a mobile number for the SMS recipient.');
+
+    it('handles an individual with an Australian country code prefix', function () {
+        Saloon::fake([
+            SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),
+        ]);
+
+        $individual = Individual::factory()->ownedByBrokerGroup()->create(['phone' => AustralianPhoneNumber::make('+61431111111')]);
+
+        $persistedSms = $this->action->__invoke(
+            message: 'Hello from the CRM.',
+            individual: $individual,
+        );
+
+        // AustralianPhoneNumber::value() normalises +61 prefix to 0
+        expect($persistedSms)
+            ->toBeInstanceOf(SmsMessage::class)
+            ->mobile_number->toBe('0431111111');
+
+        Saloon::assertSentCount(1);
+    });
 });

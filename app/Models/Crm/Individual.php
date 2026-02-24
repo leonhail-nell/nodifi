@@ -14,6 +14,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Note;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
+use App\Models\Application\SmsMessage;
 use App\Models\Concerns\ConfiguresLogsActivity;
 use App\Models\Concerns\HasScratchpad;
 use App\Models\Crm;
@@ -219,6 +220,14 @@ class Individual extends Model
     }
 
     /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\SmsMessage, $this>
+     */
+    public function smsMessages(): HasMany
+    {
+        return $this->hasMany(SmsMessage::class);
+    }
+
+    /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\RelatedContact, $this>
      */
     public function relatedContacts(): HasMany
@@ -405,6 +414,21 @@ class Individual extends Model
     public function isNotArchived(): bool
     {
         return ! $this->is_archived;
+    }
+
+    public function routeNotificationForSms(): string
+    {
+        return $this->phone?->value() ?: '';
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     */
+    protected function smsSender(): Attribute
+    {
+        return new Attribute(
+            get: fn () => $this->owningBrokerGroup->sms_from_name ?? 'Broker'
+        );
     }
 
     /**

@@ -6,6 +6,7 @@ namespace App\SMS\Data\Responses;
 
 use App\Data\Data;
 use App\Models\Application\Person;
+use App\Models\Crm\Individual;
 use App\SMS\Requests\CreateSmsMessageRequest;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -33,6 +34,15 @@ class RecipientData extends Data
             id: $recipient->id,
             name: $recipient->name,
             mobilePhone: $recipient->mobile_phone ?: '',
+        );
+    }
+
+    public static function fromIndividual(Individual $individual): self
+    {
+        return new self(
+            id: $individual->id,
+            name: $individual->display_name,
+            mobilePhone: $individual->phone?->value() ?? '',
         );
     }
 }

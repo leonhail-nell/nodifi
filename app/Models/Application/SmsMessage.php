@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
+use App\Models\Crm\Individual;
 use App\Models\Model;
 use App\SMS\Enums\SmsStatus;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -32,6 +33,7 @@ class SmsMessage extends Model
     protected $casts = [
         'id' => 'string',
         'application_id' => 'string',
+        'individual_id' => 'string',
         'recipient_id' => 'string',
         'message' => 'string',
         'mobile_number' => 'string',
@@ -49,6 +51,14 @@ class SmsMessage extends Model
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Crm\Individual, $this>
+     */
+    public function individual(): BelongsTo
+    {
+        return $this->belongsTo(Individual::class);
     }
 
     /**

@@ -180,10 +180,7 @@ use App\ReferralHubs\Http\Controllers\ToggleOwnedReferralHubAvailabilityControll
 use App\ReferralHubs\Http\Controllers\UpdateOwnedReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\UpdateOwnedReferralHubController;
 use App\ReferralHubs\Http\Controllers\UpdateOwnedReferralHubSettingsController;
-use App\SMS\Controllers\GetAvailableRecipientsController;
-use App\SMS\Controllers\GetSmsMessagesController;
-use App\SMS\Controllers\GetTemplatesController;
-use App\SMS\Controllers\SendSmsMessageController;
+use App\SMS\Controllers as Sms;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\PasswordController;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
@@ -294,10 +291,10 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             });
 
             Route::prefix('{application:guid}/sms')->name('sms.')->group(function () {
-                Route::get('/', GetSmsMessagesController::class)->name('index');
-                Route::get('/available-recipients', GetAvailableRecipientsController::class)->name('available-recipients');
-                Route::get('/templates', GetTemplatesController::class)->name('templates');
-                Route::post('/send', SendSmsMessageController::class)->name('send');
+                Route::get('/', Sms\GetSmsMessagesController::class)->name('index');
+                Route::get('/available-recipients', Sms\GetAvailableRecipientsController::class)->name('available-recipients');
+                Route::get('/templates', Sms\GetTemplatesController::class)->name('templates');
+                Route::post('/send', Sms\SendSmsMessageController::class)->name('send');
             });
 
             Route::middleware(RequireCrmAccess::class)->prefix('{application:guid}/todos')->name('todos.')->group(function () {
@@ -776,6 +773,12 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::get('notes/{note:id}', Individuals\GetNoteController::class)->name('notes.show');
                 Route::patch('notes/{note:id}', Individuals\UpdateNoteController::class)->name('notes.update');
                 Route::delete('notes/{note:id}', Individuals\DeleteNoteController::class)->name('notes.destroy');
+
+                Route::prefix('sms')->name('sms.')->group(function () {
+                    Route::get('/', Sms\Individual\GetIndividualSmsMessagesController::class)->name('index');
+                    Route::get('/templates', Sms\Individual\GetIndividualTemplatesController::class)->name('templates');
+                    Route::post('/send', Sms\Individual\SendIndividualSmsMessageController::class)->name('send');
+                });
             });
         });
     });

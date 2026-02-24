@@ -18,13 +18,17 @@ class SendSmsMessageController
         CreateSmsMessageRequest $request,
         SendAndSaveSmsMessage $sendSmsMessage,
     ) {
+        $person = $request->filled('recipientId')
+            ? Person::where('id', $request->input('recipientId'))->firstOrFail()
+            : null;
+
         throw_if(
-            filled($person = Person::find($request->input('recipientId'))) && is_null($person->mobile_phone),
+            $person && is_null($person->mobile_phone),
             ValidationException::withMessages(['recipientId' => 'Recipient must have a mobile number.'])
         );
 
         return SmsMessageData::fromSmsMessage(
-            $sendSmsMessage(
+            $sendSmsMessage->__invoke(
                 application: $application,
                 message: $request->input('message'),
                 person: $person,
