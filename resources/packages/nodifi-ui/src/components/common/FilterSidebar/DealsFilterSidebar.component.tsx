@@ -54,10 +54,12 @@ export const DealsFilterSidebar = ({ isOpen, onOpenChange, errors }: DealsFilter
 
   const statusOptions = useMemo(
     () =>
-      Object.values(EnumsApplicationsListStatus).map((v) => ({
-        id: v,
-        label: t(`status.${v}`, { ns: 'applications' }),
-      })),
+      Object.values(EnumsApplicationsListStatus)
+        .filter((v) => v !== EnumsApplicationsListStatus.Draft)
+        .map((v) => ({
+          id: v,
+          label: t(`status.${v}`, { ns: 'applications' }),
+        })),
     []
   );
 
