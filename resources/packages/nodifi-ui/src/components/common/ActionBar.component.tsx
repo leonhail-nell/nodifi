@@ -74,6 +74,7 @@ export const ActionBar = ({ items }: ActionBarProps) => {
         border: 1,
         borderRight: 0,
         borderLeft: 0,
+        borderTop: 0,
         borderColor: theme.palette.grey[300],
         p: 1,
         px: 2,

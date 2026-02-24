@@ -969,6 +969,7 @@ export { AccordionSelectorSearch } from './common/AccordionSelector/AccordionSel
 // common > BaseDialog components
 export { BaseDialog, type BaseDialogProps } from './common/BaseDialog/BaseDialog.component';
 export { BaseDialogHeader } from './common/BaseDialog/BaseDialogHeader.component';
+export { MoreDetailsDialog } from './common/MoreDetailsDialog.component';
 
 // common > BaseDrawer components
 export { BaseDrawer } from './common/BaseDrawer/BaseDrawer.component';

@@ -106,4 +106,5 @@ export const Modal = {
   ApplicationBusinessLinkedPreviewDrawer: 'application-business-linked-preview-drawer',
   ApplicationPersonLinkDrawer: 'application-person-link-drawer',
   ApplicationPersonLinkedPreviewDrawer: 'application-person-linked-preview-drawer',
+  MoreDetailsDialog: 'more-details-dialog',
 } as const;
