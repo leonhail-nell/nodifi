@@ -17,6 +17,7 @@ use App\ApplicationForms\CommercialScenarios\Controllers\Securities;
 use App\ApplicationForms\CreditPapers\Controllers as CreditPapers;
 use App\ApplicationForms\Enquiry\Controllers as Enquiry;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialLendersController;
+use App\ApplicationForms\EntityStructure\Controllers as EntityStructure;
 use App\ApplicationForms\Expenses\Controllers as Expenses;
 use App\ApplicationForms\Feasibility\Controllers\GetBusinessCalculatorController;
 use App\ApplicationForms\Feasibility\Controllers\GetFeasibilityController;
@@ -552,6 +553,12 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::post('{part:id}/add-person', RoleTree\AddPersonToRoleTreeController::class)->name('nodes.store-person');
                     Route::post('{part:id}/add-business', RoleTree\AddBusinessToRoleTreeController::class)->name('nodes.store-business');
                     Route::delete('{part:id}', RoleTree\RemoveNodeFromRoleTreeController::class)->name('nodes.destroy');
+                });
+
+                Route::prefix('entity-structure')->name('entity-structure.')->group(function () {
+                    Route::post('add-person-spv', EntityStructure\AddPersonSpvToEntityStructureController::class)->name('add-person-spv.store');
+                    Route::post('add-person-guarantor', EntityStructure\AddPersonGuarantorToEntityStructureController::class)->name('add-person-guarantor.store');
+                    Route::post('{part:id}/add-person', EntityStructure\AddPersonToEntityStructureController::class)->name('add-person.store');
                 });
             });
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Rules;
 
 use App\Calculators\Enums\CalculatorType;
+use App\Enums\ApplicableEntityType;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Enums\Kind;
@@ -14,6 +15,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Calculator;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
+use App\Models\Crm\Individual;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
@@ -22,6 +24,7 @@ use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\State;
 use App\Rules\AcceptedEnum;
 use App\Rules\AustralianPhone;
+use App\User;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
@@ -127,6 +130,66 @@ class Ruleset
                     'boolean',
                 ],
             ];
+    }
+
+    public static function entityStructurePerson(Application $application, User $authenticatedUser, ?string $applicableEntityType): array
+    {
+        $brokerGroup = $authenticatedUser->defaultGroupOrFail();
+
+        return [
+            'firstName' => [
+                'required',
+                'string',
+                'max:255',
+            ],
+            'lastName' => [
+                'required',
+                'string',
+                'max:255',
+            ],
+            'email' => [
+                'nullable',
+                'email',
+            ],
+            'phone' => [
+                'nullable',
+                'string',
+            ],
+            'applicableEntityType' => [
+                'nullable',
+                Rule::enum(ApplicableEntityType::class),
+                Rule::when(
+                    $authenticatedUser->isCustomerPortalUser()
+                        || ! $brokerGroup->can_access_new_crm,
+                    [
+                        Rule::notIn([
+                            ApplicableEntityType::Individual->value,
+                        ]),
+                    ],
+                ),
+            ],
+            'entityId' => [
+                'nullable',
+                'required_with:applicableEntityType',
+                Rule::when(
+                    $applicableEntityType === ApplicableEntityType::Person->value,
+                    [
+                        Rule::exists(Person::class, 'id')
+                            ->where('application_id', $application->id),
+                    ],
+                ),
+                Rule::when(
+                    $applicableEntityType === ApplicableEntityType::Individual->value,
+                    [
+                        Rule::exists(Individual::class, 'id')
+                            ->where('owning_broker_group_id', $brokerGroup->id),
+                    ],
+                ),
+            ],
+            'duplicateChecked' => [
+                'boolean',
+            ],
+        ];
     }
 
     public static function business($prefix = '')
