@@ -569,6 +569,64 @@ describe(GetReferralHubs::class, function () {
             ->id->toBe($coPilot->id);
     });
 
+    it('will not show hubs closed for new agreements', function () {
+        ReferralHub::factory()
+            ->open()
+            ->closedForNewAgreements()
+            ->createMany(3);
+
+        ReferralHub::factory()
+            ->open()
+            ->createMany(2);
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(2);
+    });
+
+    it('will show hubs open for new agreements', function () {
+        ReferralHub::factory()
+            ->open()
+            ->createMany(3);
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(3)
+            ->each(fn ($hub) => $hub->open_for_new_agreements->toBeTrue());
+    });
+
+    it('will still show hubs closed for new agreements when filtering by existing agreement', function () {
+        $hub = ReferralHub::factory()
+            ->open()
+            ->closedForNewAgreements()
+            ->create();
+
+        $group = $this->user->defaultGroup;
+
+        $groupAppManager = User::factory()
+            ->hasAttached($group)
+            ->groupAppManager()->active()
+            ->referralAgreementExecutor()
+            ->create([
+                'default_group_id' => $group->id,
+            ]);
+
+        ReferralHubAgreement::factory()
+            ->create([
+                'referral_hub_id' => $hub->id,
+                'group_id' => $group->id,
+                'executed_at' => now(),
+                'executed_by_id' => $groupAppManager->id,
+                'created_by_id' => $this->user->id,
+            ]);
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user, hasAgreement: true))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(1)
+            ->first()
+            ->id->toBe($hub->id);
+    });
+
     it('orders hubs by priority order then name', function () {
         ReferralHub::factory()->open()->create(['name' => 'A']);
         ReferralHub::factory()->open()->create(['name' => 'B']);

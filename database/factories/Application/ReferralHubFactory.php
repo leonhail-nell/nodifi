@@ -31,6 +31,7 @@ class ReferralHubFactory extends Factory
             ),
             'description' => $this->faker->paragraph(),
             'available' => $this->faker->boolean(80),
+            'open_for_new_agreements' => true,
             'deleted_at' => null,
         ];
     }
@@ -60,6 +61,13 @@ class ReferralHubFactory extends Factory
     {
         return $this->state(fn () => [
             'available' => false,
+        ]);
+    }
+
+    public function closedForNewAgreements(): self
+    {
+        return $this->state(fn () => [
+            'open_for_new_agreements' => false,
         ]);
     }
 

@@ -113,6 +113,10 @@ class ReferralHub extends Resource
             Boolean::make('Available')
                 ->required(),
 
+            Boolean::make('Open For New Agreements')
+                ->default(true)
+                ->required(),
+
             Boolean::make('Supports Co Pilot')
                 ->default(false)
                 ->required(),

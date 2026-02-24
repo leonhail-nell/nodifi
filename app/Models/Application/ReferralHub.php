@@ -35,6 +35,7 @@ class ReferralHub extends Model
     protected $casts = [
         'id' => 'string',
         'available' => 'boolean',
+        'open_for_new_agreements' => 'boolean',
         'supports_co_pilot' => 'boolean',
         'only_enterprise_accessible' => 'boolean',
         'automatically_create_default_agreement' => 'boolean',
@@ -106,6 +107,11 @@ class ReferralHub extends Model
     public function scopeAcceptingReferrals(Builder $query): void
     {
         $query->where('available', true);
+    }
+
+    public function scopeOpenForNewAgreements(Builder $query): void
+    {
+        $query->where('open_for_new_agreements', true);
     }
 
     public function scopeAutomaticallyCreateDefaultAgreement(Builder $query): void

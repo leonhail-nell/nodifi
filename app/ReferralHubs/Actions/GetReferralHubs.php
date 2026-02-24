@@ -33,6 +33,7 @@ class GetReferralHubs
         if ($supportsCoPilot === true) {
             return ReferralHub::orderBy('name')
                 ->supportsCoPilot()
+                ->openForNewAgreements()
                 ->paginate();
         }
 
@@ -40,6 +41,8 @@ class GetReferralHubs
             ->orderBy('name')
             // By default, only show referral hubs that are open to receiving referrals
             ->acceptingReferrals()
+            // Only show referral hubs that are open for new agreements when browsing the marketplace
+            ->when(! $hasAgreement, fn (Builder $query) => $query->openForNewAgreements())
             // Only show referral hubs that are in your "strategic partner group" for example MoneyQuest brokers
             // should only see the MoneyQuest referral hub.
             ->when($user->defaultGroup->enterprise_id,
