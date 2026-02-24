@@ -37,7 +37,7 @@ final class CreatePartnerUserAction
             'last_name' => $lastName,
             'email' => $email,
             'phone' => $mobile,
-            ...(match ($partner->crm) {
+            ...(match ($partner->destinationGroup?->crm) {
                 Crm::MyCRM => ['mycrm_id' => $externalId],
                 Crm::NodifiCRM => ['nodificrm_id' => $externalId],
                 default => [],

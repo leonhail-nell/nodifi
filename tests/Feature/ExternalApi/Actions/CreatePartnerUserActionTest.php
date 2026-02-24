@@ -61,15 +61,12 @@ describe(CreatePartnerUserAction::class, function () {
         Notification::fake();
         Event::fake([PasswordResetLinkSent::class]);
 
-        $destinationGroup = Group::factory()->canOwnApplications()->nodifiCrm()->create();
-
-        PlatformDomain::factory()->introducer()->for($destinationGroup)->create([
-            'domain' => 'test-introducer.test',
+        $destinationGroup = Group::factory()->canOwnApplications()->nodifiCrm()->create([
+            'slug' => 'test-introducer',
         ]);
 
         $partner = Group::factory()->for($destinationGroup, 'destinationGroup')->create([
             'platform' => Platform::IntroducerPortal,
-            'crm' => Crm::NodifiCRM,
         ]);
 
         $user = app(CreatePartnerUserAction::class)->__invoke(
@@ -112,9 +109,64 @@ describe(CreatePartnerUserAction::class, function () {
 
         // Verify event was dispatched
         Event::assertDispatched(function (PasswordResetLinkSent $event) use ($user) {
-            expect($event->user->is($user))->toBeTrue();
+            expect($event)->user->is($user)->toBeTrue();
 
             return true;
         });
     });
+
+    it('sets the external id based on the destination group crm', function (Crm $crm, string $key) {
+        Notification::fake();
+        Event::fake([PasswordResetLinkSent::class]);
+
+        $destinationGroup = Group::factory()->canOwnApplications()->create([
+            'crm' => $crm,
+        ]);
+
+        PlatformDomain::factory()->introducer()->for($destinationGroup)->create([
+            'domain' => 'test-introducer.test',
+        ]);
+
+        $partner = Group::factory()->for($destinationGroup, 'destinationGroup')->create([
+            'platform' => Platform::IntroducerPortal,
+        ]);
+
+        $user = app(CreatePartnerUserAction::class)->__invoke(
+            partner: $partner,
+            externalId: 'default_external_id',
+            firstName: 'John',
+            lastName: 'Doe',
+            email: 'john.doe@example.com',
+            mobile: '0498765432',
+        );
+
+        // Verify user was created with null password (cannot login)
+        assertDatabaseHas('users', [
+            'default_group_id' => $partner->id,
+            'platform' => Platform::IntroducerPortal,
+            'active' => true,
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'john.doe@example.com',
+            'phone' => '0498765432',
+            $key => 'default_external_id',
+        ]);
+
+        // Verify userSetting was created with b2b and introducer contact details
+        expect($user->userSetting)
+            ->not->toBeNull()
+            ->b2b->toBe(1)
+            ->introducer_email->toBe('john.doe@example.com')
+            ->introducer_phone->toBe('0498765432')
+            ->introducer->toBeOne();
+    })->with([
+        [
+            Crm::MyCRM,
+            'mycrm_id',
+        ],
+        [
+            Crm::NodifiCRM,
+            'nodificrm_id',
+        ],
+    ]);
 });
