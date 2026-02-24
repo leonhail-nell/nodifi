@@ -119,6 +119,39 @@ it('excludes archived organisations', function () {
         );
 });
 
+it('excludes organisations with inactive introducer groups', function () {
+    $user = User::factory()->newcrm()->create();
+    $group = $user->defaultGroup;
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($group)
+        ->create();
+
+    $activeOrganisation = Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->introducesAsGroup()
+        ->create([
+            'legal_name' => 'Active Introducer Company',
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->introducesAsGroup(Group::factory()->introducer()->inactive()->create())
+        ->create([
+            'legal_name' => 'Inactive Introducer Company',
+        ]);
+
+    actingAs($user)
+        ->getJson(route('api.v2.individuals.introducers.applicable-organisations', [
+            'individual' => $individual->id,
+        ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe($activeOrganisation->id)
+        );
+});
+
 it('only includes organisations with introducer groups on introducer portal platform', function () {
     $user = User::factory()->newcrm()->create();
     $group = $user->defaultGroup;

@@ -29,7 +29,9 @@ class GetIntroducerApplicableOrganisationsController
             ->whereNotIn('id', $attachedOrganisationIds)
             ->whereHas(
                 'introducerGroup',
-                fn ($query) => $query->where('platform', Platform::IntroducerPortal)
+                fn ($query) => $query
+                    ->where('platform', Platform::IntroducerPortal)
+                    ->where('active', true)
             )
             ->when(
                 $request->input('filter'),

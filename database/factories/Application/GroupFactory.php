@@ -242,4 +242,11 @@ class GroupFactory extends Factory
             $group->save();
         });
     }
+
+    public function inactive(): self
+    {
+        return $this->state(fn () => [
+            'active' => false,
+        ]);
+    }
 }
