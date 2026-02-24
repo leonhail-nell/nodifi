@@ -29,12 +29,13 @@ final readonly class GetAvailableContacts
         ?string $lastName = null,
         ?string $phone = null,
         ?string $email = null,
-        ?string $middleName = null,
         ?Part $parentPart = null,
         ?string $partKindId = null,
     ): Collection {
+        $anyFiltersSet = filled($firstName) || filled($lastName) || filled($phone) || filled($email);
+
         return match (true) {
-            $isNodifiUser && $brokerGroup->can_access_new_crm => $this->getNewCrmContacts($application, $brokerGroup, $firstName, $lastName, $phone, $email, $middleName, $parentPart, $partKindId),
+            $isNodifiUser && $brokerGroup->can_access_new_crm && $anyFiltersSet => $this->getNewCrmContacts($application, $brokerGroup, $firstName, $lastName, $phone, $email, $parentPart, $partKindId),
             default => $this->applyFilters(
                 Person::query()
                     ->where('application_id', $application->id)
@@ -52,7 +53,6 @@ final readonly class GetAvailableContacts
                 $lastName,
                 $phone,
                 $email,
-                $middleName
             )
                 ->orderBy('first_name')
                 ->orderBy('last_name')
@@ -71,21 +71,23 @@ final readonly class GetAvailableContacts
         ?string $lastName,
         ?string $phone,
         ?string $email,
-        ?string $middleName,
         ?Part $parentPart,
         ?string $partKindId,
     ): Collection {
         $inUseIndividualIds = Person::query()
             ->where('application_id', $application->id)
             ->whereNotNull('individual_id')
-            ->whereHas('parentParts', function (Builder $q) use ($parentPart, $partKindId) {
-                $q->when(
-                    filled($parentPart) && filled($partKindId),
-                    fn ($query) => $query->where('parent_partable_id', $parentPart?->child_partable_id)
-                        ->where('parent_partable_type', $parentPart?->child_partable_type)
-                        ->where('kind_id', $partKindId)
-                );
-            })
+            ->where(fn (Builder $q) => $q
+                ->whereHas('parentParts', function (Builder $q) use ($parentPart, $partKindId) {
+                    $q->when(
+                        filled($parentPart) && filled($partKindId),
+                        callback: fn ($query) => $query->where('parent_partable_id', $parentPart?->child_partable_id)
+                            ->where('parent_partable_type', $parentPart?->child_partable_type)
+                            ->where('kind_id', $partKindId)
+                    );
+                })
+                ->orWhereDoesntHave('parentParts')
+            )
             ->select('individual_id');
 
         $individualsQuery = $this->applyFilters(
@@ -101,13 +103,13 @@ final readonly class GetAvailableContacts
                     'middle_name',
                     'email',
                     'phone',
+                    'id as crm_id',
                 ]),
             'phone',
             $firstName,
             $lastName,
             $phone,
             $email,
-            $middleName,
         )->toBase();
 
         $peopleQuery = $this->applyFilters(
@@ -120,6 +122,7 @@ final readonly class GetAvailableContacts
                     'middle_name',
                     'email',
                     'mobile_phone as phone',
+                    'individual_id as crm_id',
                 ])
                 ->where('application_id', $application->id)
                 ->when(
@@ -140,7 +143,6 @@ final readonly class GetAvailableContacts
             $lastName,
             $phone,
             $email,
-            $middleName,
         )->toBase();
 
         return $individualsQuery
@@ -165,7 +167,6 @@ final readonly class GetAvailableContacts
         ?string $lastName,
         ?string $phone,
         ?string $email,
-        ?string $middleName,
     ): Builder {
         return $query
             ->when(
@@ -175,10 +176,6 @@ final readonly class GetAvailableContacts
             ->when(
                 filled($lastName),
                 fn (Builder $q) => $q->whereRaw('LOWER(last_name) LIKE ?', strtolower($lastName ?? '').'%')
-            )
-            ->when(
-                filled($middleName),
-                fn (Builder $q) => $q->whereRaw('LOWER(middle_name) LIKE ?', strtolower($middleName ?? '').'%')
             )
             ->when(
                 filled($email),

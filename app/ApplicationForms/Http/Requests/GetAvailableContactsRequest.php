@@ -23,11 +23,6 @@ final class GetAvailableContactsRequest extends FormRequest
                 'string',
                 'max:255',
             ],
-            'middleName' => [
-                'nullable',
-                'string',
-                'max:255',
-            ],
             'email' => [
                 'nullable',
                 'string',

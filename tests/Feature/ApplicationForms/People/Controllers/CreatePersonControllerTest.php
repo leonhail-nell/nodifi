@@ -706,6 +706,39 @@ describe('NewCRM specific functionality', function () {
             ->id->toBe($person->id)
             ->individual_id->toBeNull();
     });
+
+    it('does not recreate the individual when the existing contact already has one', function () {
+        $individual = Individual::factory()
+            ->ownedByBrokerGroup($this->actor->defaultGroup)
+            ->create([
+                'first_name' => 'Linked',
+                'last_name' => 'Person',
+            ]);
+
+        $person = Person::factory()->create([
+            'first_name' => 'Linked',
+            'last_name' => 'Person',
+            'individual_id' => $individual->id,
+        ]);
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::nonBorrowingSpouse()->value,
+                'selectExisting' => true,
+                'existingContact' => $person->id,
+            ]
+        )
+            ->assertCreated();
+
+        expect($this->application->people)
+            ->toHaveCount(1)
+            ->first()->individual_id->toBe($individual->id)
+            ->and(Individual::where('owning_broker_group_id', $this->actor->default_group_id)->count())
+            ->toBe(1);
+    });
 });
 
 describe('customer portal user access', function () {

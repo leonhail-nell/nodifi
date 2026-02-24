@@ -67,7 +67,7 @@ it('returns orphaned people on the application', function () {
         ->mobile_phone->toBe('0412345678');
 });
 
-it('returns individuals for newcrm groups', function () {
+it('returns individuals for newcrm groups when filters are set', function () {
     $group = $this->actor->defaultGroup;
     $group->forceFill(['crm' => Crm::NewCRM])->save();
 
@@ -84,6 +84,7 @@ it('returns individuals for newcrm groups', function () {
         application: $this->application,
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        firstName: 'Jane',
     );
 
     expect($result)
@@ -111,7 +112,7 @@ it('does not return individuals for non-newcrm groups', function () {
     ))->toHaveCount(0);
 });
 
-it('combines orphaned people and individuals for newcrm groups', function () {
+it('combines orphaned people and individuals for newcrm groups when filters are set', function () {
     $group = $this->actor->defaultGroup;
     $group->forceFill(['crm' => Crm::NewCRM])->save();
 
@@ -143,6 +144,7 @@ it('combines orphaned people and individuals for newcrm groups', function () {
         application: $this->application,
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        firstName: 'J',
     );
 
     expect($result)
@@ -164,11 +166,13 @@ it('orders by contact type first then by name', function () {
     Person::factory()->for($this->application)->create([
         'first_name' => 'Charlie',
         'last_name' => 'Brown',
+        'email' => 'test-charlie@example.com',
     ]);
 
     Person::factory()->for($this->application)->create([
         'first_name' => 'Alice',
         'last_name' => 'Walker',
+        'email' => 'test-alice@example.com',
     ]);
 
     Individual::factory()
@@ -176,6 +180,7 @@ it('orders by contact type first then by name', function () {
         ->create([
             'first_name' => 'Bob',
             'last_name' => 'Smith',
+            'email' => 'test-bob@example.com',
         ]);
 
     Individual::factory()
@@ -183,12 +188,14 @@ it('orders by contact type first then by name', function () {
         ->create([
             'first_name' => 'David',
             'last_name' => 'Jones',
+            'email' => 'test-david@example.com',
         ]);
 
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        email: 'test-',
     );
 
     expect($result)
@@ -297,29 +304,6 @@ it('filters by phone', function () {
         ->phone->toBe('0412345678');
 });
 
-it('filters by middleName', function () {
-    Person::factory()->for($this->application)->create([
-        'first_name' => 'John',
-        'middle_name' => 'William',
-    ]);
-
-    Person::factory()->for($this->application)->create([
-        'first_name' => 'Jane',
-        'middle_name' => 'Marie',
-    ]);
-
-    $result = $this->action->__invoke(
-        application: $this->application,
-        brokerGroup: $this->actor->defaultGroup,
-        middleName: 'will',
-    );
-
-    expect($result)
-        ->toHaveCount(1)
-        ->and($result->first())
-        ->middle_name->toBe('William');
-});
-
 it('combines multiple filters', function () {
     Person::factory()->for($this->application)->create([
         'first_name' => 'John',
@@ -384,6 +368,7 @@ it('excludes archived individuals', function () {
         application: $this->application,
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        firstName: 'A',
     );
 
     expect($result)
@@ -402,18 +387,21 @@ it('only returns individuals owned by the application group', function () {
         ->ownedByBrokerGroup($group)
         ->create([
             'first_name' => 'Owned',
+            'last_name' => 'Contact',
         ]);
 
     Individual::factory()
         ->ownedByBrokerGroup($otherGroup)
         ->create([
             'first_name' => 'NotOwned',
+            'last_name' => 'Contact',
         ]);
 
     $result = $this->action->__invoke(
         application: $this->application,
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        lastName: 'Contact',
     );
 
     expect($result)
@@ -422,7 +410,7 @@ it('only returns individuals owned by the application group', function () {
         ->first_name->toBe('Owned');
 });
 
-it('does not duplicate an individual when an orphaned person is linked to it', function () {
+it('returns person instead of individual when orphaned person is already linked to it', function () {
     $group = $this->actor->defaultGroup;
     $group->forceFill(['crm' => Crm::NewCRM])->save();
 
@@ -443,12 +431,13 @@ it('does not duplicate an individual when an orphaned person is linked to it', f
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        firstName: 'Jane',
     );
 
     expect($result)
         ->toHaveCount(1)
         ->and($result->first())
-        ->contact_type->toBe(ApplicableEntityType::Individual->value)
+        ->contact_type->toBe(ApplicableEntityType::Person->value)
         ->first_name->toBe('Jane')
         ->last_name->toBe('Smith');
 });
@@ -527,7 +516,10 @@ it('excludes an individual already playing a role on the application', function 
 
     $individual = Individual::factory()
         ->ownedByBrokerGroup($group)
-        ->create(['first_name' => 'Assigned']);
+        ->create([
+            'first_name' => 'Assigned',
+            'last_name' => 'Contact',
+        ]);
 
     $person = Person::factory()->for($this->application)->create([
         'individual_id' => $individual->id,
@@ -541,12 +533,16 @@ it('excludes an individual already playing a role on the application', function 
 
     Individual::factory()
         ->ownedByBrokerGroup($group)
-        ->create(['first_name' => 'Available']);
+        ->create([
+            'first_name' => 'Available',
+            'last_name' => 'Contact',
+        ]);
 
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        lastName: 'Contact',
     );
 
     expect($result)
@@ -555,7 +551,7 @@ it('excludes an individual already playing a role on the application', function 
         ->first_name->toBe('Available');
 });
 
-it('still shows an individual linked to an orphaned person', function () {
+it('returns orphaned person instead of individual when person is linked', function () {
     $group = $this->actor->defaultGroup;
     $group->forceFill(['crm' => Crm::NewCRM])->save();
 
@@ -564,6 +560,7 @@ it('still shows an individual linked to an orphaned person', function () {
         ->create(['first_name' => 'Jane']);
 
     Person::factory()->for($this->application)->create([
+        'first_name' => 'Jane',
         'individual_id' => $individual->id,
     ]);
 
@@ -571,12 +568,13 @@ it('still shows an individual linked to an orphaned person', function () {
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        firstName: 'Jane',
     );
 
     expect($result)
         ->toHaveCount(1)
         ->and($result->first())
-        ->contact_type->toBe(ApplicableEntityType::Individual->value)
+        ->contact_type->toBe(ApplicableEntityType::Person->value)
         ->first_name->toBe('Jane');
 });
 
@@ -594,7 +592,10 @@ it('excludes an individual under the same parent with the same kind', function (
 
     $individual = Individual::factory()
         ->ownedByBrokerGroup($group)
-        ->create(['first_name' => 'Existing']);
+        ->create([
+            'first_name' => 'Existing',
+            'last_name' => 'Director',
+        ]);
 
     $person = Person::factory()->for($this->application)->create([
         'individual_id' => $individual->id,
@@ -608,7 +609,10 @@ it('excludes an individual under the same parent with the same kind', function (
 
     Individual::factory()
         ->ownedByBrokerGroup($group)
-        ->create(['first_name' => 'Available']);
+        ->create([
+            'first_name' => 'Available',
+            'last_name' => 'Director',
+        ]);
 
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
@@ -616,6 +620,7 @@ it('excludes an individual under the same parent with the same kind', function (
         isNodifiUser: true,
         parentPart: $businessPart,
         partKindId: Part::director()->value,
+        lastName: 'Director',
     );
 
     expect($result)
@@ -663,6 +668,7 @@ it('shows an individual under a different parent entity with same kind', functio
         isNodifiUser: true,
         parentPart: $businessPartB,
         partKindId: (string) Part::director(),
+        firstName: 'Director',
     );
 
     expect($result->pluck('first_name')->toArray())
@@ -701,6 +707,7 @@ it('shows an individual under the same parent with a different kind', function (
         isNodifiUser: true,
         parentPart: $businessPart,
         partKindId: (string) Part::guarantor(),
+        firstName: 'Multi',
     );
 
     expect($result->pluck('first_name')->toArray())
@@ -743,6 +750,7 @@ it('excludes an individual with roles on both loan and business when no context 
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        firstName: 'Spv',
     );
 
     expect($result->pluck('first_name')->toArray())
@@ -755,6 +763,7 @@ it('excludes a person with a role when no context is provided for a newcrm user'
 
     $person = Person::factory()->for($this->application)->create([
         'first_name' => 'Assigned',
+        'last_name' => 'Contact',
     ]);
 
     AddApplicationPart::make($this->application)
@@ -765,12 +774,14 @@ it('excludes a person with a role when no context is provided for a newcrm user'
 
     Person::factory()->for($this->application)->create([
         'first_name' => 'Orphan',
+        'last_name' => 'Contact',
     ]);
 
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        lastName: 'Contact',
     );
 
     $people = $result->filter(fn ($r) => $r->contact_type === ApplicableEntityType::Person->value);
@@ -815,6 +826,7 @@ it('shows a person under a different parent when context is provided for a newcr
         isNodifiUser: true,
         parentPart: $businessPartB,
         partKindId: (string) Part::director(),
+        firstName: 'Director',
     );
 
     $people = $result->filter(fn ($r) => $r->contact_type === ApplicableEntityType::Person->value);
@@ -851,6 +863,7 @@ it('excludes a person under the same parent with the same kind for a newcrm user
         isNodifiUser: true,
         parentPart: $businessPart,
         partKindId: (string) Part::director(),
+        firstName: 'Existing',
     );
 
     $people = $result->filter(fn ($r) => $r->contact_type === ApplicableEntityType::Person->value);
@@ -887,6 +900,7 @@ it('shows a person under the same parent with a different kind for a newcrm user
         isNodifiUser: true,
         parentPart: $businessPart,
         partKindId: (string) Part::guarantor(),
+        firstName: 'Director',
     );
 
     $people = $result->filter(fn ($r) => $r->contact_type === ApplicableEntityType::Person->value);
@@ -1019,4 +1033,76 @@ it('shows a person under the same parent with a different kind for a non-newcrm 
         ->toHaveCount(1)
         ->and($result->first())
         ->first_name->toBe('DirectorOnly');
+});
+
+it('returns only orphaned people when no filters are set for a newcrm user', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    Person::factory()->for($this->application)->create([
+        'first_name' => 'Orphan',
+        'last_name' => 'Person',
+    ]);
+
+    AddApplicationPart::make($this->application)
+        ->add(Person::factory()->for($this->application)->create([
+            'first_name' => 'Assigned',
+        ]))
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    Individual::factory()
+        ->ownedByBrokerGroup($group)
+        ->create([
+            'first_name' => 'CRM',
+            'last_name' => 'Individual',
+        ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        isNodifiUser: true,
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->toBeInstanceOf(Person::class)
+        ->first_name->toBe('Orphan')
+        ->last_name->toBe('Person');
+});
+
+it('includes crm_id in the contact results for a newcrm group', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($group)
+        ->create([
+            'first_name' => 'Jane',
+            'last_name' => 'Smith',
+        ]);
+
+    Person::factory()->for($this->application)->create([
+        'first_name' => 'John',
+        'last_name' => 'Smith',
+    ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        isNodifiUser: true,
+        lastName: 'Smith',
+    );
+
+    expect($result)->toHaveCount(2);
+
+    $person = $result->firstWhere('contact_type', ApplicableEntityType::Person->value);
+    $individualResult = $result->firstWhere('contact_type', ApplicableEntityType::Individual->value);
+
+    expect((string) $individualResult->crm_id)
+        ->toBe((string) $individual->id)
+        ->and($person->crm_id)
+        ->toBeNull();
 });

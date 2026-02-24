@@ -71,7 +71,7 @@ final readonly class CreatePersonController
                 : null,
         );
 
-        if ($activeUser->isNodifiUser() && $brokerGroup->can_access_new_crm && $request->isNotFilled('existingContact')) {
+        if (is_null($person->individual_id) && $activeUser->isNodifiUser() && $brokerGroup->can_access_new_crm && $request->isNotFilled('existingContact')) {
             if ($request->boolean('selectExisting') && $request->filled('existingIndividual')) {
                 $savePersonFromIndividual->__invoke(
                     individual: Individual::whereKey($request->input('existingIndividual'))->firstOrFail(),

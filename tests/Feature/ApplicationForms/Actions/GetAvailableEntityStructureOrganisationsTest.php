@@ -75,7 +75,7 @@ it('excludes businesses without a kind_id', function () {
         ->business_legal_name->toBe('Valid Corp');
 });
 
-it('returns a collection of stdClass rows for newcrm groups', function () {
+it('returns a collection of stdClass rows for newcrm groups when filters are set', function () {
     $group = $this->actor->defaultGroup;
     $group->forceFill(['crm' => Crm::NewCRM])->save();
 
@@ -91,6 +91,7 @@ it('returns a collection of stdClass rows for newcrm groups', function () {
         application: $this->application,
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        name: 'CRM',
     );
 
     expect($result)
@@ -116,24 +117,25 @@ it('does not return organisations for non-newcrm groups', function () {
     ))->toHaveCount(0);
 });
 
-it('combines organisations and businesses for newcrm groups', function () {
+it('combines organisations and businesses for newcrm groups when filters are set', function () {
     $group = $this->actor->defaultGroup;
     $group->forceFill(['crm' => Crm::NewCRM])->save();
 
     Business::factory()
         ->for($this->application)
         ->commercialCompany()
-        ->create(['business_legal_name' => 'App Business']);
+        ->create(['business_legal_name' => 'Test Business']);
 
     Organisation::factory()
         ->ownedByBrokerGroup($group)
         ->company()
-        ->create(['legal_name' => 'CRM Organisation']);
+        ->create(['legal_name' => 'Test Organisation']);
 
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        name: 'test',
     );
 
     expect($result)
@@ -172,6 +174,7 @@ it('orders by entity type first then by name', function () {
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        name: 'corp',
     );
 
     expect($result)
@@ -204,6 +207,7 @@ it('excludes archived organisations', function () {
         application: $this->application,
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        name: 'a',
     );
 
     expect($result)
@@ -220,25 +224,26 @@ it('only returns organisations owned by the application group', function () {
 
     Organisation::factory()
         ->ownedByBrokerGroup($group)
-        ->create(['legal_name' => 'Owned']);
+        ->create(['legal_name' => 'Test Owned']);
 
     Organisation::factory()
         ->ownedByBrokerGroup($otherGroup)
-        ->create(['legal_name' => 'Not Owned']);
+        ->create(['legal_name' => 'Test Not Owned']);
 
     $result = $this->action->__invoke(
         application: $this->application,
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        name: 'test',
     );
 
     expect($result)
         ->toHaveCount(1)
         ->and($result->first())
-        ->name->toBe('Owned');
+        ->name->toBe('Test Owned');
 });
 
-it('does not duplicate when an organisation is linked to an application business', function () {
+it('returns business instead of organisation when orphaned business is linked to it', function () {
     $group = $this->actor->defaultGroup;
     $group->forceFill(['crm' => Crm::NewCRM])->save();
 
@@ -261,13 +266,14 @@ it('does not duplicate when an organisation is linked to an application business
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        name: 'linked',
     );
 
     expect($result)
         ->toHaveCount(1)
         ->and($result->first())
-        ->entity_type->toBe(ApplicableEntityType::Organisation->value)
-        ->name->toBe('Linked Org');
+        ->entity_type->toBe(ApplicableEntityType::Business->value)
+        ->name->toBe('Linked Business');
 });
 
 it('filters businesses by name', function () {
@@ -577,6 +583,7 @@ it('filters organisations and businesses by kindId for newcrm groups', function 
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
+        name: 'company',
         kindId: (string) BusinessKind::company(),
     );
 
@@ -624,7 +631,7 @@ it('excludes root businesses for newcrm groups when excludeRootBusinesses is tru
     $rootBusiness = Business::factory()
         ->for($this->application)
         ->commercialCompany()
-        ->create(['business_legal_name' => 'Root Business']);
+        ->create(['business_legal_name' => 'Test Root Business']);
 
     AddApplicationPart::make($this->application)
         ->add($rootBusiness)
@@ -635,25 +642,26 @@ it('excludes root businesses for newcrm groups when excludeRootBusinesses is tru
     Business::factory()
         ->for($this->application)
         ->commercialCompany()
-        ->create(['business_legal_name' => 'Orphan Business']);
+        ->create(['business_legal_name' => 'Test Orphan Business']);
 
     Organisation::factory()
         ->ownedByBrokerGroup($group)
         ->company()
-        ->create(['legal_name' => 'Some Organisation']);
+        ->create(['legal_name' => 'Test Some Organisation']);
 
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
         excludeRootBusinesses: true,
+        name: 'test',
     );
 
     expect($result)
         ->toHaveCount(2)
         ->sequence(
-            fn ($item) => $item->name->toBe('Orphan Business'),
-            fn ($item) => $item->name->toBe('Some Organisation'),
+            fn ($item) => $item->name->toBe('Test Orphan Business'),
+            fn ($item) => $item->name->toBe('Test Some Organisation'),
         );
 });
 
@@ -704,12 +712,12 @@ it('excludes cyclic businesses for newcrm groups', function () {
     $parentBusiness = Business::factory()
         ->for($this->application)
         ->commercialCompany()
-        ->create(['business_legal_name' => 'Parent Business']);
+        ->create(['business_legal_name' => 'Test Parent Business']);
 
     $childBusiness = Business::factory()
         ->for($this->application)
         ->commercialCompany()
-        ->create(['business_legal_name' => 'Child Business']);
+        ->create(['business_legal_name' => 'Test Child Business']);
 
     AddApplicationPart::make($this->application)
         ->add($parentBusiness)
@@ -726,25 +734,26 @@ it('excludes cyclic businesses for newcrm groups', function () {
     Business::factory()
         ->for($this->application)
         ->commercialCompany()
-        ->create(['business_legal_name' => 'Unrelated Business']);
+        ->create(['business_legal_name' => 'Test Unrelated Business']);
 
     Organisation::factory()
         ->ownedByBrokerGroup($group)
         ->company()
-        ->create(['legal_name' => 'Some Organisation']);
+        ->create(['legal_name' => 'Test Some Organisation']);
 
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
         parentPart: $parentPart,
+        name: 'test',
     );
 
     expect($result)
         ->toHaveCount(2)
         ->sequence(
-            fn ($item) => $item->name->toBe('Unrelated Business'),
-            fn ($item) => $item->name->toBe('Some Organisation'),
+            fn ($item) => $item->name->toBe('Test Unrelated Business'),
+            fn ($item) => $item->name->toBe('Test Some Organisation'),
         );
 });
 
@@ -819,4 +828,71 @@ it('returns only businesses for non-nodifi users on newcrm groups', function () 
         ->and($result->first())
         ->toBeInstanceOf(Business::class)
         ->business_legal_name->toBe('Acme Corp');
+});
+
+it('returns only businesses when no filters are set for a newcrm user', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create([
+            'business_legal_name' => 'App Business',
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create([
+            'legal_name' => 'CRM Organisation',
+        ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        isNodifiUser: true,
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->toBeInstanceOf(Business::class)
+        ->business_legal_name->toBe('App Business');
+});
+
+it('includes crm_id in the organisation results for a newcrm group', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create([
+            'legal_name' => 'Test CRM Org',
+        ]);
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create([
+            'business_legal_name' => 'Test App Business',
+        ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        isNodifiUser: true,
+        name: 'test',
+    );
+
+    expect($result)->toHaveCount(2);
+
+    $businessResult = $result->firstWhere('entity_type', ApplicableEntityType::Business->value);
+    $orgResult = $result->firstWhere('entity_type', ApplicableEntityType::Organisation->value);
+
+    expect((string) $orgResult->crm_id)
+        ->toBe((string) $organisation->id)
+        ->and($businessResult->crm_id)
+        ->toBeNull();
 });

@@ -76,7 +76,7 @@ it('returns the expected ordered union json structure', function () {
         ->ownedByBrokerGroup($this->actor->refresh()->defaultGroupOrFail())
         ->company()
         ->create([
-            'legal_name' => 'ZZZ Organisation',
+            'legal_name' => 'Test ZZZ Organisation',
             'abn' => '98765432109',
             'acn' => '987654321',
         ]);
@@ -85,7 +85,7 @@ it('returns the expected ordered union json structure', function () {
         ->for($this->application)
         ->commercialCompany()
         ->create([
-            'business_legal_name' => 'Acme Corp',
+            'business_legal_name' => 'Test Acme Corp',
             'abn_number' => '12345678901',
             'acn_number' => '123456789',
         ]);
@@ -93,17 +93,18 @@ it('returns the expected ordered union json structure', function () {
     getJson(
         route('api.v2.applications.available-organisations', [
             'application' => $this->application->guid,
+            'name' => 'Test',
         ]),
     )
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())
             ->toHaveCount(2)
             ->{0}->type->toBe(ApplicableEntityType::Business->value)
-            ->{0}->title->toBe('Acme Corp')
+            ->{0}->title->toBe('Test Acme Corp')
             ->{0}->subtitles->toContain('ABN 12345678901')
             ->{0}->subtitles->toContain('ACN 123456789')
             ->{1}->type->toBe(ApplicableEntityType::Organisation->value)
-            ->{1}->title->toBe('ZZZ Organisation')
+            ->{1}->title->toBe('Test ZZZ Organisation')
             ->{1}->subtitles->toContain('ABN 98765432109')
             ->{1}->subtitles->toContain('ACN 987654321')
         );

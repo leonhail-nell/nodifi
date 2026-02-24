@@ -33,6 +33,8 @@ final readonly class GetAvailableEntityStructureOrganisations
         ?string $acn = null,
         ?string $kindId = null,
     ): Collection {
+        $anyFiltersSet = filled($name) || filled($abn) || filled($acn);
+
         $normalizedName = filled($name) ? Str::of($name)->trim()->lower()->toString() : null;
 
         $cyclicBusinessIds = $application->businesses
@@ -40,7 +42,7 @@ final readonly class GetAvailableEntityStructureOrganisations
             ->pluck('id');
 
         return match (true) {
-            $isNodifiUser && $brokerGroup->can_access_new_crm => $this->getNewCrmOrganisations(
+            $anyFiltersSet && $isNodifiUser && $brokerGroup->can_access_new_crm => $this->getNewCrmOrganisations(
                 $application,
                 $brokerGroup,
                 $excludeRootBusinesses,
@@ -103,9 +105,17 @@ final readonly class GetAvailableEntityStructureOrganisations
         ?string $acn,
         ?string $kindId,
     ): Collection {
+        $orphanedOrganisationIds = Business::query()
+            ->where('application_id', $application->id)
+            ->whereNotNull('kind_id')
+            ->whereNotNull('organisation_id')
+            ->whereDoesntHave('parentParts')
+            ->select('organisation_id');
+
         $organisationQuery = Organisation::query()
             ->where('owning_broker_group_id', $brokerGroup->id)
             ->notArchived()
+            ->whereNotIn('id', $orphanedOrganisationIds)
             ->select([
                 'id',
                 DB::raw("'".ApplicableEntityType::Organisation->value."' as entity_type"),
@@ -113,6 +123,7 @@ final readonly class GetAvailableEntityStructureOrganisations
                 'abn',
                 'acn',
                 'kind_id',
+                'id as crm_id',
             ])->toBase();
 
         $businessQuery = Business::query()
@@ -146,6 +157,7 @@ final readonly class GetAvailableEntityStructureOrganisations
                 'abn_number as abn',
                 'acn_number as acn',
                 'kind_id',
+                'organisation_id as crm_id',
             ])->toBase();
 
         return DB::query()
@@ -155,7 +167,7 @@ final readonly class GetAvailableEntityStructureOrganisations
             )
             ->when(
                 filled($name),
-                fn ($q) => $q->whereRaw('LOWER(name) LIKE ?', [$name.'%'])
+                fn ($q) => $q->whereRaw('LOWER(name) LIKE ?', ['%'.$name.'%'])
             )
             ->when(
                 filled($abn),
