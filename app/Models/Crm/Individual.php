@@ -389,12 +389,22 @@ class Individual extends Model
         return $query->whereNotIn('id', $individuals->pluck('id'));
     }
 
+    public function hasBrokerGroup(string $groupId): bool
+    {
+        return $this->owning_broker_group_id === $groupId;
+    }
+
     public function isIntroducer(): bool
     {
         // The individual should display introducer information if they have
         // any data historical relating to introduced deals available. That
         // is, they are attached to any introducer group through a user.
         return filled($this->introducerUsers);
+    }
+
+    public function isNotArchived(): bool
+    {
+        return ! $this->is_archived;
     }
 
     /**
@@ -406,7 +416,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<array-key, \App\Models\Application\Group|null>, never>
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<int, \App\Models\Application\Group>, never>
      */
     protected function introducerGroups(): Attribute
     {
@@ -414,6 +424,21 @@ class Individual extends Model
             ->loadMissing('introducerUsers.defaultGroup.introducerOrganisations')
             ->introducerUsers
             ->map->defaultGroup
+            ->filter()
+            ->values()
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<int, \App\Models\Crm\Organisation>, never>
+     */
+    protected function introducerOrganisations(): Attribute
+    {
+        return Attribute::get(fn () => $this
+            ->introducer_groups
+            ->map->introducerOrganisationForBrokerGroup($this->owningBrokerGroup)
+            ->filter()
+            ->values()
         );
     }
 
@@ -427,7 +452,7 @@ class Individual extends Model
         // an attached organisation.
         return Attribute::get(fn () => $this
             ->introducer_groups
-            ->first(fn ($group) => $group?->introducerOrganisations->isEmpty() ?: false)
+            ->first(fn ($group) => $group->introducerOrganisations->isEmpty() ?: false)
         );
     }
 

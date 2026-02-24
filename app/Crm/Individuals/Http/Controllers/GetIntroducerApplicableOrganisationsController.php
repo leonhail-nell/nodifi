@@ -18,10 +18,7 @@ class GetIntroducerApplicableOrganisationsController
         // Get IDs of organisations already attached to the individual
         // via introducer group.
         $attachedOrganisationIds = $individual
-            ->introducerUsers
-            ->map->defaultGroup
-            ->filter()->values()
-            ->flatMap->introducerOrganisations
+            ->introducer_organisations
             ->pluck('id');
 
         return ApplicableEntityData::collection($request

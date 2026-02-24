@@ -180,13 +180,8 @@ final readonly class CreateDeal
 
         // Add referral information to the lead for private introducers.
         if ($source === Source::ReferralPrivateIntroducer && filled($introducerGroup)) {
-            $organisation = $introducerGroup
-                ->introducerOrganisations
-                ->first(fn ($organisation) => $organisation->owning_broker_group_id === $application->group_id);
-
-            $individual = $introducerUser
-                ?->individuals
-                ->first(fn ($individual) => $individual->owning_broker_group_id === $application->group_id);
+            $organisation = $introducerGroup->introducerOrganisationForBrokerGroup($application->groupOrFail());
+            $individual = $introducerUser?->introducerIndividualForBrokerGroup($application->groupOrFail());
 
             $leadData['introducer_business_name'] = $organisation?->display_name
                 ?: $individual?->display_name

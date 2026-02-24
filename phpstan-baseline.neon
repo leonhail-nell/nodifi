@@ -2827,18 +2827,6 @@ parameters:
 			path: app/Contracts/Nameable.php
 
 		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:notArchived\(\)\.$#'
-			identifier: method.notFound
-			count: 3
-			path: app/Crm/Deals/Http/Controllers/GetIntroducerGroupsController.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:notArchived\(\)\.$#'
-			identifier: method.notFound
-			count: 3
-			path: app/Crm/Deals/Http/Controllers/GetIntroducerUsersController.php
-
-		-
 			message: '#^Property App\\Csp\\AutomaticPolicy\:\:\$config is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1
@@ -11815,15 +11803,15 @@ parameters:
 			path: app/Models/Application/Lead.php
 
 		-
-			message: '#^Parameter \#1 \$callback of function call_user_func_array expects callable\(\)\: mixed, array\{class\-string\<T\>, ''from''\} given\.$#'
-			identifier: argument.type
-			count: 2
-			path: app/Models/Application/Lead.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
+			path: app/Models/Application/Lead.php
+
+		-
+			message: '#^Parameter \#1 \$callback of function call_user_func_array expects callable\(\)\: mixed, array\{class\-string\<T\>, ''from''\} given\.$#'
+			identifier: argument.type
+			count: 2
 			path: app/Models/Application/Lead.php
 
 		-

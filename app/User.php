@@ -702,6 +702,14 @@ class User extends Authenticatable implements LodataReadonly
             : throw UserException::hasNoDefaultGroup($this);
     }
 
+    public function introducerIndividualForBrokerGroup(Group $brokerGroup): ?Individual
+    {
+        return $this
+            ->individuals
+            ->filter->hasBrokerGroup($brokerGroup->id)
+            ->first();
+    }
+
     protected function name(): Attribute
     {
         return Attribute::set(

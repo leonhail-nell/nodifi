@@ -94,7 +94,7 @@ final class IndividualData extends Data
                 ->introducerUsers
                 ->map->defaultGroup
                 ->flatMap(fn ($group) => $group?->introducerOrganisations ?: [])
-                ->contains(fn ($organisation) => $organisation->owning_broker_group_id === $individual->owning_broker_group_id),
+                ->contains->hasBrokerGroup($individual->owning_broker_group_id),
             introducerUserId: $individual
                 ->introducerUsers
                 ->reject->isAfxUser()

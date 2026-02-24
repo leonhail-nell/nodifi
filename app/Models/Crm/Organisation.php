@@ -322,6 +322,25 @@ class Organisation extends Model
         return filled($this->introducerGroup);
     }
 
+    public function hasBrokerGroup(string $groupId): bool
+    {
+        return $this->owning_broker_group_id === $groupId;
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<array-key, \App\Models\Crm\Individual>
+     */
+    public function introducerIndividuals(): Collection
+    {
+        return $this
+            ->introducerGroup
+            ?->users
+            ->map->introducerIndividualForBrokerGroup($this->owningBrokerGroup)
+            ->filter()
+            ->values()
+            ?: collect();
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<truthy-string, never>
      */

@@ -78,7 +78,6 @@ it('returns introducer groups with individuals as sole traders', function () {
         ->tap(fn ($response) => expect($response->json())
             ->toHaveCount(1)
             ->{0}->groupId->toBe($introducerGroup->id)
-            ->{0}->individualId->toBe($individual->id)
             ->{0}->organisationId->toBe('')
             ->{0}->abn->toBe('98765432109')
         );

@@ -15,31 +15,27 @@ final readonly class GetIntroducerGroupsController
             ->authenticatedUser()
             ->defaultGroupOrFail();
 
-        return $brokerGroup
-            ->partners()
-            ->where(fn ($q1) => $q1
-                // Introducers that don't have an organisation but are
-                // attached to an individual are sole traders.
-                ->where(fn ($q2) => $q2
-                    ->whereDoesntHave('introducerOrganisations', fn ($q3) => $q3
-                        ->notArchived()
-                        ->where('owning_broker_group_id', $brokerGroup->id)
-                    )
-                    ->whereHas('users', fn ($q3) => $q3
-                        ->whereHas('individuals', fn ($q4) => $q4
-                            ->notArchived()
-                            ->where('owning_broker_group_id', $brokerGroup->id)
-                        )
-                    )
-                )
-                // Introducers that have an organisation are introducers.
-                ->orWhereHas('introducerOrganisations', fn ($q1) => $q1
-                    ->notArchived()
-                    ->where('owning_broker_group_id', $brokerGroup->id)
-                )
-            )
-            ->get()
-            ->map(fn ($introducerGroup) => IntroducerGroupData::fromGroup($introducerGroup, $brokerGroup))
+        $afxGroups = match (true) {
+            $brokerGroup->referralHub?->available => $brokerGroup->referralHub
+                ->agreements
+                ->filter->isActive()
+                ->values()
+                ->map->group
+                ->map(fn ($group) => IntroducerGroupData::fromGroup($group, $brokerGroup)->afx()),
+            default => collect(),
+        };
+
+        $partnerGroups = $brokerGroup
+            ->partners
+            // A partner exists in this CRM if it has organisations or
+            // individuals attached to it.
+            ->filter(fn ($introducerGroup) => $introducerGroup->introducerOrganisationForBrokerGroup($brokerGroup)?->isNotArchived()
+                || $introducerGroup->introducerIndividualsForBrokerGroup($brokerGroup)->filter->isNotArchived()->isNotEmpty())
+            ->values()
+            ->map(fn ($introducerGroup) => IntroducerGroupData::fromGroup($introducerGroup, $brokerGroup));
+
+        return $afxGroups
+            ->concat($partnerGroups)
             ->sortBy->name
             ->values();
     }

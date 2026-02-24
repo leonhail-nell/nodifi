@@ -540,6 +540,26 @@ class Group extends Model implements LodataReadonly
         $query->where('crm', Crm::NodifiCRM);
     }
 
+    public function introducerOrganisationForBrokerGroup(Group $brokerGroup): ?Organisation
+    {
+        return $this
+            ->introducerOrganisations
+            ->filter->hasBrokerGroup($brokerGroup->id)
+            ->first();
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<array-key, \App\Models\Crm\Individual>
+     */
+    public function introducerIndividualsForBrokerGroup(Group $brokerGroup): Collection
+    {
+        return $this
+            ->users
+            ->map->introducerIndividualForBrokerGroup($brokerGroup)
+            ->filter()
+            ->values();
+    }
+
     protected function fullAddress(): Attribute
     {
         return Attribute::get(

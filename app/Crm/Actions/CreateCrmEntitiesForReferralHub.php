@@ -53,7 +53,7 @@ final readonly class CreateCrmEntitiesForReferralHub
         // do nothing.
         if ($introducerOrganisation = $introducerGroup
             ->introducerOrganisations
-            ->first(fn ($organisation) => $organisation->owning_broker_group_id === $brokerGroup->id)
+            ->first->hasBrokerGroup($brokerGroup->id)
         ) {
             return $introducerOrganisation;
         }
@@ -110,7 +110,7 @@ final readonly class CreateCrmEntitiesForReferralHub
         // broker group.
         if ($introducer
             ->individuals
-            ->contains(fn ($individual) => $individual->owning_broker_group_id === $organisation->owning_broker_group_id)
+            ->contains->hasBrokerGroup($organisation->owning_broker_group_id)
         ) {
             return;
         }

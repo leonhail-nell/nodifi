@@ -23,9 +23,7 @@ final class IntroducerUserData extends Data
 
     public static function fromUser(User $user, Group $brokerGroup): self
     {
-        $individual = $user
-            ->individuals
-            ->first(fn ($individual) => $individual->owning_broker_group_id === $brokerGroup->id);
+        $individual = $user->introducerIndividualForBrokerGroup($brokerGroup);
 
         return new self(
             userId: $user->id,

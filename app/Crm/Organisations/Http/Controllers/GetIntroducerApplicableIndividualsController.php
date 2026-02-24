@@ -27,9 +27,7 @@ class GetIntroducerApplicableIndividualsController
         // Get IDs of individuals already attached to the organisation
         // via introducer group.
         $attachedIndividualIds = $introducerGroup
-            ->users
-            ->flatMap(fn ($user) => $user->individuals)
-            ->filter(fn ($individual) => $individual->owning_broker_group_id === $organisation->owning_broker_group_id)
+            ->introducerIndividualsForBrokerGroup($organisation->owningBrokerGroup)
             ->pluck('id');
 
         return ApplicableEntityData::collection($organisation
