@@ -57,7 +57,6 @@ final class GetContactFromSalesforceAction extends SalesforceAction
             'SoleTrader__c',
             'TradingName__c',
             'PreferredName__c',
-            'Website',
             'MailingStreet',
             'MailingCity',
             'MailingState',
