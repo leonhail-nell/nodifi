@@ -42,7 +42,7 @@ export const applications = {
       },
       summary: {
         path: 'summary',
-        href: (application: string) => `/applications/${application}/summary` as const,
+        href: (application?: string) => `/applications/${application}/summary` as const,
 
         enquiry: {
           path: 'enquiry',

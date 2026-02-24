@@ -239,7 +239,7 @@ export const DealsContent = ({
           scrollResetKey={view}
           rowConfig={{
             onClickRow: (row: App.Data.Applications.ApplicationRowData) =>
-              navigate(paths.applications.application.summary.href(row.guid)),
+              navigate(paths.applications.application.href(row.guid)),
           }}
           {...(onSortingChange && {
             sortingConfig: {
