@@ -52,7 +52,11 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
         duplicatesChecked: false,
       },
       lead: {
-        source: state?.introducerGroupId ? EnumsLeadsSource.ReferralPrivateIntroducer : null,
+        source: state?.introducerGroupId
+          ? state?.isAfxIntroducer
+            ? EnumsLeadsSource.ReferralAssetFinanceExchange
+            : EnumsLeadsSource.ReferralPrivateIntroducer
+          : null,
         amount: null,
         purpose: null,
         introducerGroupId: state?.introducerGroupId ? state.introducerGroupId : null,
@@ -75,7 +79,11 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
         duplicatesChecked: false,
       },
       lead: {
-        source: state?.introducerGroupId ? EnumsLeadsSource.ReferralPrivateIntroducer : null,
+        source: state?.introducerGroupId
+          ? state?.isAfxIntroducer
+            ? EnumsLeadsSource.ReferralAssetFinanceExchange
+            : EnumsLeadsSource.ReferralPrivateIntroducer
+          : null,
         amount: null,
         purpose: null,
         introducerGroupId: state?.introducerGroupId ? state.introducerGroupId : null,
@@ -91,18 +99,23 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
   const leadSource = useWatch({ control, name: 'lead.source' });
   const introducerGroupId = useWatch({ control, name: 'lead.introducerGroupId' });
 
+  const isAfxSource = leadSource === EnumsLeadsSource.ReferralAssetFinanceExchange;
+  const showIntroducerFields = leadSource === EnumsLeadsSource.ReferralPrivateIntroducer || isAfxSource;
+
   const { data: introducerGroups } = useIntroducerGroups({
-    enabled: leadSource === EnumsLeadsSource.ReferralPrivateIntroducer,
+    enabled: showIntroducerFields,
   });
   const { data: introducers } = useIntroducerUsers({
     groupId: introducerGroupId,
   });
 
+  const filteredIntroducerGroups = useMemo(
+    () => introducerGroups?.filter((g) => (isAfxSource ? g.isAfx : !g.isAfx)) ?? [],
+    [introducerGroups, isAfxSource]
+  );
+
   const introducerUsers = useMemo(() => introducers?.filter((i) => i.isIntroducer) ?? [], [introducers]);
   const introducerSupportUsers = useMemo(() => introducers?.filter((i) => i.isIntroducerSupport) ?? [], [introducers]);
-
-  // Show introducer fields when source is "Referral - Private Introducer"
-  const showIntroducerFields = leadSource === EnumsLeadsSource.ReferralPrivateIntroducer;
 
   // Get product type options based on application type and business use
   const productTypeOptions = useMemo(
@@ -433,9 +446,9 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
                         noOptionsText="No introducer contacts for this organisation."
                         getOptionLabel={(option) => option.name ?? ''}
                         onChange={(_, data) => onChange(data?.groupId ?? null)}
-                        value={introducerGroups?.find((o) => o.groupId === value) ?? null}
+                        value={filteredIntroducerGroups?.find((o) => o.groupId === value) ?? null}
                         isOptionEqualToValue={(option, val) => option.groupId === val?.groupId}
-                        options={introducerGroups ?? []}
+                        options={filteredIntroducerGroups}
                         renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                       />
                     )}

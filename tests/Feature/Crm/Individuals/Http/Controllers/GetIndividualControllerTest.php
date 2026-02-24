@@ -152,6 +152,7 @@ it('can get an individual', function () {
                 ->where('isActiveIntroducerContact', false)
                 ->where('introducerUserId', '')
                 ->where('introducerGroupId', '')
+                ->where('isIntroducerGroupAfx', false)
                 ->where('introducerAgreementType', IntroducerAgreementType::AFX->value)
                 ->where('introducerCategory', IntroducerCategory::Other->value)
                 ->where('introducerOtherCategory', 'Other category')

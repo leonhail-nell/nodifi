@@ -87,8 +87,11 @@ export const createDealSchema = z
       });
     }
 
-    // introduerGroupId and introduerUserId are required when source is ReferralPrivateIntroducer
-    if (data.lead?.source === EnumsLeadsSource.ReferralPrivateIntroducer) {
+    // introducerGroupId and introducerUserId are required when source is ReferralPrivateIntroducer or ReferralAssetFinanceExchange
+    if (
+      data.lead?.source === EnumsLeadsSource.ReferralPrivateIntroducer ||
+      data.lead?.source === EnumsLeadsSource.ReferralAssetFinanceExchange
+    ) {
       if (!data.lead.introducerGroupId) {
         ctx.addIssue({
           code: 'custom',

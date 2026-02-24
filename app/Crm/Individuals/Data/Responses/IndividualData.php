@@ -43,6 +43,7 @@ final class IndividualData extends Data
         public bool $isActiveIntroducerContact,
         public string $introducerUserId,
         public string $introducerGroupId,
+        public bool $isIntroducerGroupAfx,
         public bool $isIntroducerReferrer,
         public bool $isIntroducerSupport,
         public readonly ?IntroducerAgreementType $introducerAgreementType,
@@ -91,30 +92,29 @@ final class IndividualData extends Data
                 && $individual->is_sole_trader
                 && $individual->introducer_agreement_type?->isIntroducer(),
             isActiveIntroducerContact: $individual
-                ->introducerUsers
-                ->map->defaultGroup
-                ->flatMap(fn ($group) => $group?->introducerOrganisations ?: [])
-                ->contains->hasBrokerGroup($individual->owning_broker_group_id),
+                ->introducer_organisations
+                ->isNotEmpty(),
             introducerUserId: $individual
                 ->introducerUsers
-                ->reject->isAfxUser()
                 ->first()
                 ?->id ?: '',
             introducerGroupId: $individual
                 ->introducerUsers
-                ->reject->isAfxUser()
                 ->first()
                 ?->defaultGroupOrFail()
                 ->id ?: '',
+            isIntroducerGroupAfx: (bool) $individual
+                ->introducerUsers
+                ->first()
+                ?->defaultGroupOrFail()
+                ->usesAfx(),
             isIntroducerReferrer: (bool) $individual
                 ->introducerUsers
-                ->reject->isAfxUser()
                 ->first()
                 ?->userSetting
                 ?->introducer,
             isIntroducerSupport: (bool) $individual
                 ->introducerUsers
-                ->reject->isAfxUser()
                 ->first()
                 ?->userSetting
                 ?->introducer_support,

@@ -19,7 +19,12 @@ import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.pat
 import { applications as applicationsPaths } from '@nodifi/paths/shared/applications.paths';
 import { individuals as individualsPaths } from '@nodifi/paths/shared/individuals.paths';
 import { organisations as organisationsPaths } from '@nodifi/paths/shared/organisations.paths';
-import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@nodifi/types';
+import {
+  CrmEnumsIntroducerAgreementType,
+  EnablementEnumsComplianceDocumentType,
+  EnumsCrm,
+  NodifiEnumApplicantType,
+} from '@nodifi/types';
 import { memo, useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Modal } from '../../../constants';
@@ -291,27 +296,32 @@ export const ActionsContent = () => {
 
   const handleCreateNewApplication = useCallback(() => navigate(paths.applications.createDeal.href()), [navigate]);
 
-  const handleCreateNewReferral = useCallback(
-    () =>
-      navigate(paths.applications.createDeal.href(), {
-        state: {
-          introducerGroupId: organisationData?.introducerGroupId ?? individualData?.introducerGroupId ?? null,
-          introducerUserId: individualData?.isIntroducerReferrer ? individualData.introducerUserId : null,
-          introducerSupportUserId:
-            individualData?.isIntroducerSupport && !individualData.isIntroducerReferrer
-              ? individualData.introducerUserId
-              : null,
-        },
-      }),
-    [
-      navigate,
-      organisationData?.introducerGroupId,
-      individualData?.introducerGroupId,
-      individualData?.introducerUserId,
-      individualData?.isIntroducerReferrer,
-      individualData?.isIntroducerSupport,
-    ]
-  );
+  const handleCreateNewReferral = useCallback(() => {
+    const isAfxIntroducer =
+      organisationData?.introducerAgreementType === CrmEnumsIntroducerAgreementType.AFX ||
+      individualData?.isIntroducerGroupAfx;
+
+    navigate(paths.applications.createDeal.href(), {
+      state: {
+        introducerGroupId: organisationData?.introducerGroupId ?? individualData?.introducerGroupId ?? null,
+        introducerUserId: individualData?.isIntroducerReferrer ? individualData.introducerUserId : null,
+        introducerSupportUserId:
+          individualData?.isIntroducerSupport && !individualData.isIntroducerReferrer
+            ? individualData.introducerUserId
+            : null,
+        isAfxIntroducer,
+      },
+    });
+  }, [
+    navigate,
+    organisationData?.introducerGroupId,
+    organisationData?.introducerAgreementType,
+    individualData?.introducerGroupId,
+    individualData?.introducerUserId,
+    individualData?.isIntroducerReferrer,
+    individualData?.isIntroducerSupport,
+    individualData?.isIntroducerGroupAfx,
+  ]);
 
   const handleLinkToIntroducer = useCallback(() => {
     openLinkToIntroducerDrawer();
