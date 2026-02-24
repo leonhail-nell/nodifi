@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Autocomplete, MenuItem, Select, Stack, TextField } from '@mui/material';
+import { Autocomplete, Stack, TextField } from '@mui/material';
 import {
   EnumsApplicationsClosedReason,
   NodifiEnumValuesApplicationStage,
@@ -8,7 +8,7 @@ import {
   TypeOfNodifiEnumValuesApplicationStatus,
 } from '@nodifi/types';
 import { fromIsoDate } from '@nodifi/utils';
-import { useCallback, useMemo } from 'react';
+import { type SyntheticEvent, useCallback, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router';
 import { DateFormat, EnablementApplicationStatusStageOptions, Modal } from '../../constants';
@@ -34,6 +34,11 @@ const approvedStages: TypeOfNodifiEnumValuesApplicationStage[] = [
   NodifiEnumValuesApplicationStage.FinalModificationsApproved,
   NodifiEnumValuesApplicationStage.WithSourcingAgent,
 ];
+
+interface StatusStageOption {
+  status: TypeOfNodifiEnumValuesApplicationStatus;
+  stage: TypeOfNodifiEnumValuesApplicationStage;
+}
 
 export const ChangeApplicationStatusDialog = () => {
   const { application } = useParams();
@@ -79,10 +84,54 @@ export const ChangeApplicationStatusDialog = () => {
   const statusValue: TypeOfNodifiEnumValuesApplicationStatus = watch('status');
   const stageValue: TypeOfNodifiEnumValuesApplicationStage = watch('stage');
 
-  const getApplicationStageDefault = useCallback(
-    (value: TypeOfNodifiEnumValuesApplicationStatus): TypeOfNodifiEnumValuesApplicationStage =>
-      EnablementApplicationStatusStageOptions[value][0],
-    []
+  const statusStageOptions: StatusStageOption[] = useMemo(() => {
+    const entries = Object.entries(EnablementApplicationStatusStageOptions) as [
+      TypeOfNodifiEnumValuesApplicationStatus,
+      readonly TypeOfNodifiEnumValuesApplicationStage[],
+    ][];
+    const filtered =
+      data?.status !== NodifiEnumValuesApplicationStatus.Draft
+        ? entries.filter(([status]) => status !== NodifiEnumValuesApplicationStatus.Draft)
+        : entries;
+    return filtered.flatMap(([status, stages]) => stages.map((stage) => ({ status, stage })));
+  }, [data?.status]);
+
+  const currentStatusStage: StatusStageOption | undefined = useMemo(() => {
+    if (!statusValue || !stageValue) return undefined;
+    return { status: statusValue, stage: stageValue };
+  }, [statusValue, stageValue]);
+
+  const handleStatusStageChange = useCallback(
+    (_: SyntheticEvent, newValue: StatusStageOption | null) => {
+      if (!newValue) return;
+      const newStatus = newValue.status;
+      const newStage = newValue.stage;
+      setValue('status', newStatus);
+      setValue('stage', newStage);
+      if (newStatus === NodifiEnumValuesApplicationStatus.Submitted) {
+        setValue('submittedDate', new Date());
+        setValue('approvedDate', null);
+        setValue('settlementDate', null);
+        setValue('closedReason', null);
+      } else if (newStatus === NodifiEnumValuesApplicationStatus.Approved) {
+        setValue('approvedDate', new Date());
+        setValue('settlementDate', null);
+        setValue('closedReason', null);
+      } else if (newStatus === NodifiEnumValuesApplicationStatus.ClosedWon) {
+        setValue('settlementDate', new Date());
+        setValue('closedReason', null);
+      } else if (newStatus === NodifiEnumValuesApplicationStatus.ClosedLost) {
+        setValue('submittedDate', null);
+        setValue('approvedDate', null);
+        setValue('settlementDate', null);
+      } else {
+        setValue('submittedDate', null);
+        setValue('approvedDate', null);
+        setValue('settlementDate', null);
+        setValue('closedReason', null);
+      }
+    },
+    [setValue]
   );
 
   const handleSubmitApplicationStatus = useCallback(() => {
@@ -114,16 +163,6 @@ export const ChangeApplicationStatusDialog = () => {
     )();
   }, [handleSubmit, application, addNotification, changeApplicationStatus, close]);
 
-  const filteredValues = useMemo(() => {
-    if (data?.status !== NodifiEnumValuesApplicationStatus.Draft) {
-      return Object.values(NodifiEnumValuesApplicationStatus).filter(
-        (status) => status !== NodifiEnumValuesApplicationStatus.Draft
-      );
-    }
-
-    return Object.values(NodifiEnumValuesApplicationStatus);
-  }, [data?.status]);
-
   return (
     <BaseDialog
       title={'Change Application Status'}
@@ -154,90 +193,26 @@ export const ChangeApplicationStatusDialog = () => {
     >
       <Stack sx={{ pb: 2 }}>
         <FieldWrapper
-          fieldId={'status'}
-          label="Status"
-          error={!!errors?.status}
-          errorMessage={errors?.status?.message}
+          fieldId={'statusStage'}
+          label="Status & Stage"
+          error={!!errors?.status || !!errors?.stage}
+          errorMessage={errors?.status?.message || errors?.stage?.message}
           renderField={(error) => (
-            <Controller
-              control={control}
-              name={`status`}
-              render={({ field: { ref, onChange, ...field } }) => (
-                <Select
-                  inputRef={ref}
-                  defaultValue={data?.status}
-                  error={error}
-                  {...field}
-                  onChange={({ target: { value: newValue } }) => {
-                    onChange(newValue);
-                    // Set appropriate date/reason field based on the new status
-                    if (newValue === NodifiEnumValuesApplicationStatus.Submitted) {
-                      setValue('submittedDate', new Date());
-                      setValue('approvedDate', null);
-                      setValue('settlementDate', null);
-                      setValue('closedReason', null);
-                    } else if (newValue === NodifiEnumValuesApplicationStatus.Approved) {
-                      setValue('approvedDate', new Date());
-                      setValue('settlementDate', null);
-                      setValue('closedReason', null);
-                    } else if (newValue === NodifiEnumValuesApplicationStatus.ClosedWon) {
-                      setValue('settlementDate', new Date());
-                      setValue('closedReason', null);
-                    } else if (newValue === NodifiEnumValuesApplicationStatus.ClosedLost) {
-                      setValue('submittedDate', null);
-                      setValue('approvedDate', null);
-                      setValue('settlementDate', null);
-                    } else {
-                      setValue('submittedDate', null);
-                      setValue('approvedDate', null);
-                      setValue('settlementDate', null);
-                      setValue('closedReason', null);
-                    }
-                  }}
-                >
-                  {filteredValues.map((status) => (
-                    <MenuItem
-                      key={status}
-                      value={status}
-                      onClick={() => setValue('stage', getApplicationStageDefault(status), { shouldValidate: true })}
-                    >
-                      {status}
-                    </MenuItem>
-                  ))}
-                </Select>
+            <Autocomplete
+              value={currentStatusStage}
+              onChange={handleStatusStageChange}
+              options={statusStageOptions}
+              groupBy={(option) => option.status}
+              getOptionLabel={(option) => `${option.status} • ${option.stage}`}
+              renderOption={({ key, ...props }, option) => (
+                <li key={key} {...props}>
+                  {option.stage}
+                </li>
               )}
-            />
-          )}
-        />
-        <FieldWrapper
-          fieldId={'stage'}
-          label="Stage"
-          error={!!errors?.stage}
-          errorMessage={errors?.stage?.message}
-          renderField={(error) => (
-            <Controller
-              control={control}
-              name={`stage`}
-              render={({ field: { ref, onChange, value, ...field } }) => (
-                <Select
-                  inputRef={ref}
-                  value={value ?? getApplicationStageDefault(statusValue)}
-                  defaultValue={data?.stage}
-                  error={error}
-                  onChange={(e) => {
-                    onChange(e.target.value);
-                  }}
-                  {...field}
-                >
-                  {EnablementApplicationStatusStageOptions[statusValue].map(
-                    (stage: TypeOfNodifiEnumValuesApplicationStage) => (
-                      <MenuItem key={stage} value={stage}>
-                        {stage}
-                      </MenuItem>
-                    )
-                  )}
-                </Select>
-              )}
+              isOptionEqualToValue={(option, value) => option.status === value?.status && option.stage === value?.stage}
+              renderInput={(params) => <TextField {...params} error={error} />}
+              disableClearable
+              fullWidth
             />
           )}
         />

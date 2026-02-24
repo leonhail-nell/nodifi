@@ -104,6 +104,7 @@ use App\Http\Controllers\Api\AccessibleGroupsController;
 use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\Application\ArchiveApplicationController;
 use App\Http\Controllers\Api\Application\BulkAssignApplicationsController;
+use App\Http\Controllers\Api\Application\BulkUpdateApplicationStatusController;
 use App\Http\Controllers\Api\Application\CreateApplicationController;
 use App\Http\Controllers\Api\Application\CreateApplicationTemplateController;
 use App\Http\Controllers\Api\Application\CreateSalesforceApplicationController;
@@ -262,6 +263,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         Route::post('/credit-paper', CreateApplicationTemplateController::class)->name('credit-paper.store');
 
         Route::post('bulk/assign', BulkAssignApplicationsController::class)->name('bulk.assign');
+        Route::post('bulk/update-status', BulkUpdateApplicationStatusController::class)->name('bulk.update-status');
 
         Route::middleware(AuthorizeApplicationForms::class)->group(function () {
             Route::get('{application:guid}', GetApplicationController::class)->name('show');

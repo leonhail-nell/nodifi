@@ -2,7 +2,7 @@ import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import SearchOutlined from '@mui/icons-material/SearchOutlined';
 import { Autocomplete, Box, Stack, TextField } from '@mui/material';
 import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
-import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
+import { ColumnDef, RowSelectionState, createColumnHelper } from '@tanstack/react-table';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
@@ -25,7 +25,7 @@ export const DuplicateOrganisationList = ({
 }: DuplicateOrganisationListProps) => {
   const navigate = useNavigate();
   const [searchValue, setSearchValue] = useState('');
-  const [selectAll, setSelectAll] = useState(false);
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [selectedOrganisations, setSelectedOrganisations] = useState<
     App.Crm.Organisations.Data.Responses.DuplicateData[]
   >([]);
@@ -98,8 +98,9 @@ export const DuplicateOrganisationList = ({
         data={organisations ?? []}
         columns={columns}
         isLoading={isFetching}
+        rowSelectionState={rowSelection}
+        onRowSelectionStateChange={setRowSelection}
         onChangeSelectedRows={setSelectedOrganisations}
-        isSelectAll={selectAll}
         rowConfig={{
           onClickRow: (row: App.Crm.Organisations.Data.Responses.DuplicateData) =>
             navigate(paths.organisations.organisation.href(row.id)),
@@ -121,7 +122,17 @@ export const DuplicateOrganisationList = ({
         selectAllAction={{
           text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${organisations.length} items`,
           buttonProps: { variant: 'text', color: 'primary', disabled: organisations.length === 0 },
-          onClick: () => setSelectAll(!selectAll),
+          onClick: () => {
+            if (isAllItemsSelected) {
+              setRowSelection({});
+            } else {
+              const allSelected: RowSelectionState = {};
+              organisations.forEach((_, index) => {
+                allSelected[index] = true;
+              });
+              setRowSelection(allSelected);
+            }
+          },
         }}
       />
     </>

@@ -3,7 +3,13 @@ import { Box, Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
 import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
-import { createColumnHelper, type ColumnDef, type OnChangeFn, type SortingState } from '@tanstack/react-table';
+import {
+  createColumnHelper,
+  type ColumnDef,
+  type OnChangeFn,
+  type RowSelectionState,
+  type SortingState,
+} from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
@@ -38,7 +44,6 @@ interface OrganisationsContentProps {
 
 export const OrganisationsContent = ({
   data,
-  total,
   isPending,
   isFetchingNextPage,
   hasNextPage,
@@ -53,7 +58,7 @@ export const OrganisationsContent = ({
 }: OrganisationsContentProps) => {
   const navigate = useNavigate();
   const notifications = useNotifications();
-  const [selectAll, setSelectAll] = useState(false);
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [selectedOrganisations, setSelectedOrganisations] = useState<
     App.Crm.Organisations.Data.Responses.OrganisationRowData[]
   >([]);
@@ -72,11 +77,6 @@ export const OrganisationsContent = ({
       }
     },
     [onSearchChange]
-  );
-
-  const isAllItemsSelected = useMemo(
-    () => selectedOrganisations.length === total && total > 0,
-    [selectedOrganisations, total]
   );
 
   const handleClickArchive = useCallback(
@@ -98,7 +98,7 @@ export const OrganisationsContent = ({
             severity: 'success',
           });
           setSelectedOrganisations([]);
-          setSelectAll(false);
+          setRowSelection({});
         },
         onError: () => {
           notifications.addNotification({
@@ -112,7 +112,7 @@ export const OrganisationsContent = ({
 
   const handleBulkEditSuccess = useCallback(() => {
     setSelectedOrganisations([]);
-    setSelectAll(false);
+    setRowSelection({});
   }, []);
 
   const formatPrimaryContacts = (contacts: string[]) => contacts.join(', ');
@@ -190,8 +190,6 @@ export const OrganisationsContent = ({
     [columnHelper, handleClickArchive, navigate]
   );
 
-  const hasSelection = selectedOrganisations.length > 0;
-
   return (
     <>
       {searchable && (
@@ -214,7 +212,9 @@ export const OrganisationsContent = ({
         columns={columns}
         isLoading={isPending}
         isFetchingNextPage={isFetchingNextPage}
-        isSelectAll={selectAll}
+        getRowId={(row) => row.id}
+        rowSelectionState={rowSelection}
+        onRowSelectionStateChange={setRowSelection}
         onChangeSelectedRows={setSelectedOrganisations}
         onScrollEnd={inViewRef}
         scrollResetKey={view}
@@ -239,16 +239,11 @@ export const OrganisationsContent = ({
               variant: 'light',
               color: 'warning',
               startIcon: <Inventory2Outlined />,
-              disabled: !hasSelection,
+              disabled: selectedOrganisations.length === 0,
               loading: bulkArchiveMutation.isPending,
             },
           }}
           itemsSelected={selectedOrganisations.length}
-          selectAllAction={{
-            text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${total} items`,
-            buttonProps: { variant: 'text', color: 'primary', disabled: total === 0 },
-            onClick: () => setSelectAll(!selectAll),
-          }}
         />
       )}
 

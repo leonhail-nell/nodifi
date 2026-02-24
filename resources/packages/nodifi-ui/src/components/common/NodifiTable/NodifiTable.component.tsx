@@ -21,10 +21,11 @@ import {
   getGroupedRowModel,
   OnChangeFn,
   Row,
+  RowSelectionState,
   SortingState,
   useReactTable,
 } from '@tanstack/react-table';
-import { ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useWindowSize } from '../../../hooks';
 import { calculateTableSizing } from './helpers/calculateTableSizing';
 import { ACTION_COLUMN_ID } from './helpers/createActionDisplayColumn';
@@ -188,7 +189,9 @@ type NodifiTableProps<TData> = {
   columns: ColumnDef<TData, any>[];
   showFooter?: boolean;
   fillHeight?: boolean;
-  isSelectAll?: boolean;
+  getRowId?: (row: TData) => string;
+  rowSelectionState?: RowSelectionState;
+  onRowSelectionStateChange?: OnChangeFn<RowSelectionState>;
   rowConfig?: {
     onClickRow?: (row: TData) => void;
   };
@@ -217,7 +220,9 @@ export const NodifiTable = <TData,>({
   rowConfig,
   groupingConfig,
   onChangeSelectedRows,
-  isSelectAll = false,
+  getRowId: getRowIdProp,
+  rowSelectionState,
+  onRowSelectionStateChange,
   isFetchingNextPage = false,
   isLoading = false,
   isError = false,
@@ -229,8 +234,10 @@ export const NodifiTable = <TData,>({
 }: NodifiTableProps<TData>) => {
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const isInitialScrollReset = useRef(true);
-  const [rowSelection, setRowSelection] = useState({});
   const windowDimensions = useWindowSize();
+
+  const rowSelection = useMemo(() => rowSelectionState ?? {}, [rowSelectionState]);
+  const setRowSelection = onRowSelectionStateChange ?? (() => {});
 
   const table = useReactTable<TData>({
     data,
@@ -239,6 +246,7 @@ export const NodifiTable = <TData,>({
       size: 0,
       enableSorting: false,
     },
+    ...(getRowIdProp && { getRowId: (row) => getRowIdProp(row) }),
     state: {
       rowSelection,
       ...(groupingConfig && {
@@ -299,10 +307,6 @@ export const NodifiTable = <TData,>({
       onChangeSelectedRows?.(table.getSelectedRowModel().flatRows.map((row) => row.original));
     }
   }, [table, rowSelection, onChangeSelectedRows]);
-
-  useEffect(() => {
-    table.toggleAllRowsSelected(isSelectAll);
-  }, [isSelectAll, table]);
 
   useLayoutEffect(() => {
     if (tableContainerRef.current) {

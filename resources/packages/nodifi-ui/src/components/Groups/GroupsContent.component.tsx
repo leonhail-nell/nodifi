@@ -1,7 +1,13 @@
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { type ColumnDef, type OnChangeFn, type SortingState, createColumnHelper } from '@tanstack/react-table';
+import {
+  type ColumnDef,
+  type OnChangeFn,
+  type RowSelectionState,
+  type SortingState,
+  createColumnHelper,
+} from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
@@ -44,7 +50,7 @@ export const GroupsContent = ({
   onSortingChange,
 }: GroupsContentProps) => {
   const navigate = useNavigate();
-  const [selectAll, setSelectAll] = useState(false);
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [selectedGroups, setSelectedGroups] = useState<App.Crm.Collections.Data.Responses.CollectionRowData[]>([]);
   const [selectedGroup, setSelectedGroup] = useState<App.Crm.Collections.Data.Responses.CollectionRowData>();
   const columnHelper = createColumnHelper<App.Crm.Collections.Data.Responses.CollectionRowData>();
@@ -164,7 +170,8 @@ export const GroupsContent = ({
         columns={columns}
         isLoading={isPending}
         isFetchingNextPage={isFetchingNextPage}
-        isSelectAll={selectAll}
+        rowSelectionState={rowSelection}
+        onRowSelectionStateChange={setRowSelection}
         onChangeSelectedRows={setSelectedGroups}
         onScrollEnd={inViewRef}
         rowConfig={{
@@ -194,7 +201,17 @@ export const GroupsContent = ({
           selectAllAction={{
             text: `${isAllItemsSelected ? 'Unselect' : 'Select'} all ${total} items`,
             buttonProps: { variant: 'text', color: 'primary', disabled: total === 0 },
-            onClick: () => setSelectAll(!selectAll),
+            onClick: () => {
+              if (isAllItemsSelected) {
+                setRowSelection({});
+              } else {
+                const allSelected: RowSelectionState = {};
+                data.forEach((_, index) => {
+                  allSelected[index] = true;
+                });
+                setRowSelection(allSelected);
+              }
+            },
           }}
         />
       )}

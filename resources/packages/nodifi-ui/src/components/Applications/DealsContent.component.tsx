@@ -2,7 +2,13 @@ import EditOutlined from '@mui/icons-material/EditOutlined';
 import { Stack, Tooltip, Typography } from '@mui/material';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { TypeOfCrmEnumsListViewOption } from '@nodifi/types';
-import { type ColumnDef, type OnChangeFn, type SortingState, createColumnHelper } from '@tanstack/react-table';
+import {
+  type ColumnDef,
+  type OnChangeFn,
+  type RowSelectionState,
+  type SortingState,
+  createColumnHelper,
+} from '@tanstack/react-table';
 import { format } from 'date-fns/format';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
@@ -40,7 +46,6 @@ interface DealsContentProps {
 
 export const DealsContent = ({
   data,
-  total,
   isPending,
   isFetchingNextPage,
   hasNextPage,
@@ -56,7 +61,7 @@ export const DealsContent = ({
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
 
-  const [selectAll, setSelectAll] = useState(false);
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [selectedApplications, setSelectedApplications] = useState<App.Data.Applications.ApplicationRowData[]>([]);
   const [selectedApplication, setSelectedApplication] = useState<App.Data.Applications.ApplicationRowData | null>(null);
   const [openChangeApplicationOwnerDialog] = useModal(Modal.ChangeApplicationOwnerDialog);
@@ -104,7 +109,7 @@ export const DealsContent = ({
 
   const handleBulkEditSuccess = useCallback(() => {
     setSelectedApplications([]);
-    setSelectAll(false);
+    setRowSelection({});
   }, []);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -233,7 +238,9 @@ export const DealsContent = ({
           columns={columns}
           isLoading={isPending}
           isFetchingNextPage={isFetchingNextPage}
-          isSelectAll={selectAll}
+          getRowId={(row) => row.guid}
+          rowSelectionState={rowSelection}
+          onRowSelectionStateChange={setRowSelection}
           onChangeSelectedRows={setSelectedApplications}
           onScrollEnd={inViewRef}
           scrollResetKey={view}
@@ -258,15 +265,9 @@ export const DealsContent = ({
                 variant: 'light',
                 color: 'primary',
                 startIcon: <EditOutlined />,
-                disabled: selectedApplications.length === 0,
               },
             }}
             itemsSelected={selectedApplications.length}
-            selectAllAction={{
-              text: `${total === selectedApplications.length ? 'Unselect' : 'Select'} all ${total} items`,
-              buttonProps: { variant: 'text', color: 'primary', disabled: total === 0 },
-              onClick: () => setSelectAll(!selectAll),
-            }}
           />
         )}
 

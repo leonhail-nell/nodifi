@@ -36,6 +36,7 @@ export { useApplicationQuote } from './Applications/useApplicationQuote';
 export { useApplicationQuotes } from './Applications/useApplicationQuotes';
 export { useApplicationsInfinite } from './Applications/useApplicationsInfinite';
 export { useBulkAssignApplications } from './Applications/useBulkAssignApplications';
+export { useBulkUpdateApplicationStatus } from './Applications/useBulkUpdateApplicationStatus';
 export { useCalculatedLoanFields } from './Applications/useCalculatedLoanFields';
 export { useChangeApplicationOwner } from './Applications/useChangeApplicationOwner';
 export { useChangeApplicationStatus } from './Applications/useChangeApplicationStatus';

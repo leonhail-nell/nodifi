@@ -7,8 +7,7 @@ interface BulkAssignRequest {
 }
 
 interface BulkAssignResponse {
-  assigned: number;
-  total: number;
+  affected: number;
 }
 
 export const useBulkAssignApplications = () => {

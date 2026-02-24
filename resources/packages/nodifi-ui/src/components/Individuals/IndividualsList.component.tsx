@@ -3,7 +3,13 @@ import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
-import { type ColumnDef, type OnChangeFn, type SortingState, createColumnHelper } from '@tanstack/react-table';
+import {
+  type ColumnDef,
+  type OnChangeFn,
+  type RowSelectionState,
+  type SortingState,
+  createColumnHelper,
+} from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
@@ -40,7 +46,6 @@ interface IndividualsListProps {
 
 export const IndividualsList = ({
   individuals = [],
-  total = 0,
   isPending,
   isFetchingNextPage = false,
   hasNextPage = false,
@@ -58,7 +63,7 @@ export const IndividualsList = ({
 }: IndividualsListProps) => {
   const navigate = useNavigate();
   const notifications = useNotifications();
-  const [selectAll, setSelectAll] = useState(false);
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [selectedIndividuals, setSelectedIndividuals] = useState<
     App.Crm.Individuals.Data.Responses.IndividualRowData[]
   >([]);
@@ -98,7 +103,7 @@ export const IndividualsList = ({
             severity: 'success',
           });
           setSelectedIndividuals([]);
-          setSelectAll(false);
+          setRowSelection({});
         },
         onError: () => {
           notifications.addNotification({
@@ -116,7 +121,7 @@ export const IndividualsList = ({
 
   const handleBulkEditSuccess = useCallback(() => {
     setSelectedIndividuals([]);
-    setSelectAll(false);
+    setRowSelection({});
     onBulkEditSuccess?.();
   }, [onBulkEditSuccess]);
 
@@ -235,8 +240,10 @@ export const IndividualsList = ({
         }}
         data={individuals}
         columns={columns}
+        getRowId={(row) => row.id}
+        rowSelectionState={rowSelection}
+        onRowSelectionStateChange={setRowSelection}
         onChangeSelectedRows={setSelectedIndividuals}
-        isSelectAll={selectAll}
         isLoading={isPending}
         isFetchingNextPage={isFetchingNextPage}
         onScrollEnd={fetchNextPage ? inViewRef : undefined}
@@ -253,40 +260,34 @@ export const IndividualsList = ({
       />
 
       {showTableActions && selectedIndividuals.length > 0 && (
-        <>
-          <TableActions
-            primaryAction={{
-              text: 'Edit',
-              onClick: handleBulkEdit,
-              buttonProps: {
-                variant: 'light',
-                color: 'primary',
-                disabled: !hasSelection,
-                startIcon: <EditOutlinedIcon />,
-              },
-            }}
-            secondaryAction={{
-              text: 'Archive',
-              onClick: handleBulkArchive,
-              buttonProps: {
-                variant: 'light',
-                color: 'warning',
-                startIcon: <Inventory2Outlined />,
-                disabled: !hasSelection,
-                loading: bulkArchiveMutation.isPending,
-              },
-            }}
-            itemsSelected={selectedIndividuals.length}
-            selectAllAction={{
-              text: `${total === selectedIndividuals.length ? 'Unselect' : 'Select'} all ${total} items`,
-              buttonProps: { variant: 'text', color: 'primary', disabled: total === 0 },
-              onClick: () => setSelectAll(!selectAll),
-            }}
-          />
-          <ArchiveIndividualDialog individual={selectedIndividual} />
-          <BulkEditIndividualsDialog individuals={selectedIndividuals} onSuccess={handleBulkEditSuccess} />
-        </>
+        <TableActions
+          primaryAction={{
+            text: 'Edit',
+            onClick: handleBulkEdit,
+            buttonProps: {
+              variant: 'light',
+              color: 'primary',
+              disabled: !hasSelection,
+              startIcon: <EditOutlinedIcon />,
+            },
+          }}
+          secondaryAction={{
+            text: 'Archive',
+            onClick: handleBulkArchive,
+            buttonProps: {
+              variant: 'light',
+              color: 'warning',
+              startIcon: <Inventory2Outlined />,
+              disabled: !hasSelection,
+              loading: bulkArchiveMutation.isPending,
+            },
+          }}
+          itemsSelected={selectedIndividuals.length}
+        />
       )}
+
+      <ArchiveIndividualDialog individual={selectedIndividual} />
+      <BulkEditIndividualsDialog individuals={selectedIndividuals} onSuccess={handleBulkEditSuccess} />
     </>
   );
 };
