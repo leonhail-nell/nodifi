@@ -31,7 +31,7 @@ enum Crm: string
             self::MyCRM => 'MyCRM',
             self::NodifiCRM => 'NodifiCRM',
             self::PSP => 'PSP',
-            self::NewCRM => 'NewCRM',
+            self::NewCRM => 'Nodifi',
         };
     }
 }

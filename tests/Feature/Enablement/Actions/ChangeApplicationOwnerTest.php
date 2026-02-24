@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Crm\Notifications\ApplicationAssigned;
 use App\Enablement\Actions\ChangeApplicationOwner;
 use App\Models\Application\Application;
 use App\User;
@@ -60,5 +61,28 @@ describe(ChangeApplicationOwner::class, function () {
         );
 
         expect($updatedApplication->owner_user_id)->toBe($newOwner->id);
+    });
+
+    it('notifies the new owner', function () {
+        Notification::fake();
+
+        $originalOwner = $this->resolveActor('admin');
+
+        $application = Application::factory()
+            ->owned($originalOwner)
+            ->create();
+
+        $newOwner = User::factory()
+            ->newcrm()
+            ->for($originalOwner->defaultGroup, 'defaultGroup')
+            ->hasAttached($originalOwner->defaultGroup)
+            ->create();
+
+        $this->action->__invoke(
+            application: $application,
+            owner: $newOwner
+        );
+
+        Notification::assertSentTo($newOwner, ApplicationAssigned::class);
     });
 });

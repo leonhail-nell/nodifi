@@ -189,6 +189,10 @@ img {
 
 /* Tables */
 
+.table {
+    --table-th-border-bottom: 1px solid #edeff2
+}
+
 .table table {
     -premailer-cellpadding: 0;
     -premailer-cellspacing: 0;
@@ -198,13 +202,12 @@ img {
 }
 
 .table th {
-    border-bottom: 1px solid #edeff2;
+    border-bottom: var(--table-th-border-bottom);
     margin: 0;
     padding-bottom: 8px;
 }
 
 .table td {
-    color: #74787e;
     font-size: 15px;
     line-height: 18px;
     margin: 0;
