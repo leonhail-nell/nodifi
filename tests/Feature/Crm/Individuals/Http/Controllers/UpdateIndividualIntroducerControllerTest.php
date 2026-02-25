@@ -252,7 +252,7 @@ it('validates email is required', function () {
         ->assertJsonValidationErrors(['email']);
 });
 
-it('validates phone is required', function () {
+it('allows phone to be nullable', function () {
     $brokerGroup = Group::factory()
         ->newcrm()
         ->create();
@@ -272,6 +272,10 @@ it('validates phone is required', function () {
     ]);
     $user->individuals()->attach($individual);
 
+    $user->userSetting->update([
+        'introducer_phone' => '0400000000',
+    ]);
+
     actingAs($broker)
         ->patchJson(
             uri: route('api.v2.individuals.introducers.update', [
@@ -284,8 +288,10 @@ it('validates phone is required', function () {
                 'email' => 'test@example.com',
             ],
         )
-        ->assertUnprocessable()
-        ->assertJsonValidationErrors(['phone']);
+        ->assertNoContent();
+
+    expect($user->userSetting->fresh())
+        ->introducer_phone->toBeNull();
 });
 
 it('validates phone is a valid australian phone number', function () {

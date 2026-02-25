@@ -71,7 +71,7 @@ const EditIntroducerDetails = () => {
     handleSubmit,
     register,
     control,
-    formState: { errors },
+    formState: { errors, isValid },
   } = methods;
 
   const { mutate: updateIntroducer, isPending: isUpdating } = useUpdateIndividualIntroducer();
@@ -102,26 +102,79 @@ const EditIntroducerDetails = () => {
     [introducerData?.portalAccountStatus]
   );
 
-  const handleCreateAccount = useCallback(() => {
-    if (individual && introducer)
-      createAccount(
-        { individual, introducer },
+  const handleSave = useCallback(() => {
+    if (!individual || !introducer) {
+      addNotification({
+        description: 'Missing individual or introducer id.',
+        severity: 'error',
+      });
+      return;
+    }
+    handleSubmit((data) => {
+      updateIntroducer(
+        {
+          individual,
+          introducer,
+          data,
+        },
         {
           onSuccess: () => {
             addNotification({
-              description: 'Successfully created introducer account.',
+              description: 'Successfully updated introducer details.',
               severity: 'success',
             });
           },
-          onError: (error) => {
+          onError: () => {
             addNotification({
-              description: getServerError(error),
+              description: 'Failed to update introducer details.',
               severity: 'error',
             });
           },
         }
       );
-  }, [createAccount, individual, introducer, addNotification]);
+    })();
+  }, [individual, introducer, handleSubmit, updateIntroducer, addNotification]);
+
+  const handleCreateAccount = useCallback(() => {
+    if (!individual || !introducer) return;
+
+    handleSubmit((data) => {
+      updateIntroducer(
+        { individual, introducer, data },
+        {
+          onSuccess: () => {
+            addNotification({
+              description: 'Successfully updated introducer details.',
+              severity: 'success',
+            });
+            createAccount(
+              { individual, introducer },
+              {
+                onSuccess: () => {
+                  addNotification({
+                    description: 'Successfully created introducer account.',
+                    severity: 'success',
+                  });
+                },
+                onError: (error) => {
+                  addNotification({
+                    description: getServerError(error),
+                    severity: 'error',
+                  });
+                },
+              }
+            );
+          },
+          onError: () => {
+            addNotification({
+              description: 'Failed to update introducer details.',
+              severity: 'error',
+            });
+          },
+        }
+      );
+    })();
+  }, [individual, introducer, handleSubmit, updateIntroducer, createAccount, addNotification]);
 
   const handleDisableAccount = useCallback(() => {
     if (individual && introducer)
@@ -186,42 +239,6 @@ const EditIntroducerDetails = () => {
       );
   }, [enableAccount, individual, introducer, addNotification]);
 
-  const handleSave = useCallback(() => {
-    if (!individual || !introducer) {
-      addNotification({
-        description: 'Missing individual or introducer id.',
-        severity: 'error',
-      });
-      return;
-    }
-    handleSubmit(
-      (data) => {
-        updateIntroducer(
-          {
-            individual,
-            introducer,
-            data,
-          },
-          {
-            onSuccess: () => {
-              addNotification({
-                description: 'Successfully updated introducer details.',
-                severity: 'success',
-              });
-            },
-            onError: () => {
-              addNotification({
-                description: 'Failed to update introducer details.',
-                severity: 'error',
-              });
-            },
-          }
-        );
-      },
-      (errors) => console.error('Form errors: ', errors)
-    )();
-  }, [individual, introducer, handleSubmit, updateIntroducer, addNotification]);
-
   if (isGetLoading || !isSuccess) {
     return <PageLoader isLoading />;
   }
@@ -267,9 +284,7 @@ const EditIntroducerDetails = () => {
                   label="Email"
                   error={!!errors.email}
                   errorMessage={errors.email?.message}
-                  renderField={(error) => (
-                    <TextField {...register('email')} fullWidth error={error} placeholder="Email" />
-                  )}
+                  renderField={(error) => <TextField {...register('email')} fullWidth error={error} />}
                 />
               </LayoutGridItem>
               <LayoutGridItem breakPoints={{ xs: 12, sm: 6 }}>
@@ -292,7 +307,7 @@ const EditIntroducerDetails = () => {
               <Typography variant={'h6'}>Portal Account</Typography>
               {showCreateAccountButton ? (
                 <Stack direction={'row'} spacing={3} justifyContent={'space-between'} alignItems={'center'}>
-                  <Typography variant={'body2'} sx={{ flexGrow: 1 }}>
+                  <Typography sx={{ flexGrow: 1 }}>
                     Portal accounts will be setup using the current email address for the introducer.
                   </Typography>
                   <Button
@@ -301,6 +316,7 @@ const EditIntroducerDetails = () => {
                     color={'primary'}
                     onClick={handleCreateAccount}
                     loading={isCreatingAccount}
+                    disabled={!isValid}
                     sx={{ whiteSpace: 'nowrap' }}
                   >
                     Create Account

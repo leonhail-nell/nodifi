@@ -26,7 +26,7 @@ final readonly class UpdateIndividualIntroducerController
             'introducer' => $request->boolean('introducer'),
             'introducer_support' => $request->boolean('introducerSupport'),
             'introducer_email' => $request->input('email'),
-            'introducer_phone' => new AustralianPhoneNumber($request->input('phone'))->value(),
+            'introducer_phone' => $request->filled('phone') ? new AustralianPhoneNumber($request->input('phone'))->value() : null,
         ]);
 
         return response()->noContent();

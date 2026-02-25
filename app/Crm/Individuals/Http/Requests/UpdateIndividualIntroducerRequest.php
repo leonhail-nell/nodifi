@@ -27,7 +27,7 @@ final class UpdateIndividualIntroducerRequest extends FormRequest
                 'max:255',
             ],
             'phone' => [
-                'required',
+                'nullable',
                 'string',
                 new AustralianPhone(),
             ],

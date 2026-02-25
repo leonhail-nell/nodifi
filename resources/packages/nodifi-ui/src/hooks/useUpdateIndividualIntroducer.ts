@@ -10,7 +10,7 @@ type UseUpdateIndividualIntroducerRequest = {
     introducer: boolean;
     introducerSupport: boolean;
     email: string;
-    phone: string;
+    phone?: string | null;
   };
 };
 
