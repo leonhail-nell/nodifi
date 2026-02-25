@@ -44,7 +44,7 @@ class SavePersonFromIndividual
                 );
 
             $occupancy = tap($existing ?: $person->occupancies()->create())->update([
-                'occupancy_status' => Values\OccupancySituation::current()->value,
+                'occupancy_situation' => Values\OccupancySituation::current()->value,
             ]);
 
             $occupancy->address()->associate(Address::forceCreate([
