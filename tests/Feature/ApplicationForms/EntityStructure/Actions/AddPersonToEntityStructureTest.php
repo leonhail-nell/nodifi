@@ -98,11 +98,13 @@ it('attaches person to a specific parent part', function () {
         ->last_name->toBe('Person');
 });
 
-it('uses an existing person when applicableEntityType is Person', function () {
+it('uses an existing person and preserves its details when applicableEntityType is Person', function () {
     $this->application->people()->save(
         $person = Person::factory()->create([
             'first_name' => 'Existing',
             'last_name' => 'Person',
+            'mobile_phone' => '0411111111',
+            'email' => 'existing@example.com',
         ])
     );
 
@@ -111,8 +113,8 @@ it('uses an existing person when applicableEntityType is Person', function () {
         authenticatedUser: $this->actor,
         firstName: 'Updated',
         lastName: 'Name',
-        mobile: null,
-        email: null,
+        mobile: '0400000000',
+        email: 'updated@example.com',
         partKind: Kinds\Part::specialPurposeVehicle(),
         applicableEntityType: ApplicableEntityType::Person,
         entityId: (string) $person->id,
@@ -121,7 +123,10 @@ it('uses an existing person when applicableEntityType is Person', function () {
 
     expect($part->child)
         ->id->toBe($person->id)
-        ->first_name->toBe('Updated');
+        ->first_name->toBe('Existing')
+        ->last_name->toBe('Person')
+        ->mobile_phone->toBe('0411111111')
+        ->email->toBe('existing@example.com');
 });
 
 it('does not set purpose metadata when purpose is null', function () {
@@ -241,10 +246,6 @@ it('associates an existing individual when applicableEntityType is Individual on
     $part = $this->addPersonToEntityStructure->__invoke(
         application: $this->application,
         authenticatedUser: $this->actor,
-        firstName: 'FromIndividual',
-        lastName: 'Person',
-        mobile: null,
-        email: null,
         partKind: Kinds\Part::guarantor(),
         applicableEntityType: ApplicableEntityType::Individual,
         entityId: (string) $individual->id,
@@ -277,14 +278,9 @@ it('does not create an individual when applicableEntityType is Person on CRM gro
     $part = $this->addPersonToEntityStructure->__invoke(
         application: $this->application,
         authenticatedUser: $this->actor,
-        firstName: 'Existing',
-        lastName: 'Person',
-        mobile: null,
-        email: null,
         partKind: Kinds\Part::specialPurposeVehicle(),
         applicableEntityType: ApplicableEntityType::Person,
         entityId: (string) $person->id,
-        purpose: 'Test',
     );
 
     expect($part->child)
@@ -400,14 +396,9 @@ it('does not create a new individual when person already has one associated on C
     $part = $this->addPersonToEntityStructure->__invoke(
         application: $this->application,
         authenticatedUser: $this->actor,
-        firstName: 'Already',
-        lastName: 'Linked',
-        mobile: null,
-        email: null,
         partKind: Kinds\Part::specialPurposeVehicle(),
         applicableEntityType: ApplicableEntityType::Person,
         entityId: (string) $person->id,
-        purpose: 'Test',
     );
 
     expect($part->child)

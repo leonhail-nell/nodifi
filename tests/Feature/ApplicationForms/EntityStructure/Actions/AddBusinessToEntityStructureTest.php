@@ -1,0 +1,474 @@
+<?php
+
+declare(strict_types=1);
+
+use App\ApplicationForms\EntityStructure\Actions\AddBusinessToEntityStructure;
+use App\Calculators\Enums\CalculatorType;
+use App\Crm\Organisations\Exceptions\UnacknowledgedDuplicateOrganisationException;
+use App\Enums\ApplicableEntityType;
+use App\Enums\Platform;
+use App\Models\Application\Application;
+use App\Models\Application\Business;
+use App\Models\Application\Group;
+use App\Models\Crm\Organisation;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\User;
+use Laravel\Passport\Passport;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class)
+    ->group('ApplicationForms');
+
+beforeEach(function () {
+    $this->actor = $this->resolveActor('user');
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+    $this->addBusinessToEntityStructure = app(AddBusinessToEntityStructure::class);
+});
+
+it('creates a new business and attaches to loan as SPV', function () {
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        entityName: 'Test Company Pty Ltd',
+        abn: '12345678901',
+        acn: '123456789',
+        entityType: Kinds\Business::company(),
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        purpose: 'Testing',
+    );
+
+    expect($part)
+        ->kind_type->toBe(Kinds\Part::specialPurposeVehicle())
+        ->metadata->purpose->toBe('Testing')
+        ->and($part->child)
+        ->business_legal_name->toBe('Test Company Pty Ltd')
+        ->abn_number->toBe('12345678901')
+        ->acn_number->toBe('123456789');
+});
+
+it('creates a new business and attaches to loan as guarantor', function () {
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        entityName: 'Guarantor Corp',
+        abn: null,
+        acn: null,
+        entityType: Kinds\Business::company(),
+        partKind: Kinds\Part::guarantor(),
+        purpose: 'Guarantor',
+    );
+
+    expect($part)
+        ->kind_type->toBe(Kinds\Part::guarantor())
+        ->metadata->purpose->toBe('Guarantor')
+        ->and($part->child)
+        ->business_legal_name->toBe('Guarantor Corp');
+});
+
+it('attaches business to a specific parent part', function () {
+    $parentPart = AddApplicationPart::make($this->application)
+        ->add($parentBusiness = Business::factory()->trust()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        entityName: 'Subsidiary Pty Ltd',
+        abn: null,
+        acn: null,
+        entityType: Kinds\Business::company(),
+        partKind: Kinds\Part::director(),
+        parent: $parentPart,
+    );
+
+    expect($part)
+        ->kind_type->toBe(Kinds\Part::director())
+        ->and($parentBusiness->childParts)
+        ->toHaveCount(1)
+        ->and($parentBusiness->childParts->first()->child)
+        ->business_legal_name->toBe('Subsidiary Pty Ltd');
+});
+
+it('uses an existing business and preserves its details when applicableEntityType is Business', function () {
+    $this->application->businesses()->save(
+        $business = Business::factory()->create([
+            'business_legal_name' => 'Existing Business',
+            'abn_number' => '99988877766',
+            'acn_number' => '999888777',
+        ])
+    );
+
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        entityName: 'Updated Name',
+        abn: null,
+        acn: null,
+        entityType: Kinds\Business::company(),
+        applicableEntityType: ApplicableEntityType::Business,
+        entityId: (string) $business->id,
+    );
+
+    expect($part->child)
+        ->id->toBe($business->id)
+        ->business_legal_name->toBe('Existing Business')
+        ->abn_number->toBe('99988877766')
+        ->acn_number->toBe('999888777');
+});
+
+it('does not set purpose metadata when purpose is null', function () {
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        entityName: 'No Purpose Ltd',
+        abn: null,
+        acn: null,
+        entityType: Kinds\Business::company(),
+        partKind: Kinds\Part::director(),
+    );
+
+    expect($part->metadata->purpose)->toBe('');
+});
+
+it('creates a financial scorecard for all businesses', function () {
+    $application = Application::factory()->withLoan()->commercialLending()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $application,
+        authenticatedUser: $this->actor,
+        entityName: 'Scorecard Business',
+        abn: '12345678901',
+        acn: null,
+        entityType: Kinds\Business::company(),
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        purpose: 'Test',
+    );
+
+    $business = $part->child;
+
+    expect($business->calculators)
+        ->toHaveCount(1)
+        ->and($business->calculators->first())
+        ->type->toBe(CalculatorType::FinancialScorecard);
+});
+
+it('creates a financial scorecard for guarantors too', function () {
+    $application = Application::factory()->withLoan()->commercialLending()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $application,
+        authenticatedUser: $this->actor,
+        entityName: 'Guarantor Business',
+        abn: null,
+        acn: null,
+        entityType: Kinds\Business::company(),
+        partKind: Kinds\Part::guarantor(),
+        purpose: 'Guarantor',
+    );
+
+    expect($part->child->calculators)
+        ->toHaveCount(1)
+        ->and($part->child->calculators->first())
+        ->type->toBe(CalculatorType::FinancialScorecard);
+});
+
+it('creates a business and linked organisation on CRM groups', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create();
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        entityName: 'New CRM Business',
+        abn: '99988877766',
+        acn: '999888777',
+        entityType: Kinds\Business::company(),
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        purpose: 'Test',
+    );
+
+    $business = $part->child;
+    $organisation = Organisation::find($business->organisation_id);
+
+    expect($business)
+        ->business_legal_name->toBe('New CRM Business')
+        ->organisation_id->not->toBeNull()
+        ->and($organisation)
+        ->legal_name->toBe('New CRM Business')
+        ->abn->toBe('99988877766')
+        ->acn->toBe('999888777')
+        ->owning_user_id->toBe($this->actor->id)
+        ->owning_broker_group_id->toBe($this->actor->default_group_id);
+});
+
+it('associates an existing organisation when applicableEntityType is Organisation on CRM groups', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create();
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($this->actor->defaultGroup)
+        ->create([
+            'legal_name' => 'Existing Org',
+        ]);
+
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        partKind: Kinds\Part::guarantor(),
+        applicableEntityType: ApplicableEntityType::Organisation,
+        entityId: (string) $organisation->id,
+        purpose: 'Guarantor',
+    );
+
+    expect($part->child)
+        ->organisation_id->toBe($organisation->id);
+});
+
+it('does not create an organisation when business already has one associated on CRM groups', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create();
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($this->actor->defaultGroup)
+        ->create([
+            'legal_name' => 'Existing Org',
+        ]);
+
+    $this->application->businesses()->save(
+        $business = Business::factory()->create([
+            'organisation_id' => $organisation->id,
+        ])
+    );
+
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        applicableEntityType: ApplicableEntityType::Business,
+        entityId: (string) $business->id,
+    );
+
+    expect($part->child)
+        ->id->toBe($business->id)
+        ->organisation_id->toBe($organisation->id)
+        ->and(Organisation::where('owning_broker_group_id', $this->actor->default_group_id)->count())->toBe(1);
+});
+
+it('does not create an organisation when applicableEntityType is Business on CRM groups', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create();
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    $this->application->businesses()->save(
+        $business = Business::factory()->create()
+    );
+
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        applicableEntityType: ApplicableEntityType::Business,
+        entityId: (string) $business->id,
+    );
+
+    expect($part->child)
+        ->id->toBe($business->id)
+        ->organisation_id->toBeNull();
+});
+
+it('throws validation error for duplicate organisations on CRM groups', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create();
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($this->actor->defaultGroup)
+        ->create([
+            'legal_name' => 'Duplicate Corp',
+        ]);
+
+    $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        entityName: 'Duplicate Corp',
+        abn: null,
+        acn: null,
+        entityType: Kinds\Business::company(),
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        purpose: 'Test',
+    );
+})->throws(UnacknowledgedDuplicateOrganisationException::class);
+
+it('allows duplicate when duplicateChecked is true on CRM groups', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create();
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($this->actor->defaultGroup)
+        ->create([
+            'legal_name' => 'Duplicate Corp',
+        ]);
+
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        entityName: 'Duplicate Corp',
+        abn: null,
+        acn: null,
+        entityType: Kinds\Business::company(),
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        duplicateChecked: true,
+        purpose: 'Test',
+    );
+
+    expect($part->child)
+        ->business_legal_name->toBe('Duplicate Corp')
+        ->organisation_id->not->toBeNull()
+        ->and(Organisation::where('owning_broker_group_id', $this->actor->default_group_id)->count())->toBe(2);
+});
+
+it('does not create an organisation for customer portal users on CRM groups', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create([
+            'platform' => Platform::CustomerPortal,
+        ]);
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        entityName: 'Portal Business',
+        abn: '12345678901',
+        acn: null,
+        entityType: Kinds\Business::company(),
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        purpose: 'Test',
+    );
+
+    expect($part->child)
+        ->business_legal_name->toBe('Portal Business')
+        ->organisation_id->toBeNull();
+});
+
+it('does not check for duplicates for customer portal users on CRM groups', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create([
+            'platform' => Platform::CustomerPortal,
+        ]);
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($this->actor->defaultGroup)
+        ->create([
+            'legal_name' => 'Duplicate Corp',
+        ]);
+
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        entityName: 'Duplicate Corp',
+        abn: null,
+        acn: null,
+        entityType: Kinds\Business::company(),
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        purpose: 'Test',
+    );
+
+    expect($part->child)
+        ->business_legal_name->toBe('Duplicate Corp')
+        ->organisation_id->toBeNull();
+});

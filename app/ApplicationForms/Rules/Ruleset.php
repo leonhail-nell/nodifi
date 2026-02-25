@@ -16,6 +16,7 @@ use App\Models\Application\Calculator;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
@@ -138,12 +139,12 @@ class Ruleset
 
         return [
             'firstName' => [
-                'required',
+                'required_without:entityId',
                 'string',
                 'max:255',
             ],
             'lastName' => [
-                'required',
+                'required_without:entityId',
                 'string',
                 'max:255',
             ],
@@ -157,7 +158,10 @@ class Ruleset
             ],
             'applicableEntityType' => [
                 'nullable',
-                Rule::enum(ApplicableEntityType::class),
+                Rule::in(
+                    ApplicableEntityType::Individual->value,
+                    ApplicableEntityType::Person->value
+                ),
                 Rule::when(
                     $authenticatedUser->isCustomerPortalUser()
                         || ! $brokerGroup->can_access_new_crm,
@@ -182,6 +186,70 @@ class Ruleset
                     $applicableEntityType === ApplicableEntityType::Individual->value,
                     [
                         Rule::exists(Individual::class, 'id')
+                            ->where('owning_broker_group_id', $brokerGroup->id),
+                    ],
+                ),
+            ],
+            'duplicateChecked' => [
+                'boolean',
+            ],
+        ];
+    }
+
+    public static function entityStructureBusiness(Application $application, User $authenticatedUser, ?string $organisationType): array
+    {
+        $brokerGroup = $authenticatedUser->defaultGroupOrFail();
+
+        return [
+            'entityName' => [
+                'required_without:entityId',
+                'string',
+                'max:255',
+            ],
+            'abn' => [
+                'nullable',
+                'string',
+                'size:11',
+            ],
+            'acn' => [
+                'nullable',
+                'string',
+                'size:9',
+            ],
+            'entityType' => [
+                'required_without:entityId',
+                new AcceptedEnum(Kinds\Business::class),
+            ],
+            'organisationType' => [
+                'nullable',
+                Rule::in(
+                    ApplicableEntityType::Organisation->value,
+                    ApplicableEntityType::Business->value
+                ),
+                Rule::when(
+                    $authenticatedUser->isCustomerPortalUser()
+                        || ! $brokerGroup->can_access_new_crm,
+                    [
+                        Rule::notIn([
+                            ApplicableEntityType::Organisation->value,
+                        ]),
+                    ],
+                ),
+            ],
+            'entityId' => [
+                'nullable',
+                'required_with:organisationType',
+                Rule::when(
+                    $organisationType === ApplicableEntityType::Business->value,
+                    [
+                        Rule::exists(Business::class, 'id')
+                            ->where('application_id', $application->id),
+                    ],
+                ),
+                Rule::when(
+                    $organisationType === ApplicableEntityType::Organisation->value,
+                    [
+                        Rule::exists(Organisation::class, 'id')
                             ->where('owning_broker_group_id', $brokerGroup->id),
                     ],
                 ),

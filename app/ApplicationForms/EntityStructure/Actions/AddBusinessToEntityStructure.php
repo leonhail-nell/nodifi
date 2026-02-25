@@ -1,0 +1,109 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ApplicationForms\EntityStructure\Actions;
+
+use App\ApplicationForms\Actions\SaveBusinessForApplication;
+use App\ApplicationForms\Data\Models\UpdateBusinessData;
+use App\Calculators\FinancialScorecards\Actions\CreateEntityScorecard;
+use App\Crm\Actions\SaveBusinessFromOrganisation;
+use App\Crm\Actions\SaveOrganisationFromBusiness;
+use App\Crm\Organisations\Actions\CheckForDuplicates;
+use App\Crm\Organisations\Exceptions\UnacknowledgedDuplicateOrganisationException;
+use App\Enums\ApplicableEntityType;
+use App\Models\Application\Application;
+use App\Models\Application\Business;
+use App\Models\Application\Part;
+use App\Models\Crm\Organisation;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\User;
+
+final readonly class AddBusinessToEntityStructure
+{
+    public function __construct(
+        private SaveBusinessForApplication $saveBusinessForApplication,
+        private CheckForDuplicates $checkForDuplicates,
+        private SaveOrganisationFromBusiness $saveOrganisationFromBusiness,
+        private SaveBusinessFromOrganisation $saveOrUpdateBusinessFromOrganisation,
+        private CreateEntityScorecard $createEntityScorecard,
+    ) {}
+
+    public function __invoke(
+        Application $application,
+        User $authenticatedUser,
+        Kinds\Part $partKind,
+        ?string $entityName = null,
+        ?string $abn = null,
+        ?string $acn = null,
+        ?Kinds\Business $entityType = null,
+        ?ApplicableEntityType $applicableEntityType = null,
+        ?string $entityId = null,
+        bool $duplicateChecked = false,
+        ?string $purpose = null,
+        ?Part $parent = null,
+    ): Part {
+        $brokerGroup = $authenticatedUser->defaultGroupOrFail();
+
+        throw_if(
+            $authenticatedUser->isNodifiUser()
+                && $brokerGroup->can_access_new_crm
+                && is_null($entityId)
+                && $duplicateChecked === false
+                && $this->checkForDuplicates->__invoke(
+                    ownedByBrokerGroup: $brokerGroup,
+                    abn: $abn,
+                    acn: $acn,
+                    legalName: $entityName,
+                )->isNotEmpty(),
+            UnacknowledgedDuplicateOrganisationException::class
+        );
+
+        $business = $this->saveBusinessForApplication->__invoke(
+            application: $application,
+            businessData: is_null($entityId)
+                ? UpdateBusinessData::defaultOptional([
+                    'kind_id' => $entityType?->value,
+                    'business_legal_name' => $entityName,
+                    'abn_number' => $abn,
+                    'acn_number' => $acn,
+                ])
+                : UpdateBusinessData::defaultOptional(),
+            business: $applicableEntityType === ApplicableEntityType::Business && filled($entityId)
+                ? Business::findOrFail($entityId)
+                : null,
+        );
+
+        if (is_null($business->organisation_id) && $authenticatedUser->isNodifiUser() && $brokerGroup->can_access_new_crm && $applicableEntityType !== ApplicableEntityType::Business) {
+            if ($applicableEntityType === ApplicableEntityType::Organisation && filled($entityId)) {
+                $this->saveOrUpdateBusinessFromOrganisation->__invoke(
+                    organisation: Organisation::findOrFail($entityId),
+                    application: $application,
+                    business: $business,
+                );
+            } else {
+                $this->saveOrganisationFromBusiness->__invoke(
+                    business: $business,
+                    owner: $authenticatedUser,
+                    ownerGroup: $brokerGroup,
+                    duplicateChecked: $duplicateChecked,
+                );
+            }
+        }
+
+        $part = is_null($parent?->child)
+            ? AddApplicationPart::make($application)->add($business)->toLoan()->as($partKind)->save()
+            : AddApplicationPart::make($application)->add($business)->to($parent->child)->as($partKind)->save();
+
+        if (filled($purpose)) {
+            $part->update([
+                'metadata->purpose' => $purpose,
+            ]);
+        }
+
+        $this->createEntityScorecard->__invoke($business->refresh());
+
+        return $part;
+    }
+}

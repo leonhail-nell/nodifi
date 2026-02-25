@@ -33,7 +33,7 @@ it('authorises the endpoint', function () {
         ->save();
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $this->application,
         ]),
         data: [
@@ -47,7 +47,7 @@ it('authorises the endpoint', function () {
 
 it('adds an individual as a new SPV entity', function () {
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $this->application->guid,
         ]),
         data: [
@@ -80,12 +80,10 @@ it('adds an existing person as an SPV entity', function () {
     $this->application->people()->save($person = Person::factory()->create());
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $this->application->guid,
         ]),
         data: [
-            'firstName' => $person->first_name,
-            'lastName' => $person->last_name,
             'applicableEntityType' => 'person',
             'entityId' => (string) $person->id,
             'purpose' => 'Test',
@@ -101,7 +99,7 @@ it('adds an existing person as an SPV entity', function () {
 
 it('sets empty purpose when purpose is null', function () {
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $this->application->guid,
         ]),
         data: [
@@ -124,7 +122,7 @@ it('creates a financial scorecard for the individual', function () {
     ]);
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $application->guid,
         ]),
         data: [
@@ -148,11 +146,10 @@ it('creates a financial scorecard for the individual', function () {
 
 it('fails with validation errors', function () {
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $this->application->guid,
         ]),
         data: [
-            'firstName' => '',
             'email' => 'not-an-email',
             'purpose' => str_repeat('a', 256),
         ],
@@ -178,7 +175,7 @@ it('creates a person and linked individual on CRM groups', function () {
     ]);
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $this->application->guid,
         ]),
         data: [
@@ -229,12 +226,10 @@ it('associates an existing individual on CRM groups', function () {
         ]);
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $this->application->guid,
         ]),
         data: [
-            'firstName' => 'Existing',
-            'lastName' => 'Individual',
             'applicableEntityType' => 'individual',
             'entityId' => (string) $individual->id,
             'purpose' => 'Guarantor',
@@ -270,7 +265,7 @@ it('returns validation error for duplicate individuals on CRM groups', function 
         ]);
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $this->application->guid,
         ]),
         data: [
@@ -307,7 +302,7 @@ it('allows duplicate when duplicateChecked is true on CRM groups', function () {
         ]);
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $this->application->guid,
         ]),
         data: [
@@ -343,12 +338,10 @@ it('does not create an individual when using an existing person on CRM groups', 
     $this->application->people()->save($person = Person::factory()->create());
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $this->application->guid,
         ]),
         data: [
-            'firstName' => $person->first_name,
-            'lastName' => $person->last_name,
             'applicableEntityType' => 'person',
             'entityId' => (string) $person->id,
             'purpose' => 'Test',
@@ -364,7 +357,7 @@ it('does not create an individual when using an existing person on CRM groups', 
 
 it('does not require partKindId when no part route parameter exists', function () {
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $this->application->guid,
         ]),
         data: [
@@ -384,12 +377,10 @@ it('rejects a person from a different application', function () {
     $otherApplication->people()->save($person = Person::factory()->create());
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $this->application->guid,
         ]),
         data: [
-            'firstName' => $person->first_name,
-            'lastName' => $person->last_name,
             'applicableEntityType' => 'person',
             'entityId' => (string) $person->id,
             'purpose' => 'Test',
@@ -422,12 +413,10 @@ it('rejects individual contact type for customer portal users', function () {
         ->create();
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $this->application->guid,
         ]),
         data: [
-            'firstName' => $individual->first_name,
-            'lastName' => $individual->last_name,
             'applicableEntityType' => 'individual',
             'entityId' => (string) $individual->id,
             'purpose' => 'Test',
@@ -456,7 +445,7 @@ it('does not create an individual for customer portal users on CRM groups', func
     ]);
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
             'application' => $this->application->guid,
         ]),
         data: [

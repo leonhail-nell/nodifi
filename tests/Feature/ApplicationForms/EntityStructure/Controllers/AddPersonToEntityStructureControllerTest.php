@@ -42,7 +42,7 @@ it('authorises the endpoint', function () {
         ->save();
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person.store', [
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-person', [
             'application' => $notYourApplication->guid,
             'part' => $applicantPart->id,
         ]),
@@ -64,7 +64,7 @@ it('adds a new person to a parent part', function () {
         ->save();
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person.store', [
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-person', [
             'application' => $this->application->guid,
             'part' => $applicantPart->id,
         ]),
@@ -94,17 +94,16 @@ it('adds an existing person to a parent part', function () {
         ->save();
 
     $this->application->people()->save($person = Person::factory()->create([
+        'first_name' => 'Ford',
         'last_name' => 'Prefect',
     ]));
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person.store', [
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-person', [
             'application' => $this->application->guid,
             'part' => $applicantPart->id,
         ]),
         data: [
-            'firstName' => 'Happy',
-            'lastName' => 'Prefect',
             'applicableEntityType' => 'person',
             'entityId' => (string) $person->id,
             'partKindId' => Kinds\Part::director(),
@@ -118,7 +117,7 @@ it('adds an existing person to a parent part', function () {
         ->kind_type->toBe(Kinds\Part::director())
         ->and($applicant->childParts[0]->child)
         ->id->toBe($person->id)
-        ->first_name->toBe('Happy')
+        ->first_name->toBe('Ford')
         ->last_name->toBe('Prefect');
 });
 
@@ -130,7 +129,7 @@ it('fails with validation errors for missing required fields', function () {
         ->save();
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person.store', [
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-person', [
             'application' => $this->application->guid,
             'part' => $applicantPart->id,
         ]),
@@ -163,7 +162,7 @@ it('creates a person and linked individual on CRM groups', function () {
         ->save();
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person.store', [
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-person', [
             'application' => $this->application->guid,
             'part' => $applicantPart->id,
         ]),
@@ -223,13 +222,11 @@ it('associates an existing individual on CRM groups', function () {
         ]);
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person.store', [
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-person', [
             'application' => $this->application->guid,
             'part' => $applicantPart->id,
         ]),
         data: [
-            'firstName' => 'Existing',
-            'lastName' => 'Individual',
             'applicableEntityType' => 'individual',
             'entityId' => (string) $individual->id,
             'partKindId' => Kinds\Part::director(),
@@ -271,7 +268,7 @@ it('returns validation error for duplicate individuals on CRM groups', function 
         ]);
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person.store', [
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-person', [
             'application' => $this->application->guid,
             'part' => $applicantPart->id,
         ]),
@@ -312,13 +309,11 @@ it('does not create an individual when using an existing person on CRM groups', 
     ]));
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person.store', [
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-person', [
             'application' => $this->application->guid,
             'part' => $applicantPart->id,
         ]),
         data: [
-            'firstName' => 'Existing',
-            'lastName' => 'Prefect',
             'applicableEntityType' => 'person',
             'entityId' => (string) $person->id,
             'partKindId' => Kinds\Part::director(),
@@ -340,7 +335,7 @@ it('requires partKindId when part route parameter exists', function () {
         ->save();
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person.store', [
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-person', [
             'application' => $this->application->guid,
             'part' => $applicantPart->id,
         ]),
@@ -368,13 +363,11 @@ it('rejects a person from a different application', function () {
     $otherApplication->people()->save($person = Person::factory()->create());
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person.store', [
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-person', [
             'application' => $this->application->guid,
             'part' => $applicantPart->id,
         ]),
         data: [
-            'firstName' => $person->first_name,
-            'lastName' => $person->last_name,
             'applicableEntityType' => 'person',
             'entityId' => (string) $person->id,
             'partKindId' => Kinds\Part::director(),

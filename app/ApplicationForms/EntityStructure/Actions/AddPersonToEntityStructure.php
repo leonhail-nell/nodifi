@@ -33,11 +33,11 @@ final readonly class AddPersonToEntityStructure
     public function __invoke(
         Application $application,
         User $authenticatedUser,
-        string $firstName,
-        string $lastName,
-        ?string $mobile,
-        ?string $email,
         Kinds\Part $partKind,
+        ?string $firstName = null,
+        ?string $lastName = null,
+        ?string $mobile = null,
+        ?string $email = null,
         ?ApplicableEntityType $applicableEntityType = null,
         ?string $entityId = null,
         bool $duplicateChecked = false,
@@ -50,12 +50,12 @@ final readonly class AddPersonToEntityStructure
 
         throw_if(
             $brokerGroup?->can_access_new_crm
-                && is_null($applicableEntityType)
+                && is_null($entityId)
                 && $duplicateChecked === false
                 && $this->checkForDuplicates->__invoke(
                     ownedByBrokerGroup: $brokerGroup,
-                    firstName: $firstName,
-                    lastName: $lastName,
+                    firstName: $firstName ?: '',
+                    lastName: $lastName ?: '',
                     phone: $mobile,
                     email: $email,
                 )->isNotEmpty(),
@@ -64,13 +64,15 @@ final readonly class AddPersonToEntityStructure
 
         $person = $this->savePersonForApplication->__invoke(
             application: $application,
-            personData: UpdatePersonData::defaultOptional([
-                'first_name' => $firstName,
-                'last_name' => $lastName,
-                'mobile_phone' => $mobile,
-                'email' => $email,
-                'is_sole_trader' => false,
-            ]),
+            personData: is_null($entityId)
+                ? UpdatePersonData::defaultOptional([
+                    'first_name' => $firstName,
+                    'last_name' => $lastName,
+                    'mobile_phone' => $mobile,
+                    'email' => $email,
+                    'is_sole_trader' => false,
+                ])
+                : UpdatePersonData::defaultOptional(),
             person: $applicableEntityType === ApplicableEntityType::Person && filled($entityId)
                 ? Person::findOrFail($entityId)
                 : null,

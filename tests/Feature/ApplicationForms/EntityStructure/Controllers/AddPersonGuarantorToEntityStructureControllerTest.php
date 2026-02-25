@@ -31,7 +31,7 @@ it('authorises the endpoint', function () {
         ->save();
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor', [
             'application' => $this->application,
         ]),
         data: [
@@ -45,7 +45,7 @@ it('authorises the endpoint', function () {
 
 it('adds an individual as a new guarantor', function () {
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor', [
             'application' => $this->application->guid,
         ]),
         data: [
@@ -78,12 +78,10 @@ it('adds an existing person as a guarantor', function () {
     $this->application->people()->save($person = Person::factory()->create());
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor', [
             'application' => $this->application->guid,
         ]),
         data: [
-            'firstName' => $person->first_name,
-            'lastName' => $person->last_name,
             'applicableEntityType' => 'person',
             'entityId' => (string) $person->id,
             'purpose' => 'Guarantor',
@@ -101,7 +99,7 @@ it('adds an existing person as a guarantor', function () {
 
 it('sets empty purpose when purpose is null', function () {
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor', [
             'application' => $this->application->guid,
         ]),
         data: [
@@ -134,7 +132,7 @@ it('creates a person and linked individual as a guarantor on CRM groups', functi
     ]);
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor', [
             'application' => $this->application->guid,
         ]),
         data: [
@@ -185,12 +183,10 @@ it('associates an existing individual as a guarantor on CRM groups', function ()
         ]);
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor', [
             'application' => $this->application->guid,
         ]),
         data: [
-            'firstName' => 'Existing',
-            'lastName' => 'Individual',
             'applicableEntityType' => 'individual',
             'entityId' => (string) $individual->id,
             'purpose' => 'Guarantor',
@@ -226,7 +222,7 @@ it('returns validation error for duplicate individuals on CRM groups', function 
         ]);
 
     postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor.store', [
+        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor', [
             'application' => $this->application->guid,
         ]),
         data: [

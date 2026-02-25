@@ -180,8 +180,13 @@ it('doesnt allow adding a person when application is for business purposes', fun
     expect($this->application->people)->toHaveCount(1);
 });
 
-it('adds an existing person', function () {
-    $person = Person::factory()->create();
+it('adds an existing person and preserves its details', function () {
+    $person = Person::factory()->create([
+        'first_name' => 'Existing',
+        'last_name' => 'Contact',
+        'mobile_phone' => '0411111111',
+        'email' => 'existing@example.com',
+    ]);
 
     postJson(
         uri: route('api.v2.applications.forms.people.store', [
@@ -198,7 +203,13 @@ it('adds an existing person', function () {
     )
         ->assertCreated();
 
-    expect($this->application->people)->toHaveCount(1);
+    expect($this->application->people)
+        ->toHaveCount(1)
+        ->first()->id->toBe($person->id)
+        ->first()->first_name->toBe('Existing')
+        ->first()->last_name->toBe('Contact')
+        ->first()->mobile_phone->toBe('0411111111')
+        ->first()->email->toBe('existing@example.com');
 });
 
 it('respects the select existing flag in the payload', function () {
@@ -677,8 +688,13 @@ describe('NewCRM specific functionality', function () {
             ->individual_id->not->toBeNull();
     });
 
-    it('requires a valid existing contact ID or individual id when not in payload and does not make a new individual contact', function () {
-        $person = Person::factory()->create();
+    it('preserves existing person details and does not make a new individual contact when selecting existing contact', function () {
+        $person = Person::factory()->create([
+            'first_name' => 'Original',
+            'last_name' => 'Person',
+            'mobile_phone' => '0400000000',
+            'email' => 'original@example.com',
+        ]);
 
         postJson(
             uri: route('api.v2.applications.forms.people.store', [
@@ -704,6 +720,10 @@ describe('NewCRM specific functionality', function () {
             ->toHaveCount(1)
             ->and($this->application->people->first())
             ->id->toBe($person->id)
+            ->first_name->toBe('Original')
+            ->last_name->toBe('Person')
+            ->mobile_phone->toBe('0400000000')
+            ->email->toBe('original@example.com')
             ->individual_id->toBeNull();
     });
 

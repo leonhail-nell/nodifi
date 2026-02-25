@@ -63,10 +63,14 @@ final readonly class CreatePersonController
             ])
         );
 
+        $usingExistingPerson = $request->boolean('selectExisting') && $request->filled('existingContact');
+
         $person = $savePerson->__invoke(
             application: $application,
-            personData: UpdatePersonData::fromCreatePersonRequest($request),
-            person: $request->boolean('selectExisting') && $request->filled('existingContact')
+            personData: $usingExistingPerson
+                ? UpdatePersonData::defaultOptional()
+                : UpdatePersonData::fromCreatePersonRequest($request),
+            person: $usingExistingPerson
                 ? Person::whereKey($request->input('existingContact'))->firstOrFail()
                 : null,
         );

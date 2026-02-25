@@ -553,9 +553,13 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 });
 
                 Route::prefix('entity-structure')->name('entity-structure.')->group(function () {
-                    Route::post('add-person-spv', EntityStructure\AddPersonSpvToEntityStructureController::class)->name('add-person-spv.store');
-                    Route::post('add-person-guarantor', EntityStructure\AddPersonGuarantorToEntityStructureController::class)->name('add-person-guarantor.store');
-                    Route::post('{part:id}/add-person', EntityStructure\AddPersonToEntityStructureController::class)->name('add-person.store');
+                    Route::post('add-person-spv', EntityStructure\AddPersonSpvToEntityStructureController::class)->name('add-person-spv');
+                    Route::post('add-person-guarantor', EntityStructure\AddPersonGuarantorToEntityStructureController::class)->name('add-person-guarantor');
+                    Route::post('add-business-spv', EntityStructure\AddBusinessSpvToEntityStructureController::class)->name('add-business-spv');
+                    Route::post('add-business-guarantor', EntityStructure\AddBusinessGuarantorController::class)->name('add-business-guarantor');
+
+                    Route::post('{part:id}/add-person', EntityStructure\AddPersonToEntityStructureController::class)->name('nodes.add-person');
+                    Route::post('{part:id}/add-business', EntityStructure\AddBusinessToEntityStructureController::class)->name('nodes.add-business');
                 });
             });
 
