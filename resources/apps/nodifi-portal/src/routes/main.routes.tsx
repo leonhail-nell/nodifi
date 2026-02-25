@@ -51,10 +51,10 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
       ...bankStatementsRoutes({ queryClient }),
       {
         loader: async () => await crmLoader({ queryClient }),
-        handle: ({ isCRM }: CrmLoaderData) => ({
-          showActionBar: !isCRM,
+        handle: ({ isCRM, isImpersonating }: CrmLoaderData) => ({
+          showActionBar: isImpersonating || !isCRM,
           showApplicationBar: false,
-          showNavigation: !isCRM,
+          showNavigation: isImpersonating || !isCRM,
         }),
         element: (
           <ProtectedRoute

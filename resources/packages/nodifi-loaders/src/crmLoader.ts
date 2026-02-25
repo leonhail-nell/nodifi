@@ -8,6 +8,7 @@ export interface CrmLoaderData {
   isNodifiCRM: boolean;
   isCRM: boolean;
   isNewCRM: boolean;
+  isImpersonating: boolean;
 }
 
 interface CrmLoaderProps {
@@ -19,6 +20,7 @@ const DEFAULT_CRM_DATA: CrmLoaderData = {
   isNodifiCRM: false,
   isCRM: false,
   isNewCRM: false,
+  isImpersonating: false,
 };
 
 export const crmLoader = async ({ queryClient }: CrmLoaderProps): Promise<CrmLoaderData> => {
@@ -31,10 +33,14 @@ export const crmLoader = async ({ queryClient }: CrmLoaderProps): Promise<CrmLoa
   const userData = await queryClient.fetchQuery<{
     user: App.Data.UserData;
     tenant: App.Data.TenantData;
+    impersonation: { active: boolean; impersonatorName: string } | null;
   }>({
     queryKey: queryKeys.users.current,
     queryFn: () => clientApi.get('users/current-user'),
   });
 
-  return crmDataFromUser(userData?.user);
+  return {
+    ...crmDataFromUser(userData?.user),
+    isImpersonating: userData?.impersonation?.active ?? false,
+  };
 };
