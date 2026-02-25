@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Auth\NodifiUserProvider;
+use App\Cors\NodifiCorsService;
 use App\Crm\Policies\CollectionPolicy;
 use App\Crm\Policies\IndividualPolicy;
 use App\Crm\Policies\OrganisationPolicy;
@@ -19,6 +20,7 @@ use Auth;
 use Carbon\CarbonImmutable;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Exception;
+use Fruitcake\Cors\CorsService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Contracts\Foundation\Application;
@@ -59,6 +61,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton('nodifi.data', fn () => new NodifiData());
 
         $this->app->singleton(Specification::class, fn () => new Specification());
+
+        $this->overrideCorsService();
 
         if (! $this->app->environment('production', 'staging', 'review')) {
             $this->app->register(ParallelTestingProvider::class);
@@ -185,5 +189,18 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Organisation::class, OrganisationPolicy::class);
         Gate::policy(Collection::class, CollectionPolicy::class);
         Gate::policy(RelatedContact::class, RelatedContactPolicy::class);
+    }
+
+    private function overrideCorsService(): void
+    {
+        $this->app->bind(CorsService::class, function ($app) {
+            $config = $app['config']->get('cors', []);
+
+            if (config('features.cors_via_platform_domains.enabled')) {
+                return new NodifiCorsService($config);
+            }
+
+            return new CorsService($config);
+        });
     }
 }

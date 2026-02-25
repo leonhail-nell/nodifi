@@ -28,4 +28,8 @@ return [
     'new_submit_via_api' => [
         'enabled' => env('FEATURE_NEW_SUBMIT_VIA_API_ENABLED'),
     ],
+
+    'cors_via_platform_domains' => [
+        'enabled' => env('FEATURE_CORS_VIA_PLATFORM_DOMAINS', false),
+    ],
 ];
