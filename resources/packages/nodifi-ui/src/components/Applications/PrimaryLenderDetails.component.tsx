@@ -75,7 +75,7 @@ export const PrimaryLenderDetails = () => {
     <Stack spacing={2}>
       <Typography variant={'h5'}>Primary Lender</Typography>
 
-      <LayoutGrid spacing={2} breakPoints={{ xs: 6, sm: 4, md: 3, lg: 2 }}>
+      <LayoutGrid variant={'container'} spacing={2} breakPoints={{ xs: 6, sm: 4, md: 3, lg: 2 }}>
         {loanDetails?.lenderDetailsData?.lender && (
           <Stack direction={'row'} justifyContent={'flex-start'} alignItems={'center'} height={'100%'}>
             <Logo
@@ -115,7 +115,7 @@ export const PrimaryLenderDetails = () => {
 
       <Divider />
 
-      <LayoutGrid spacing={2} breakPoints={{ xs: 6, sm: 4, md: 3, lg: 2 }}>
+      <LayoutGrid variant={'container'} spacing={2} breakPoints={{ xs: 6, sm: 4, md: 3, lg: 2 }}>
         <KeyValue keyText={'Loan Reference'} valueText={loanDetails?.lenderDetailsData.loanReference} />
         <KeyValue
           keyText={'Finance for Business Purposes'}

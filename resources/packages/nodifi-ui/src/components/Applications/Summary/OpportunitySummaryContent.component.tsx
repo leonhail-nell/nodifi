@@ -159,7 +159,7 @@ export const OpportunitySummaryContent = ({ application, summary }: OpportunityS
       {summary.status === NodifiEnumValuesApplicationStatus.ClosedLost && (
         <PageAlert severity="error" variant="standard" label={closedLostReason} />
       )}
-      <LayoutGrid container breakPoints={{ xs: 6, md: 4 }} columnSpacing={2} rowSpacing={2}>
+      <LayoutGrid container variant={'container'} breakPoints={{ xs: 6, md: 4 }} columnSpacing={2} rowSpacing={2}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
           <IconButton color={'grey'}>
             <PlaceOutlined />
@@ -238,7 +238,13 @@ export const OpportunitySummaryContent = ({ application, summary }: OpportunityS
       </LayoutGrid>
 
       <Typography variant={'h4'}>Loan Details Summary</Typography>
-      <LayoutGrid container breakPoints={{ xs: 6, sm: 4, md: 4, lg: 3, xl: 2 }} rowSpacing={2} columnSpacing={2}>
+      <LayoutGrid
+        container
+        variant={'container'}
+        breakPoints={{ xs: 6, sm: 4, md: 4, lg: 3, xl: 2 }}
+        rowSpacing={2}
+        columnSpacing={2}
+      >
         {summary.lender && (
           <LenderLogo slug={summary.lender?.slug} name={summary.lender?.name} maxWidth={200} maxHeight={25} />
         )}
@@ -339,7 +345,7 @@ export const OpportunitySummaryContent = ({ application, summary }: OpportunityS
 
       <Stack spacing={2}>
         <Typography variant={'h4'}>Key Dates</Typography>
-        <LayoutGrid container breakPoints={{ xs: 6, md: 4 }} columnSpacing={2} rowSpacing={2}>
+        <LayoutGrid container variant={'container'} breakPoints={{ xs: 6, md: 4 }} columnSpacing={2} rowSpacing={2}>
           <KeyValue keyText={'Created Date'} valueText={formatDate(summary.createdDate)} />
           <KeyValue keyText={'Submitted Date'} valueText={formatDate(summary.submittedDate)} />
           <KeyValue keyText={'Closed Date'} valueText={formatDate(summary.closedDate)} />

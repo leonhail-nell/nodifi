@@ -121,7 +121,7 @@ export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryCo
       {summary.status === NodifiEnumValuesApplicationStatus.ClosedLost && (
         <PageAlert severity="error" variant="standard" label={closedLostReason} />
       )}
-      <LayoutGrid container variant={'container'} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+      <LayoutGrid container variant={'container'} breakPoints={{ xs: 6, sm: 4 }}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
           <IconButton color={'grey'}>
             <AddShoppingCartOutlined />
@@ -147,7 +147,13 @@ export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryCo
           <Typography variant={'body2'} color={'textSecondary'}>
             Other Lead Information
           </Typography>
-          <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 6, lg: 6, xl: 4 }} columnSpacing={2} rowSpacing={2}>
+          <LayoutGrid
+            container
+            variant={'container'}
+            breakPoints={{ xs: 6, sm: 6, md: 6, lg: 6, xl: 4 }}
+            columnSpacing={2}
+            rowSpacing={2}
+          >
             <KeyValue keyText={'Original Lead Source'} valueText={summary?.originalLeadSource} />
             <KeyValue keyText={'Best Time to Contact'} valueText={summary?.bestTimeToContact} />
             <Stack>
@@ -188,7 +194,13 @@ export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryCo
           <Typography variant={'body2'} color={'textSecondary'}>
             Key Dates
           </Typography>
-          <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 6, lg: 6, xl: 4 }} columnSpacing={2} rowSpacing={2}>
+          <LayoutGrid
+            container
+            variant={'container'}
+            breakPoints={{ xs: 6, sm: 6, md: 6, lg: 6, xl: 4 }}
+            columnSpacing={2}
+            rowSpacing={2}
+          >
             <KeyValue keyText={'Created Date'} valueText={summary?.createdDate} />
             <KeyValue keyText={'Closed Date'} valueText={summary?.closedDate} />
             <KeyValue keyText={'Last Updated Date'} valueText={summary?.lastUpdatedDate} />

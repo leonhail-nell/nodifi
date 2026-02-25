@@ -120,7 +120,7 @@ export const SummaryContent = ({ summary, application }: SummaryContentProps) =>
           label={`Balloon amount of ${summary.balloon?.amount.currency} due in ${summary.balloonDueInDays} days`}
         />
       )}
-      <LayoutGrid container breakPoints={{ xs: 6, md: 4 }} columnSpacing={2} rowSpacing={2}>
+      <LayoutGrid container variant={'container'} breakPoints={{ xs: 6, md: 4 }} columnSpacing={2} rowSpacing={2}>
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
           <IconButton color={'grey'}>
             <PlaceOutlined />
@@ -151,7 +151,13 @@ export const SummaryContent = ({ summary, application }: SummaryContentProps) =>
       </LayoutGrid>
 
       <Typography variant={'h4'}>Loan Details Summary</Typography>
-      <LayoutGrid container breakPoints={{ xs: 6, sm: 4, md: 4, lg: 3, xl: 2 }} columnSpacing={2} rowSpacing={2}>
+      <LayoutGrid
+        container
+        variant={'container'}
+        breakPoints={{ xs: 6, sm: 4, md: 4, lg: 3, xl: 2 }}
+        columnSpacing={2}
+        rowSpacing={2}
+      >
         {summary?.lender && (
           <LenderLogo slug={summary.lender.slug} name={summary.lender.name} maxWidth={200} maxHeight={25} />
         )}
@@ -193,7 +199,7 @@ export const SummaryContent = ({ summary, application }: SummaryContentProps) =>
 
       <Stack spacing={2}>
         <Typography variant={'h4'}>Key Dates</Typography>
-        <LayoutGrid container breakPoints={{ xs: 6, md: 3 }} columnSpacing={2} rowSpacing={2}>
+        <LayoutGrid container variant={'container'} breakPoints={{ xs: 6, md: 3 }} columnSpacing={2} rowSpacing={2}>
           <KeyValue keyText={'Created Date'} valueText={formatDate(summary?.createdDate)} />
           <KeyValue keyText={'Submitted Date'} valueText={formatDate(summary?.submittedDate)} />
           <KeyValue keyText={'Approved Date'} valueText={formatDate(summary?.approvalDate)} />

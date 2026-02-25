@@ -35,7 +35,7 @@ export const LoanSummaryPanel = ({ onEdit, lenderDetails, bidSent, isSecured = f
           )}
         </Stack>
 
-        <LayoutGrid container spacing={2} breakPoints={{ xs: 6, md: 2 }}>
+        <LayoutGrid container variant={'container'} spacing={2} breakPoints={{ xs: 6, md: 2 }}>
           <KeyValue keyText={'Lender'} valueText={lenderDetails?.lender?.name} />
 
           <KeyValue keyText={'Required Loan Amount'} valueText={lenderDetails?.totalAmountFinanced.currency} />
