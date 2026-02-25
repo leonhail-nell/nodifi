@@ -41,4 +41,10 @@ return [
         'https://mycrm.finance',
         'https://qa.mycrm.finance',
     ], explode(',', env('CSP_FRAME_ANCESTORS_SOURCES', ''))),
+
+    'object_src' => env('CSP_OBJECT_SOURCES', ''),
+
+    'img_src' => env('CSP_IMAGE_SOURCES', ''),
+
+    'script_src' => env('CSP_SCRIPT_SOURCES', ''),
 ];

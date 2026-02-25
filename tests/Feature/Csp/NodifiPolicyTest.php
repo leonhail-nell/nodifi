@@ -14,8 +14,10 @@ it('applies correct csp header to route', function () {
         'another-example.com',
     ]]);
 
-    $this
+    $response = $this
         ->actingAs($this->resolveActor('admin'))
-        ->get('http://nodifi-portal.test/home')
-        ->assertHeader('Content-Security-Policy', 'frame-ancestors example.test another-example.com');
+        ->get('http://nodifi-portal.test/home');
+
+    expect($response->headers->get('Content-Security-Policy'))
+        ->toContain('frame-ancestors example.test another-example.com');
 });
