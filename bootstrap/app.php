@@ -1,6 +1,7 @@
 <?php
 
 use App\Csp\NodifiPolicy;
+use App\Csp\NodifiReportOnlyPolicy;
 use App\Http\Middleware\IdentifyRequest;
 use App\Http\Middleware\ResolvePlatformContext;
 use App\Providers\AppServiceProvider;
@@ -55,6 +56,7 @@ return Application::configure(basePath: dirname(__DIR__))
                         ResolvePlatformContext::class,
                         IdentifyRequest::class,
                         AddCspHeaders::class.':'.NodifiPolicy::class,
+                        AddCspHeaders::class.':'.NodifiReportOnlyPolicy::class,
                     ])->group(__DIR__.'/../routes/platform.php');
                 }
             });

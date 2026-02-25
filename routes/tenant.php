@@ -1,6 +1,7 @@
 <?php
 
 use App\Csp\NodifiPolicy;
+use App\Csp\NodifiReportOnlyPolicy;
 use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\BrokerAcknowledgementController;
@@ -24,7 +25,11 @@ Route::get('login/{provider}/callback', [Auth\ProviderLoginController::class, 'h
 Route::get('privacy/{hashId}', PrivacyController::class)->name('privacy');
 Route::get('broker-acknowledgement/{hashId}', BrokerAcknowledgementController::class)->name('broker-acknowledgement');
 
-Route::middleware(SalesforceCanvasMiddleware::class, AddCspHeaders::class.':'.NodifiPolicy::class)->group(function () {
+Route::middleware(
+    SalesforceCanvasMiddleware::class,
+    AddCspHeaders::class.':'.NodifiPolicy::class,
+    AddCspHeaders::class.':'.NodifiReportOnlyPolicy::class,
+)->group(function () {
     Route::post('salesforce/canvas/tool', SalesforceToolController::class)->name('salesforce.canvas.tool');
     Route::post('salesforce/canvas/application', SalesforceApplicationController::class)->name('salesforce.canvas.application');
     Route::post('salesforce/canvas', SalesforceCanvasController::class)->name('salesforce.canvas');
