@@ -37,7 +37,7 @@ export const EditIndividualDetailsForm = () => {
 
   const handleAgreementTypeChange = useCallback(
     (value: TypeOfCrmEnumsIntroducerAgreementType) => {
-      setValue('introducerAgreementType', value);
+      setValue('introducerAgreementType', value, { shouldDirty: true });
 
       if (value === CrmEnumsIntroducerAgreementType.None) {
         setValue('introducerCategory', null);
