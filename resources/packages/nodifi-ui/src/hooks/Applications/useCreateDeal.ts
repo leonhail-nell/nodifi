@@ -34,6 +34,7 @@ export const useCreateDeal = () => {
             entityType: applicant.newOrganisation.entityType,
             trustType: applicant.newOrganisation.trustType ?? null,
             abn: applicant.newOrganisation.abn ?? null,
+            acn: applicant.newOrganisation.acn ?? null,
             legalName: applicant.newOrganisation.legalName ?? null,
             businessName: applicant.newOrganisation.businessName ?? null,
             duplicatesChecked: applicant.duplicatesChecked ?? false,

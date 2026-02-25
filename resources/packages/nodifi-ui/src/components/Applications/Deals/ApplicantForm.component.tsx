@@ -40,6 +40,7 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
   const newIndividualEmail = useWatch({ control, name: 'applicant.newIndividual.email' });
 
   const newOrganisationAbn = useWatch({ control, name: 'applicant.newOrganisation.abn' });
+  const newOrganisationAcn = useWatch({ control, name: 'applicant.newOrganisation.acn' });
   const newOrganisationLegalName = useWatch({ control, name: 'applicant.newOrganisation.legalName' });
   const newOrganisationBusinessName = useWatch({ control, name: 'applicant.newOrganisation.businessName' });
 
@@ -49,6 +50,7 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
   const debouncedEmail = useDebounce(newIndividualEmail, 500);
 
   const debouncedAbn = useDebounce(newOrganisationAbn, 500);
+  const debouncedAcn = useDebounce(newOrganisationAcn, 500);
   const debouncedLegalName = useDebounce(newOrganisationLegalName, 500);
   const debouncedBusinessName = useDebounce(newOrganisationBusinessName, 500);
 
@@ -58,7 +60,7 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
     return (
       !!isCreatingNew &&
       (!!((debouncedFirstName && debouncedLastName) || debouncedPhone || debouncedEmail) ||
-        !!(debouncedAbn || debouncedLegalName || debouncedBusinessName))
+        !!(debouncedAbn || debouncedAcn || debouncedLegalName || debouncedBusinessName))
     );
   }, [
     isCreatingNew,
@@ -67,6 +69,7 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
     debouncedPhone,
     debouncedEmail,
     debouncedAbn,
+    debouncedAcn,
     debouncedLegalName,
     debouncedBusinessName,
   ]);
@@ -86,6 +89,7 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
   const { data: duplicateOrganisations } = useGetDuplicateOrganisations(
     {
       abn: debouncedAbn,
+      acn: debouncedAcn,
       legalName: debouncedLegalName,
       businessName: debouncedBusinessName,
     },
@@ -231,6 +235,7 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
                             entityType: null,
                             trustType: null,
                             abn: '',
+                            acn: '',
                             legalName: '',
                             businessName: '',
                           });

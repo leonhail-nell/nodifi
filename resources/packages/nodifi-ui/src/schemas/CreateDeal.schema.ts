@@ -30,6 +30,10 @@ const newOrganisationSchema = z.object({
     .min(11, { error: t('maskedNumber.abn', { ns: 'fields' }) })
     .or(z.literal(''))
     .optional(),
+  acn: z
+    .string()
+    .min(9, { error: t('maskedNumber.acn', { ns: 'fields' }) })
+    .optional(),
   legalName: z.string().optional(),
   businessName: z.string().optional(),
 });
@@ -150,7 +154,7 @@ export const createDealSchema = z
       if (data.applicant.hasStrictDuplicates) {
         ctx.addIssue({
           code: 'custom',
-          message: 'Cannot create a new applicant with a duplicate ABN.',
+          message: 'Cannot create a new applicant with a duplicate ABN or ACN.',
         });
       } else if (data.applicant.hasDuplicates && !data.applicant.duplicatesChecked) {
         ctx.addIssue({

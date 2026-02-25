@@ -13,9 +13,9 @@ export const DefaultLayout = () => {
   return (
     <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100dvh', width: '100%' }}>
       <Alert severity="warning" sx={{ fontWeight: 'light' }}>
-        <strong>Notice:</strong> We're currently experiencing intermittent issues with our document and eSign provider.
-        Some requests may be delayed or temporarily unavailable. We appreciate your patience as we work with our
-        provider to resolve this.
+        <strong>Notice:</strong> We&apos;re currently experiencing intermittent issues with our document and eSign
+        provider. Some requests may be delayed or temporarily unavailable. We appreciate your patience as we work with
+        our provider to resolve this.
       </Alert>
 
       <Stack direction={'row'} flexGrow={1}>

@@ -11,6 +11,7 @@ import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
 import { AbnField } from '../../Forms/AbnField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { MaskedField } from '../../Forms/MaskedField.component';
 
 interface NewOrganisationFormProps {
   control: Control<CreateDealSchemaType>;
@@ -127,6 +128,26 @@ export const NewOrganisationForm = ({
               )}
             />
           </LayoutGridItem>
+          {entityType === NodifiEnumKindsBusiness.Company && (
+            <LayoutGridItem breakPoints={{ xs: 12, sm: 6 }}>
+              <FieldWrapper
+                fieldId="applicant.newOrganisation.acn"
+                label="ACN"
+                error={!!errors.applicant?.newOrganisation?.acn}
+                errorMessage={errors.applicant?.newOrganisation?.acn?.message}
+                renderField={(error, id) => (
+                  <MaskedField
+                    id={id}
+                    control={control}
+                    name="applicant.newOrganisation.acn"
+                    format="### ### ###"
+                    error={error}
+                    disabled={isSubmitting}
+                  />
+                )}
+              />
+            </LayoutGridItem>
+          )}
           <LayoutGridItem breakPoints={{ xs: 12 }}>
             <FieldWrapper
               fieldId="applicant.newOrganisation.legalName"
