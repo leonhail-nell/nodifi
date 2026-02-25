@@ -33,6 +33,7 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
   const applicantType = useWatch({ control, name: 'applicant.type' });
   const applicantId = useWatch({ control, name: 'applicant.id' });
   const applicationType = useWatch({ control, name: 'applicationType' });
+  const applicantName = useWatch({ control, name: 'applicant.name' });
 
   // Watch new contact form fields for duplicate detection
   const newIndividualFirstName = useWatch({ control, name: 'applicant.newIndividual.firstName' });
@@ -150,7 +151,7 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
                     renderField={(error) => (
                       <SelectIndividualField
                         {...field}
-                        value={{ id: value ?? '', name: '' }}
+                        value={value ? { id: value ?? '', name: applicantName ?? '' } : null}
                         displayCreateNew
                         soleTraders={isSoleTrader}
                         onChange={(individual) => {
@@ -231,7 +232,7 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
                     renderField={(error) => (
                       <SelectOrganisationField
                         {...field}
-                        value={value ?? ''}
+                        value={value ? { id: value ?? '', name: applicantName ?? '' } : null}
                         displayCreateNew
                         onChange={(value) => {
                           onChange(value?.id ?? '');

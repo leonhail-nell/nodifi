@@ -20,8 +20,10 @@ import { applications as applicationsPaths } from '@nodifi/paths/shared/applicat
 import { individuals as individualsPaths } from '@nodifi/paths/shared/individuals.paths';
 import { organisations as organisationsPaths } from '@nodifi/paths/shared/organisations.paths';
 import {
+  CrmEnumsEntityType,
   CrmEnumsIntroducerAgreementType,
   EnablementEnumsComplianceDocumentType,
+  EnumsApplicationsApplicationFormType,
   EnumsCrm,
   NodifiEnumApplicantType,
 } from '@nodifi/types';
@@ -294,7 +296,26 @@ export const ActionsContent = () => {
     }
   }, [openDirectIntegrationDrawer, applicationData?.isDirectSubmissionSupported, applicationData?.guid, navigate]);
 
-  const handleCreateNewApplication = useCallback(() => navigate(paths.applications.createDeal.href()), [navigate]);
+  const handleCreateNewApplication = useCallback(
+    () =>
+      navigate(paths.applications.createDeal.href(), {
+        state: {
+          applicationType: individual
+            ? EnumsApplicationsApplicationFormType.Individual
+            : organisation
+              ? EnumsApplicationsApplicationFormType.Business
+              : undefined,
+          applicantId: individual ?? organisation ?? undefined,
+          applicantName: individualData?.fullname ?? organisationData?.displayName ?? undefined,
+          applicantType: individual
+            ? CrmEnumsEntityType.Individual
+            : organisation
+              ? CrmEnumsEntityType.Organisation
+              : undefined,
+        },
+      }),
+    [navigate, individual, organisation, individualData?.fullname, organisationData?.displayName]
+  );
 
   const handleCreateNewReferral = useCallback(() => {
     const isAfxIntroducer =

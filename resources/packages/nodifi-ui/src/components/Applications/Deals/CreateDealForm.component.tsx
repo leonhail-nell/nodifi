@@ -40,12 +40,13 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
     mode: 'onChange',
     defaultValues: {
       assignTo: '',
-      applicationType: EnumsApplicationsApplicationFormType.Individual,
+      applicationType: state?.applicationType ?? EnumsApplicationsApplicationFormType.Individual,
       isForBusiness: false,
       productType: null,
       applicant: {
-        type: CrmEnumsEntityType.Individual,
-        id: '',
+        type: state?.applicantType ?? CrmEnumsEntityType.Individual,
+        id: state?.applicantId ?? '',
+        name: state?.applicantName ?? '',
         isCreatingNew: false,
         newIndividual: undefined,
         newOrganisation: undefined,
@@ -67,12 +68,13 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
     },
     values: {
       assignTo: currentUserData ? currentUserData.user.id : '',
-      applicationType: EnumsApplicationsApplicationFormType.Individual,
+      applicationType: state?.applicationType ?? EnumsApplicationsApplicationFormType.Individual,
       isForBusiness: false,
       productType: null,
       applicant: {
-        type: CrmEnumsEntityType.Individual,
-        id: '',
+        type: state?.applicantType ?? CrmEnumsEntityType.Individual,
+        id: state?.applicantId ?? '',
+        name: state?.applicantName ?? '',
         isCreatingNew: false,
         newIndividual: undefined,
         newOrganisation: undefined,
@@ -123,7 +125,7 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
     [applicationType, isForBusiness]
   );
 
-  // Automatically set the introducer contact if there is only one.
+  // Automatically set the introducer user if there is only one.
   useEffect(() => {
     if (introducerUsers?.length === 1) {
       setValue('lead.introducerUserId', introducerUsers[0].userId);
@@ -165,6 +167,7 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
           setValue('applicant.newIndividual', undefined);
         }
         setValue('applicant.id', '');
+        setValue('applicant.name', '');
         setValue('applicant.isCreatingNew', false);
         setValue('productType', null);
       }

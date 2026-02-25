@@ -1,6 +1,6 @@
 import { Autocomplete, AutocompleteProps } from '@mui/material';
 import { CrmEnumsListViewOption } from '@nodifi/types';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDebounce, useGetIndividuals } from '../../hooks';
 
 const CREATE_NEW_OPTION = { id: '__CREATE_NEW__', name: '+ Create New' } as const;
@@ -15,20 +15,19 @@ interface SelectIndividualFieldProps extends Omit<
   onChange?: (value: IndividualOption) => void;
   onCreateNew?: () => void;
   onClear?: () => void;
-  defaultSelectedIndividual?: IndividualOption | null;
   groupId?: string;
 }
 
 export const SelectIndividualField = ({
   displayCreateNew = false,
   soleTraders = false,
-  defaultSelectedIndividual = null,
+  value = null,
   onChange,
   onCreateNew,
   onClear,
   ...props
 }: SelectIndividualFieldProps) => {
-  const [inputValue, setInputValue] = useState(defaultSelectedIndividual?.name || '');
+  const [inputValue, setInputValue] = useState('');
   const debouncedFilter = useDebounce(inputValue, 400);
 
   const { data: individuals, isFetching } = useGetIndividuals({
@@ -45,7 +44,15 @@ export const SelectIndividualField = ({
     return displayCreateNew ? [CREATE_NEW_OPTION, ...options] : options;
   }, [individuals?.data, displayCreateNew]);
 
-  const [selectedIndividual, setSelectedIndividual] = useState<IndividualOption | null>(defaultSelectedIndividual);
+  const [selectedIndividual, setSelectedIndividual] = useState<IndividualOption | null>(value);
+
+  // Clears the form field if the value is removed outside this commponent.
+  useEffect(() => {
+    if (!value) {
+      setSelectedIndividual(null);
+      setInputValue('');
+    }
+  }, [value]);
 
   return (
     <Autocomplete

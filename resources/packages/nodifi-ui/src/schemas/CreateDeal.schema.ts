@@ -42,6 +42,7 @@ const newOrganisationSchema = z.object({
 const applicantSchema = z.object({
   type: z.enum(CrmEnumsEntityType),
   id: z.string().optional(),
+  name: z.string().optional(),
   isCreatingNew: z.boolean().optional(),
   newIndividual: newIndividualSchema.optional(),
   newOrganisation: newOrganisationSchema.optional(),

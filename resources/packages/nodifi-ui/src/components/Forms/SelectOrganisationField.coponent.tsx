@@ -8,26 +8,24 @@ type OrganisationOption = { id: string; name: string };
 
 interface SelectOrganisationFieldProps extends Omit<
   AutocompleteProps<OrganisationOption, false, boolean | undefined, false>,
-  'loading' | 'getOptionLabel' | 'onInputChange' | 'options' | 'filterOptions' | 'renderOption' | 'onChange' | 'value'
+  'loading' | 'getOptionLabel' | 'onInputChange' | 'options' | 'filterOptions' | 'renderOption' | 'onChange'
 > {
-  value?: string;
   displayCreateNew: boolean;
   onChange?: (value: OrganisationOption) => void;
   onCreateNew?: () => void;
   onClear?: () => void;
-  defaultSelectedOrganisation?: OrganisationOption | null;
   groupId?: string;
 }
 
 export const SelectOrganisationField = ({
   displayCreateNew = false,
-  defaultSelectedOrganisation = null,
+  value = null,
   onChange,
   onCreateNew,
   onClear,
   ...props
 }: SelectOrganisationFieldProps) => {
-  const [inputValue, setInputValue] = useState(defaultSelectedOrganisation?.name || '');
+  const [inputValue, setInputValue] = useState('');
   const debouncedFilter = useDebounce(inputValue, 400);
 
   const { data: organisations, isFetching } = useGetCrmOrganisations({
@@ -43,17 +41,15 @@ export const SelectOrganisationField = ({
     return displayCreateNew ? [CREATE_NEW_OPTION, ...options] : options;
   }, [organisations?.data, displayCreateNew]);
 
-  const [selectedOrganisation, setSelectedOrganisation] = useState<OrganisationOption | null>(
-    defaultSelectedOrganisation
-  );
+  const [selectedOrganisation, setSelectedOrganisation] = useState<OrganisationOption | null>(value);
 
   // Clears the form field if the value is removed outside this commponent.
   useEffect(() => {
-    if (!props.value) {
+    if (!value) {
       setSelectedOrganisation(null);
       setInputValue('');
     }
-  }, [props.value]);
+  }, [value]);
 
   return (
     <Autocomplete
