@@ -31,9 +31,11 @@ import {
 } from '@nodifi/ui';
 import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router';
 
 const Home = () => {
   const { organisation } = useValidatedParams('organisation');
+  const navigate = useNavigate();
   const { addNotification } = useNotifications();
   const { data: organisationData, isSuccess } = useGetOrganisationHome(organisation, { throwOnError: true });
   const { mutate: deleteKeyContact, isPending: isDeleteKeyContactPending } = useDeleteOrganisationKeyContact();
@@ -183,7 +185,7 @@ const Home = () => {
               contacts={organisationData.keyContacts}
               isLoading={isMakePrimaryKeyContactPending}
               onAddContact={openAddKeyCContact}
-              onViewContact={(id) => window.open(`/individuals/${id}`, '_blank')}
+              onViewContact={(id) => navigate(`/individuals/${id}`)}
               onRemoveContact={(contact) => {
                 setSelectedContact(contact);
                 openDeleteDialog();
