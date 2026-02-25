@@ -40,6 +40,10 @@ class CreateIndividualRequest extends FormRequest
                 'sometimes',
                 'bool',
             ],
+            'isSoleTrader' => [
+                'sometimes',
+                'bool',
+            ],
         ];
     }
 }

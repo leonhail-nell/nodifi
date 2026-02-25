@@ -147,3 +147,34 @@ it('is owned by the authenticated user', function () {
             ->etc()
         );
 });
+
+it('creates a non-sole trader by default', function () {
+    postJson(
+        uri: route('api.v2.individuals.store'),
+        data: [
+            'firstName' => 'John',
+            'lastName' => 'Smith',
+            'phone' => '0445786315',
+            'email' => 'individual@example.test',
+        ]
+    )->assertCreated();
+
+    expect(Individual::first())
+        ->is_sole_trader->toBeFalse();
+});
+
+it('creates a sole trader', function () {
+    postJson(
+        uri: route('api.v2.individuals.store'),
+        data: [
+            'firstName' => 'John',
+            'lastName' => 'Smith',
+            'phone' => '0445786315',
+            'email' => 'individual@example.test',
+            'isSoleTrader' => true,
+        ]
+    )->assertCreated();
+
+    expect(Individual::first())
+        ->is_sole_trader->toBeTrue();
+});

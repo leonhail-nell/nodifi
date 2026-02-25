@@ -21,6 +21,7 @@ export const useCreateDeal = () => {
           phone: applicant.newIndividual.phone ?? null,
           email: applicant.newIndividual.email ?? null,
           duplicatesChecked: applicant.duplicatesChecked ?? false,
+          isSoleTrader: applicant.newIndividual.isSoleTrader ?? false,
         });
         individualApplicantId = newIndividual.id;
       } else if (

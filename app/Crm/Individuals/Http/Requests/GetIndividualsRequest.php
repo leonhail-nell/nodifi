@@ -21,22 +21,32 @@ class GetIndividualsRequest extends FormRequest implements HasPagination, HasSor
     {
         return [
             'view' => [
+                'sometimes',
                 'nullable',
                 Rule::enum(ListViewOption::class),
             ],
             'filter' => [
+                'sometimes',
                 'nullable',
                 'string',
             ],
             'createdFrom' => [
+                'sometimes',
                 'nullable',
                 'date',
             ],
             'createdTo' => [
+                'sometimes',
                 'nullable',
                 'date',
             ],
             'showArchived' => [
+                'sometimes',
+                'nullable',
+                'boolean',
+            ],
+            'showOnlySoleTraders' => [
+                'sometimes',
                 'nullable',
                 'boolean',
             ],

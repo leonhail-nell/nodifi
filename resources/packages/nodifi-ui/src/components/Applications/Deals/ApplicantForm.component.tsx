@@ -1,5 +1,5 @@
 import { Stack, TextField, Typography } from '@mui/material';
-import { CrmEnumsEntityType } from '@nodifi/types';
+import { CrmEnumsEntityType, EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { SelectIndividualField } from '@nodifi/ui/src/components/Forms/SelectIndividualField.component';
 import { SelectOrganisationField } from '@nodifi/ui/src/components/Forms/SelectOrganisationField.coponent';
 import { formatAbnAcn, formatPhoneWithPattern } from '@nodifi/utils';
@@ -32,6 +32,7 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
   const isCreatingNew = useWatch({ control, name: 'applicant.isCreatingNew' });
   const applicantType = useWatch({ control, name: 'applicant.type' });
   const applicantId = useWatch({ control, name: 'applicant.id' });
+  const applicationType = useWatch({ control, name: 'applicationType' });
 
   // Watch new contact form fields for duplicate detection
   const newIndividualFirstName = useWatch({ control, name: 'applicant.newIndividual.firstName' });
@@ -53,6 +54,13 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
   const debouncedAcn = useDebounce(newOrganisationAcn, 500);
   const debouncedLegalName = useDebounce(newOrganisationLegalName, 500);
   const debouncedBusinessName = useDebounce(newOrganisationBusinessName, 500);
+
+  const isSoleTrader = useMemo(
+    () =>
+      applicationType === EnumsApplicationsApplicationFormType.Commercial &&
+      applicantType === CrmEnumsEntityType.Individual,
+    [applicantType, applicationType]
+  );
 
   // Only query for duplicates when creating a new contact and when we
   // have enough data.
@@ -144,6 +152,7 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
                         {...field}
                         value={{ id: value ?? '', name: '' }}
                         displayCreateNew
+                        soleTraders={isSoleTrader}
                         onChange={(individual) => {
                           onChange(individual?.id ?? '');
                           setValue('applicant.isCreatingNew', false);
@@ -160,6 +169,7 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
                             lastName: '',
                             phone: null,
                             email: null,
+                            isSoleTrader,
                           });
                         }}
                         onClear={() => {

@@ -28,6 +28,7 @@ final readonly class CreateIndividualController
                 preferredName: $request->input('preferredName'),
                 phone: $request->input('phone'),
                 email: $request->input('email'),
+                isSoleTrader: $request->boolean('isSoleTrader'),
             );
 
             CreateBoxFolderForCrmEntity::dispatch($individual);

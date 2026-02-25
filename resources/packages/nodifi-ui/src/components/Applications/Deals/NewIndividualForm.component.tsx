@@ -1,8 +1,9 @@
-import { Box, Stack, TextField } from '@mui/material';
+import { Box, FormControlLabel, Stack, TextField } from '@mui/material';
 import { LayoutGridItem } from '@nodifi/ui/src/components';
-import { Control, FieldErrors, UseFormRegister } from 'react-hook-form';
+import { Control, FieldErrors, UseFormRegister, useWatch } from 'react-hook-form';
 import { CreateDealSchemaType } from '../../../schemas/CreateDeal.schema';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { CheckboxField } from '../../Forms/CheckboxField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedPhoneField } from '../../Forms/MaskedPhoneField.component';
 
@@ -14,6 +15,8 @@ interface NewIndividualFormProps {
 }
 
 export const NewIndividualForm = ({ control, register, errors, isSubmitting }: NewIndividualFormProps) => {
+  const isSoleTrader = useWatch({ control, name: 'applicant.newIndividual.isSoleTrader' });
+
   return (
     <Box
       sx={(theme) => ({
@@ -101,6 +104,14 @@ export const NewIndividualForm = ({ control, register, errors, isSubmitting }: N
               )}
             />
           </LayoutGridItem>
+          {isSoleTrader && (
+            <LayoutGridItem breakPoints={{ xs: 12 }}>
+              <FormControlLabel
+                label={'Sole Trader'}
+                control={<CheckboxField control={control} name="applicant.newIndividual.isSoleTrader" disabled />}
+              />
+            </LayoutGridItem>
+          )}
         </LayoutGrid>
       </Stack>
     </Box>

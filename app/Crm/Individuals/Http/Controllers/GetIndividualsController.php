@@ -81,6 +81,10 @@ final readonly class GetIndividualsController
                     fn (Builder $query) => $query->notArchived()
                 )
                 ->when(
+                    $request->boolean('showOnlySoleTraders'),
+                    fn (Builder $query) => $query->where('is_sole_trader', true)
+                )
+                ->when(
                     $request->date('createdFrom'),
                     fn (Builder $query) => $query->where('created_at', '>=', $request->date('createdFrom'))
                 )

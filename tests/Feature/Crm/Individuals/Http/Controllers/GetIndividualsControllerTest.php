@@ -59,6 +59,7 @@ beforeEach(function () {
 
     $this->individual3 = Individual::factory()
         ->ownedByBrokerGroup($this->brokerGroup)
+        ->asSoleTrader()
         ->create([
             'first_name' => 'Geraldine',
             'middle_name' => 'Tracy',
@@ -549,4 +550,19 @@ it('requires order when sort is provided', function () {
         'sort' => 'name',
     ]))
         ->assertUnprocessable();
+});
+
+it('filters out non-sole-traders', function () {
+    getJson(uri: route('api.v2.individuals.index', [
+        'view' => ListViewOption::All->value,
+        'sort' => 'email',
+        'order' => 1,
+        'showOnlySoleTraders' => true,
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('data', 1)
+            ->where('data.0.email', 'geraldine.willow@individual.test')
+            ->etc()
+        );
 });

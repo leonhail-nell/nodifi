@@ -10,7 +10,8 @@ interface SelectIndividualFieldProps extends Omit<
   AutocompleteProps<IndividualOption, false, boolean | undefined, false>,
   'loading' | 'getOptionLabel' | 'onInputChange' | 'options' | 'filterOptions' | 'renderOption' | 'onChange'
 > {
-  displayCreateNew: boolean;
+  displayCreateNew?: boolean;
+  soleTraders?: boolean;
   onChange?: (value: IndividualOption) => void;
   onCreateNew?: () => void;
   onClear?: () => void;
@@ -20,6 +21,7 @@ interface SelectIndividualFieldProps extends Omit<
 
 export const SelectIndividualField = ({
   displayCreateNew = false,
+  soleTraders = false,
   defaultSelectedIndividual = null,
   onChange,
   onCreateNew,
@@ -34,6 +36,7 @@ export const SelectIndividualField = ({
     filter: debouncedFilter,
     sort: 'name',
     order: 1,
+    showOnlySoleTraders: soleTraders ? 1 : 0,
     per_page: 20,
   });
 

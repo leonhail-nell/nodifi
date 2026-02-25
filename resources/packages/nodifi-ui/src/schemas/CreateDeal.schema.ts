@@ -16,6 +16,7 @@ const newIndividualSchema = z.object({
   lastName: z.string().min(1, 'Last name is required'),
   phone: z.string().nullable().optional(),
   email: z.string().email('Invalid email address').nullable().optional(),
+  isSoleTrader: z.boolean().optional(),
 });
 
 const newOrganisationSchema = z.object({
