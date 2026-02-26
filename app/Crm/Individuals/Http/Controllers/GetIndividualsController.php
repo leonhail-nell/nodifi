@@ -116,6 +116,10 @@ final readonly class GetIndividualsController
                         );
                     }
                 )
+                ->with([
+                    'people.parentParts',
+                    'people.application',
+                ])
                 ->paginate(
                     perPage: $request->rowsPerPage(),
                     page: $request->page(),

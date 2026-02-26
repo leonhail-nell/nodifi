@@ -22,6 +22,20 @@ class IndexData extends Data
         $primary = $application->primaryApplicant();
         $secondary = $application->secondaryPerson();
 
+        $primary?->loadMissing([
+            'assets.liabilities.expenses',
+            'assets.expenses.liabilities',
+            'assets.incomes',
+            'liabilities.assets',
+        ]);
+
+        $secondary?->loadMissing([
+            'assets.liabilities.expenses',
+            'assets.expenses.liabilities',
+            'assets.incomes',
+            'liabilities.assets',
+        ]);
+
         return new self(
             primary: IndexApplicantData::fromPerson($primary),
             secondary: IndexApplicantData::fromPerson($secondary),

@@ -260,7 +260,7 @@ class Liability extends Model
 
     public function hasAsset(): bool
     {
-        return $this->assets()->exists();
+        return $this->assets->isNotEmpty();
     }
 
     public function scopeWhereNotOrphaned(Builder $query)

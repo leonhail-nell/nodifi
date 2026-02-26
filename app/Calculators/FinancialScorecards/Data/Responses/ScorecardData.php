@@ -25,11 +25,11 @@ class ScorecardData extends Data
         return match (true) {
             $calculator->isForBusiness() => self::fromBusinessAndCalculator(
                 $calculator,
-                $calculator->businesses()->firstOrFail(),
+                $calculator->businesses->firstOrFail(),
             ),
             $calculator->isForPerson() => self::fromPersonAndCalculator(
                 $calculator,
-                $calculator->people()->firstOrFail(),
+                $calculator->people->firstOrFail(),
             ),
             default => throw new \RuntimeException('Calculator is not associated with a valid entity type.'),
         };

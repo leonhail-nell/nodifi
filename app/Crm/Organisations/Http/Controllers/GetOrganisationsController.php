@@ -126,6 +126,9 @@ class GetOrganisationsController
                     },
                     fn (Builder $query) => $query->orderByRaw('COALESCE(legal_name, business_name) ASC')
                 )
+                ->with([
+                    'childParts.child',
+                ])
                 ->paginate(
                     perPage: $request->rowsPerPage(),
                     page: $request->page(),

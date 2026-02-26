@@ -83,11 +83,19 @@ it('filters by entity type', function () {
 it('filters by search term', function () {
     Individual::factory()
         ->ownedByBrokerGroup($this->brokerGroup)
-        ->create(['first_name' => 'John', 'last_name' => 'Smith']);
+        ->create([
+            'first_name' => 'John',
+            'middle_name' => null,
+            'last_name' => 'Smith',
+        ]);
 
     Individual::factory()
         ->ownedByBrokerGroup($this->brokerGroup)
-        ->create(['first_name' => 'Jane', 'last_name' => 'Doe']);
+        ->create([
+            'first_name' => 'Jane',
+            'middle_name' => null,
+            'last_name' => 'Doe',
+        ]);
 
     actingAs($this->broker)
         ->getJson(
