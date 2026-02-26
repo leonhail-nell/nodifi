@@ -240,8 +240,8 @@ it('associates existing organisation on CRM groups', function () {
         ->organisation_id->toBe($organisation->id);
 });
 
-it('returns validation error for duplicates on CRM groups', function () {
-    $group = Group::factory()->newcrm()->create();
+it('rejects duplicate ABN on the same broker group', function () {
+    $group = Group::factory()->create();
 
     $this->actor = User::factory()
         ->active()
@@ -262,10 +262,36 @@ it('returns validation error for duplicates on CRM groups', function () {
         ->save();
 
     Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create(['abn' => '12345678901']);
+
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-business', [
+            'application' => $this->application->guid,
+            'part' => $applicantPart->id,
+        ]),
+        data: [
+            'entityName' => 'Different Name',
+            'abn' => '12345678901',
+            'entityType' => Kinds\Business::company()->value,
+            'partKindId' => Kinds\Part::director()->value,
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertUnprocessable()
+        ->assertValidationFields('abn');
+});
+
+it('allows duplicate entity name without matching ABN or ACN', function () {
+    Organisation::factory()
         ->ownedByBrokerGroup($this->actor->defaultGroup)
-        ->create([
-            'legal_name' => 'Duplicate Corp',
-        ]);
+        ->create(['legal_name' => 'Duplicate Corp']);
+
+    $applicantPart = AddApplicationPart::make($this->application)
+        ->add(Business::factory()->trust()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
 
     postJson(
         uri: route('api.v2.applications.forms.entity-structure.nodes.add-business', [
@@ -279,8 +305,7 @@ it('returns validation error for duplicates on CRM groups', function () {
         ],
         headers: $this->authenticateAsActor()
     )
-        ->assertUnprocessable()
-        ->assertValidationFields('duplicateChecked');
+        ->assertCreated();
 });
 
 it('does not create organisation when using existing business on CRM groups', function () {

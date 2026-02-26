@@ -571,7 +571,7 @@ describe('NewCRM specific functionality', function () {
             ->assertValidationFields('existingContact', 'existingIndividual');
     });
 
-    it('returns validation error when duplicate individual exists', function () {
+    it('does not prevent duplicate individuals on CRM groups', function () {
         Individual::factory()
             ->ownedByBrokerGroup($this->actor->defaultGroup)
             ->create([
@@ -585,31 +585,6 @@ describe('NewCRM specific functionality', function () {
             ]),
             data: [
                 'partKind' => Part::applicant()->value,
-                'personalDetails' => [
-                    'firstName' => 'Duplicate',
-                    'lastName' => 'Person',
-                ],
-            ]
-        )
-            ->assertUnprocessable()
-            ->assertValidationFields('duplicateChecked');
-    });
-
-    it('allows creating person with duplicate when duplicateChecked is true', function () {
-        Individual::factory()
-            ->ownedByBrokerGroup($this->actor->defaultGroup)
-            ->create([
-                'first_name' => 'Duplicate',
-                'last_name' => 'Person',
-            ]);
-
-        postJson(
-            uri: route('api.v2.applications.forms.people.store', [
-                'application' => $this->application->guid,
-            ]),
-            data: [
-                'partKind' => Part::applicant()->value,
-                'duplicateChecked' => true,
                 'personalDetails' => [
                     'firstName' => 'Duplicate',
                     'lastName' => 'Person',

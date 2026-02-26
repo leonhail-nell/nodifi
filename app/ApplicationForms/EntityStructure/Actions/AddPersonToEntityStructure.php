@@ -9,8 +9,6 @@ use App\ApplicationForms\Data\Models\UpdatePersonData;
 use App\Calculators\FinancialScorecards\Actions\CreateEntityScorecard;
 use App\Crm\Actions\SaveIndividualFromPerson;
 use App\Crm\Actions\SavePersonFromIndividual;
-use App\Crm\Individuals\Actions\CheckForDuplicates;
-use App\Crm\Individuals\Exceptions\UnacknowledgedDuplicateIndividualException;
 use App\Enums\ApplicableEntityType;
 use App\Models\Application\Application;
 use App\Models\Application\Part;
@@ -24,7 +22,6 @@ final readonly class AddPersonToEntityStructure
 {
     public function __construct(
         private SavePersonForApplication $savePersonForApplication,
-        private CheckForDuplicates $checkForDuplicates,
         private SavePersonFromIndividual $saveOrUpdatePersonFromIndividual,
         private SaveIndividualFromPerson $saveIndividualFromPerson,
         private CreateEntityScorecard $createEntityScorecard,
@@ -40,27 +37,12 @@ final readonly class AddPersonToEntityStructure
         ?string $email = null,
         ?ApplicableEntityType $applicableEntityType = null,
         ?string $entityId = null,
-        bool $duplicateChecked = false,
         ?string $purpose = null,
         ?Part $parent = null,
     ): Part {
         $brokerGroup = $authenticatedUser->isNodifiUser()
             ? $authenticatedUser->defaultGroupOrFail()
             : null;
-
-        throw_if(
-            $brokerGroup?->can_access_new_crm
-                && is_null($entityId)
-                && $duplicateChecked === false
-                && $this->checkForDuplicates->__invoke(
-                    ownedByBrokerGroup: $brokerGroup,
-                    firstName: $firstName ?: '',
-                    lastName: $lastName ?: '',
-                    phone: $mobile,
-                    email: $email,
-                )->isNotEmpty(),
-            UnacknowledgedDuplicateIndividualException::class
-        );
 
         $person = $this->savePersonForApplication->__invoke(
             application: $application,
@@ -90,7 +72,7 @@ final readonly class AddPersonToEntityStructure
                     person: $person,
                     owner: $authenticatedUser,
                     ownerGroup: $brokerGroup,
-                    duplicateChecked: $duplicateChecked
+                    duplicateChecked: true,
                 );
             }
         }

@@ -199,7 +199,7 @@ it('associates an existing individual as a guarantor on CRM groups', function ()
         ->individual_id->toBe($individual->id);
 });
 
-it('returns validation error for duplicate individuals on CRM groups', function () {
+it('does not prevent duplicate individuals on CRM groups', function () {
     $group = Group::factory()->newcrm()->create();
 
     $this->actor = User::factory()
@@ -232,6 +232,9 @@ it('returns validation error for duplicate individuals on CRM groups', function 
         ],
         headers: $this->authenticateAsActor()
     )
-        ->assertUnprocessable()
-        ->assertValidationFields('duplicateChecked');
+        ->assertCreated();
+
+    expect($this->application->loan->childParts->first()->child)
+        ->first_name->toBe('Duplicate')
+        ->individual_id->not->toBeNull();
 });

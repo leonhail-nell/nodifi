@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
@@ -239,7 +240,7 @@ it('associates an existing individual on CRM groups', function () {
         ->individual_id->toBe($individual->id);
 });
 
-it('returns validation error for duplicate individuals on CRM groups', function () {
+it('does not prevent duplicate individuals on CRM groups', function () {
     $group = Group::factory()->newcrm()->create();
 
     $this->actor = User::factory()
@@ -279,8 +280,11 @@ it('returns validation error for duplicate individuals on CRM groups', function 
         ],
         headers: $this->authenticateAsActor()
     )
-        ->assertUnprocessable()
-        ->assertValidationFields('duplicateChecked');
+        ->assertCreated();
+
+    expect($applicantPart->child->childParts->first()->child)
+        ->first_name->toBe('Duplicate')
+        ->individual_id->not->toBeNull();
 });
 
 it('does not create an individual when using an existing person on CRM groups', function () {
@@ -325,6 +329,41 @@ it('does not create an individual when using an existing person on CRM groups', 
     expect($applicant->childParts->first()->child)
         ->id->toBe($person->id)
         ->individual_id->toBeNull();
+});
+
+it('creates a financial scorecard for an SPV person', function () {
+    $application = Application::factory()->withLoan()->commercialLending()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    $applicantPart = AddApplicationPart::make($application)
+        ->add(Business::factory()->trust()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-person', [
+            'application' => $application->guid,
+            'part' => $applicantPart->id,
+        ]),
+        data: [
+            'firstName' => 'Max',
+            'lastName' => 'String',
+            'phone' => '0412312323',
+            'email' => 'test@gmail.com',
+            'partKindId' => Kinds\Part::specialPurposeVehicle(),
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
+
+    $person = $application->refresh()->people->first();
+
+    expect($person->calculators)
+        ->toHaveCount(1)
+        ->and($person->calculators->first())
+        ->type->toBe(CalculatorType::FinancialScorecard);
 });
 
 it('requires partKindId when part route parameter exists', function () {

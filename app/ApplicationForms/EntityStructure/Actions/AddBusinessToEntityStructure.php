@@ -40,7 +40,6 @@ final readonly class AddBusinessToEntityStructure
         ?Kinds\Business $entityType = null,
         ?ApplicableEntityType $applicableEntityType = null,
         ?string $entityId = null,
-        bool $duplicateChecked = false,
         ?string $purpose = null,
         ?Part $parent = null,
     ): Part {
@@ -50,12 +49,10 @@ final readonly class AddBusinessToEntityStructure
             $authenticatedUser->isNodifiUser()
                 && $brokerGroup->can_access_new_crm
                 && is_null($entityId)
-                && $duplicateChecked === false
                 && $this->checkForDuplicates->__invoke(
                     ownedByBrokerGroup: $brokerGroup,
                     abn: $abn,
                     acn: $acn,
-                    legalName: $entityName,
                 )->isNotEmpty(),
             UnacknowledgedDuplicateOrganisationException::class
         );
@@ -87,7 +84,7 @@ final readonly class AddBusinessToEntityStructure
                     business: $business,
                     owner: $authenticatedUser,
                     ownerGroup: $brokerGroup,
-                    duplicateChecked: $duplicateChecked,
+                    duplicateChecked: true,
                 );
             }
         }

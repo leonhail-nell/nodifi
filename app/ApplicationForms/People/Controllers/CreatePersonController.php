@@ -11,7 +11,6 @@ use App\ApplicationForms\People\Actions\ReattachPersonToLoan;
 use App\ApplicationForms\People\Requests\CreatePersonRequest;
 use App\Crm\Actions\SaveIndividualFromPerson;
 use App\Crm\Actions\SavePersonFromIndividual;
-use App\Crm\Individuals\Actions\CheckForDuplicates;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Models\Crm\Individual;
@@ -23,7 +22,6 @@ final readonly class CreatePersonController
     public function __invoke(
         CreatePersonRequest $request,
         Application $application,
-        CheckForDuplicates $checkForDuplicates,
         SavePersonForApplication $savePerson,
         SaveIndividualFromPerson $saveIndividualFromPerson,
         SavePersonFromIndividual $savePersonFromIndividual,
@@ -43,23 +41,6 @@ final readonly class CreatePersonController
             $application->isCommercial(),
             ValidationException::withMessages([
                 'person' => 'An application for business purposes can only have a single applicant.',
-            ])
-        );
-
-        throw_if(
-            $activeUser->isNodifiUser()
-                && $brokerGroup->can_access_new_crm
-                && $request->boolean('selectExisting') === false
-                && $request->boolean('duplicateChecked') === false
-                && $checkForDuplicates->__invoke(
-                    ownedByBrokerGroup: $brokerGroup,
-                    firstName: $request->input('personalDetails.firstName'),
-                    lastName: $request->input('personalDetails.lastName'),
-                    phone: $request->input('personalDetails.phone'),
-                    email: $request->input('personalDetails.email'),
-                )->isNotEmpty(),
-            ValidationException::withMessages([
-                'duplicateChecked' => 'You must acknowledge duplicates before creating this person.',
             ])
         );
 
@@ -87,7 +68,7 @@ final readonly class CreatePersonController
                     person: $person,
                     owner: $activeUser,
                     ownerGroup: $brokerGroup,
-                    duplicateChecked: $request->boolean('duplicateChecked'),
+                    duplicateChecked: true,
                 );
             }
         }

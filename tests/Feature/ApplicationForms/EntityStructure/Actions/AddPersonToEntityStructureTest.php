@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\ApplicationForms\EntityStructure\Actions\AddPersonToEntityStructure;
 use App\Calculators\Enums\CalculatorType;
-use App\Crm\Individuals\Exceptions\UnacknowledgedDuplicateIndividualException;
+
 use App\Enums\ApplicableEntityType;
 use App\Enums\Platform;
 use App\Models\Application\Application;
@@ -288,41 +288,7 @@ it('does not create an individual when applicableEntityType is Person on CRM gro
         ->individual_id->toBeNull();
 });
 
-it('throws validation error for duplicate individuals on CRM groups', function () {
-    $group = Group::factory()->newcrm()->create();
-
-    $this->actor = User::factory()
-        ->active()
-        ->for($group, 'defaultGroup')
-        ->hasAttached($group)
-        ->create();
-
-    Passport::actingAs($this->actor);
-
-    $this->application = Application::factory()->withLoan()->create([
-        'owner_user_id' => $this->actor->id,
-    ]);
-
-    Individual::factory()
-        ->ownedByBrokerGroup($this->actor->defaultGroup)
-        ->create([
-            'first_name' => 'Duplicate',
-            'last_name' => 'Person',
-        ]);
-
-    $this->addPersonToEntityStructure->__invoke(
-        application: $this->application,
-        authenticatedUser: $this->actor,
-        firstName: 'Duplicate',
-        lastName: 'Person',
-        mobile: null,
-        email: null,
-        partKind: Kinds\Part::specialPurposeVehicle(),
-        purpose: 'Test',
-    );
-})->throws(UnacknowledgedDuplicateIndividualException::class);
-
-it('allows duplicate when duplicateChecked is true on CRM groups', function () {
+it('allows duplicate individuals on CRM groups', function () {
     $group = Group::factory()->newcrm()->create();
 
     $this->actor = User::factory()
@@ -352,7 +318,6 @@ it('allows duplicate when duplicateChecked is true on CRM groups', function () {
         mobile: null,
         email: null,
         partKind: Kinds\Part::specialPurposeVehicle(),
-        duplicateChecked: true,
         purpose: 'Test',
     );
 

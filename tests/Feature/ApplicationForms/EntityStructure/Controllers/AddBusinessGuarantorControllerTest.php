@@ -197,8 +197,8 @@ it('associates existing organisation on CRM groups', function () {
         ->organisation_id->toBe($organisation->id);
 });
 
-it('returns validation error for duplicates on CRM groups', function () {
-    $group = Group::factory()->newcrm()->create();
+it('rejects duplicate ABN on the same broker group', function () {
+    $group = Group::factory()->create();
 
     $this->actor = User::factory()
         ->active()
@@ -213,10 +213,29 @@ it('returns validation error for duplicates on CRM groups', function () {
     ]);
 
     Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create(['abn' => '12345678901']);
+
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-business-guarantor', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'entityName' => 'Different Name',
+            'abn' => '12345678901',
+            'entityType' => Kinds\Business::company()->value,
+            'purpose' => 'Guarantor',
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertUnprocessable()
+        ->assertValidationFields('abn');
+});
+
+it('allows duplicate entity name without matching ABN or ACN', function () {
+    Organisation::factory()
         ->ownedByBrokerGroup($this->actor->defaultGroup)
-        ->create([
-            'legal_name' => 'Duplicate Corp',
-        ]);
+        ->create(['legal_name' => 'Duplicate Corp']);
 
     postJson(
         uri: route('api.v2.applications.forms.entity-structure.add-business-guarantor', [
@@ -229,6 +248,5 @@ it('returns validation error for duplicates on CRM groups', function () {
         ],
         headers: $this->authenticateAsActor()
     )
-        ->assertUnprocessable()
-        ->assertValidationFields('duplicateChecked');
+        ->assertCreated();
 });

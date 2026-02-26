@@ -329,7 +329,7 @@ it('does not create an organisation when applicableEntityType is Business on CRM
         ->organisation_id->toBeNull();
 });
 
-it('throws validation error for duplicate organisations on CRM groups', function () {
+it('throws for duplicate ABN on CRM groups', function () {
     $group = Group::factory()->newcrm()->create();
 
     $this->actor = User::factory()
@@ -347,14 +347,14 @@ it('throws validation error for duplicate organisations on CRM groups', function
     Organisation::factory()
         ->ownedByBrokerGroup($this->actor->defaultGroup)
         ->create([
-            'legal_name' => 'Duplicate Corp',
+            'abn' => '99988877766',
         ]);
 
     $this->addBusinessToEntityStructure->__invoke(
         application: $this->application,
         authenticatedUser: $this->actor,
-        entityName: 'Duplicate Corp',
-        abn: null,
+        entityName: 'New Business',
+        abn: '99988877766',
         acn: null,
         entityType: Kinds\Business::company(),
         partKind: Kinds\Part::specialPurposeVehicle(),
@@ -362,7 +362,40 @@ it('throws validation error for duplicate organisations on CRM groups', function
     );
 })->throws(UnacknowledgedDuplicateOrganisationException::class);
 
-it('allows duplicate when duplicateChecked is true on CRM groups', function () {
+it('throws for duplicate ACN on CRM groups', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create();
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($this->actor->defaultGroup)
+        ->create([
+            'acn' => '999888777',
+        ]);
+
+    $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        entityName: 'New Business',
+        abn: null,
+        acn: '999888777',
+        entityType: Kinds\Business::company(),
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        purpose: 'Test',
+    );
+})->throws(UnacknowledgedDuplicateOrganisationException::class);
+
+it('allows name-only duplicate organisations on CRM groups', function () {
     $group = Group::factory()->newcrm()->create();
 
     $this->actor = User::factory()
@@ -391,15 +424,49 @@ it('allows duplicate when duplicateChecked is true on CRM groups', function () {
         acn: null,
         entityType: Kinds\Business::company(),
         partKind: Kinds\Part::specialPurposeVehicle(),
-        duplicateChecked: true,
         purpose: 'Test',
     );
 
     expect($part->child)
         ->business_legal_name->toBe('Duplicate Corp')
-        ->organisation_id->not->toBeNull()
-        ->and(Organisation::where('owning_broker_group_id', $this->actor->default_group_id)->count())->toBe(2);
+        ->organisation_id->not->toBeNull();
+
+    expect(Organisation::where('owning_broker_group_id', $this->actor->default_group_id)->count())->toBe(2);
 });
+
+it('throws for duplicate ABN and ACN on CRM groups', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create();
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($this->actor->defaultGroup)
+        ->create([
+            'abn' => '99988877766',
+            'acn' => '999888777',
+        ]);
+
+    $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        entityName: 'New Business',
+        abn: '99988877766',
+        acn: '999888777',
+        entityType: Kinds\Business::company(),
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        purpose: 'Test',
+    );
+})->throws(UnacknowledgedDuplicateOrganisationException::class);
 
 it('does not create an organisation for customer portal users on CRM groups', function () {
     $group = Group::factory()->newcrm()->create();
@@ -454,14 +521,14 @@ it('does not check for duplicates for customer portal users on CRM groups', func
     Organisation::factory()
         ->ownedByBrokerGroup($this->actor->defaultGroup)
         ->create([
-            'legal_name' => 'Duplicate Corp',
+            'abn' => '99988877766',
         ]);
 
     $part = $this->addBusinessToEntityStructure->__invoke(
         application: $this->application,
         authenticatedUser: $this->actor,
-        entityName: 'Duplicate Corp',
-        abn: null,
+        entityName: 'Portal Business',
+        abn: '99988877766',
         acn: null,
         entityType: Kinds\Business::company(),
         partKind: Kinds\Part::specialPurposeVehicle(),
@@ -469,6 +536,6 @@ it('does not check for duplicates for customer portal users on CRM groups', func
     );
 
     expect($part->child)
-        ->business_legal_name->toBe('Duplicate Corp')
+        ->business_legal_name->toBe('Portal Business')
         ->organisation_id->toBeNull();
 });

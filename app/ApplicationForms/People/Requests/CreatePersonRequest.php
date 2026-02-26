@@ -37,9 +37,6 @@ class CreatePersonRequest extends FormRequest
                     Rule::exists(Person::class, 'id'),
                 ]),
             ],
-            'duplicateChecked' => [
-                'boolean',
-            ],
             'existingIndividual' => [
                 Rule::when($this->selectExisting && $isNewCrmUser, [
                     'nullable',

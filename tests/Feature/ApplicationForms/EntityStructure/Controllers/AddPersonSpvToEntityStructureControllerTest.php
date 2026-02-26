@@ -242,7 +242,7 @@ it('associates an existing individual on CRM groups', function () {
         ->individual_id->toBe($individual->id);
 });
 
-it('returns validation error for duplicate individuals on CRM groups', function () {
+it('does not prevent duplicate individuals on CRM groups', function () {
     $group = Group::factory()->newcrm()->create();
 
     $this->actor = User::factory()
@@ -271,44 +271,6 @@ it('returns validation error for duplicate individuals on CRM groups', function 
         data: [
             'firstName' => 'Duplicate',
             'lastName' => 'Person',
-            'purpose' => 'Test',
-        ],
-        headers: $this->authenticateAsActor()
-    )
-        ->assertUnprocessable()
-        ->assertValidationFields('duplicateChecked');
-});
-
-it('allows duplicate when duplicateChecked is true on CRM groups', function () {
-    $group = Group::factory()->newcrm()->create();
-
-    $this->actor = User::factory()
-        ->active()
-        ->for($group, 'defaultGroup')
-        ->hasAttached($group)
-        ->create();
-
-    Passport::actingAs($this->actor);
-
-    $this->application = Application::factory()->withLoan()->create([
-        'owner_user_id' => $this->actor->id,
-    ]);
-
-    Individual::factory()
-        ->ownedByBrokerGroup($this->actor->defaultGroup)
-        ->create([
-            'first_name' => 'Duplicate',
-            'last_name' => 'Person',
-        ]);
-
-    postJson(
-        uri: route('api.v2.applications.forms.entity-structure.add-person-spv', [
-            'application' => $this->application->guid,
-        ]),
-        data: [
-            'firstName' => 'Duplicate',
-            'lastName' => 'Person',
-            'duplicateChecked' => true,
             'purpose' => 'Test',
         ],
         headers: $this->authenticateAsActor()

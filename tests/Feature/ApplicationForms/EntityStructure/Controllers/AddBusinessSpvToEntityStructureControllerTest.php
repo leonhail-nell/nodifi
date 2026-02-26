@@ -243,8 +243,8 @@ it('associates existing organisation on CRM groups', function () {
         ->organisation_id->toBe($organisation->id);
 });
 
-it('returns validation error for duplicates on CRM groups', function () {
-    $group = Group::factory()->newcrm()->create();
+it('rejects duplicate ABN on the same broker group', function () {
+    $group = Group::factory()->create();
 
     $this->actor = User::factory()
         ->active()
@@ -259,46 +259,29 @@ it('returns validation error for duplicates on CRM groups', function () {
     ]);
 
     Organisation::factory()
-        ->ownedByBrokerGroup($this->actor->defaultGroup)
-        ->create([
-            'legal_name' => 'Duplicate Corp',
-        ]);
+        ->ownedByBrokerGroup($group)
+        ->create(['abn' => '12345678901']);
 
     postJson(
         uri: route('api.v2.applications.forms.entity-structure.add-business-spv', [
             'application' => $this->application->guid,
         ]),
         data: [
-            'entityName' => 'Duplicate Corp',
+            'entityName' => 'Different Name',
+            'abn' => '12345678901',
             'entityType' => Kinds\Business::company()->value,
             'purpose' => 'Test',
         ],
         headers: $this->authenticateAsActor()
     )
         ->assertUnprocessable()
-        ->assertValidationFields('duplicateChecked');
+        ->assertValidationFields('abn');
 });
 
-it('allows duplicate when duplicateChecked is true on CRM groups', function () {
-    $group = Group::factory()->newcrm()->create();
-
-    $this->actor = User::factory()
-        ->active()
-        ->for($group, 'defaultGroup')
-        ->hasAttached($group)
-        ->create();
-
-    Passport::actingAs($this->actor);
-
-    $this->application = Application::factory()->withLoan()->create([
-        'owner_user_id' => $this->actor->id,
-    ]);
-
+it('allows duplicate entity name without matching ABN or ACN', function () {
     Organisation::factory()
         ->ownedByBrokerGroup($this->actor->defaultGroup)
-        ->create([
-            'legal_name' => 'Duplicate Corp',
-        ]);
+        ->create(['legal_name' => 'Duplicate Corp']);
 
     postJson(
         uri: route('api.v2.applications.forms.entity-structure.add-business-spv', [
@@ -307,14 +290,11 @@ it('allows duplicate when duplicateChecked is true on CRM groups', function () {
         data: [
             'entityName' => 'Duplicate Corp',
             'entityType' => Kinds\Business::company()->value,
-            'duplicateChecked' => true,
             'purpose' => 'Test',
         ],
         headers: $this->authenticateAsActor()
     )
         ->assertCreated();
-
-    expect(Organisation::where('owning_broker_group_id', $this->actor->default_group_id)->count())->toBe(2);
 });
 
 it('does not create organisation when using existing business on CRM groups', function () {
