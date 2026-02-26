@@ -195,12 +195,8 @@ export const NavigationSidebar = () => {
   }, [isCommercial, isBusiness]);
 
   const exitApplicationTo = useMemo(() => {
-    if (isCommercial) {
-      return `/applications/${application?.guid}`;
-    }
-
-    return `/applications/${application?.guid}/loan-details`;
-  }, [isCommercial, application?.guid]);
+    return `/applications/${application?.guid}`;
+  }, [application?.guid]);
 
   const backPathName = useMemo(() => {
     if (isIndividualForBusiness) {
