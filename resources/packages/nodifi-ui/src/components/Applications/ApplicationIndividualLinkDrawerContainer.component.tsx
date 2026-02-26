@@ -10,7 +10,7 @@ import {
 } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { GetApplicableEntitySchemaType } from '../../schemas/GetApplicableEntity.schema';
-import { AddEntityDrawer, AddEntityDrawerContact } from '../Organisations/AddEntityDrawer.component';
+import { AddEntityDrawer } from '../Organisations/AddEntityDrawer.component';
 
 type ApplicationIndividualLinkDrawerContainerProps = {
   open: boolean;
@@ -108,7 +108,7 @@ export const ApplicationIndividualLinkDrawerContainer = ({
   }, [defaultSearchValues?.firstName, defaultSearchValues?.lastName, hasPossibleDuplicates]);
 
   const handleLinkExisting = useCallback(
-    (contact: AddEntityDrawerContact) => {
+    (contact: App.Data.ApplicableEntityData) => {
       updatePerson({
         application,
         person: personId,
@@ -151,7 +151,7 @@ export const ApplicationIndividualLinkDrawerContainer = ({
   );
 
   const getEntityHref = useCallback(
-    (contact: AddEntityDrawerContact) => individualsPaths.individuals.individual.home.href(contact.id),
+    (contact: App.Data.ApplicableEntityData) => individualsPaths.individuals.individual.home.href(contact.id),
     []
   );
 

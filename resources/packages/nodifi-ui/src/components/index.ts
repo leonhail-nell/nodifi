@@ -43,7 +43,10 @@ export { AmortisationCalculatorSummary } from './AmortisationCalculator/Amortisa
 export { AmortisationCalculatorSummaryValues } from './AmortisationCalculator/AmortisationCalculatorSummaryValues.component';
 
 // Applications components
+export { AddPersonConsumerDrawerContainer } from './Applications/AddPersonConsumerDrawerContainer.component';
+export { AddPersonToEntityStructureDrawerContainer } from './Applications/AddPersonToEntityStructureDrawerContainer.component';
 export { AddressHistoryDetails } from './Applications/AddressHistoryDetails.component';
+export { AddStructureMenu } from './Applications/AddStructureMenu.component';
 export { ApplicationBusinessLinkDrawerContainer } from './Applications/ApplicationBusinessLinkDrawerContainer.component';
 export { ApplicationDetails } from './Applications/ApplicationDetails.component';
 export { ApplicationDetailsContent } from './Applications/ApplicationDetailsContent.component';
@@ -684,7 +687,7 @@ export { DealSummaryTabs } from './NewCRM/DealSummaryTabs.component';
 export { DistributionSettingsContent } from './NewCRM/DistributionSettingsContent.component';
 export { NewCrmInsights } from './NewCRM/NewCrmInsights.component';
 export { AddConnectionDrawer } from './Organisations/AddConnectionDrawer/AddConnectionDrawer.component';
-export { AddEntityDrawer, type AddEntityDrawerContact } from './Organisations/AddEntityDrawer.component';
+export { AddEntityDrawer } from './Organisations/AddEntityDrawer.component';
 export { AddKeyContactDrawer } from './Organisations/AddKeyContactDrawer.component';
 export { ArchiveOrganisationDialog } from './Organisations/ArchiveOrganisationDialog.component';
 export { BulkEditOrganisationsDialog } from './Organisations/BulkEditOrganisationsDialog.component';

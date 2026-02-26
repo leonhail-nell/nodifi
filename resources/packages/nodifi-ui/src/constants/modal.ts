@@ -107,4 +107,9 @@ export const Modal = {
   ApplicationPersonLinkDrawer: 'application-person-link-drawer',
   ApplicationPersonLinkedPreviewDrawer: 'application-person-linked-preview-drawer',
   MoreDetailsDialog: 'more-details-dialog',
+  AddPersonConsumerDrawer: 'add-person-consumer-drawer',
+  AddStructureIndividualDrawer: 'add-structure-individual-drawer',
+  AddStructureOrganisationDrawer: 'add-structure-organisation-drawer',
+  AddNodeIndividualDrawer: 'add-node-individual-drawer',
+  AddNodeBusinessDrawer: 'add-node-business-drawer',
 } as const;

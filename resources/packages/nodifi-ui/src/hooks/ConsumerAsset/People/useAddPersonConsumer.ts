@@ -1,11 +1,11 @@
 import { clientApi } from '@nodifi/client-api';
 import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { AddPersonConsumerFormSchemaType } from '../../../schemas';
+import { AddPersonConsumerDrawerSchemaType, AddPersonConsumerFormSchemaType } from '../../../schemas';
 
 type AddPersonConsumerRequest = {
   application: string;
-  data: AddPersonConsumerFormSchemaType;
+  data: AddPersonConsumerFormSchemaType | AddPersonConsumerDrawerSchemaType;
 };
 
 export const useAddPersonConsumer = () => {
@@ -13,13 +13,9 @@ export const useAddPersonConsumer = () => {
 
   return useMutation({
     mutationFn: ({ application, data }: AddPersonConsumerRequest) => {
-      const requestData = data.selectExisting
-        ? { selectExisting: data.selectExisting, existingContact: data.existingContact, partKind: data.partKind }
-        : data;
-
       return clientApi.post<App.ApplicationForms.Data.Responses.PersonData>(
         `applications/${application}/forms/people`,
-        requestData
+        data
       );
     },
     onSuccess: (_, { application }) => {

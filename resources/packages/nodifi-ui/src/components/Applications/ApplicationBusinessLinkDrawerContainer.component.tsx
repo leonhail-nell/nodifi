@@ -10,7 +10,7 @@ import {
 } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { GetApplicableEntitySchemaType } from '../../schemas/GetApplicableEntity.schema';
-import { AddEntityDrawer, AddEntityDrawerContact } from '../Organisations/AddEntityDrawer.component';
+import { AddEntityDrawer } from '../Organisations/AddEntityDrawer.component';
 
 type ApplicationBusinessLinkDrawerContainerProps = {
   open: boolean;
@@ -95,7 +95,7 @@ export const ApplicationBusinessLinkDrawerContainer = ({
   }, [hasHardDuplicates, hasSoftDuplicates]);
 
   const handleLinkExisting = useCallback(
-    (contact: AddEntityDrawerContact) => {
+    (contact: App.Data.ApplicableEntityData) => {
       updateBusiness({
         application,
         business: businessId,
@@ -138,7 +138,7 @@ export const ApplicationBusinessLinkDrawerContainer = ({
   );
 
   const getEntityHref = useCallback(
-    (contact: AddEntityDrawerContact) => organisationsPaths.organisations.organisation.home.href(contact.id),
+    (contact: App.Data.ApplicableEntityData) => organisationsPaths.organisations.organisation.home.href(contact.id),
     []
   );
 

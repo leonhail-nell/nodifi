@@ -10,7 +10,7 @@ interface UseGetDuplicateIndividualsProps {
 
 export const useGetDuplicateIndividuals = (
   { firstName, lastName, phone, email }: UseGetDuplicateIndividualsProps,
-  options?: { enabled: boolean; throwOnError: boolean }
+  options?: { enabled: boolean; throwOnError?: boolean }
 ) => {
   return useQuery<App.Crm.Individuals.Data.Responses.DuplicateData[]>({
     queryKey: ['individuals', 'duplicates', firstName, lastName, phone, email],
@@ -21,6 +21,7 @@ export const useGetDuplicateIndividuals = (
         phone,
         email,
       }),
+    throwOnError: false,
     ...options,
   });
 };

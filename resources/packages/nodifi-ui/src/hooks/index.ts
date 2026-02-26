@@ -200,6 +200,16 @@ export { useUpdatePerson } from './CommercialLending/Discovery/useUpdatePerson';
 export { useUpdateRoleTree } from './CommercialLending/Discovery/useUpdateRoleTree';
 export { useUpdateSpv } from './CommercialLending/Discovery/useUpdateSpv';
 
+// Entity Structure
+export { useGetAvailableContacts } from './common/useGetAvailableContacts';
+export { useAddBusinessGuarantorToEntityStructure } from './EntityStructure/useAddBusinessGuarantorToEntityStructure';
+export { useAddBusinessSpvToEntityStructure } from './EntityStructure/useAddBusinessSpvToEntityStructure';
+export { useAddBusinessToEntityStructure } from './EntityStructure/useAddBusinessToEntityStructure';
+export { useAddPersonGuarantorToEntityStructure } from './EntityStructure/useAddPersonGuarantorToEntityStructure';
+export { useAddPersonSpvToEntityStructure } from './EntityStructure/useAddPersonSpvToEntityStructure';
+export { useAddPersonToEntityStructure } from './EntityStructure/useAddPersonToEntityStructure';
+export { useGetAvailableOrganisations } from './EntityStructure/useGetAvailableOrganisations';
+
 // Commercial Lending - Enquiry
 export { useAddKeyContact } from './CommercialLending/Enquiry/useAddKeyContact';
 export { useAddPrimaryEntity } from './CommercialLending/Enquiry/useAddPrimaryEntity';
@@ -309,6 +319,7 @@ export { useApplicants } from './ConsumerAsset/People/useApplicants';
 export { useChangePersonRole } from './ConsumerAsset/People/useChangePersonRole';
 export { useCopyableAddresses } from './ConsumerAsset/People/useCopyableAddresses';
 export { useCopyableAddressHistories } from './ConsumerAsset/People/useCopyableAddressHistories';
+
 export { useOrphanedPeople } from './ConsumerAsset/People/useOrphanedPeople';
 export { useRemovePerson } from './ConsumerAsset/People/useRemovePerson';
 

@@ -25,6 +25,8 @@ export const getApplicableEntitySchema = z.object({
     .optional(),
   entityType: z.nativeEnum(NodifiEnumKindsBusiness).optional().nullable(),
   entityName: z.string().optional().nullable(),
+  purpose: z.string().optional().nullable(),
+  partKind: z.string().optional().nullable(),
 });
 
 export type GetApplicableEntitySchemaType = z.infer<typeof getApplicableEntitySchema>;

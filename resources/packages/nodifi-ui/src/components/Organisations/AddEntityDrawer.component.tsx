@@ -16,13 +16,20 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { CrmEnumsEntityType, NodifiEnumKindsBusiness, TypeOfCrmEnumsEntityType } from '@nodifi/types';
+import { t } from '@nodifi/i18n';
+import {
+  CrmEnumsEntityType,
+  NodifiEnumKindsBusiness,
+  NodifiEnumKindsPart,
+  TypeOfCrmEnumsEntityType,
+} from '@nodifi/types';
 import { formatAbn, formatPhoneWithPattern } from '@nodifi/utils';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useOnInView } from 'react-intersection-observer';
 import { BaseDrawerSizes } from '../../constants';
 import { getApplicableEntitySchema, GetApplicableEntitySchemaType } from '../../schemas/GetApplicableEntity.schema';
+import { EntityStructurePartKind, IndividualPartKind } from '../../types';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
@@ -32,37 +39,46 @@ import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedField } from '../Forms/MaskedField.component';
 import { MaskedPhoneField } from '../Forms/MaskedPhoneField.component';
 
-export type AddEntityDrawerContact = {
-  id: string;
-  title: string;
-  subtitles: string[];
-};
+const individualRoleOptions = [
+  {
+    label: t(NodifiEnumKindsPart.Applicant, { ns: 'kinds' }),
+    value: NodifiEnumKindsPart.Applicant as string,
+  },
+  {
+    label: t(NodifiEnumKindsPart.NonBorrowingSpouse, { ns: 'kinds' }),
+    value: NodifiEnumKindsPart.NonBorrowingSpouse as string,
+  },
+];
 
 type AddEntityDrawerProps = {
   open: boolean;
   title?: string;
+  actionLabel?: string;
   type?: TypeOfCrmEnumsEntityType;
   onClose: () => void;
   onSearchChange: (filters: GetApplicableEntitySchemaType) => void;
-  onLinkExisting: (contact: AddEntityDrawerContact) => void;
-  contacts: AddEntityDrawerContact[];
+  onLinkExisting: (contact: App.Data.ApplicableEntityData) => void;
+  contacts: App.Data.ApplicableEntityData[];
   isLoading: boolean;
   fetchNextPage?: () => void;
   hasNextPage?: boolean;
   isFetchingNextPage?: boolean;
   isMutating?: boolean;
-  getEntityHref?: (contact: AddEntityDrawerContact) => string;
+  getEntityHref?: (contact: App.Data.ApplicableEntityData) => string | undefined;
   defaultValues?: Partial<GetApplicableEntitySchemaType>;
   onCreateNew?: (data: GetApplicableEntitySchemaType) => void;
   isCreating?: boolean;
   isCreateDisabled?: boolean;
+  displayWatchState?: boolean;
   hasHardDuplicates?: boolean;
   errorText?: string;
+  partKind?: EntityStructurePartKind | IndividualPartKind;
 };
 
 export const AddEntityDrawer = ({
   open,
   title = 'Add Entity',
+  actionLabel = 'Link Contact',
   type,
   onClose,
   onSearchChange,
@@ -78,12 +94,22 @@ export const AddEntityDrawer = ({
   onCreateNew,
   isCreating,
   isCreateDisabled,
+  displayWatchState,
   hasHardDuplicates,
   errorText,
+  partKind,
 }: AddEntityDrawerProps) => {
   const [selectedEntity, setSelectedEntity] = useState('');
   const [isCreatingNew, setIsCreatingNew] = useState(false);
 
+  const showConsumerRoles = useMemo(
+    () => partKind === NodifiEnumKindsPart.Applicant || partKind === NodifiEnumKindsPart.NonBorrowingSpouse,
+    [partKind]
+  );
+  const showPurposeField = useMemo(
+    () => partKind === NodifiEnumKindsPart.SpecialPurposeVehicle || partKind === NodifiEnumKindsPart.Guarantor,
+    [partKind]
+  );
   const {
     register,
     control,
@@ -93,19 +119,44 @@ export const AddEntityDrawer = ({
     formState: { errors },
   } = useForm<GetApplicableEntitySchemaType>({
     resolver: zodResolver(getApplicableEntitySchema),
+    defaultValues: {
+      ...(showConsumerRoles && { partKind: NodifiEnumKindsPart.Applicant }),
+    },
   });
 
   useEffect(() => {
-    reset(defaultValues);
+    reset({ ...(showConsumerRoles && { partKind: NodifiEnumKindsPart.Applicant }), ...defaultValues });
     setSelectedEntity('');
     setIsCreatingNew(false);
-  }, [open, reset, defaultValues]);
+  }, [open, reset, defaultValues, showConsumerRoles]);
 
-  const { firstName, lastName, phone, email, abn, acn, entityName, entityType } = watch();
+  const {
+    firstName,
+    lastName,
+    phone,
+    email,
+    abn,
+    acn,
+    entityName,
+    entityType,
+    purpose,
+    partKind: formPartKind,
+  } = watch();
 
   useEffect(() => {
-    onSearchChange({ firstName, lastName, phone, email, abn, acn, entityName, entityType });
-  }, [firstName, lastName, phone, email, abn, acn, entityName, entityType, onSearchChange]);
+    onSearchChange({
+      firstName,
+      lastName,
+      phone,
+      email,
+      abn,
+      acn,
+      entityName,
+      entityType,
+      purpose,
+      partKind: formPartKind,
+    });
+  }, [firstName, lastName, phone, email, abn, acn, entityName, entityType, purpose, formPartKind, onSearchChange]);
 
   const fetchNextPageCallback = useCallback(() => {
     if (hasNextPage && !isFetchingNextPage && fetchNextPage) {
@@ -167,7 +218,7 @@ export const AddEntityDrawer = ({
       title={title}
       onClose={handleClose}
       primaryAction={{
-        text: 'Link Contact',
+        text: actionLabel,
         onClick: handleSubmit(onSubmit),
         buttonProps: {
           startIcon: <LinkIcon />,
@@ -188,6 +239,47 @@ export const AddEntityDrawer = ({
     >
       <Stack sx={{ height: '100%', overflow: 'auto' }}>
         <Stack px={3} pb={2}>
+          {showConsumerRoles && (
+            <LayoutGrid container rowSpacing={1} columnSpacing={2} breakPoints={{ xs: 12, sm: 6 }}>
+              <FieldWrapper
+                fieldId={'role'}
+                label={'Role'}
+                renderField={(error, id) => (
+                  <Controller
+                    control={control}
+                    name={'partKind'}
+                    render={({ field: { ref, onChange, value, ...field } }) => (
+                      <Autocomplete
+                        id={id}
+                        onChange={(_, data) => onChange(data?.value ?? null)}
+                        value={individualRoleOptions.find((o) => o.value === value) ?? null}
+                        options={individualRoleOptions}
+                        renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                      />
+                    )}
+                  />
+                )}
+              />
+            </LayoutGrid>
+          )}
+          {showPurposeField && (
+            <LayoutGrid container rowSpacing={1} columnSpacing={2} breakPoints={{ xs: 12 }}>
+              <FieldWrapper
+                fieldId={'purpose'}
+                label={'Purpose'}
+                disableHelperText
+                renderField={(error, id) => (
+                  <Controller
+                    control={control}
+                    name={'purpose'}
+                    render={({ field }) => (
+                      <TextField id={id} error={error} {...field} value={field.value ?? ''} sx={{ mb: 2 }} />
+                    )}
+                  />
+                )}
+              />
+            </LayoutGrid>
+          )}
           {type === CrmEnumsEntityType.Individual ? (
             <LayoutGrid container rowSpacing={1} columnSpacing={2} breakPoints={{ xs: 12, sm: 6 }}>
               <FieldWrapper
@@ -211,7 +303,7 @@ export const AddEntityDrawer = ({
                   <MaskedPhoneField
                     slotProps={{
                       htmlInput: {
-                        autocomplete: 'off',
+                        autoComplete: 'off',
                       },
                     }}
                     id={id}
@@ -231,7 +323,7 @@ export const AddEntityDrawer = ({
                     <TextField
                       slotProps={{
                         htmlInput: {
-                          autocomplete: 'off',
+                          autoComplete: 'off',
                           inputMode: 'email',
                         },
                       }}
@@ -310,16 +402,41 @@ export const AddEntityDrawer = ({
                     <Collapse in={isCreatingNew} timeout={'auto'} unmountOnExit>
                       {type === CrmEnumsEntityType.Individual ? (
                         <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 6 }}>
-                          <KeyValue keyText={'First Name'} valueText={defaultValues?.firstName || ''} />
-                          <KeyValue keyText={'Last Name'} valueText={defaultValues?.lastName || ''} />
-                          <KeyValue keyText={'Phone'} valueText={formatPhoneWithPattern(defaultValues?.phone || '')} />
-                          <KeyValue keyText={'Email'} valueText={defaultValues?.email || ''} />
+                          <KeyValue
+                            keyText={'First Name'}
+                            valueText={(displayWatchState ? firstName : defaultValues?.firstName) || ''}
+                          />
+                          <KeyValue
+                            keyText={'Last Name'}
+                            valueText={(displayWatchState ? lastName : defaultValues?.lastName) || ''}
+                          />
+                          <KeyValue
+                            keyText={'Phone'}
+                            valueText={formatPhoneWithPattern((displayWatchState ? phone : defaultValues?.phone) || '')}
+                          />
+                          <KeyValue
+                            keyText={'Email'}
+                            valueText={(displayWatchState ? email : defaultValues?.email) || ''}
+                          />
                         </LayoutGrid>
                       ) : (
                         <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 6 }}>
-                          <KeyValue keyText={'Entity Name'} valueText={defaultValues?.entityName || ''} />
-                          <KeyValue keyText={'Entity Type'} valueText={entityTypeLabel || ''} />
-                          <KeyValue keyText={'ABN'} valueText={formatAbn(defaultValues?.abn ?? '')} />
+                          <KeyValue
+                            keyText={'Entity Name'}
+                            valueText={(displayWatchState ? entityName : defaultValues?.entityName) || ''}
+                          />
+                          <KeyValue
+                            keyText={'Entity Type'}
+                            valueText={
+                              (displayWatchState
+                                ? entityTypeOptions.find((o) => o.value === entityType)?.label
+                                : entityTypeLabel) || ''
+                            }
+                          />
+                          <KeyValue
+                            keyText={'ABN'}
+                            valueText={formatAbn((displayWatchState ? abn : defaultValues?.abn) ?? '')}
+                          />
                         </LayoutGrid>
                       )}
                       {errorText && (
@@ -355,8 +472,9 @@ export const AddEntityDrawer = ({
                       {item.subtitles.join(' • ')}
                     </Typography>
                   </ListItemText>
-                  {getEntityHref && (
+                  {getEntityHref && getEntityHref(item) && (
                     <IconButton
+                      component="a"
                       disabled={isLoading}
                       size="small"
                       target="_blank"

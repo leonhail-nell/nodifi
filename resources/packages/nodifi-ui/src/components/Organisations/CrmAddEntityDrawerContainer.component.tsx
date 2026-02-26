@@ -11,7 +11,7 @@ import {
 import { useNotifications } from '../../providers';
 import { GetApplicableEntitySchemaType } from '../../schemas/GetApplicableEntity.schema';
 import { EntityStructureNodeData } from '../../types';
-import { AddEntityDrawer, AddEntityDrawerContact } from './AddEntityDrawer.component';
+import { AddEntityDrawer } from './AddEntityDrawer.component';
 
 type CrmAddEntityDrawerContainerProps = {
   open: boolean;
@@ -82,7 +82,7 @@ export const CrmAddEntityDrawerContainer = ({
   }, []);
 
   const handleLinkExisting = useCallback(
-    (contact: AddEntityDrawerContact) => {
+    (contact: App.Data.ApplicableEntityData) => {
       if (!nodeData?.nodeId || !kind) {
         notifications.addNotification({ title: 'Missing part or kind id', severity: 'error' });
         return;
@@ -107,7 +107,7 @@ export const CrmAddEntityDrawerContainer = ({
   );
 
   const getEntityHref = useCallback(
-    (contact: AddEntityDrawerContact) =>
+    (contact: App.Data.ApplicableEntityData) =>
       type === CrmEnumsEntityType.Organisation
         ? organisationsPaths.organisations.organisation.home.href(contact.id)
         : individualsPaths.individuals.individual.home.href(contact.id),
