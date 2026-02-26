@@ -28,7 +28,9 @@ class SmsData extends Data
     public static function fromSmsMessages(Collection $smsCollection): self
     {
         return new static(
-            to: $smsCollection->first()?->recipient?->display_name ?: $smsCollection->first()?->mobile_number,
+            to: $smsCollection->first()?->recipient?->display_name
+                ?: $smsCollection->first()?->individual?->display_name
+                ?: $smsCollection->first()?->mobile_number,
             messages: SmsMessageData::collection($smsCollection->values()),
             smsSender: $smsCollection->first()?->sms_from_name ?: self::DEFAULT_SMS_SENDER,
         );

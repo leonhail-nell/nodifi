@@ -534,10 +534,12 @@ export { useSimpleKYCSearch } from './SimpleKYC/useSimpleKYCSearch';
 
 // SMS Widget
 export { useGetAvailableRecipients } from './SmsWidget/useGetAvailableRecipients';
+export { useGetIndividualSmsTemplates } from './SmsWidget/useGetIndividualSmsTemplates';
 export { useGetSmsTemplates } from './SmsWidget/useGetSmsTemplates';
+export { usePaginatedIndividualSmsList } from './SmsWidget/usePaginatedIndividualSmsList';
 export { usePaginatedSmsList } from './SmsWidget/usePaginatedSmsList';
+export { useSendIndividualSms } from './SmsWidget/useSendIndividualSms';
 export { useSendSms } from './SmsWidget/useSendSms';
-export { useApplicationBarSms } from './useApplicationBarSms';
 
 // Todos
 export { useCreateTodo } from './useCreateTodo';

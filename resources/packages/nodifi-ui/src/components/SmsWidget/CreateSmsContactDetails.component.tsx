@@ -20,6 +20,7 @@ import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 interface CreateSmsContactDetailsProps {
   recipients: App.SMS.Data.Responses.RecipientData[];
   senderId: string;
+  disableRecipientSelection?: boolean;
 }
 
 const RecipientOption = memo(({ option, ...props }: { option: App.SMS.Data.Responses.RecipientData }) => {
@@ -38,7 +39,11 @@ const RecipientOption = memo(({ option, ...props }: { option: App.SMS.Data.Respo
   );
 });
 
-export const CreateSmsContactDetails = ({ recipients, senderId }: CreateSmsContactDetailsProps) => {
+export const CreateSmsContactDetails = ({
+  recipients,
+  senderId,
+  disableRecipientSelection = false,
+}: CreateSmsContactDetailsProps) => {
   const { control, setValue, getValues } = useFormContext<CreateSmsSchemaType>();
 
   const formatMobile = useCallback((numberInput: string) => {
@@ -83,49 +88,54 @@ export const CreateSmsContactDetails = ({ recipients, senderId }: CreateSmsConta
   );
 
   return (
-    <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
+    <LayoutGrid spacing={2} variant={'container'} breakPoints={{ xs: 12, sm: 6 }}>
       <Stack spacing={2} direction={'row'} alignItems={'center'}>
         <Typography variant={'small'} fontWeight={600}>
           To:
         </Typography>
-        <Controller
-          control={control}
-          name={'recipientId'}
-          render={({ field: { ref, onChange, value, ...field } }) => (
-            <Autocomplete
-              id={'recipient'}
-              fullWidth
-              noOptionsText={'No recipients found'}
-              onChange={(_, data) => {
-                setValue('mobileNumber', data?.id === 'other' ? removeMobileFormat(data?.mobilePhone ?? '') : '');
-                onChange(data?.id ?? '');
-              }}
-              value={
-                value === 'other'
-                  ? { id: 'other', name: null, mobilePhone: formatMobile(getValues('mobileNumber')) }
-                  : (recipients.find((o) => o.id === value) ?? null)
-              }
-              options={recipients ?? []}
-              isOptionEqualToValue={(option, value) => option.id === value.id}
-              getOptionLabel={(option) => (option.name ? `${option.name}` : formatMobile(option.mobilePhone))}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  {...field}
-                  InputProps={{ ...params.InputProps, disableUnderline: true }}
-                  inputRef={ref}
-                  variant={'standard'}
-                />
-              )}
-              renderOption={(props, option) => <RecipientOption {...props} key={option.id} option={option} />}
-              filterOptions={(options, params) => filterOptions(options, params)}
-              selectOnFocus
-              clearOnBlur
-              filterSelectedOptions
-              openOnFocus={false}
-            />
-          )}
-        />
+        {disableRecipientSelection ? (
+          (recipients[0].name ?? 'Unknown')
+        ) : (
+          <Controller
+            control={control}
+            name={'recipientId'}
+            render={({ field: { ref, onChange, value, ...field } }) => (
+              <Autocomplete
+                id={'recipient'}
+                fullWidth
+                readOnly={disableRecipientSelection}
+                noOptionsText={'No recipients found'}
+                onChange={(_, data) => {
+                  setValue('mobileNumber', data?.id === 'other' ? removeMobileFormat(data?.mobilePhone ?? '') : '');
+                  onChange(data?.id ?? '');
+                }}
+                value={
+                  value === 'other'
+                    ? { id: 'other', name: null, mobilePhone: formatMobile(getValues('mobileNumber')) }
+                    : (recipients.find((o) => o.id === value) ?? null)
+                }
+                options={recipients ?? []}
+                isOptionEqualToValue={(option, value) => option.id === value.id}
+                getOptionLabel={(option) => (option.name ? `${option.name}` : formatMobile(option.mobilePhone))}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    {...field}
+                    InputProps={{ ...params.InputProps, disableUnderline: true }}
+                    inputRef={ref}
+                    variant={'standard'}
+                  />
+                )}
+                renderOption={(props, option) => <RecipientOption {...props} key={option.id} option={option} />}
+                filterOptions={(options, params) => filterOptions(options, params)}
+                selectOnFocus
+                clearOnBlur
+                filterSelectedOptions
+                openOnFocus={false}
+              />
+            )}
+          />
+        )}
       </Stack>
 
       <Stack spacing={2} direction={'row'} alignItems={'center'}>

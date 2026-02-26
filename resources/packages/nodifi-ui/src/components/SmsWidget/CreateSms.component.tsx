@@ -11,6 +11,7 @@ interface CreateSmsProps extends StackProps {
   senderId?: string;
   onClickSend?: () => void;
   onClickTemplate?: () => void;
+  disableRecipientSelection?: boolean;
 }
 
 export const CreateSms = ({
@@ -18,6 +19,7 @@ export const CreateSms = ({
   senderId = 'Nodifi',
   onClickSend,
   onClickTemplate,
+  disableRecipientSelection = false,
   ...rest
 }: CreateSmsProps) => {
   const { register, watch } = useFormContext<CreateSmsSchemaType>();
@@ -36,7 +38,11 @@ export const CreateSms = ({
 
   return (
     <Stack spacing={1.5} {...rest}>
-      <CreateSmsContactDetails recipients={recipients} senderId={senderId} />
+      <CreateSmsContactDetails
+        recipients={recipients}
+        senderId={senderId}
+        disableRecipientSelection={disableRecipientSelection}
+      />
 
       <TextField
         multiline
