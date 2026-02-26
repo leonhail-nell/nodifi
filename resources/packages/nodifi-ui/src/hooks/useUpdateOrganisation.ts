@@ -17,6 +17,7 @@ export const useUpdateOrganisation = () => {
         data
       ),
     onSuccess: (_, { organisation }) => {
+      queryClient.invalidateQueries({ queryKey: ['deals', 'introducer-groups'] });
       queryClient.invalidateQueries({ queryKey: ['organisations', organisation] });
     },
   });

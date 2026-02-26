@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Crm\Enums\ListViewOption;
 use App\Enums\TrustType;
+use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
@@ -1104,5 +1106,48 @@ it('does not match filter on primary contact when individual is not a key contac
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())
             ->data->toHaveCount(0)
+        );
+});
+
+it('returns organisations that are introducers', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $active = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->introducesAsGroup(Group::factory()->create(['active' => 1]))
+        ->create([
+            'legal_name' => 'Foo Pty Ltd',
+            'business_name' => 'AAA',
+            'kind_id' => Kinds\Business::trust()->value,
+            'trust_type' => TrustType::UnitTrust,
+            'created_at' => '2020-01-01',
+            'updated_at' => '2020-02-02',
+            'archived_at' => null,
+        ]);
+
+    $inactive = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->introducesAsGroup(Group::factory()->create(['active' => 0]))
+        ->create([
+            'legal_name' => null,
+            'business_name' => 'Bar Pty Ltd',
+            'kind_id' => Kinds\Business::trust()->value,
+            'trust_type' => TrustType::UnitTrust,
+            'created_at' => '2020-01-01',
+            'updated_at' => '2020-02-02',
+            'archived_at' => null,
+        ]);
+
+    actingAs($user)
+        ->getJson(route('api.v2.organisations.index', [
+            'view' => ListViewOption::AllIntroducers->value,
+        ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe($active->id)
         );
 });

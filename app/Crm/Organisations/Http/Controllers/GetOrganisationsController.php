@@ -63,7 +63,9 @@ class GetOrganisationsController
                 )
                 ->when(
                     $view->isAllIntroducers(),
-                    fn (Builder $query) => $query->whereHas('introducerGroup')
+                    fn (Builder $query) => $query->whereHas('introducerGroup', fn ($query) => $query
+                        ->where('active', true)
+                    )
                 )
                 ->when(
                     $request->has('filter'),

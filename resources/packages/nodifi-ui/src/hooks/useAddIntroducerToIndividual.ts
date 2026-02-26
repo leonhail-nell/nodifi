@@ -21,6 +21,7 @@ export const useAddIntroducerToIndividual = () => {
     mutationFn: ({ individual, data }: UseAddIntroducerToIndividualRequest) =>
       clientApi.post(`individuals/${individual}/introducers`, data),
     onSuccess: (_, { individual }) => {
+      queryClient.invalidateQueries({ queryKey: ['deals', 'introducer-users'] });
       queryClient.invalidateQueries({ queryKey: ['individuals', individual] });
       queryClient.invalidateQueries({ queryKey: ['individuals', individual, 'introducers'] });
     },

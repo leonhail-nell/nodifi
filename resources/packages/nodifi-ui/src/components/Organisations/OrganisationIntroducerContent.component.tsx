@@ -114,7 +114,7 @@ export const OrganisationIntroducerContent = ({
       </Stack>
       <IntroducerContactsTable
         contacts={introducerData.introducerContacts}
-        showAddIntroducerContact={!introducerData.isAfx}
+        showAddIntroducerContact={!introducerData.isAfx && introducerData.isActive}
       />
       <ApplicationsTable applications={introducerData.applications} />
       <LoansTable loans={introducerData.loans} showStartDate={false} showMaturityDate={false} />
