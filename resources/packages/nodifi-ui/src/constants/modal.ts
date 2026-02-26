@@ -4,7 +4,7 @@ export const Modal = {
   DeleteDialog: 'delete-dialog',
   EditAccommodationExpenses: 'edit-accommodation-expenses-drawer',
   ErrorDialog: 'error-dialog',
-  GlassGuideDrawer: 'glass-guide-drawer',
+  AutograbDrawer: 'autograb-drawer',
   KeyContactDeleteDialog: 'key-contacts-delete-dialog',
   QuoteResultsBasicTerms: 'quote-results-edit-basic-terms-drawer',
   QuoteResultsGenerateQuotePdf: 'quote-results-generate-quote-pdf-drawer',

@@ -7,7 +7,12 @@ export const nodifiCRMRedirectRoutes = () => [
   {
     path: '/glass-guide',
     loader: ({ request }: LoaderFunctionArgs) =>
-      redirect(`${paths.tools.glassGuide.href()}${getSearchParamsFromRequest(request)}`),
+      redirect(`${paths.tools.autograb.href()}${getSearchParamsFromRequest(request)}`),
+  },
+  {
+    path: '/autograb',
+    loader: ({ request }: LoaderFunctionArgs) =>
+      redirect(`${paths.tools.autograb.href()}${getSearchParamsFromRequest(request)}`),
   },
   {
     path: '/abn-lookup',

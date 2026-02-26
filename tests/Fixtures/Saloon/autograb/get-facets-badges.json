@@ -1,0 +1,7 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": ["application/json"]
+  },
+  "data": "{\"success\":true,\"badge\":[{\"value\":\"SE Ltd\",\"count\":6},{\"value\":\"SE LTD\",\"count\":2},{\"value\":\"Sprint\",\"count\":3},{\"value\":\"Sprinter\",\"count\":5},{\"value\":\"Sprinter SR\",\"count\":1},{\"value\":\"SR\",\"count\":4}]}"
+}

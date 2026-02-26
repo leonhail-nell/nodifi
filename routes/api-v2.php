@@ -31,6 +31,13 @@ use App\ApplicationForms\People\Middleware\AuthorizeBusinessDetails;
 use App\ApplicationForms\PreferencesAndPriorities\Controllers as PreferencesAndPriorities;
 use App\ApplicationForms\References\Controllers as References;
 use App\ApplicationForms\RoleTree\Controllers as RoleTree;
+use App\Autograb\Http\Controllers\GetFacetsController;
+use App\Autograb\Http\Controllers\GetVehicleByRegoController;
+use App\Autograb\Http\Controllers\GetVehicleByVinController;
+use App\Autograb\Http\Controllers\GetVehicleController;
+use App\Autograb\Http\Controllers\GetVehiclePhotosController;
+use App\Autograb\Http\Controllers\PredictValuationController;
+use App\Autograb\Http\Controllers\SearchVehiclesController;
 use App\BankStatements\Http\Controllers as BankStatements;
 use App\BankStatements\Http\Middleware\BankStatementsBasicAuth;
 use App\Calculators\BusinessActivityStatements\Controllers\CalculateBasController;
@@ -994,6 +1001,16 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         Route::get('/auto-details', [GlassGuideController::class, 'autoDetails'])->name('auto-details');
         Route::get('/vehicle-specification', [GlassGuideController::class, 'vehicleSpecification'])->name('vehicle-specification');
         Route::get('/kilometer-adjustment', [GlassGuideController::class, 'kilometerAdjustment'])->name('kilometer-adjustment');
+    });
+
+    Route::prefix('autograb')->name('autograb.')->group(function () {
+        Route::get('/facets', GetFacetsController::class)->name('facets');
+        Route::get('/search', SearchVehiclesController::class)->name('search');
+        Route::get('/vehicles/vins/{vin}', GetVehicleByVinController::class)->name('vin');
+        Route::get('/vehicles/regos/{rego}', GetVehicleByRegoController::class)->name('rego');
+        Route::get('/vehicles/{vehicleId}/photos', GetVehiclePhotosController::class)->name('vehicle.photos');
+        Route::get('/vehicles/{vehicleId}', GetVehicleController::class)->name('vehicle');
+        Route::post('/valuations/predict', PredictValuationController::class)->name('valuation');
     });
 
     Route::prefix('kyc')->name('kyc.')->group(function () {

@@ -18,6 +18,7 @@ interface BaseDrawerProps extends ComponentPropsWithoutRef<typeof Drawer> {
   children?: ReactNode;
   onClose: () => void;
   title?: string;
+  image?: ReactNode;
   description?: string;
   actionsSx?: SxProps<Theme>;
   actions?: ModalActions[];
@@ -35,6 +36,7 @@ interface BaseDrawerProps extends ComponentPropsWithoutRef<typeof Drawer> {
 
 export const BaseDrawer = ({
   title,
+  image,
   description,
   onClose,
   children,
@@ -66,7 +68,7 @@ export const BaseDrawer = ({
       {...rest}
     >
       <Stack height={'100%'} direction={'column'}>
-        <BaseDrawerHeader title={title} onClose={onClose} />
+        <BaseDrawerHeader title={title} image={image} onClose={onClose} />
 
         {description && (
           <Stack paddingX={{ xs: 2, md: 3 }} paddingBottom={{ xs: 2, md: 3 }}>

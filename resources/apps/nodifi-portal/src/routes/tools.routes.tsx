@@ -15,8 +15,8 @@ export const toolsRoutes = ({ queryClient }: { queryClient: QueryClient }): Rout
         lazy: async () => await import('@/pages/MyCRMTools.page').then(convertModule()),
       },
       {
-        path: paths.tools.glassGuide.path,
-        lazy: async () => await import('@nodifi/pages/Tools/GlassGuide.page').then(convertModule()),
+        path: paths.tools.autograb.path,
+        lazy: async () => await import('@nodifi/pages/Tools/Autograb.page').then(convertModule()),
       },
       {
         path: paths.tools.abnLookup.path,

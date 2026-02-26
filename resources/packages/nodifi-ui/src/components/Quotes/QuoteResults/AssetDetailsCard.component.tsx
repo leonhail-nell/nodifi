@@ -8,7 +8,6 @@ interface AssetDetailsCardProps {
   vendorType?: string;
   assetCondition?: string;
   assetYear?: string;
-  nvic?: string;
 }
 
 export function AssetDetailsCard({
@@ -18,7 +17,6 @@ export function AssetDetailsCard({
   vendorType,
   assetCondition,
   assetYear,
-  nvic,
 }: AssetDetailsCardProps) {
   return (
     <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
@@ -28,7 +26,6 @@ export function AssetDetailsCard({
       <KeyValue keyText={'Vendor Type'} valueText={vendorType || '-'} />
       <KeyValue keyText={'Asset Condition'} valueText={assetCondition || '-'} />
       <KeyValue keyText={'Asset Year'} valueText={assetYear || '-'} />
-      <KeyValue keyText={'NVIC'} valueText={nvic?.toUpperCase() || '-'} />
     </LayoutGrid>
   );
 }

@@ -24,13 +24,6 @@ export const MotorVehicle = () => {
   return (
     <LayoutGrid columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
       <FieldWrapper
-        fieldId={'nvic'}
-        label={'NVIC'}
-        error={!!errors.additionalInformation?.nvic}
-        errorMessage={errors.additionalInformation?.nvic?.message}
-        renderField={(error) => <TextField id={'nvic'} error={error} {...register('additionalInformation.nvic')} />}
-      />
-      <FieldWrapper
         fieldId={'vin'}
         label={'VIN'}
         error={!!errors.additionalInformation?.vin}

@@ -1,0 +1,7 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": ["application/json"]
+  },
+  "data": "{\"error\":true,\"message\":\"Too many vehicles, you must return at least make, model, badge, series, year\"}"
+}

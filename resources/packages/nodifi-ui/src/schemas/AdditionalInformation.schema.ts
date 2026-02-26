@@ -4,7 +4,7 @@ import { isNonFutureDate } from '@nodifi/utils';
 import { z } from 'zod';
 
 export const additionalInformationSchema = z.object({
-  nvic: z.string().max(20, { error: t('string.max', { ns: 'fields', field: 'NVIC', max: '20' }) }),
+  nvic: z.string().max(20, { error: t('string.max', { ns: 'fields', field: 'Vehicle ID', max: '20' }) }),
   vin: z.string().length(17, { error: 'VIN must be 17 characters long' }).or(z.literal('')),
   serialNumber: z.string().max(50, { error: t('string.max', { ns: 'fields', field: 'Serial Number', max: '50' }) }),
   engineNumber: z.string().max(255, { error: t('string.max', { ns: 'fields', field: 'Engine number', max: '255' }) }),

@@ -10,10 +10,10 @@ import SearchOutlined from '@mui/icons-material/SearchOutlined';
 
 export const CRMTools = [
   {
-    id: 'glassGuide',
-    label: `Glass's Guide`,
-    link: '/glass-guide',
-    description: 'Get vehicle information and price guides.',
+    id: 'autograb',
+    label: 'Autograb',
+    link: '/autograb',
+    description: 'Get vehicle information and specifications.',
     icon: DirectionsCarOutlined,
   },
   {

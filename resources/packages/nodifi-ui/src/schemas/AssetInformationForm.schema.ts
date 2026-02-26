@@ -35,7 +35,7 @@ export const assetInformationFormSchema = z
       .optional(),
     assetNvic: z
       .string({
-        error: 'NVIC required',
+        error: 'Vehicle required',
       })
       .optional(),
     assetRetailValue: z.string().optional(),
@@ -98,8 +98,8 @@ export const assetInformationFormSchema = z
     if (value.assetType === EnumsQuoteAssetType.MotorVehicle && value.vehicleKnown === true && !value.assetNvic) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'NVIC required',
-        path: ['nvic'],
+        message: 'Vehicle required',
+        path: ['assetNvic'],
       });
     }
 

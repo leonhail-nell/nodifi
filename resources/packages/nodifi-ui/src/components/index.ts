@@ -10,6 +10,14 @@ export { AbnLookupDrawerTable } from './AbnLookup/AbnLookupDrawerTable.component
 export { AbnLookupFilters } from './AbnLookup/AbnLookupFilters.component';
 export type { FilterType } from './AbnLookup/AbnLookupFilters.component';
 export { AbnLookupTable } from './AbnLookup/AbnLookupTable.component';
+// Autograb components
+export { Autograb } from './Autograb/Autograb.component';
+export { AutograbPlaceholder } from './Autograb/AutograbPlaceholder.component';
+export { AutograbValuationTable } from './Autograb/AutograbValuationTable.component';
+export { AutograbVehicleCard } from './Autograb/AutograbVehicleCard.component';
+export { AutograbVehicleSelector } from './Autograb/AutograbVehicleSelector.component';
+export { AutograbVehicleSpecification } from './Autograb/AutograbVehicleSpecification.component';
+
 export { ContactHeader } from './Applications/ContactHeader.component';
 export { UserDetails } from './Applications/UserDetails.component';
 export { PageTitleActionButtons } from './common/Page/PageTitleActionButtons.component';
@@ -611,15 +619,6 @@ export { TextEditorLinkMenu } from './Forms/TextEditorField/TextEditorLinkMenu.c
 export { TextEditorSelectHeading } from './Forms/TextEditorField/TextEditorSelectHeading.component';
 export { TextEditorStyleButtons } from './Forms/TextEditorField/TextEditorStyleButtons.component';
 export { TextEditorUnstyleButtons } from './Forms/TextEditorField/TextEditorUnstyleButtons.component';
-
-// GlassGuide components
-export { GlassGuide } from './GlassGuide/GlassGuide.component';
-export { GlassGuideCard } from './GlassGuide/GlassGuideCard.component';
-export { GlassGuideCardTable } from './GlassGuide/GlassGuideCardTable.component';
-export { GlassGuideCardVehicleDetails } from './GlassGuide/GlassGuideCardVehicleDetails.component';
-export { GlassGuidePlaceholder } from './GlassGuide/GlassGuidePlaceholder.component';
-export { GlassGuideVehicleSelector } from './GlassGuide/GlassGuideVehicleSelector.component';
-export { GlassGuideVehicleSpecification } from './GlassGuide/GlassGuideVehicleSpecification.component';
 
 // GroupSettings components
 export { GroupSettingEquifax } from './GroupSettings/GroupSettingEquifax.component';

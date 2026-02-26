@@ -10,7 +10,6 @@ export const MotorVehicleInformation = memo((props: { security: App.Enablement.D
 
   return (
     <LayoutGrid spacing={3} breakPoints={{ xs: 12, sm: 4, md: 3, lg: 2 }}>
-      <KeyValue keyText="NVIC" valueText={security.nvic} />
       <KeyValue keyText="VIN" valueText={security.vin} />
       <KeyValue keyText="Engine Number" valueText={security.engineNumber} />
       <KeyValue keyText="Registration Number" valueText={security.registrationNumber} />

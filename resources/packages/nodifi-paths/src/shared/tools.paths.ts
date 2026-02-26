@@ -3,9 +3,9 @@ export const tools = {
     path: 'tools',
     href: () => '/tools' as const,
 
-    glassGuide: {
-      path: 'glass-guide',
-      href: () => '/tools/glass-guide' as const,
+    autograb: {
+      path: 'autograb',
+      href: () => '/tools/autograb' as const,
     },
     abnLookup: {
       path: 'abr/search/abn',

@@ -1,7 +1,7 @@
 import { Box, Stack } from '@mui/material';
 import { ComponentPropsWithoutRef } from 'react';
 
-export const GlassGuidePlaceholder = ({ ...rest }: ComponentPropsWithoutRef<typeof Stack>) => {
+export const AutograbPlaceholder = ({ ...rest }: ComponentPropsWithoutRef<typeof Stack>) => {
   return (
     <Stack display={'flex'} direction={'column'} justifyContent={'space-between'} {...rest}>
       <Box

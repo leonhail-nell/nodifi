@@ -1,0 +1,59 @@
+{
+    "statusCode": 200,
+    "headers": {
+        "Content-Type": "application/json"
+    },
+    "data": {
+        "success": true,
+        "vehicle": {
+            "id": "4568590518845440",
+            "region": "au",
+            "title": "2021 Tesla Model 3 Rear-Wheel Drive Auto",
+            "year": "2021",
+            "make": "Tesla",
+            "model": "Model 3",
+            "badge": "Rear-Wheel Drive",
+            "series": null,
+            "model_year": "MY21",
+            "release_month": 11,
+            "release_year": 2021,
+            "body_type": "Sedan",
+            "body_config": null,
+            "transmission": "Reduction Gear",
+            "transmission_type": "Reduction Gear",
+            "wheelbase": null,
+            "wheelbase_type": null,
+            "fuel": "Electric",
+            "fuel_type": "Electric",
+            "engine": "Electric",
+            "engine_type": "Electric",
+            "drive": "RWD",
+            "drive_type": "Rear Wheel Drive",
+            "num_doors": 4,
+            "num_seats": 5,
+            "num_gears": 1,
+            "num_cylinders": null,
+            "capacity_cc": null,
+            "power_kw": null,
+            "torque_nm": null,
+            "range": null,
+            "options": [
+                {
+                    "detail": "Standard Paint",
+                    "price": 0
+                },
+                {
+                    "detail": "Paint - Black",
+                    "price": 1500
+                },
+                {
+                    "detail": "Full Self Driving Capability",
+                    "price": 10100
+                }
+            ]
+        },
+        "upstream_vehicle": "2021 TESLA MODEL 3 Sedan",
+        "confidence": "standard",
+        "additional_vehicles": []
+    }
+}

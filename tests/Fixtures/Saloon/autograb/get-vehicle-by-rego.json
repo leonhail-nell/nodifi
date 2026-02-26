@@ -1,0 +1,46 @@
+{
+    "statusCode": 200,
+    "headers": {
+        "Content-Type": "application/json"
+    },
+    "data": {
+        "success": true,
+        "vehicle": {
+            "id": "5655899674771456",
+            "region": "au",
+            "title": "2017 Toyota Hilux SR5 Auto 4x4 Double Cab",
+            "year": "2017",
+            "make": "Toyota",
+            "model": "Hilux",
+            "badge": "SR5",
+            "series": "GUN126R",
+            "model_year": "MY17",
+            "release_month": 7,
+            "release_year": 2015,
+            "body_type": "Utility",
+            "body_config": "Dual Cab",
+            "transmission": "Sports Automatic",
+            "transmission_type": "Automatic",
+            "wheelbase": null,
+            "wheelbase_type": null,
+            "fuel": "Diesel",
+            "fuel_type": "Diesel",
+            "engine": "2.8L",
+            "engine_type": "Piston",
+            "drive": "4WD",
+            "drive_type": "Four Wheel Drive",
+            "num_doors": 4,
+            "num_seats": 5,
+            "num_gears": 6,
+            "num_cylinders": 4,
+            "capacity_cc": 2755,
+            "power_kw": 130,
+            "torque_nm": 450,
+            "range": 1127,
+            "options": []
+        },
+        "upstream_vehicle": "2017 TOYOTA HILUX SR5 Utility",
+        "confidence": "standard",
+        "additional_vehicles": []
+    }
+}

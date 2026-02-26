@@ -1,0 +1,7 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": ["application/json"]
+  },
+  "data": "{\"prediction\":{\"id\":\"val_abc123\",\"vehicle_id\":\"5655899674771456\",\"kms\":85000,\"price\":32500.00,\"score\":0.92,\"retail_price\":35000.00,\"trade_price\":30000.00,\"adjustment\":null},\"rrp\":65000.00,\"success\":true}"
+}

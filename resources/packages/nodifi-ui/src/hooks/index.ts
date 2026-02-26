@@ -8,6 +8,15 @@ export { useSaveIntegration } from './AccountSettings/useSaveIntegration';
 export { useUpdateGroupTheme } from './AccountSettings/useUpdateGroupTheme';
 export { useUpdateTopSixLenders } from './AccountSettings/useUpdateTopSixLenders';
 export { useUploadLogo } from './AccountSettings/useUploadLogo';
+
+export {
+  useAutograbFacets,
+  useAutograbRegoSearch,
+  useAutograbSearchVehicles,
+  useAutograbValuation,
+  useAutograbVehicle,
+  useAutograbVinSearch,
+} from './Autograb';
 export { useApiValidationErrors } from './useApiValidationErrors';
 export { useLoaderData } from './useLoaderData';
 export { useLocalStorage } from './useLocalStorage';
@@ -618,15 +627,6 @@ export { useFormulas } from './useFormulas';
 export { useGetGroupIntroducers } from './useGetGroupIntroducers';
 export { useGetPrivateIntroducerGroups } from './useGetPrivateIntroducerGroups';
 export { useGetTheme } from './useGetTheme';
-export {
-  useGlassesGuideAutoDetails,
-  useGlassesGuideKilometerAdjustment,
-  useGlassesGuideManufacturers,
-  useGlassesGuideModels,
-  useGlassesGuideVariants,
-  useGlassesGuideVehicleSpec,
-  useGlassesGuideYears,
-} from './useGlassesGuide';
 export { useImpersonatableUsers } from './useImpersonatableUsers';
 export type { ImpersonatableGroup, ImpersonatableUser } from './useImpersonatableUsers';
 export { useImpersonation } from './useImpersonation';

@@ -28,11 +28,11 @@ import {
   vendorTypeOptions,
 } from '../../constants';
 import { QuoteFormSchemaType } from '../../schemas';
+import { Autograb } from '../Autograb/Autograb.component';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { YearField } from '../Forms/YearField.component';
-import { GlassGuide } from '../GlassGuide/GlassGuide.component';
 
 type AssetSubTypeOption = {
   label: string;
@@ -54,9 +54,8 @@ export const AssetInformationForm = ({
   resetField: UseFormResetField<QuoteFormSchemaType>;
   setValue: UseFormSetValue<QuoteFormSchemaType>;
 }) => {
-  const [glassGuideOpen, setGlassGuideOpen] = useState(false);
-  const [glassGuideAutoDetails, setGlassGuideAutoDetails] =
-    useState<App.Data.GlassGuide.AutoDetailsSpecificationData | null>();
+  const [autograbOpen, setAutograbOpen] = useState(false);
+  const [autograbVehicle, setAutograbVehicle] = useState<App.Autograb.Data.VehicleData | null>();
   const { errors } = useFormState({ control });
 
   const [vehicleKnown, assetType] = useWatch({
@@ -72,17 +71,15 @@ export const AssetInformationForm = ({
     setValue('assetInformation.electricVehicle', EnumsQuoteElectricVehicle.No);
   }, [setValue]);
 
-  const handleSearchNvic = useCallback(() => {
-    setGlassGuideOpen(!glassGuideOpen);
-  }, [setGlassGuideOpen, glassGuideOpen]);
+  const handleSearchVehicle = useCallback(() => {
+    setAutograbOpen(!autograbOpen);
+  }, [setAutograbOpen, autograbOpen]);
 
-  const handleSelectNvic = useCallback(
-    (selectedVehicle: App.Data.GlassGuide.AutoDetailsSpecificationData) => {
-      setValue('assetInformation.assetNvic', selectedVehicle.nvic);
-      setValue('assetInformation.assetRetailValue', selectedVehicle.rrp.value);
-      setValue('assetInformation.assetDealerValue', selectedVehicle.retail.value);
+  const handleSelectVehicle = useCallback(
+    (selectedVehicle: App.Autograb.Data.VehicleData) => {
+      setValue('assetInformation.assetNvic', selectedVehicle.id);
       setValue('assetInformation.yearOfManufacture', selectedVehicle.year);
-      setGlassGuideOpen(false);
+      setAutograbOpen(false);
     },
     [setValue]
   );
@@ -254,8 +251,8 @@ export const AssetInformationForm = ({
 
       {isMotorVehicleAsset && vehicleKnown === true ? (
         <FieldWrapper
-          fieldId={'nvicLabel'}
-          label={'NVIC'}
+          fieldId={'vehicleId'}
+          label={'Vehicle'}
           error={!!errors.assetInformation?.assetNvic}
           errorMessage={errors.assetInformation?.assetNvic?.message}
           renderField={(error, id) => (
@@ -267,7 +264,7 @@ export const AssetInformationForm = ({
                 {...register('assetInformation.assetNvic')}
                 error={error}
               />
-              <Button startIcon={<Search />} variant={'contained'} onClick={handleSearchNvic}>
+              <Button startIcon={<Search />} variant={'contained'} onClick={handleSearchVehicle}>
                 {getValues('assetInformation.assetNvic') ? 'Edit' : 'Search'}
               </Button>
             </Stack>
@@ -293,22 +290,28 @@ export const AssetInformationForm = ({
       )}
 
       <BaseDrawer
-        open={glassGuideOpen}
-        title="Glass's Guide"
-        onClose={() => setGlassGuideOpen(false)}
+        open={autograbOpen}
+        image={
+          <img
+            src="https://autograb.com.au/wp-content/uploads/2023/11/ourbrands_autograb.svg"
+            alt="Autograb"
+            height={28}
+          />
+        }
+        onClose={() => setAutograbOpen(false)}
         primaryAction={{
           text: 'Use Selected',
-          onClick: () => glassGuideAutoDetails && handleSelectNvic(glassGuideAutoDetails),
+          onClick: () => autograbVehicle && handleSelectVehicle(autograbVehicle),
           buttonProps: {
-            disabled: !glassGuideAutoDetails,
+            disabled: !autograbVehicle,
           },
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => setGlassGuideOpen(false),
+          onClick: () => setAutograbOpen(false),
         }}
       >
-        <GlassGuide onSelected={(autoDetails) => setGlassGuideAutoDetails(autoDetails)} />
+        <Autograb onSelected={(vehicle) => setAutograbVehicle(vehicle ?? null)} />
       </BaseDrawer>
     </LayoutGrid>
   );

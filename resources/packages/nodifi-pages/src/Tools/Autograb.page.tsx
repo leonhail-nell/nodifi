@@ -1,7 +1,7 @@
 import { CrmLoaderData } from '@nodifi/loaders';
 import { tools as paths } from '@nodifi/paths/shared/tools.paths';
 import {
-  GlassGuide as GlassGuideComponent,
+  Autograb as AutograbComponent,
   NavigationBack,
   PageContainer,
   PageContent,
@@ -11,7 +11,9 @@ import {
 } from '@nodifi/ui';
 import { ReactElement } from 'react';
 
-const GlassGuide = (): ReactElement => {
+const AUTOGRAB_LOGO_URL = 'https://autograb.com.au/wp-content/uploads/2023/11/ourbrands_autograb.svg';
+
+const Autograb = (): ReactElement => {
   const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
 
   return (
@@ -19,15 +21,16 @@ const GlassGuide = (): ReactElement => {
       <PageHeader>
         <PageTitle
           startAdornment={<NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />}
-          title="Glass's Guide"
+          title="Autograb"
+          endAdornment={<img src={AUTOGRAB_LOGO_URL} alt="Autograb" height={28} />}
         />
       </PageHeader>
 
       <PageContent>
-        <GlassGuideComponent />
+        <AutograbComponent />
       </PageContent>
     </PageContainer>
   );
 };
 
-export default GlassGuide;
+export default Autograb;

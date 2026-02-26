@@ -22,14 +22,13 @@ return [
             ],
         ],
 
-        // Example: Future integrations can be easily added
-        // 'equifax' => [
-        //     'enabled' => env('EQUIFAX_MOCK_GATEWAY_ENABLED', false),
-        //     'log_requests' => env('EQUIFAX_MOCK_GATEWAY_LOG_REQUESTS', false),
-        //     'strict_mode' => env('EQUIFAX_MOCK_GATEWAY_STRICT_MODE', false),
-        //     'handlers' => [
-        //         \App\Gateways\Equifax\Fake\EquifaxMockHandler::class,
-        //     ],
-        // ],
+        'autograb' => [
+            'enabled' => env('AUTOGRAB_MOCK_GATEWAY_ENABLED', false),
+            'log_requests' => env('AUTOGRAB_MOCK_GATEWAY_LOG_REQUESTS', false),
+            'strict_mode' => env('AUTOGRAB_MOCK_GATEWAY_STRICT_MODE', false),
+            'handlers' => [
+                \App\Autograb\Gateways\Fake\AutograbMockHandler::class,
+            ],
+        ],
     ],
 ];

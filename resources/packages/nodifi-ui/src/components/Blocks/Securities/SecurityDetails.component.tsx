@@ -7,15 +7,15 @@ import { Controller, useFormContext } from 'react-hook-form';
 import { Modal, conditionOptions } from '../../../constants';
 import { useModal } from '../../../hooks';
 import { SecuritiesEditFormSchemaType } from '../../../schemas';
+import { Autograb } from '../../Autograb/Autograb.component';
 import { BaseDrawer } from '../../common/BaseDrawer/BaseDrawer.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { YearField } from '../../Forms/YearField.component';
-import { GlassGuide } from '../../GlassGuide/GlassGuide.component';
 
 export const SecurityDetails = memo(({ kind }: { kind?: string }) => {
-  const [vehicle, setVehicle] = useState<App.Data.GlassGuide.AutoDetailsSpecificationData | null>();
-  const [open, close, isOpen] = useModal(Modal.GlassGuideDrawer);
+  const [vehicle, setVehicle] = useState<App.Autograb.Data.VehicleData | null>();
+  const [open, close, isOpen] = useModal(Modal.AutograbDrawer);
   const {
     formState: { errors },
     control,
@@ -24,12 +24,12 @@ export const SecurityDetails = memo(({ kind }: { kind?: string }) => {
   } = useFormContext<SecuritiesEditFormSchemaType>();
 
   const handleSelectVehicle = useCallback(
-    (vehicle: App.Data.GlassGuide.AutoDetailsSpecificationData) => {
+    (vehicle: App.Autograb.Data.VehicleData) => {
       setValue('securityDetails.yearOfManufacture', vehicle.year);
-      setValue('securityDetails.make', vehicle.manufacturerName);
-      setValue('securityDetails.model', vehicle.familyName);
-      setValue('securityDetails.variant', vehicle.variantName);
-      setValue('additionalInformation.nvic', vehicle.nvic);
+      setValue('securityDetails.make', vehicle.make);
+      setValue('securityDetails.model', vehicle.model);
+      setValue('securityDetails.variant', vehicle.badge ?? '');
+      setValue('additionalInformation.nvic', vehicle.id);
     },
     [setValue]
   );
@@ -38,7 +38,13 @@ export const SecurityDetails = memo(({ kind }: { kind?: string }) => {
     <>
       <BaseDrawer
         open={!!isOpen}
-        title={"Glass's Guide"}
+        image={
+          <img
+            src="https://autograb.com.au/wp-content/uploads/2023/11/ourbrands_autograb.svg"
+            alt="Autograb"
+            height={28}
+          />
+        }
         onClose={close}
         primaryAction={{
           text: 'Use Selected',
@@ -61,7 +67,7 @@ export const SecurityDetails = memo(({ kind }: { kind?: string }) => {
           },
         }}
       >
-        <GlassGuide onSelected={setVehicle} />
+        <Autograb onSelected={(v) => setVehicle(v ?? null)} />
       </BaseDrawer>
       <Stack spacing={1.5} useFlexGap>
         <Typography variant={'h3'} color="text.primary">

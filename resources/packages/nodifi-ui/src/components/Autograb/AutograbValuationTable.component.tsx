@@ -1,21 +1,21 @@
 import { DataGrid, gridClasses } from '@mui/x-data-grid';
 import { getTradeValues } from '@nodifi/utils';
-import { columns } from '../../constants/glassesGuide';
+import { valuationColumns } from '../../constants/autograb';
 
-export const GlassGuideCardTable = ({
-  autoDetails,
-  kilometerAdjustment,
+export const AutograbValuationTable = ({
+  valuation,
+  baseValuation,
   loading = false,
 }: {
-  autoDetails: App.Data.GlassGuide.AutoDetailsData;
-  kilometerAdjustment?: App.Data.GlassGuide.KilometersAdjustmentData;
+  valuation?: App.Autograb.Data.ValuationPredictionData;
+  baseValuation?: App.Autograb.Data.ValuationPredictionData;
   loading?: boolean;
 }) => {
   return (
     <DataGrid
-      rows={getTradeValues(autoDetails, kilometerAdjustment)}
+      rows={getTradeValues(valuation, baseValuation)}
       autoHeight
-      columns={columns}
+      columns={valuationColumns}
       hideFooterPagination
       disableColumnMenu
       disableColumnFilter
@@ -31,7 +31,7 @@ export const GlassGuideCardTable = ({
         '& .MuiDataGrid-row:hover': {
           bgcolor: 'transparent',
         },
-        '.glass-guide-data-table-header': (theme) => ({
+        '.autograb-valuation-table-header': (theme) => ({
           backgroundColor: theme.palette.grey[100],
           fontWeight: 600,
           fontSize: '0.86rem',
@@ -42,7 +42,6 @@ export const GlassGuideCardTable = ({
         },
         font: 'inherit',
         fontSize: '0.86rem',
-        // Disable cell click border
         [`& .${gridClasses.cell}:focus, & .${gridClasses.cell}:focus-within`]: {
           outline: 'none',
         },

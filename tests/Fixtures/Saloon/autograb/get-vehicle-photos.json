@@ -1,0 +1,7 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": ["application/json"]
+  },
+  "data": "{\"images\":[{\"url\":\"https://images.autograb.com.au/vehicles/stock/toyota-hilux-sr5-2017-high.jpg\",\"type\":\"stock\",\"match_confidence\":\"high\"},{\"url\":\"https://images.autograb.com.au/vehicles/stock/toyota-hilux-sr5-2017-medium.jpg\",\"type\":\"stock\",\"match_confidence\":\"medium\"},{\"url\":\"https://images.autograb.com.au/vehicles/generated/toyota-hilux-sr5-2017.jpg\",\"type\":\"generated\",\"match_confidence\":\"medium\"}],\"success\":true}"
+}

@@ -2,20 +2,20 @@ import Search from '@mui/icons-material/Search';
 import { Box, InputAdornment, List, ListItem, ListItemButton, TextField } from '@mui/material';
 import { useMemo, useState } from 'react';
 
-export const GlassGuideVehicleSelector = ({
-  selectedVehicle,
-  autoDetails,
+export const AutograbVehicleSelector = ({
+  selectedVehicleId,
+  vehicles,
   handleSelectVehicle,
 }: {
-  selectedVehicle: App.Data.GlassGuide.AutoDetailsData | null;
-  handleSelectVehicle: (item: App.Data.GlassGuide.AutoDetailsData) => void;
-  autoDetails?: App.Data.GlassGuide.AutoDetailsData[];
+  selectedVehicleId: string | null;
+  handleSelectVehicle: (vehicle: App.Autograb.Data.VehicleData) => void;
+  vehicles?: App.Autograb.Data.VehicleData[];
 }) => {
   const [filter, setFilter] = useState('');
 
   const filteredItems = useMemo(
-    () => autoDetails?.filter((item) => item.name.toLowerCase().includes(filter.toLowerCase())),
-    [autoDetails, filter]
+    () => vehicles?.filter((vehicle) => vehicle.title.toLowerCase().includes(filter.toLowerCase())),
+    [vehicles, filter]
   );
 
   return (
@@ -55,13 +55,13 @@ export const GlassGuideVehicleSelector = ({
       >
         <List>
           {filteredItems?.length
-            ? filteredItems.map((item) => (
+            ? filteredItems.map((vehicle) => (
                 <ListItemButton
-                  key={item.nvic}
-                  selected={selectedVehicle?.nvic === item.nvic}
-                  onClick={() => handleSelectVehicle(item)}
+                  key={vehicle.id}
+                  selected={selectedVehicleId === vehicle.id}
+                  onClick={() => handleSelectVehicle(vehicle)}
                 >
-                  {item.name}
+                  {vehicle.modelYear ? `${vehicle.title} (${vehicle.modelYear})` : vehicle.title}
                 </ListItemButton>
               ))
             : filter.length > 0 && <ListItem>No results found</ListItem>}

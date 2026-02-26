@@ -8,26 +8,6 @@ export const securityDetailsSchema = z
     make: z.string(),
     model: z.string(),
     variant: z.string(),
-    vehicle: z
-      .object({
-        nvic: z.string(),
-        model: z.string(),
-        name: z.string(),
-        rrp: z.string(),
-        year: z.string(),
-        tradeLow: z.string(),
-        trade: z.string(),
-        retail: z.string(),
-        classCode: z.string(),
-        className: z.string(),
-        releaseDate: z.string(),
-        adjustedKilometers: z.number(),
-        averageKilometers: z.number(),
-        averageKilometersFor: z.number(),
-        averageKilometersThen: z.number(),
-        calculatedKilometers: z.number(),
-      })
-      .partial(),
   })
   .partial();
 
