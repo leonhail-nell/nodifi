@@ -46,7 +46,7 @@ const ScenariosIndex = (): ReactElement => {
     return [
       {
         label: 'Scenario',
-        icon: Add,
+        startIcon: Add,
         onClick: handleCreateScenario,
       },
     ];
