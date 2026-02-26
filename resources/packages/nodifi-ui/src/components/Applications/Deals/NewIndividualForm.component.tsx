@@ -1,4 +1,4 @@
-import { Box, FormControlLabel, Stack, TextField } from '@mui/material';
+import { Box, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import { LayoutGridItem } from '@nodifi/ui/src/components';
 import { Control, FieldErrors, UseFormRegister, useWatch } from 'react-hook-form';
 import { CreateDealSchemaType } from '../../../schemas/CreateDeal.schema';
@@ -29,6 +29,8 @@ export const NewIndividualForm = ({ control, register, errors, isSubmitting }: N
       })}
     >
       <Stack spacing={2}>
+        <Typography variant="h4">New Contact</Typography>
+
         <LayoutGrid container rowSpacing={1} columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
           <FieldWrapper
             fieldId="applicant.newIndividual.firstName"

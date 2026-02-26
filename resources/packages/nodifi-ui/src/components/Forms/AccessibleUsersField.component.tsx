@@ -19,7 +19,7 @@ export const AccessibleUsersField = ({
   onChange,
   ...props
 }: AccessibleUsersFieldProps) => {
-  const [inputValue, setInputValue] = useState(defaultSelectedUser?.name || '');
+  const [inputValue, setInputValue] = useState('');
   const debouncedFilter = useDebounce(inputValue, 400);
 
   const { data: users, isFetching } = useAccessibleUsers({
@@ -42,6 +42,7 @@ export const AccessibleUsersField = ({
       value={selectedUser || null}
       onChange={(_, newValue, reason) => {
         setSelectedUser(newValue);
+        setInputValue('');
         onChange?.(_, newValue, reason);
       }}
     />

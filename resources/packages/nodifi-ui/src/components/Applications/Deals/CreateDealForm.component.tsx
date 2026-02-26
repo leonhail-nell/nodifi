@@ -4,9 +4,12 @@ import {
   CrmEnumsEntityType,
   EnumsApplicationsApplicationFormType,
   EnumsLeadsSource,
+  TypeOfEnumsApplicationsApplicationFormType,
+  TypeOfEnumsApplicationsProductType,
   TypeOfEnumsLeadsSource,
 } from '@nodifi/types';
 import { AccessibleUsersField, PageLoader } from '@nodifi/ui/src/components';
+import { validProductTypes } from '@nodifi/utils';
 import { useCallback, useEffect, useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useLocation } from 'react-router-dom';
@@ -19,6 +22,16 @@ import { CurrencyField } from '../../Forms/CurrencyField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { TextEditorField } from '../../Forms/TextEditorField/TextEditorField.component';
 import { ApplicantForm } from './ApplicantForm.component';
+
+const defaultProductType = (
+  applicationType?: TypeOfEnumsApplicationsApplicationFormType,
+  isForBusiness?: boolean
+): TypeOfEnumsApplicationsProductType | null => {
+  return (
+    validProductTypes(applicationType ?? EnumsApplicationsApplicationFormType.Individual, isForBusiness ?? false)[0] ??
+    null
+  );
+};
 
 export interface CreateDealFormProps {
   onSubmit?: (data: CreateDealSchemaType) => void;
@@ -42,7 +55,7 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
       assignTo: '',
       applicationType: state?.applicationType ?? EnumsApplicationsApplicationFormType.Individual,
       isForBusiness: false,
-      productType: null,
+      productType: defaultProductType(state?.applicationType, false),
       applicant: {
         type: state?.applicantType ?? CrmEnumsEntityType.Individual,
         id: state?.applicantId ?? '',
@@ -70,7 +83,7 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
       assignTo: currentUserData ? currentUserData.user.id : '',
       applicationType: state?.applicationType ?? EnumsApplicationsApplicationFormType.Individual,
       isForBusiness: false,
-      productType: null,
+      productType: defaultProductType(state?.applicationType, false),
       applicant: {
         type: state?.applicantType ?? CrmEnumsEntityType.Individual,
         id: state?.applicantId ?? '',
@@ -154,7 +167,7 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
       }
 
       if (name === 'isForBusiness') {
-        setValue('productType', null);
+        setValue('productType', defaultProductType(value.applicationType, value.isForBusiness));
       }
 
       // Set defaults for each application type.
@@ -169,7 +182,7 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
         setValue('applicant.id', '');
         setValue('applicant.name', '');
         setValue('applicant.isCreatingNew', false);
-        setValue('productType', null);
+        setValue('productType', defaultProductType(value.applicationType, value.isForBusiness));
       }
     });
 

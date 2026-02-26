@@ -1,4 +1,4 @@
-import { Autocomplete, Box, Stack, TextField } from '@mui/material';
+import { Autocomplete, Box, Stack, TextField, Typography } from '@mui/material';
 import { EnumsTrustType, NodifiEnumKindsBusiness } from '@nodifi/types';
 import { abnEntityDetails } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
@@ -61,6 +61,8 @@ export const NewOrganisationForm = ({
       })}
     >
       <Stack spacing={2}>
+        <Typography variant="h4">New Contact</Typography>
+
         <LayoutGrid container rowSpacing={1} columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }}>
           <FieldWrapper
             fieldId="applicant.newOrganisation.entityType"
