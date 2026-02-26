@@ -6,8 +6,10 @@ use App\Crm\Deals\Actions\CreateDeal;
 use App\Crm\Notifications\ApplicationAssigned;
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\ProductType;
+use App\Models\Application\Calculator;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
 use App\User;
 use Tests\TenantedTestCase;
 
@@ -63,3 +65,65 @@ it('notifies the owner if not being assigned to the creating broker', function (
 
     Notification::assertSentTo($otherUser, ApplicationAssigned::class);
 });
+
+it('creates scorecards for businesses', function () {
+    $group = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $user = User::factory()
+        ->create();
+
+    $user
+        ->defaultGroup()
+        ->associate($group)
+        ->save();
+
+    $wineBrothers = Organisation::factory()
+        ->wineBrothers()
+        ->ownedByBrokerGroup($group)
+        ->create();
+
+    app(CreateDeal::class)->__invoke(
+        assignTo: $user,
+        applicationType: ApplicationFormType::Business,
+        productType: ProductType::ChattelMortgageSSA,
+        applicant: $wineBrothers,
+    );
+
+    // Four scorecards, and an aggregate for the consolidated group.
+    expect(Calculator::all())
+        ->toHaveCount(5)
+        ->reject->isFinancialScorecard()->toHaveCount(0);
+})->only();
+
+it('creates scorecards for sole trader applicants', function () {
+    $group = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $user = User::factory()
+        ->create();
+
+    $user
+        ->defaultGroup()
+        ->associate($group)
+        ->save();
+
+    $wineBrothers = Organisation::factory()
+        ->wineBrothers()
+        ->ownedByBrokerGroup($group)
+        ->create();
+
+    app(CreateDeal::class)->__invoke(
+        assignTo: $user,
+        applicationType: ApplicationFormType::Commercial,
+        productType: ProductType::ChattelMortgageSSA,
+        applicant: Individual::firstWhere('first_name', 'Judy'),
+    );
+
+    expect(Calculator::all())
+        // One scorecard, and an aggregate for the consolidated group.
+        ->toHaveCount(2)
+        ->reject->isFinancialScorecard()->toHaveCount(0);
+})->only();

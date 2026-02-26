@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Crm\Deals\Actions;
 
 use App\Actions\Applications\CreateApplication;
+use App\Calculators\FinancialScorecards\Actions\CreateEntityScorecard;
 use App\Crm\Actions\SaveBusinessFromOrganisation;
 use App\Crm\Actions\SavePersonFromIndividual;
 use App\Enums\Applications\ApplicationFormType;
@@ -34,6 +35,7 @@ final readonly class CreateDeal
         private CreateApplication $createApplication,
         private SaveBusinessFromOrganisation $saveBusiness,
         private SavePersonFromIndividual $savePerson,
+        protected CreateEntityScorecard $createScorecard,
     ) {}
 
     public function __invoke(
@@ -41,13 +43,13 @@ final readonly class CreateDeal
         ApplicationFormType $applicationType,
         ?ProductType $productType,
         Individual|Organisation $applicant,
-        ?Source $leadSource,
-        ?Money $leadAmount,
-        ?Purpose $leadPurpose,
-        ?Group $introducerGroup,
-        ?User $introducerUser,
-        ?User $introducerSupportUser,
-        ?string $leadNotes,
+        ?Source $leadSource = null,
+        ?Money $leadAmount = null,
+        ?Purpose $leadPurpose = null,
+        ?Group $introducerGroup = null,
+        ?User $introducerUser = null,
+        ?User $introducerSupportUser = null,
+        ?string $leadNotes = null,
     ): Application {
         // Create the application using the existing action
         $application = $this->createApplication->__invoke(
@@ -159,6 +161,10 @@ final readonly class CreateDeal
             ->toLoan()
             ->asPrimaryApplicant()
             ->save();
+
+        // A person only requires a scorecard if they are the root entitiy
+        // of a commercial application.
+        $this->createScorecard->__invoke($person);
     }
 
     private function createOrUpdateLead(

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Actions;
 
+use App\Calculators\FinancialScorecards\Actions\CreateEntityScorecard;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -11,6 +12,10 @@ use App\Models\Crm\Organisation;
 
 class SaveBusinessFromOrganisation
 {
+    public function __construct(
+        protected CreateEntityScorecard $createScorecard,
+    ) {}
+
     public function __invoke(
         Organisation $organisation,
         Application $application,
@@ -48,6 +53,8 @@ class SaveBusinessFromOrganisation
                 'country' => $organisation->primaryBusinessLocation->country,
             ])->save();
         }
+
+        $this->createScorecard->__invoke($business);
 
         return $business->refresh();
     }
