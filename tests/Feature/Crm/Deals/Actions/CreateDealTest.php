@@ -95,7 +95,7 @@ it('creates scorecards for businesses', function () {
     expect(Calculator::all())
         ->toHaveCount(5)
         ->reject->isFinancialScorecard()->toHaveCount(0);
-})->only();
+});
 
 it('creates scorecards for sole trader applicants', function () {
     $group = Group::factory()
@@ -126,4 +126,4 @@ it('creates scorecards for sole trader applicants', function () {
         // One scorecard, and an aggregate for the consolidated group.
         ->toHaveCount(2)
         ->reject->isFinancialScorecard()->toHaveCount(0);
-})->only();
+});
