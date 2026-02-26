@@ -167,13 +167,13 @@ export const ActionsContent = () => {
   const showFactFindToggle = useMemo(() => applicationData?.showFactFind ?? false, [applicationData?.showFactFind]);
 
   const showBankStatements = useMemo(
-    () => !isCommercial && applicationData?.applicationUserContext?.isBankStatementsAvailable,
-    [isCommercial, applicationData?.applicationUserContext?.isBankStatementsAvailable]
+    () => applicationData?.applicationUserContext?.isBankStatementsAvailable,
+    [applicationData?.applicationUserContext?.isBankStatementsAvailable]
   );
 
   const showDocumentCollection = useMemo(
-    () => !isCommercial && applicationData?.applicationUserContext?.isDocumentCollectionAvailable,
-    [isCommercial, applicationData?.applicationUserContext?.isDocumentCollectionAvailable]
+    () => applicationData?.applicationUserContext?.isDocumentCollectionAvailable,
+    [applicationData?.applicationUserContext?.isDocumentCollectionAvailable]
   );
 
   const showBrokerAcknowledgement = useMemo(
@@ -510,7 +510,7 @@ export const ActionsContent = () => {
           onClick={handleDirectSubmit}
           disabled={applicationData?.closed}
           tooltip={applicationData?.closed ? 'Application status is Closed' : ''}
-          show={contextNeedsAction('submit-via-api') && showDirectIntegrations}
+          show={contextNeedsAction('submit-via-api') && showDirectIntegrations && !isCommercial}
         />
 
         <ActionButton

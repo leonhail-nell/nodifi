@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Data\Applications;
 
 use App\Data\Data;
-use App\Enums\Applications\ApplicationFormType;
 use App\Models\Application\Application;
 use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -31,11 +30,9 @@ class ApplicationUserContext extends Data
         return new self(
             isCoPilotReferredBy: $isCoPilotReferredBy,
             isEditApplicationDisabled: $application->isLocked() && $isCoPilotReferredBy,
-            isBankStatementsAvailable: (! $application->isCoPilot())
-                && $application->application_form_type !== ApplicationFormType::Commercial,
+            isBankStatementsAvailable: ! $application->isCoPilot(),
             isBankStatementsDisabled: blank($application->group?->mycrm_id) || $application->isClosed(),
-            isDocumentCollectionAvailable: (! $application->isCoPilot())
-                && $application->application_form_type !== ApplicationFormType::Commercial,
+            isDocumentCollectionAvailable: ! $application->isCoPilot(),
             isDocumentCollectionDisabled: $application->isClosed(),
             canUpdateApplicationOwner: (is_null($application->group?->crm) || $application->group->can_access_new_crm)
                 && User::query()
