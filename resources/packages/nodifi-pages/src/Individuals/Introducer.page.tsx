@@ -43,7 +43,7 @@ const Introducer = () => {
             </PageTitleMeta>
           )}
         </PageHeader>
-        <PageContent spacing={2}>
+        <PageContent spacing={2} sx={{ paddingTop: hasMultipleIntroducers ? 0 : 3 }}>
           {data?.soleTraderIntroducerGroup && (
             <OrganisationIntroducerContent introducerData={data.soleTraderIntroducerGroup} />
           )}

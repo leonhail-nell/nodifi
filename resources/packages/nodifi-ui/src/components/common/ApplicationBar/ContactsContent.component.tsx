@@ -68,7 +68,12 @@ const Applicant = memo(({ applicant }: { applicant: App.Enablement.Data.Individu
         {applicant.email && (
           <Stack direction="row" spacing={1} alignItems="center">
             <MailOutlined sx={{ fontSize: 14 }} />
-            <Typography variant={'small'}>{applicant.email}</Typography>
+            <Typography
+              variant={'small'}
+              sx={{ width: '220px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+            >
+              {applicant.email}
+            </Typography>
           </Stack>
         )}
       </Box>

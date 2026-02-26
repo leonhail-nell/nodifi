@@ -21,24 +21,25 @@ describe(GetPrivateIntroducersController::class, function () {
         )->assertUnauthorized();
     });
 
-    it('returns users whose default group has destination_group_id matching the given group', function () {
+    it('returns users from the introducer group that is a partner of the broker group', function () {
         $actor = $this->resolveActor('user');
         $brokerGroup = $actor->defaultGroup;
 
-        $introducerGroup1 = Group::factory()->introducer()->create(['destination_group_id' => $brokerGroup->id]);
-        $introducerGroup2 = Group::factory()->introducer()->create(['destination_group_id' => $brokerGroup->id]);
+        $introducerGroup = Group::factory()->introducer()->create(['destination_group_id' => $brokerGroup->id]);
 
-        $user1 = User::factory()->active()->create(['default_group_id' => $introducerGroup1->id]);
-        $user2 = User::factory()->active()->create(['default_group_id' => $introducerGroup2->id]);
+        $user1 = User::factory()->active()->create();
+        $user2 = User::factory()->active()->create();
+        $introducerGroup->users()->attach([$user1->id, $user2->id]);
 
-        // User in an unrelated introducer group — should not appear
-        $otherIntroducerGroup = Group::factory()->introducer()->create();
-        User::factory()->active()->create(['default_group_id' => $otherIntroducerGroup->id]);
+        // User in another partner group — should not appear
+        $otherIntroducerGroup = Group::factory()->introducer()->create(['destination_group_id' => $brokerGroup->id]);
+        $otherUser = User::factory()->active()->create();
+        $otherIntroducerGroup->users()->attach($otherUser->id);
 
         getJson(
             uri: route(
                 name: 'api.v2.referral-hubs.owned.available-introducers',
-                parameters: ['group' => $brokerGroup],
+                parameters: ['group' => $introducerGroup],
             ),
             headers: $this->authenticateAs($actor),
         )
@@ -52,18 +53,18 @@ describe(GetPrivateIntroducersController::class, function () {
             );
     });
 
-    it('returns an empty collection when no users have a matching destination group', function () {
+    it('returns an empty collection when the introducer group is not a partner of the broker group', function () {
         $actor = $this->resolveActor('user');
-        $brokerGroup = $actor->defaultGroup;
 
-        // Introducer group pointing to a different broker
-        $otherIntroducerGroup = Group::factory()->introducer()->create();
-        User::factory()->active()->create(['default_group_id' => $otherIntroducerGroup->id]);
+        // Introducer group pointing to a different broker — not a partner of the actor's group
+        $unrelatedGroup = Group::factory()->introducer()->create();
+        $user = User::factory()->active()->create();
+        $unrelatedGroup->users()->attach($user->id);
 
         getJson(
             uri: route(
                 name: 'api.v2.referral-hubs.owned.available-introducers',
-                parameters: ['group' => $brokerGroup],
+                parameters: ['group' => $unrelatedGroup],
             ),
             headers: $this->authenticateAs($actor),
         )

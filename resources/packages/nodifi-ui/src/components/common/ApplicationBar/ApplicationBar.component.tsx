@@ -261,6 +261,7 @@ export const ApplicationBar = () => {
                 height: '100%',
                 width: '100%',
                 minWidth: APPLICATIONBAR_WIDTH,
+                maxWidth: APPLICATIONBAR_WIDTH,
                 backgroundColor: theme.palette.background.paper,
                 borderLeft: '1px solid',
                 borderColor: theme.palette.grey[300],
