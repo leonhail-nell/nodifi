@@ -25,6 +25,10 @@ export const Button = (theme: Theme) => {
             '&:hover': {
               backgroundColor: theme.palette.primary.light,
             },
+            '&.Mui-disabled': {
+              backgroundColor: theme.palette.action.disabledBackground,
+              color: theme.palette.action.disabled,
+            },
           },
         },
         {

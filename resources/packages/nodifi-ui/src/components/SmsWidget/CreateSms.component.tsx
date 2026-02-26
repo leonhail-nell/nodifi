@@ -35,6 +35,7 @@ export const CreateSms = ({
   );
 
   const messageWatch = watch('message');
+  const mobileNumber = watch('mobileNumber');
 
   return (
     <Stack spacing={1.5} {...rest}>
@@ -55,7 +56,12 @@ export const CreateSms = ({
         {...register('message')}
       />
 
-      <CreateSmsFooter onClickSend={onClickSend} onClickTemplate={onClickTemplate} messageContent={messageWatch} />
+      <CreateSmsFooter
+        onClickSend={onClickSend}
+        onClickTemplate={onClickTemplate}
+        messageContent={messageWatch}
+        disableSend={!mobileNumber}
+      />
     </Stack>
   );
 };
