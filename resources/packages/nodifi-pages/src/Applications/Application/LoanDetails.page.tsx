@@ -1,4 +1,5 @@
 import {
+  LoanDetailsActions,
   LoanDetailsContent,
   PageContainer,
   PageContent,
@@ -20,7 +21,7 @@ const LoanDetails = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <PageTitle variant={'flexible'} title={'Loan Details'} />
+        <PageTitle variant={'flexible'} title={'Loan Details'} endAdornment={<LoanDetailsActions />} />
       </PageHeader>
       <PageContent>
         <LoanDetailsContent />

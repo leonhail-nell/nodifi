@@ -90,6 +90,7 @@ export { IndividualDetails } from './Applications/IndividualDetails.component';
 export { LenderLoanDetails } from './Applications/LenderLoanDetails.component';
 export { LinkedContactPreviewDrawer } from './Applications/LinkedContactPreviewDrawer.component';
 export { LinkStatusChip } from './Applications/LinkStatusChip.component';
+export { LoanDetailsActions } from './Applications/LoanDetailsActions.component';
 export { LoanDetailsContent } from './Applications/LoanDetailsContent.component';
 export { LoanPayoutDetails } from './Applications/LoanPayoutDetails.component';
 export { LoanSummaryPanel } from './Applications/LoanSummaryPanel.component';
