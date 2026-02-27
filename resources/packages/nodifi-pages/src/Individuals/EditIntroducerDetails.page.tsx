@@ -284,7 +284,9 @@ const EditIntroducerDetails = () => {
                   label="Email"
                   error={!!errors.email}
                   errorMessage={errors.email?.message}
-                  renderField={(error) => <TextField {...register('email')} fullWidth error={error} />}
+                  renderField={(error) => (
+                    <TextField {...register('email')} fullWidth error={error} disabled={introducerData?.isAfx} />
+                  )}
                 />
               </LayoutGridItem>
               <LayoutGridItem breakPoints={{ xs: 12, sm: 6 }}>
@@ -293,7 +295,15 @@ const EditIntroducerDetails = () => {
                   label="Phone"
                   error={!!errors.phone}
                   errorMessage={errors.phone?.message}
-                  renderField={(error) => <MaskedPhoneField name="phone" control={control} fullWidth error={error} />}
+                  renderField={(error) => (
+                    <MaskedPhoneField
+                      name="phone"
+                      control={control}
+                      fullWidth
+                      error={error}
+                      disabled={introducerData?.isAfx}
+                    />
+                  )}
                 />
               </LayoutGridItem>
             </LayoutGrid>

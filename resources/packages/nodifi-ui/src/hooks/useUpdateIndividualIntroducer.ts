@@ -9,7 +9,7 @@ type UseUpdateIndividualIntroducerRequest = {
   data: {
     introducer: boolean;
     introducerSupport: boolean;
-    email: string;
+    email?: string | null;
     phone?: string | null;
   };
 };

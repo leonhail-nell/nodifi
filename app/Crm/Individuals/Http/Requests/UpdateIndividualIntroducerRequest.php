@@ -21,7 +21,7 @@ final class UpdateIndividualIntroducerRequest extends FormRequest
                 'boolean',
             ],
             'email' => [
-                'required',
+                'nullable',
                 'string',
                 'email',
                 'max:255',

@@ -216,7 +216,7 @@ it('validates introducer support is required', function () {
         ->assertJsonValidationErrors(['introducerSupport']);
 });
 
-it('validates email is required', function () {
+it('allows email to be nullable', function () {
     $brokerGroup = Group::factory()
         ->newcrm()
         ->create();
@@ -236,6 +236,10 @@ it('validates email is required', function () {
     ]);
     $user->individuals()->attach($individual);
 
+    $user->userSetting->update([
+        'introducer_email' => 'test@example.com',
+    ]);
+
     actingAs($broker)
         ->patchJson(
             uri: route('api.v2.individuals.introducers.update', [
@@ -245,11 +249,14 @@ it('validates email is required', function () {
             data: [
                 'introducer' => true,
                 'introducerSupport' => true,
+                'email' => null,
                 'phone' => '0400000000',
             ],
         )
-        ->assertUnprocessable()
-        ->assertJsonValidationErrors(['email']);
+        ->assertNoContent();
+
+    expect($user->userSetting->fresh())
+        ->introducer_email->toBeNull();
 });
 
 it('allows phone to be nullable', function () {

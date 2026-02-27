@@ -6,7 +6,7 @@ export const editIndividualIntroducerSchema = z
   .object({
     introducer: z.boolean(),
     introducerSupport: z.boolean(),
-    email: z.string().email({ message: t('common.invalidFormat', '', { ns: 'fields', field: 'Email' }) }),
+    email: z.string().email().or(z.literal('')).optional().nullable(),
     phone: z
       .string()
       .nullable()
