@@ -27,6 +27,7 @@ import {
   TypeOfLayoutContext,
   vendorTypeOptions,
 } from '../../constants';
+import { AUTOGRAB_LOGO } from '../../constants/autograb';
 import { QuoteFormSchemaType } from '../../schemas';
 import { Autograb } from '../Autograb/Autograb.component';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
@@ -291,13 +292,7 @@ export const AssetInformationForm = ({
 
       <BaseDrawer
         open={autograbOpen}
-        image={
-          <img
-            src="https://autograb.com.au/wp-content/uploads/2023/11/ourbrands_autograb.svg"
-            alt="Autograb"
-            height={28}
-          />
-        }
+        image={<img src={AUTOGRAB_LOGO} alt="Autograb" height={28} />}
         onClose={() => setAutograbOpen(false)}
         primaryAction={{
           text: 'Use Selected',

@@ -9,9 +9,8 @@ import {
   PageTitle,
   useRouteLoaderData,
 } from '@nodifi/ui';
+import { AUTOGRAB_LOGO } from '@nodifi/ui/src/constants/autograb';
 import { ReactElement } from 'react';
-
-const AUTOGRAB_LOGO_URL = 'https://autograb.com.au/wp-content/uploads/2023/11/ourbrands_autograb.svg';
 
 const Autograb = (): ReactElement => {
   const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
@@ -22,7 +21,7 @@ const Autograb = (): ReactElement => {
         <PageTitle
           startAdornment={<NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />}
           title="Autograb"
-          endAdornment={<img src={AUTOGRAB_LOGO_URL} alt="Autograb" height={28} />}
+          endAdornment={<img src={AUTOGRAB_LOGO} alt="Autograb" height={28} />}
         />
       </PageHeader>
 

@@ -30,3 +30,5 @@ export const valuationColumns: GridColDef[] = [
     headerClassName: 'autograb-valuation-table-header',
   },
 ];
+
+export const AUTOGRAB_LOGO = `${import.meta.env.VITE_S3_URL}/img/autograb.svg`;

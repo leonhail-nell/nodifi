@@ -5,6 +5,7 @@ import { itemExists } from '@nodifi/utils';
 import { memo, useCallback, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { Modal, conditionOptions } from '../../../constants';
+import { AUTOGRAB_LOGO } from '../../../constants/autograb';
 import { useModal } from '../../../hooks';
 import { SecuritiesEditFormSchemaType } from '../../../schemas';
 import { Autograb } from '../../Autograb/Autograb.component';
@@ -38,13 +39,7 @@ export const SecurityDetails = memo(({ kind }: { kind?: string }) => {
     <>
       <BaseDrawer
         open={!!isOpen}
-        image={
-          <img
-            src="https://autograb.com.au/wp-content/uploads/2023/11/ourbrands_autograb.svg"
-            alt="Autograb"
-            height={28}
-          />
-        }
+        image={<img src={AUTOGRAB_LOGO} alt="Autograb" height={28} />}
         onClose={close}
         primaryAction={{
           text: 'Use Selected',
