@@ -27,8 +27,14 @@ describe(GetPrivateIntroducersController::class, function () {
 
         $introducerGroup = Group::factory()->introducer()->create(['destination_group_id' => $brokerGroup->id]);
 
-        $user1 = User::factory()->active()->create();
-        $user2 = User::factory()->active()->create();
+        $user1 = User::factory()->active()->create([
+            'first_name' => 'ZZZ',
+            'last_name' => '',
+        ]);
+        $user2 = User::factory()->active()->create([
+            'first_name' => 'AAA',
+            'last_name' => '',
+        ]);
         $introducerGroup->users()->attach([$user1->id, $user2->id]);
 
         // User in another partner group — should not appear
@@ -46,10 +52,8 @@ describe(GetPrivateIntroducersController::class, function () {
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
                 ->toHaveCount(2)
-                ->sequence(
-                    fn ($item) => $item->id->toBeIn([(string) $user1->id, (string) $user2->id]),
-                    fn ($item) => $item->id->toBeIn([(string) $user1->id, (string) $user2->id]),
-                )
+                ->{0}->name->toBe('AAA')
+                ->{1}->name->toBe('ZZZ')
             );
     });
 

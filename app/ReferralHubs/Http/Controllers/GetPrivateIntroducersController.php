@@ -28,7 +28,10 @@ class GetPrivateIntroducersController extends Controller
             ->first->hasKey($group->id);
 
         return ReferrerData::collection(
-            $introducerGroup?->users->filter->active->values()
+            $introducerGroup
+                ?->users
+                ->sortBy->name
+                ->values()
         );
     }
 }

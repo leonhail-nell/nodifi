@@ -32,7 +32,11 @@ const CreatePrivateIntroducerReferral = () => {
   const { data: afxGroups, isFetching: isAfxFetching } = useGetReferralPartners({ throwOnError: false });
   const { data: introducerGroups, isFetching: isPiFetching } = useGetPrivateIntroducerGroups({ throwOnError: false });
 
-  const groupList = useMemo(() => [...(introducerGroups ?? []), ...(afxGroups ?? [])], [introducerGroups, afxGroups]);
+  const groupList = useMemo(
+    () => [...(introducerGroups ?? []), ...(afxGroups ?? [])].sort((a, b) => a.name.localeCompare(b.name)),
+    [introducerGroups, afxGroups]
+  );
+
   const isFetching = isAfxFetching || isPiFetching;
 
   const afxGroupIds = useMemo(() => new Set((afxGroups ?? []).map((group) => group.id)), [afxGroups]);

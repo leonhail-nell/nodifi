@@ -25,6 +25,7 @@ class GetPrivateIntroducerGroups
         return Group::where('destination_group_id', $user->defaultGroup->id)
             ->active()
             ->get()
+            ->sortBy->name
             ->map(fn (Group $group) => GroupListData::fromGroup($group));
     }
 }

@@ -28,7 +28,13 @@ describe(GetPrivateIntroducerGroups::class, function () {
     it('returns groups with destination_group_id as GroupListData DTOs', function () {
         $defaultGroup = $this->actor->defaultGroup;
 
-        $introducerGroup = Group::factory()->create([
+        $introducerGroup1 = Group::factory()->create([
+            'name' => 'ZZZ',
+            'destination_group_id' => $defaultGroup->id,
+        ]);
+
+        $introducerGroup2 = Group::factory()->create([
+            'name' => 'AAA',
             'destination_group_id' => $defaultGroup->id,
         ]);
 
@@ -37,11 +43,12 @@ describe(GetPrivateIntroducerGroups::class, function () {
         );
 
         expect($result)
-            ->toHaveCount(1)
+            ->toHaveCount(2)
             ->first()->toBeInstanceOf(GroupListData::class)
-            ->first()->id->toBe((string) $introducerGroup->id)
-            ->first()->name->toBe($introducerGroup->name)
-            ->first()->slug->toBe($introducerGroup->slug);
+            ->first()->id->toBe((string) $introducerGroup2->id)
+            ->first()->name->toBe($introducerGroup2->name)
+            ->first()->slug->toBe($introducerGroup2->slug)
+            ->last()->id->toBe($introducerGroup1->id);
     });
 
     it('returns empty collection when no groups point to the default group', function () {

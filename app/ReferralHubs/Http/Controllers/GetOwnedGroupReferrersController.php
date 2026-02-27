@@ -32,7 +32,10 @@ class GetOwnedGroupReferrersController extends Controller
         );
 
         return ReferrerData::collection(
-            $group->users
+            $group
+                ->users
+                ->sortBy->name
+                ->values()
         );
     }
 }
