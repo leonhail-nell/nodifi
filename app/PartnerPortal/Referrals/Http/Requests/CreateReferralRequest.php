@@ -17,6 +17,7 @@ class CreateReferralRequest extends FormRequest
     public function rules()
     {
         $isForBusiness = $this->boolean('isForBusiness');
+
         $referralHub = match (true) {
             $this->has('referredById') && $this->has('groupId') => $this->authenticatedUser()->defaultGroup?->referralHub,
             default => ReferralHub::firstWhere('id', $this->input('referralHubId')),
@@ -104,6 +105,16 @@ class CreateReferralRequest extends FormRequest
                 'sometimes',
                 function ($attribute, string $value, $fail) use ($referralHub) {
                     $group = Group::find($value);
+
+                    $isPrivateIntroducer = $this->authenticatedUser()
+                        ->defaultGroupOrFail()
+                        ->partners
+                        ->filter->active
+                        ->contains->hasKey($value);
+
+                    if ($isPrivateIntroducer) {
+                        return;
+                    }
 
                     if (is_null($group)) {
                         $fail('Invalid group id.');

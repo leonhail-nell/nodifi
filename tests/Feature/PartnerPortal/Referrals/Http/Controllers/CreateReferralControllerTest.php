@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\post;
 use function Pest\Laravel\postJson;
 use function Pest\Laravel\withoutExceptionHandling;
@@ -946,4 +947,61 @@ describe(CreateReferralController::class, function () {
         Event::assertDispatched(ApplicationCreated::class);
         Event::assertDispatched(LeadCreated::class);
     });
+});
+
+it('creates a referral for a private introducer', function () {
+    Event::fake([
+        ApplicationCreated::class,
+        LeadCreated::class,
+    ]);
+
+    $platformGroup = Group::factory()
+        ->withGroupAppManager()
+        ->create([
+            'name' => 'Platform Group',
+        ]);
+
+    $user = User::factory()
+        ->nodifi()
+        ->create([
+            'default_group_id' => $platformGroup,
+        ]);
+
+    $introducerGroup = Group::factory()
+        ->introducer()
+        ->create([
+            'destination_group_id' => $user->defaultGroup->id,
+        ]);
+
+    $introducerUser = User::factory()->active()->create([
+        'default_group_id' => $introducerGroup->id,
+    ]);
+
+    $introducerUser->groups()->attach($introducerGroup);
+
+    actingAs($user)
+        ->postJson(
+            uri: route('api.v2.partner-portal.referrals.store'),
+            data: [
+                'isForBusiness' => true,
+                'loanAmount' => 25_000,
+                'loanPurpose' => Purchase::primeMover()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'email' => 'john@doe.com',
+                'submissionNotes' => 'This is a test note',
+                'hasClientsConsent' => true,
+                'groupId' => $introducerGroup->id,
+                'referredById' => $introducerUser->id,
+            ],
+        )
+        ->assertCreated()
+        ->tap(fn (TestResponse $response) => expect($response->json())
+            ->submittedTo->id->toBe($user->defaultGroup->id)
+            ->submittedBy->id->toBe($introducerUser->id)
+        );
+
+    Event::assertDispatched(ApplicationCreated::class);
+    Event::assertDispatched(LeadCreated::class);
 });
