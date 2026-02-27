@@ -47,7 +47,7 @@ export const IntroducerUser = ({
         <Stack spacing={1}>
           {!introducer.isActive && (
             <Stack spacing={1}>
-              <PageAlert severity="error" label={'Introducer is no longer active'} />
+              <PageAlert severity="error" variant="standard" label={'Introducer is no longer active'} />
             </Stack>
           )}
           {introducer.isAfx && (

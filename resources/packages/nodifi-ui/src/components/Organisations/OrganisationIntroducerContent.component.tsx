@@ -44,7 +44,7 @@ export const OrganisationIntroducerContent = ({
         <Stack spacing={1}>
           {!introducerData.isActive && (
             <Stack spacing={1}>
-              <PageAlert severity="error" label={'Introducer is no longer active'} />
+              <PageAlert severity="error" variant="standard" label={'Introducer is no longer active'} />
             </Stack>
           )}
           {introducerData.isAfx && (
