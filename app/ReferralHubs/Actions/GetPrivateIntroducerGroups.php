@@ -26,6 +26,7 @@ class GetPrivateIntroducerGroups
             ->active()
             ->get()
             ->sortBy->name
+            ->values()
             ->map(fn (Group $group) => GroupListData::fromGroup($group));
     }
 }
