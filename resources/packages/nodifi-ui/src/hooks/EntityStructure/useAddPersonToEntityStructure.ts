@@ -11,7 +11,6 @@ type AddPersonToEntityStructureRequest = {
         phone?: string;
         email?: string;
         partKindId: string;
-        duplicateChecked: boolean;
       }
     | {
         applicableEntityType?: string;

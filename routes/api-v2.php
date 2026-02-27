@@ -560,8 +560,10 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 });
 
                 Route::prefix('entity-structure')->name('entity-structure.')->group(function () {
+                    Route::post('add-person-applicant', EntityStructure\AddPersonApplicantToEntityStructureController::class)->name('add-person-applicant');
                     Route::post('add-person-spv', EntityStructure\AddPersonSpvToEntityStructureController::class)->name('add-person-spv');
                     Route::post('add-person-guarantor', EntityStructure\AddPersonGuarantorToEntityStructureController::class)->name('add-person-guarantor');
+                    Route::post('add-business-applicant', EntityStructure\AddBusinessApplicantToEntityStructureController::class)->name('add-business-applicant');
                     Route::post('add-business-spv', EntityStructure\AddBusinessSpvToEntityStructureController::class)->name('add-business-spv');
                     Route::post('add-business-guarantor', EntityStructure\AddBusinessGuarantorController::class)->name('add-business-guarantor');
 

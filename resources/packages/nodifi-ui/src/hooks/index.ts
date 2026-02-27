@@ -211,9 +211,11 @@ export { useUpdateSpv } from './CommercialLending/Discovery/useUpdateSpv';
 
 // Entity Structure
 export { useGetAvailableContacts } from './common/useGetAvailableContacts';
+export { useAddBusinessApplicantToEntityStructure } from './EntityStructure/useAddBusinessApplicantToEntityStructure';
 export { useAddBusinessGuarantorToEntityStructure } from './EntityStructure/useAddBusinessGuarantorToEntityStructure';
 export { useAddBusinessSpvToEntityStructure } from './EntityStructure/useAddBusinessSpvToEntityStructure';
 export { useAddBusinessToEntityStructure } from './EntityStructure/useAddBusinessToEntityStructure';
+export { useAddPersonApplicantToEntityStructure } from './EntityStructure/useAddPersonApplicantToEntityStructure';
 export { useAddPersonGuarantorToEntityStructure } from './EntityStructure/useAddPersonGuarantorToEntityStructure';
 export { useAddPersonSpvToEntityStructure } from './EntityStructure/useAddPersonSpvToEntityStructure';
 export { useAddPersonToEntityStructure } from './EntityStructure/useAddPersonToEntityStructure';

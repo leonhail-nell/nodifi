@@ -10,7 +10,6 @@ type AddBusinessSpvToEntityStructureRequest = {
         acn?: string;
         entityType: string;
         purpose?: string;
-        duplicateChecked: boolean;
       }
     | {
         organisationType?: string;

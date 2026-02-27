@@ -10,7 +10,6 @@ type AddPersonGuarantorToEntityStructureRequest = {
         phone?: string;
         email?: string;
         purpose: string;
-        duplicateChecked: boolean;
       }
     | {
         applicableEntityType?: string;

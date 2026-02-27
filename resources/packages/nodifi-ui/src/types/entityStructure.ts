@@ -6,6 +6,7 @@ export type TypeOfEntityStructureListViewVariant =
   (typeof EntityStructureListViewVariant)[KeyOfEntityStructureListViewVariant];
 
 export type EntityStructurePartKind =
+  | typeof NodifiEnumKindsPart.Applicant
   | typeof NodifiEnumKindsPart.BeneficialOwner
   | typeof NodifiEnumKindsPart.Director
   | typeof NodifiEnumKindsPart.Guarantor

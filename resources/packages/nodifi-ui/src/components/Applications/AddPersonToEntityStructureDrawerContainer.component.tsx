@@ -3,6 +3,7 @@ import { individuals as individualPaths } from '@nodifi/paths/shared/individuals
 import { CrmEnumsEntityType, NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import {
+  useAddPersonApplicantToEntityStructure,
   useAddPersonGuarantorToEntityStructure,
   useAddPersonSpvToEntityStructure,
   useAddPersonToEntityStructure,
@@ -49,12 +50,13 @@ export const AddPersonToEntityStructureDrawerContainer = ({
   const { data: contacts, isPending: isLoading } = useGetAvailableContacts(application, searchParams, open);
 
   const { mutate: addPersonToEntity, isPending: addPersonToEntityPending } = useAddPersonToEntityStructure();
+  const { mutate: addPersonApplicant, isPending: addPersonApplicantPending } = useAddPersonApplicantToEntityStructure();
   const { mutate: addPersonSpv, isPending: addPersonSpvPending } = useAddPersonSpvToEntityStructure();
   const { mutate: addPersonGuarantor, isPending: addPersonGuarantorPending } = useAddPersonGuarantorToEntityStructure();
 
   const isMutating = useMemo(
-    () => addPersonToEntityPending || addPersonSpvPending || addPersonGuarantorPending,
-    [addPersonGuarantorPending, addPersonSpvPending, addPersonToEntityPending]
+    () => addPersonToEntityPending || addPersonApplicantPending || addPersonSpvPending || addPersonGuarantorPending,
+    [addPersonApplicantPending, addPersonGuarantorPending, addPersonSpvPending, addPersonToEntityPending]
   );
 
   const { data: individualDuplicateData } = useGetDuplicateIndividuals(
@@ -113,18 +115,29 @@ export const AddPersonToEntityStructureDrawerContainer = ({
         return;
       }
 
+      if (partKindId === NodifiEnumKindsPart.Applicant) {
+        addPersonApplicant({ application, data }, { onSuccess });
+        return;
+      }
+
       if (partKindId === NodifiEnumKindsPart.SpecialPurposeVehicle) {
         addPersonSpv({ application, data }, { onSuccess });
         return;
       }
 
-      addPersonGuarantor({ application, data }, { onSuccess });
+      if (partKindId === NodifiEnumKindsPart.Guarantor) {
+        addPersonGuarantor({ application, data }, { onSuccess });
+        return;
+      }
+
+      throw new Error(`Unsupported part kind: ${partKindId}`);
     },
     [
       contacts,
       parentPartId,
       partKindId,
       filters.purpose,
+      addPersonApplicant,
       addPersonGuarantor,
       application,
       onSuccess,
@@ -139,7 +152,6 @@ export const AddPersonToEntityStructureDrawerContainer = ({
       lastName: filters.lastName ?? '',
       phone: filters.phone ?? '',
       email: filters.email ?? '',
-      duplicateChecked: true,
       partKindId: parentPartId ? partKindId : '',
       purpose: parentPartId ? '' : (filters.purpose ?? ''),
     };
@@ -149,12 +161,22 @@ export const AddPersonToEntityStructureDrawerContainer = ({
       return;
     }
 
+    if (partKindId === NodifiEnumKindsPart.Applicant) {
+      addPersonApplicant({ application, data }, { onSuccess });
+      return;
+    }
+
     if (partKindId === NodifiEnumKindsPart.SpecialPurposeVehicle) {
       addPersonSpv({ application, data }, { onSuccess });
       return;
     }
 
-    addPersonGuarantor({ application, data }, { onSuccess });
+    if (partKindId === NodifiEnumKindsPart.Guarantor) {
+      addPersonGuarantor({ application, data }, { onSuccess });
+      return;
+    }
+
+    throw new Error(`Unsupported part kind: ${partKindId}`);
   }, [
     filters.firstName,
     filters.lastName,
@@ -163,6 +185,7 @@ export const AddPersonToEntityStructureDrawerContainer = ({
     filters.purpose,
     parentPartId,
     partKindId,
+    addPersonApplicant,
     addPersonGuarantor,
     application,
     onSuccess,

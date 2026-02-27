@@ -87,7 +87,7 @@ final readonly class AddPersonToEntityStructure
             ]);
         }
 
-        if ($partKind === Kinds\Part::specialPurposeVehicle()) {
+        if ($partKind->equals(Kinds\Part::applicant(), Kinds\Part::specialPurposeVehicle())) {
             $this->createEntityScorecard->__invoke($person->refresh());
         }
 

@@ -101,7 +101,6 @@ export const AddPersonConsumerDrawerContainer = ({
         phone: filters.phone ?? '',
         email: filters.email ?? '',
       },
-      duplicateChecked: !!hasPossibleDuplicates,
     };
 
     addPerson({ application, data }, { onSuccess: onSuccess });
@@ -113,7 +112,6 @@ export const AddPersonConsumerDrawerContainer = ({
     individualPartKind,
     filters.lastName,
     filters.phone,
-    hasPossibleDuplicates,
     onSuccess,
   ]);
 

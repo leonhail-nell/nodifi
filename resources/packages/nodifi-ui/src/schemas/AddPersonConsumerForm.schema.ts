@@ -50,7 +50,6 @@ export const addPersonConsumerDrawerSchema = z.discriminatedUnion('selectExistin
       phone: z.string(),
       email: z.string(),
     }),
-    duplicateChecked: z.boolean(),
   }),
 ]);
 

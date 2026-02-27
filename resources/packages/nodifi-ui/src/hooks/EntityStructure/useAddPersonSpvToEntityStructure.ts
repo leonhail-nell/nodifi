@@ -10,7 +10,6 @@ type AddPersonSpvToEntityStructureRequest = {
         phone?: string;
         email?: string;
         purpose: string;
-        duplicateChecked: boolean;
       }
     | {
         applicableEntityType?: string;

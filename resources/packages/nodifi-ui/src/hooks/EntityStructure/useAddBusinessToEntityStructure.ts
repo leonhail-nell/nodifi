@@ -11,7 +11,6 @@ type AddBusinessToEntityStructureRequest = {
         acn?: string;
         entityType: string;
         partKindId: string;
-        duplicateChecked: boolean;
       }
     | {
         organisationType?: string;

@@ -3,6 +3,7 @@ import { organisations as organisationPaths } from '@nodifi/paths/shared/organis
 import { CrmEnumsEntityType, NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import {
+  useAddBusinessApplicantToEntityStructure,
   useAddBusinessGuarantorToEntityStructure,
   useAddBusinessSpvToEntityStructure,
   useAddBusinessToEntityStructure,
@@ -49,13 +50,16 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
   const { data: organisations, isPending: isLoading } = useGetAvailableOrganisations(application, searchParams, open);
 
   const { mutate: addBusinessToEntity, isPending: addBusinessToEntityPending } = useAddBusinessToEntityStructure();
+  const { mutate: addBusinessApplicant, isPending: addBusinessApplicantPending } =
+    useAddBusinessApplicantToEntityStructure();
   const { mutate: addBusinessSpv, isPending: addBusinessSpvPending } = useAddBusinessSpvToEntityStructure();
   const { mutate: addBusinessGuarantor, isPending: addBusinessGuarantorPending } =
     useAddBusinessGuarantorToEntityStructure();
 
   const isMutating = useMemo(
-    () => addBusinessToEntityPending || addBusinessSpvPending || addBusinessGuarantorPending,
-    [addBusinessGuarantorPending, addBusinessSpvPending, addBusinessToEntityPending]
+    () =>
+      addBusinessToEntityPending || addBusinessApplicantPending || addBusinessSpvPending || addBusinessGuarantorPending,
+    [addBusinessApplicantPending, addBusinessGuarantorPending, addBusinessSpvPending, addBusinessToEntityPending]
   );
 
   const { data: organisationDuplicateData } = useGetDuplicateOrganisations(
@@ -124,14 +128,25 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
         return;
       }
 
+      if (partKindId === NodifiEnumKindsPart.Applicant) {
+        addBusinessApplicant({ application, data }, { onSuccess });
+        return;
+      }
+
       if (partKindId === NodifiEnumKindsPart.SpecialPurposeVehicle) {
         addBusinessSpv({ application, data }, { onSuccess });
         return;
       }
 
-      addBusinessGuarantor({ application, data }, { onSuccess });
+      if (partKindId === NodifiEnumKindsPart.Guarantor) {
+        addBusinessGuarantor({ application, data }, { onSuccess });
+        return;
+      }
+
+      throw new Error(`Unsupported part kind: ${partKindId}`);
     },
     [
+      addBusinessApplicant,
       addBusinessGuarantor,
       addBusinessSpv,
       addBusinessToEntity,
@@ -150,7 +165,6 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
       entityType: filters.entityType ?? '',
       abn: filters.abn ?? '',
       acn: filters.acn ?? '',
-      duplicateChecked: !!hasSoftDuplicates,
       partKindId: parentPartId ? partKindId : '',
       purpose: parentPartId ? '' : (filters.purpose ?? ''),
     };
@@ -160,13 +174,24 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
       return;
     }
 
+    if (partKindId === NodifiEnumKindsPart.Applicant) {
+      addBusinessApplicant({ application, data }, { onSuccess });
+      return;
+    }
+
     if (partKindId === NodifiEnumKindsPart.SpecialPurposeVehicle) {
       addBusinessSpv({ application, data }, { onSuccess });
       return;
     }
 
-    addBusinessGuarantor({ application, data }, { onSuccess });
+    if (partKindId === NodifiEnumKindsPart.Guarantor) {
+      addBusinessGuarantor({ application, data }, { onSuccess });
+      return;
+    }
+
+    throw new Error(`Unsupported part kind: ${partKindId}`);
   }, [
+    addBusinessApplicant,
     addBusinessGuarantor,
     addBusinessSpv,
     addBusinessToEntity,
@@ -176,7 +201,6 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
     filters.entityName,
     filters.entityType,
     filters.purpose,
-    hasSoftDuplicates,
     parentPartId,
     partKindId,
     onSuccess,
