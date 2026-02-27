@@ -12,6 +12,7 @@ interface CreateSmsProps extends StackProps {
   onClickSend?: () => void;
   onClickTemplate?: () => void;
   disableRecipientSelection?: boolean;
+  disableSend?: boolean;
 }
 
 export const CreateSms = ({
@@ -19,6 +20,7 @@ export const CreateSms = ({
   senderId = 'Nodifi',
   onClickSend,
   onClickTemplate,
+  disableSend = false,
   disableRecipientSelection = false,
   ...rest
 }: CreateSmsProps) => {
@@ -34,7 +36,7 @@ export const CreateSms = ({
     [onClickSend]
   );
 
-  const messageWatch = watch('message');
+  const [message, mobileNumber, recipientId] = watch(['message', 'mobileNumber', 'recipientId']);
 
   return (
     <Stack spacing={1.5} {...rest}>
@@ -55,7 +57,12 @@ export const CreateSms = ({
         {...register('message')}
       />
 
-      <CreateSmsFooter onClickSend={onClickSend} onClickTemplate={onClickTemplate} messageContent={messageWatch} />
+      <CreateSmsFooter
+        onClickSend={onClickSend}
+        onClickTemplate={onClickTemplate}
+        messageContent={message}
+        disableSend={disableSend || (!mobileNumber && !recipientId)}
+      />
     </Stack>
   );
 };

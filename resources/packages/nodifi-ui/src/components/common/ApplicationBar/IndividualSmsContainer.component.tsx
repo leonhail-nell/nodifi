@@ -111,6 +111,7 @@ export const IndividualSmsContainer = () => {
         onClickSend={onSubmit}
         onClickTemplate={open}
         disableRecipientSelection
+        disableSend={!individualData?.phone}
         sx={{ flexShrink: 0 }}
       />
 
