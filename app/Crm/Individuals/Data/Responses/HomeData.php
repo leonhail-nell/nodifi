@@ -7,9 +7,11 @@ namespace App\Crm\Individuals\Data\Responses;
 use App\Data\Data;
 use App\Enums\Leads;
 use App\Models\Crm\Individual;
+use App\Models\Crm\RelatedContact;
 use App\Nodifi\Enum\Values\State;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -49,6 +51,24 @@ final class HomeData extends Data
 
     public static function fromIndividual(Individual $individual): self
     {
+        $peopleOnRelatedApplications = $individual->peopleOnRelatedApplications()
+            ->map(RelatedRowApplicationData::fromPerson(...));
+
+        $relatedContactsOnApplications = $individual
+            ->relatedContacts
+            ->filter(fn (RelatedContact $contact) => $contact->roles->isNotEmpty())
+            ->map(RelatedRowApplicationData::fromRelatedContact(...));
+
+        $relatedApplications = $peopleOnRelatedApplications
+            ->concat($relatedContactsOnApplications)
+            ->groupBy('id')
+            ->map(fn (Collection $group) => RelatedRowApplicationData::from([
+                ...$group->first()?->toArray() ?? [],
+                'roles' => $group->flatMap->roles->unique()->values()->all(),
+                'lastUpdated' => $group->max('lastUpdated'),
+            ]))->values()
+            ->all();
+
         return new self(
             id: $individual->id,
             isArchived: $individual->is_archived,
@@ -83,11 +103,7 @@ final class HomeData extends Data
                 ->map(LoanRowData::fromLoan(...))
                 ->values()
                 ->all(),
-            relatedApplications: $individual
-                ->peopleOnRelatedApplications()
-                ->map(RelatedRowApplicationData::fromPerson(...))
-                ->values()
-                ->all(),
+            relatedApplications: $relatedApplications,
         );
     }
 }

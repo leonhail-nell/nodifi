@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Crm\Deals\Enum\DealRole;
 use App\Enums\Applications\ProductType;
 use App\Enums\Leads\Source;
 use App\Enums\LenderSlug;
@@ -11,6 +12,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Lender;
 use App\Models\Application\Person;
 use App\Models\Crm\Individual;
+use App\Models\Crm\RelatedContact;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -201,6 +203,38 @@ beforeEach(function () {
                 'settlement_date' => Date::create(2024, 07, 01),
             ]);
         });
+
+    // A commercial application where the individual is a related contact (Accountant)
+    $this->app6 = tap(Application::factory()
+        ->owned($this->broker)
+        ->withCompanyApplicant(['business_legal_name' => 'Another Business'])
+        ->withPurchases([
+            'year_of_manufacture' => 2024,
+            'make' => 'Test',
+            'model' => 'Loan',
+            'variant' => 'X',
+            'purchase_price' => 10000,
+            'cash_deposit' => 0,
+            'trade_in_amount' => 0,
+            'payout_amount' => 0,
+        ])
+        ->create(),
+        function (Application $app) {
+            $app->loan->update([
+                'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper->value)->value('id'),
+                'description' => 'Test Loan',
+            ]);
+
+            $app->update([
+                'status' => ApplicationStatus::submitted(),
+            ]);
+
+            RelatedContact::create([
+                'application_id' => $app->id,
+                'individual_id' => $this->individual->id,
+                'roles' => [DealRole::Accountant],
+            ]);
+        });
 });
 
 it('can get individual data', function () {
@@ -275,11 +309,21 @@ it('can get individual data', function () {
             ->has('relatedApplications.0', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->has('applicationGuid')
-                ->where('roles', [Kinds\Part::director()->value])
+                ->where('roles', ['Director'])
                 ->where('applicant', 'Some Business')
                 ->where('description', '$448,977.48 2024 Tesla Model 3 X')
                 ->where('status', ApplicationStatus::closedWon()->value)
                 ->where('lender', 'Capital')
+                ->has('lastUpdated')
+            )
+            ->has('relatedApplications.1', fn (AssertableJson $json) => $json
+                ->has('id')
+                ->has('applicationGuid')
+                ->where('roles', [DealRole::Accountant->value])
+                ->where('applicant', 'Another Business')
+                ->where('description', '2024 Test Loan X')
+                ->where('status', ApplicationStatus::submitted()->value)
+                ->where('lender', 'Pepper')
                 ->has('lastUpdated')
             )
         );
