@@ -17,6 +17,7 @@ import {
   MaskedPhoneField,
   NavigationBack,
   PageActions,
+  PageAlert,
   PageContainer,
   PageContent,
   PageHeader,
@@ -252,6 +253,12 @@ const EditIntroducerDetails = () => {
       <PageContent>
         <FormProvider {...methods}>
           <Stack spacing={3}>
+            {!introducerData?.isActive && (
+              <Stack spacing={1}>
+                <PageAlert severity="error" variant="standard" label={'Introducer is no longer active'} />
+              </Stack>
+            )}
+
             <Stack spacing={1} direction={'row'} alignItems={'center'}>
               <IconTile
                 icon={BusinessOutlinedIcon}

@@ -144,6 +144,71 @@ it('sets introducer to false when provided', function () {
         ->introducer_support->toBe(0);
 });
 
+it('sets active to true when only one introducer option is true', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $introducerGroup = Group::factory()->newcrm()->create();
+
+    $user = User::factory()->active()->create([
+        'default_group_id' => $introducerGroup->id,
+    ]);
+    $user->individuals()->attach($individual);
+
+    actingAs($broker)
+        ->patchJson(
+            uri: route('api.v2.individuals.introducers.update', [
+                'individual' => $individual->id,
+                'introducerUser' => $user->id,
+            ]),
+            data: [
+                'introducer' => false,
+                'introducerSupport' => false,
+                'email' => 'test@example.com',
+                'phone' => '0400000000',
+            ],
+        )
+        ->assertNoContent();
+
+    expect($user->fresh())
+        ->active->toBe(0);
+
+    expect($user->userSetting->fresh())
+        ->introducer->toBe(0)
+        ->introducer_support->toBe(0);
+
+    actingAs($broker)
+        ->patchJson(
+            uri: route('api.v2.individuals.introducers.update', [
+                'individual' => $individual->id,
+                'introducerUser' => $user->id,
+            ]),
+            data: [
+                'introducer' => false,
+                'introducerSupport' => true,
+                'email' => 'test@example.com',
+                'phone' => '0400000000',
+            ],
+        )
+        ->assertNoContent();
+
+    expect($user->fresh())
+        ->active->toBe(1);
+
+    expect($user->userSetting->fresh())
+        ->introducer->toBe(0)
+        ->introducer_support->toBe(1);
+});
+
 it('validates introducer is required', function () {
     $brokerGroup = Group::factory()
         ->newcrm()
