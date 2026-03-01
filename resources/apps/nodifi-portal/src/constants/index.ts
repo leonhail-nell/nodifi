@@ -75,7 +75,7 @@ export const actionItems = (user?: App.Data.UserData): NavigationItem[] => {
       icon: RequestQuoteOutlinedIcon,
     },
     {
-      route: paths.newReferral.href(),
+      route: paths.newReferral.privateIntroducer.href(),
       label: 'Outbound Referral',
       icon: ForwardToInboxOutlinedIcon,
     },

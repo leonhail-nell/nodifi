@@ -30,10 +30,6 @@ export const newReferralRoutes = ({ queryClient }: { queryClient: QueryClient })
         },
       },
       {
-        path: paths.newReferral.create.path,
-        lazy: async () => await import('@nodifi/pages/NewReferral.page').then(convertModule()),
-      },
-      {
         path: paths.newReferral.wizard.path,
         lazy: async () => await import('@nodifi/pages/NewReferralWizard.page').then(convertModule()),
       },
