@@ -11,6 +11,7 @@ use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
+use Illuminate\Support\Facades\Log;
 use Tests\Concerns\HasQuotes;
 use Tests\Concerns\MocksGuzzle;
 use Tests\Concerns\MocksSnowflakes;
@@ -204,6 +205,27 @@ it('validates the creation of a quote', function ($payload, $fields) {
         ->assertUnprocessable()
         ->tap(fn ($response) => $this->assertEqualsCanonicalizing($fields, array_keys($response->json()['errors'])));
 })->with('modifyQuotesProvider');
+
+it('sets the brokerage amount correctly', function () {
+    $this->travelTo('2026-02-27');
+
+    Log::shouldReceive('info')
+        ->once()
+        ->withArgs(function ($message, $context = []) {
+            return str_contains($message, '"brokerage_amount": 1799.55');
+        });
+
+    postJson(
+        route('api.v2.quotes.run'),
+        $this->fixture('quotes/payloads/liberty-commercial-quote-4-test-20260227'),
+        $this->authenticateAs($this->resolveActor('admin'))
+    )->assertOk()
+        ->tap(function ($response) {
+            expect($response->json())
+                ->results->{7}->{'name'}->toBe('Liberty Commercial')
+                ->results->{7}->{'commission'}->{'value'}->toBe('1979.51');
+        });
+});
 
 dataset('modifyQuotesProvider', function () {
     yield 'all bad values' => [

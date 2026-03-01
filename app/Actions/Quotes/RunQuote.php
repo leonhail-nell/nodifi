@@ -13,6 +13,9 @@ use App\Http\Requests\Contracts\CanRunQuotes;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\SaleType;
+use App\Nodifi\Money\Money;
+use App\Nodifi\Support\FixedPayment;
+use Brick\Math\BigDecimal;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
@@ -60,7 +63,10 @@ class RunQuote
             'payout_amount' => $request->payoutAmount(),
             'previous_bankrupt' => filled($request->previouslyBankrupt()) ? YesNo::fromBooleanValue($request->previouslyBankrupt())?->value : YesNo::No->value,
             'brokerage_amount' => $request->brokerageMethod()?->value === BrokerageMethod::Percentage?->value
-                ? (float) (bcmul(bcdiv((string) $request->vehiclePurchasePrice(), '100'), (string) $request->brokerageAmount()))
+                ? FixedPayment::percentage(
+                    percentage: BigDecimal::of($request->brokerageAmount() ?: 0),
+                    ofAmount: Money::make($request->amountRequired()),
+                )->amount->toFloat()
                 : $request->brokerageAmount(),
             'requested_broker_fee' => $request->requestedBrokerFee(),
             'requested_writing_rate' => $request->preferredRate() ?? '0',

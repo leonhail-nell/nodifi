@@ -421,12 +421,6 @@ parameters:
 			path: app/Actions/Quotes/RunQuote.php
 
 		-
-			message: '#^Parameter \#2 \$num2 of function bcmul expects numeric\-string, ''''\|numeric\-string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Actions/Quotes/RunQuote.php
-
-		-
 			message: '#^Using nullsafe property access on non\-nullable type App\\Enums\\Quote\\BrokerageMethod\:\:Percentage\. Use \-\> instead\.$#'
 			identifier: nullsafe.neverNull
 			count: 1
