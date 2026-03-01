@@ -32,6 +32,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
@@ -61,6 +62,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton('nodifi.data', fn () => new NodifiData());
 
         $this->app->singleton(Specification::class, fn () => new Specification());
+
+        Vite::useCspNonce();
 
         $this->overrideCorsService();
 

@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="/assets/img/favicon/afx-apple-touch-icon.png">
     <link rel="mask-icon" href="/assets/img/favicon/afx-favicon.svg" color="#201547">
 
-    <script type="application/json" id="__APP_CONFIG__">
+    <script type="application/json" id="__APP_CONFIG__" nonce="{{ csp_nonce() }}">
     {
         "authUrl": "https://{{ request()->host() }}",
         "apiUrl": "https://{{ request()->host() }}/api/v2",
@@ -24,7 +24,7 @@
     }
     </script>
 
-    <script>
+    <script nonce="{{ csp_nonce() }}">
         window.appConfig = JSON.parse(document.getElementById('__APP_CONFIG__').textContent);
     </script>
 
