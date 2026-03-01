@@ -11,6 +11,7 @@ use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Money\Money;
 use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
@@ -855,6 +856,9 @@ describe(CreateReferralController::class, function () {
                 ->submittedTo->id->not->toBe($notMyHub->id)
             );
 
+        expect(Lead::first())
+            ->form->toBe(Form::afxTickFlick());
+
         Event::assertDispatched(ApplicationCreated::class);
         Event::assertDispatched(LeadCreated::class);
     });
@@ -1001,6 +1005,9 @@ it('creates a referral for a private introducer', function () {
             ->submittedTo->id->toBe($user->defaultGroup->id)
             ->submittedBy->id->toBe($introducerUser->id)
         );
+
+    expect(Lead::first())
+        ->form->toBe(Form::introducerPortalTickFlick());
 
     Event::assertDispatched(ApplicationCreated::class);
     Event::assertDispatched(LeadCreated::class);

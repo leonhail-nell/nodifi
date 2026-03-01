@@ -106,6 +106,9 @@ class CreateReferralRequest extends FormRequest
                 function ($attribute, string $value, $fail) use ($referralHub) {
                     $group = Group::find($value);
 
+                    // A groupId and referredById will only be supplied when
+                    // this request is used by a user of the broker group,
+                    // so we can retreve the introducers as such:
                     $isPrivateIntroducer = $this->authenticatedUser()
                         ->defaultGroupOrFail()
                         ->partners

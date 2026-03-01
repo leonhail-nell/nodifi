@@ -55,6 +55,12 @@ final readonly class ReferralData
             default => LoanType::unsecured(),
         };
 
+        // This referral is sent from an private referrer if it comes from
+        // the private introducer portal, or has manually given a group
+        // that uses the private introducer portal.
+        $isPrivateIntroducer = isIntroducerPortal()
+            || Group::find($request->string('groupId'))?->usesPartnerPortal();
+
         return new self(
             groupId: $referredToGroup->id,
             ownerId: $referredToOwnerId,
@@ -62,7 +68,7 @@ final readonly class ReferralData
                 ? ApplicationType::commercialCompany()
                 : ApplicationType::consumerIndividual(),
             loanType: $loanType,
-            formType: isIntroducerPortal()
+            formType: $isPrivateIntroducer
                 ? Form::introducerPortalTickFlick()
                 : Form::afxTickFlick(),
             clientFirstName: $request->input('firstName'),
