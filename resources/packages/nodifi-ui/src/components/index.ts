@@ -678,7 +678,6 @@ export { IntroducerUser } from './Individuals/IndividualIntroducer/IntroducerUse
 export { MultipleIntroducersTabs } from './Individuals/IndividualIntroducer/MultipleIntroducersTabs.component';
 export { IndividualLoansTable } from './Individuals/IndividualLoansTable.component';
 export { IndividualPersonalDetails } from './Individuals/IndividualPersonalDetails.component';
-export { IndividualRelatedApplicationsTable } from './Individuals/IndividualRelatedApplicationsTable.component';
 export { IndividualsList } from './Individuals/IndividualsList.component';
 export { SoleTraderBusinessDetails } from './Individuals/SoleTraderBusinessDetails.component';
 export { DealDataContent } from './NewCRM/DealDataContent.component';

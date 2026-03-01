@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Crm\Deals\Enum\DealRole;
 use App\Enums\Applications\ProductType;
 use App\Enums\LenderSlug;
 use App\Models\Application\Address;
@@ -11,6 +12,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Lender;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\Models\Crm\RelatedContact;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -162,6 +164,12 @@ beforeEach(function () {
                 ->to($app->primaryBusiness())
                 ->as(Kinds\Part::beneficialOwner())
                 ->save();
+
+            RelatedContact::create([
+                'application_id' => $app->id,
+                'organisation_id' => $this->organisation->id,
+                'roles' => [DealRole::Accountant],
+            ]);
         });
 
     // Another Organisation as applicant - $35,060.45 - should be included in total
@@ -229,6 +237,23 @@ beforeEach(function () {
         ->to($this->organisation)
         ->as(Kinds\Part::keyContact())
         ->save();
+
+    // Application where organisation is a related contact
+    $this->app6 = tap(Application::factory()
+        ->owned($this->broker)
+        ->withPrimaryIndividualApplicant()
+        ->create([
+            'name' => 'Related Contact Applicant',
+        ]),
+        function (Application $app) {
+            RelatedContact::create([
+                'application_id' => $app->id,
+                'organisation_id' => $this->organisation->id,
+                'roles' => [DealRole::Accountant],
+            ]);
+
+            $app->update(['status' => ApplicationStatus::submitted()]);
+        });
 });
 
 it('can get organisation data', function () {
@@ -300,14 +325,25 @@ it('can get organisation data', function () {
                 ->where('startDate', '2024-07-01')
                 ->where('maturityDate', '2029-07-01')
             )
+            ->has('relatedApplications', 2)
             ->has('relatedApplications.0', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->has('applicationGuid')
-                ->where('roles', [Kinds\Part::beneficialOwner()->value])
+                ->where('roles', ['Beneficial Owner', 'Accountant'])
                 ->where('applicant', 'Some Other Business')
                 ->where('description', '2024 Tesla Model 3 X')
                 ->where('status', ApplicationStatus::closedWon()->value)
                 ->where('lender', 'Capital')
+                ->has('lastUpdated')
+            )
+            ->has('relatedApplications.1', fn (AssertableJson $json) => $json
+                ->has('id')
+                ->has('applicationGuid')
+                ->where('roles', [DealRole::Accountant->value])
+                ->where('applicant', $this->app6->name)
+                ->where('description', $this->app6->loan->description)
+                ->where('status', ApplicationStatus::submitted()->value)
+                ->where('lender', $this->app6->loan->lender_name)
                 ->has('lastUpdated')
             )
         );

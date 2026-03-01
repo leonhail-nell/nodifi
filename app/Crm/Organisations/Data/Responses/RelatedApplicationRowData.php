@@ -6,8 +6,11 @@ namespace App\Crm\Organisations\Data\Responses;
 
 use App\Data\Data;
 use App\Models\Application\Business;
+use App\Models\Crm\RelatedContact;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Carbon\CarbonInterface;
+use Spatie\LaravelData\Attributes\WithTransformer;
+use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -16,12 +19,13 @@ final class RelatedApplicationRowData extends Data
     public function __construct(
         public readonly string $id,
         public readonly string $applicationGuid,
-        /** @var \App\Nodifi\Enum\Kinds\Part[] $roles */
+        /** @var string[] $roles */
         public readonly array $roles,
         public readonly ?string $applicant,
         public readonly ?string $description,
         public readonly ?ApplicationStatus $status,
         public readonly ?string $lender,
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
         public readonly ?CarbonInterface $lastUpdated,
     ) {}
 
@@ -30,12 +34,26 @@ final class RelatedApplicationRowData extends Data
         return new self(
             id: $business->application?->id ?: '',
             applicationGuid: $business->application?->guid ?: '',
-            roles: $business->parentParts->pluck('kind_id')->unique()->toArray(),
+            roles: $business->parentParts->pluck('kind.name')->filter()->unique()->values()->toArray(),
             applicant: $business->application?->name,
             description: $business->application?->loan?->description,
             status: $business->application?->status,
             lender: $business->application?->loan?->lender_name,
             lastUpdated: $business->application?->updated_at,
+        );
+    }
+
+    public static function fromRelatedContact(RelatedContact $contact): self
+    {
+        return new self(
+            id: $contact->application->id ?: '',
+            applicationGuid: $contact->application->guid ?: '',
+            roles: $contact->roles->toArray(),
+            applicant: $contact->application->name,
+            description: $contact->application->loan?->description,
+            status: $contact->application->status,
+            lender: $contact->application->loan?->lender_name,
+            lastUpdated: $contact->application->updated_at,
         );
     }
 }

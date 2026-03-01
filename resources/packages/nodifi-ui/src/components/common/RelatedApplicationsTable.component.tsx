@@ -1,7 +1,5 @@
 import { Chip, Stack, Typography } from '@mui/material';
 import { applications as applicationPaths } from '@nodifi/paths/shared/applications.paths';
-import { NodifiEnumKindsPart } from '@nodifi/types';
-import { getKindById } from '@nodifi/utils';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
@@ -10,24 +8,30 @@ import { DateFormat } from '../../constants';
 import { LenderLogo } from './LenderLogo.component';
 import { NodifiTable } from './NodifiTable/NodifiTable.component';
 
+type RelatedApplicationRowDataType =
+  | App.Crm.Individuals.Data.Responses.RelatedRowApplicationData
+  | App.Crm.Organisations.Data.Responses.RelatedApplicationRowData;
+
 export const RelatedApplicationsTable = ({
   applications = [],
 }: {
-  applications: App.Crm.Individuals.Data.Responses.RelatedRowApplicationData[];
+  applications:
+    | App.Crm.Individuals.Data.Responses.RelatedRowApplicationData[]
+    | App.Crm.Organisations.Data.Responses.RelatedApplicationRowData[];
 }) => {
   const navigate = useNavigate();
-  const columnHelper = createColumnHelper<App.Crm.Individuals.Data.Responses.RelatedRowApplicationData>();
+  const columnHelper = createColumnHelper<RelatedApplicationRowDataType>();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const columns = useMemo<ColumnDef<App.Crm.Individuals.Data.Responses.RelatedRowApplicationData, any>[]>(
+  const columns = useMemo<ColumnDef<RelatedApplicationRowDataType, any>[]>(
     () => [
       columnHelper.accessor('roles', {
         header: 'Role Type',
         minSize: 200,
         cell: (context) => (
-          <Stack direction={'row'} alignItems={'center'} spacing={1}>
+          <Stack direction={'row'} alignItems={'center'} spacing={1} useFlexGap flexWrap={'wrap'}>
             {context.getValue().map((value: string) => (
-              <Chip key={value} label={getKindById(NodifiEnumKindsPart, value).name} variant="info" size="small" />
+              <Chip key={value} label={value} variant="info" size="small" />
             ))}
           </Stack>
         ),
@@ -65,7 +69,7 @@ export const RelatedApplicationsTable = ({
         cell: (context) => (
           <Typography variant="small" noWrap>
             {context.row.original.lastUpdated
-              ? format(context.row.original.lastUpdated, DateFormat.DAY_MONTH_YEAR_TIME)
+              ? format(new Date(context.row.original.lastUpdated), DateFormat.DAY_MONTH_YEAR_TIME)
               : '-'}
           </Typography>
         ),

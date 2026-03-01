@@ -6,8 +6,10 @@ namespace App\Crm\Organisations\Data\Responses;
 
 use App\Data\Data;
 use App\Models\Crm\Organisation;
+use App\Models\Crm\RelatedContact;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -39,6 +41,24 @@ class HomeData extends Data
 
     public static function fromOrganisation(Organisation $organisation): self
     {
+        $businessesOnApplications = $organisation->businessesOnRelatedApplications()
+            ->map(RelatedApplicationRowData::fromBusiness(...));
+
+        $relatedContactsOnApplications = $organisation
+            ->relatedContacts
+            ->filter(fn (RelatedContact $contact) => $contact->roles->isNotEmpty())
+            ->map(RelatedApplicationRowData::fromRelatedContact(...));
+
+        $relatedApplications = $businessesOnApplications
+            ->concat($relatedContactsOnApplications)
+            ->groupBy('id')
+            ->map(fn (Collection $group) => RelatedApplicationRowData::from([
+                ...$group->first()?->toArray() ?? [],
+                'roles' => $group->flatMap->roles->unique()->values()->all(),
+                'lastUpdated' => $group->max('lastUpdated'),
+            ]))->values()
+            ->all();
+
         return new self(
             numberOfEnquiries: $organisation
                 ->applicationsAsApplicant()
@@ -68,11 +88,7 @@ class HomeData extends Data
                 ->map(LoanRowData::fromApplication(...))
                 ->values()
                 ->all(),
-            relatedApplications: $organisation
-                ->businessesOnRelatedApplications()
-                ->map(RelatedApplicationRowData::fromBusiness(...))
-                ->values()
-                ->all(),
+            relatedApplications: $relatedApplications,
         );
     }
 }

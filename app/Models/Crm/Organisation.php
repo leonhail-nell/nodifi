@@ -170,6 +170,14 @@ class Organisation extends Model
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\RelatedContact, $this>
+     */
+    public function relatedContacts(): HasMany
+    {
+        return $this->hasMany(RelatedContact::class);
+    }
+
     public function isClient(): bool
     {
         return $this
@@ -220,16 +228,17 @@ class Organisation extends Model
             ->load([
                 'businesses.application.loan',
                 'businesses.application.owner',
-                'businesses.parentParts',
+                'businesses.parentParts.kind',
             ])
             ->businesses
             ->filter(fn (Business $business) => collect([
                 Kinds\Part::trustee(),
                 Kinds\Part::guarantor(),
+                Kinds\Part::accountant(),
                 Kinds\Part::referenceAccountant(),
-                Kinds\Part::director(),
                 Kinds\Part::beneficialOwner(),
                 Kinds\Part::partner(),
+                Kinds\Part::solicitor(),
             ])->contains(fn (Kinds\Part $kind) => $business->parentParts->contains('kind_id', $kind->value)))
             ->filter()
             ->values();
