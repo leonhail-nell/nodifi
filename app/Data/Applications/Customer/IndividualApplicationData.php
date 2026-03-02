@@ -9,6 +9,7 @@ use App\BankStatements\Data\Responses\ClientExistingRequestRowData;
 use App\Data\Data;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationUser;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use DateTimeImmutable;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -33,8 +34,10 @@ final class IndividualApplicationData extends Data
 
     public static function fromApplicationAndUserPivot(Application $application, ApplicationUser $applicationUser): self
     {
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\Part> $applicants */
-        $applicants = $application->applicants;
+        $applicants = $application->parts()->whereIn('kind_id', [
+            Kinds\Part::applicant(),
+            Kinds\Part::nonBorrowingSpouse(),
+        ])->get();
 
         /** @var \App\Models\Application\Person|null $person */
         $person = $applicationUser->person;

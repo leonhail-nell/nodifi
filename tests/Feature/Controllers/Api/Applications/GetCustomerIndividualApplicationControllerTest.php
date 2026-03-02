@@ -125,6 +125,27 @@ describe(GetCustomerIndividualApplicationController::class, function () {
             });
     });
 
+    it('includes non-borrowing spouse in applicants', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $application = Application::factory()->consumerIndividualNbs()->create([
+            'owner_user_id' => $this->actor->id,
+        ]);
+
+        $application->users()->attach($this->actor, ['person_id' => $application->people()->first()->id]);
+
+        getJson(
+            uri: route('api.v2.applications.customer.individual-application', ['application' => $application->guid]),
+            headers: $this->authenticateAsActor(),
+        )->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json('applicants'))
+                    ->toHaveCount(2)
+                    ->{0}->kind->id->toBe(PartKind::applicant()->value)
+                    ->{1}->kind->id->toBe(PartKind::nonBorrowingSpouse()->value);
+            });
+    });
+
     it('returns correct applicants when joint application', function () {
         $this->actor = $this->resolveActor('user');
 
