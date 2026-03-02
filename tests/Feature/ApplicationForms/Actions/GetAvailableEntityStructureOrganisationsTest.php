@@ -437,7 +437,7 @@ it('filters businesses by kindId', function () {
     $result = $this->action->__invoke(
         application: $this->application->refresh(),
         brokerGroup: $this->actor->defaultGroup,
-        kindId: (string) BusinessKind::company(),
+        entityType: BusinessKind::company(),
     );
 
     expect($result)
@@ -584,7 +584,7 @@ it('filters organisations and businesses by kindId for newcrm groups', function 
         brokerGroup: $group->refresh(),
         isNodifiUser: true,
         name: 'company',
-        kindId: (string) BusinessKind::company(),
+        entityType: BusinessKind::company(),
     );
 
     expect($result)
@@ -753,6 +753,196 @@ it('excludes cyclic businesses for newcrm groups', function () {
         ->toHaveCount(2)
         ->sequence(
             fn ($item) => $item->name->toBe('Test Unrelated Business'),
+            fn ($item) => $item->name->toBe('Test Some Organisation'),
+        );
+});
+
+it('excludes crm organisations linked to cyclic businesses for newcrm groups', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $cyclicOrganisation = Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create(['legal_name' => 'Test Cyclic Organisation']);
+
+    $parentBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create([
+            'business_legal_name' => 'Test Parent Business',
+            'organisation_id' => $cyclicOrganisation->id,
+        ]);
+
+    $childBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Test Child Business']);
+
+    AddApplicationPart::make($this->application)
+        ->add($parentBusiness)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    $parentPart = AddApplicationPart::make($this->application)
+        ->add($childBusiness)
+        ->to($parentBusiness)
+        ->as(Part::director())
+        ->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Test Unrelated Business']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create(['legal_name' => 'Test Unrelated Organisation']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        isNodifiUser: true,
+        parentPart: $parentPart,
+        name: 'test',
+    );
+
+    expect($result)
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item->name->toBe('Test Unrelated Business'),
+            fn ($item) => $item->name->toBe('Test Unrelated Organisation'),
+        );
+});
+
+it('excludes businesses already attached with the same part-kind', function () {
+    $rootBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Root Business']);
+
+    $attachedBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Attached Business']);
+
+    $rootPart = AddApplicationPart::make($this->application)
+        ->add($rootBusiness)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($this->application)
+        ->add($attachedBusiness)
+        ->to($rootBusiness)
+        ->as(Part::trustee())
+        ->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Available Business']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+        parentPart: $rootPart,
+        partKindId: (string) Part::trustee(),
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->business_legal_name->toBe('Available Business');
+});
+
+it('allows the same business under a different part-kind', function () {
+    $rootBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Root Business']);
+
+    $attachedBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Attached Business']);
+
+    $rootPart = AddApplicationPart::make($this->application)
+        ->add($rootBusiness)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($this->application)
+        ->add($attachedBusiness)
+        ->to($rootBusiness)
+        ->as(Part::trustee())
+        ->save();
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+        parentPart: $rootPart,
+        partKindId: (string) Part::director(),
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->business_legal_name->toBe('Attached Business');
+});
+
+it('excludes businesses already attached with the same part-kind for newcrm groups', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $rootBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Test Root Business']);
+
+    $attachedBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Test Attached Business']);
+
+    $rootPart = AddApplicationPart::make($this->application)
+        ->add($rootBusiness)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($this->application)
+        ->add($attachedBusiness)
+        ->to($rootBusiness)
+        ->as(Part::trustee())
+        ->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Test Available Business']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create(['legal_name' => 'Test Some Organisation']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        isNodifiUser: true,
+        parentPart: $rootPart,
+        partKindId: (string) Part::trustee(),
+        name: 'test',
+    );
+
+    expect($result)
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item->name->toBe('Test Available Business'),
             fn ($item) => $item->name->toBe('Test Some Organisation'),
         );
 });

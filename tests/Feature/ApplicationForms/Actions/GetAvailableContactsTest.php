@@ -29,7 +29,7 @@ beforeEach(function () {
     $this->action = app(GetAvailableContacts::class);
 });
 
-it('returns orphaned people on the application', function () {
+it('returns all people on the application including those with roles', function () {
     Person::factory()->for($this->application)->create([
         'first_name' => 'John',
         'last_name' => 'Doe',
@@ -57,14 +57,20 @@ it('returns orphaned people on the application', function () {
 
     expect($result)
         ->toBeInstanceOf(Collection::class)
-        ->toHaveCount(1)
-        ->and($result->first())
-        ->toBeInstanceOf(Person::class)
-        ->first_name->toBe('John')
-        ->last_name->toBe('Doe')
-        ->middle_name->toBe('William')
-        ->email->toBe('john.doe@example.com')
-        ->mobile_phone->toBe('0412345678');
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item
+                ->toBeInstanceOf(Person::class)
+                ->first_name->toBe('John')
+                ->last_name->toBe('Doe')
+                ->middle_name->toBe('William')
+                ->email->toBe('john.doe@example.com')
+                ->mobile_phone->toBe('0412345678'),
+            fn ($item) => $item
+                ->toBeInstanceOf(Person::class)
+                ->first_name->toBe('My')
+                ->last_name->toBe('Applicant'),
+        );
 });
 
 it('returns individuals for newcrm groups when filters are set', function () {
@@ -757,7 +763,7 @@ it('excludes an individual with roles on both loan and business when no context 
         ->not->toContain('SpvDirector');
 });
 
-it('excludes a person with a role when no context is provided for a newcrm user', function () {
+it('includes all people when no context is provided for a newcrm user', function () {
     $group = $this->actor->defaultGroup;
     $group->forceFill(['crm' => Crm::NewCRM])->save();
 
@@ -788,7 +794,7 @@ it('excludes a person with a role when no context is provided for a newcrm user'
 
     expect($people->pluck('first_name')->toArray())
         ->toContain('Orphan')
-        ->not->toContain('Assigned');
+        ->toContain('Assigned');
 });
 
 it('shows a person under a different parent when context is provided for a newcrm user', function () {
@@ -909,19 +915,29 @@ it('shows a person under the same parent with a different kind for a newcrm user
         ->toContain('DirectorOnly');
 });
 
-it('excludes a person with a role when no context is provided for a non-newcrm user', function () {
-    $person = Person::factory()->for($this->application)->create([
-        'first_name' => 'Assigned',
-    ]);
+it('returns all people when no context is provided for a non-newcrm user', function () {
+    $business = Business::factory()->for($this->application)->create();
 
     AddApplicationPart::make($this->application)
-        ->add($person)
+        ->add($business)
         ->toLoan()
         ->as(Part::applicant())
         ->save();
 
+    $director = Person::factory()->for($this->application)->create([
+        'first_name' => 'Director',
+        'last_name' => 'Person',
+    ]);
+
+    AddApplicationPart::make($this->application)
+        ->add($director)
+        ->to($business)
+        ->as(Part::director())
+        ->save();
+
     Person::factory()->for($this->application)->create([
         'first_name' => 'Orphan',
+        'last_name' => 'Contact',
     ]);
 
     $result = $this->action->__invoke(
@@ -930,9 +946,11 @@ it('excludes a person with a role when no context is provided for a non-newcrm u
     );
 
     expect($result)
-        ->toHaveCount(1)
-        ->and($result->first())
-        ->first_name->toBe('Orphan');
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item->first_name->toBe('Director')->last_name->toBe('Person'),
+            fn ($item) => $item->first_name->toBe('Orphan')->last_name->toBe('Contact'),
+        );
 });
 
 it('shows a person under a different parent when context is provided for a non-newcrm user', function () {
@@ -1035,7 +1053,7 @@ it('shows a person under the same parent with a different kind for a non-newcrm 
         ->first_name->toBe('DirectorOnly');
 });
 
-it('returns only orphaned people when no filters are set for a newcrm user', function () {
+it('returns all people but no individuals when no filters are set for a newcrm user', function () {
     $group = $this->actor->defaultGroup;
     $group->forceFill(['crm' => Crm::NewCRM])->save();
 
@@ -1047,6 +1065,7 @@ it('returns only orphaned people when no filters are set for a newcrm user', fun
     AddApplicationPart::make($this->application)
         ->add(Person::factory()->for($this->application)->create([
             'first_name' => 'Assigned',
+            'last_name' => 'Applicant',
         ]))
         ->toLoan()
         ->as(Part::applicant())
@@ -1066,11 +1085,95 @@ it('returns only orphaned people when no filters are set for a newcrm user', fun
     );
 
     expect($result)
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item
+                ->toBeInstanceOf(Person::class)
+                ->first_name->toBe('Assigned')
+                ->last_name->toBe('Applicant'),
+            fn ($item) => $item
+                ->toBeInstanceOf(Person::class)
+                ->first_name->toBe('Orphan')
+                ->last_name->toBe('Person'),
+        );
+});
+
+it('excludes root people when excludeRootIndividuals is true', function () {
+    $rootPerson = Person::factory()->for($this->application)->create([
+        'first_name' => 'Root',
+        'last_name' => 'Applicant',
+    ]);
+
+    AddApplicationPart::make($this->application)
+        ->add($rootPerson)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    Person::factory()->for($this->application)->create([
+        'first_name' => 'Orphan',
+        'last_name' => 'Contact',
+    ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+        excludeRootIndividuals: true,
+    );
+
+    expect($result)
         ->toHaveCount(1)
         ->and($result->first())
-        ->toBeInstanceOf(Person::class)
-        ->first_name->toBe('Orphan')
-        ->last_name->toBe('Person');
+        ->first_name->toBe('Orphan');
+});
+
+it('excludes root people and their linked individuals for newcrm groups when excludeRootIndividuals is true', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($group)
+        ->create([
+            'first_name' => 'Root',
+            'last_name' => 'Individual',
+        ]);
+
+    $rootPerson = Person::factory()->for($this->application)->create([
+        'first_name' => 'Root',
+        'last_name' => 'Person',
+        'individual_id' => $individual->id,
+    ]);
+
+    AddApplicationPart::make($this->application)
+        ->add($rootPerson)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    Individual::factory()
+        ->ownedByBrokerGroup($group)
+        ->create([
+            'first_name' => 'Available',
+            'last_name' => 'Individual',
+        ]);
+
+    Person::factory()->for($this->application)->create([
+        'first_name' => 'Orphan',
+        'last_name' => 'Contact',
+    ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        isNodifiUser: true,
+        excludeRootIndividuals: true,
+        lastName: 'Individual',
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->first_name->toBe('Available');
 });
 
 it('includes crm_id in the contact results for a newcrm group', function () {

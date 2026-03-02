@@ -7,6 +7,9 @@ use App\Enums\Crm;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Crm\Organisation;
+use App\Nodifi\Enum\Kinds\Business as BusinessKind;
+use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\User;
 use Tests\TenantedTestCase;
 
@@ -93,7 +96,7 @@ it('returns the expected ordered union json structure', function () {
     getJson(
         route('api.v2.applications.available-organisations', [
             'application' => $this->application->guid,
-            'name' => 'Test',
+            'entityName' => 'Test',
         ]),
     )
         ->assertOk()
@@ -134,7 +137,7 @@ it('accepts multiple filter query parameters', function () {
     getJson(
         route('api.v2.applications.available-organisations', [
             'application' => $this->application->guid,
-            'name' => 'Beta',
+            'entityName' => 'Beta',
             'abn' => '123',
             'acn' => '1234',
         ]),
@@ -176,7 +179,7 @@ it('accepts multiple filter query parameters across multiple entity types', func
     getJson(
         route('api.v2.applications.available-organisations', [
             'application' => $this->application->guid,
-            'name' => 'Beta',
+            'entityName' => 'Beta',
             'abn' => '123',
             'acn' => '1234',
         ]),
@@ -188,5 +191,157 @@ it('accepts multiple filter query parameters across multiple entity types', func
             ->{0}->title->toBe('Beta Corp')
             ->{1}->type->toBe(ApplicableEntityType::Organisation->value)
             ->{1}->title->toBe('Beta Industries')
+        );
+});
+
+it('filters by entityType', function () {
+    actingAs($this->actor);
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Company Business']);
+
+    Business::factory()
+        ->for($this->application)
+        ->trust()
+        ->create(['business_legal_name' => 'Trust Business']);
+
+    getJson(
+        route('api.v2.applications.available-organisations', [
+            'application' => $this->application->guid,
+            'entityType' => (string) BusinessKind::company(),
+        ]),
+    )
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->toHaveCount(1)
+            ->{0}->title->toBe('Company Business')
+        );
+});
+
+it('excludes cyclic businesses when parentPartId is provided', function () {
+    actingAs($this->actor);
+
+    $parentBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Parent Business']);
+
+    $childBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Child Business']);
+
+    AddApplicationPart::make($this->application)
+        ->add($parentBusiness)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    $parentPart = AddApplicationPart::make($this->application)
+        ->add($childBusiness)
+        ->to($parentBusiness)
+        ->as(Part::trustee())
+        ->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Unrelated Business']);
+
+    getJson(
+        route('api.v2.applications.available-organisations', [
+            'application' => $this->application->guid,
+            'parentPartId' => $parentPart->id,
+        ]),
+    )
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->toHaveCount(1)
+            ->{0}->title->toBe('Unrelated Business')
+        );
+});
+
+it('excludes businesses already attached with the same partKindId', function () {
+    actingAs($this->actor);
+
+    $rootBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Root Business']);
+
+    $attachedBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Attached Business']);
+
+    $rootPart = AddApplicationPart::make($this->application)
+        ->add($rootBusiness)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($this->application)
+        ->add($attachedBusiness)
+        ->to($rootBusiness)
+        ->as(Part::trustee())
+        ->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Available Business']);
+
+    getJson(
+        route('api.v2.applications.available-organisations', [
+            'application' => $this->application->guid,
+            'parentPartId' => $rootPart->id,
+            'partKindId' => (string) Part::trustee(),
+        ]),
+    )
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->toHaveCount(1)
+            ->{0}->title->toBe('Available Business')
+        );
+});
+
+it('allows the same business under a different partKindId', function () {
+    actingAs($this->actor);
+
+    $rootBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Root Business']);
+
+    $attachedBusiness = Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'Attached Business']);
+
+    $rootPart = AddApplicationPart::make($this->application)
+        ->add($rootBusiness)
+        ->toLoan()
+        ->as(Part::applicant())
+        ->save();
+
+    AddApplicationPart::make($this->application)
+        ->add($attachedBusiness)
+        ->to($rootBusiness)
+        ->as(Part::trustee())
+        ->save();
+
+    getJson(
+        route('api.v2.applications.available-organisations', [
+            'application' => $this->application->guid,
+            'parentPartId' => $rootPart->id,
+            'partKindId' => (string) Part::director(),
+        ]),
+    )
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->toHaveCount(1)
+            ->{0}->title->toBe('Attached Business')
         );
 });

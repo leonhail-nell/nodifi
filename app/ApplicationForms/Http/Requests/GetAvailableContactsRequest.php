@@ -33,6 +33,10 @@ final class GetAvailableContactsRequest extends FormRequest
                 'string',
                 'max:255',
             ],
+            'excludeRootIndividuals' => [
+                'nullable',
+                'boolean',
+            ],
             'parentPartId' => [
                 'nullable',
                 'required_with:partKindId',

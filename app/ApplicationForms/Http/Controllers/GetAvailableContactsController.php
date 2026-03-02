@@ -21,6 +21,7 @@ final readonly class GetAvailableContactsController
             application: $application,
             brokerGroup: $application->groupOrFail(),
             isNodifiUser: $request->authenticatedUser()->isNodifiUser(),
+            excludeRootIndividuals: $request->boolean('excludeRootIndividuals'),
             firstName: $request->input('firstName'),
             lastName: $request->input('lastName'),
             phone: $request->input('phone'),

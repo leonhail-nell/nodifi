@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Http\Requests;
 
 use App\Models\Application\Part;
+use App\Nodifi\Enum\Kinds;
+use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -16,18 +18,14 @@ final class GetAvailableEntityStructureOrganisationsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'parentPartId' => [
-                'nullable',
-                Rule::exists(Part::class, 'id')->where('application_id', $this->application?->id),
-            ],
-            'excludeRootBusinesses' => [
-                'sometimes',
-                'boolean',
-            ],
-            'name' => [
+            'entityName' => [
                 'nullable',
                 'string',
                 'max:255',
+            ],
+            'entityType' => [
+                'nullable',
+                new AcceptedEnum(Kinds\Business::class),
             ],
             'abn' => [
                 'nullable',
@@ -39,7 +37,16 @@ final class GetAvailableEntityStructureOrganisationsRequest extends FormRequest
                 'string',
                 'max:255',
             ],
-            'kindId' => [
+            'excludeRootBusinesses' => [
+                'sometimes',
+                'boolean',
+            ],
+            'parentPartId' => [
+                'nullable',
+                Rule::exists(Part::class, 'id')
+                    ->where('application_id', $this->application?->id),
+            ],
+            'partKindId' => [
                 'nullable',
                 'string',
             ],

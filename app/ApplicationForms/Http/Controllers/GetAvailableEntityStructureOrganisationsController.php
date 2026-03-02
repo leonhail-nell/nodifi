@@ -9,6 +9,7 @@ use App\ApplicationForms\Http\Requests\GetAvailableEntityStructureOrganisationsR
 use App\Data\ApplicableEntityData;
 use App\Models\Application\Application;
 use App\Models\Application\Part;
+use App\Nodifi\Enum\Kinds\Business as KindsBusiness;
 
 final readonly class GetAvailableEntityStructureOrganisationsController
 {
@@ -24,11 +25,12 @@ final readonly class GetAvailableEntityStructureOrganisationsController
             parentPart: $request->filled('parentPartId')
                 ? Part::findOrFail($request->string('parentPartId'))
                 : null,
+            partKindId: $request->input('partKindId'),
             excludeRootBusinesses: $request->boolean('excludeRootBusinesses'),
-            name: $request->input('name'),
+            name: $request->input('entityName'),
+            entityType: KindsBusiness::tryFrom($request->input('entityType')),
             abn: $request->input('abn'),
             acn: $request->input('acn'),
-            kindId: $request->input('kindId'),
         )
             ->map(ApplicableEntityData::fromBusinessOrRow(...))
             ->all();

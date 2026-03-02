@@ -25,6 +25,7 @@ final readonly class GetAvailableContacts
         Application $application,
         Group $brokerGroup,
         bool $isNodifiUser = false,
+        bool $excludeRootIndividuals = false,
         ?string $firstName = null,
         ?string $lastName = null,
         ?string $phone = null,
@@ -32,13 +33,25 @@ final readonly class GetAvailableContacts
         ?Part $parentPart = null,
         ?string $partKindId = null,
     ): Collection {
+        // By default, only return people already on the application.
+        // CRM individuals are included only when a search filter is applied.
         $anyFiltersSet = filled($firstName) || filled($lastName) || filled($phone) || filled($email);
 
         return match (true) {
-            $isNodifiUser && $brokerGroup->can_access_new_crm && $anyFiltersSet => $this->getNewCrmContacts($application, $brokerGroup, $firstName, $lastName, $phone, $email, $parentPart, $partKindId),
+            $isNodifiUser && $brokerGroup->can_access_new_crm && $anyFiltersSet => $this->getNewCrmContacts($application, $brokerGroup, $excludeRootIndividuals, $firstName, $lastName, $phone, $email, $parentPart, $partKindId),
             default => $this->applyFilters(
                 Person::query()
                     ->where('application_id', $application->id)
+                    ->when(
+                        $excludeRootIndividuals,
+                        fn (Builder $q) => $q->whereNotIn(
+                            'id',
+                            $application->loanOrFail()
+                                ->childParts()
+                                ->where('child_partable_type', Person::make()->getMorphClass())
+                                ->select('child_partable_id')
+                        )
+                    )
                     ->when(
                         filled($parentPart) && filled($partKindId),
                         fn (Builder $q) => $q->whereDoesntHave('parentParts', fn (Builder $q) => $q
@@ -46,7 +59,6 @@ final readonly class GetAvailableContacts
                             ->where('parent_partable_type', $parentPart?->child_partable_type)
                             ->where('kind_id', $partKindId)
                         ),
-                        fn (Builder $q) => $q->whereDoesntHave('parentParts'),
                     ),
                 'mobile_phone',
                 $firstName,
@@ -67,6 +79,7 @@ final readonly class GetAvailableContacts
     private function getNewCrmContacts(
         Application $application,
         Group $brokerGroup,
+        bool $excludeRootIndividuals,
         ?string $firstName,
         ?string $lastName,
         ?string $phone,
@@ -74,7 +87,16 @@ final readonly class GetAvailableContacts
         ?Part $parentPart,
         ?string $partKindId,
     ): Collection {
-        $inUseIndividualIds = Person::query()
+        // Exclude people already attached as root-level individuals (e.g. SPV directors),
+        // so they aren't offered again when building the entity structure.
+        $rootPersonIds = $excludeRootIndividuals
+            ? $application->loanOrFail()
+                ->childParts()
+                ->where('child_partable_type', Person::make()->getMorphClass())
+                ->select('child_partable_id')
+            : null;
+
+        $excludedIndividuals = Person::query()
             ->where('application_id', $application->id)
             ->whereNotNull('individual_id')
             ->where(fn (Builder $q) => $q
@@ -94,7 +116,17 @@ final readonly class GetAvailableContacts
             Individual::query()
                 ->where('owning_broker_group_id', $brokerGroup->id)
                 ->notArchived()
-                ->whereNotIn('id', $inUseIndividualIds)
+                ->whereNotIn('id', $excludedIndividuals)
+                ->when(
+                    filled($rootPersonIds),
+                    fn (Builder $q) => $q->whereNotIn(
+                        'id',
+                        Person::query()
+                            ->whereIn('id', $rootPersonIds)
+                            ->whereNotNull('individual_id')
+                            ->select('individual_id')
+                    )
+                )
                 ->select([
                     'id',
                     DB::raw("'".ApplicableEntityType::Individual->value."' as contact_type"),
@@ -126,13 +158,16 @@ final readonly class GetAvailableContacts
                 ])
                 ->where('application_id', $application->id)
                 ->when(
+                    filled($rootPersonIds),
+                    fn (Builder $q) => $q->whereNotIn('id', $rootPersonIds)
+                )
+                ->when(
                     filled($parentPart) && filled($partKindId),
-                    callback: fn (Builder $q) => $q->whereDoesntHave('parentParts', fn (Builder $q) => $q
+                    fn (Builder $q) => $q->whereDoesntHave('parentParts', fn (Builder $q) => $q
                         ->where('parent_partable_id', $parentPart?->child_partable_id)
                         ->where('parent_partable_type', $parentPart?->child_partable_type)
                         ->where('kind_id', $partKindId)
                     ),
-                    default: fn (Builder $q) => $q->whereDoesntHave('parentParts'),
                 )
                 ->where(fn (Builder $q) => $q
                     ->whereNull('individual_id')
