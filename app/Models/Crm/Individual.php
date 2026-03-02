@@ -193,6 +193,7 @@ class Individual extends Model
                 Kinds\Part::director(),
                 Kinds\Part::beneficialOwner(),
                 Kinds\Part::partner(),
+                Kinds\Part::nonBorrowingSpouse(),
             ])->contains(fn (Kinds\Part $kind) => $person->parentParts->contains('kind_id', $kind->value)))
             ->filter()
             ->values();
