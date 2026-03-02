@@ -1,20 +1,19 @@
 import { Box, Tab, Tabs } from '@mui/material';
-import { Dispatch, SetStateAction } from 'react';
 
 export const MultipleIntroducersTabs = ({
   introducerData,
   activeTab,
-  onSetActiveTab,
+  onChange,
 }: {
   introducerData: App.Crm.Individuals.Data.Responses.IndividualIntroducerData[];
-  activeTab: number;
-  onSetActiveTab: Dispatch<SetStateAction<number>>;
+  activeTab?: string;
+  onChange: (value: string) => void;
 }) => {
   return (
     <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
       <Tabs
         value={activeTab}
-        onChange={(_, value) => onSetActiveTab(value)}
+        onChange={(_, value) => onChange(value)}
         variant="scrollable"
         scrollButtons="auto"
         slotProps={{
@@ -29,9 +28,10 @@ export const MultipleIntroducersTabs = ({
           boxShadow: `inset 0px -4px 8px -4px ${theme.palette.grey[100]}`,
         })}
       >
-        {introducerData.map((introducer, index) => (
+        {introducerData.map((introducer) => (
           <Tab
-            key={index}
+            key={introducer.id}
+            value={introducer.id}
             label={introducer.organisationName}
             sx={(theme) => ({
               '&.Mui-selected': {

@@ -9,6 +9,7 @@ export { guarantorLoader } from './guarantorLoader';
 export { individualApplicationLoader } from './individualApplicationLoader';
 export { individualAssetsAndLiabilitiesLoader } from './individualAssetsAndLiabilitiesLoader';
 export { individualIncomeLoader } from './individualIncomeLoader';
+export { individualIntroducerLoader } from './individualIntroducerLoader';
 export { individualPeopleLoader } from './individualPeopleLoader';
 export { redirectsLegacyV2Routes } from './middleware/RedirectsLegacyV2Routes';
 export { roleTreeEditDetailsLoader } from './roleTreeEditDetailsLoader';

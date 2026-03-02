@@ -674,7 +674,7 @@ export { EditIndividualDetailsForm } from './Individuals/EditIndividualDetailsFo
 export { HomeContent } from './Individuals/HomeContent.component';
 export { IndividualApplicationsTable } from './Individuals/IndividualApplicationsTable.component';
 export { IndividualDocuments } from './Individuals/IndividualDocuments.component';
-export { IntroducerUser } from './Individuals/IndividualIntroducer/IntroducerUser.component';
+export { IndividualIntroducerContent } from './Individuals/IndividualIntroducer/IndividualIntroducerContent.component';
 export { MultipleIntroducersTabs } from './Individuals/IndividualIntroducer/MultipleIntroducersTabs.component';
 export { IndividualLoansTable } from './Individuals/IndividualLoansTable.component';
 export { IndividualPersonalDetails } from './Individuals/IndividualPersonalDetails.component';

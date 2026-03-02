@@ -1,8 +1,10 @@
+import { individualIntroducerLoader } from '@nodifi/loaders';
 import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
 import { convertModule } from '@nodifi/utils';
+import { QueryClient } from '@tanstack/react-query';
 import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router';
 
-export const individualsRoutes = (): RouteObject[] => [
+export const individualsRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     handle: { context: paths.individuals.path },
     path: paths.individuals.path,
@@ -44,13 +46,25 @@ export const individualsRoutes = (): RouteObject[] => [
             children: [
               {
                 index: true,
+                loader: async ({ params: { individual } }: LoaderFunctionArgs) =>
+                  await individualIntroducerLoader({ queryClient, individual }),
                 lazy: async () => await import('@nodifi/pages/Individuals/Introducer.page').then(convertModule()),
               },
               {
-                handle: { showTabs: false },
                 path: paths.individuals.individual.introducer.introducer.path,
-                lazy: async () =>
-                  await import('@nodifi/pages/Individuals/EditIntroducerDetails.page').then(convertModule()),
+                handle: { showSubTabs: true },
+                children: [
+                  {
+                    index: true,
+                    lazy: async () => await import('@nodifi/pages/Individuals/Introducer.page').then(convertModule()),
+                  },
+                  {
+                    path: `${paths.individuals.individual.introducer.introducer.edit.path}`,
+                    handle: { showTabs: false, showSubTabs: false },
+                    lazy: async () =>
+                      await import('@nodifi/pages/Individuals/EditIntroducerDetails.page').then(convertModule()),
+                  },
+                ],
               },
             ],
           },

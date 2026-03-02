@@ -1,6 +1,7 @@
 import { Stack } from '@mui/material';
+import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
 import {
-  IntroducerUser,
+  IndividualIntroducerContent,
   MultipleIntroducersTabs,
   OrganisationIntroducerContent,
   PageContainer,
@@ -12,16 +13,26 @@ import {
   useGetIndividualIntroducers,
   useValidatedParams,
 } from '@nodifi/ui';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
+import { useNavigate } from 'react-router';
+import { useParams } from 'react-router-dom';
 
 const Introducer = () => {
   const { individual } = useValidatedParams('individual');
+  const { introducer } = useParams();
   const { data, isLoading } = useGetIndividualIntroducers(individual, { throwOnError: true });
-  const [activeTab, setActiveTab] = useState(0);
+  const navigate = useNavigate();
+
+  const handleChange = useCallback(
+    (value: string) => navigate(paths.individuals.individual.introducer.introducer.href(individual, value)),
+    [individual, navigate]
+  );
+
   const introducerUsers = useMemo(() => data?.introducerUsers ?? [], [data?.introducerUsers]);
-  const hasMultipleIntroducers = useMemo(
-    () => !data?.soleTraderIntroducerGroup && (data?.introducerUsers || []).length > 1,
-    [data?.soleTraderIntroducerGroup, data?.introducerUsers]
+
+  const selectedIntroducer = useMemo(
+    () => introducerUsers.find((user) => user.id === introducer),
+    [introducerUsers, introducer]
   );
 
   if (isLoading) {
@@ -29,9 +40,9 @@ const Introducer = () => {
   }
 
   return (
-    <Stack spacing={4}>
-      {hasMultipleIntroducers && (
-        <MultipleIntroducersTabs introducerData={introducerUsers} activeTab={activeTab} onSetActiveTab={setActiveTab} />
+    <Stack>
+      {!data?.soleTraderIntroducerGroup && (
+        <MultipleIntroducersTabs introducerData={introducerUsers} activeTab={introducer} onChange={handleChange} />
       )}
       <PageContainer disableGutters={false}>
         <PageHeader>
@@ -43,12 +54,12 @@ const Introducer = () => {
             </PageTitleMeta>
           )}
         </PageHeader>
-        <PageContent spacing={2} sx={{ paddingTop: hasMultipleIntroducers ? 0 : 3 }}>
+        <PageContent spacing={2}>
           {data?.soleTraderIntroducerGroup && (
-            <OrganisationIntroducerContent introducerData={data.soleTraderIntroducerGroup} />
+            <OrganisationIntroducerContent introducerData={data?.soleTraderIntroducerGroup} />
           )}
-          {!data?.soleTraderIntroducerGroup && !!data?.introducerUsers.length && (
-            <IntroducerUser introducer={introducerUsers[activeTab]} />
+          {!data?.soleTraderIntroducerGroup && selectedIntroducer && (
+            <IndividualIntroducerContent introducer={selectedIntroducer} />
           )}
         </PageContent>
       </PageContainer>

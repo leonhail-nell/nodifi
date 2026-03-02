@@ -17,15 +17,17 @@ import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LoansTable } from '../../common/LoansTable.component';
 import { PageAlert } from '../../common/Page/PageAlert.component';
 
-export const IntroducerUser = ({
+export const IndividualIntroducerContent = ({
   introducer,
 }: {
   introducer: App.Crm.Individuals.Data.Responses.IndividualIntroducerData;
 }) => {
   const { individual } = useValidatedParams('individual');
+
   const navigate = useNavigate();
+
   const handleEditIntroducer = useCallback(() => {
-    navigate(paths.individuals.individual.introducer.introducer.href(individual, introducer.id));
+    navigate(paths.individuals.individual.introducer.introducer.edit.href(individual, introducer.id));
   }, [individual, introducer.id, navigate]);
 
   const getInsightsData: NewCrmInsightItem[] = useMemo(
@@ -41,7 +43,7 @@ export const IntroducerUser = ({
   );
 
   return (
-    <Stack spacing={3}>
+    <Stack spacing={3} mt={3}>
       <Typography variant={'h2'}>{introducer.organisationName}</Typography>
       {(!introducer.isActive || introducer.isAfx) && (
         <Stack spacing={1}>

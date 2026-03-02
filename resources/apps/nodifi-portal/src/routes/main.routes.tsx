@@ -155,7 +155,7 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
               ...marketplaceRoutes({ queryClient }),
               ...applicationsRoutes({ queryClient }),
               ...groupsRoutes(),
-              ...individualsRoutes(),
+              ...individualsRoutes({ queryClient }),
               ...organisationsRoutes(),
             ],
           },

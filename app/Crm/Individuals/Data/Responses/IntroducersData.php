@@ -31,6 +31,8 @@ class IntroducersData extends Data
                 ->sortByDesc->created_at
                 ->values()
                 ->map(IndividualIntroducerData::fromUser(...))
+                ->sortByDesc->isActive
+                ->values()
                 ->all()
         );
     }
