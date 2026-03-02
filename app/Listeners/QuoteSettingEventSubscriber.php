@@ -5,8 +5,8 @@ namespace App\Listeners;
 use App\Events\User\Registered;
 use App\Events\UserSetting\Updated;
 use App\Http\Helpers\Console;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\QuoteSetting;
+use App\User;
 use Illuminate\Events\Dispatcher;
 
 class QuoteSettingEventSubscriber
@@ -29,7 +29,7 @@ class QuoteSettingEventSubscriber
         }
 
         // lets delete all quote template of user and recreate again
-        $userSetting = Resources::getClass('quote-settings')::where([
+        $userSetting = QuoteSetting::where([
             ['user_id', '=', $event->user_setting->settingable_id],
             ['template', '=', 1],
         ]);
@@ -55,11 +55,11 @@ class QuoteSettingEventSubscriber
         // lets pull the default values in config
         $configTemplates = config('quotesetting.templates');
 
-        $user = Resources::getClass('users')::find($userId);
+        $user = User::findSole($userId);
         $userSettings = $user->userSetting()->get()->toArray();
 
         // lets loop on user settngs
-        foreach ($userSettings[0] as $fieldPermission => $permissionValue) {
+        foreach ($userSettings[0] ?? [] as $fieldPermission => $permissionValue) {
             // lets loop on template
             foreach ($configTemplates as $template) {
                 if (! $this->hasTemplatePermission($fieldPermission, $permissionValue, $template['permissions'])) {

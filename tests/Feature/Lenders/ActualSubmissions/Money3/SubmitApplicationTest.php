@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Enums\RequestHeader;
 use App\Lenders\Integrations\Money3\Requests\SubmitApplicationRequest;
 use App\Lenders\Integrations\Money3\Requests\SubmitDocumentRequest;
 use App\Models\Application\Application;
@@ -10,10 +9,13 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Nodifi\Services\LenderSubmitService;
 use Database\Seeders\Tests\Money3ActualApplicationSubmissionTest;
+use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
+use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
@@ -48,14 +50,25 @@ it('submits an application', function () {
     Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('money-3_sample.jpeg'), 'money-3_sample.jpeg');
     Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('money-3_sample.jpg'), 'money-3_sample.jpg');
 
-    $response = $this
-        ->postJson(route('run-service', 'lender-submit'), [
-            'data' => [
-                'application' => $application->guid,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertOk()
-        ->json('message');
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
+
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderSubmitService::$routeName = 'lender-submit';
+    LenderSubmitService::$request = $request;
+
+    $service = new LenderSubmitService([
+        'data' => [
+            'application' => $application->guid,
+        ],
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+    $response = (string) ($service->responseData['message'] ?? '');
 
     $this->assertNotEquals('Lender Submission Failed', $response);
 
@@ -75,16 +88,25 @@ it('fails when sent with invalid request', function () {
         '*' => MockResponse::make([], 400),
     ]);
 
-    $response = $this
-        ->postJson(route('run-service', 'lender-submit'), [
-            'data' => [
-                'application' => $application->guid,
-            ],
-        ], array_merge($this->authenticateAs($this->resolveActor('admin')), [
-            RequestHeader::RequestId->value => 'test-trace-id',
-        ]))
-        ->assertOk()
-        ->json('message');
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
+
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderSubmitService::$routeName = 'lender-submit';
+    LenderSubmitService::$request = $request;
+
+    $service = new LenderSubmitService([
+        'data' => [
+            'application' => $application->guid,
+        ],
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+    $response = (string) ($service->responseData['message'] ?? '');
 
     $this->assertEquals('Lender Submission Failed', $response);
 

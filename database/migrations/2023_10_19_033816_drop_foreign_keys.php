@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application as Models;
 use App\Models\Flex;
+use App\Nodifi\FamResources;
 use App\Permission;
 use App\Role;
 use App\User;
@@ -218,7 +218,7 @@ return new class() extends Migration
 
     protected function dropFamReferences(): void
     {
-        foreach (Resources::FAM as $resource) {
+        foreach (FamResources::FAM as $resource) {
             // FAM resources that are not linked to application
             if (in_array($resource, ['locations', 'bid-lenders'])) {
                 continue;

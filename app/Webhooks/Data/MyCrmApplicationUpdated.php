@@ -28,7 +28,7 @@ class MyCrmApplicationUpdated extends Data
             'resource' => [
                 'id' => $this->id,
                 'type' => 'application',
-                'url' => route('api:v1:applications.read', $this->id),
+                'url' => route('mycrm.application', $this->id),
             ],
             'date' => Date::now()->toJSON(),
         ];

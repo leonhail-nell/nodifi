@@ -2,7 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Nodifi\FamResources;
+use App\Permission;
+use App\Role;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -26,12 +28,12 @@ class RolesTableSeeder extends Seeder
     public function run(): void
     {
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        DB::table(Resources::getTable(self::RESOURCE))->truncate();
+        DB::table('roles')->truncate();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
-        $this->permissions = Resources::getClass('permissions');
+        $this->permissions = Permission::class;
 
-        $roles = Resources::getClass(self::RESOURCE);
+        $roles = Role::class;
 
         foreach ($this->roles() as $data) {
             $permissions = $data['permissions'] ?? [];
@@ -110,10 +112,10 @@ class RolesTableSeeder extends Seeder
                 'active' => 1,
                 'permissions' => $this->ids([
                     $this->permissions::search('read', 'group', ['users', 'user-settings']),
-                    $this->permissions::search('read', 'group', Resources::FAM_SYSTEM),
+                    $this->permissions::search('read', 'group', FamResources::FAM_SYSTEM),
                     $this->permissions::search(['create', 'read', 'update'], 'group', ['applications', 'quote-settings', 'flow-statuses', 'step-statuses']),
-                    $this->permissions::search(['create', 'read'], 'group', array_merge(Resources::FAM_FIXED)),
-                    $this->permissions::search(self::CRUD, 'group', Resources::FAM),
+                    $this->permissions::search(['create', 'read'], 'group', array_merge(FamResources::FAM_FIXED)),
+                    $this->permissions::search(self::CRUD, 'group', FamResources::FAM),
                 ]),
             ],
 
@@ -160,7 +162,7 @@ class RolesTableSeeder extends Seeder
 
     private function admin()
     {
-        $crudResources = array_merge(Resources::FAM, Resources::FAM_SYSTEM, Resources::FAM_FIXED, [
+        $crudResources = array_merge(FamResources::FAM, FamResources::FAM_SYSTEM, FamResources::FAM_FIXED, [
             'organisations', 'users', 'user-preferences',
             'applications', 'flow-statuses', 'step-statuses', 'validations',
             'quote-settings', 'quotes', 'groups', 'term-groups', 'assisters',
@@ -191,10 +193,10 @@ class RolesTableSeeder extends Seeder
         $permissions = $this->ids([
             $this->permissions::search('read', 'own', ['users', 'validations', 'calculations']),
             $this->permissions::search(['create', 'read', 'update'], 'own', ['applications', 'flow-statuses', 'step-statuses']),
-            $this->permissions::search(self::CRUD, 'own', Resources::FAM),
-            $this->permissions::search('read', 'own', Resources::FAM_SYSTEM),
+            $this->permissions::search(self::CRUD, 'own', FamResources::FAM),
+            $this->permissions::search('read', 'own', FamResources::FAM_SYSTEM),
             $this->permissions::search(['create', 'read', 'update'], 'own', 'quote-settings'),
-            $this->permissions::search(['create', 'read'], 'own', array_merge(Resources::FAM_FIXED)),
+            $this->permissions::search(['create', 'read'], 'own', array_merge(FamResources::FAM_FIXED)),
             $this->permissions::search(['read', 'update'], 'own', 'user-preferences'),
         ]);
 
@@ -215,13 +217,13 @@ class RolesTableSeeder extends Seeder
     {
         $permissions = $this->ids([
             $this->permissions::search('read', 'all', ['groups', 'organisations', 'roles']),
-            $this->permissions::search('read', 'all', Resources::FAM_REFERENCE),
-            $this->permissions::search('read', 'all', Resources::FLEX),
+            $this->permissions::search('read', 'all', FamResources::FAM_REFERENCE),
+            $this->permissions::search('read', 'all', FamResources::FLEX),
             $this->permissions::search('read', 'guest', ['validations', 'calculations']),
             $this->permissions::search(['create', 'read', 'update'], 'guest', ['applications', 'flow-statuses', 'step-statuses']),
-            $this->permissions::search(self::CRUD, 'guest', Resources::FAM),
-            $this->permissions::search('read', 'guest', Resources::FAM_SYSTEM),
-            $this->permissions::search(['create', 'read'], 'guest', array_merge(Resources::FAM_FIXED)),
+            $this->permissions::search(self::CRUD, 'guest', FamResources::FAM),
+            $this->permissions::search('read', 'guest', FamResources::FAM_SYSTEM),
+            $this->permissions::search(['create', 'read'], 'guest', array_merge(FamResources::FAM_FIXED)),
             $this->permissions::search(['read'], 'all', ['terms', 'term-groups', 'assisters']),
         ]);
 
@@ -232,7 +234,7 @@ class RolesTableSeeder extends Seeder
     {
         $defaultPermissions = $this->ids([
             $this->permissions::search('read', $level, ['validations', 'calculations']),
-            $this->permissions::search('read', $level, Resources::FAM_SYSTEM),
+            $this->permissions::search('read', $level, FamResources::FAM_SYSTEM),
             $this->permissions::search('read', $level, 'users'),
             $this->permissions::search(['read', 'update'], $level, 'user-preferences'),
         ]);
@@ -240,20 +242,20 @@ class RolesTableSeeder extends Seeder
         switch ($type) {
             case 'app-viewer':
                 $permissions = $this->ids([
-                    $this->permissions::search('read', $level, Resources::FAM),
+                    $this->permissions::search('read', $level, FamResources::FAM),
                     $this->permissions::search('read', $level, ['applications', 'flow-statuses', 'step-statuses']),
                     $this->permissions::search('read', $level, 'quote-settings'),
-                    $this->permissions::search('read', $level, array_merge(Resources::FAM_FIXED)),
+                    $this->permissions::search('read', $level, array_merge(FamResources::FAM_FIXED)),
                 ]);
 
                 break;
 
             case 'app-manager':
                 $permissions = $this->ids([
-                    $this->permissions::search(self::CRUD, $level, Resources::FAM),
+                    $this->permissions::search(self::CRUD, $level, FamResources::FAM),
                     $this->permissions::search(self::CRUD, $level, ['applications', 'flow-statuses', 'step-statuses']),
                     $this->permissions::search(self::CRUD, $level, 'quote-settings'),
-                    $this->permissions::search(['create', 'read'], $level, array_merge(Resources::FAM_FIXED)),
+                    $this->permissions::search(['create', 'read'], $level, array_merge(FamResources::FAM_FIXED)),
                     $this->permissions::search('read', $level, ['events', 'event-logs']),
                 ]);
 

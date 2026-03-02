@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Concerns;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Income;
 use App\Models\Application\Person;
 use Illuminate\Support\Arr;
 
 trait AssociatesIncome
 {
+    /**
+     * @param  class-string<\App\Models\Application\Person|\App\Models\Application\Business|\App\Models\Application\Asset>|null  $model
+     */
     protected function associateIncome(array $income, ?string $model = Person::class): void
     {
         $model ??= Person::class;
@@ -26,14 +28,22 @@ trait AssociatesIncome
         $income = $this->traveler->getApplication()->incomes()->forceCreate($income);
 
         if ($incomeableType && $incomeableId) {
-            // Associate the income with the corresponding incomeable
-            Resources::getModel($incomeableType)->forceFill([
+            /**
+             * Associate the income with the corresponding incomeable.
+             *
+             * @var class-string<\App\Models\Application\Person|\App\Models\Application\Business|\App\Models\Application\Asset> */
+            $modelClass = config("models.tenants.{$incomeableType}.class");
+
+            (new $modelClass())->forceFill([
                 'id' => $incomeableId,
             ])->incomes()->attach($income);
         }
 
         // Associate the income with the corresponding person record
-        if ($related = $model::find($incomeableForeignId)) {
+        /** @var \App\Models\Application\Person|\App\Models\Application\Business|\App\Models\Application\Asset|null $related */
+        $related = $model::find($incomeableForeignId);
+
+        if (! is_null($related)) {
             $related->incomes()->attach($income);
         }
     }

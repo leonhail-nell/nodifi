@@ -84,11 +84,10 @@ interface SubmitsApplications {}
 
 ## API Layer
 
-| API             | Route File                | URL Pattern            | Package                          |
-| --------------- | ------------------------- | ---------------------- | -------------------------------- |
-| **JSON:API v1** | `routes/json-api.php`     | `/api/v1/{resource}`   | cloudcreativity/laravel-json-api |
-| **REST v2**     | `routes/api-v2.php`       | `/api/v2/{resource}`   | Native Laravel                   |
-| **External**    | `routes/external-api.php` | `/external/{resource}` | Partner APIs                     |
+| API          | Route File                | URL Pattern            | Package        |
+| ------------ | ------------------------- | ---------------------- | -------------- |
+| **REST v2**  | `routes/api-v2.php`       | `/api/v2/{resource}`   | Native Laravel |
+| **External** | `routes/external-api.php` | `/external/{resource}` | Partner APIs   |
 
 ## Authentication
 

@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Enums\RequestHeader;
 use App\Lenders\Integrations\FinanceOne\Requests as FinanceOneRequests;
 use App\Lenders\Integrations\Macquarie\Requests as MacquarieRequests;
 use App\Lenders\Integrations\MoneyPlace\Requests as MoneyPlaceRequests;
@@ -16,6 +15,7 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Nodifi\Services\LenderSubmitService;
 use Database\Seeders\Tests\Applications\Consumer\FinanceOneSeeder;
 use Database\Seeders\Tests\Applications\Consumer\MacquarieSeeder;
 use Database\Seeders\Tests\Applications\Consumer\MoneyPlaceSeeder;
@@ -24,8 +24,11 @@ use Database\Seeders\Tests\Applications\Consumer\PlentiSeeder;
 use Database\Seeders\Tests\Applications\Consumer\SocietyOneSeeder;
 use Database\Seeders\Tests\Applications\Consumer\WisrSeeder;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
+use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
+use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
@@ -91,17 +94,27 @@ it('submits a consumer application', function (
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create("{$fileName}.pdf", $fileName), "{$fileName}.pdf");
     }
 
-    $response = $this
-        ->postJson(route('run-service', 'lender-submit'), [
-            'data' => [
-                'application' => $application->guid,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertOk()
-        ->json('message');
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
 
-    // The run-service route doesn't do failure http codes so
-    // we have to check the message instead
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderSubmitService::$routeName = 'lender-submit';
+    LenderSubmitService::$request = $request;
+
+    $service = new LenderSubmitService([
+        'data' => [
+            'application' => $application->guid,
+        ],
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+    $response = (string) ($service->responseData['message'] ?? '');
+
+    // Check the message to determine success/failure
     $this->assertNotEquals('Lender Submission Failed', $response);
 
     /** @var \App\Models\Application\LenderSubmission */
@@ -141,18 +154,27 @@ it('fails with invalid request', function (string $applicationGuid, string $vali
         'first_name' => '',
     ]);
 
-    $this
-        ->postJson(route('run-service', 'lender-submit'), [
-            'data' => [
-                'application' => $application->guid,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertStatus(422)
-        ->assertJsonStructure([
-            'errors' => [
-                $validationError,
-            ],
-        ]);
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
+
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderSubmitService::$routeName = 'lender-submit';
+    LenderSubmitService::$request = $request;
+
+    $service = new LenderSubmitService([
+        'data' => [
+            'application' => $application->guid,
+        ],
+    ], false);
+
+    try {
+        $service->run();
+        $this->fail('Expected ValidationException');
+    } catch (ValidationException $e) {
+        expect($e->errors())->toHaveKey($validationError);
+    }
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
@@ -176,16 +198,25 @@ it('fails and save failure message when sent with invalid request', function (
 
     Saloon::fake($fixture);
 
-    $response = $this
-        ->postJson(route('run-service', 'lender-submit'), [
-            'data' => [
-                'application' => $application->guid,
-            ],
-        ], array_merge($this->authenticateAs($this->resolveActor('admin')), [
-            RequestHeader::RequestId->value => 'test-trace-id',
-        ]))
-        ->assertOk()
-        ->json('message');
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
+
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderSubmitService::$routeName = 'lender-submit';
+    LenderSubmitService::$request = $request;
+
+    $service = new LenderSubmitService([
+        'data' => [
+            'application' => $application->guid,
+        ],
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+    $response = (string) ($service->responseData['message'] ?? '');
 
     expect($response)->toBe('Lender Submission Failed');
 

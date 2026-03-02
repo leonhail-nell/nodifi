@@ -13,6 +13,9 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Nodifi\Services\LenderSubmitService;
+use Illuminate\Http\Request;
+use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
@@ -23,19 +26,28 @@ abstract class ActualSubmission extends TenantedTestCase
     public function it_submits_the_application(
         Application $application,
     ): void {
+        $admin = $this->resolveActor('admin');
+        Passport::actingAs($admin);
+
         $application->lenderSubmissions()->delete();
 
-        $response = $this
-            ->postJson(route('run-service', 'lender-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk()
-            ->json('message');
+        $request = Request::create('/');
+        $request->setUserResolver(fn () => $admin);
 
-        // The run-service route doesn't do failure http codes so
-        // we have to check the message instead :(
+        LenderSubmitService::$routeName = 'lender-submit';
+        LenderSubmitService::$request = $request;
+
+        $service = new LenderSubmitService([
+            'data' => [
+                'application' => $application->guid,
+            ],
+        ], false);
+
+        $service->run();
+
+        $response = (string) ($service->responseData['message'] ?? '');
+
+        $this->assertSame(200, $service->responseStatus);
         $this->assertNotEquals('Lender Submission Failed', $response);
 
         // The submission is recorded in the DB.

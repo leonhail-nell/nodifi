@@ -11,30 +11,6 @@
     "nova": {
       "type": "composer",
       "url": "https://nova.laravel.com"
-    },
-    "json-api-testing": {
-      "type": "git",
-      "url": "https://github.com/positivegroup/json-api-testing.git"
-    },
-    "utils-object": {
-      "type": "git",
-      "url": "https://github.com/positivegroup/utils-object.git"
-    },
-    "json-api": {
-      "type": "git",
-      "url": "https://github.com/positivegroup/json-api.git"
-    },
-    "laravel-json-api": {
-      "type": "git",
-      "url": "https://github.com/positivegroup/laravel-json-api.git"
-    },
-    "json-schema-assertions": {
-      "type": "git",
-      "url": "https://github.com/positivegroup/json-schema-assertions.git"
-    },
-    "laravel-json-schema-assertions": {
-      "type": "git",
-      "url": "https://github.com/positivegroup/laravel-json-schema-assertions.git"
     }
   },
   "require": {
@@ -46,7 +22,6 @@
     "brick/math": "^0.12.1",
     "brick/money": "^0.10.0",
     "brick/phonenumber": "^0.5.0",
-    "cloudcreativity/laravel-json-api": "dev-1.x-php84",
     "dedoc/scramble": "^0.13",
     "dompdf/dompdf": "^2.0.8",
     "flat3/lodata": "5.33.7",
@@ -114,7 +89,6 @@
   },
   "require-dev": {
     "barryvdh/laravel-ide-helper": "^3.5.4",
-    "cloudcreativity/json-api-testing": "dev-v2.1.0-php81",
     "ergebnis/phpstan-rules": "^2.10",
     "fakerphp/faker": "^1.24.1",
     "laracraft-tech/laravel-xhprof": "^1.1.0",

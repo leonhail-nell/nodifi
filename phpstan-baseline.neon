@@ -4165,30 +4165,6 @@ parameters:
 			path: app/Http/Controllers/Api/MyCrmApplicationController.php
 
 		-
-			message: '#^Access to an undefined property object\:\:\$responseData\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Http/Controllers/Api/NodifiServicesController.php
-
-		-
-			message: '#^Access to an undefined property object\:\:\$responseStatus\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Http/Controllers/Api/NodifiServicesController.php
-
-		-
-			message: '#^Call to an undefined method object\:\:run\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Http/Controllers/Api/NodifiServicesController.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Http/Controllers/Api/NodifiServicesController.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
@@ -4309,30 +4285,6 @@ parameters:
 			path: app/Http/Controllers/ApiController.php
 
 		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Http/Controllers/ApiDocsController.php
-
-		-
-			message: '#^Method App\\Http\\Controllers\\ApiDocsController\:\:index\(\) has invalid return type App\\Http\\Controllers\\Response\.$#'
-			identifier: class.notFound
-			count: 1
-			path: app/Http/Controllers/ApiDocsController.php
-
-		-
-			message: '#^PHPDoc tag @return with type App\\Http\\Controllers\\Response is not subtype of native type Illuminate\\Http\\RedirectResponse\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: app/Http/Controllers/ApiDocsController.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Http/Controllers/ApplicationsController.php
-
-		-
 			message: '#^Parameter \#1 \$user of callable App\\Actions\\Fortify\\ConfirmTwoFactor expects App\\User, App\\User\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -4343,30 +4295,6 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Http/Controllers/Auth/ForgotPasswordController.php
-
-		-
-			message: '#^Call to an undefined method App\\Http\\Controllers\\Auth\\LoginController\:\:isCentral\(\)\.$#'
-			identifier: method.notFound
-			count: 2
-			path: app/Http/Controllers/Auth/LoginController.php
-
-		-
-			message: '#^Call to function method_exists\(\) with \$this\(App\\Http\\Controllers\\Auth\\LoginController\) and ''hasTooManyLoginAtte…'' will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: app/Http/Controllers/Auth/LoginController.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Http/Controllers/Auth/LoginController.php
-
-		-
-			message: '#^Method App\\Http\\Controllers\\Auth\\LoginController\:\:login\(\) should return Illuminate\\Http\\JsonResponse\|Illuminate\\Http\\RedirectResponse\|Illuminate\\Http\\Response but returns Symfony\\Component\\HttpFoundation\\Response\.$#'
-			identifier: return.type
-			count: 3
-			path: app/Http/Controllers/Auth/LoginController.php
 
 		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
@@ -4483,12 +4411,6 @@ parameters:
 			path: app/Http/Controllers/EventLogController.php
 
 		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Http/Controllers/FlowStatusController.php
-
-		-
 			message: '#^Parameter \#1 \$cpd of method App\\Documents\\Actions\\CreditProposalDisclosure\:\:__invoke\(\) expects App\\Models\\Application\\CreditProposalDisclosure, App\\Models\\Application\\CreditProposalDisclosure\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -4499,18 +4421,6 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Http/Controllers/GeneratePDFController.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Http/Controllers/JsonApiController.php
-
-		-
-			message: '#^Parameter \#2 \$resource of static method App\\Nodifi\\ValidationEngine\\ValidationEngine\:\:validateResource\(\) expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Http/Controllers/JsonApiController.php
 
 		-
 			message: '#^Access to an undefined property App\\Models\\Application\\KycLookup\:\:\$owner_id\.$#'
@@ -4555,22 +4465,10 @@ parameters:
 			path: app/Http/Controllers/KycLookupController.php
 
 		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Http/Controllers/LeadsController.php
-
-		-
 			message: '#^Cannot access property \$id on App\\User\|null\.$#'
 			identifier: property.nonObject
 			count: 2
 			path: app/Http/Controllers/PrivacyDisclosureController.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Http/Controllers/QuoteSettingsController.php
 
 		-
 			message: '#^Cannot call method can\(\) on App\\User\|null\.$#'
@@ -4642,18 +4540,6 @@ parameters:
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
-			path: app/Http/Controllers/UsersController.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Http/Controllers/ValidationController.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
 			path: app/Http/Helpers/Auth/ResetPasswordProcess.php
 
 		-
@@ -4711,14 +4597,26 @@ parameters:
 			path: app/Http/Helpers/Business/RuleReader/ModelActions.php
 
 		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:application\(\)\.$#'
+			message: '#^Call to an undefined method object\:\:application\(\)\.$#'
 			identifier: method.notFound
 			count: 1
 			path: app/Http/Helpers/Business/TemplateHelpers.php
 
 		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:kind\(\)\.$#'
+			message: '#^Call to an undefined method object\:\:kind\(\)\.$#'
 			identifier: method.notFound
+			count: 1
+			path: app/Http/Helpers/Business/TemplateHelpers.php
+
+		-
+			message: '#^Call to an undefined method object\:\:save\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Helpers/Business/TemplateHelpers.php
+
+		-
+			message: '#^Cannot access property \$id on App\\Models\\Application\\Kind\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Kind\>\|null\.$#'
+			identifier: property.nonObject
 			count: 1
 			path: app/Http/Helpers/Business/TemplateHelpers.php
 
@@ -4993,36 +4891,6 @@ parameters:
 			path: app/Http/Middleware/FeatureFlag.php
 
 		-
-			message: '#^Cannot access property \$application on class\-string\|object\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Http/Middleware/GuestAppValidation.php
-
-		-
-			message: '#^Cannot call method groups\(\) on App\\User\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Http/Middleware/GuestAppValidation.php
-
-		-
-			message: '#^Cannot call method hasPermission\(\) on App\\User\|null\.$#'
-			identifier: method.nonObject
-			count: 2
-			path: app/Http/Middleware/GuestAppValidation.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Http/Middleware/GuestAppValidation.php
-
-		-
-			message: '#^PHPDoc tag @return with type mixed is not subtype of native type Symfony\\Component\\HttpFoundation\\Response\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: app/Http/Middleware/GuestAppValidation.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
@@ -5039,18 +4907,6 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Http/Middleware/IdentifyRequest.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Http/Middleware/NodifiServices.php
-
-		-
-			message: '#^PHPDoc tag @return with type mixed is not subtype of native type Symfony\\Component\\HttpFoundation\\Response\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: app/Http/Middleware/NodifiServices.php
 
 		-
 			message: '#^Cannot access property \$timestamp on Carbon\\CarbonImmutable\|null\.$#'
@@ -5092,30 +4948,6 @@ parameters:
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
-			path: app/Http/Middleware/ResourceLinks.php
-
-		-
-			message: '#^PHPDoc tag @return with type mixed is not subtype of native type Symfony\\Component\\HttpFoundation\\Response\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: app/Http/Middleware/ResourceLinks.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Http/Middleware/StoreKeys.php
-
-		-
-			message: '#^PHPDoc tag @return with type mixed is not subtype of native type Symfony\\Component\\HttpFoundation\\Response\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: app/Http/Middleware/StoreKeys.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
 			path: app/Http/Middleware/TrustProxies.php
 
 		-
@@ -5135,18 +4967,6 @@ parameters:
 			identifier: return.phpDocType
 			count: 1
 			path: app/Http/Middleware/Validation.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Http/Middleware/WildcardInclude.php
-
-		-
-			message: '#^PHPDoc tag @return with type mixed is not subtype of native type Symfony\\Component\\HttpFoundation\\Response\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: app/Http/Middleware/WildcardInclude.php
 
 		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
@@ -13459,12 +13279,6 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociateAddresses.php
 
 		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:incomes\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicantIncome.php
-
-		-
 			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
 			identifier: varTag.noVariable
 			count: 1
@@ -13531,12 +13345,6 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociatePersonApplicantIncome.php
 
 		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:incomes\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociatePersonApplicantIncome.php
-
-		-
 			message: '#^Cannot access property \$contactPerson on App\\Nodifi\\Lixi\\Resources\\Package\\Content\\Application\\RelatedCompany\\Contact\|null\.$#'
 			identifier: property.nonObject
 			count: 1
@@ -13577,12 +13385,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateRealEstateAssets.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:incomes\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateRealEstateIncome.php
 
 		-
 			message: '#^Parameter \#1 \$items of method Illuminate\\Support\\Collection\<\(int\|string\),App\\Nodifi\\Lixi\\Resources\\Package\\Content\\Application\\NonRealEstateAsset\>\:\:merge\(\) expects Illuminate\\Contracts\\Support\\Arrayable\<\(int\|string\), App\\Nodifi\\Lixi\\Resources\\Package\\Content\\Application\\NonRealEstateAsset\>\|iterable\<\(int\|string\), App\\Nodifi\\Lixi\\Resources\\Package\\Content\\Application\\NonRealEstateAsset\>, Illuminate\\Support\\Collection\<\(int\|string\), App\\Nodifi\\Lixi\\Resources\\Package\\Content\\Application\\RealEstateAsset\> given\.$#'
@@ -14791,30 +14593,6 @@ parameters:
 			path: app/Nodifi/Serviceability/Enum/ResidentialStatus.php
 
 		-
-			message: '#^Cannot call method getKey\(\) on App\\User\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/AdoptApplicationService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/AdoptApplicationService.php
-
-		-
-			message: '#^Parameter \#1 \$boolean of function abort_unless expects bool, App\\User\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/AdoptApplicationService.php
-
-		-
-			message: '#^Parameter \#1 \$user of class App\\Events\\Application\\Adopted constructor expects App\\User, App\\User\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/AdoptApplicationService.php
-
-		-
 			message: '#^Cannot access property \$group_id on App\\Models\\Application\\Application\|null\.$#'
 			identifier: property.nonObject
 			count: 1
@@ -14869,118 +14647,10 @@ parameters:
 			path: app/Nodifi/Services/AppCloneService.php
 
 		-
-			message: '#^Cannot access property \$loan on App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\>\|null\.$#'
-			identifier: property.nonObject
-			count: 3
-			path: app/Nodifi/Services/AppConvertService.php
-
-		-
-			message: '#^Cannot access property \$people on App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\>\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/AppConvertService.php
-
-		-
-			message: '#^Cannot call method accessible\(\) on App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\>\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/AppConvertService.php
-
-		-
-			message: '#^Cannot call method forceFill\(\) on App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\>\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/AppConvertService.php
-
-		-
-			message: '#^Cannot call method void\(\) on App\\Models\\Application\\PrivacyDisclosure\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/AppConvertService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/AppConvertService.php
-
-		-
-			message: '#^Parameter \#1 \$application of method App\\Nodifi\\Services\\AppConvertService\:\:calculate\(\) expects App\\Models\\Application\\Application, App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\>\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/AppConvertService.php
-
-		-
-			message: '#^Parameter \#1 \$application of method App\\Nodifi\\Services\\AppConvertService\:\:dismantle\(\) expects App\\Models\\Application\\Application, App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\>\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/AppConvertService.php
-
-		-
-			message: '#^Parameter \#1 \$application of method App\\Nodifi\\Services\\AppConvertService\:\:updateApplicationApplicants\(\) expects App\\Models\\Application\\Application, App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\>\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/AppConvertService.php
-
-		-
-			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Flex\\StepStatus\>\. Use \-\> instead\.$#'
-			identifier: nullsafe.neverNull
-			count: 1
-			path: app/Nodifi/Services/AppConvertService.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Nodifi/Services/AppTemplateService.php
-
-		-
-			message: '#^Cannot access property \$selected_lender_quote_algorithm_slug on App\\Models\\Application\\Loan\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/ApplicationSnapshotService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/ApplicationSnapshotService.php
-
-		-
-			message: '#^Negated boolean expression is always true\.$#'
-			identifier: booleanNot.alwaysTrue
-			count: 1
-			path: app/Nodifi/Services/ApplicationSnapshotService.php
-
-		-
-			message: '#^Parameter \#1 \$resource of method App\\Nodifi\\ApplicationInfoService\:\:summarise\(\) expects Illuminate\\Contracts\\Support\\Arrayable, App\\Models\\Application\\Loan\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/ApplicationSnapshotService.php
-
-		-
-			message: '#^Unreachable statement \- code above always terminates\.$#'
-			identifier: deadCode.unreachable
-			count: 4
-			path: app/Nodifi/Services/ApplicationSnapshotService.php
-
-		-
-			message: '#^Cannot call method getKey\(\) on App\\Models\\Application\\Loan\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/ApplicationSummaryService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/ApplicationSummaryService.php
-
-		-
-			message: '#^Parameter \#1 \$resource of method App\\Nodifi\\ApplicationInfoService\:\:summarise\(\) expects Illuminate\\Contracts\\Support\\Arrayable, App\\Models\\Application\\Loan\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/ApplicationSummaryService.php
 
 		-
 			message: '#^Cannot access property \$calculation on App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\>\|null\.$#'
@@ -15013,48 +14683,6 @@ parameters:
 			path: app/Nodifi/Services/CalculateService.php
 
 		-
-			message: '#^Cannot access property \$file_path on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 2
-			path: app/Nodifi/Services/DeleteFileService.php
-
-		-
-			message: '#^Cannot call method accessible\(\) on App\\Models\\Application\\Application\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/DeleteFileService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/DeleteFileService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/EmailService.php
-
-		-
-			message: '#^Expression on left side of \?\? is not nullable\.$#'
-			identifier: nullCoalesce.expr
-			count: 1
-			path: app/Nodifi/Services/EquifaxService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/EquifaxService.php
-
-		-
-			message: '#^Parameter \#1 \$json of function json_decode expects string, string\|false given\.$#'
-			identifier: argument.type
-			count: 2
-			path: app/Nodifi/Services/EquifaxService.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
@@ -15065,216 +14693,6 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Nodifi/Services/GenerateBidPdfService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/GreetingService.php
-
-		-
-			message: '#^Access to an undefined property object\:\:\$entity_type\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Access to an undefined property object\:\:\$type\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Call to an undefined method object\:\:getAttributes\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Cannot access property \$application_type on App\\Models\\Application\\Calculation\|null\.$#'
-			identifier: property.nonObject
-			count: 2
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Cannot access property \$config on App\\Models\\Flex\\Flow\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Cannot access property \$id on App\\Models\\Application\\UserSetting\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Cannot access property \$parent_flow_id on App\\Models\\Flex\\Flow\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Cannot access property \$type on App\\Models\\Application\\UserSetting\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Cannot access property \$userSetting on App\\User\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Cannot call method equals\(\) on App\\Nodifi\\Enum\\Values\\ApplicationType\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Cannot call method isUnsecured\(\) on App\\Models\\Application\\Loan\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Loose comparison using \=\= between ''remove'' and ''exclude'' will always evaluate to false\.$#'
-			identifier: equal.alwaysFalse
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Method App\\Nodifi\\Services\\InitDataService\:\:getFlowConfig\(\) never returns null so it can be removed from the return type\.$#'
-			identifier: return.unusedType
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Negated boolean expression is always false\.$#'
-			identifier: booleanNot.alwaysFalse
-			count: 2
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Parameter \#1 \$flow of method App\\Nodifi\\Services\\EvaluateStepStatesService\:\:processInitialStates\(\) expects App\\Models\\Flex\\Flow, App\\Models\\Flex\\Flow\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Parameter \#1 \$flow of method App\\Nodifi\\Services\\InitDataService\:\:statusesExist\(\) expects App\\Models\\Flex\\Flow, App\\Models\\Flex\\Flow\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Parameter \#1 \$items of method Illuminate\\Support\\Collection\<int,App\\Models\\Flex\\FlowStatus\>\:\:merge\(\) expects Illuminate\\Contracts\\Support\\Arrayable\<int, App\\Models\\Flex\\FlowStatus\>\|iterable\<int, App\\Models\\Flex\\FlowStatus\>, Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Flex\\FlowStatus\>\|Illuminate\\Support\\Collection\<int, null\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Parameter \#1 \$resourceData of method App\\Nodifi\\Services\\InitDataService\:\:attributesToFields\(\) expects object, App\\Models\\Application\\Box\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Parameter \#1 \$resourceData of method App\\Nodifi\\Services\\InitDataService\:\:attributesToFields\(\) expects object, App\\Models\\Application\\Calculation\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Parameter \#1 \$resourceData of method App\\Nodifi\\Services\\InitDataService\:\:attributesToFields\(\) expects object, App\\Models\\Application\\UserSetting\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Parameter \#1 \$resourceData of method App\\Nodifi\\Services\\InitDataService\:\:attributesToFields\(\) expects object, App\\Models\\Flex\\Flow\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Parameter \#1 \$resourceData of method App\\Nodifi\\Services\\InitDataService\:\:attributesToFields\(\) expects object, App\\User\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Parameter \#2 \$callback of function with expects \(callable\(string\|null\)\: \(string\|null\)\)\|null, Closure\(string\)\: \(string\|null\) given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Parameter \#3 \$length of function substr expects int\|null, int\<0, max\>\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Using nullsafe property access "\?\-\>id" in empty\(\) is unnecessary\. Use \-\> instead\.$#'
-			identifier: nullsafe.neverNull
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Nodifi/Services/InitPageService.php
-
-		-
-			message: '#^Cannot access property \$groups on App\\User\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/InitPageService.php
-
-		-
-			message: '#^Cannot access property \$roles on App\\User\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/InitPageService.php
-
-		-
-			message: '#^Cannot access property \$userSetting on App\\User\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/InitPageService.php
-
-		-
-			message: '#^Cannot call method load\(\) on App\\User\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/InitPageService.php
-
-		-
-			message: '#^Expression on left side of \?\? is not nullable\.$#'
-			identifier: nullCoalesce.expr
-			count: 1
-			path: app/Nodifi/Services/InitPageService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/InitPageService.php
-
-		-
-			message: '#^Negated boolean expression is always false\.$#'
-			identifier: booleanNot.alwaysFalse
-			count: 1
-			path: app/Nodifi/Services/InitPageService.php
 
 		-
 			message: '#^Cannot access property \$name on App\\Models\\Application\\Group\|null\.$#'
@@ -15443,114 +14861,6 @@ parameters:
 			identifier: deadCode.unreachable
 			count: 1
 			path: app/Nodifi/Services/MakeFileService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/MeService.php
-
-		-
-			message: '#^Cannot call method accessible\(\) on App\\Models\\Application\\Application\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/OtherSubmitService.php
-
-		-
-			message: '#^Cannot call method forceFill\(\) on App\\Models\\Application\\Application\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/OtherSubmitService.php
-
-		-
-			message: '#^Cannot call method loan\(\) on App\\Models\\Application\\Application\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/OtherSubmitService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/OtherSubmitService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/QuoteService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/RegisterUserService.php
-
-		-
-			message: '#^Cannot access property \$file_path on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/RetrieveFileService.php
-
-		-
-			message: '#^Cannot call method accessible\(\) on App\\Models\\Application\\Application\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/RetrieveFileService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/RetrieveFileService.php
-
-		-
-			message: '#^Cannot access property \$first_name on App\\Models\\Application\\Person\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/SMSService.php
-
-		-
-			message: '#^Cannot access property \$mobile_phone on App\\Models\\Application\\Person\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/SMSService.php
-
-		-
-			message: '#^Cannot call method getPrimaryPerson\(\) on App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\>\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/SMSService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/SMSService.php
-
-		-
-			message: '#^Property App\\Nodifi\\Services\\SMSService\:\:\$recordId is never read, only written\.$#'
-			identifier: property.onlyWritten
-			count: 1
-			path: app/Nodifi/Services/SMSService.php
-
-		-
-			message: '#^Cannot access property \$file_path on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/UploadFileService.php
-
-		-
-			message: '#^Cannot call method accessible\(\) on App\\Models\\Application\\Application\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/UploadFileService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/UploadFileService.php
 
 		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
@@ -16385,6 +15695,12 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Providers/BoxApiServiceProvider.php
+
+		-
+			message: '#^Call to static method getRelated\(\) on an unknown class App\\Http\\Helpers\\JsonApi\\Resources\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Providers/CollectionServiceProvider.php
 
 		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'

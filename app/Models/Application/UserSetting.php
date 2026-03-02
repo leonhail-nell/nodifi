@@ -2,9 +2,9 @@
 
 namespace App\Models\Application;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
 use App\Observers\UserSettingObserver;
+use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -132,7 +132,7 @@ class UserSetting extends Model
 
     public static function allAccessible($user): Collection
     {
-        $accessibleUsers = Resources::getClass('users')::allAccessible($user);
+        $accessibleUsers = User::allAccessible($user);
         $accessibleUsers = $accessibleUsers->pluck('id')->toArray();
 
         $userSettings = self::where('settingable_type', 'users');

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Nodifi\FamResources;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -329,7 +329,7 @@ return new class() extends Migration
 
     protected function updateFamPrimaryKeys(): void
     {
-        foreach (Resources::FAM as $resource) {
+        foreach (FamResources::FAM as $resource) {
             Schema::table(str_replace('-', '_', $resource), function (Blueprint $table) {
                 $table->unsignedBigInteger('id')->autoIncrement()->change()->unique();
             });
@@ -338,7 +338,7 @@ return new class() extends Migration
 
     protected function updateFlexPrimaryKeys(): void
     {
-        foreach (Resources::FLEX as $resource) {
+        foreach (FamResources::FLEX as $resource) {
             Schema::table("flx1_{$resource}", function (Blueprint $table) {
                 $table->unsignedBigInteger('id')->autoIncrement()->change();
             });

@@ -2,8 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Http\Helpers\JsonApi\Resources;
-use App\Models\Application\Event;
+use App\Models\Application as Models;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -16,13 +15,13 @@ class EventsTableSeeder extends Seeder
     {
         // truncate the events table
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        DB::table(Resources::getTable('events'))->truncate();
+        DB::table('events')->truncate();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         $eventArr = $this->data();
 
         foreach ($eventArr as $record) {
-            Event::updateOrCreate($record);
+            Models\Event::updateOrCreate($record);
         }
     }
 
@@ -53,39 +52,39 @@ class EventsTableSeeder extends Seeder
             ],
             [
                 'id' => 5,
-                'name' => $this->resource('applications')::EVENTS['created'], // note: single source of truth.
+                'name' => Models\Application::EVENTS['created'], // note: single source of truth.
             ],
             [
                 'id' => 6,
-                'name' => $this->resource('bids')::generatedPdfEvent(),
+                'name' => Models\Bid::generatedPdfEvent(),
             ],
             [
                 'id' => 7,
-                'name' => $this->resource('applications')::EVENTS['invite'],
+                'name' => Models\Application::EVENTS['invite'],
             ],
             [
                 'id' => 8,
-                'name' => $this->resource('applications')::EVENTS['clone'],
+                'name' => Models\Application::EVENTS['clone'],
             ],
             [
                 'id' => 9,
-                'name' => $this->resource('applications')::EVENTS['submitted'],
+                'name' => Models\Application::EVENTS['submitted'],
             ],
             [
                 'id' => 10,
-                'name' => $this->resource('applications')::EVENTS['template'],
+                'name' => Models\Application::EVENTS['template'],
             ],
             [
                 'id' => 11,
-                'name' => $this->resource('applications')::EVENTS['convert'],
+                'name' => Models\Application::EVENTS['convert'],
             ],
             [
                 'id' => 12,
-                'name' => $this->resource('leads')::EVENTS['expand'],
+                'name' => Models\Lead::EVENTS['expand'],
             ],
             [
                 'id' => 13,
-                'name' => $this->resource('calculations')::createdEvent(),
+                'name' => Models\Calculation::createdEvent(),
             ],
             [
                 'id' => 14,
@@ -105,19 +104,19 @@ class EventsTableSeeder extends Seeder
             ],
             [
                 'id' => 18,
-                'name' => $this->resource('applications')::EVENTS['updated'],
+                'name' => Models\Application::EVENTS['updated'],
             ],
             [
                 'id' => 19,
-                'name' => $this->resource('groups')::EVENTS['created'],
+                'name' => Models\Group::EVENTS['created'],
             ],
             [
                 'id' => 20,
-                'name' => $this->resource('groups')::EVENTS['updated'],
+                'name' => Models\Group::EVENTS['updated'],
             ],
             [
                 'id' => 21,
-                'name' => $this->resource('groups')::EVENTS['deleted'],
+                'name' => Models\Group::EVENTS['deleted'],
             ],
             [
                 'id' => 22,
@@ -125,7 +124,7 @@ class EventsTableSeeder extends Seeder
             ],
             [
                 'id' => 23,
-                'name' => $this->resource('commitments')::EVENTS['created'],
+                'name' => Models\Commitment::EVENTS['created'],
             ],
             [
                 'id' => 24,
@@ -137,7 +136,7 @@ class EventsTableSeeder extends Seeder
             ],
             [
                 'id' => 26,
-                'name' => $this->resource('applications')::EVENTS['adopted'],
+                'name' => Models\Application::EVENTS['adopted'],
             ],
             [
                 'id' => 27,
@@ -180,10 +179,5 @@ class EventsTableSeeder extends Seeder
                 'name' => 'equifax.enabled',
             ],
         ];
-    }
-
-    private function resource($name)
-    {
-        return Resources::getClass($name);
     }
 }

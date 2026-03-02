@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use App\Models\Application\Quote;
 use App\Models\Application\QuoteSetting;
+use App\Nodifi\Service;
+use App\Nodifi\Services\MakeFileService;
 use Illuminate\Support\Facades\Date;
 use Tests\Concerns\MocksGuzzle;
 use Tests\Concerns\MocksSnowflakes;
@@ -15,6 +17,10 @@ uses(
     MocksSnowflakes::class,
 )->group('Services');
 
+beforeEach(function () {
+    Service::$routeName = 'make-file';
+});
+
 it('will always set the abn gst to null if application is consumer', function () {
     $quoteSetting = QuoteSetting::factory()->consumerAsset()
         ->create([
@@ -24,19 +30,20 @@ it('will always set the abn gst to null if application is consumer', function ()
 
     $quoteSetting->quote()->save(Quote::factory()->make());
 
-    $response = $this
-        ->postJson(route('run-service', 'make-file'), [
-            'data' => [
-                'file' => 'quote-pdf',
-                'selected-lenders' => ['First Mac'],
-                'quote-setting-id' => $quoteSetting->id,
-                'test-mode' => 1,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertStatus(200);
+    $service = new MakeFileService([
+        'data' => [
+            'file' => 'quote-pdf',
+            'selected-lenders' => ['First Mac'],
+            'quote-setting-id' => $quoteSetting->id,
+            'test-mode' => 1,
+        ],
+    ], false);
 
-    expect($response->original['Key Information']['ABN Reg. Date'])->toBeNull();
-    expect($response->original['Key Information']['GST Reg. Date'])->toBeNull();
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+    expect($service->responseData['Key Information']['ABN Reg. Date'])->toBeNull();
+    expect($service->responseData['Key Information']['GST Reg. Date'])->toBeNull();
 });
 
 it('will return correct values for abn and gst if application is commercial', function () {
@@ -50,19 +57,20 @@ it('will return correct values for abn and gst if application is commercial', fu
 
     $quoteSetting->quote()->save(Quote::factory()->make());
 
-    $response = $this
-        ->postJson(route('run-service', 'make-file'), [
-            'data' => [
-                'file' => 'quote-pdf',
-                'selected-lenders' => ['First Mac'],
-                'quote-setting-id' => $quoteSetting->id,
-                'test-mode' => 1,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertStatus(200);
+    $service = new MakeFileService([
+        'data' => [
+            'file' => 'quote-pdf',
+            'selected-lenders' => ['First Mac'],
+            'quote-setting-id' => $quoteSetting->id,
+            'test-mode' => 1,
+        ],
+    ], false);
 
-    expect($response->original['Key Information']['ABN Reg. Date'])->toBe('01 Jan 2019');
-    expect($response->original['Key Information']['GST Reg. Date'])->toBe('01 Jan 2019');
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+    expect($service->responseData['Key Information']['ABN Reg. Date'])->toBe('01 Jan 2019');
+    expect($service->responseData['Key Information']['GST Reg. Date'])->toBe('01 Jan 2019');
 });
 
 it('will set the correct date format for abn', function () {
@@ -75,18 +83,19 @@ it('will set the correct date format for abn', function () {
 
     $quoteSetting->quote()->save(Quote::factory()->make());
 
-    $response = $this
-        ->postJson(route('run-service', 'make-file'), [
-            'data' => [
-                'file' => 'quote-pdf',
-                'selected-lenders' => ['First Mac'],
-                'quote-setting-id' => $quoteSetting->id,
-                'test-mode' => 1,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertStatus(200);
+    $service = new MakeFileService([
+        'data' => [
+            'file' => 'quote-pdf',
+            'selected-lenders' => ['First Mac'],
+            'quote-setting-id' => $quoteSetting->id,
+            'test-mode' => 1,
+        ],
+    ], false);
 
-    expect($response->original['Key Information']['ABN Reg. Date'])->toBe('06 Sep 2022');
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+    expect($service->responseData['Key Information']['ABN Reg. Date'])->toBe('06 Sep 2022');
 });
 
 it('will set the correct date format for gst', function () {
@@ -99,18 +108,19 @@ it('will set the correct date format for gst', function () {
 
     $quoteSetting->quote()->save(Quote::factory()->make());
 
-    $response = $this
-        ->postJson(route('run-service', 'make-file'), [
-            'data' => [
-                'file' => 'quote-pdf',
-                'selected-lenders' => ['First Mac'],
-                'quote-setting-id' => $quoteSetting->id,
-                'test-mode' => 1,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertStatus(200);
+    $service = new MakeFileService([
+        'data' => [
+            'file' => 'quote-pdf',
+            'selected-lenders' => ['First Mac'],
+            'quote-setting-id' => $quoteSetting->id,
+            'test-mode' => 1,
+        ],
+    ], false);
 
-    expect($response->original['Key Information']['GST Reg. Date'])->toBe('06 Sep 2022');
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+    expect($service->responseData['Key Information']['GST Reg. Date'])->toBe('06 Sep 2022');
 });
 
 it('will always return abn and gst keys regardless of loan type', function () {
@@ -118,17 +128,18 @@ it('will always return abn and gst keys regardless of loan type', function () {
 
     $quoteSetting->quote()->save(Quote::factory()->make());
 
-    $response = $this
-        ->postJson(route('run-service', 'make-file'), [
-            'data' => [
-                'file' => 'quote-pdf',
-                'selected-lenders' => ['First Mac'],
-                'quote-setting-id' => $quoteSetting->id,
-                'test-mode' => 1,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertStatus(200);
+    $service = new MakeFileService([
+        'data' => [
+            'file' => 'quote-pdf',
+            'selected-lenders' => ['First Mac'],
+            'quote-setting-id' => $quoteSetting->id,
+            'test-mode' => 1,
+        ],
+    ], false);
 
-    expect($response->original['Key Information'])->toHaveKey('ABN Reg. Date');
-    expect($response->original['Key Information'])->toHaveKey('GST Reg. Date');
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+    expect($service->responseData['Key Information'])->toHaveKey('ABN Reg. Date');
+    expect($service->responseData['Key Information'])->toHaveKey('GST Reg. Date');
 });

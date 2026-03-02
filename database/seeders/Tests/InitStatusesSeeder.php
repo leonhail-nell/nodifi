@@ -3,7 +3,6 @@
 namespace Database\Seeders\Tests;
 
 use App\Http\Helpers\Console;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Nodifi\Services\EvaluateStepStatesService;
 use Illuminate\Database\Seeder;
 
@@ -42,11 +41,11 @@ class InitStatusesSeeder extends Seeder
 
     private function createAppFlow($slug)
     {
-        $flow = $this->resource('flows')::where('slug', $slug)->first();
+        $flow = Flow::where('slug', $slug)->first();
 
         Console::log("Creating Application with Flow: {$flow->slug}", true);
 
-        $application = $this->resource('applications')::create([
+        $application = Application::create([
             'group_id' => 1,
         ]);
 
@@ -92,7 +91,7 @@ class InitStatusesSeeder extends Seeder
         $app->sub()->create([]);
 
         // * owner and users
-        $user = $this->resource('users')::find(1);
+        $user = User::find(1);
         $app->owner()->associate($user)->save();
         $app->users()->save($user);
 
@@ -128,10 +127,5 @@ class InitStatusesSeeder extends Seeder
             'income_situation' => 'Current',
             // 'kind_id'          => '12-29', // 12-28
         ]);
-    }
-
-    private function resource($name)
-    {
-        return Resources::getClass($name);
     }
 }

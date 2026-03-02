@@ -19,7 +19,7 @@ it('requires the lixi package', function () {
     Event::fake(TriggeredService::class);
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [], $this->authenticateAs($this->resolveActor('admin')))
+        ->postJson(route('run-lixi-transaction'), [], $this->authenticateAs($this->resolveActor('admin')))
         ->assertJsonValidationErrors('lixi')
         ->assertStatus(422);
 
@@ -36,7 +36,7 @@ it('requires a valid lixi package', function (array $package) {
     Event::fake(TriggeredService::class);
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $package,
         ], $this->authenticateAs($this->resolveActor('admin')))
         ->assertJsonValidationErrors('lixi')
@@ -56,7 +56,7 @@ it('requires a valid transaction type', function () {
     Passport::actingAs($this->resolveActor('admin'));
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => [
                 'Package' => [
                     'Content' => [
@@ -87,7 +87,7 @@ it('requires a valid transaction version', function () {
     Passport::actingAs($this->resolveActor('admin'));
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => [
                 'Package' => [
                     'Content' => [
@@ -118,7 +118,7 @@ it('requires the loan writer to be present', function () {
     Passport::actingAs($this->resolveActor('admin'));
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => [
                 'Package' => [
                     'Content' => [
@@ -148,7 +148,7 @@ it('requires the loan writer must exist', function () {
     Passport::actingAs($this->resolveActor('admin'));
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => [
                 'Package' => [
                     'Content' => [
@@ -186,7 +186,7 @@ it('requires the loan writer must be active', function () {
     ]);
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => [
                 'Package' => [
                     'Content' => [
@@ -218,7 +218,7 @@ it('requires a group be present', function () {
     Passport::actingAs($this->resolveActor('admin'));
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
         ])
         ->assertJsonValidationErrors('groups.id')
@@ -229,7 +229,7 @@ it('requires a user be present', function () {
     Passport::actingAs($actor = $this->resolveActor('admin'));
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
             'groups' => [
                 'id' => $actor->groups->first()->getKey(),
@@ -244,7 +244,7 @@ it('requires a valid group that can own applications is present', function () {
     Passport::actingAs($actor = $this->resolveActor('admin'));
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
             'groups' => [
                 'id' => '9999999',
@@ -262,7 +262,7 @@ it('requires that the group id is an integer', function () {
     Passport::actingAs($actor = $this->resolveActor('admin'));
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
             'groups' => [
                 'id' => 'invalid',
@@ -285,7 +285,7 @@ it('requires a group that can own applications', function () {
     Passport::actingAs($actor);
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
             'groups' => [
                 'id' => $group->getKey(),
@@ -306,7 +306,7 @@ it('disallows a group the request user cannot access', function () {
     Passport::actingAs($actor = $this->resolveActor('group_app_manager'));
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
             'groups' => [
                 'id' => $group->getKey(),
@@ -332,7 +332,7 @@ it('allows a group the request user can access', function () {
     Passport::actingAs($actor);
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
             'groups' => [
                 'id' => $group->getKey(),
@@ -350,7 +350,7 @@ it('requires a valid loan type when present', function () {
     Passport::actingAs($this->resolveActor('admin'));
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
             'loans' => [
                 'type' => 'Invalid type',
@@ -366,7 +366,7 @@ it('requires a valid loan product when present', function () {
     Passport::actingAs($this->resolveActor('admin'));
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
             'loans' => [
                 'product' => 'Invalid type',
@@ -382,7 +382,7 @@ it('requires a valid loan kind when present', function () {
     Passport::actingAs($this->resolveActor('admin'));
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
             'loans' => [
                 'kind' => 'Invalid kind',
@@ -400,7 +400,7 @@ it('requires an active introducer', function () {
     ]);
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => [
                 'Package' => [
                     'Content' => [
@@ -432,7 +432,7 @@ it('allows empty introducer if loanwriter is present', function () {
     ]);
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => [
                 'Package' => [
                     'Content' => [
@@ -481,7 +481,7 @@ it('allows missing introducer if loanwriter is present', function () {
     ]);
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => [
                 'Package' => [
                     'Content' => [
@@ -525,7 +525,7 @@ it('requires at lease some applicant', function () {
     Passport::actingAs($this->resolveActor('admin'));
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => [
                 'Package' => [
                     'Content' => [

@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Kind;
+use App\Nodifi\FamResources;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -16,7 +16,7 @@ class KindsTableSeeder extends Seeder
     {
         // Truncate validation tables.
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        DB::table(Resources::getTable('kinds'))->truncate();
+        DB::table('kinds')->truncate();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         $kinds = [];
@@ -28,7 +28,8 @@ class KindsTableSeeder extends Seeder
             $resource = $this->extractResourceFromKind($resourceData);
 
             // change Head name to class base name
-            $resourceData[0]['name'] = class_basename(Resources::getClass($resource));
+            $modelClass = config("models.tenants.{$resource}.class");
+            $resourceData[0]['name'] = class_basename($modelClass);
 
             $this->insertResourceKinds($resource, $resourceData);
         }
@@ -44,8 +45,9 @@ class KindsTableSeeder extends Seeder
 
     private function insertResourceKinds($resource, $data)
     {
-        $prefix = Resources::getReferencePrefix($resource);
-        $resource = Resources::getTable($resource);
+        $prefix = FamResources::getReferencePrefix($resource);
+        $modelClass = config("models.tenants.{$resource}.class");
+        $resource = (new $modelClass())->getTable();
 
         foreach ($data as $kind) {
             $kind['id'] = "{$prefix}-".$kind['id'];

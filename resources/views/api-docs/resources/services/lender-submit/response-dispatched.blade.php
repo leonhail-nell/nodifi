@@ -1,3 +1,0 @@
-{
-	"message": "Lender Submission Dispatched"
-}

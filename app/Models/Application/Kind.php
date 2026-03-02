@@ -2,8 +2,8 @@
 
 namespace App\Models\Application;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
+use App\Nodifi\FamResources;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
 use Flat3\Lodata\Attributes\LodataIdentifier;
 use Flat3\Lodata\Attributes\LodataRelationship;
@@ -70,7 +70,7 @@ class Kind extends Model
 
     public static function resource($name, $id)
     {
-        $prefix = Resources::getReferencePrefix($name);
+        $prefix = FamResources::getReferencePrefix($name);
         $id = "{$prefix}-".(string) $id;
 
         return static::firstWhere([

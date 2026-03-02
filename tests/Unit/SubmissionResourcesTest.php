@@ -2,14 +2,29 @@
 
 namespace Tests\Unit;
 
+use App\Models\Application\AssisterSubmission;
+use App\Models\Application\LenderSubmission;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
 class SubmissionResourcesTest extends TenantedTestCase
 {
-    use YieldsResources;
+    /**
+     * @return iterable<string, array{string|null, class-string}>
+     */
+    public static function famSubmissionResourceProvider(): iterable
+    {
+        yield 'assister-submissions' => [
+            'assister-submissions',
+            AssisterSubmission::class,
+        ];
+
+        yield 'lender-submissions' => [
+            'lender-submissions',
+            LenderSubmission::class,
+        ];
+    }
 
     #[DataProvider('famSubmissionResourceProvider')]
     #[Test]

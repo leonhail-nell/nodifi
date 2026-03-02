@@ -30,8 +30,9 @@ describe(KnowledgeBaseChatController::class, function () {
         mockBedrockRetrieveAndConverseResponse('Based on the retrieved documents, here are some motorcycle loan options.');
 
         Str::createRandomStringsUsingSequence([
-            'new-interaction-id',
-            'some_text_part_id',
+            '',                // Session::generateSessionId() in Illuminate\Session\Store
+            '',                // Validator::__construct() generating a unique validation ID
+            'some_text_part_id', // StreamAwsBedrockConverse::__invoke() generating $textId
         ]);
 
         $res = postJson(
@@ -74,8 +75,9 @@ describe(KnowledgeBaseChatController::class, function () {
         mockBedrockRetrieveAndConverseResponse('Based on the retrieved documents, here are some motorcycle loan options.');
 
         Str::createRandomStringsUsingSequence([
-            '',
-            'some_text_part_id',
+            '',                  // Session::generateSessionId() in Illuminate\Session\Store
+            '',                  // Validator::__construct() generating a unique validation ID
+            'some_text_part_id', // StreamAwsBedrockConverse::__invoke() generating $textId
         ]);
 
         $res = postJson(
@@ -104,8 +106,9 @@ describe(KnowledgeBaseChatController::class, function () {
         mockBedrockRetrieveAndConverseResponse('Based on the retrieved documents, here are some motorcycle loan options.');
 
         Str::createRandomStringsUsingSequence([
-            'new-interaction-id',
-            'some_text_part_id',
+            '',                  // Session::generateSessionId() in Illuminate\Session\Store
+            '',                  // Validator::__construct() generating a unique validation ID
+            'some_text_part_id', // StreamAwsBedrockConverse::__invoke() generating $textId
         ]);
 
         $res = postJson(
@@ -128,8 +131,6 @@ describe(KnowledgeBaseChatController::class, function () {
         expect($interaction)
             ->messages->get(0)->request->not->toBeNull()
             ->messages->get(1)->response->not->toBeNull();
-
-        Str::createRandomStringsNormally();
     });
 
     it('validates interactionId belongs to authenticated user', function () {
@@ -155,8 +156,9 @@ describe(KnowledgeBaseChatController::class, function () {
         mockBedrockRetrieveAndConverseResponse('Based on the retrieved documents, here are some motorcycle loan options.');
 
         Str::createRandomStringsUsingSequence([
-            'new-interaction-id',
-            'some_text_part_id',
+            '',                  // Session::generateSessionId() in Illuminate\Session\Store
+            '',                  // Validator::__construct() generating a unique validation ID
+            'some_text_part_id', // StreamAwsBedrockConverse::__invoke() generating $textId
         ]);
 
         $res = postJson(
@@ -185,8 +187,9 @@ describe(KnowledgeBaseChatController::class, function () {
         mockBedrockRetrieveAndConverseResponse('Based on the retrieved documents, here are some motorcycle loan options.');
 
         Str::createRandomStringsUsingSequence([
-            'new-interaction-id',
-            'some_text_part_id',
+            '',                  // Session::generateSessionId() in Illuminate\Session\Store
+            '',                  // Validator::__construct() generating a unique validation ID
+            'some_text_part_id', // StreamAwsBedrockConverse::__invoke() generating $textId
         ]);
 
         $res = postJson(
@@ -240,8 +243,9 @@ describe(KnowledgeBaseChatController::class, function () {
         mockBedrockRetrieveAndConverseResponse('Here are more specific motorcycle loan options.');
 
         Str::createRandomStringsUsingSequence([
-            '',
-            'some_text_part_id',
+            '',                  // Session::generateSessionId() in Illuminate\Session\Store
+            '',                  // Validator::__construct() generating a unique validation ID
+            'some_text_part_id', // StreamAwsBedrockConverse::__invoke() generating $textId
         ]);
 
         $res = postJson(

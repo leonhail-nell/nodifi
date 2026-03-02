@@ -2,7 +2,6 @@
 
 namespace App\Http\Helpers\Business;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Kind;
 use App\Models\Application\Part;
 use Illuminate\Support\Str;
@@ -34,7 +33,7 @@ class TemplateHelpers
 
     public static function attachToOne($app, $appResource, $appResourceType, $kindId, $attributes = [])
     {
-        $kind = Resources::getClass('kinds')::find($kindId);
+        $kind = Kind::find($kindId);
 
         if ($appResource->exists()) {
             $appResource = $appResource->first();
@@ -53,7 +52,7 @@ class TemplateHelpers
 
     public static function attachToMany($app, $appResource, $appResourceType, $kindId, $attributes)
     {
-        $kind = Resources::getClass('kinds')::find($kindId);
+        $kind = Kind::find($kindId);
 
         if ($appResource->exists()) {
             return $appResource->first();
@@ -64,7 +63,8 @@ class TemplateHelpers
 
     public static function attachApplicationResource($app, $appResourceType, $kind, $attributes)
     {
-        $resource = Resources::getModel($appResourceType);
+        $modelClass = config("models.tenants.{$appResourceType}.class");
+        $resource = new $modelClass();
 
         $resource->kind()->associate($kind);
 

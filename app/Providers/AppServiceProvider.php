@@ -18,7 +18,6 @@ use App\Nodifi\NodifiData;
 use App\Nodifi\Support\Specifications\Services\Specification;
 use Auth;
 use Carbon\CarbonImmutable;
-use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Exception;
 use Fruitcake\Cors\CorsService;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -93,8 +92,6 @@ class AppServiceProvider extends ServiceProvider
         ]);
 
         $this->registerCustomPolicies();
-
-        LaravelJsonApi::defaultApi('v1');
 
         Queue::failing(function (JobFailed $event) {
             try {

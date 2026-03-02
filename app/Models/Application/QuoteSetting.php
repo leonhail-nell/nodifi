@@ -7,7 +7,6 @@ use App\Enums\FinancialMethod;
 use App\Enums\ProductType;
 use App\Enums\Quote\BrokerageMethod;
 use App\Enums\QuoteType;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
@@ -206,7 +205,7 @@ class QuoteSetting extends Model implements DetailsQuote
             return $records;
         }
 
-        $users = Resources::getClass('users')::allAccessible($user)->pluck('id')->toArray();
+        $users = User::allAccessible($user)->pluck('id')->toArray();
 
         $records = $records->merge(self::whereHas('owner', function ($query) use ($users) {
             $query->whereIn('id', $users);

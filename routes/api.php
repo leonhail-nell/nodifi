@@ -25,7 +25,6 @@ use App\Http\Controllers\Api\Integrations\CreateLixiApplicationController;
 use App\Http\Controllers\Api\Integrations\CreatePrivacyDisclosureController;
 use App\Http\Controllers\Api\KycSearchController;
 use App\Http\Controllers\Api\MyCrmApplicationController;
-use App\Http\Controllers\Api\NodifiServicesController;
 use App\Http\Controllers\Api\Proxies\Nodifi\AbnController;
 use App\Http\Controllers\Api\Proxies\Nodifi\GlassesGuideController;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
@@ -176,7 +175,7 @@ Route::prefix('api')->group(function () {
             Route::post('bid/{application:guid}/sign', BidPdfSignController::class)->name('bid-sign');
 
             // Proxies
-            Route::middleware(['auth.token', 'auth.guest:api', 'nodifi.services', 'request.identify'])->group(function () {
+            Route::middleware(['auth.token', 'auth.guest:api', 'request.identify'])->group(function () {
                 Route::get('box-token', [BoxController::class, 'token'])->name('box-token');
 
                 Route::post('two-factor-enable', [TwoFactorAuthenticationController::class, 'store'])->name('api.v1.2fa.enable');
@@ -210,7 +209,6 @@ Route::prefix('api')->group(function () {
 
                     Route::post('/lixi-transaction', LixiTransactionServiceController::class)->name('run-lixi-transaction');
                     Route::post('/salesforce-account-provision', AccountProvisionServiceController::class)->name('run-salesforce-account-provision');
-                    Route::post('{serviceName}', [NodifiServicesController::class, 'run'])->name('run-service');
                 });
 
                 Route::prefix('mycrm')->group(function () {

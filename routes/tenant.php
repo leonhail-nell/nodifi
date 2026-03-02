@@ -2,7 +2,6 @@
 
 use App\Csp\NodifiPolicy;
 use App\Csp\NodifiReportOnlyPolicy;
-use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\BrokerAcknowledgementController;
 use App\Http\Controllers\PrivacyController;
@@ -33,11 +32,6 @@ Route::middleware(
     Route::post('salesforce/canvas/tool', SalesforceToolController::class)->name('salesforce.canvas.tool');
     Route::post('salesforce/canvas/application', SalesforceApplicationController::class)->name('salesforce.canvas.application');
     Route::post('salesforce/canvas', SalesforceCanvasController::class)->name('salesforce.canvas');
-});
-
-Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/api/docs/v1/', [ApiDocsController::class, 'index']);
-    Route::get('/api/docs/v1/{page}', [ApiDocsController::class, 'page']);
 });
 
 Route::middleware([

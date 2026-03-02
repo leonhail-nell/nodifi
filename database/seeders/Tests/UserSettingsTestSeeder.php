@@ -3,7 +3,6 @@
 namespace Database\Seeders\Tests;
 
 use App\Http\Helpers\CommonHelpers;
-use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -14,7 +13,7 @@ class UserSettingsTestSeeder extends Seeder
      */
     public function run(): void
     {
-        $users = Resources::getClass('users');
+        $users = User::class;
 
         CommonHelpers::truncateTable('user-settings');
 

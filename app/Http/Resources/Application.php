@@ -21,9 +21,6 @@ class Application extends JsonResource
         return [
             'id' => $this->guid,
             'name' => $this->applicationName(),
-            'links' => [
-                'self' => route('api:v1:applications.read', $this->resource),
-            ],
         ];
     }
 }

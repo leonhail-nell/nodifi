@@ -76,7 +76,7 @@ it('sends webhooks in the old mycrm format when there is no group id linked to t
         'resource' => [
             'id' => $id,
             'type' => 'application',
-            'url' => route('api:v1:applications.read', ['record' => $id]),
+            'url' => route('mycrm.application', $id),
         ],
     ]));
 });

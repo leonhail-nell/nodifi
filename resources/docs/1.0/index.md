@@ -1,5 +1,5 @@
 - ## Get Started
-    - [Overview](/{{route}}/{{version}}/overview) 
+    - [Overview](/{{route}}/{{version}}/overview)
     - [Dependencies](/{{route}}/{{version}}/dependencies)
     - [Setup](/{{route}}/{{version}}/setup)
     - [Testing](/{{route}}/{{version}}/tests)
@@ -14,7 +14,6 @@
     - [Reference Resources](/{{route}}/{{version}}/resources/reference)
     - [Adding a New Field](/{{route}}/{{version}}/new_field)
 - ## Services
-    - [Nodifi Services](/{{route}}/{{version}}/nodifi_services)
     - [Adding Roles/Permissions](/{{route}}/{{version}}/roles_permissions)
     - [Lixi](/{{route}}/{{version}}/lixi)
 - ## Initialisers
@@ -27,8 +26,5 @@
     - [Connectors](/{{route}}/{{version}}/lenders/connectors)
 - ## Tenants
     - [Adding a New Tenant](/{{route}}/{{version}}/tenants/new-tenant)
-- ## JSON API
-    - [Resources](/{{route}}/{{version}}/json-api/resources)
-    - [Relationships](/{{route}}/{{version}}/json-api/relationships)
 - ## Server
     - [Digital Pacific](/{{route}}/{{version}}/server/digital-pacific)

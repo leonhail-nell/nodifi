@@ -18,9 +18,6 @@ parameters:
     level: 5
 
     excludePaths:
-        - app/Http/Helpers/JsonApi
-        - app/JsonApi
-        - app/Nodifi/ValidationEngine
         - app/Nodifi/StateMethods
         - database/
         - tests/

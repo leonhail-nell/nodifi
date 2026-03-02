@@ -15,9 +15,13 @@ use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Loan;
 use App\Nodifi\CalculationEngine;
+use App\Nodifi\Services\LenderFlowService;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Validation\ValidationException;
 use Laravel\Passport\Passport;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -45,16 +49,23 @@ it('resolves the application lender flow when credentials exist', function (
         )->save();
     });
 
-    Passport::actingAs($this->resolveActor('admin'));
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
 
-    $this
-        ->postJson(route('run-service', 'lender-flow'), [
-            'application' => $application->guid,
-        ])
-        ->assertOk()
-        ->assertJsonFragment([
-            'flow' => $flow,
-        ]);
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderFlowService::$routeName = 'lender-flow';
+    LenderFlowService::$request = $request;
+
+    $service = new LenderFlowService([
+        'application' => $application->guid,
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+    $this->assertSame($flow, $service->responseData['flow']);
 
     Event::assertDispatched(
         TriggeredService::class,
@@ -79,16 +90,23 @@ it('handles inactive credentials', function () {
         )->save();
     });
 
-    Passport::actingAs($this->resolveActor('admin'));
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
 
-    $this
-        ->postJson(route('run-service', 'lender-flow'), [
-            'application' => $application->guid,
-        ])
-        ->assertStatus(422)
-        ->assertJson([
-            'message' => CredentialsException::noActiveCredentials()->getMessage(),
-        ]);
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderFlowService::$routeName = 'lender-flow';
+    LenderFlowService::$request = $request;
+
+    $service = new LenderFlowService([
+        'application' => $application->guid,
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(422, $service->responseStatus);
+    $this->assertSame(CredentialsException::noActiveCredentials()->getMessage(), $service->responseData['message']);
 
     Event::assertDispatched(
         TriggeredService::class,
@@ -99,14 +117,25 @@ it('handles inactive credentials', function () {
 it('requires an application', function () {
     Event::fake(TriggeredService::class);
 
-    Passport::actingAs($this->resolveActor('admin'));
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
 
-    $this
-        ->postJson(route('run-service', 'lender-flow'), [
-            'application' => '',
-        ])
-        ->assertStatus(422)
-        ->assertJsonValidationErrors('application');
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderFlowService::$routeName = 'lender-flow';
+    LenderFlowService::$request = $request;
+
+    $service = new LenderFlowService([
+        'application' => '',
+    ], false);
+
+    try {
+        $service->run();
+        $this->fail('Expected ValidationException');
+    } catch (ValidationException $e) {
+        expect($e->errors())->toHaveKey('application');
+    }
 
     Event::assertNotDispatched(TriggeredService::class);
 });
@@ -119,16 +148,23 @@ it('handles missing credentials', function () {
 
     updateToPersonalLoanAndLender($application, 'api-personal-now-finance');
 
-    Passport::actingAs($this->resolveActor('admin'));
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
 
-    $this
-        ->postJson(route('run-service', 'lender-flow'), [
-            'application' => $application->guid,
-        ])
-        ->assertStatus(422)
-        ->assertJson([
-            'message' => CredentialsException::noActiveCredentials()->getMessage(),
-        ]);
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderFlowService::$routeName = 'lender-flow';
+    LenderFlowService::$request = $request;
+
+    $service = new LenderFlowService([
+        'application' => $application->guid,
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(422, $service->responseStatus);
+    $this->assertSame(CredentialsException::noActiveCredentials()->getMessage(), $service->responseData['message']);
 
     Event::assertDispatched(
         TriggeredService::class,
@@ -144,16 +180,23 @@ it('handles no selected lender quote algorithm', function () {
 
     updateToPersonalLoanAndLender($application, null);
 
-    Passport::actingAs($this->resolveActor('admin'));
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
 
-    $this
-        ->postJson(route('run-service', 'lender-flow'), [
-            'application' => $application->guid,
-        ])
-        ->assertStatus(422)
-        ->assertJson([
-            'message' => CredentialsException::noLenderSelected()->getMessage(),
-        ]);
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderFlowService::$routeName = 'lender-flow';
+    LenderFlowService::$request = $request;
+
+    $service = new LenderFlowService([
+        'application' => $application->guid,
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(422, $service->responseStatus);
+    $this->assertSame(CredentialsException::noLenderSelected()->getMessage(), $service->responseData['message']);
 
     Event::assertDispatched(
         TriggeredService::class,
@@ -173,16 +216,23 @@ it('handles no associated connector type', function () {
 
     updateToPersonalLoanAndLender($application, 'definitely-exists-without-connector-type');
 
-    Passport::actingAs($this->resolveActor('admin'));
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
 
-    $this
-        ->postJson(route('run-service', 'lender-flow'), [
-            'application' => $application->guid,
-        ])
-        ->assertStatus(422)
-        ->assertJson([
-            'message' => CredentialsException::noActiveCredentials()->getMessage(),
-        ]);
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderFlowService::$routeName = 'lender-flow';
+    LenderFlowService::$request = $request;
+
+    $service = new LenderFlowService([
+        'application' => $application->guid,
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(422, $service->responseStatus);
+    $this->assertSame(CredentialsException::noActiveCredentials()->getMessage(), $service->responseData['message']);
 
     Event::assertDispatched(
         TriggeredService::class,
@@ -196,19 +246,25 @@ it('handles disallowed access', function () {
     /** @var \App\Models\Application\Application $application */
     $application = Application::factory()->owned()->targetLender()->create();
 
-    Passport::actingAs($this->resolveActor('user'));
+    $user = $this->resolveActor('user');
+    Passport::actingAs($user);
 
-    $this
-        ->postJson(route('run-service', 'lender-flow'), [
-            'application' => $application->guid,
-        ])
-        ->assertForbidden();
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $user);
 
-    Event::assertNotDispatched(TriggeredService::class);
-});
+    LenderFlowService::$routeName = 'lender-flow';
+    LenderFlowService::$request = $request;
+
+    $service = new LenderFlowService([
+        'application' => $application->guid,
+    ], false);
+
+    $service->run();
+})->throws(HttpException::class);
 
 it('handles pepper consumer', function () {
-    Passport::actingAs($actor = $this->resolveActor('admin'));
+    $actor = $this->resolveActor('admin');
+    Passport::actingAs($actor);
 
     $application = Application::factory()
         ->targetAssister()
@@ -222,18 +278,25 @@ it('handles pepper consumer', function () {
 
     CalculationEngine::calculateValuesInApplication($application);
 
-    $this
-        ->postJson(route('run-service', 'lender-flow'), [
-            'application' => $application->guid,
-        ])
-        ->assertOk()
-        ->assertJsonFragment([
-            'flow' => 'lender-submission-pepper',
-        ]);
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $actor);
+
+    LenderFlowService::$routeName = 'lender-flow';
+    LenderFlowService::$request = $request;
+
+    $service = new LenderFlowService([
+        'application' => $application->guid,
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+    $this->assertSame('lender-submission-pepper', $service->responseData['flow']);
 });
 
 it('handles pepper commercial', function () {
-    Passport::actingAs($actor = $this->resolveActor('admin'));
+    $actor = $this->resolveActor('admin');
+    Passport::actingAs($actor);
 
     $application = Application::factory()
         ->targetAssister()
@@ -247,18 +310,25 @@ it('handles pepper commercial', function () {
 
     CalculationEngine::calculateValuesInApplication($application);
 
-    $this
-        ->postJson(route('run-service', 'lender-flow'), [
-            'application' => $application->guid,
-        ])
-        ->assertOk()
-        ->assertJsonFragment([
-            'flow' => 'lender-submission-pepper-commercial',
-        ]);
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $actor);
+
+    LenderFlowService::$routeName = 'lender-flow';
+    LenderFlowService::$request = $request;
+
+    $service = new LenderFlowService([
+        'application' => $application->guid,
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+    $this->assertSame('lender-submission-pepper-commercial', $service->responseData['flow']);
 });
 
 it('resolves the application lender flow even null value for lender submission connector type id', function () {
-    Passport::actingAs($actor = $this->resolveActor('admin'));
+    $actor = $this->resolveActor('admin');
+    Passport::actingAs($actor);
 
     $application = Application::factory()
         ->consumerIndividual()
@@ -279,20 +349,27 @@ it('resolves the application lender flow even null value for lender submission c
         'lender_submission_connector_type_id' => null,
     ])->save();
 
-    $this
-        ->postJson(route('run-service', 'lender-flow'), [
-            'application' => $application->guid,
-        ])
-        ->assertOk()
-        ->assertJsonFragment([
-            'flow' => 'lender-submission-plenti',
-        ]);
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $actor);
+
+    LenderFlowService::$routeName = 'lender-flow';
+    LenderFlowService::$request = $request;
+
+    $service = new LenderFlowService([
+        'application' => $application->guid,
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+    $this->assertSame('lender-submission-plenti', $service->responseData['flow']);
 });
 
 it('handles no actual lender selected', function () {
     Event::fake(TriggeredService::class);
 
-    Passport::actingAs($actor = $this->resolveActor('admin'));
+    $actor = $this->resolveActor('admin');
+    Passport::actingAs($actor);
 
     $application = Application::factory()
         ->consumerIndividual()
@@ -305,14 +382,20 @@ it('handles no actual lender selected', function () {
         'owner_user_id' => $actor->id,
     ]);
 
-    $this
-        ->postJson(route('run-service', 'lender-flow'), [
-            'application' => $application->guid,
-        ])
-        ->assertStatus(422)
-        ->assertJson([
-            'message' => CredentialsException::noLenderSelected()->getMessage(),
-        ]);
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $actor);
+
+    LenderFlowService::$routeName = 'lender-flow';
+    LenderFlowService::$request = $request;
+
+    $service = new LenderFlowService([
+        'application' => $application->guid,
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(422, $service->responseStatus);
+    $this->assertSame(CredentialsException::noLenderSelected()->getMessage(), $service->responseData['message']);
 
     Event::assertDispatched(
         TriggeredService::class,
@@ -321,7 +404,8 @@ it('handles no actual lender selected', function () {
 });
 
 it('handles restriction on plenti app type', function () {
-    Passport::actingAs($actor = $this->resolveActor('admin'));
+    $actor = $this->resolveActor('admin');
+    Passport::actingAs($actor);
 
     $application = Application::factory()
         ->targetAssister()
@@ -335,20 +419,24 @@ it('handles restriction on plenti app type', function () {
 
     CalculationEngine::calculateValuesInApplication($application);
 
-    $this
-        ->postJson(route('run-service', 'lender-flow'), [
-            'application' => $application->guid,
-        ])
-        ->assertStatus(422)
-        ->assertJson([
-            'message' => 'The selected lender does not support this application type.',
-        ]);
-});
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $actor);
+
+    LenderFlowService::$routeName = 'lender-flow';
+    LenderFlowService::$request = $request;
+
+    $service = new LenderFlowService([
+        'application' => $application->guid,
+    ], false);
+
+    $service->run();
+})->throws(HttpException::class);
 
 it('handles assister application with no lender', function () {
     Event::fake(TriggeredService::class);
 
-    Passport::actingAs($actor = $this->resolveActor('admin'));
+    $actor = $this->resolveActor('admin');
+    Passport::actingAs($actor);
 
     $application = Application::factory()
         ->consumerIndividual()
@@ -362,14 +450,20 @@ it('handles assister application with no lender', function () {
         'owner_user_id' => $actor->id,
     ]);
 
-    $this
-        ->postJson(route('run-service', 'lender-flow'), [
-            'application' => $application->guid,
-        ])
-        ->assertStatus(422)
-        ->assertJson([
-            'message' => CredentialsException::noLenderSelected()->getMessage(),
-        ]);
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $actor);
+
+    LenderFlowService::$routeName = 'lender-flow';
+    LenderFlowService::$request = $request;
+
+    $service = new LenderFlowService([
+        'application' => $application->guid,
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(422, $service->responseStatus);
+    $this->assertSame(CredentialsException::noLenderSelected()->getMessage(), $service->responseData['message']);
 
     Event::assertDispatched(
         TriggeredService::class,

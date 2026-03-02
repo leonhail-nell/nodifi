@@ -11,22 +11,23 @@ use App\Mail\SendMail;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\Lender;
+use App\Nodifi\Services\LenderSubmitService;
 use Closure;
+use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Laravel\Passport\Passport;
 use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
-    AuthenticatesApiUsers::class,
     MocksSnowflakes::class,
 )->group('Lenders', 'Lenders-Morris');
 
@@ -72,17 +73,23 @@ it('should be able to send email with correct contents when submitting morris le
     Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.jpeg'), 'morris_sample.jpeg');
     Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
 
-    $this
-        ->postJson(
-            route('run-service', 'lender-submit'),
-            [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ],
-            $this->authenticateAs($user)
-        )
-        ->assertOk();
+    Passport::actingAs($user);
+
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $user);
+
+    LenderSubmitService::$routeName = 'lender-submit';
+    LenderSubmitService::$request = $request;
+
+    $service = new LenderSubmitService([
+        'data' => [
+            'application' => $application->guid,
+        ],
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
 
     Mail::assertSent(SendMail::class, function (SendMail $mail) {
         $mail->build();
@@ -126,17 +133,24 @@ it('should have correct lender submission external reference after successful su
         'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
     ]);
 
-    $this
-        ->postJson(
-            route('run-service', 'lender-submit'),
-            [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ],
-            $this->authenticateAs($user)
-        )
-        ->assertOk();
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
+
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderSubmitService::$routeName = 'lender-submit';
+    LenderSubmitService::$request = $request;
+
+    $service = new LenderSubmitService([
+        'data' => [
+            'application' => $application->guid,
+        ],
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
 });
 
 it('should be able to have external data after successful submission morris lender', function () {
@@ -158,18 +172,24 @@ it('should be able to have external data after successful submission morris lend
         'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
     ]);
 
-    $this
-        ->postJson(
-            route('run-service', 'lender-submit'),
-            [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ],
-            $this->authenticateAs($user)
-        )
-        ->assertOk();
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
 
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderSubmitService::$routeName = 'lender-submit';
+    LenderSubmitService::$request = $request;
+
+    $service = new LenderSubmitService([
+        'data' => [
+            'application' => $application->guid,
+        ],
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
     $this->assertTrue($application->lenderSubmissions()->active()->whereNotNull('external_data')->exists());
 });
 
@@ -204,17 +224,24 @@ it('should be able to delete uploaded files to box when submitting morris lender
         $mock->shouldReceive('uploadFromStorage')->andReturn(new File(['id' => '1', 'name' => 'file.jpg']));
     });
 
-    $this
-        ->postJson(
-            route('run-service', 'lender-submit'),
-            [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ],
-            $this->authenticateAs($user)
-        )
-        ->assertOk();
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
+
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderSubmitService::$routeName = 'lender-submit';
+    LenderSubmitService::$request = $request;
+
+    $service = new LenderSubmitService([
+        'data' => [
+            'application' => $application->guid,
+        ],
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
 
     Storage::assertMissing("{$application->file_path}/morris_sample.txt");
     Storage::assertMissing("{$application->file_path}/morris_sample.json");
@@ -261,17 +288,24 @@ it('should not delete uploaded files when uploading is incomplete when submittin
         $mock->shouldReceive('uploadfFromStorage')->with(['name' => 'morris_sample.txt'])->andReturn(new File(['id' => '1', 'name' => 'morriss_sample.txt']));
     });
 
-    $this
-        ->postJson(
-            route('run-service', 'lender-submit'),
-            [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ],
-            $this->authenticateAs($user)
-        )
-        ->assertOk();
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
+
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderSubmitService::$routeName = 'lender-submit';
+    LenderSubmitService::$request = $request;
+
+    $service = new LenderSubmitService([
+        'data' => [
+            'application' => $application->guid,
+        ],
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
 
     Storage::assertExists("{$application->file_path}/morris_sample.txt");
     Storage::assertExists("{$application->file_path}/morris_sample.json");
@@ -299,17 +333,23 @@ it('should be able to submit morris lender with application target', function (
         $mock->shouldReceive('uploadFromStorage')->andReturn(new File(['id' => '1', 'name' => 'file.jpg']));
     });
 
-    $this
-        ->postJson(
-            route('run-service', 'lender-submit'),
-            [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ],
-            $this->authenticateAs($user->fresh())
-        )
-        ->assertOk();
+    Passport::actingAs($user->fresh());
+
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $user->fresh());
+
+    LenderSubmitService::$routeName = 'lender-submit';
+    LenderSubmitService::$request = $request;
+
+    $service = new LenderSubmitService([
+        'data' => [
+            'application' => $application->guid,
+        ],
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
 
     Mail::assertSent(SendMail::class, function (SendMail $mail) use ($requiresConnector) {
         $mail->build();
@@ -432,17 +472,24 @@ it('should not request from box when box folder is blank upon submitting morris 
         $mock->shouldNotReceive('getFolderItems');
     });
 
-    $this
-        ->postJson(
-            route('run-service', 'lender-submit'),
-            [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ],
-            $this->authenticateAs($this->resolveActor('user'))
-        )
-        ->assertOk();
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
+
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderSubmitService::$routeName = 'lender-submit';
+    LenderSubmitService::$request = $request;
+
+    $service = new LenderSubmitService([
+        'data' => [
+            'application' => $application->guid,
+        ],
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
 
     Storage::assertExists("{$application->file_path}/morris_sample.txt");
     Storage::assertExists("{$application->file_path}/morris_sample.json");
@@ -469,17 +516,22 @@ it('should handle no default credentials for Morris', function () {
         'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
     ]);
 
-    $this
-        ->withoutExceptionHandling()
-        ->postJson(
-            route('run-service', 'lender-submit'),
-            [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ],
-            $this->authenticateAs($user)
-        );
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
+
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderSubmitService::$routeName = 'lender-submit';
+    LenderSubmitService::$request = $request;
+
+    $service = new LenderSubmitService([
+        'data' => [
+            'application' => $application->guid,
+        ],
+    ], false);
+
+    $service->run();
 })->throws(CredentialsException::class);
 
 function mockBox()

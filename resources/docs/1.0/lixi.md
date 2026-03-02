@@ -15,28 +15,32 @@
 [Lixi](https://lixi.org.au) is a member-based, not-for-profit organisation responsible for data standards that enable efficient transfer of financial data between organisation members.
 
 <a name="transaction-types"></a>
+
 ## Transaction types
 
 Lixi defines a set of standards for different transaction types. That is, exchange of financial data for different purposes.
 
-The below table outlines each of the Lixi standards, those which are supported by the Nodifi platform, as well as the subset of supported versions. 
+The below table outlines each of the Lixi standards, those which are supported by the Nodifi platform, as well as the subset of supported versions.
 
 For listed versions, the minimum denotes the minimum supported version, whilst the maximum denotes the maximum _tested_ version. Later versions than the tested maximum _may_ function, in accordance with the Lixi [deprecation strategy](https://lixi.org.au/lixi2-deprecation-strategy/).
 
 <a name="transaction-types-supported"></a>
+
 ### Supported transaction types
-| Transaction | Purpose | Supported | Versions |
-| ----------- | ------- | --------- | -------- |
-| [ACC](https://lixi.org.au/lixi-standard/account-creation-acc/) | Enables messaging between lenders and loan servicing organisations or bank systems when creating a new loan account | No | &ndash; |
-| [CAL](https://lixi.org.au/lixi-standard/credit-applications-for-australia-cal/) | Standard for electronic lodgement of credit applications in Australia. | Yes | >= [2.6.35](https://lixi.org.au/lixi-standard/lixi-cal-2_6_35-standard/)<br><= [2.6.74](https://lixi.org.au/lixi-standard/lixi-cal-2_6_74-standard/) |
-| [CDA](https://lixi.org.au/lixi-standard/credit-decisioning-cda/) | Standard for interfacing credit organisation systems with serviceability calculators. | No | &ndash; |
-| [CNZ](https://lixi.org.au/lixi-standard/credit-applications-for-nz-cnz/) | Standard for electronic lodgement of credit applications in New Zealand. | No | &ndash; |
-| [DAS](https://lixi.org.au/lixi-standard/document-preparation-das/) | Standard for generating documentation necessary to originate a credit product or to engage with entities that take part in aspects of the settlement process | No | &ndash; |
-| [LMI](https://lixi.org.au/lixi-standard/mortgage-insurance-lmi/) | Standards for interfacing between lenders and insurers for submission, approval, and return of policy information for mortgage insurance applications | No | &ndash; |
-| [SVC](https://lixi.org.au/lixi-standard/serviceability-svc/) | Standard for interfacing credit origination systems with serviceability calculators. | No | &ndash; |
-| [VAL](https://lixi.org.au/lixi-standard/valuations-val/) | Standard for interfaces between lenders, valuers, and related service providers to order, execute, and return reports for real estate valuations. | No | &ndash; |
+
+| Transaction                                                                     | Purpose                                                                                                                                                      | Supported | Versions                                                                                                                                             |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ACC](https://lixi.org.au/lixi-standard/account-creation-acc/)                  | Enables messaging between lenders and loan servicing organisations or bank systems when creating a new loan account                                          | No        | &ndash;                                                                                                                                              |
+| [CAL](https://lixi.org.au/lixi-standard/credit-applications-for-australia-cal/) | Standard for electronic lodgement of credit applications in Australia.                                                                                       | Yes       | >= [2.6.35](https://lixi.org.au/lixi-standard/lixi-cal-2_6_35-standard/)<br><= [2.6.74](https://lixi.org.au/lixi-standard/lixi-cal-2_6_74-standard/) |
+| [CDA](https://lixi.org.au/lixi-standard/credit-decisioning-cda/)                | Standard for interfacing credit organisation systems with serviceability calculators.                                                                        | No        | &ndash;                                                                                                                                              |
+| [CNZ](https://lixi.org.au/lixi-standard/credit-applications-for-nz-cnz/)        | Standard for electronic lodgement of credit applications in New Zealand.                                                                                     | No        | &ndash;                                                                                                                                              |
+| [DAS](https://lixi.org.au/lixi-standard/document-preparation-das/)              | Standard for generating documentation necessary to originate a credit product or to engage with entities that take part in aspects of the settlement process | No        | &ndash;                                                                                                                                              |
+| [LMI](https://lixi.org.au/lixi-standard/mortgage-insurance-lmi/)                | Standards for interfacing between lenders and insurers for submission, approval, and return of policy information for mortgage insurance applications        | No        | &ndash;                                                                                                                                              |
+| [SVC](https://lixi.org.au/lixi-standard/serviceability-svc/)                    | Standard for interfacing credit origination systems with serviceability calculators.                                                                         | No        | &ndash;                                                                                                                                              |
+| [VAL](https://lixi.org.au/lixi-standard/valuations-val/)                        | Standard for interfaces between lenders, valuers, and related service providers to order, execute, and return reports for real estate valuations.            | No        | &ndash;                                                                                                                                              |
 
 <a name="implementation"></a>
+
 ## Implementation
 
 Mapping of Lixi elements to Nodifi resources is managed through Data Transfer Objects and Enums.
@@ -44,6 +48,7 @@ Mapping of Lixi elements to Nodifi resources is managed through Data Transfer Ob
 Due to the sheer number of resources comprising a single standard, the relevant objects are generated using the [Enumerator](https://bitbucket.org/pgadevs/enumerator/src/main/) project. You may run this locally to generate the relevant resources and copy them across to Nodifi Data. Note that the generated documents will not take into consideration any customisations made to existing objects, so you must review changes when re-generating the DTO and Enum classes.
 
 <a name="implementation-data-transfer-objects"></a>
+
 ### Data Transfer Objects
 
 The generated Data Transfer Objects extend from the `App\Nodifi\Lixi\LixiDataTransferObject` object, which in turn extends from the `Spatie\DataTransferObject\FlexibleDataTransferObject`. The `FlexibleDataTransferObject` allows for unknown fields to be passed into the object, without raising an exception.
@@ -107,9 +112,11 @@ public function toNodifi(): ?string
 
 App\Nodifi\Lixi\Enum\Gender::nonBinary()->toNodifi(); // Other
 ```
+
 <br>
 
 #### `element(): ?string`
+
 Some resources, such as a `NonRealEstateAsset`, contain additional information about the resource in a child element based on an enum value.
 
 The `element()` method is responsible for defining the target of the additional data.
@@ -120,45 +127,53 @@ This can be a simple string mapping, or use a lookup table.
 <br><br>
 
 #### `assetKind(): ?string`
+
 Some enums, such as `VehicleType`, define a mapping between the enum value and a Nodifi asset kind resource.
 
 This can be a simple string mapping, or use a lookup table.
 <br><br>
 
 #### `expenseKind(): ?string`
+
 Some enums, such as `LivingExpenseCategory`, define a mapping between the enum value and a Nodifi expense kind resource.
 
 This can be a simple string mapping, or use a lookup table.
 <br><br>
 
 #### `incomeKind(): ?string`
+
 Some enums, such as `OtherIncomeType`, define a mapping between the enum value and a Nodifi income kind resource.
 
 This can be a simple string mapping, or use a lookup table.
 <br><br>
 
 #### `liabilityKind(): ?string`
+
 Some enums, such as `LiabilityType`, define a mapping between the enum value and a Nodifi liability kind resource.
 
 This can be a simple string mapping, or use a lookup table.
 
 <a name="lixi-transaction-service"></a>
+
 ## Lixi Transaction Service
 
 The Lixi Transaction Service is the singular entry point for receiving and processing all Lixi Package payloads into the Nodifi platform.
 
 The `LixiTransactionService` is responsible for two actions:
+
 1. Ensuring we have received a valid Lixi Package (via the `LixiTransactionRequest` form request), and
 2. Transforming the Lixi Package into a set of Nodifi resources bound to an `Application` resource
 
 <a name="lixi-transaction-service-valid-package"></a>
+
 ### Valid Lixi Package
 
 For our purposes, a Lixi Package is considered valid if:
-* The `lixi` key is provided with a minimum of `Package.Content.Application` provided (even if if the `Application` element is empty)
-* The `Package.SchemaVersion.@LIXITransactionType` is of a [supported type](#transaction-types-supported)
-* The `Package.SchemaVersion.@LIXIVersion` is of a supported _minimum_ version
-* If specified, the `loans.type` and `loans.product` values are valid [Loan Type](/api/docs/v1/values#value-list-loan_types) and [Loan Product](/api/docs/v1/values#value-list-loan_products) values
+
+- The `lixi` key is provided with a minimum of `Package.Content.Application` provided (even if if the `Application` element is empty)
+- The `Package.SchemaVersion.@LIXITransactionType` is of a [supported type](#transaction-types-supported)
+- The `Package.SchemaVersion.@LIXIVersion` is of a supported _minimum_ version
+- If specified, the `loans.type` and `loans.product` values must be valid Loan Type and Loan Product enum values
 
 In addition, for any children provided under the `Application` element, they will be validated in accordance with their corresponding [Data Transfer Objects](#implementation-data-transfer-objects). Failure to pass strict validation of known fields will result in a `LixiDataTransferObjectError` being raised, which is caught by the `LixiTransactionService`.
 
@@ -168,6 +183,7 @@ Failures to validate will result in a `422 Unprocessable Entity` error being ret
 > Note that validation takes into account only that valid data was received, and that it was of valid types, per the relevant [transaction](#transaction-types) definition. There is no logical validation carried out i.e. if the Package contains both `PersonApplicant` and `CompanyApplicant` data will not raise any exceptions.
 
 <a name="lixi-transaction-service-failed-transactions"></a>
+
 ### Failed transactions
 
 All failed requests are placed in storage as `lixi-request-{request-id}`, where `{request-id}` is derived from the `X-Request-ID` header.
@@ -177,6 +193,7 @@ The request payload is stored as an encrypted string and must be decrypted using
 Once decrypted, the request payload may be used for investigation and resolution of bugs, as necessary.
 
 <a name="lixi-package-transformation"></a>
+
 ## Lixi Package transformation
 
 Transformation of Lixi packages for [supported transaction types](#transaction-types-supported) is handled via the `TransformLixi` class.
@@ -190,6 +207,7 @@ Each action class, which extends from the `LixiAction` abstract is responsible f
 Separating the transformation of a Lixi package from the service/controller layer of our API allows us to create Artisan commands to reprocess payloads that may have [failed to process](#lixi-transaction-service-failed-transactions), once any issues have been identified and resolved.
 
 <a name="lixi-package-transformation-traveler"></a>
+
 ### The Lixi Traveler
 
 The `LixiTraveler` is a Plain Old PHP Object (POPO) that encapsulates behaviour specific to a Lixi package that is traveling through various actions of the action pipeline.
@@ -205,20 +223,27 @@ LixiTraveler::make()
     ->setLixiPackage(Request::input('lixi'))
     ->setUser(Request::user());
 ```
+
 <br>
 
 <a name="lixi-package-transformation-traveler-setApplication"></a>
+
 #### `setApplication(Application $application): self`
+
 Sets the `App\Models\Application\Application` model on the instance, such that subsequent `LixiAction` classes can reference and associate related FAM resources to the application.
 <br><br>
 
 <a name="lixi-package-transformation-traveler-setLixiPackage"></a>
+
 #### `setLixiPackage(LixiPackage $package): self`
+
 Sets the `LixiPackage` on the instance, such that subsequent `LixiAction` classes can reference data from the payload.
 <br><br>
 
 <a name="lixi-package-transformation-traveler-setFamResource"></a>
+
 #### `setFamResource(string $lixiId, int $famId): self`
+
 When creating FAM resources from Lixi Package elements, this method will store a reference to the FAM resource alongside the unique ID for the record in the Lixi Package.
 
 This allows later actions to easily reference resources that were previously created without having to re-query the database for them.
@@ -227,17 +252,23 @@ For example, addresses that were associated with the application by `AssociateRe
 <br><br>
 
 <a name="lixi-package-transformation-traveler-setUser"></a>
+
 #### `setFamResource(User $user): self`
+
 Sets the `App\User` model on the `LixiTraveler` resource, for any actions that need to work with a user relevant to the package payload.
 <br><br>
 
 <a name="lixi-package-transformation-traveler-getApplication"></a>
+
 #### `getApplication(): Application`
+
 Once [set](#lixi-package-transformation-traveler-setApplication) on the `LixiTraveler`, this method will return the `Application` model, which can be used by subsequent actions to relate resources directly to the application.
 <br><br>
 
 <a name="lixi-package-transformation-traveler-getFamResource"></a>
+
 #### `getFamResource(?string $key): ?string`
+
 Once [set](#lixi-package-transformation-traveler-setFamResource) on the `LixiTraveler`, this method will return the integer identifier for the corresponding FAM resource.
 
 In some scenarios, it is sufficient use the integer `id` value when associating related resources.
@@ -258,23 +289,31 @@ Asset::make()->forceFill([
     'id' => $traveler->getFamResource($asset->uniqueID),
 ])->incomes()->attach($income);
 ```
+
 <br><br>
 
 <a name="lixi-package-transformation-traveler-getPackage"></a>
+
 #### `getPackage(): LixiPackage`
+
 Once [set](#lixi-package-transformation-traveler-setLixiPackage) on the `LixiTraveler`, this method will return the `LixiPackage` object.
 <br><br>
 
 <a name="lixi-package-transformation-traveler-getUser"></a>
+
 #### `getUser(): User`
+
 Once [set](#lixi-package-transformation-traveler-setUser) on the `LixiTraveler`, this method will return the `App\User` model, which can be used by subsequent actions to relate resources to the user that made the transform request.
 <br><br>
 
 <a name="lixi-package-transformation-traveler-hasFamResource"></a>
+
 #### `hasFamResource(?string $key): bool`
+
 Determines whether or not a FAM resource has been created for the given `$key` value, which typically represents a Lixi element's unique identifier.
 
 <a name="lixi-package-transformation-actions"></a>
+
 ### Lixi actions
 
 Lixi actions are discrete PHP classes responsible for one part of the Lixi package [transformation pipeline](#lixi-package-transformation).

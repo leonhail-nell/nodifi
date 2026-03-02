@@ -28,17 +28,6 @@ return Application::configure(basePath: dirname(__DIR__))
                 ResolvePlatformContext::class,
             ])->group(__DIR__.'/../routes/tenant.php');
 
-            Route::middleware([
-                ResolvePlatformContext::class,
-                'throttle:tenant',
-                'auth.token',
-                'store.keys',
-                'guest.app.validation',
-                'resource.links',
-                'nodifi.services',
-                'wildcard.include',
-            ])->group(__DIR__.'/../routes/json-api.php');
-
             // Register the platform routes after all service providers have finished booting to ensure
             // routes from service providers (including those from packages) are registered first and the catch-all
             // route is registered last.
@@ -109,16 +98,11 @@ return Application::configure(basePath: dirname(__DIR__))
             'auth.token' => \App\Http\Middleware\AuthToken::class,
             'client' => \Laravel\Passport\Http\Middleware\CheckClientCredentials::class,
             'feature' => \App\Http\Middleware\FeatureFlag::class,
-            'guest.app.validation' => \App\Http\Middleware\GuestAppValidation::class,
             'headers' => \App\Http\Middleware\Headers::class,
-            'nodifi.services' => \App\Http\Middleware\NodifiServices::class,
             'password.require' => \App\Http\Middleware\RequirePassword::class,
             'request.identify' => \App\Http\Middleware\IdentifyRequest::class,
-            'resource.links' => \App\Http\Middleware\ResourceLinks::class,
             'resource.validate' => \App\Http\Middleware\Validation::class,
             'role' => \App\Http\Middleware\EnsureUserHasRole::class,
-            'store.keys' => \App\Http\Middleware\StoreKeys::class,
-            'wildcard.include' => \App\Http\Middleware\WildcardInclude::class,
         ]);
 
         $middleware->priority([

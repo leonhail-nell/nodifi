@@ -24,7 +24,7 @@ it('handles applicant income', function (string $package, string $kind, string $
     ])->groups()->attach($actor->groups->first());
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture("lixi/package/{$package}"),
             'groups' => [
                 'id' => $actor->groups->first()->getKey(),
@@ -61,7 +61,7 @@ it('handles real estate income', function () {
     ])->groups()->attach($actor->groups->first());
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
             'groups' => [
                 'id' => $actor->groups->first()->getKey(),
@@ -93,7 +93,7 @@ it('handles payg employer details', function () {
     ])->groups()->attach($actor->groups->first());
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
             'groups' => [
                 'id' => $actor->groups->first()->getKey(),

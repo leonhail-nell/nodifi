@@ -10,13 +10,16 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Nodifi\Services\LenderSubmitService;
 use Database\Seeders\Scenarios\IndividualPartnershipWithPrivateToolsOfTradeSale;
 use Database\Seeders\Scenarios\IndividualTrusteeWithYellowGoods;
 use Database\Seeders\Scenarios\SubmissionScenarioSeeder;
 use Database\Seeders\Tests\Applications\Commercial;
 use Database\Seeders\Tests\SubmittableCommercialApplicationsTestSeeder;
+use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
@@ -57,17 +60,27 @@ it('submits a commercial application', function (
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create("{$fileName}.pdf", $fileName), "{$fileName}.pdf");
     }
 
-    $response = $this
-        ->postJson(route('run-service', 'lender-submit'), [
-            'data' => [
-                'application' => $application->guid,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertOk()
-        ->json('message');
+    $admin = $this->resolveActor('admin');
+    Passport::actingAs($admin);
 
-    // The run-service route doesn't do failure http codes so
-    // we have to check the message instead :
+    $request = Request::create('/');
+    $request->setUserResolver(fn () => $admin);
+
+    LenderSubmitService::$routeName = 'lender-submit';
+    LenderSubmitService::$request = $request;
+
+    $service = new LenderSubmitService([
+        'data' => [
+            'application' => $application->guid,
+        ],
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+    $response = (string) ($service->responseData['message'] ?? '');
+
+    // Check the message to determine success/failure
     $this->assertNotEquals('Lender Submission Failed', $response);
 
     // The submission is recorded in the DB.

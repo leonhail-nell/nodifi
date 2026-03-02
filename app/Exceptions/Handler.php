@@ -2,36 +2,13 @@
 
 namespace App\Exceptions;
 
-use CloudCreativity\LaravelJsonApi\Exceptions\HandlesErrors;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
-use Illuminate\Support\Facades\Log;
-use Neomerx\JsonApi\Exceptions\JsonApiException;
-use Throwable;
 
 class Handler extends ExceptionHandler
 {
-    use HandlesErrors;
-
-    protected $dontReport = [
-        JsonApiException::class,
-    ];
-
     protected $dontFlash = [
         'current_password',
         'password',
         'password_confirmation',
     ];
-
-    public function render($request, Throwable $exception)
-    {
-        if ($this->isJsonApi($request, $exception)) {
-            Log::info('Rendering JSON-API error.');
-
-            return $this->renderJsonApi($request, $exception);
-        }
-
-        Log::info('Rendering default error.');
-
-        return parent::render($request, $exception);
-    }
 }

@@ -30,18 +30,6 @@ if (! function_exists('debug')) {
     }
 }
 
-if (! function_exists('parseUrl')) {
-    function parseUrl($request)
-    {
-        $namespace = config('json-api-v1.url.namespace');
-        $resourceUrl = Str::after($request->url(), $namespace);
-
-        [$resourceType, $id] = array_pad(explode('/', $resourceUrl), 2, null);
-
-        return [$resourceType, $id, $request->fullUrl()];
-    }
-}
-
 if (! function_exists('setMiddlewareData')) {
     function setMiddlewareData($class, $data, $property = 'data')
     {

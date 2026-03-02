@@ -12,7 +12,7 @@ use App\Enums\LoanTerm;
 use App\Enums\ReferralType;
 use App\Enums\TermSlug;
 use App\Exceptions\ApplicationException;
-use App\Http\Helpers\JsonApi\Resources;
+
 use App\Models\Concerns\CastsEnums;
 use App\Models\Concerns\HasScratchpad;
 use App\Models\Crm\RelatedContact;
@@ -32,6 +32,7 @@ use App\Nodifi\Money\Money;
 use App\Nodifi\Support\PartTree\PartTree;
 use App\Nodifi\Support\SplitCalculator;
 use App\Observers\Application\ApplicationObserver;
+use App\Role;
 use App\User;
 use App\Webhooks\Observers\ApplicationObserver as WebhookApplicationObserver;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -213,7 +214,7 @@ class Application extends Model
         $records = collect();
 
         if (($guids = getMiddlewareData('StoreKeys', 'keys.guids')) &&
-            Resources::hasBasePermissions('read', 'applications', 'guest')
+            Role::basePermissions('read', 'applications', 'guest')->exists()
         ) {
             $records = $records->merge(self::whereDoesntHave('users')->whereIn('guid', $guids)->get());
         }
@@ -1214,7 +1215,7 @@ class Application extends Model
                 return true;
             }
         } else {
-            if ($this->isGuest() && Resources::hasBasePermissions($action, $resource, 'guest')) {
+            if ($this->isGuest() && Role::basePermissions($action, $resource, 'guest')->exists()) {
                 return true;
             }
         }

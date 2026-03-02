@@ -4,10 +4,10 @@ namespace Tests\Unit\FAM;
 
 use App\Models\Application\Application;
 use App\Models\Application\Kind;
+use App\Models\Application\Part;
 use App\Models\Application\Person;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 #[Group('FAM')]
@@ -32,9 +32,11 @@ class PrimaryApplicantTest extends TenantedTestCase
 
         foreach ($people as $priority => $person) {
             /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->save(FactoryHelpers::makePart('parent', 'businesses', [
+            $part = Part::factory()->make([
                 'priority' => ++$priority,
-            ]));
+            ]);
+
+            $person->parentParts()->save($part);
 
             $part->application()->associate($application);
             $part->kind()->associate($kind);

@@ -2,7 +2,6 @@
 
 namespace Database\Seeders\Flex\V1\Bits;
 
-use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Seeder;
 
 class BaseDataSeeder extends Seeder
@@ -17,7 +16,8 @@ class BaseDataSeeder extends Seeder
         $constants = BaseData::getConstants();
 
         foreach ($constants as $type => $data) {
-            $resource = Resources::getClass($type);
+            $modelClass = config("models.tenants.{$type}.class");
+            $resource = $modelClass;
 
             foreach ($data as $record) {
                 $resource::firstOrNew($record)->save();

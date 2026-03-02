@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\QuoteSetting;
 use Illuminate\Database\Seeder;
 
@@ -35,10 +34,10 @@ class QuoteSettingTemplate extends Seeder
 
     private function getAllUsersDoesntHaveTemplate()
     {
-        $usersWithTemplate = Resources::getClass('users')::whereHas('quotesettings', function ($query) {
+        $usersWithTemplate = User::whereHas('quotesettings', function ($query) {
             $query->where('template', 1)->groupBy('user_id');
         })->get();
 
-        return Resources::getClass('users')::whereNotIn('id', $usersWithTemplate->pluck('id'))->get();
+        return User::whereNotIn('id', $usersWithTemplate->pluck('id'))->get();
     }
 }

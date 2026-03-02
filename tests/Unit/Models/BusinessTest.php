@@ -14,7 +14,6 @@ use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
-use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
@@ -22,7 +21,6 @@ use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
-    MakesJsonApiRequests::class,
     InteractsWithTime::class,
 );
 

@@ -3,7 +3,6 @@
 namespace Database\Seeders\Tenant;
 
 use App\Http\Helpers\DataHelpers;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Theme;
 use Exception;
 use Illuminate\Database\Seeder;
@@ -18,7 +17,7 @@ class ThemeSeeder extends Seeder
     {
         // truncate the themes table
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        DB::table(Resources::getTable('themes'))->truncate();
+        DB::table('themes')->truncate();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         $themeArr = $this->data();

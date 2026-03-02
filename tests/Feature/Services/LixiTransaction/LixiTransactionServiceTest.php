@@ -56,7 +56,7 @@ it('can ingest a lixi package', function () {
     $owner->groups()->attach($actor->groups->first()->getKey());
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
             'groups' => [
                 'id' => $user->groups->first()->getKey(),
@@ -107,7 +107,7 @@ it('sets the target correctly', function (
     $lixi = $destructor($this->fixture($fixture));
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $lixi,
             'loans' => [
             ],
@@ -142,7 +142,7 @@ it('only attaches the request user if the setting is enabled', function () {
     ])->groups()->attach($actor->groups->first());
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439'),
             'groups' => [
                 'id' => $user->groups->first()->getKey(),
@@ -174,7 +174,7 @@ it('defaults to consumer asset finance when loan type is not specified', functio
     ]), fn (User $user) => $user->groups()->attach($actor->groups->first()));
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
             'groups' => [
                 'id' => $actor->groups->first()->getKey(),
@@ -219,7 +219,7 @@ it('returns the nodifi cloud url for a valid package on creation', function () {
     ])->groups()->attach($actor->groups->first());
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
             'groups' => [
                 'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
@@ -252,7 +252,7 @@ it('creates an empty people record if no person applicant resources exist', func
     });
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $fixture,
             'groups' => [
                 'id' => $actor->groups->first()->getKey(),
@@ -289,7 +289,7 @@ it('creates an application resource for a valid package', function () {
     ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521440'),
             'loans' => [
                 'kind' => '2-6',
@@ -376,7 +376,7 @@ it('identifies a tick n flick application', function () {
     ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521440-tnf'),
             'loans' => [
                 'application_type' => 'Consumer - Individual - Non Borrowing Spouse',
@@ -461,7 +461,7 @@ it('identifies a tick n flick company application', function () {
     ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
             'groups' => [
                 'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
@@ -557,7 +557,7 @@ it('preferences tick n flick when introducer and loan writer are present', funct
     ]);
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $lixi,
             'loans' => [
             ],
@@ -613,7 +613,7 @@ it('requires one of loan writer or introducer', function () {
     Arr::forget($lixi, 'Package.Content.Application.SalesChannel.Introducer');
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $lixi,
             'loans' => [
             ],
@@ -657,7 +657,7 @@ it('requires a valid person applicant is specified', function (callable $destruc
     $lixi = $destructor($this->fixture('lixi/package/mycrm-2521440-tnf'));
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $lixi,
             'loans' => [
             ],
@@ -698,7 +698,7 @@ it('requires a valid company applicant is specified', function (callable $destru
     Arr::set($lixi, 'Package.Content.Application.PersonApplicant', []);
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $lixi,
             'loans' => [
             ],
@@ -740,7 +740,7 @@ it('requires a valid trust applicant is specified', function (callable $destruct
     Arr::set($lixi, 'Package.Content.Application.PersonApplicant', []);
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $lixi,
             'loans' => [
             ],
@@ -779,7 +779,7 @@ it('correctly sets the part when application is company', function () {
     ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
             'groups' => [
                 'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
@@ -829,7 +829,7 @@ it('assigns a referral hub referral to that hub', function () {
     Passport::actingAs($this->resolveActor('admin'));
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
             'groups' => [
                 'id' => $submittingGroup->id,
@@ -875,7 +875,7 @@ it('will assign the correct referral type to the lead when coming from MyCRM', f
     Passport::actingAs($this->resolveActor('admin'));
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
             'groups' => [
                 'id' => $submittingGroup->id,
@@ -930,7 +930,7 @@ it('will create a co-pilot correctly from MyCRM', function () {
     Passport::actingAs($this->resolveActor('admin'));
 
     $response = $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
             'groups' => [
                 'id' => $submittingGroup->id,
@@ -974,7 +974,7 @@ it('will create a commercial lending application', function () {
     ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
 
     $response = postJson(
-        uri: route('run-service', 'lixi-transaction'),
+        uri: route('run-lixi-transaction'),
         data: [
             'lixi' => $this->fixture('lixi/package/engagement-12350-commercial-lending'),
             'groups' => [
@@ -1045,7 +1045,7 @@ it('will throw a validation error if a non-expected referral type id is provided
     Passport::actingAs($this->resolveActor('admin'));
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
             'groups' => [
                 'id' => $submittingGroup->id,
@@ -1070,7 +1070,7 @@ it('will throw a validation error for invalid loans.loanType', function () {
     ]);
 
     $this
-        ->postJson(route('run-service', 'lixi-transaction'), [
+        ->postJson(route('run-lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
             'loans' => [
                 'loanType' => 'This is invalid',
@@ -1102,7 +1102,7 @@ it('allows null loan type', function () {
         'can_own_applications' => true,
     ]);
 
-    $this->postJson(route('run-service', 'lixi-transaction'), [
+    $this->postJson(route('run-lixi-transaction'), [
         'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
         'loans' => [
             'loanType' => null,
@@ -1127,7 +1127,7 @@ it('allows valid referral types', function (ReferralHubLoanType $type) {
         'can_own_applications' => true,
     ]);
 
-    $this->postJson(route('run-service', 'lixi-transaction'), [
+    $this->postJson(route('run-lixi-transaction'), [
         'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
         'loans' => [
             'loanType' => $type->name,
@@ -1161,7 +1161,7 @@ it('supports passing mycrm user id via header', function () {
     ]);
 
     $this->postJson(
-        uri: route('run-service', 'lixi-transaction'),
+        uri: route('run-lixi-transaction'),
         data: [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
             'groups' => [
@@ -1192,7 +1192,7 @@ it('handles invalid mycrm user id passed via header', function () {
     ]);
 
     $this->postJson(
-        uri: route('run-service', 'lixi-transaction'),
+        uri: route('run-lixi-transaction'),
         data: [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
             'groups' => [
@@ -1220,7 +1220,7 @@ it('supports passing mycrm org id via header', function () {
     ]);
 
     $this->postJson(
-        uri: route('run-service', 'lixi-transaction'),
+        uri: route('run-lixi-transaction'),
         data: [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
             'users' => [
@@ -1251,7 +1251,7 @@ it('handles invalid mycrm group id passed via header', function () {
     ]);
 
     $this->postJson(
-        uri: route('run-service', 'lixi-transaction'),
+        uri: route('run-lixi-transaction'),
         data: [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
             'users' => [
@@ -1280,7 +1280,7 @@ it('supports passing application type via header', function () {
     ]);
 
     $this->postJson(
-        uri: route('run-service', 'lixi-transaction'),
+        uri: route('run-lixi-transaction'),
         data: [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
         ],
@@ -1310,7 +1310,7 @@ it('handles sole trader without related employer', function () {
     ]);
 
     $this->postJson(
-        uri: route('run-service', 'lixi-transaction'),
+        uri: route('run-lixi-transaction'),
         data: [
             'lixi' => $this->fixture('lixi/package/engagement-16115-asset-finance-referral'),
             'loans' => [
@@ -1339,7 +1339,7 @@ it('associates liabilities with related people', function () {
     ]);
 
     $this->postJson(
-        uri: route('run-service', 'lixi-transaction'),
+        uri: route('run-lixi-transaction'),
         data: [
             'lixi' => $this->fixture('lixi/package/engagement-12350-commercial-lending'),
             'loans' => [
@@ -1384,7 +1384,7 @@ it('associates assets with related people', function () {
     ]);
 
     $this->postJson(
-        uri: route('run-service', 'lixi-transaction'),
+        uri: route('run-lixi-transaction'),
         data: [
             'lixi' => $this->fixture('lixi/package/engagement-12350-commercial-lending'),
             'loans' => [

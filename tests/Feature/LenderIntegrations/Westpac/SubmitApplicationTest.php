@@ -13,9 +13,12 @@ use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Services\LenderSubmitService;
 use Database\Seeders\Scenarios;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
+use Laravel\Passport\Passport;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
@@ -261,6 +264,9 @@ class SubmitApplicationTest extends TenantedTestCase
     #[Test]
     public function it_handles_failure_with_invalid_response_xml(): void
     {
+        $admin = $this->resolveActor('admin');
+        Passport::actingAs($admin);
+
         $application = $this->seedScenario(Scenarios\SoleTraderWithDealerMotorVehicleSale::class);
 
         Saloon::fake([
@@ -269,15 +275,22 @@ class SubmitApplicationTest extends TenantedTestCase
             ]),
         ]);
 
-        $this->postJson(route('run-service', 'lender-submit'), [
+        $request = Request::create('/');
+        $request->setUserResolver(fn () => $admin);
+
+        LenderSubmitService::$routeName = 'lender-submit';
+        LenderSubmitService::$request = $request;
+
+        $service = new LenderSubmitService([
             'data' => [
                 'application' => $application->guid,
             ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk()
-            ->assertJsonFragment([
-                'message' => 'Lender Submission Failed',
-            ]);
+        ], false);
+
+        $service->run();
+
+        $this->assertSame(200, $service->responseStatus);
+        $this->assertSame('Lender Submission Failed', (string) ($service->responseData['message'] ?? ''));
 
         EnumAssertions::assertSameEnum(ApplicationStatus::new(), $application->fresh()->status);
         EnumAssertions::assertSameEnum(ApplicationStage::new(), $application->fresh()->stage);

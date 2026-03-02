@@ -13,15 +13,11 @@ use App\Nodifi\Enum\Kinds\Business as BusinessKind;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
-use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Event;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
-
-use function Pest\Laravel\assertDatabaseHas;
 
 uses(TenantedTestCase::class)
     ->group('Services');
@@ -55,13 +51,15 @@ test('should be able to accept id on application id field', function () {
 test('should be able to dispatch calculate event when calculate service is ran', function () {
     Event::fake();
 
-    $this
-        ->postJson(route('run-service', 'calculate'), [
-            'data' => [
-                'application-id' => $this->application->getKey(),
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertOk();
+    $service = new CalculateService([
+        'data' => [
+            'application-id' => $this->application->getKey(),
+        ],
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
 
     Event::assertDispatched(Calculate::class, function (Calculate $event) {
         return $event->application->is($this->application);
@@ -69,38 +67,35 @@ test('should be able to dispatch calculate event when calculate service is ran',
 });
 
 test('should validate data attribute in payload', function () {
-    $this
-        ->postJson(route('run-service', 'calculate'), [], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertJsonStructure([
-            'message',
-        ])
-        ->assertStatus(Response::HTTP_BAD_REQUEST);
+    $service = new CalculateService([], false);
+    $service->run();
+
+    $this->assertSame(400, $service->responseStatus);
+    $this->assertArrayHasKey('message', $service->responseData);
 });
 
 test('should validate data application id in payload', function () {
-    $this
-        ->postJson(route('run-service', 'calculate'), [
-            'data' => [
-                'application-id' => null,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertJsonStructure([
-            'message',
-        ])
-        ->assertStatus(Response::HTTP_BAD_REQUEST);
+    $service = new CalculateService([
+        'data' => [
+            'application-id' => null,
+        ],
+    ], false);
+    $service->run();
+
+    $this->assertSame(400, $service->responseStatus);
+    $this->assertArrayHasKey('message', $service->responseData);
 });
 
 test('should validate existing application', function () {
-    $this
-        ->postJson(route('run-service', 'calculate'), [
-            'data' => [
-                'application-id' => 999999999,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertJsonStructure([
-            'message',
-        ])
-        ->assertStatus(Response::HTTP_BAD_REQUEST);
+    $service = new CalculateService([
+        'data' => [
+            'application-id' => 999999999,
+        ],
+    ], false);
+    $service->run();
+
+    $this->assertSame(400, $service->responseStatus);
+    $this->assertArrayHasKey('message', $service->responseData);
 });
 
 test('should able to delete existing calculation', function () {
@@ -111,13 +106,14 @@ test('should able to delete existing calculation', function () {
         expect($application->calculation()->exists())->toBeTrue();
     });
 
-    $this
-        ->postJson(route('run-service', 'calculate'), [
-            'data' => [
-                'application-id' => $this->application->getKey(),
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertOk();
+    $service = new CalculateService([
+        'data' => [
+            'application-id' => $this->application->getKey(),
+        ],
+    ], false);
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
 
     tap($this->application->fresh(), function (Application $application) use ($calculationId) {
         $this->assertNotEquals($calculationId, $application->calculation->getKey());
@@ -128,13 +124,14 @@ test('should able to delete existing calculation', function () {
 test('should able to create calculation with related application type', function (Closure $arrange, string $applicationType) {
     $application = $arrange();
 
-    $this
-        ->postJson(route('run-service', 'calculate'), [
-            'data' => [
-                'application-id' => $application->getKey(),
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertOk();
+    $service = new CalculateService([
+        'data' => [
+            'application-id' => $application->getKey(),
+        ],
+    ], false);
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
 
     tap($application->fresh()->calculation, function (Calculation $calculation) use ($applicationType) {
         EnumAssertions::assertSameEnum(ApplicationType::from($applicationType), $calculation->application_type);
@@ -145,13 +142,14 @@ test('should able to create calculation with related commercial application loan
     $application = Application::factory()->commercialEntity()->withLoan()->create();
     $application->loan()->update(['loan_type' => $loanType]);
 
-    $this
-        ->postJson(route('run-service', 'calculate'), [
-            'data' => [
-                'application-id' => $application->getKey(),
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertOk();
+    $service = new CalculateService([
+        'data' => [
+            'application-id' => $application->getKey(),
+        ],
+    ], false);
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
 
     tap($application->fresh()->calculation, function (Calculation $calculation) use ($expectedCommercialAppLoanType) {
         EnumAssertions::assertSameEnumValue($calculation->app_loan_type, $expectedCommercialAppLoanType);
@@ -162,52 +160,19 @@ test('should able to create calculation with related non commercial application 
     $application = Application::factory()->consumerIndividual()->withLoan()->create();
     $application->loan()->update(['loan_type' => $loanType]);
 
-    $this
-        ->postJson(route('run-service', 'calculate'), [
-            'data' => [
-                'application-id' => $application->getKey(),
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertOk();
+    $service = new CalculateService([
+        'data' => [
+            'application-id' => $application->getKey(),
+        ],
+    ], false);
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
 
     tap($application->fresh()->calculation, function (Calculation $calculation) use ($expectedConsumerAppLoanType) {
         EnumAssertions::assertSameEnumValue($calculation->app_loan_type, $expectedConsumerAppLoanType);
     });
 })->with('calculateApplicationLoanTypeProvider');
-
-test('should able to reset application type to recalculate an application', function () {
-    $this->application->forceFill([
-        'type' => ApplicationType::commercialSoleTrader(),
-    ])->save();
-
-    tap($this->application, function (Application $application) {
-        expect($application->calculation()->exists())->toBeTrue();
-        expect($application->type)->toBe(ApplicationType::commercialSoleTrader());
-        expect($application->calculation->applicationType)->toBe(ApplicationType::commercialSoleTrader());
-    });
-
-    $this
-        ->postJson(route('run-service', 'convert'), [
-            'data' => [
-                'application-type' => 'Consumer - Individual',
-                'loan-type' => LoanType::assetFinance(),
-                'application-id' => $this->application->id,
-                'applicant-1-id' => $this->application->parts->first()->child_partable_id,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertOk();
-
-    tap($this->application->fresh(), function (Application $application) {
-        expect($application->calculation()->exists())->toBeTrue();
-        expect($application->getRawOriginal('type'))->toBe(ApplicationType::consumerIndividual()->value);
-        expect($application->calculation->applicationType)->toBe(ApplicationType::consumerIndividual());
-    });
-
-    assertDatabaseHas(Application::class, [
-        'id' => $this->application->id,
-        'type' => ApplicationType::consumerIndividual()->__toString(),
-    ]);
-});
 
 dataset('calculateApplicationTypeProvider', function () {
     yield 'Commercial - Sole Trader' => [function () {

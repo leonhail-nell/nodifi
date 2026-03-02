@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Group;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -33,7 +32,7 @@ class UserPreference extends Model
 
     public static function allAccessible($user): Collection
     {
-        $accessibleUsers = Resources::getClass('users')::allAccessible($user);
+        $accessibleUsers = User::allAccessible($user);
         $accessibleUsers = $accessibleUsers->pluck('id')->toArray();
 
         $records = collect(self::whereHas('user', function ($query) use ($accessibleUsers) {
