@@ -30,16 +30,22 @@ class AutograbResponseRegistry implements ResponseRegistryInterface
 
     public function findResponse(PendingRequest $request): ?MockResponseInterface
     {
-        $this->faker->seed(crc32(sha1(json_encode(
-            $request->getMethod() === Method::GET ? ($request->query()->all() ?: []) : ($request->body()?->all() ?: [])
-        ) ?: '')));
-
-        return collect($this->responses)
+        $handler = collect($this->responses)
             ->map(fn (string $response) => app($response, [
                 'faker' => $this->faker,
                 'request' => $request,
             ]))
             ->sortByDesc(fn (MockResponseInterface $response) => $response->priority())
             ->first(fn (MockResponseInterface $response) => $response->shouldHandle());
+
+        if ($handler === null) {
+            return null;
+        }
+
+        $this->faker->seed(crc32(sha1(json_encode(
+            $request->getMethod() === Method::GET ? ($request->query()->all() ?: []) : ($request->body()?->all() ?: [])
+        ) ?: '')));
+
+        return $handler;
     }
 }
