@@ -149,6 +149,14 @@ export const ChangeApplicationTypeDialog = ({
         )
       : Object.values(EnumsApplicationsApplicationFormType);
 
+  const changeApplicationWarning = useMemo(
+    () =>
+      type === EnumsApplicationsApplicationFormType.Commercial
+        ? 'Warning. Changing to commercial will retain the primary applicant, any additional applicants can be re-added after converting.'
+        : `Warning. Changing to ${t(`applicationFormType.${type}`, { ns: 'changeApplicationTypeDialog' })} will remove the roles from the individuals on the application. These can be re-added by selecting an existing person.`,
+    [type]
+  );
+
   return (
     <BaseDialog
       title={'Change Application Type'}
@@ -226,10 +234,7 @@ export const ChangeApplicationTypeDialog = ({
       )}
       {showWarning && (
         <Alert severity="warning">
-          <Typography variant="body2">
-            Warning. Changing to {t(`applicationFormType.${type}`, { ns: 'changeApplicationTypeDialog' })} will remove
-            the roles from the individuals on the application. These can be re-added by selecting an existing person.
-          </Typography>
+          <Typography variant="body2">{changeApplicationWarning}</Typography>
         </Alert>
       )}
       <SetPeopleDialog onSubmit={handleSubmitApplicationType} isForBusinessUse={isForBusinessUseValue} />

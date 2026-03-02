@@ -465,6 +465,7 @@ it('restructures all application structures to a business application', function
 
 it('restructures all application structures to a commercial application', function (
     string $factory,
+    ApplicantType $expectedApplicantType,
     LoanType $expectedLoanType,
     ApplicationType $expectedStructure,
     int $expectedParts,
@@ -476,12 +477,11 @@ it('restructures all application structures to a commercial application', functi
         ->save();
 
     expect($application->refresh())
-        ->applicant_type->toBe(ApplicantType::business())
+        ->applicant_type->toBe($expectedApplicantType)
         ->loan->finance_for_business_purposes->toBe(YesNo::Yes->value)
         ->loan->loan_type->toBe($expectedLoanType->value)
         ->loan->product_type->toBeNull()
         ->type->value->toBe($expectedStructure->value)
-        ->primaryApplicant()->toBeNull()
         ->secondaryPerson()->toBeNull();
 
     expect(PartTree::make($application))
@@ -489,48 +489,35 @@ it('restructures all application structures to a commercial application', functi
 })->with([
     'consumer individual to commercial' => [
         'consumerIndividual',
+        fn () => ApplicantType::person(),
         fn () => LoanType::unknown(),
         fn () => ApplicationType::commercialLending(),
-        0,
+        1,
     ],
-    'consumer individual to commercial' => [
-        'consumerIndividual',
+    'consumer joint to commercial' => [
+        'consumerJoint',
+        fn () => ApplicantType::person(),
         fn () => LoanType::unknown(),
         fn () => ApplicationType::commercialLending(),
-        0,
-    ],
-    'sole trader to commercial' => [
-        'commercialIndividual',
-        fn () => LoanType::unknown(),
-        fn () => ApplicationType::commercialLending(),
-        0,
+        1,
     ],
     'sole trader to commercial' => [
         'commercialIndividual',
+        fn () => ApplicantType::person(),
         fn () => LoanType::unknown(),
         fn () => ApplicationType::commercialLending(),
-        0,
+        1,
     ],
     'commercial company to commercial' => [
         'commercialEntity',
-        fn () => LoanType::unknown(),
-        fn () => ApplicationType::commercialLending(),
-        4,
-    ],
-    'commercial company to commercial' => [
-        'commercialEntity',
+        fn () => ApplicantType::business(),
         fn () => LoanType::unknown(),
         fn () => ApplicationType::commercialLending(),
         4,
     ],
     'commercial trust to commercial' => [
         'commercialTrustCompanyTrustee',
-        fn () => LoanType::unknown(),
-        fn () => ApplicationType::commercialLending(),
-        4,
-    ],
-    'commercial trust to commercial' => [
-        'commercialTrustCompanyTrustee',
+        fn () => ApplicantType::business(),
         fn () => LoanType::unknown(),
         fn () => ApplicationType::commercialLending(),
         4,

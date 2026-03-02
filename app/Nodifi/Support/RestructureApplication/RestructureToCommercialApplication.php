@@ -10,6 +10,7 @@ use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\Nodifi\Support\RestructureApplication\Concerns\VoidCurrentPrivacy;
 
 final class RestructureToCommercialApplication
@@ -39,6 +40,9 @@ final class RestructureToCommercialApplication
             $this->application->loan()->create();
         }
 
+        // Snapshot the primary applicant before tearing down the structure.
+        $primaryApplicant = $this->application->primaryApplicant();
+
         // Tear down application structure.
         if ($this->application->applicant_type?->isPerson()) {
             $this->application->parts()->delete();
@@ -56,6 +60,15 @@ final class RestructureToCommercialApplication
             'loan_type' => LoanType::unknown()->value,
             'finance_for_business_purposes' => YesNo::Yes->value,
         ])->save();
+
+        // Re-attach the primary applicant from an individual application if one exists.
+        if (filled($primaryApplicant)) {
+            AddApplicationPart::make($this->application->refresh())
+                ->add($primaryApplicant)
+                ->toLoan()
+                ->asPrimaryApplicant()
+                ->save();
+        }
 
         // Update product type.
         (new SaveDefaultProductType())->__invoke($this->application);
