@@ -1,6 +1,5 @@
 export { ApplicationNavigationProvider, useApplicationNavigationContext } from './ApplicationNavigationProvider';
 export { AuthTokenProvider, useAuthTokenContext } from './AuthTokenProvider';
-export { BaseProvider } from './BaseProvider';
 export { BrokerHubProvider, useBrokerHubContext } from './BrokerHubProvider';
 export { LayoutProvider, useLayoutProvider, type TypeOfModal } from './LayoutProvider';
 export { NavigationProvider, useNavigation } from './NavigationProvider';

@@ -20,6 +20,7 @@ export const HandleViteModuleError = () => {
     return () => window.removeEventListener('vite:preloadError', handleError);
   }, [location.pathname]);
 
+  // WARNING: We still use embed logic in the backend for authorisation!! Remove at your own peril
   if (moduleError) {
     const locationRedirect = isContext(NodifiIntegrations.mycrm)
       ? `${location.pathname}?embed=mycrm`

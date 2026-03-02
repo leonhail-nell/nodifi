@@ -44,7 +44,7 @@ const App = () => {
         <ReactQueryDevtools buttonPosition={'bottom-right'} />
         <AuthProvider>
           <I18nextProvider i18n={i18next}>
-            <BrandThemeProvider resolveFromPortal>
+            <BrandThemeProvider>
               <PlatformProvider platform={EnumsPlatform.IntroducerPortal}>
                 <NotificationsProvider>
                   <NavigationProvider>

@@ -6,7 +6,7 @@ import { AuthProvider } from '@nodifi/auth';
 import { Datadog } from '@nodifi/datadog';
 import i18next, { I18nextProvider } from '@nodifi/i18n';
 import { EnumsPlatform } from '@nodifi/types';
-import { BrandThemeProvider, LayoutProvider, NotificationsProvider, PlatformProvider } from '@nodifi/ui';
+import { LayoutProvider, NodifiThemeProvider, NotificationsProvider, PlatformProvider } from '@nodifi/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { NuqsAdapter } from 'nuqs/adapters/react-router/v7';
@@ -40,7 +40,7 @@ const App = () => {
           <ReactQueryDevtools buttonPosition={'bottom-right'} />
           <AuthProvider>
             <I18nextProvider i18n={i18next}>
-              <BrandThemeProvider>
+              <NodifiThemeProvider>
                 <PlatformProvider platform={EnumsPlatform.Nodifi}>
                   <NotificationsProvider>
                     <LayoutProvider>
@@ -48,7 +48,7 @@ const App = () => {
                     </LayoutProvider>
                   </NotificationsProvider>
                 </PlatformProvider>
-              </BrandThemeProvider>
+              </NodifiThemeProvider>
             </I18nextProvider>
           </AuthProvider>
         </QueryClientProvider>
