@@ -157,6 +157,7 @@ it('creates business and linked organisation on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $applicantPart = AddApplicationPart::make($this->application)
@@ -206,6 +207,7 @@ it('associates existing organisation on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $applicantPart = AddApplicationPart::make($this->application)
@@ -253,6 +255,7 @@ it('rejects duplicate ABN on the same broker group', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $applicantPart = AddApplicationPart::make($this->application)
@@ -321,6 +324,7 @@ it('does not create organisation when using existing business on CRM groups', fu
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $applicantPart = AddApplicationPart::make($this->application)
@@ -406,4 +410,154 @@ it('rejects organisation type for non-CRM groups', function () {
     )
         ->assertUnprocessable()
         ->assertValidationFields('entityId', 'organisationType');
+});
+
+it('allows an admin to associate an organisation owned by the application group', function () {
+    $applicationGroup = Group::factory()->newcrm()->create();
+
+    $applicationOwner = User::factory()
+        ->active()
+        ->for($applicationGroup, 'defaultGroup')
+        ->hasAttached($applicationGroup)
+        ->create();
+
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $applicationOwner->id,
+        'group_id' => $applicationGroup->id,
+    ]);
+
+    $applicantPart = AddApplicationPart::make($application)
+        ->add(Business::factory()->trust()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($applicationGroup)
+        ->create([
+            'legal_name' => 'Admin Selected Org',
+        ]);
+
+    $this->actor = $this->resolveActor('admin');
+    Passport::actingAs($this->actor);
+
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-business', [
+            'application' => $application->guid,
+            'part' => $applicantPart->id,
+        ]),
+        data: [
+            'organisationType' => ApplicableEntityType::Organisation->value,
+            'entityId' => (string) $organisation->id,
+            'partKindId' => Kinds\Part::director()->value,
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
+
+    $business = $application->refresh()->businesses->last();
+
+    expect($business)
+        ->organisation_id->toBe($organisation->id);
+});
+
+it('allows an admin to add a new business on a different group application', function () {
+    $applicationGroup = Group::factory()->create();
+
+    $applicationOwner = User::factory()
+        ->active()
+        ->for($applicationGroup, 'defaultGroup')
+        ->hasAttached($applicationGroup)
+        ->create();
+
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $applicationOwner->id,
+        'group_id' => $applicationGroup->id,
+    ]);
+
+    $applicantPart = AddApplicationPart::make($application)
+        ->add($applicant = Business::factory()->trust()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    $this->actor = $this->resolveActor('admin');
+    Passport::actingAs($this->actor);
+
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-business', [
+            'application' => $application->guid,
+            'part' => $applicantPart->id,
+        ]),
+        data: [
+            'entityName' => 'Admin Created Pty Ltd',
+            'abn' => '11122233344',
+            'entityType' => Kinds\Business::company()->value,
+            'partKindId' => Kinds\Part::director()->value,
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
+
+    expect($applicant->childParts)->toHaveCount(1)
+        ->and($applicant->childParts->first()->child)
+        ->business_legal_name->toBe('Admin Created Pty Ltd');
+});
+
+it('requires entityName for CRM users when not using an existing entity', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create();
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
+    ]);
+
+    $applicantPart = AddApplicationPart::make($this->application)
+        ->add(Business::factory()->trust()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-business', [
+            'application' => $this->application->guid,
+            'part' => $applicantPart->id,
+        ]),
+        data: [
+            'entityType' => Kinds\Business::company()->value,
+            'partKindId' => Kinds\Part::director()->value,
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertUnprocessable()
+        ->assertValidationFields('entityName');
+});
+
+it('does not require entityName for non-CRM users', function () {
+    $applicantPart = AddApplicationPart::make($this->application)
+        ->add($applicant = Business::factory()->trust()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.nodes.add-business', [
+            'application' => $this->application->guid,
+            'part' => $applicantPart->id,
+        ]),
+        data: [
+            'entityType' => Kinds\Business::company()->value,
+            'partKindId' => Kinds\Part::director()->value,
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
 });

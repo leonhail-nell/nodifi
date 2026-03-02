@@ -156,7 +156,7 @@ it('fails with validation errors', function () {
         headers: $this->authenticateAsActor()
     )
         ->assertUnprocessable()
-        ->assertValidationFields('firstName', 'lastName', 'email', 'purpose');
+        ->assertValidationFields('email', 'purpose');
 });
 
 it('creates a person and linked individual on CRM groups', function () {
@@ -172,6 +172,7 @@ it('creates a person and linked individual on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     postJson(
@@ -216,6 +217,7 @@ it('associates an existing individual on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $individual = Individual::factory()
@@ -255,6 +257,7 @@ it('does not prevent duplicate individuals on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     Individual::factory()
@@ -295,6 +298,7 @@ it('does not create an individual when using an existing person on CRM groups', 
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $this->application->people()->save($person = Person::factory()->create());
@@ -368,6 +372,7 @@ it('rejects individual contact type for customer portal users', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $individual = Individual::factory()
@@ -404,6 +409,7 @@ it('does not create an individual for customer portal users on CRM groups', func
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     postJson(

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Platform;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Person;
@@ -129,6 +130,7 @@ it('creates a person and linked individual as a guarantor on CRM groups', functi
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     postJson(
@@ -173,6 +175,7 @@ it('associates an existing individual as a guarantor on CRM groups', function ()
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $individual = Individual::factory()
@@ -212,6 +215,7 @@ it('does not prevent duplicate individuals on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     Individual::factory()
@@ -237,4 +241,70 @@ it('does not prevent duplicate individuals on CRM groups', function () {
     expect($this->application->loan->childParts->first()->child)
         ->first_name->toBe('Duplicate')
         ->individual_id->not->toBeNull();
+});
+
+it('allows customer portal users to add a person guarantor without name fields', function () {
+    $group = Group::factory()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create([
+            'platform' => Platform::CustomerPortal,
+        ]);
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
+    ]);
+
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'purpose' => 'Guarantor',
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
+
+    expect($this->application->loan->childParts)->toHaveCount(1)
+        ->and($this->application->loan->childParts->first())
+        ->kind_type->toBe(Kinds\Part::guarantor());
+});
+
+it('requires name fields for CRM users adding a person guarantor', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create();
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
+    ]);
+
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-person-guarantor', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'purpose' => 'Guarantor',
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertUnprocessable()
+        ->assertValidationFields(
+            'firstName',
+            'lastName',
+        );
 });

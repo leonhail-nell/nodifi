@@ -12,6 +12,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialEnquiry;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -95,6 +96,11 @@ describe('the get application enquiry endpoint', function () {
                 ->website->toBe('https://www.example.com')
                 ->industry->toBe(AnzsicDescription::VegetableGrowingOutdoors->value)
                 ->primaryBusinessLocation->not->toBeNull()
+                ->applicantPartId->toBe(
+                    $this->primaryEntity->parentParts()
+                        ->firstWhere('kind_id', Kinds\Part::applicant()->value)
+                        ->id
+                )
             );
     });
 
@@ -102,7 +108,7 @@ describe('the get application enquiry endpoint', function () {
         $this->application->businesses()->delete();
 
         $this->application->people()->save(
-            Person::factory()->primaryPerson()->applicant()->withPrimaryBusinessAddress()->create([
+            $soleTrader = Person::factory()->primaryPerson()->applicant()->withPrimaryBusinessAddress()->create([
                 'middle_name' => null,
                 'email' => 'jane.smith@example.com',
                 'is_sole_trader' => true,
@@ -127,6 +133,11 @@ describe('the get application enquiry endpoint', function () {
                 ->primaryBusinessLocation->not->toBeNull()
                 ->email->toBe('jane.smith@example.com')
                 ->phone->toBe('0400 000 000')
+                ->applicantPartId->toBe(
+                    $soleTrader->parentParts()
+                        ->firstWhere('kind_id', Kinds\Part::applicant()->value)
+                        ->id
+                )
             );
     });
 });

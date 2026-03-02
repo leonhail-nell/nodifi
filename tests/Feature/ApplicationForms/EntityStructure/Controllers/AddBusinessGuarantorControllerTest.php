@@ -130,6 +130,7 @@ it('creates business and linked organisation on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     postJson(
@@ -172,6 +173,7 @@ it('associates existing organisation on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $organisation = Organisation::factory()
@@ -210,6 +212,7 @@ it('rejects duplicate ABN on the same broker group', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     Organisation::factory()
@@ -249,4 +252,52 @@ it('allows duplicate entity name without matching ABN or ACN', function () {
         headers: $this->authenticateAsActor()
     )
         ->assertCreated();
+});
+
+it('requires entityName for CRM users when not using an existing entity', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create();
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
+    ]);
+
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-business-guarantor', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'entityType' => Kinds\Business::company()->value,
+            'purpose' => 'Guarantor',
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertUnprocessable()
+        ->assertValidationFields('entityName');
+});
+
+it('does not require entityName for non-CRM users', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-business-guarantor', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'entityType' => Kinds\Business::company()->value,
+            'purpose' => 'Guarantor',
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
+
+    expect($this->application->loan->childParts)->toHaveCount(1)
+        ->and($this->application->loan->childParts->first())
+        ->kind_type->toBe(Kinds\Part::guarantor());
 });

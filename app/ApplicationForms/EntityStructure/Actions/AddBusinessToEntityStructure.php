@@ -43,7 +43,7 @@ final readonly class AddBusinessToEntityStructure
         ?string $purpose = null,
         ?Part $parent = null,
     ): Part {
-        $brokerGroup = $authenticatedUser->defaultGroupOrFail();
+        $brokerGroup = $application->groupOrFail();
 
         throw_if(
             $authenticatedUser->isNodifiUser()
@@ -90,8 +90,17 @@ final readonly class AddBusinessToEntityStructure
         }
 
         $part = is_null($parent?->child)
-            ? AddApplicationPart::make($application)->add($business)->toLoan()->as($partKind)->save()
-            : AddApplicationPart::make($application)->add($business)->to($parent->child)->as($partKind)->save();
+            ? AddApplicationPart::make($application)
+                ->add($business)
+                ->toLoan()
+                ->as($partKind)
+                ->withPriority($partKind === Kinds\Part::applicant() ? 1 : null)
+                ->save()
+            : AddApplicationPart::make($application)
+                ->add($business)
+                ->to($parent->child)
+                ->as($partKind)
+                ->save();
 
         if (filled($purpose)) {
             $part->update([

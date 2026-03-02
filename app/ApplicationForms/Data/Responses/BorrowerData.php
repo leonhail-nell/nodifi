@@ -9,6 +9,7 @@ use App\Data\Data;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -24,6 +25,7 @@ class BorrowerData extends Data
         public string $businessName,
         public string $email,
         public string $phone,
+        public string $applicantPartId,
         public ?AnzsicDescription $industry,
         public ?AddressData $primaryBusinessLocation,
     ) {}
@@ -50,6 +52,9 @@ class BorrowerData extends Data
             primaryBusinessLocation: AddressData::tryFrom($business->current_address),
             email: '',
             phone: '',
+            applicantPartId: $business->parentParts()
+                ->firstWhere('kind_id', Kinds\Part::applicant()->value)
+                ?->id ?: ''
         );
     }
 
@@ -67,6 +72,9 @@ class BorrowerData extends Data
             primaryBusinessLocation: filled($person->primaryBusinessLocation) ? AddressData::tryFrom($person->primaryBusinessLocation) : null,
             email: $person->email ?: '',
             phone: $person->mobile_phone ?: '',
+            applicantPartId: $person->parentParts()
+                ->firstWhere('kind_id', Kinds\Part::applicant()->value)
+                ?->id ?: ''
         );
     }
 }

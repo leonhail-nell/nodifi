@@ -195,6 +195,7 @@ it('creates a person and linked individual for new contacts on CRM groups', func
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $part = $this->addPersonToEntityStructure->__invoke(
@@ -234,6 +235,7 @@ it('associates an existing individual when applicableEntityType is Individual on
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $individual = Individual::factory()
@@ -269,6 +271,7 @@ it('does not create an individual when applicableEntityType is Person on CRM gro
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $this->application->people()->save(
@@ -301,6 +304,7 @@ it('allows duplicate individuals on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     Individual::factory()
@@ -341,6 +345,7 @@ it('does not create a new individual when person already has one associated on C
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $individual = Individual::factory()
@@ -388,6 +393,7 @@ it('does not create an individual for customer portal users even on CRM groups',
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $part = $this->addPersonToEntityStructure->__invoke(
@@ -422,6 +428,7 @@ it('does not check for duplicates for customer portal users on CRM groups', func
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     Individual::factory()

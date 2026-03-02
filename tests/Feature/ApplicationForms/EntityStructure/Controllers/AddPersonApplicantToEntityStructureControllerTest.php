@@ -158,7 +158,7 @@ it('fails with validation errors', function () {
         headers: $this->authenticateAsActor()
     )
         ->assertUnprocessable()
-        ->assertValidationFields('firstName', 'lastName', 'email', 'purpose');
+        ->assertValidationFields('email', 'purpose');
 });
 
 it('creates a person and linked individual on CRM groups', function () {
@@ -174,6 +174,7 @@ it('creates a person and linked individual on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     postJson(
@@ -217,6 +218,7 @@ it('does not prevent duplicate individuals on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     Individual::factory()
@@ -241,4 +243,78 @@ it('does not prevent duplicate individuals on CRM groups', function () {
     expect($this->application->loan->childParts->first()->child)
         ->first_name->toBe('Duplicate')
         ->individual_id->not->toBeNull();
+});
+
+it('allows an admin to associate an individual owned by the application group', function () {
+    $applicationGroup = Group::factory()->newcrm()->create();
+
+    $applicationOwner = User::factory()
+        ->active()
+        ->for($applicationGroup, 'defaultGroup')
+        ->hasAttached($applicationGroup)
+        ->create();
+
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $applicationOwner->id,
+        'group_id' => $applicationGroup->id,
+    ]);
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($applicationGroup)
+        ->create([
+            'first_name' => 'Admin',
+            'last_name' => 'Selected',
+        ]);
+
+    $this->actor = $this->resolveActor('admin');
+    Passport::actingAs($this->actor);
+
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-person-applicant', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'applicableEntityType' => 'individual',
+            'entityId' => (string) $individual->id,
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
+
+    expect($application->loan->childParts->first()->child)
+        ->individual_id->toBe($individual->id);
+});
+
+it('allows an admin to add a new person applicant on a different group application', function () {
+    $applicationGroup = Group::factory()->newcrm()->create();
+
+    $applicationOwner = User::factory()
+        ->active()
+        ->for($applicationGroup, 'defaultGroup')
+        ->hasAttached($applicationGroup)
+        ->create();
+
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $applicationOwner->id,
+        'group_id' => $applicationGroup->id,
+    ]);
+
+    $this->actor = $this->resolveActor('admin');
+    Passport::actingAs($this->actor);
+
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-person-applicant', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'firstName' => 'Admin',
+            'lastName' => 'Created',
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
+
+    expect($application->loan->childParts->first()->child)
+        ->first_name->toBe('Admin')
+        ->last_name->toBe('Created');
 });

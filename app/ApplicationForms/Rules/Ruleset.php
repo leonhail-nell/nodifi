@@ -67,7 +67,7 @@ class Ruleset
         ];
     }
 
-    public static function person($prefix = '')
+    public static function person(string $prefix = '')
     {
         return [
             "{$prefix}firstName" => [
@@ -135,16 +135,26 @@ class Ruleset
 
     public static function entityStructurePerson(Application $application, User $authenticatedUser, ?string $applicableEntityType): array
     {
-        $brokerGroup = $authenticatedUser->defaultGroupOrFail();
+        $brokerGroup = $application->groupOrFail();
 
         return [
             'firstName' => [
-                'required_without:entityId',
+                Rule::when(
+                    ! $authenticatedUser->isCustomerPortalUser()
+                        && $brokerGroup->can_access_new_crm,
+                    ['required_without:entityId'],
+                    ['nullable'],
+                ),
                 'string',
                 'max:255',
             ],
             'lastName' => [
-                'required_without:entityId',
+                Rule::when(
+                    ! $authenticatedUser->isCustomerPortalUser()
+                        && $brokerGroup->can_access_new_crm,
+                    ['required_without:entityId'],
+                    ['nullable'],
+                ),
                 'string',
                 'max:255',
             ],
@@ -195,11 +205,19 @@ class Ruleset
 
     public static function entityStructureBusiness(Application $application, User $authenticatedUser, ?string $organisationType): array
     {
-        $brokerGroup = $authenticatedUser->defaultGroupOrFail();
+        $brokerGroup = $application->groupOrFail();
 
         return [
             'entityName' => [
-                'required_without:entityId',
+                Rule::when(
+                    $authenticatedUser->isNodifiUser() && $brokerGroup->can_access_new_crm,
+                    rules: [
+                        'required_without:entityId',
+                    ],
+                    defaultRules: [
+                        'nullable',
+                    ]
+                ),
                 'string',
                 'max:255',
             ],

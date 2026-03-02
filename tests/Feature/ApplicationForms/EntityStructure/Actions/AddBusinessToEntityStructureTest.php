@@ -195,6 +195,7 @@ it('creates a business and linked organisation on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $part = $this->addBusinessToEntityStructure->__invoke(
@@ -235,6 +236,7 @@ it('associates an existing organisation when applicableEntityType is Organisatio
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $organisation = Organisation::factory()
@@ -269,6 +271,7 @@ it('does not create an organisation when business already has one associated on 
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $organisation = Organisation::factory()
@@ -310,6 +313,7 @@ it('does not create an organisation when applicableEntityType is Business on CRM
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $this->application->businesses()->save(
@@ -342,6 +346,7 @@ it('throws for duplicate ABN on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     Organisation::factory()
@@ -375,6 +380,7 @@ it('throws for duplicate ACN on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     Organisation::factory()
@@ -408,6 +414,7 @@ it('allows name-only duplicate organisations on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     Organisation::factory()
@@ -447,6 +454,7 @@ it('throws for duplicate ABN and ACN on CRM groups', function () {
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     Organisation::factory()
@@ -483,6 +491,7 @@ it('does not create an organisation for customer portal users on CRM groups', fu
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     $part = $this->addBusinessToEntityStructure->__invoke(
@@ -516,6 +525,7 @@ it('does not check for duplicates for customer portal users on CRM groups', func
 
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
     ]);
 
     Organisation::factory()

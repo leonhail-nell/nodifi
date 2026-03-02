@@ -40,9 +40,7 @@ final readonly class AddPersonToEntityStructure
         ?string $purpose = null,
         ?Part $parent = null,
     ): Part {
-        $brokerGroup = $authenticatedUser->isNodifiUser()
-            ? $authenticatedUser->defaultGroupOrFail()
-            : null;
+        $brokerGroup = $application->groupOrFail();
 
         $person = $this->savePersonForApplication->__invoke(
             application: $application,
@@ -60,7 +58,7 @@ final readonly class AddPersonToEntityStructure
                 : null,
         );
 
-        if (is_null($person->individual_id) && $brokerGroup?->can_access_new_crm && $applicableEntityType !== ApplicableEntityType::Person) {
+        if (is_null($person->individual_id) && $authenticatedUser->isNodifiUser() && $brokerGroup->can_access_new_crm && $applicableEntityType !== ApplicableEntityType::Person) {
             if ($applicableEntityType === ApplicableEntityType::Individual && filled($entityId)) {
                 $this->saveOrUpdatePersonFromIndividual->__invoke(
                     individual: Individual::findOrFail($entityId),
@@ -78,8 +76,17 @@ final readonly class AddPersonToEntityStructure
         }
 
         $part = is_null($parent?->child)
-            ? AddApplicationPart::make($application)->add($person)->toLoan()->as($partKind)->save()
-            : AddApplicationPart::make($application)->add($person)->to($parent->child)->as($partKind)->save();
+            ? AddApplicationPart::make($application)
+                ->add($person)
+                ->toLoan()
+                ->as($partKind)
+                ->withPriority($partKind === Kinds\Part::applicant() ? 1 : null)
+                ->save()
+            : AddApplicationPart::make($application)
+                ->add($person)
+                ->to($parent->child)
+                ->as($partKind)
+                ->save();
 
         if (filled($purpose)) {
             $part->update([
