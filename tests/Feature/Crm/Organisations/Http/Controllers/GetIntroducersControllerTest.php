@@ -204,6 +204,12 @@ it('returns the introducer contacts when they exist', function () {
             'introducer_category' => IntroducerCategory::Accountant,
         ]);
 
+    $individual = \App\Models\Crm\Individual::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create();
+
+    $introducerUser->individuals()->attach($individual);
+
     actingAs($user)
         ->getJson(route('api.v2.organisations.introducers', [
             'organisation' => $organisation->id,
@@ -212,6 +218,7 @@ it('returns the introducer contacts when they exist', function () {
         ->tap(fn ($response) => expect($response->json())
             ->introducerContacts->toHaveCount(1)
             ->introducerContacts->{0}->id->toBe($introducerUser->id)
+            ->introducerContacts->{0}->individualId->toBe($individual->id)
             ->introducerContacts->{0}->email->toBe('introducer@example.com')
             ->introducerContacts->{0}->phone->toBe('0400000000')
             ->introducerContacts->{0}->roles->toContain('Introducer')

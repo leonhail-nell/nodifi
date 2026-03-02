@@ -76,7 +76,7 @@ export const IntroducerContactsTable = ({
         cell: (context) => {
           return (
             <Typography variant="small" noWrap>
-              {context.getValue() ? format(context.getValue(), DateFormat.DAY_MONTH_YEAR_TIME) : '-'}
+              {context.getValue() ? format(new Date(context.getValue()), DateFormat.DAY_MONTH_YEAR_TIME) : '-'}
             </Typography>
           );
         },
@@ -99,7 +99,7 @@ export const IntroducerContactsTable = ({
         isLoading={isLoading}
         data={contacts}
         columns={columns}
-        rowConfig={{ onClickRow: (row) => onViewContact?.(row.id) }}
+        rowConfig={{ onClickRow: (row) => onViewContact?.(row.individualId) }}
       />
       <AddIntroducerDrawer />
     </Stack>

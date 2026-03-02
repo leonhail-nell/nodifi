@@ -2,6 +2,7 @@ import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
 import LoginIcon from '@mui/icons-material/Login';
 import { Alert, Box, Stack, Typography } from '@mui/material';
+import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
 import { CrmEnumsIntroducerCategory } from '@nodifi/types';
 import { useMemo } from 'react';
 import { AssetFinanceExchangeLogo } from '../../constants';
@@ -17,8 +18,10 @@ import { IntroducerContactsTable } from './IntroducerContactsTable.component';
 
 export const OrganisationIntroducerContent = ({
   introducerData,
+  isSoleTrader = false,
 }: {
   introducerData: App.Crm.Organisations.Data.Responses.OrganisationIntroducerData;
+  isSoleTrader?: boolean;
 }) => {
   const insightsData: NewCrmInsightItem[] = useMemo(
     () =>
@@ -112,12 +115,20 @@ export const OrganisationIntroducerContent = ({
           <KeyValue keyText={'Secondary Accounts Email'} valueText={introducerData.introducerSecondaryEmail || '-'} />
         </LayoutGrid>
       </Stack>
-      <IntroducerContactsTable
-        contacts={introducerData.introducerContacts}
-        showAddIntroducerContact={!introducerData.isAfx && introducerData.isActive}
-      />
-      <ApplicationsTable applications={introducerData.applications} />
-      <LoansTable loans={introducerData.loans} showStartDate={false} showMaturityDate={false} />
+
+      {!isSoleTrader && (
+        <IntroducerContactsTable
+          contacts={introducerData.introducerContacts}
+          showAddIntroducerContact={!introducerData.isAfx && introducerData.isActive}
+          onViewContact={(id) => {
+            window.open(paths.individuals.individual.home.href(id), '_blank');
+          }}
+        />
+      )}
+      {!!introducerData.applications.length && <ApplicationsTable applications={introducerData.applications} />}
+      {!!introducerData.loans.length && (
+        <LoansTable loans={introducerData.loans} showStartDate={false} showMaturityDate={false} />
+      )}
     </Stack>
   );
 };

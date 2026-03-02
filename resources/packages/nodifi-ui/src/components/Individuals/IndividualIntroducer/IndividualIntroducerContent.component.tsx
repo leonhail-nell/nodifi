@@ -121,8 +121,8 @@ export const IndividualIntroducerContent = ({
           />
         </Stack>
       </Stack>
-      <ApplicationsTable applications={introducer.applications} />
-      <LoansTable loans={introducer.loans} />
+      {!!introducer.applications.length && <ApplicationsTable applications={introducer.applications} />}
+      {!!introducer.loans.length && <LoansTable loans={introducer.loans} />}
     </Stack>
   );
 };

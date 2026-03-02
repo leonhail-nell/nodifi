@@ -56,7 +56,7 @@ const Introducer = () => {
         </PageHeader>
         <PageContent spacing={2}>
           {data?.soleTraderIntroducerGroup && (
-            <OrganisationIntroducerContent introducerData={data?.soleTraderIntroducerGroup} />
+            <OrganisationIntroducerContent introducerData={data?.soleTraderIntroducerGroup} isSoleTrader />
           )}
           {!data?.soleTraderIntroducerGroup && selectedIntroducer && (
             <IndividualIntroducerContent introducer={selectedIntroducer} />

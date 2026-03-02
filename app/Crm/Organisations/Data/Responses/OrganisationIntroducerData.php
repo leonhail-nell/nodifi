@@ -48,6 +48,8 @@ class OrganisationIntroducerData extends Data
             ->whereHas('referredBy', fn ($query) => $query->where('default_group_id', $introducerGroup->id))
             ->get() : collect();
 
+        $brokerGroup = $organisation->owningBrokerGroup;
+
         return new self(
             isActive: $introducerGroup?->active ?: false,
             isAfx: $introducerGroup?->usesAfx() ?: false,
@@ -73,9 +75,9 @@ class OrganisationIntroducerData extends Data
             introducerBankAccountBsb: $organisation->introducer_bank_account_bsb ?: '',
             introducerContacts: $introducerGroup
                 ?->users
-                ->sortByDesc->name
+                ->map(fn ($user) => OrganisationIntroducerContactRowData::fromUser($user, $brokerGroup))
+                ->sortBy->name
                 ->values()
-                ->map(OrganisationIntroducerContactRowData::fromUser(...))
                 ->all() ?: [],
             applications: $applications
                 ->filter(fn (Application $application) => ! ($application->status?->isClosedWon() ?: false))
@@ -99,6 +101,8 @@ class OrganisationIntroducerData extends Data
         $applications = filled($introducerGroup) ? Application::query()
             ->whereHas('referredBy', fn ($query) => $query->where('default_group_id', $introducerGroup->id))
             ->get() : collect();
+
+        $brokerGroup = $individual->owningBrokerGroup;
 
         return new self(
             isActive: $introducerGroup?->active ?: false,
@@ -125,9 +129,9 @@ class OrganisationIntroducerData extends Data
             introducerBankAccountBsb: $individual->introducer_bank_account_bsb ?: '',
             introducerContacts: $introducerGroup
                 ?->users
-                ->sortByDesc->name
+                ->map(fn ($user) => OrganisationIntroducerContactRowData::fromUser($user, $brokerGroup))
+                ->sortBy->name
                 ->values()
-                ->map(OrganisationIntroducerContactRowData::fromUser(...))
                 ->all() ?: [],
             applications: $applications
                 ->filter(fn (Application $application) => ! ($application->status?->isClosedWon() ?: false))

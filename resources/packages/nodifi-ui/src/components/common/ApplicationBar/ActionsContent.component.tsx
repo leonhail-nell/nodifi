@@ -445,7 +445,7 @@ export const ActionsContent = () => {
           label={'Link to Introducer'}
           icon={LinkOutlined}
           onClick={handleLinkToIntroducer}
-          show={contextNeedsAction('link-to-introducer')}
+          show={contextNeedsAction('link-to-introducer') && !individualData?.isSoleTrader}
         />
 
         <ActionButton

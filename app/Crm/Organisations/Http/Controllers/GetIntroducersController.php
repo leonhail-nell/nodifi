@@ -11,6 +11,8 @@ class GetIntroducersController
 {
     public function __invoke(Organisation $organisation)
     {
-        return OrganisationIntroducerData::fromOrganisation($organisation);
+        return OrganisationIntroducerData::fromOrganisation(
+            $organisation
+        );
     }
 }
