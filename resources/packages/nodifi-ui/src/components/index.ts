@@ -1,3 +1,24 @@
+// BusinessDashboard components
+export { ActiveDealsCard } from './BusinessDashboard/ActiveDealsCard.component';
+export type {
+  ActiveDealsData,
+  BrokerOption,
+  ConversionRateData,
+  DealOverviewData,
+  DealStatus,
+  FinancialYearChartData,
+  FinancialYearData,
+  PipelineBrokerRow,
+} from './BusinessDashboard/businessDashboard.types';
+export { ConversionRateCard } from './BusinessDashboard/ConversionRateCard.component';
+export { ConversionRatesSection } from './BusinessDashboard/ConversionRatesSection.component';
+export { DealOverviewSection } from './BusinessDashboard/DealOverviewSection.component';
+export { FinancialYearChart } from './BusinessDashboard/FinancialYearChart.component';
+export { FinancialYearSection } from './BusinessDashboard/FinancialYearSection.component';
+export { PipelineSection } from './BusinessDashboard/PipelineSection.component';
+export { PipelineTable } from './BusinessDashboard/PipelineTable.component';
+export { StatCard } from './BusinessDashboard/StatCard.component';
+
 // AbnLookup components
 export { AbnCurrentBusinessEntityTable } from './AbnLookup/AbnCurrentBusinessEntityTable.component';
 export { AbnCurrentEntityTable } from './AbnLookup/AbnCurrentEntityTable.component';

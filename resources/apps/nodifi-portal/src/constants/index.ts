@@ -1,5 +1,6 @@
 import BuildOutlinedIcon from '@mui/icons-material/BuildOutlined';
 import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
+import DashboardOutlined from '@mui/icons-material/DashboardOutlined';
 import FolderOutlinedIcon from '@mui/icons-material/FolderOutlined';
 import ForwardToInboxOutlinedIcon from '@mui/icons-material/ForwardToInboxOutlined';
 import PersonOutlined from '@mui/icons-material/PersonOutlined';
@@ -52,8 +53,9 @@ export const navigationItems = (user?: App.Data.UserData): NavigationItem[] => {
 
   if (crmDataFromUser(user).isNewCRM) {
     items.splice(
-      1,
       0,
+      0,
+      { route: paths.businessDashboard.path, label: 'Dashboard', icon: DashboardOutlined },
       { route: paths.individuals.path, label: 'Individuals', icon: PersonOutlined },
       { route: paths.organisations.path, label: 'Organisations', icon: BusinessOutlined }
     );

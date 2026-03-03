@@ -27,6 +27,7 @@ export { formatAbnAcn } from './formatAbnAcn';
 export { formatAcn } from './formatAcn';
 export { formatBytes } from './formatBytes';
 export { formatCurrency } from './formatCurrency';
+export { formatCurrencyCompact } from './formatCurrencyCompact';
 export { formatNumber } from './formatNumber';
 export { formatPhoneWithPattern } from './formatPhoneWithPattern';
 export { fromIsoDate } from './fromIsoDate';

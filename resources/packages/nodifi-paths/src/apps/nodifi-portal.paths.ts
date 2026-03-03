@@ -96,6 +96,10 @@ export const nodifiPortalPaths = createPaths({
       href: (hashId: string) => `/bank-statements/${hashId}` as const,
     },
   },
+  businessDashboard: {
+    path: 'business-dashboard',
+    href: () => '/business-dashboard' as const,
+  },
   interactions: {
     path: 'interactions/console',
     href: () => '/interactions/console' as const,
