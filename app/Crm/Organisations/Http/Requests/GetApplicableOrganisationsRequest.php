@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Http\Requests;
 
+use App\Enums\TrustType;
 use App\Http\Requests\Concerns\Paginatable;
 use App\Nodifi\Enum\Kinds\Business;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class GetApplicableOrganisationsRequest extends FormRequest
 {
@@ -31,6 +33,10 @@ class GetApplicableOrganisationsRequest extends FormRequest
             'acn' => [
                 'nullable',
                 'string',
+            ],
+            'trustType' => [
+                'nullable',
+                Rule::enum(TrustType::class),
             ],
             ...$this->paginationRules(),
         ];

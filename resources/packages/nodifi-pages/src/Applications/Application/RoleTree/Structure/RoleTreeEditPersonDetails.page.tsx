@@ -387,6 +387,7 @@ const RoleTreeEditPersonDetails = () => {
             application={application!}
             personId={person?.id ?? ''}
             defaultSearchValues={defaultSearchValues}
+            canAccessNewCRM={isNewCrm}
           />
           <LinkedContactPreviewDrawer
             id={person?.linkedIndividual?.id}

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\TrustType;
 use App\Models\Application\Group;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds\Business;
@@ -230,6 +231,44 @@ it('filters organisations by acn', function () {
         ->tap(fn ($response) => expect($response->json())
             ->data->toHaveCount(1)
             ->data->{0}->id->toBe((string) $matchingOrg->id)
+        );
+});
+
+it('filters organisations by trust type', function () {
+    $user = User::factory()->newcrm()->create();
+    $group = $user->defaultGroup;
+
+    $discretionaryOrg = Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->trust()
+        ->create([
+            'legal_name' => 'Discretionary Trust',
+            'trust_type' => TrustType::DiscretionaryTrust,
+        ]);
+
+    $unitOrg = Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->trust()
+        ->create([
+            'legal_name' => 'Unit Trust',
+            'trust_type' => TrustType::UnitTrust,
+        ]);
+
+    $currentOrg = Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create();
+
+    actingAs($user)
+        ->getJson(
+            uri: route('api.v2.organisations.entity-structure.applicable-organisations', [
+                'organisation' => $currentOrg->id,
+                'trustType' => TrustType::DiscretionaryTrust->value,
+            ]),
+        )
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe((string) $discretionaryOrg->id)
         );
 });
 

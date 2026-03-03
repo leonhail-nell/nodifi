@@ -42,7 +42,13 @@ export const CrmAddEntityDrawerContainer = ({
     isFetchingNextPage: isFetchingNextPageOrganisations,
   } = useGetApplicableOrganisationsInfinite(
     organisation,
-    { abn: filters.abn, acn: filters.acn, entityName: filters.entityName, entityType: filters.entityType },
+    {
+      abn: filters.abn,
+      acn: filters.acn,
+      entityName: filters.entityName,
+      entityType: filters.entityType,
+      trustType: filters.trustType,
+    },
     open && type === CrmEnumsEntityType.Organisation,
     50
   );

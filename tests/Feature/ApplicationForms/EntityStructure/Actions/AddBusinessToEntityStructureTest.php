@@ -7,6 +7,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\Crm\Organisations\Exceptions\UnacknowledgedDuplicateOrganisationException;
 use App\Enums\ApplicableEntityType;
 use App\Enums\Platform;
+use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
@@ -508,6 +509,77 @@ it('does not create an organisation for customer portal users on CRM groups', fu
     expect($part->child)
         ->business_legal_name->toBe('Portal Business')
         ->organisation_id->toBeNull();
+});
+
+it('stores trust type on business when entity type is trust', function () {
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        entityName: 'Family Trust',
+        abn: '12345678901',
+        acn: null,
+        entityType: Kinds\Business::trust(),
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        trustType: TrustType::DiscretionaryTrust,
+    );
+
+    expect($part->child)
+        ->business_legal_name->toBe('Family Trust')
+        ->trust_type->toBe(TrustType::DiscretionaryTrust);
+});
+
+it('does not store trust type on business when entity type is not trust', function () {
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        entityName: 'Company Pty Ltd',
+        abn: '12345678901',
+        acn: '123456789',
+        entityType: Kinds\Business::company(),
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        trustType: TrustType::UnitTrust,
+    );
+
+    expect($part->child)
+        ->business_legal_name->toBe('Company Pty Ltd')
+        ->trust_type->toBeNull();
+});
+
+it('stores trust type on linked organisation for CRM groups', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create();
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
+    ]);
+
+    $part = $this->addBusinessToEntityStructure->__invoke(
+        application: $this->application,
+        authenticatedUser: $this->actor,
+        entityName: 'CRM Trust',
+        abn: '11122233344',
+        acn: null,
+        entityType: Kinds\Business::trust(),
+        partKind: Kinds\Part::specialPurposeVehicle(),
+        trustType: TrustType::UnitTrust,
+        purpose: 'Test',
+    );
+
+    $business = $part->child;
+    $organisation = Organisation::find($business->organisation_id);
+
+    expect($business)
+        ->trust_type->toBe(TrustType::UnitTrust)
+        ->and($organisation)
+        ->trust_type->toBe(TrustType::UnitTrust);
 });
 
 it('does not check for duplicates for customer portal users on CRM groups', function () {

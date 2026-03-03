@@ -467,6 +467,7 @@ export const PeopleContent = () => {
             application={applicationId!}
             personId={personId ?? ''}
             defaultSearchValues={defaultSearchValues}
+            canAccessNewCRM={isNewCrm}
           />
           <LinkedContactPreviewDrawer
             id={person?.linkedIndividual?.id}

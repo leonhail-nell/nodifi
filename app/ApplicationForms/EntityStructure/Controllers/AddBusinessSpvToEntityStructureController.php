@@ -8,6 +8,7 @@ use App\ApplicationForms\EntityStructure\Actions\AddBusinessToEntityStructure;
 use App\ApplicationForms\EntityStructure\Requests\AddBusinessSpvOrGuarantorToEntityStructureRequest;
 use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
 use App\Enums\ApplicableEntityType;
+use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds;
 
@@ -28,6 +29,7 @@ final readonly class AddBusinessSpvToEntityStructureController
             entityType: $request->filled('entityType') ? Kinds\Business::from($request->input('entityType')) : null,
             applicableEntityType: $request->enum('organisationType', ApplicableEntityType::class),
             entityId: $request->input('entityId'),
+            trustType: TrustType::tryFromNull($request->input('trustType')),
             purpose: $request->input('purpose'),
         ));
     }

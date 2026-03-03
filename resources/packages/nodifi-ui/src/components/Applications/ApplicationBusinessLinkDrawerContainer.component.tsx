@@ -18,6 +18,7 @@ type ApplicationBusinessLinkDrawerContainerProps = {
   application: string;
   businessId: string;
   defaultSearchValues?: Partial<GetApplicableEntitySchemaType>;
+  canAccessNewCRM?: boolean;
 };
 
 export const ApplicationBusinessLinkDrawerContainer = ({
@@ -26,6 +27,7 @@ export const ApplicationBusinessLinkDrawerContainer = ({
   application,
   businessId,
   defaultSearchValues,
+  canAccessNewCRM = false,
 }: ApplicationBusinessLinkDrawerContainerProps) => {
   const { addNotification } = useNotifications();
   const [filters, setFilters] = useState<GetApplicableEntitySchemaType>(defaultSearchValues ?? {});
@@ -45,6 +47,7 @@ export const ApplicationBusinessLinkDrawerContainer = ({
       acn: debouncedFilters.acn,
       entityName: debouncedFilters.entityName,
       entityType: debouncedFilters.entityType,
+      trustType: debouncedFilters.trustType,
     },
     open,
     50
@@ -113,6 +116,7 @@ export const ApplicationBusinessLinkDrawerContainer = ({
           legalName: data.entityName ?? '',
           abn: data.abn,
           acn: data.acn,
+          trustType: data.trustType,
           duplicatesChecked: true,
         });
         updateBusiness(
@@ -162,6 +166,7 @@ export const ApplicationBusinessLinkDrawerContainer = ({
       isMutating={updateBusinessIsPending}
       getEntityHref={getEntityHref}
       defaultValues={defaultSearchValues}
+      useNewCRM={canAccessNewCRM}
     />
   );
 };

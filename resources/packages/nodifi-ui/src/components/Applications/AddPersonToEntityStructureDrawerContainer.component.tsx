@@ -212,6 +212,7 @@ export const AddPersonToEntityStructureDrawerContainer = ({
       errorText={errorText}
       displayWatchState
       partKind={partKindId}
+      useNewCRM={canAccessCrm}
     />
   );
 };

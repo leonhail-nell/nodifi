@@ -1,5 +1,5 @@
 import { t } from '@nodifi/i18n';
-import { NodifiEnumKindsBusiness } from '@nodifi/types';
+import { EnumsTrustType, NodifiEnumKindsBusiness } from '@nodifi/types';
 import { isValidAustralianPhoneNumber } from '@nodifi/utils';
 import { z } from 'zod';
 
@@ -23,7 +23,8 @@ export const getApplicableEntitySchema = z.object({
     .min(9, { error: t('maskedNumber.acn', { ns: 'fields' }) })
     .or(z.literal(''))
     .optional(),
-  entityType: z.nativeEnum(NodifiEnumKindsBusiness).optional().nullable(),
+  entityType: z.enum(NodifiEnumKindsBusiness).optional().nullable(),
+  trustType: z.enum(EnumsTrustType).optional().nullable(),
   entityName: z.string().optional().nullable(),
   purpose: z.string().optional().nullable(),
   partKind: z.string().optional().nullable(),

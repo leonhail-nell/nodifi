@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Calculators\Enums\CalculatorType;
 use App\Enums\ApplicableEntityType;
+use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
@@ -356,6 +357,45 @@ it('requires entityName for CRM users when not using an existing entity', functi
     )
         ->assertUnprocessable()
         ->assertValidationFields('entityName');
+});
+
+it('stores trust type when creating a trust applicant', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-business-applicant', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'entityName' => 'Family Trust',
+            'abn' => '12345678901',
+            'entityType' => Kinds\Business::trust()->value,
+            'trustType' => TrustType::UnitTrust->value,
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
+
+    expect($this->application->loan->childParts->first()->child)
+        ->business_legal_name->toBe('Family Trust')
+        ->trust_type->toBe(TrustType::UnitTrust);
+});
+
+it('does not store trust type when creating a non-trust applicant', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-business-applicant', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'entityName' => 'Company Pty Ltd',
+            'entityType' => Kinds\Business::company()->value,
+            'trustType' => TrustType::DiscretionaryTrust->value,
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
+
+    expect($this->application->loan->childParts->first()->child)
+        ->business_legal_name->toBe('Company Pty Ltd')
+        ->trust_type->toBeNull();
 });
 
 it('does not require entityName for non-CRM users', function () {

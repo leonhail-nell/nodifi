@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Actions;
 
 use App\Enums\ApplicableEntityType;
+use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
@@ -34,10 +35,11 @@ final readonly class GetAvailableEntityStructureOrganisations
         ?string $acn = null,
         ?Part $parentPart = null,
         ?string $partKindId = null,
+        ?TrustType $trustType = null,
     ): Collection {
         // By default, only return businesses already on the application.
         // CRM organisations are included only when a search filter is applied.
-        $anyFiltersSet = filled($name) || filled($abn) || filled($acn);
+        $anyFiltersSet = filled($name) || filled($abn) || filled($acn) || filled($entityType) || filled($trustType);
         $normalizedName = filled($name) ? Str::of($name)->trim()->lower()->toString() : null;
         $excludedBusinessIds = $this->getExcludedBusinessIds($application, $parentPart, $partKindId);
 
@@ -53,6 +55,7 @@ final readonly class GetAvailableEntityStructureOrganisations
                 $acn,
                 $parentPart,
                 $partKindId,
+                $trustType,
             ),
             default => Business::query()
                 ->where('application_id', $application->id)
@@ -86,6 +89,10 @@ final readonly class GetAvailableEntityStructureOrganisations
                     filled($entityType?->value),
                     fn ($q) => $q->where('kind_id', $entityType?->value)
                 )
+                ->when(
+                    filled($trustType),
+                    fn ($q) => $q->where('trust_type', $trustType?->value)
+                )
                 ->orderBy('business_legal_name')
                 ->orderBy('registered_business_name')
                 ->take(self::LIMIT)
@@ -108,6 +115,7 @@ final readonly class GetAvailableEntityStructureOrganisations
         ?string $acn,
         ?Part $parentPart,
         ?string $partKindId,
+        ?TrustType $trustType = null,
     ): Collection {
         // Exclude organisations already linked to a business on this application,
         // otherwise they would appear as duplicates in the union query below.
@@ -145,6 +153,7 @@ final readonly class GetAvailableEntityStructureOrganisations
                 'abn',
                 'acn',
                 'kind_id',
+                'trust_type',
                 'id as crm_id',
             ])->toBase();
 
@@ -179,6 +188,7 @@ final readonly class GetAvailableEntityStructureOrganisations
                 'abn_number as abn',
                 'acn_number as acn',
                 'kind_id',
+                'trust_type',
                 'organisation_id as crm_id',
             ])->toBase();
 
@@ -201,6 +211,10 @@ final readonly class GetAvailableEntityStructureOrganisations
             ->when(
                 filled($entityType?->value),
                 fn ($q) => $q->where('kind_id', $entityType?->value)
+            )
+            ->when(
+                filled($trustType),
+                fn ($q) => $q->where('trust_type', $trustType?->value)
             )
             ->orderBy('entity_type')
             ->orderBy('name')

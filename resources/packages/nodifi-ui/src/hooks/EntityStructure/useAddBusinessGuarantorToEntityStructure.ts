@@ -9,6 +9,7 @@ type AddBusinessGuarantorToEntityStructureRequest = {
         abn?: string;
         acn?: string;
         entityType: string;
+        trustType?: string;
         purpose?: string;
       }
     | {

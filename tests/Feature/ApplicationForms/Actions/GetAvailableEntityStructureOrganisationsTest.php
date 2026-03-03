@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\ApplicationForms\Actions\GetAvailableEntityStructureOrganisations;
 use App\Enums\ApplicableEntityType;
 use App\Enums\Crm;
+use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
@@ -1085,4 +1086,171 @@ it('includes crm_id in the organisation results for a newcrm group', function ()
         ->toBe((string) $organisation->id)
         ->and($businessResult->crm_id)
         ->toBeNull();
+});
+
+it('includes CRM organisations when filtering only by entityType', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->commercialCompany()
+        ->create(['business_legal_name' => 'App Company']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->company()
+        ->create(['legal_name' => 'CRM Company']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        isNodifiUser: true,
+        entityType: BusinessKind::company(),
+    );
+
+    expect($result)
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item->entity_type->toBe(ApplicableEntityType::Business->value)->name->toBe('App Company'),
+            fn ($item) => $item->entity_type->toBe(ApplicableEntityType::Organisation->value)->name->toBe('CRM Company'),
+        );
+});
+
+it('includes CRM organisations when filtering only by trustType', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->trust()
+        ->withTrustType(TrustType::UnitTrust)
+        ->create(['business_legal_name' => 'App Unit Trust']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->trust()
+        ->create([
+            'legal_name' => 'CRM Unit Trust',
+            'trust_type' => TrustType::UnitTrust,
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->trust()
+        ->create([
+            'legal_name' => 'CRM Discretionary Trust',
+            'trust_type' => TrustType::DiscretionaryTrust,
+        ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        isNodifiUser: true,
+        trustType: TrustType::UnitTrust,
+    );
+
+    expect($result)
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item->entity_type->toBe(ApplicableEntityType::Business->value)->name->toBe('App Unit Trust'),
+            fn ($item) => $item->entity_type->toBe(ApplicableEntityType::Organisation->value)->name->toBe('CRM Unit Trust'),
+        );
+});
+
+it('filters businesses by trust type', function () {
+    Business::factory()
+        ->for($this->application)
+        ->trust()
+        ->withTrustType(TrustType::DiscretionaryTrust)
+        ->create(['business_legal_name' => 'Discretionary Trust']);
+
+    Business::factory()
+        ->for($this->application)
+        ->trust()
+        ->withTrustType(TrustType::UnitTrust)
+        ->create(['business_legal_name' => 'Unit Trust']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+        entityType: BusinessKind::trust(),
+        trustType: TrustType::DiscretionaryTrust,
+    );
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result->first())
+        ->business_legal_name->toBe('Discretionary Trust');
+});
+
+it('returns all trusts when trust type filter is null', function () {
+    Business::factory()
+        ->for($this->application)
+        ->trust()
+        ->withTrustType(TrustType::DiscretionaryTrust)
+        ->create(['business_legal_name' => 'Discretionary Trust']);
+
+    Business::factory()
+        ->for($this->application)
+        ->trust()
+        ->withTrustType(TrustType::UnitTrust)
+        ->create(['business_legal_name' => 'Unit Trust']);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $this->actor->defaultGroup,
+        entityType: BusinessKind::trust(),
+    );
+
+    expect($result)->toHaveCount(2);
+});
+
+it('filters organisations and businesses by trust type for newcrm groups', function () {
+    $group = $this->actor->defaultGroup;
+    $group->forceFill(['crm' => Crm::NewCRM])->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->trust()
+        ->withTrustType(TrustType::UnitTrust)
+        ->create(['business_legal_name' => 'Test Unit Trust Business']);
+
+    Business::factory()
+        ->for($this->application)
+        ->trust()
+        ->withTrustType(TrustType::DiscretionaryTrust)
+        ->create(['business_legal_name' => 'Test Discretionary Trust Business']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->trust()
+        ->create([
+            'legal_name' => 'Test Unit Trust Organisation',
+            'trust_type' => TrustType::UnitTrust,
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->trust()
+        ->create([
+            'legal_name' => 'Test Discretionary Trust Organisation',
+            'trust_type' => TrustType::DiscretionaryTrust,
+        ]);
+
+    $result = $this->action->__invoke(
+        application: $this->application->refresh(),
+        brokerGroup: $group->refresh(),
+        isNodifiUser: true,
+        name: 'test',
+        entityType: BusinessKind::trust(),
+        trustType: TrustType::UnitTrust,
+    );
+
+    expect($result)
+        ->toHaveCount(2)
+        ->sequence(
+            fn ($item) => $item->name->toBe('Test Unit Trust Business'),
+            fn ($item) => $item->name->toBe('Test Unit Trust Organisation'),
+        );
 });

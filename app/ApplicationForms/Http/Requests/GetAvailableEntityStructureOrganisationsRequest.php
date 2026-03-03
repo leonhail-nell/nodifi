@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Http\Requests;
 
+use App\Enums\TrustType;
 use App\Models\Application\Part;
 use App\Nodifi\Enum\Kinds;
 use App\Rules\AcceptedEnum;
@@ -36,6 +37,10 @@ final class GetAvailableEntityStructureOrganisationsRequest extends FormRequest
                 'nullable',
                 'string',
                 'max:255',
+            ],
+            'trustType' => [
+                'nullable',
+                Rule::enum(TrustType::class),
             ],
             'excludeRootBusinesses' => [
                 'sometimes',

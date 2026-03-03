@@ -108,9 +108,9 @@ const RoleTreeEditBusinessDetails = () => {
 
   const isGuarantor = useMemo(() => node?.kind.id === NodifiEnumKindsPart.Guarantor, [node]);
 
-  const [legalEntityName, businessName, abn, acn, entityType] = useWatch({
+  const [legalEntityName, businessName, abn, acn, entityType, trustType] = useWatch({
     control,
-    name: ['legalEntityName', 'businessName', 'abn', 'acn', 'entityType'],
+    name: ['legalEntityName', 'businessName', 'abn', 'acn', 'entityType', 'trustType'],
   });
 
   const handleSave = useCallback(() => {
@@ -191,8 +191,9 @@ const RoleTreeEditBusinessDetails = () => {
       abn: abn ?? '',
       acn: acn ?? '',
       entityType: entityType ?? undefined,
+      trustType: trustType ?? undefined,
     }),
-    [legalEntityName, abn, acn, entityType]
+    [legalEntityName, abn, acn, entityType, trustType]
   );
 
   return (
@@ -259,6 +260,7 @@ const RoleTreeEditBusinessDetails = () => {
             application={application!}
             businessId={business?.id ?? ''}
             defaultSearchValues={defaultSearchValues}
+            canAccessNewCRM={isNewCrm}
           />
           <LinkedContactPreviewDrawer
             id={business?.linkedOrganisation?.id}

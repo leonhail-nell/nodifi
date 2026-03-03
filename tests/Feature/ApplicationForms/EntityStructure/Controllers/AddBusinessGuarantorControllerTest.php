@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\ApplicationForms\EntityStructure\Controllers;
 
 use App\Enums\ApplicableEntityType;
+use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
@@ -282,6 +283,47 @@ it('requires entityName for CRM users when not using an existing entity', functi
     )
         ->assertUnprocessable()
         ->assertValidationFields('entityName');
+});
+
+it('stores trust type when creating a trust guarantor', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-business-guarantor', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'entityName' => 'Guarantor Trust',
+            'abn' => '12345678901',
+            'entityType' => Kinds\Business::trust()->value,
+            'trustType' => TrustType::UnitTrust->value,
+            'purpose' => 'Guarantor',
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
+
+    expect($this->application->loan->childParts->first()->child)
+        ->business_legal_name->toBe('Guarantor Trust')
+        ->trust_type->toBe(TrustType::UnitTrust);
+});
+
+it('does not store trust type when creating a non-trust guarantor', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-business-guarantor', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'entityName' => 'Guarantor Corp',
+            'entityType' => Kinds\Business::company()->value,
+            'trustType' => TrustType::DiscretionaryTrust->value,
+            'purpose' => 'Guarantor',
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
+
+    expect($this->application->loan->childParts->first()->child)
+        ->business_legal_name->toBe('Guarantor Corp')
+        ->trust_type->toBeNull();
 });
 
 it('does not require entityName for non-CRM users', function () {

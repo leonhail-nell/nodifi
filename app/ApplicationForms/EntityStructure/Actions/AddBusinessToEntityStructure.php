@@ -12,6 +12,7 @@ use App\Crm\Actions\SaveOrganisationFromBusiness;
 use App\Crm\Organisations\Actions\CheckForDuplicates;
 use App\Crm\Organisations\Exceptions\UnacknowledgedDuplicateOrganisationException;
 use App\Enums\ApplicableEntityType;
+use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Part;
@@ -40,6 +41,7 @@ final readonly class AddBusinessToEntityStructure
         ?Kinds\Business $entityType = null,
         ?ApplicableEntityType $applicableEntityType = null,
         ?string $entityId = null,
+        ?TrustType $trustType = null,
         ?string $purpose = null,
         ?Part $parent = null,
     ): Part {
@@ -65,6 +67,7 @@ final readonly class AddBusinessToEntityStructure
                     'business_legal_name' => $entityName,
                     'abn_number' => $abn,
                     'acn_number' => $acn,
+                    'trust_type' => $entityType?->isTrust() ? $trustType : null,
                 ])
                 : UpdateBusinessData::defaultOptional(),
             business: $applicableEntityType === ApplicableEntityType::Business && filled($entityId)

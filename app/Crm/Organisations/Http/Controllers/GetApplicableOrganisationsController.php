@@ -36,6 +36,10 @@ class GetApplicableOrganisationsController
                 $request->input('acn'),
                 fn ($query) => $query->whereRaw('LOWER(acn) LIKE ?', [$request->input('acn').'%'])
             )
+            ->when(
+                $request->input('trustType'),
+                fn ($query) => $query->where('trust_type', $request->input('trustType'))
+            )
             ->orderByRaw('COALESCE(legal_name, business_name) ASC')
             ->paginate(
                 perPage: $request->rowsPerPage(),

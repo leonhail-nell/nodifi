@@ -19,11 +19,12 @@ import {
 import { t } from '@nodifi/i18n';
 import {
   CrmEnumsEntityType,
+  EnumsTrustType,
   NodifiEnumKindsBusiness,
   NodifiEnumKindsPart,
   TypeOfCrmEnumsEntityType,
 } from '@nodifi/types';
-import { formatAbn, formatPhoneWithPattern } from '@nodifi/utils';
+import { formatAbn, formatAcn, formatPhoneWithPattern } from '@nodifi/utils';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useOnInView } from 'react-intersection-observer';
@@ -134,11 +135,11 @@ export const AddEntityDrawer = ({
   }, [open, reset, defaultValues, showConsumerRoles]);
 
   useEffect(() => {
-    if (contacts.length === 0 && !isLoading && isFetchingNextPage) {
+    if (!!onCreateNew && contacts.length === 0 && !isLoading && !isFetchingNextPage) {
       setSelectedEntity('');
       setIsCreatingNew(true);
     }
-  }, [contacts, isLoading, isFetchingNextPage]);
+  }, [onCreateNew, contacts, isLoading, isFetchingNextPage]);
 
   const {
     firstName,
@@ -149,6 +150,7 @@ export const AddEntityDrawer = ({
     acn,
     entityName,
     entityType,
+    trustType,
     purpose,
     partKind: formPartKind,
   } = watch();
@@ -163,10 +165,24 @@ export const AddEntityDrawer = ({
       acn,
       entityName,
       entityType,
+      trustType,
       purpose,
       partKind: formPartKind,
     });
-  }, [firstName, lastName, phone, email, abn, acn, entityName, entityType, purpose, formPartKind, onSearchChange]);
+  }, [
+    firstName,
+    lastName,
+    phone,
+    email,
+    abn,
+    acn,
+    entityName,
+    entityType,
+    trustType,
+    purpose,
+    formPartKind,
+    onSearchChange,
+  ]);
 
   const fetchNextPageCallback = useCallback(() => {
     if (hasNextPage && !isFetchingNextPage && fetchNextPage) {
@@ -208,6 +224,8 @@ export const AddEntityDrawer = ({
     [entityTypeOptions, defaultValues?.entityType]
   );
 
+  const trustTypeOptions = useMemo(() => Object.values(EnumsTrustType), []);
+
   const handleAddContactClick = useCallback(() => {
     setIsCreatingNew(true);
     setSelectedEntity('');
@@ -231,12 +249,14 @@ export const AddEntityDrawer = ({
     if (type === CrmEnumsEntityType.Organisation) {
       if (useNewCRM && !entityName) return t('common.required', { ns: 'fields', field: 'Entity Name' });
       if (!entityType) return t('common.required', { ns: 'fields', field: 'Entity Type' });
+      if (entityType === NodifiEnumKindsBusiness.Trust && !trustType)
+        return t('common.required', { ns: 'fields', field: 'Trust Type' });
     }
 
     const firstError = Object.values(errors).find((error) => error?.message);
 
     return firstError?.message ?? null;
-  }, [isCreatingNew, type, useNewCRM, errors, firstName, lastName, entityName, entityType]);
+  }, [isCreatingNew, type, useNewCRM, errors, firstName, lastName, entityName, entityType, trustType]);
 
   const isButtonDisabled = useMemo(
     () =>
@@ -428,12 +448,45 @@ export const AddEntityDrawer = ({
                 disableHelperText={!isCreatingNew}
                 renderField={() => <AbnField name={'abn'} control={control} showSearchButton={false} />}
               />
-              <FieldWrapper
-                fieldId={'acn'}
-                label={'ACN'}
-                disableHelperText={!isCreatingNew}
-                renderField={() => <MaskedField id={'acn'} control={control} name={'acn'} format={'### ### ###'} />}
-              />
+
+              {entityType === NodifiEnumKindsBusiness.Company && (
+                <FieldWrapper
+                  fieldId={'acn'}
+                  label={'ACN'}
+                  disableHelperText={!isCreatingNew}
+                  renderField={() => <MaskedField id={'acn'} control={control} name={'acn'} format={'### ### ###'} />}
+                />
+              )}
+
+              {entityType === NodifiEnumKindsBusiness.Trust && (
+                <FieldWrapper
+                  fieldId={'trustType'}
+                  label={'Trust Type'}
+                  labelAdornment={
+                    isCreatingNew ? (
+                      <Typography variant="small" fontStyle={'italic'}>
+                        Required
+                      </Typography>
+                    ) : undefined
+                  }
+                  disableHelperText
+                  renderField={(error, id) => (
+                    <Controller
+                      control={control}
+                      name={'trustType'}
+                      render={({ field: { ref, onChange, value, ...field } }) => (
+                        <Autocomplete
+                          id={id}
+                          onChange={(_, value) => onChange(value ?? null)}
+                          value={trustTypeOptions?.find((i) => i === value) ?? null}
+                          options={trustTypeOptions}
+                          renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                        />
+                      )}
+                    />
+                  )}
+                />
+              )}
             </LayoutGrid>
           )}
         </Stack>
@@ -495,6 +548,22 @@ export const AddEntityDrawer = ({
                             keyText={'ABN'}
                             valueText={formatAbn((displayWatchState ? abn : defaultValues?.abn) ?? '')}
                           />
+
+                          {(displayWatchState ? entityType : defaultValues?.entityType) ===
+                            NodifiEnumKindsBusiness.Trust && (
+                            <KeyValue
+                              keyText={'Trust Type'}
+                              valueText={(displayWatchState ? trustType : defaultValues?.trustType) || ''}
+                            />
+                          )}
+
+                          {(displayWatchState ? entityType : defaultValues?.entityType) ===
+                            NodifiEnumKindsBusiness.Company && (
+                            <KeyValue
+                              keyText={'ACN'}
+                              valueText={formatAcn((displayWatchState ? acn : defaultValues?.acn) || '')}
+                            />
+                          )}
                         </LayoutGrid>
                       )}
                       {(errorText || showFormErrors) && (

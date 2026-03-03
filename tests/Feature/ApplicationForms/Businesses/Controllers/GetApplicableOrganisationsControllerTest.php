@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
@@ -264,6 +265,48 @@ it('filters organisations by acn', function () {
         ->tap(fn ($response) => expect($response->json())
             ->data->toHaveCount(1)
             ->data->{0}->id->toBe((string) $matchingOrg->id)
+        );
+});
+
+it('filters organisations by trust type', function () {
+    $user = User::factory()->newcrm()->create();
+
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $user->id,
+    ]);
+    $group = $application->group;
+
+    $business = Business::factory()->primaryCompanyBusiness()->create();
+    $application->businesses()->save($business);
+
+    $discretionaryOrg = Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->trust()
+        ->create([
+            'legal_name' => 'Discretionary Trust',
+            'trust_type' => TrustType::DiscretionaryTrust,
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->trust()
+        ->create([
+            'legal_name' => 'Unit Trust',
+            'trust_type' => TrustType::UnitTrust,
+        ]);
+
+    actingAs($user)
+        ->getJson(
+            uri: route('api.v2.applications.forms.businesses.applicable-organisations', [
+                'application' => $application->guid,
+                'business' => $business->id,
+                'trustType' => TrustType::DiscretionaryTrust->value,
+            ]),
+        )
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe((string) $discretionaryOrg->id)
         );
 });
 

@@ -10,7 +10,7 @@ import { CrmSummaryPageUnlinkedApplicantExpansion } from '@nodifi/utils/src/stor
 import { marked } from 'marked';
 import { useCallback, useMemo, useState } from 'react';
 import { Modal } from '../../../constants';
-import { useBusiness, useLocalStorage, useModal, usePerson, useThrottle } from '../../../hooks';
+import { useBusiness, useCurrentUser, useLocalStorage, useModal, usePerson, useThrottle } from '../../../hooks';
 import { useDecrementContactAttempts } from '../../../hooks/useDecrementContactAttempts';
 import { useIncrementContactAttempts } from '../../../hooks/useIncrementContactAttempts';
 import { IconTile } from '../../common/IconTile.component';
@@ -36,6 +36,7 @@ interface EnquirySummaryContentProps {
 }
 
 export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryContentProps) => {
+  const { isNewCrm } = useCurrentUser();
   const [expanded, setExpanded] = useLocalStorage<boolean>(CrmSummaryPageUnlinkedApplicantExpansion(application), true);
 
   const increment = useIncrementContactAttempts();
@@ -75,7 +76,9 @@ export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryCo
     return {
       entityName: businessData.legalEntityName ?? undefined,
       abn: businessData.abn ?? undefined,
+      acn: businessData.acn ?? undefined,
       entityType: businessData.entityType ?? undefined,
+      trustType: businessData.trustType ?? undefined,
     };
   }, [businessData]);
 
@@ -272,6 +275,7 @@ export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryCo
           application={application}
           businessId={selectedApplicant?.isBusiness ? selectedApplicant.id : ''}
           defaultSearchValues={defaultBusinessSearchValues}
+          canAccessNewCRM={isNewCrm}
         />
       )}
       {isIndividualDrawerOpen && defaultIndividualSearchValues && (
@@ -281,6 +285,7 @@ export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryCo
           application={application}
           personId={!selectedApplicant?.isBusiness ? (selectedApplicant?.id ?? '') : ''}
           defaultSearchValues={defaultIndividualSearchValues}
+          canAccessNewCRM={isNewCrm}
         />
       )}
     </Stack>

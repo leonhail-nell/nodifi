@@ -10,6 +10,7 @@ type AddBusinessToEntityStructureRequest = {
         abn?: string;
         acn?: string;
         entityType: string;
+        trustType?: string;
         partKindId: string;
       }
     | {

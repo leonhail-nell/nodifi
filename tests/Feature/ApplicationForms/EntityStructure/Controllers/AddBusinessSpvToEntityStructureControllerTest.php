@@ -7,6 +7,7 @@ namespace Tests\Feature\ApplicationForms\EntityStructure\Controllers;
 use App\Calculators\Enums\CalculatorType;
 use App\Enums\ApplicableEntityType;
 use App\Enums\Platform;
+use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
@@ -439,6 +440,47 @@ it('does not create an organisation for customer portal users', function () {
         ->organisation_id->toBeNull();
 });
 
+it('stores trust type when creating a trust SPV', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-business-spv', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'entityName' => 'Family Trust',
+            'abn' => '12345678901',
+            'entityType' => Kinds\Business::trust()->value,
+            'trustType' => TrustType::DiscretionaryTrust->value,
+            'purpose' => 'SPV Trust',
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
+
+    expect($this->application->loan->childParts->first()->child)
+        ->business_legal_name->toBe('Family Trust')
+        ->trust_type->toBe(TrustType::DiscretionaryTrust);
+});
+
+it('does not store trust type when creating a non-trust SPV', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-business-spv', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'entityName' => 'Company Pty Ltd',
+            'entityType' => Kinds\Business::company()->value,
+            'trustType' => TrustType::UnitTrust->value,
+            'purpose' => 'SPV Company',
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
+
+    expect($this->application->loan->childParts->first()->child)
+        ->business_legal_name->toBe('Company Pty Ltd')
+        ->trust_type->toBeNull();
+});
+
 it('does not require entityName for non-CRM users', function () {
     postJson(
         uri: route('api.v2.applications.forms.entity-structure.add-business-spv', [
@@ -490,6 +532,37 @@ it('allows customer portal users to add a business SPV without entityName', func
     expect($this->application->loan->childParts)->toHaveCount(1)
         ->and($this->application->loan->childParts->first())
         ->kind_type->toBe(Kinds\Part::specialPurposeVehicle());
+});
+
+it('requires trustType when entityType is trust', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-business-spv', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'entityName' => 'Family Trust',
+            'entityType' => Kinds\Business::trust()->value,
+            'purpose' => 'Test',
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertUnprocessable()
+        ->assertValidationFields('trustType');
+});
+
+it('does not require trustType when entityType is company', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-business-spv', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'entityName' => 'Company Pty Ltd',
+            'entityType' => Kinds\Business::company()->value,
+            'purpose' => 'Test',
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
 });
 
 it('requires entityName for CRM users when not using an existing entity', function () {

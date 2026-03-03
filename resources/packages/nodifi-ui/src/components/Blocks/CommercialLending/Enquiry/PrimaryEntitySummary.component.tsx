@@ -39,18 +39,19 @@ export const PrimaryEntitySummary = ({ application, openModal, activeBorrower }:
   );
 
   const editLink = useMemo(() => {
+    if (!activeBorrower?.applicantPartId) return;
+
     if (isIndividual) {
       return paths.applications.application.commercial.discovery.roleTree.structure.node.details.person.href(
         application,
-        activeBorrower?.applicantPartId,
-        activeBorrower?.applicantPartId
+        activeBorrower.applicantPartId,
+        activeBorrower.applicantPartId
       );
     }
-
     return paths.applications.application.commercial.discovery.roleTree.structure.node.details.business.href(
       application,
-      activeBorrower?.applicantPartId,
-      activeBorrower?.applicantPartId
+      activeBorrower.applicantPartId,
+      activeBorrower.applicantPartId
     );
   }, [isIndividual, application, activeBorrower?.applicantPartId]);
 

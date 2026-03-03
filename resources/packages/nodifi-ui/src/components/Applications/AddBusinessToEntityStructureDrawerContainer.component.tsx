@@ -165,6 +165,7 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
     const data = {
       entityName: filters.entityName ?? '',
       entityType: filters.entityType ?? '',
+      trustType: filters.trustType ?? undefined,
       abn: filters.abn ?? '',
       acn: filters.acn ?? '',
       partKindId: parentPartId ? partKindId : '',
@@ -202,6 +203,7 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
     filters.acn,
     filters.entityName,
     filters.entityType,
+    filters.trustType,
     filters.purpose,
     parentPartId,
     partKindId,

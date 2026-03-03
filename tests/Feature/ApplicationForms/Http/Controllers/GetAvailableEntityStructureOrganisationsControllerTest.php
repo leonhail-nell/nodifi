@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\ApplicableEntityType;
 use App\Enums\Crm;
+use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Crm\Organisation;
@@ -304,6 +305,86 @@ it('excludes businesses already attached with the same partKindId', function () 
         ->tap(fn ($response) => expect($response->json())
             ->toHaveCount(1)
             ->{0}->title->toBe('Available Business')
+        );
+});
+
+it('filters by trustType', function () {
+    actingAs($this->actor);
+
+    Business::factory()
+        ->for($this->application)
+        ->trust()
+        ->withTrustType(TrustType::DiscretionaryTrust)
+        ->create(['business_legal_name' => 'Discretionary Trust']);
+
+    Business::factory()
+        ->for($this->application)
+        ->trust()
+        ->withTrustType(TrustType::UnitTrust)
+        ->create(['business_legal_name' => 'Unit Trust']);
+
+    getJson(
+        route('api.v2.applications.available-organisations', [
+            'application' => $this->application->guid,
+            'entityType' => (string) BusinessKind::trust(),
+            'trustType' => TrustType::DiscretionaryTrust->value,
+        ]),
+    )
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->toHaveCount(1)
+            ->{0}->title->toBe('Discretionary Trust')
+        );
+});
+
+it('filters by trustType across businesses and organisations for newcrm groups', function () {
+    actingAs($this->actor);
+
+    $this->actor->defaultGroupOrFail()
+        ->forceFill(['crm' => Crm::NewCRM])
+        ->save();
+
+    Business::factory()
+        ->for($this->application)
+        ->trust()
+        ->withTrustType(TrustType::UnitTrust)
+        ->create(['business_legal_name' => 'Test Unit Trust Business']);
+
+    Business::factory()
+        ->for($this->application)
+        ->trust()
+        ->withTrustType(TrustType::DiscretionaryTrust)
+        ->create(['business_legal_name' => 'Test Discretionary Trust Business']);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($this->actor->refresh()->defaultGroupOrFail())
+        ->trust()
+        ->create([
+            'legal_name' => 'Test Unit Trust Organisation',
+            'trust_type' => TrustType::UnitTrust,
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($this->actor->defaultGroupOrFail())
+        ->trust()
+        ->create([
+            'legal_name' => 'Test Discretionary Trust Organisation',
+            'trust_type' => TrustType::DiscretionaryTrust,
+        ]);
+
+    getJson(
+        route('api.v2.applications.available-organisations', [
+            'application' => $this->application->guid,
+            'entityName' => 'Test',
+            'entityType' => (string) BusinessKind::trust(),
+            'trustType' => TrustType::UnitTrust->value,
+        ]),
+    )
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->toHaveCount(2)
+            ->{0}->title->toBe('Test Unit Trust Business')
+            ->{1}->title->toBe('Test Unit Trust Organisation')
         );
 });
 

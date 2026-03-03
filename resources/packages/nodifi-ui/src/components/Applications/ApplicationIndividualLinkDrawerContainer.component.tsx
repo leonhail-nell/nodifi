@@ -18,6 +18,7 @@ type ApplicationIndividualLinkDrawerContainerProps = {
   application: string;
   personId: string;
   defaultSearchValues?: Partial<GetApplicableEntitySchemaType>;
+  canAccessNewCRM?: boolean;
 };
 
 export const ApplicationIndividualLinkDrawerContainer = ({
@@ -26,6 +27,7 @@ export const ApplicationIndividualLinkDrawerContainer = ({
   application,
   personId,
   defaultSearchValues,
+  canAccessNewCRM = false,
 }: ApplicationIndividualLinkDrawerContainerProps) => {
   const { addNotification } = useNotifications();
   const [filters, setFilters] = useState<GetApplicableEntitySchemaType>(defaultSearchValues ?? {});
@@ -175,6 +177,7 @@ export const ApplicationIndividualLinkDrawerContainer = ({
       isMutating={updatePersonIsPending}
       getEntityHref={getEntityHref}
       defaultValues={defaultSearchValues}
+      useNewCRM={canAccessNewCRM}
     />
   );
 };

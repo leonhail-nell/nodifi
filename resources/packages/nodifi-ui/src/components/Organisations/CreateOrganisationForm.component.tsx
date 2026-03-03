@@ -75,6 +75,11 @@ export const CreateOrganisationForm = ({
           label={'Entity Type'}
           error={!!errors.entityType}
           errorMessage={errors.entityType?.message}
+          labelAdornment={
+            <Typography variant="small" fontStyle={'italic'}>
+              Required
+            </Typography>
+          }
           renderField={(error) => (
             <Controller
               control={control}
@@ -103,6 +108,11 @@ export const CreateOrganisationForm = ({
             label={'Trust Type'}
             error={!!errors.trustType}
             errorMessage={errors.trustType?.message}
+            labelAdornment={
+              <Typography variant="small" fontStyle={'italic'}>
+                Required
+              </Typography>
+            }
             renderField={(error) => (
               <Controller
                 control={control}
