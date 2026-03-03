@@ -11,7 +11,7 @@ final class GetVehicleByRegoController
 {
     public function __invoke(AutograbRegoSearchRequest $request, string $rego, Autograb $autograb)
     {
-        return $autograb->vehicles()->getByRego(
+        return $autograb->forUser($request->authenticatedUser()->id)->vehicles()->getByRego(
             rego: $rego,
             state: $request->validated('state'),
         );

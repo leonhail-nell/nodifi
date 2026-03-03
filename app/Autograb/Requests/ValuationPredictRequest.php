@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Autograb\Requests;
 
+use App\Autograb\Contracts\LogsAutograbRequest;
+use App\Autograb\Enums\AutograbRequestType;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
-final class ValuationPredictRequest extends Request implements HasBody
+final class ValuationPredictRequest extends Request implements HasBody, LogsAutograbRequest
 {
     use HasJsonBody;
 
@@ -31,6 +33,17 @@ final class ValuationPredictRequest extends Request implements HasBody
     public function resolveEndpoint(): string
     {
         return '/v2/valuations/predict';
+    }
+
+    public function requestType(): AutograbRequestType
+    {
+        return AutograbRequestType::Valuation;
+    }
+
+    /** @return array<string, mixed> */
+    public function loggableData(): array
+    {
+        return $this->defaultBody();
     }
 
     protected function defaultBody(): array

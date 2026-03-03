@@ -11,7 +11,7 @@ final class PredictValuationController
 {
     public function __invoke(AutograbValuationRequest $request, Autograb $autograb)
     {
-        return $autograb->vehicles()->valuate(
+        return $autograb->forUser($request->authenticatedUser()->id)->vehicles()->valuate(
             vehicleId: $request->validated('vehicle_id'),
             kms: $request->validated('kms'),
             conditionScore: $request->validated('condition_score'),

@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Autograb\Requests;
 
+use App\Autograb\Contracts\LogsAutograbRequest;
+use App\Autograb\Enums\AutograbRequestType;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
-final class GetVehicleByVinRequest extends Request
+final class GetVehicleByVinRequest extends Request implements LogsAutograbRequest
 {
     protected Method $method = Method::GET;
 
@@ -26,5 +28,16 @@ final class GetVehicleByVinRequest extends Request
         return [
             'region' => $this->region,
         ];
+    }
+
+    public function requestType(): AutograbRequestType
+    {
+        return AutograbRequestType::VehicleDetail;
+    }
+
+    /** @return array<string, mixed> */
+    public function loggableData(): array
+    {
+        return ['vin' => $this->vin];
     }
 }
