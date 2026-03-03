@@ -201,4 +201,22 @@ class UserFactory extends Factory
             $model->groups()->save($group);
         });
     }
+
+    public function withIntroducerRole(): self
+    {
+        return $this->afterCreating(function ($user) {
+            $user->userSetting->update([
+                'introducer' => 1,
+            ]);
+        });
+    }
+
+    public function withIntroducerSupportRole(): self
+    {
+        return $this->afterCreating(function ($user) {
+            $user->userSetting->update([
+                'introducer_support' => 1,
+            ]);
+        });
+    }
 }

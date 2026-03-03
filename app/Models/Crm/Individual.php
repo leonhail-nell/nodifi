@@ -108,7 +108,7 @@ class Individual extends Model
      */
     public function introducerUsers(): BelongsToMany
     {
-        return $this->belongsToMany(User::class);
+        return $this->belongsToMany(User::class)->withPivot(['provisioned_at']);
     }
 
     /**

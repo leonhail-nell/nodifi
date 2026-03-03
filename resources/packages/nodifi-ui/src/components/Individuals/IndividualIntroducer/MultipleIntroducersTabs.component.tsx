@@ -1,14 +1,18 @@
 import { Box, Tab, Tabs } from '@mui/material';
+import { resolveIntroducerIndividualTabData } from '@nodifi/utils';
+import { useMemo } from 'react';
 
 export const MultipleIntroducersTabs = ({
   introducerData,
   activeTab,
   onChange,
 }: {
-  introducerData: App.Crm.Individuals.Data.Responses.IndividualIntroducerData[];
+  introducerData: App.Crm.Individuals.Data.Responses.IntroducersData;
   activeTab?: string;
   onChange: (value: string) => void;
 }) => {
+  const tabData = useMemo(() => resolveIntroducerIndividualTabData(introducerData), [introducerData]);
+
   return (
     <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
       <Tabs
@@ -28,11 +32,11 @@ export const MultipleIntroducersTabs = ({
           boxShadow: `inset 0px -4px 8px -4px ${theme.palette.grey[100]}`,
         })}
       >
-        {introducerData.map((introducer) => (
+        {tabData.map((introducer) => (
           <Tab
-            key={introducer.id}
-            value={introducer.id}
-            label={introducer.organisationName}
+            key={introducer.value}
+            value={introducer.value}
+            label={introducer.label}
             sx={(theme) => ({
               '&.Mui-selected': {
                 bgcolor: 'white',

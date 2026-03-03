@@ -1,6 +1,7 @@
 import Add from '@mui/icons-material/Add';
 import PersonOutlineOutlined from '@mui/icons-material/PersonOutlineOutlined';
 import { Button, Chip, Stack, Typography } from '@mui/material';
+import { AddIntroducerDrawer } from '@nodifi/ui/src/components/Organisations/AddIntroducerDrawer.component';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
@@ -8,12 +9,11 @@ import { DateFormat, Modal } from '../../constants';
 import { useModal } from '../../hooks';
 import { IconTile } from '../common/IconTile.component';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
-import { AddIntroducerDrawer } from '../Organisations/AddIntroducerDrawer.component';
 
 interface IntroducerContactsTableProps {
   contacts?: App.Crm.Organisations.Data.Responses.OrganisationIntroducerContactRowData[];
   isLoading?: boolean;
-  onViewContact?: (contactId: string) => void;
+  onViewContact?: (individualId: string, userId: string) => void;
   showAddIntroducerContact?: boolean;
 }
 
@@ -99,7 +99,10 @@ export const IntroducerContactsTable = ({
         isLoading={isLoading}
         data={contacts}
         columns={columns}
-        rowConfig={{ onClickRow: (row) => onViewContact?.(row.individualId) }}
+        rowConfig={{
+          onClickRow: (row: App.Crm.Organisations.Data.Responses.OrganisationIntroducerContactRowData) =>
+            onViewContact?.(row.individualId, row.id),
+        }}
       />
       <AddIntroducerDrawer />
     </Stack>

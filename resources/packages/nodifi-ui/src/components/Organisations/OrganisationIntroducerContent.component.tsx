@@ -5,6 +5,7 @@ import { Alert, Box, Stack, Typography } from '@mui/material';
 import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
 import { CrmEnumsIntroducerCategory } from '@nodifi/types';
 import { useMemo } from 'react';
+import { useNavigate } from 'react-router';
 import { AssetFinanceExchangeLogo } from '../../constants';
 import { NewCrmInsightItem } from '../../types';
 import { ApplicationsTable } from '../common/ApplicationsTable.component';
@@ -23,6 +24,8 @@ export const OrganisationIntroducerContent = ({
   introducerData: App.Crm.Organisations.Data.Responses.OrganisationIntroducerData;
   isSoleTrader?: boolean;
 }) => {
+  const navigate = useNavigate();
+
   const insightsData: NewCrmInsightItem[] = useMemo(
     () =>
       introducerData
@@ -43,6 +46,7 @@ export const OrganisationIntroducerContent = ({
 
   return (
     <Stack spacing={3}>
+      {isSoleTrader && <Typography variant={'h2'}>{introducerData.name}</Typography>}
       {(!introducerData.isActive || introducerData.isAfx) && (
         <Stack spacing={1}>
           {!introducerData.isActive && (
@@ -120,9 +124,9 @@ export const OrganisationIntroducerContent = ({
         <IntroducerContactsTable
           contacts={introducerData.introducerContacts}
           showAddIntroducerContact={!introducerData.isAfx && introducerData.isActive}
-          onViewContact={(id) => {
-            window.open(paths.individuals.individual.home.href(id), '_blank');
-          }}
+          onViewContact={(individualId, userId) =>
+            navigate(paths.individuals.individual.introducer.introducer.href(individualId, userId))
+          }
         />
       )}
       {!!introducerData.applications.length && <ApplicationsTable applications={introducerData.applications} />}

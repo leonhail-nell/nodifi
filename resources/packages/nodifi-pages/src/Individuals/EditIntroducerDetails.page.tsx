@@ -17,7 +17,6 @@ import {
   MaskedPhoneField,
   NavigationBack,
   PageActions,
-  PageAlert,
   PageContainer,
   PageContent,
   PageHeader,
@@ -101,6 +100,11 @@ const EditIntroducerDetails = () => {
   const showReEnableAccountButton = useMemo(
     () => introducerData?.portalAccountStatus === CrmEnumsPortalAccountStatus.Disabled,
     [introducerData?.portalAccountStatus]
+  );
+
+  const disableAccountMutation = useMemo(
+    () => !introducerData?.roles.includes('Introducer') && !introducerData?.roles.includes('Support'),
+    [introducerData]
   );
 
   const handleSave = useCallback(() => {
@@ -253,12 +257,6 @@ const EditIntroducerDetails = () => {
       <PageContent>
         <FormProvider {...methods}>
           <Stack spacing={3}>
-            {!introducerData?.isActive && (
-              <Stack spacing={1}>
-                <PageAlert severity="error" variant="standard" label={'Introducer is no longer active'} />
-              </Stack>
-            )}
-
             <Stack spacing={1} direction={'row'} alignItems={'center'}>
               <IconTile
                 icon={BusinessOutlinedIcon}
@@ -333,7 +331,7 @@ const EditIntroducerDetails = () => {
                     color={'primary'}
                     onClick={handleCreateAccount}
                     loading={isCreatingAccount}
-                    disabled={!isValid}
+                    disabled={!isValid || disableAccountMutation}
                     sx={{ whiteSpace: 'nowrap' }}
                   >
                     Create Account
@@ -355,6 +353,7 @@ const EditIntroducerDetails = () => {
                         color={'error'}
                         onClick={handleDisableAccount}
                         loading={isDisablingAccount}
+                        disabled={disableAccountMutation}
                         sx={{ whiteSpace: 'nowrap' }}
                       >
                         Disable Account
@@ -367,6 +366,7 @@ const EditIntroducerDetails = () => {
                         color={'primary'}
                         onClick={handleResendInvite}
                         loading={isResendingInvite}
+                        disabled={disableAccountMutation}
                         sx={{ whiteSpace: 'nowrap' }}
                       >
                         Re-Send Invite
@@ -379,6 +379,7 @@ const EditIntroducerDetails = () => {
                         color={'success'}
                         onClick={handleReEnableAccount}
                         loading={isEnablingAccount}
+                        disabled={disableAccountMutation}
                         sx={{ whiteSpace: 'nowrap' }}
                       >
                         Re-Enable Account

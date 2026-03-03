@@ -12,12 +12,16 @@ use App\Models\Application\Application;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Money\Money;
+use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
 class OrganisationIntroducerData extends Data
 {
     public function __construct(
+        public string $id,
+        public string $organisationId,
+        public string $name,
         public bool $isActive,
         public bool $isAfx,
         public int $numberOfReferrals,
@@ -38,11 +42,19 @@ class OrganisationIntroducerData extends Data
         public array $applications,
         /** @var \App\Crm\Organisations\Data\Responses\LoanRowData[] */
         public array $loans,
+        public CarbonInterface $createdAt,
     ) {}
 
     public static function fromOrganisation(Organisation $organisation): self
     {
-        $introducerGroup = $organisation->introducerGroup;
+        $introducerGroup = $organisation
+            ->introducerGroup
+            ?->load([
+                'users.individuals',
+                'users.userSetting',
+            ]);
+
+        $brokerGroup = $organisation->owningBrokerGroup;
 
         $applications = filled($introducerGroup) ? Application::query()
             ->whereHas('referredBy', fn ($query) => $query->where('default_group_id', $introducerGroup->id))
@@ -51,6 +63,9 @@ class OrganisationIntroducerData extends Data
         $brokerGroup = $organisation->owningBrokerGroup;
 
         return new self(
+            id: $introducerGroup?->id ?: '',
+            organisationId: $organisation->id,
+            name: $organisation->display_name,
             isActive: $introducerGroup?->active ?: false,
             isAfx: $introducerGroup?->usesAfx() ?: false,
             numberOfReferrals: $applications->count() ?: 0,
@@ -75,28 +90,35 @@ class OrganisationIntroducerData extends Data
             introducerBankAccountBsb: $organisation->introducer_bank_account_bsb ?: '',
             introducerContacts: $introducerGroup
                 ?->users
+                ->filter->isActiveIntroducer()
                 ->map(fn ($user) => OrganisationIntroducerContactRowData::fromUser($user, $brokerGroup))
                 ->sortBy->name
                 ->values()
                 ->all() ?: [],
             applications: $applications
                 ->filter(fn (Application $application) => ! ($application->status?->isClosedWon() ?: false))
-                ->values()
                 ->sortByDesc->created_at
+                ->values()
                 ->map(ApplicationRowData::fromApplication(...))
                 ->all(),
             loans: $applications
                 ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false)
-                ->values()
                 ->sortByDesc->created_at
+                ->values()
                 ->map(LoanRowData::fromApplication(...))
                 ->all(),
+            createdAt: $introducerGroup?->created_at ?: now(),
         );
     }
 
     public static function fromSoleTrader(Individual $individual): self
     {
-        $introducerGroup = $individual->sole_trader_introducer_group;
+        $introducerGroup = $individual
+            ->sole_trader_introducer_group
+            ?->load([
+                'users.individuals',
+                'users.userSetting',
+            ]);
 
         $applications = filled($introducerGroup) ? Application::query()
             ->whereHas('referredBy', fn ($query) => $query->where('default_group_id', $introducerGroup->id))
@@ -105,6 +127,9 @@ class OrganisationIntroducerData extends Data
         $brokerGroup = $individual->owningBrokerGroup;
 
         return new self(
+            id: $introducerGroup?->id ?: '',
+            organisationId: '',
+            name: $individual->display_name,
             isActive: $introducerGroup?->active ?: false,
             isAfx: $introducerGroup?->usesAfx() ?: false,
             numberOfReferrals: $applications->count() ?: 0,
@@ -129,22 +154,24 @@ class OrganisationIntroducerData extends Data
             introducerBankAccountBsb: $individual->introducer_bank_account_bsb ?: '',
             introducerContacts: $introducerGroup
                 ?->users
+                ->filter->isActiveIntroducer()
                 ->map(fn ($user) => OrganisationIntroducerContactRowData::fromUser($user, $brokerGroup))
                 ->sortBy->name
                 ->values()
                 ->all() ?: [],
             applications: $applications
                 ->filter(fn (Application $application) => ! ($application->status?->isClosedWon() ?: false))
-                ->values()
                 ->sortByDesc->created_at
+                ->values()
                 ->map(ApplicationRowData::fromApplication(...))
                 ->all(),
             loans: $applications
                 ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false)
-                ->values()
                 ->sortByDesc->created_at
+                ->values()
                 ->map(LoanRowData::fromApplication(...))
                 ->all(),
+            createdAt: $introducerGroup?->created_at ?: now(),
         );
     }
 }

@@ -88,6 +88,7 @@ export { pascalToSentence } from './pascalToSentence';
 export { queryKeys } from './queryKeys';
 export { referenceKindFrom } from './referenceKindFrom';
 export { removeNonNumeric } from './removeNonNumeric';
+export { resolveIntroducerIndividualTabData } from './resolveIntroducerIndividualTabData';
 export { addExistingBusiness, addExistingPerson, addNewBusiness, addNewPerson } from './roleTree';
 export { handleChangeSearchTerm } from './security';
 export { simpleFuzzyMatch } from './simpleFuzzyMatch';

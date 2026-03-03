@@ -30,7 +30,7 @@ class IntroducersData extends Data
                 ->filter(fn (User $user) => $user->defaultGroupOrFail()->introducerOrganisations->isNotEmpty())
                 ->sortByDesc->created_at
                 ->values()
-                ->map(IndividualIntroducerData::fromUser(...))
+                ->map(fn ($user) => IndividualIntroducerData::fromUser($user, $individual->owningBrokerGroup))
                 ->sortByDesc->isActive
                 ->values()
                 ->all()

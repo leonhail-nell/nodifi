@@ -6,10 +6,7 @@ import {
   OrganisationIntroducerContent,
   PageContainer,
   PageContent,
-  PageHeader,
   PageLoader,
-  PageTitle,
-  PageTitleMeta,
   useGetIndividualIntroducers,
   useValidatedParams,
 } from '@nodifi/ui';
@@ -41,26 +38,15 @@ const Introducer = () => {
 
   return (
     <Stack>
-      {!data?.soleTraderIntroducerGroup && (
-        <MultipleIntroducersTabs introducerData={introducerUsers} activeTab={introducer} onChange={handleChange} />
+      {data && [data?.soleTraderIntroducerGroup, ...(data?.introducerUsers ?? [])].filter((o) => o).length > 1 && (
+        <MultipleIntroducersTabs introducerData={data} activeTab={introducer} onChange={handleChange} />
       )}
       <PageContainer disableGutters={false}>
-        <PageHeader>
-          {data?.soleTraderIntroducerGroup ? (
-            <PageTitle title={'Introducer'} />
-          ) : (
-            <PageTitleMeta>
-              <title>{`Introducer`}</title>
-            </PageTitleMeta>
+        <PageContent spacing={2} pt={3}>
+          {introducer === 'sole-trader' && data?.soleTraderIntroducerGroup && (
+            <OrganisationIntroducerContent introducerData={data.soleTraderIntroducerGroup} isSoleTrader />
           )}
-        </PageHeader>
-        <PageContent spacing={2}>
-          {data?.soleTraderIntroducerGroup && (
-            <OrganisationIntroducerContent introducerData={data?.soleTraderIntroducerGroup} isSoleTrader />
-          )}
-          {!data?.soleTraderIntroducerGroup && selectedIntroducer && (
-            <IndividualIntroducerContent introducer={selectedIntroducer} />
-          )}
+          {selectedIntroducer && <IndividualIntroducerContent introducer={selectedIntroducer} />}
         </PageContent>
       </PageContainer>
     </Stack>

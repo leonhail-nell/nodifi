@@ -8,9 +8,11 @@ use App\Crm\Enums\PortalAccountStatus;
 use App\Data\Data;
 use App\Enablement\Support\LoanDetails;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\ReferralHubAgreement;
 use App\Nodifi\Money\Money;
 use App\User;
+use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -19,6 +21,7 @@ class IndividualIntroducerData extends Data
     public function __construct(
         public string $id,
         public bool $isActive,
+        public bool $isGroupActive,
         public bool $isAfx,
         public bool $isPrincipalAgreementHolder,
         public PortalAccountStatus $portalAccountStatus,
@@ -34,27 +37,29 @@ class IndividualIntroducerData extends Data
         public array $applications,
         /** @var \App\Crm\Individuals\Data\Responses\LoanRowData[] */
         public array $loans,
+        public CarbonInterface $createdAt,
     ) {}
 
-    public static function fromUser(User $user): self
+    public static function fromUser(User $introducerUser, Group $brokerGroup): self
     {
-        $group = $user->defaultGroupOrFail();
+        $group = $introducerUser->defaultGroupOrFail();
 
-        $applications = $user->referredApplications;
+        $applications = $introducerUser->referredApplications;
 
         return new self(
-            id: $user->id,
-            isActive: $user->active && $group->active,
+            id: $introducerUser->id,
+            isActive: $introducerUser->isActiveIntroducer(),
+            isGroupActive: $introducerUser->defaultGroupOrFail()->active,
             isAfx: $group->usesAfx(),
             isPrincipalAgreementHolder: $group
                 ->destinationGroup
                 ?->referralHub
                 ?->agreements
-                ->contains(fn (ReferralHubAgreement $agreement) => $agreement->executed_by_id === $user->id) ?: false,
-            portalAccountStatus: PortalAccountStatus::fromUser($user),
+                ->contains(fn (ReferralHubAgreement $agreement) => $agreement->executed_by_id === $introducerUser->id) ?: false,
+            portalAccountStatus: PortalAccountStatus::fromUser($introducerUser, $brokerGroup),
             roles: collect([
-                $user->userSetting?->introducer ? 'Introducer' : '',
-                $user->userSetting?->introducer_support ? 'Support' : '',
+                $introducerUser->userSetting?->introducer ? 'Introducer' : '',
+                $introducerUser->userSetting?->introducer_support ? 'Support' : '',
             ])->filter()->values()->all(),
             numberOfReferrals: $applications->count() ?: 0,
             totalLending: $applications
@@ -71,8 +76,8 @@ class IndividualIntroducerData extends Data
                 ->introducerOrganisations
                 ->first()
                 ?->display_name ?: '',
-            introducerEmail: $user->userSetting?->introducer_email ?: '',
-            introducerPhone: $user->userSetting?->introducer_phone ?: '',
+            introducerEmail: $introducerUser->userSetting?->introducer_email ?: '',
+            introducerPhone: $introducerUser->userSetting?->introducer_phone ?: '',
             applications: $applications
                 ->filter(fn (Application $application) => ! ($application->status?->isClosedWon() ?: false))
                 ->sortByDesc->created_at
@@ -85,6 +90,7 @@ class IndividualIntroducerData extends Data
                 ->values()
                 ->map(LoanRowData::fromApplication(...))
                 ->all(),
+            createdAt: $introducerUser->created_at,
         );
     }
 }

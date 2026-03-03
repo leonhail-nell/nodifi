@@ -22,9 +22,13 @@ final readonly class UpdateIndividualIntroducerController
             message: 'Cannot modify Asset Finance Exchange introducers.'
         );
 
-        $introducerUser->update([
-            'active' => $request->boolean('introducer') || $request->boolean('introducerSupport'),
-        ]);
+        // Disable the user's login if they are not an introducer or
+        // support person.
+        if (! $request->boolean('introducer') && ! $request->boolean('introducerSupport')) {
+            $introducerUser->update([
+                'active' => false,
+            ]);
+        }
 
         $introducerUser->userSetting()->firstOrFail()->update([
             'introducer' => $request->boolean('introducer'),

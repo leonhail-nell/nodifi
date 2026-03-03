@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Enums;
 
+use App\Models\Application\Group;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -25,13 +26,15 @@ enum PortalAccountStatus: string
 
     case Disabled = 'Disabled';
 
-    public static function fromUser(User $user): self
+    public static function fromUser(User $introducerUser, Group $brokerGroup): self
     {
+        $individual = $introducerUser->introducerIndividualForBrokerGroup($brokerGroup);
+
         return match (true) {
-            $user->defaultGroup?->usesAfx() => self::AFX,
-            ! $user->active && is_null($user->password) => self::Unprovisioned,
-            is_null($user->password) => self::Created,
-            ! $user->active => self::Disabled,
+            $introducerUser->defaultGroup?->usesAfx() => self::AFX,
+            ! $introducerUser->active && is_null($introducerUser->password) && is_null($individual?->pivot?->provisioned_at) => self::Unprovisioned,
+            ! $introducerUser->active || ! $introducerUser->defaultGrouporFail()->active => self::Disabled,
+            is_null($introducerUser->password) => self::Created,
             default => self::Enabled,
         };
     }

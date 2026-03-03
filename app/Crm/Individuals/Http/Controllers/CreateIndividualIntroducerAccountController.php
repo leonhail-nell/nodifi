@@ -22,6 +22,11 @@ final readonly class CreateIndividualIntroducerAccountController
             message: 'Cannot modify Asset Finance Exchange introducers.'
         );
 
+        Gate::denyIf(
+            condition: filled($introducerUser->pivot->provisioned_at),
+            message: 'Cannot modify users that have already been provisioned.'
+        );
+
         throw_if(
             condition: blank($introducerUser->userSetting?->introducer_email),
             exception: ValidationException::withMessages([
@@ -37,6 +42,11 @@ final readonly class CreateIndividualIntroducerAccountController
             'email' => $introducerUser->userSetting->introducer_email,
         ]);
         $sendPasswordReset->__invoke($introducerUser);
+
+        // Mark this individual/user as provisioned.
+        $introducerUser->individuals()->updateExistingPivot($individual->id, [
+            'provisioned_at' => now(),
+        ]);
 
         return response()->noContent();
     }

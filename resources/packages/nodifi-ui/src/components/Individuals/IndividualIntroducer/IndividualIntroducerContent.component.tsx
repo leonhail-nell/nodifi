@@ -43,7 +43,7 @@ export const IndividualIntroducerContent = ({
   );
 
   return (
-    <Stack spacing={3} mt={3}>
+    <Stack spacing={3}>
       <Typography variant={'h2'}>{introducer.organisationName}</Typography>
       {(!introducer.isActive || introducer.isAfx) && (
         <Stack spacing={1}>
@@ -101,9 +101,11 @@ export const IndividualIntroducerContent = ({
               />
               <KeyValue keyText={'Email'} valueText={introducer.introducerEmail || '-'} />
             </Stack>
-            <IconButton onClick={handleEditIntroducer}>
-              <EditOutlinedIcon color="info" />
-            </IconButton>
+            {introducer.isGroupActive && (
+              <IconButton onClick={handleEditIntroducer}>
+                <EditOutlinedIcon color="info" />
+              </IconButton>
+            )}
           </Stack>
         </LayoutGrid>
         <Stack direction={'row'} spacing={1} flexWrap={'wrap'} useFlexGap>

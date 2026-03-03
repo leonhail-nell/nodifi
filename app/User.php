@@ -251,7 +251,7 @@ class User extends Authenticatable implements LodataReadonly
      */
     public function individuals(): BelongsToMany
     {
-        return $this->belongsToMany(Individual::class);
+        return $this->belongsToMany(Individual::class)->withPivot(['provisioned_at']);
     }
 
     /**
@@ -703,6 +703,16 @@ class User extends Authenticatable implements LodataReadonly
             ->individuals
             ->filter->hasBrokerGroup($brokerGroup->id)
             ->first();
+    }
+
+    public function isActiveIntroducer(): bool
+    {
+        // A user in an inactive state can still refer deals if they are in
+        // an active group and have at least one of the introducer roles.
+        return $this->defaultGroupOrFail()->active && (
+            $this->userSetting?->introducer
+            || $this->userSetting?->introducer_support
+        );
     }
 
     protected function name(): Attribute

@@ -27,15 +27,23 @@ describe(GetPrivateIntroducersController::class, function () {
 
         $introducerGroup = Group::factory()->introducer()->create(['destination_group_id' => $brokerGroup->id]);
 
-        $user1 = User::factory()->active()->create([
+        $user1 = User::factory()->active()->withIntroducerSupportRole()->create([
+            'default_group_id' => $introducerGroup->id,
             'first_name' => 'ZZZ',
             'last_name' => '',
         ]);
-        $user2 = User::factory()->active()->create([
+        $user2 = User::factory()->active()->withIntroducerRole()->create([
+            'default_group_id' => $introducerGroup->id,
             'first_name' => 'AAA',
             'last_name' => '',
         ]);
-        $introducerGroup->users()->attach([$user1->id, $user2->id]);
+        // Excluded as this user has no introducer role.
+        $user3 = User::factory()->active()->create([
+            'default_group_id' => $introducerGroup->id,
+            'first_name' => 'MMM',
+            'last_name' => '',
+        ]);
+        $introducerGroup->users()->attach([$user1->id, $user2->id, $user3->id]);
 
         // User in another partner group — should not appear
         $otherIntroducerGroup = Group::factory()->introducer()->create(['destination_group_id' => $brokerGroup->id]);

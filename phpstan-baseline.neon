@@ -2821,6 +2821,18 @@ parameters:
 			path: app/Contracts/Nameable.php
 
 		-
+			message: '#^Access to an undefined property App\\Models\\Crm\\Individual\:\:\$pivot\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Crm/Enums/PortalAccountStatus.php
+
+		-
+			message: '#^Access to an undefined property App\\User\:\:\$pivot\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Crm/Individuals/Http/Controllers/CreateIndividualIntroducerAccountController.php
+
+		-
 			message: '#^Property App\\Csp\\AutomaticPolicy\:\:\$config is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1

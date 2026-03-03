@@ -226,6 +226,96 @@ it('returns the introducer contacts when they exist', function () {
         );
 });
 
+it('return inactive users as they can still refere deals without a login', function () {
+    $user = User::factory()->newcrm()->create();
+
+    $group = Group::factory()
+        ->introducer()
+        ->create([
+            'active' => true,
+        ]);
+
+    $introducerUser = User::factory()->inactive()->create([
+        'default_group_id' => $group->id,
+    ]);
+
+    $introducerUser->groups()->attach($group);
+
+    $introducerUser->userSetting()->update([
+        'introducer' => true,
+        'introducer_support' => false,
+        'introducer_email' => 'introducer@example.com',
+        'introducer_phone' => '0400000000',
+    ]);
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'introducer_group_id' => $group->id,
+            'introducer_category' => IntroducerCategory::Accountant,
+        ]);
+
+    $individual = \App\Models\Crm\Individual::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create();
+
+    $introducerUser->individuals()->attach($individual);
+
+    actingAs($user)
+        ->getJson(route('api.v2.organisations.introducers', [
+            'organisation' => $organisation->id,
+        ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->introducerContacts->toHaveCount(1)
+        );
+});
+
+it('does not return inactive introducer contacts', function () {
+    $user = User::factory()->newcrm()->create();
+
+    $group = Group::factory()
+        ->introducer()
+        ->create([
+            'active' => true,
+        ]);
+
+    $introducerUser = User::factory()->active()->create([
+        'default_group_id' => $group->id,
+    ]);
+
+    $introducerUser->groups()->attach($group);
+
+    $introducerUser->userSetting()->update([
+        'introducer' => false,
+        'introducer_support' => false,
+        'introducer_email' => 'introducer@example.com',
+        'introducer_phone' => '0400000000',
+    ]);
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'introducer_group_id' => $group->id,
+            'introducer_category' => IntroducerCategory::Accountant,
+        ]);
+
+    $individual = \App\Models\Crm\Individual::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create();
+
+    $introducerUser->individuals()->attach($individual);
+
+    actingAs($user)
+        ->getJson(route('api.v2.organisations.introducers', [
+            'organisation' => $organisation->id,
+        ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->introducerContacts->toHaveCount(0)
+        );
+});
+
 it('returns the applications when they exist', function () {
     $user = User::factory()->newcrm()->create();
 
