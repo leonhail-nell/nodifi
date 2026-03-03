@@ -37,7 +37,7 @@ final class RelatedRowApplicationData extends Data
             applicationGuid: $person->application?->guid ?: '',
             roles: $person->parentParts->pluck('kind.name')->filter()->unique()->values()->toArray(),
             applicant: $person->application?->name,
-            description: vsprintf('%s %s', [
+            description: $person->application->description ?? vsprintf('%s %s', [
                 LoanDetails::fromApplication($person->applicationOrFail())->amountRequired()->toDollars(allowWholeNumber: true),
                 $person->applicationOrFail()->loanOrFail()->description,
             ]),

@@ -498,6 +498,54 @@ it('returns the applications for an organisation introducer user', function () {
         );
 });
 
+it('returns the application description when one is saved on a referred application', function () {
+    $user = User::factory()->newcrm()->create();
+
+    $introducerGroup = Group::factory()
+        ->introducer()
+        ->create([
+            'active' => true,
+        ]);
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'is_sole_trader' => false,
+        ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'introducer_group_id' => $introducerGroup->id,
+        ]);
+
+    $introducerUser = User::factory()->active()->create([
+        'default_group_id' => $introducerGroup->id,
+    ]);
+
+    $individual->introducerUsers()->attach($introducerUser);
+
+    $introducerUser->groups()->attach($introducerGroup);
+
+    Application::factory()
+        ->submitted()
+        ->withLoan()
+        ->create([
+            'referred_by_id' => $introducerUser->id,
+            'description' => 'Custom deal description',
+        ]);
+
+    actingAs($user)
+        ->getJson(route('api.v2.individuals.introducers', [
+            'individual' => $individual->id,
+        ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->introducerUsers->{0}->applications->toHaveCount(1)
+            ->introducerUsers->{0}->applications->{0}->description->toBe('Custom deal description')
+        );
+});
+
 it('returns the loans for an organisation introducer user', function () {
     $user = User::factory()->newcrm()->create();
 

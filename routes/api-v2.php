@@ -127,6 +127,7 @@ use App\Http\Controllers\Api\Application\GetCustomerIndividualApplicationControl
 use App\Http\Controllers\Api\Application\SecuritiesController;
 use App\Http\Controllers\Api\Application\SubmitCustomerApplicationController;
 use App\Http\Controllers\Api\Application\SyncNodifiCrmContactWithMyCrmController;
+use App\Http\Controllers\Api\Application\UpdateApplicationDescriptionController;
 use App\Http\Controllers\Api\BrokerBibleController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
@@ -273,6 +274,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         Route::middleware(AuthorizeApplicationForms::class)->group(function () {
             Route::get('{application:guid}', GetApplicationController::class)->name('show');
             Route::patch('{application:guid}/archive', ArchiveApplicationController::class)->name('archive');
+            Route::patch('{application:guid}/description', UpdateApplicationDescriptionController::class)->name('description.update');
             Route::get('{application:guid}/available-owners', GetAvailableOwnersController::class)->name('available-owners');
             Route::get('{application:guid}/available-contacts', GetAvailableContactsController::class)->name('available-contacts');
             Route::get('{application:guid}/available-organisations', GetAvailableEntityStructureOrganisationsController::class)->name('available-organisations');

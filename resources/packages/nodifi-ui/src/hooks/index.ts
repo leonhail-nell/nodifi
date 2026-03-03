@@ -97,6 +97,7 @@ export { useSubmitCoPilotApplication } from './Applications/useSubmitCoPilotAppl
 export { useSubmitToLender } from './Applications/useSubmitToLender';
 export { useToggleApplicationLocked } from './Applications/useToggleApplicationLocked';
 export { useToggleFactFindAccess } from './Applications/useToggleFactFindAccess';
+export { useUpdateApplicationDescription } from './Applications/useUpdateApplicationDescription';
 export { useUpdateBidDetails } from './Applications/useUpdateBidDetails';
 export { useUpdateBidSecondaryLender } from './Applications/useUpdateBidSecondaryLender';
 export { useUpdateCpddDetails } from './Applications/useUpdateCpddDetails';

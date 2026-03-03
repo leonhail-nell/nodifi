@@ -237,6 +237,26 @@ beforeEach(function () {
         });
 });
 
+it('returns the application description when one is saved', function () {
+    $this->app1->update(['description' => 'Custom deal description']);
+
+    actingAs($this->broker);
+
+    getJson(
+        uri: route('api.v2.individuals.home', [
+            'individual' => $this->individual->id,
+        ]),
+    )
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('applications.0', fn (AssertableJson $json) => $json
+                ->where('description', 'Custom deal description')
+                ->etc()
+            )
+            ->etc()
+        );
+});
+
 it('can get individual data', function () {
     actingAs($this->broker);
 

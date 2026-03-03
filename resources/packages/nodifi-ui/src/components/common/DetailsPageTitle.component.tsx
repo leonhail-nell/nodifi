@@ -1,4 +1,5 @@
-import { Chip, Stack, styled, Typography } from '@mui/material';
+import EditOutlined from '@mui/icons-material/EditOutlined';
+import { Button, Chip, Stack, styled, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { applications } from '@nodifi/paths/shared/applications.paths';
 import { groups } from '@nodifi/paths/shared/groups.paths';
@@ -8,16 +9,19 @@ import { NodifiEnumKindsBusiness } from '@nodifi/types';
 import { formatAbnAcn, formatPhoneWithPattern, getKindById } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
+import { Modal } from '../../constants/modal';
 import {
   useApplication,
   useBusinessOrCommercialLayoutRoute,
   useGetGroup,
   useGetIndividual,
   useGetOrganisation,
+  useModal,
   useRoleTree,
   useRouteHandle,
 } from '../../hooks';
 import { DetailsPageSubtitle } from './DetailsPageSubtitle.component';
+import { EditApplicationDescriptionDialog } from './EditApplicationDescriptionDialog.component';
 import { CoPilotIcon } from './Icons/CoPilotIcon.component';
 import { PageAlert } from './Page/PageAlert.component';
 import { PageTitle } from './Page/PageTitle.component';
@@ -38,6 +42,8 @@ export const DetailsPageTitle = () => {
   const { data: groupData } = useGetGroup(group);
   const { data: roleTreeData } = useRoleTree(isRoute ? application : undefined);
 
+  const [openDescriptionDialog] = useModal(Modal.EditApplicationDescriptionDialog);
+
   const detailsPageTitleData: {
     [key: string]: {
       title: string;
@@ -46,6 +52,10 @@ export const DetailsPageTitle = () => {
       roles?: string[];
       showCoPilot?: boolean;
       showLocked?: boolean;
+      applicationDetails?: {
+        enquiryNumber?: string;
+        description?: string;
+      };
     };
   } = useMemo(() => {
     return {
@@ -89,6 +99,10 @@ export const DetailsPageTitle = () => {
           applicationData?.isCoPilot &&
           applicationData?.applicationUserContext?.isCoPilotReferredBy &&
           applicationData.applicationUserContext.isEditApplicationDisabled,
+        applicationDetails: {
+          enquiryNumber: '',
+          description: applicationData?.description ?? undefined,
+        },
       },
     };
   }, [applicationData, roleTreeData, individualData, organisationData, groupData]);
@@ -109,14 +123,44 @@ export const DetailsPageTitle = () => {
         }
         variant={'compact'}
         endAdornment={
-          detailsPageTitleData[context].roles &&
-          detailsPageTitleData[context].roles.length > 0 && (
-            <Stack direction={'row'} spacing={1}>
-              {detailsPageTitleData[context].roles.map((role: string) => (
-                <StyledChip label={role} variant="info" size="small" key={role} />
-              ))}
-            </Stack>
-          )
+          <Stack direction={'row'} alignItems={'center'} spacing={1}>
+            {detailsPageTitleData[context].roles && detailsPageTitleData[context].roles.length > 0 && (
+              <Stack direction={'row'} spacing={1}>
+                {detailsPageTitleData[context].roles.map((role: string) => (
+                  <StyledChip label={role} variant="info" size="small" key={role} />
+                ))}
+              </Stack>
+            )}
+
+            {detailsPageTitleData[context].applicationDetails && (
+              <Stack alignItems={'flex-end'}>
+                <Typography variant={'body2'}>
+                  {detailsPageTitleData[context].applicationDetails.enquiryNumber}
+                </Typography>
+                {applicationData?.description ? (
+                  <Stack direction={'row'} spacing={0.5} sx={{ cursor: 'pointer' }} onClick={openDescriptionDialog}>
+                    <Typography color={'textSecondary'}>
+                      {detailsPageTitleData[context].applicationDetails.description}
+                    </Typography>
+                    <EditOutlined color={'info'} fontSize={'small'} />
+                  </Stack>
+                ) : (
+                  <Button
+                    size={'small'}
+                    variant={'text'}
+                    endIcon={<EditOutlined />}
+                    color={'info'}
+                    onClick={openDescriptionDialog}
+                  >
+                    Add Description
+                  </Button>
+                )}
+                <EditApplicationDescriptionDialog
+                  description={detailsPageTitleData[context].applicationDetails.description}
+                />
+              </Stack>
+            )}
+          </Stack>
         }
       />
 

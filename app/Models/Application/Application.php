@@ -123,6 +123,7 @@ class Application extends Model
     /** @var list<string> */
     protected $fillable = [
         'guid',
+        'description',
         'meta_data',
         'archived_at',
         'tnf',
@@ -159,6 +160,7 @@ class Application extends Model
     protected $casts = [
         'id' => 'string',
         'guid' => 'string',
+        'description' => 'string',
         'group_id' => 'string',
         'owner_user_id' => 'string',
         'clone' => 'integer',

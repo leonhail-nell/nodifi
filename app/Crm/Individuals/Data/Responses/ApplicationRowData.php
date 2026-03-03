@@ -31,7 +31,7 @@ final class ApplicationRowData extends Data
         return new self(
             id: $application->id,
             guid: $application->guid,
-            description: vsprintf('%s %s', [
+            description: $application->description ?? vsprintf('%s %s', [
                 LoanDetails::fromApplication($application)->amountRequired()->toDollars(allowWholeNumber: true),
                 $application->loan?->description,
             ]),
