@@ -220,8 +220,8 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
                 </Stack>
 
                 <Stack spacing={1.5} flexGrow={1} sx={{ overflowY: 'auto' }}>
-                  {items?.map((item) => (
-                    <Link key={item.label} to={item.route} onClick={() => !isLargeOrLarger && setIsOpen(false)}>
+                  {items?.map((item) => {
+                    const content = (
                       <StyledFloatingNavigationItem
                         direction={'row'}
                         spacing={2}
@@ -238,8 +238,30 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
                           {item.label}
                         </Typography>
                       </StyledFloatingNavigationItem>
-                    </Link>
-                  ))}
+                    );
+
+                    if (item.externalHref) {
+                      return (
+                        <Box
+                          key={item.label}
+                          component={'a'}
+                          href={item.externalHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => !isLargeOrLarger && setIsOpen(false)}
+                          sx={{ textDecoration: 'none' }}
+                        >
+                          {content}
+                        </Box>
+                      );
+                    }
+
+                    return (
+                      <Link key={item.label} to={item.route} onClick={() => !isLargeOrLarger && setIsOpen(false)}>
+                        {content}
+                      </Link>
+                    );
+                  })}
 
                   {onLogout && (
                     <Stack

@@ -1,11 +1,13 @@
+import AutoStoriesOutlinedIcon from '@mui/icons-material/AutoStoriesOutlined';
 import BuildOutlinedIcon from '@mui/icons-material/BuildOutlined';
 import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
+import CorporateFareOutlinedIcon from '@mui/icons-material/CorporateFareOutlined';
 import DashboardOutlined from '@mui/icons-material/DashboardOutlined';
 import FolderOutlinedIcon from '@mui/icons-material/FolderOutlined';
 import ForwardToInboxOutlinedIcon from '@mui/icons-material/ForwardToInboxOutlined';
+import LibraryBooksOutlinedIcon from '@mui/icons-material/LibraryBooksOutlined';
 import PersonOutlined from '@mui/icons-material/PersonOutlined';
 import RequestQuoteOutlinedIcon from '@mui/icons-material/RequestQuoteOutlined';
-import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
@@ -18,30 +20,66 @@ export const defaults = {
 } as const;
 
 export const navigationItems = (user?: App.Data.UserData): NavigationItem[] => {
-  const items: NavigationItem[] = [
-    { route: paths.applications.path, label: 'Deals', icon: FolderOutlinedIcon },
-    { route: paths.afxReferrals.path, label: 'Outbound Referrals', icon: ForwardToInboxOutlinedIcon },
-    {
-      route: paths.quotes.path,
-      label: 'Quotes',
-      icon: RequestQuoteOutlinedIcon,
-    },
-    {
-      route: paths.brokerHub.path,
-      label: 'Broker Hub',
-      icon: SchoolOutlinedIcon,
-    },
-    {
-      route: paths.tools.path,
-      label: 'Tools',
-      icon: BuildOutlinedIcon,
-    },
-    {
-      route: paths.systemManagement.path,
-      label: 'System Management',
-      icon: SettingsOutlinedIcon,
-    },
-  ];
+  const { isNewCRM, isMyCRM } = crmDataFromUser(user);
+
+  const items: NavigationItem[] = [];
+
+  if (isNewCRM) {
+    items.push({ route: paths.businessDashboard.path, label: 'Dashboard', icon: DashboardOutlined });
+  }
+
+  items.push({ route: paths.applications.path, label: 'Deals', icon: FolderOutlinedIcon });
+
+  if (isNewCRM) {
+    items.push(
+      { route: paths.individuals.path, label: 'Individuals', icon: PersonOutlined },
+      { route: paths.organisations.path, label: 'Organisations', icon: BusinessOutlined }
+    );
+  }
+
+  items.push({
+    route: paths.quotes.path,
+    label: 'Quotes',
+    icon: RequestQuoteOutlinedIcon,
+  });
+
+  items.push({
+    route: paths.brokerHub.lmgAssetFinanceKnowledge.href(),
+    label: 'Knowledge',
+    icon: AutoStoriesOutlinedIcon,
+  });
+
+  if (isMyCRM) {
+    items.push({
+      route: paths.tools.equifax.href(),
+      label: 'Equifax',
+      icon: CorporateFareOutlinedIcon,
+    });
+  }
+
+  items.push({
+    route: paths.brokerHub.path,
+    label: 'Resources',
+    icon: LibraryBooksOutlinedIcon,
+  });
+
+  items.push({
+    route: paths.tools.path,
+    label: 'Tools',
+    icon: BuildOutlinedIcon,
+  });
+
+  items.push({
+    route: paths.afxReferrals.path,
+    label: 'Outbound Referrals',
+    icon: ForwardToInboxOutlinedIcon,
+  });
+
+  items.push({
+    route: paths.systemManagement.path,
+    label: 'System Management',
+    icon: SettingsOutlinedIcon,
+  });
 
   if (user?.features.nodifiInsightsConsole) {
     items.push({
@@ -49,16 +87,6 @@ export const navigationItems = (user?: App.Data.UserData): NavigationItem[] => {
       label: 'Interactions Console',
       icon: SmartToyOutlinedIcon,
     });
-  }
-
-  if (crmDataFromUser(user).isNewCRM) {
-    items.splice(
-      0,
-      0,
-      { route: paths.businessDashboard.path, label: 'Dashboard', icon: DashboardOutlined },
-      { route: paths.individuals.path, label: 'Individuals', icon: PersonOutlined },
-      { route: paths.organisations.path, label: 'Organisations', icon: BusinessOutlined }
-    );
   }
 
   return items;

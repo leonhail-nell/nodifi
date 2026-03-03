@@ -143,8 +143,8 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: 
 
           <Stack sx={{ paddingX: 4, paddingBottom: 6, overflowY: 'auto' }} flexGrow={1}>
             <Stack spacing={2} flexGrow={1}>
-              {items?.map((item) => (
-                <Link key={item.label} to={item.route} onClick={() => setIsOpen(false)}>
+              {items?.map((item) => {
+                const content = (
                   <StyledMobileNavigationItem
                     direction={'row'}
                     spacing={2}
@@ -159,8 +159,30 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: 
                       {item.label}
                     </Typography>
                   </StyledMobileNavigationItem>
-                </Link>
-              ))}
+                );
+
+                if (item.externalHref) {
+                  return (
+                    <Box
+                      key={item.label}
+                      component={'a'}
+                      href={item.externalHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setIsOpen(false)}
+                      sx={{ textDecoration: 'none' }}
+                    >
+                      {content}
+                    </Box>
+                  );
+                }
+
+                return (
+                  <Link key={item.label} to={item.route} onClick={() => setIsOpen(false)}>
+                    {content}
+                  </Link>
+                );
+              })}
 
               {onLogout && (
                 <StyledMobileNavigationItem

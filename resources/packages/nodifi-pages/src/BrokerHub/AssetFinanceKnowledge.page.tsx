@@ -47,7 +47,7 @@ const AssetFinanceKnowledgeContent = () => {
           <PageHeader>
             <Stack direction={'row'} justifyContent={'space-between'}>
               <PageTitle
-                startAdornment={<NavigationBack label="Broker Hub" onClick={handleNavigateBack} />}
+                startAdornment={<NavigationBack label="Resources" onClick={handleNavigateBack} />}
                 title="LMG Asset Finance Knowledge"
               />
 

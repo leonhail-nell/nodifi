@@ -133,13 +133,8 @@ export const Navigation = ({ logos, pattern, items, footer, onLogout }: Navigati
               </Stack>
 
               <Stack spacing={0} flexGrow={1} sx={{ overflowY: 'auto' }}>
-                {items?.map((item) => (
-                  <Link
-                    key={item.label}
-                    to={item.route}
-                    onClick={() => !isLargeOrLarger && handleOpenNavigation(false)}
-                    style={{ textDecoration: 'none' }}
-                  >
+                {items?.map((item) => {
+                  const content = (
                     <StyledSidebarNavigationItem
                       direction={'row'}
                       spacing={1.5}
@@ -153,8 +148,35 @@ export const Navigation = ({ logos, pattern, items, footer, onLogout }: Navigati
                         {item.label}
                       </Typography>
                     </StyledSidebarNavigationItem>
-                  </Link>
-                ))}
+                  );
+
+                  if (item.externalHref) {
+                    return (
+                      <Box
+                        key={item.label}
+                        component={'a'}
+                        href={item.externalHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => !isLargeOrLarger && handleOpenNavigation(false)}
+                        sx={{ textDecoration: 'none' }}
+                      >
+                        {content}
+                      </Box>
+                    );
+                  }
+
+                  return (
+                    <Link
+                      key={item.label}
+                      to={item.route}
+                      onClick={() => !isLargeOrLarger && handleOpenNavigation(false)}
+                      style={{ textDecoration: 'none' }}
+                    >
+                      {content}
+                    </Link>
+                  );
+                })}
 
                 {onLogout && (
                   <StyledSidebarNavigationItem

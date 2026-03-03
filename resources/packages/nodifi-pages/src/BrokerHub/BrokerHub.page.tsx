@@ -15,7 +15,7 @@ const BrokerHubPage = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title="Broker Hub" />
+        <PageTitle title="Resources" />
       </PageHeader>
       <BrokerHubCards />
     </PageContainer>

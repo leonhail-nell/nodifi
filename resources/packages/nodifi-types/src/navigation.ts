@@ -42,4 +42,5 @@ export type NavigationItem = {
   route: string;
   label: string;
   icon: typeof SvgIcon;
+  externalHref?: string;
 };
