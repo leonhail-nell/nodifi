@@ -18,12 +18,12 @@ class GetVehiclePhotosResponse extends AutograbResponse
         return [
             'images' => [
                 [
-                    'url' => 'https://images.autograb.com.au/vehicles/stock/example-high.jpg',
+                    'url' => asset('assets/img/autograb.svg'),
                     'type' => 'stock',
                     'match_confidence' => 'high',
                 ],
                 [
-                    'url' => 'https://images.autograb.com.au/vehicles/generated/example.jpg',
+                    'url' => asset('assets/img/autograb.svg'),
                     'type' => 'generated',
                     'match_confidence' => 'medium',
                 ],

@@ -77,7 +77,7 @@ export const Autograb = ({
   const makes = useAutograbFacets('make', { year }, !!year);
   const models = useAutograbFacets('model', { year, make }, !!year && !!make);
   const badges = useAutograbFacets('badge', { year, make, model }, !!year && !!make && !!model);
-  const searchResults = useAutograbSearchVehicles({ year, make, model, badge }, !!year && !!make && !!model);
+  const searchResults = useAutograbSearchVehicles({ year, make, model, badge }, !!year && !!make && !!model && !!badge);
 
   // VIN/Rego hooks (triggered via refetch on button click)
   const vinSearch = useAutograbVinSearch(vin);
