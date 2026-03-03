@@ -13,17 +13,20 @@ import { Alert, alpha, Button, ButtonBase, Chip, Divider, Stack, Typography } fr
 import { t } from '@nodifi/i18n';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import {
+  AddPersonConsumerDrawerContainer,
+  Modal,
   PageContainer,
   PageContent,
   PageHeader,
   PageLoader,
   PageTitle,
   StyledCard,
+  useModal,
   useNotifications,
   useValidatedParams,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 
 const IndividualApplicationHome = () => {
   const navigate = useNavigate();
@@ -31,6 +34,7 @@ const IndividualApplicationHome = () => {
   const { data: applicationData } = useCustomerIndividualApplication(application);
   const { mutate: submitApplication, isPending } = useSubmitCustomerApplication();
   const { addNotification } = useNotifications();
+  const [openAddPersonDrawer, closeAddPersonDrawer, isAddPersonDrawerOpen] = useModal(Modal.AddPersonConsumerDrawer);
 
   const formattedCreatedDate = useMemo(
     () =>
@@ -151,8 +155,7 @@ const IndividualApplicationHome = () => {
 
               {!applicationData.isSoleTrader && (applicationData.applicants.length ?? 0) <= 1 && (
                 <ButtonBase
-                  to={paths.applications.application.individual.people.create.href(application)}
-                  component={Link}
+                  onClick={openAddPersonDrawer}
                   disabled={applicationData.factFindLocked}
                   sx={(theme) => ({
                     width: '100%',
@@ -268,6 +271,14 @@ const IndividualApplicationHome = () => {
             </Button>
           </Stack>
         )}
+        <AddPersonConsumerDrawerContainer
+          open={isAddPersonDrawerOpen}
+          onClose={closeAddPersonDrawer}
+          application={application}
+          onSuccess={(person: App.ApplicationForms.Data.Responses.PersonData) =>
+            navigate(paths.applications.application.individual.people.person.href(application, person.id))
+          }
+        />
       </PageContent>
     </PageContainer>
   );

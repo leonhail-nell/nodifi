@@ -1,18 +1,26 @@
-import Add from '@mui/icons-material/Add';
 import LanOutlined from '@mui/icons-material/LanOutlined';
 import TableRowsIcon from '@mui/icons-material/TableRows';
 import { Button, List, Stack, Tab, Tabs, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router';
+import { Modal } from '../../constants';
+import { useCurrentUser, useModal } from '../../hooks';
 import { useRoleTreeViewModeContext } from '../../providers';
+import { EntityStructurePartKind } from '../../types';
+import { AddBusinessToEntityStructureDrawerContainer } from '../Applications/AddBusinessToEntityStructureDrawerContainer.component';
+import { AddPersonToEntityStructureDrawerContainer } from '../Applications/AddPersonToEntityStructureDrawerContainer.component';
+import { AddStructureMenu } from '../Applications/AddStructureMenu.component';
+import { EditSpvDialog } from '../Blocks/CommercialLending/Discovery/EditSpvDialog.component';
+import { EditGuarantorDialog } from '../Blocks/EditGuarantorDialog.component';
 import { RoleTreeListNode } from './RoleTreeListNode.component';
 
 interface RoleTreeListViewProps {
   roleTree?: App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData;
   currentStructureId?: string;
-  createSpvRoute?: string;
   isReadOnly?: boolean;
+  application?: string;
+  partKindId?: EntityStructurePartKind;
   handleChangePrimaryEntity?: () => void;
   handleNodeClick?: (structureId?: string, childId?: string) => void;
   handleNodeDelete?: (childId?: string) => void;
@@ -22,13 +30,49 @@ interface RoleTreeListViewProps {
 export const RoleTreeListView = ({
   roleTree,
   currentStructureId,
-  createSpvRoute = '',
   isReadOnly = false,
+  application = '',
+  partKindId,
   handleNodeClick,
   handleNodeDelete,
   handleStructureDelete,
 }: RoleTreeListViewProps) => {
   const { setViewMode } = useRoleTreeViewModeContext();
+  const { isNewCrm } = useCurrentUser();
+  const [editPurposeNode, setEditPurposeNode] = useState<{ id: string; purpose: string } | null>(null);
+  const [entityState, setEntityState] = useState<{ parentPartId: string; partKindId: EntityStructurePartKind } | null>(
+    null
+  );
+  const [openPersonDrawer, closePersonDrawer, isPersonDrawerOpen] = useModal(Modal.AddStructureIndividualDrawer);
+  const [openBusinessDrawer, closeBusinessDrawer, isBusinessDrawerOpen] = useModal(
+    Modal.AddStructureOrganisationDrawer
+  );
+
+  const handleAddPerson = useCallback(
+    (parentPartId: string, partKindId: EntityStructurePartKind) => {
+      setEntityState({ parentPartId, partKindId });
+      openPersonDrawer();
+    },
+    [openPersonDrawer]
+  );
+
+  const handleAddBusiness = useCallback(
+    (parentPartId: string, partKindId: EntityStructurePartKind) => {
+      setEntityState({ parentPartId, partKindId });
+      openBusinessDrawer();
+    },
+    [openBusinessDrawer]
+  );
+
+  const handlePersonDrawerClose = useCallback(() => {
+    closePersonDrawer();
+    setEntityState(null);
+  }, [closePersonDrawer]);
+
+  const handleBusinessDrawerClose = useCallback(() => {
+    closeBusinessDrawer();
+    setEntityState(null);
+  }, [closeBusinessDrawer]);
 
   const tabLabel = useCallback((node: App.ApplicationForms.RoleTree.Data.Responses.NodeData, isActive: boolean) => {
     return (
@@ -56,13 +100,17 @@ export const RoleTreeListView = ({
           hasSiblings={nodes.length > 1 && index < nodes.length - 1}
           handleNodeClick={() => handleNodeClick?.(node.id)}
           handleOnDeleteNode={() => handleNodeDelete?.(node.id)}
-          handleStructureDelete={() => handleStructureDelete?.(node.id)}
+          onEditPurpose={() => {
+            setEditPurposeNode({ id: node.id, purpose: node.meta.purpose });
+          }}
           renderChildren={(children) => renderTreeNodes(children, depth + 1)}
           isReadOnly={isReadOnly}
+          onAddPerson={handleAddPerson}
+          onAddBusiness={handleAddBusiness}
         />
       ));
     },
-    [handleNodeClick, handleNodeDelete, handleStructureDelete, isReadOnly]
+    [handleAddBusiness, handleAddPerson, handleNodeClick, handleNodeDelete, isReadOnly]
   );
 
   if (!roleTree) {
@@ -72,6 +120,41 @@ export const RoleTreeListView = ({
 
   return (
     <Stack spacing={2} alignItems={'center'}>
+      {partKindId === NodifiEnumKindsPart.SpecialPurposeVehicle && (
+        <EditSpvDialog
+          title={'Edit Purpose'}
+          purpose={editPurposeNode?.purpose ?? ''}
+          open={!!editPurposeNode}
+          spvId={editPurposeNode?.id}
+          onDelete={() => {
+            if (!editPurposeNode?.id) {
+              return;
+            }
+
+            handleStructureDelete?.(editPurposeNode.id);
+            setEditPurposeNode(null);
+          }}
+          onClose={() => setEditPurposeNode(null)}
+        />
+      )}
+
+      {partKindId === NodifiEnumKindsPart.Guarantor && (
+        <EditGuarantorDialog
+          title={'Edit Purpose'}
+          purpose={editPurposeNode?.purpose ?? ''}
+          open={!!editPurposeNode}
+          onDelete={() => {
+            if (!editPurposeNode?.id) {
+              return;
+            }
+
+            handleStructureDelete?.(editPurposeNode.id);
+            setEditPurposeNode(null);
+          }}
+          onClose={() => setEditPurposeNode(null)}
+        />
+      )}
+
       <ToggleButtonGroup
         exclusive
         sx={{
@@ -110,11 +193,9 @@ export const RoleTreeListView = ({
               ))}
             </Tabs>
 
-            <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
-              <Button variant={'text'} startIcon={<Add />} disabled={isReadOnly} component={Link} to={createSpvRoute}>
-                Entity
-              </Button>
-            </Stack>
+            {!isReadOnly && partKindId && (
+              <AddStructureMenu label={'Entity'} application={application} partKindId={partKindId} />
+            )}
           </Stack>
 
           <List disablePadding>{renderTreeNodes([currentStructure])}</List>
@@ -129,6 +210,30 @@ export const RoleTreeListView = ({
       >
         Show Tree View
       </Button>
+
+      {entityState?.partKindId && (
+        <>
+          <AddPersonToEntityStructureDrawerContainer
+            open={isPersonDrawerOpen}
+            onClose={handlePersonDrawerClose}
+            application={application}
+            parentPartId={entityState?.parentPartId}
+            partKindId={entityState.partKindId}
+            onSuccess={handlePersonDrawerClose}
+            canAccessCrm={isNewCrm}
+          />
+
+          <AddBusinessToEntityStructureDrawerContainer
+            open={isBusinessDrawerOpen}
+            onClose={handleBusinessDrawerClose}
+            application={application}
+            parentPartId={entityState?.parentPartId}
+            partKindId={entityState.partKindId}
+            onSuccess={handleBusinessDrawerClose}
+            canAccessCrm={isNewCrm}
+          />
+        </>
+      )}
     </Stack>
   );
 };

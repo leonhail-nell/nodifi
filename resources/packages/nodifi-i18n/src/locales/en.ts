@@ -71,7 +71,7 @@ export default {
     [NodifiEnumKindsPart.NonBorrowingSpouse]: "Non Borrowing Spouse",
     [NodifiEnumKindsPart.Partner]: "Partner",
     [NodifiEnumKindsPart.Trustee]: "Trustee",
-    [NodifiEnumKindsPart.SpecialPurposeVehicle]: "SPV",
+    [NodifiEnumKindsPart.SpecialPurposeVehicle]: "Entity",
     [NodifiEnumValuesEmploymentJobStatus.FullTime]: "Full-Time",
     [NodifiEnumValuesEmploymentJobStatus.PartTime]: "Part-Time",
     [NodifiEnumValuesEmploymentJobStatus.Casual]: "Casual",

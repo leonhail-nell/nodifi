@@ -15,11 +15,13 @@ export const individualPeopleLoader = async ({ queryClient, application }: Indiv
     queryFn: () => clientApi.get(`applications/${application}/forms/people/applicants`),
   });
 
-  if (applicants.length > 0 && applicants.at(0)?.entity.id) {
+  const firstApplicant = applicants.at(0);
+
+  if (firstApplicant?.entity.id) {
     return redirect(
-      paths.applications.application.individual.people.person.href(application, applicants.at(0)?.entity.id)
+      paths.applications.application.individual.income.person.href(application, firstApplicant?.entity.id)
     );
   }
 
-  return redirect(paths.applications.application.individual.people.create.href(application));
+  return null;
 };

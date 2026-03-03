@@ -2,7 +2,6 @@ import { individuals as individualPaths } from '@nodifi/paths/shared/individuals
 import { CrmEnumsEntityType, EnumsApplicableEntityType, NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { useAddPersonConsumer, useDebounce, useGetAvailableContacts, useGetDuplicateIndividuals } from '../../hooks';
-import { usePlatformContext } from '../../providers';
 import { AddPersonConsumerDrawerSchemaType } from '../../schemas';
 import { GetApplicableEntitySchemaType } from '../../schemas/GetApplicableEntity.schema';
 import { IndividualPartKind } from '../../types';
@@ -12,22 +11,21 @@ type AddPersonConsumerDrawerContainerProps = {
   open: boolean;
   onClose: () => void;
   application: string;
-  canAccessCrm?: boolean;
   onSuccess: (person: App.ApplicationForms.Data.Responses.PersonData) => void;
+  canAccessCrm?: boolean;
 };
 
 export const AddPersonConsumerDrawerContainer = ({
   open,
   onClose,
   application,
-  canAccessCrm = false,
   onSuccess,
+  canAccessCrm = false,
 }: AddPersonConsumerDrawerContainerProps) => {
-  const { isCustomerPortal } = usePlatformContext();
   const [filters, setFilters] = useState<GetApplicableEntitySchemaType>({});
   const debouncedFilters = useDebounce(filters, 400);
 
-  const { data: contacts, isPending: isLoading } = useGetAvailableContacts(application, debouncedFilters, open);
+  const { data: contacts, isPending: isLoading } = useGetAvailableContacts(application, debouncedFilters, true, open);
   const { mutate: addPerson, isPending: isMutating } = useAddPersonConsumer();
   const { data: individualDuplicateData } = useGetDuplicateIndividuals(
     {
@@ -37,7 +35,7 @@ export const AddPersonConsumerDrawerContainer = ({
       email: debouncedFilters.email ?? undefined,
     },
     {
-      enabled: !!debouncedFilters.firstName && !!debouncedFilters.lastName && canAccessCrm && !isCustomerPortal,
+      enabled: !!debouncedFilters.firstName && !!debouncedFilters.lastName && canAccessCrm,
     }
   );
 
@@ -59,10 +57,10 @@ export const AddPersonConsumerDrawerContainer = ({
 
   const getEntityHref = useCallback(
     (contact: App.Data.ApplicableEntityData) =>
-      canAccessCrm && !isCustomerPortal && contact.linkedCrmId
+      canAccessCrm && contact.linkedCrmId
         ? individualPaths.individuals.individual.home.href(contact.linkedCrmId)
         : undefined,
-    [canAccessCrm, isCustomerPortal]
+    [canAccessCrm]
   );
 
   const individualPartKind = useMemo<IndividualPartKind>(
@@ -118,8 +116,8 @@ export const AddPersonConsumerDrawerContainer = ({
   return (
     <AddEntityDrawer
       open={open}
-      title={'Add Person'}
-      actionLabel={'Create Person'}
+      title={'Add Individual'}
+      actionLabel={'Add Individual'}
       type={CrmEnumsEntityType.Individual}
       onClose={onClose}
       onSearchChange={handleSearchChange}
@@ -132,6 +130,7 @@ export const AddPersonConsumerDrawerContainer = ({
       errorText={errorText}
       displayWatchState
       partKind={individualPartKind}
+      useNewCRM={canAccessCrm}
     />
   );
 };

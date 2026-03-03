@@ -331,7 +331,6 @@ export { useApplicants } from './ConsumerAsset/People/useApplicants';
 export { useChangePersonRole } from './ConsumerAsset/People/useChangePersonRole';
 export { useCopyableAddresses } from './ConsumerAsset/People/useCopyableAddresses';
 export { useCopyableAddressHistories } from './ConsumerAsset/People/useCopyableAddressHistories';
-
 export { useOrphanedPeople } from './ConsumerAsset/People/useOrphanedPeople';
 export { useRemovePerson } from './ConsumerAsset/People/useRemovePerson';
 

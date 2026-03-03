@@ -1,10 +1,10 @@
 import { Stack, Typography } from '@mui/material';
 import { NodifiEnumKindsBusiness, NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
-import { useNavigate, useParams, useRevalidator } from 'react-router';
+import { useNavigate, useRevalidator } from 'react-router';
 import { Handle, HandleType, NodeProps, Position } from 'reactflow';
-import { useDeleteNode } from '../../../../hooks';
-import { useNotifications } from '../../../../providers/NotificationsProvider';
+import { useDeleteNode, useValidatedParams } from '../../../../hooks';
+import { useNotifications, useRoleTreeDrawerActions } from '../../../../providers';
 import { NodeData } from '../../../../types';
 import { DeleteDialog } from '../../../common/DeleteDialog.component';
 import { Node } from '../../../common/Node.component';
@@ -13,10 +13,11 @@ import { NodeControl } from './NodeControl.component';
 export const RoleTreeNode = (props: NodeProps<NodeData>) => {
   const [open, setOpen] = useState(false);
   const deleteNode = useDeleteNode();
-  const { application } = useParams();
+  const { application } = useValidatedParams('application');
   const notifications = useNotifications();
   const revalidator = useRevalidator();
   const navigate = useNavigate();
+  const { onAddPerson, onAddBusiness } = useRoleTreeDrawerActions();
 
   const handleProps = useCallback((type: HandleType, position: Position) => {
     return {
@@ -27,9 +28,15 @@ export const RoleTreeNode = (props: NodeProps<NodeData>) => {
     };
   }, []);
 
-  const isPrimaryBorrower = props.data.partKindId === NodifiEnumKindsPart.Applicant;
-  const isSpv = props.data.partKindId === NodifiEnumKindsPart.SpecialPurposeVehicle;
-  const isGuarantor = props.data.partKindId === NodifiEnumKindsPart.Guarantor;
+  const isPrimaryBorrower = useMemo(
+    () => props.data.partKindId === NodifiEnumKindsPart.Applicant,
+    [props.data.partKindId]
+  );
+  const isSpv = useMemo(
+    () => props.data.partKindId === NodifiEnumKindsPart.SpecialPurposeVehicle,
+    [props.data.partKindId]
+  );
+  const isGuarantor = useMemo(() => props.data.partKindId === NodifiEnumKindsPart.Guarantor, [props.data.partKindId]);
 
   const hideDeleteAction = useMemo(
     () => isPrimaryBorrower || isSpv || isGuarantor,
@@ -62,11 +69,6 @@ export const RoleTreeNode = (props: NodeProps<NodeData>) => {
             Are you sure you want to delete {props.data.entityName} from the structure? Any child nodes will also be
             unlinked from the tree.
           </Typography>
-
-          <Typography>
-            This action cannot be undone, however the entity details are not deleted and can be re-added under the
-            select existing option when adding an entity.
-          </Typography>
         </Stack>
       </DeleteDialog>
 
@@ -86,7 +88,6 @@ export const RoleTreeNode = (props: NodeProps<NodeData>) => {
             props.data.kindId === NodifiEnumKindsBusiness.Company ||
             props.data.kindId === NodifiEnumKindsBusiness.Partnership) && (
             <NodeControl
-              nodeId={props.data.nodeId}
               type={props.data.kindId}
               sx={{
                 position: 'absolute',
@@ -94,6 +95,8 @@ export const RoleTreeNode = (props: NodeProps<NodeData>) => {
                 transform: 'translateX(-50%)',
                 bottom: -42,
               }}
+              onSelectIndividual={(kindId) => onAddPerson(props.data.nodeId, kindId)}
+              onSelectBusiness={(kindId) => onAddBusiness(props.data.nodeId, kindId)}
             />
           )
         }

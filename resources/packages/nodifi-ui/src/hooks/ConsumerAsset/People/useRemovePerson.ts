@@ -27,6 +27,9 @@ export const useRemovePerson = () => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.applications.forms.roleTree.orphans(application),
       });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.applications.availableContacts(application),
+      });
     },
   });
 };

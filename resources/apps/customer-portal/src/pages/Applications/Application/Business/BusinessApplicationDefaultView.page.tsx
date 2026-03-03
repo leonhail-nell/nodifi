@@ -7,6 +7,7 @@ import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { Alert, Button, Chip, Divider, Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
   EntitySearchDrawer,
   LayoutGrid,
@@ -63,6 +64,37 @@ export const BusinessApplicationDefaultView = () => {
     [addNotification, application, deleteNode]
   );
 
+  const handleStructureDelete = useCallback(
+    (structureId?: string) => {
+      if (!structureId || !applicationData?.roleTree.structures) {
+        console.error('Missing structure id needed to delete a guarantor');
+        return;
+      }
+
+      deleteNode(
+        { application, node: structureId },
+        {
+          onSuccess: () => {
+            addNotification({ title: 'Entity Structure deleted successfully', severity: 'success' });
+
+            // Find the first structure id that is not the current structure
+            const nextStructure = applicationData?.roleTree.structures.find(
+              (s: App.ApplicationForms.RoleTree.Data.Responses.NodeData) => s.id !== structureId
+            );
+
+            navigate(
+              nextStructure
+                ? paths.applications.application.business.entities.structure.href(application, nextStructure?.id || '')
+                : paths.applications.application.business.href(application)
+            );
+          },
+          onError: () => addNotification({ title: 'Error deleting entity structure', severity: 'error' }),
+        }
+      );
+    },
+    [addNotification, application, applicationData?.roleTree.structures, deleteNode, navigate]
+  );
+
   const formattedCreatedDate = useMemo(
     () =>
       applicationData?.createdAt
@@ -75,10 +107,6 @@ export const BusinessApplicationDefaultView = () => {
   );
 
   const handleSubmitApplication = () => {
-    if (!application) {
-      console.error('Application ID is missing. Cannot submit application.');
-      return;
-    }
     submitApplication(application, {
       onSuccess: () => {
         addNotification({
@@ -173,10 +201,12 @@ export const BusinessApplicationDefaultView = () => {
             <RoleTreeListView
               isReadOnly={applicationData.factFindLocked}
               roleTree={applicationData.roleTree}
-              createSpvRoute={paths.applications.application.business.entities.create.href(application)}
+              partKindId={NodifiEnumKindsPart.SpecialPurposeVehicle}
+              application={application}
               currentStructureId={structure}
               handleNodeClick={handleNodeClick}
               handleNodeDelete={handleNodeDelete}
+              handleStructureDelete={handleStructureDelete}
             />
           </Stack>
         )}

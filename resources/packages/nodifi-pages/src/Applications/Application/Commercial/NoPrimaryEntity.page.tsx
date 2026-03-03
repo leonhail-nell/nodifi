@@ -10,11 +10,7 @@ const NoPrimaryEntity = () => {
       <Stack width={'100%'} height={'100%'} direction={'row'} justifyContent={'center'} alignContent={'center'}>
         <Stack alignContent={'center'} justifyContent={'center'} width={350}>
           <PrimaryBorrowerRequiredPrompt
-            primaryButtonLink={paths.applications.application.commercial.enquiry.primaryEntity.create.href(application)}
-            showSecondaryButton
-            secondaryButtonLink={paths.applications.application.commercial.enquiry.primaryIndividual.create.href(
-              application
-            )}
+            primaryButtonLink={paths.applications.application.commercial.enquiry.href(application)}
           />
         </Stack>
       </Stack>

@@ -1,10 +1,10 @@
 import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { useCustomerBusinessApplication } from '@/hooks/useCustomerBusinessApplication';
-import Add from '@mui/icons-material/Add';
-import { Button, Stack, Tab, Tabs, Typography } from '@mui/material';
+import { Stack, Tab, Tabs, Typography } from '@mui/material';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
+  AddStructureMenu,
   PageContainer,
   PageContent,
   PageHeader,
@@ -12,12 +12,13 @@ import {
   RoleTreeFlow,
   useNavigation,
   useRoleTreeViewModeContext,
+  useValidatedParams,
 } from '@nodifi/ui';
 import { useMemo } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link } from 'react-router';
 
 export const BusinessTreeView = () => {
-  const { application, structure } = useParams();
+  const { application, structure } = useValidatedParams(['application', 'structure']);
   const { setViewMode } = useRoleTreeViewModeContext();
   const { onBackNavigation, backNavigationLabel } = useNavigation({
     onNavigate: () => setViewMode('list'),
@@ -30,8 +31,7 @@ export const BusinessTreeView = () => {
     [applicationData?.roleTree.structures, structure]
   );
 
-  if (!application || !structure || !applicationData?.roleTree.structures) {
-    console.error('Missing required parameters to view role tree');
+  if (!applicationData?.roleTree.structures) {
     return null;
   }
 
@@ -77,17 +77,12 @@ export const BusinessTreeView = () => {
             ))}
           </Tabs>
 
-          <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
-            <Button
-              variant={'text'}
-              startIcon={<Add />}
-              component={Link}
-              to={paths.applications.application.business.entities.create.href(application)}
-              disabled={applicationData?.factFindLocked}
-            >
-              Entity
-            </Button>
-          </Stack>
+          <AddStructureMenu
+            label={'Entity'}
+            application={application}
+            partKindId={NodifiEnumKindsPart.SpecialPurposeVehicle}
+            disabled={applicationData?.factFindLocked}
+          />
         </Stack>
 
         {currentStructure && (

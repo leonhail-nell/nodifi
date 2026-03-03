@@ -1,17 +1,22 @@
-import Add from '@mui/icons-material/Add';
-import { Button, Stack, Tab, Tabs, Typography } from '@mui/material';
-import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
-import { PageLoader, useEntityStructureLayoutRoute, useGuarantorRoleTree } from '@nodifi/ui';
+import { Stack, Tab, Tabs, Typography } from '@mui/material';
+import { applications as paths } from '@nodifi/paths/shared/applications.paths';
+import { NodifiEnumKindsPart } from '@nodifi/types';
+import {
+  AddStructureMenu,
+  PageLoader,
+  useEntityStructureLayoutRoute,
+  useGuarantorRoleTree,
+  useValidatedParams,
+} from '@nodifi/ui';
 import { getNodeTitle } from '@nodifi/utils';
 import { useState } from 'react';
-import { Link, Outlet, useNavigate, useParams } from 'react-router';
+import { Link, Outlet } from 'react-router';
 
-export const GuarantorRoleTreeLayout = () => {
-  const { application } = useParams();
+const GuarantorRoleTreeLayout = () => {
+  const { application } = useValidatedParams('application');
   const { data, isLoading } = useGuarantorRoleTree(application);
   const { isRoute } = useEntityStructureLayoutRoute();
   const [currentTab, setCurrentTab] = useState<string | false>(false);
-  const navigate = useNavigate();
 
   if (isLoading) {
     return <PageLoader isLoading />;
@@ -47,16 +52,7 @@ export const GuarantorRoleTreeLayout = () => {
             ))}
           </Tabs>
 
-          <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
-            <Button
-              variant={'text'}
-              color={'primary'}
-              startIcon={<Add />}
-              onClick={() => navigate(paths.applications.application.individual.guarantor.create.href(application))}
-            >
-              Guarantor
-            </Button>
-          </Stack>
+          <AddStructureMenu label={'Guarantor'} application={application} partKindId={NodifiEnumKindsPart.Guarantor} />
         </Stack>
       )}
 
@@ -64,3 +60,5 @@ export const GuarantorRoleTreeLayout = () => {
     </Stack>
   );
 };
+
+export default GuarantorRoleTreeLayout;

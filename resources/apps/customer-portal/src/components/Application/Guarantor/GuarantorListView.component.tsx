@@ -1,5 +1,6 @@
 import { NavigationBack } from '@/components/common/NavigationBack.component';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
   PageContainer,
   PageContent,
@@ -109,7 +110,8 @@ export const GuarantorListView = () => {
       <PageContent isLoading={isLoading}>
         <RoleTreeListView
           roleTree={roleTree}
-          createSpvRoute={paths.applications.application.individual.guarantor.create.href(application)}
+          partKindId={NodifiEnumKindsPart.Guarantor}
+          application={application}
           currentStructureId={structure}
           handleNodeClick={handleNodeClick}
           handleNodeDelete={handleNodeDelete}

@@ -12,7 +12,7 @@ export const getApplicableEntitySchema = z.object({
     .or(z.literal(''))
     .optional()
     .nullable(),
-  email: z.string().email().or(z.literal('')).optional().nullable(),
+  email: z.email().or(z.literal('')).optional().nullable(),
   abn: z
     .string()
     .min(11, { error: t('maskedNumber.abn', { ns: 'fields' }) })

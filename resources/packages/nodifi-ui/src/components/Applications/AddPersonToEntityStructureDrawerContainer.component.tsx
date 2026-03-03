@@ -11,7 +11,6 @@ import {
   useGetAvailableContacts,
   useGetDuplicateIndividuals,
 } from '../../hooks';
-import { usePlatformContext } from '../../providers';
 import { GetApplicableEntitySchemaType } from '../../schemas/GetApplicableEntity.schema';
 import { EntityStructurePartKind } from '../../types';
 import { AddEntityDrawer } from '../Organisations/AddEntityDrawer.component';
@@ -20,22 +19,21 @@ type AddPersonToEntityStructureDrawerContainerProps = {
   open: boolean;
   onClose: () => void;
   application: string;
-  canAccessCrm?: boolean;
   onSuccess: () => void;
   parentPartId?: string;
   partKindId: EntityStructurePartKind;
+  canAccessCrm?: boolean;
 };
 
 export const AddPersonToEntityStructureDrawerContainer = ({
   open,
   onClose,
   application,
-  canAccessCrm = false,
   onSuccess,
   parentPartId,
   partKindId,
+  canAccessCrm = false,
 }: AddPersonToEntityStructureDrawerContainerProps) => {
-  const { isCustomerPortal } = usePlatformContext();
   const [filters, setFilters] = useState<GetApplicableEntitySchemaType>({});
   const debouncedFilters = useDebounce(filters, 400);
 
@@ -47,7 +45,12 @@ export const AddPersonToEntityStructureDrawerContainer = ({
     };
   }, [debouncedFilters, parentPartId, partKindId]);
 
-  const { data: contacts, isPending: isLoading } = useGetAvailableContacts(application, searchParams, open);
+  const { data: contacts, isPending: isLoading } = useGetAvailableContacts(
+    application,
+    searchParams,
+    !parentPartId,
+    open
+  );
 
   const { mutate: addPersonToEntity, isPending: addPersonToEntityPending } = useAddPersonToEntityStructure();
   const { mutate: addPersonApplicant, isPending: addPersonApplicantPending } = useAddPersonApplicantToEntityStructure();
@@ -67,7 +70,7 @@ export const AddPersonToEntityStructureDrawerContainer = ({
       email: debouncedFilters.email ?? undefined,
     },
     {
-      enabled: !!debouncedFilters.firstName && !!debouncedFilters.lastName && canAccessCrm && !isCustomerPortal,
+      enabled: !!debouncedFilters.firstName && !!debouncedFilters.lastName && canAccessCrm,
     }
   );
 
@@ -87,15 +90,14 @@ export const AddPersonToEntityStructureDrawerContainer = ({
     setFilters(searchFilters);
   }, []);
 
-  const title = useMemo(() => `Add ${t(partKindId, { ns: 'kinds' })}`, [partKindId]);
-  const actionLabel = useMemo(() => `Create ${t(partKindId, { ns: 'kinds' })}`, [partKindId]);
+  const titleAndAction = useMemo(() => `Add ${t(partKindId, { ns: 'kinds' })}`, [partKindId]);
 
   const getEntityHref = useCallback(
     (contact: App.Data.ApplicableEntityData) =>
-      canAccessCrm && !isCustomerPortal && contact.linkedCrmId
+      canAccessCrm && contact.linkedCrmId
         ? individualPaths.individuals.individual.home.href(contact.linkedCrmId)
         : undefined,
-    [canAccessCrm, isCustomerPortal]
+    [canAccessCrm]
   );
 
   const handleLinkExisting = useCallback(
@@ -196,8 +198,8 @@ export const AddPersonToEntityStructureDrawerContainer = ({
   return (
     <AddEntityDrawer
       open={open}
-      title={title}
-      actionLabel={actionLabel}
+      title={titleAndAction}
+      actionLabel={titleAndAction}
       type={CrmEnumsEntityType.Individual}
       onClose={onClose}
       onSearchChange={handleSearchChange}

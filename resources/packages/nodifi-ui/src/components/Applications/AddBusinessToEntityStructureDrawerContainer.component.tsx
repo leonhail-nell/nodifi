@@ -11,7 +11,6 @@ import {
   useGetAvailableOrganisations,
   useGetDuplicateOrganisations,
 } from '../../hooks';
-import { usePlatformContext } from '../../providers';
 import { GetApplicableEntitySchemaType } from '../../schemas/GetApplicableEntity.schema';
 import { EntityStructurePartKind } from '../../types';
 import { AddEntityDrawer } from '../Organisations/AddEntityDrawer.component';
@@ -20,22 +19,21 @@ type AddBusinessToEntityStructureDrawerContainerProps = {
   open: boolean;
   onClose: () => void;
   application: string;
-  canAccessCrm?: boolean;
   onSuccess: () => void;
   parentPartId?: string;
   partKindId: EntityStructurePartKind;
+  canAccessCrm?: boolean;
 };
 
 export const AddBusinessToEntityStructureDrawerContainer = ({
   open,
   onClose,
   application,
-  canAccessCrm = false,
   onSuccess,
   parentPartId,
   partKindId,
+  canAccessCrm = false,
 }: AddBusinessToEntityStructureDrawerContainerProps) => {
-  const { isCustomerPortal } = usePlatformContext();
   const [filters, setFilters] = useState<GetApplicableEntitySchemaType>({});
   const debouncedFilters = useDebounce(filters, 400);
 
@@ -47,7 +45,12 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
     };
   }, [debouncedFilters, parentPartId, partKindId]);
 
-  const { data: organisations, isPending: isLoading } = useGetAvailableOrganisations(application, searchParams, open);
+  const { data: organisations, isPending: isLoading } = useGetAvailableOrganisations(
+    application,
+    searchParams,
+    !parentPartId,
+    open
+  );
 
   const { mutate: addBusinessToEntity, isPending: addBusinessToEntityPending } = useAddBusinessToEntityStructure();
   const { mutate: addBusinessApplicant, isPending: addBusinessApplicantPending } =
@@ -69,7 +72,7 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
       acn: debouncedFilters.acn ?? undefined,
     },
     {
-      enabled: !!debouncedFilters.entityName && canAccessCrm && !isCustomerPortal,
+      enabled: !!debouncedFilters.entityName && canAccessCrm,
     }
   );
 
@@ -100,15 +103,14 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
     setFilters(searchFilters);
   }, []);
 
-  const title = useMemo(() => `Add ${t(partKindId, { ns: 'kinds' })}`, [partKindId]);
-  const actionLabel = useMemo(() => `Create ${t(partKindId, { ns: 'kinds' })}`, [partKindId]);
+  const titleAndAction = useMemo(() => `Add ${t(partKindId, { ns: 'kinds' })}`, [partKindId]);
 
   const getEntityHref = useCallback(
     (contact: App.Data.ApplicableEntityData) =>
-      canAccessCrm && !isCustomerPortal && contact.linkedCrmId
+      canAccessCrm && contact.linkedCrmId
         ? organisationPaths.organisations.organisation.home.href(contact.linkedCrmId)
         : undefined,
-    [canAccessCrm, isCustomerPortal]
+    [canAccessCrm]
   );
 
   const handleLinkExisting = useCallback(
@@ -209,8 +211,8 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
   return (
     <AddEntityDrawer
       open={open}
-      title={title}
-      actionLabel={actionLabel}
+      title={titleAndAction}
+      actionLabel={titleAndAction}
       type={CrmEnumsEntityType.Organisation}
       onClose={onClose}
       onSearchChange={handleSearchChange}
@@ -224,6 +226,7 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
       errorText={errorText}
       displayWatchState
       partKind={partKindId}
+      useNewCRM={canAccessCrm}
     />
   );
 };

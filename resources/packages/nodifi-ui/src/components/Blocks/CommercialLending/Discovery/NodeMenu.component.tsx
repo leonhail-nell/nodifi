@@ -1,112 +1,81 @@
 import { Menu, MenuItem } from '@mui/material';
-import { NodifiEnumKindsBusiness, NodifiEnumKindsPart, TypeOfNodifiEnumKindsBusiness } from '@nodifi/types';
-import { Link } from 'react-router';
+import { t } from '@nodifi/i18n';
+import {
+  EnumsApplicableEntityType,
+  NodifiEnumKindsBusiness,
+  NodifiEnumKindsPart,
+  TypeOfEnumsApplicableEntityType,
+  TypeOfNodifiEnumKindsBusiness,
+} from '@nodifi/types';
+import { EntityStructurePartKind } from '../../../../types';
 
 interface NodeMenuProps {
-  nodeId: string;
   type: Exclude<TypeOfNodifiEnumKindsBusiness, '5-1'>;
   anchorEl: HTMLElement | null;
   onClose: () => void;
+  onSelectIndividual?: (partKindId: EntityStructurePartKind) => void;
+  onSelectBusiness?: (partKindId: EntityStructurePartKind) => void;
 }
 
-export const NodeMenu = ({ nodeId, type, anchorEl, onClose }: NodeMenuProps) => {
+type MenuItemConfig = {
+  label: string;
+  entityType: TypeOfEnumsApplicableEntityType;
+  partKindId: EntityStructurePartKind;
+};
+
+export const NodeMenu = ({ type, anchorEl, onClose, onSelectIndividual, onSelectBusiness }: NodeMenuProps) => {
   const open = Boolean(anchorEl);
 
-  const menuItems = {
+  const menuItems: Record<string, MenuItemConfig[]> = {
     [NodifiEnumKindsBusiness.Company]: [
       {
-        label: 'Director',
-        to: `${nodeId}/person/create`,
-        state: {
-          partKind: {
-            id: NodifiEnumKindsPart.Director,
-            name: 'Director',
-          },
-        },
+        label: t(NodifiEnumKindsPart.Director, { ns: 'kinds' }),
+        entityType: EnumsApplicableEntityType.Individual,
+        partKindId: NodifiEnumKindsPart.Director,
       },
       {
-        label: 'Beneficial Owner (Business)',
-        to: `${nodeId}/business/create`,
-        state: {
-          partKind: {
-            id: NodifiEnumKindsPart.BeneficialOwner,
-            name: 'Beneficial Owner',
-          },
-        },
+        label: `${t(NodifiEnumKindsPart.BeneficialOwner, { ns: 'kinds' })} (Business)`,
+        entityType: EnumsApplicableEntityType.Organisation,
+        partKindId: NodifiEnumKindsPart.BeneficialOwner,
       },
       {
-        label: 'Beneficial Owner (Individual)',
-        to: `${nodeId}/person/create`,
-        state: {
-          partKind: {
-            id: NodifiEnumKindsPart.BeneficialOwner,
-            name: 'Beneficial Owner',
-          },
-        },
+        label: `${t(NodifiEnumKindsPart.BeneficialOwner, { ns: 'kinds' })} (Individual)`,
+        entityType: EnumsApplicableEntityType.Individual,
+        partKindId: NodifiEnumKindsPart.BeneficialOwner,
       },
     ],
     [NodifiEnumKindsBusiness.Trust]: [
       {
-        label: 'Trustee (Business)',
-        to: `${nodeId}/business/create`,
-        state: {
-          partKind: {
-            id: NodifiEnumKindsPart.Trustee,
-            name: 'Trustee',
-          },
-        },
+        label: `${t(NodifiEnumKindsPart.Trustee, { ns: 'kinds' })} (Business)`,
+        entityType: EnumsApplicableEntityType.Organisation,
+        partKindId: NodifiEnumKindsPart.Trustee,
       },
       {
-        label: 'Trustee (Individual)',
-        to: `${nodeId}/person/create`,
-        state: {
-          partKind: {
-            id: NodifiEnumKindsPart.Trustee,
-            name: 'Trustee',
-          },
-        },
+        label: `${t(NodifiEnumKindsPart.Trustee, { ns: 'kinds' })} (Individual)`,
+        entityType: EnumsApplicableEntityType.Individual,
+        partKindId: NodifiEnumKindsPart.Trustee,
       },
       {
-        label: 'Beneficial Owner (Business)',
-        to: `${nodeId}/business/create`,
-        state: {
-          partKind: {
-            id: NodifiEnumKindsPart.BeneficialOwner,
-            name: 'Beneficial Owner (Business)',
-          },
-        },
+        label: `${t(NodifiEnumKindsPart.BeneficialOwner, { ns: 'kinds' })} (Business)`,
+        entityType: EnumsApplicableEntityType.Organisation,
+        partKindId: NodifiEnumKindsPart.BeneficialOwner,
       },
       {
-        label: 'Beneficial Owner (Individual)',
-        to: `${nodeId}/person/create`,
-        state: {
-          partKind: {
-            id: NodifiEnumKindsPart.BeneficialOwner,
-            name: 'Beneficial Owner (Individual)',
-          },
-        },
+        label: `${t(NodifiEnumKindsPart.BeneficialOwner, { ns: 'kinds' })} (Individual)`,
+        entityType: EnumsApplicableEntityType.Individual,
+        partKindId: NodifiEnumKindsPart.BeneficialOwner,
       },
     ],
     [NodifiEnumKindsBusiness.Partnership]: [
       {
-        label: 'Partner (Business)',
-        to: `${nodeId}/business/create`,
-        state: {
-          partKind: {
-            id: NodifiEnumKindsPart.Partner,
-            name: 'Partner',
-          },
-        },
+        label: `${t(NodifiEnumKindsPart.Partner, { ns: 'kinds' })} (Business)`,
+        entityType: EnumsApplicableEntityType.Organisation,
+        partKindId: NodifiEnumKindsPart.Partner,
       },
       {
-        label: 'Partner (Individual)',
-        to: `${nodeId}/person/create`,
-        state: {
-          partKind: {
-            id: NodifiEnumKindsPart.Partner,
-            name: 'Partner',
-          },
-        },
+        label: `${t(NodifiEnumKindsPart.Partner, { ns: 'kinds' })} (Individual)`,
+        entityType: EnumsApplicableEntityType.Individual,
+        partKindId: NodifiEnumKindsPart.Partner,
       },
     ],
   };
@@ -128,9 +97,19 @@ export const NodeMenu = ({ nodeId, type, anchorEl, onClose }: NodeMenuProps) => 
       slotProps={{ paper: { sx: { width: 280 } } }}
     >
       {menuItems[type].map((item, idx) => (
-        <Link key={idx} to={item.to} state={item.state}>
-          <MenuItem onClick={onClose}>{item.label}</MenuItem>
-        </Link>
+        <MenuItem
+          key={idx}
+          onClick={() => {
+            if (item.entityType === EnumsApplicableEntityType.Individual) {
+              onSelectIndividual?.(item.partKindId);
+            } else {
+              onSelectBusiness?.(item.partKindId);
+            }
+            onClose();
+          }}
+        >
+          {item.label}
+        </MenuItem>
       ))}
     </Menu>
   );

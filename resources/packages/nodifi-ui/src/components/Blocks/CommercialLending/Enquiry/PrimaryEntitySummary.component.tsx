@@ -3,10 +3,15 @@ import Edit from '@mui/icons-material/Edit';
 import Shuffle from '@mui/icons-material/Shuffle';
 import { Button, Stack, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
-import { ApplicationFormsEnquiryEnumsCommercialEntityType } from '@nodifi/types';
+import { ApplicationFormsEnquiryEnumsCommercialEntityType, NodifiEnumKindsPart } from '@nodifi/types';
 import { formatAbn, formatAcn } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { Modal } from '../../../../constants/modal';
+import { useCurrentUser } from '../../../../hooks/useCurrentUser';
+import { useModal } from '../../../../hooks/useModal';
+import { AddBusinessToEntityStructureDrawerContainer } from '../../../Applications/AddBusinessToEntityStructureDrawerContainer.component';
+import { AddPersonToEntityStructureDrawerContainer } from '../../../Applications/AddPersonToEntityStructureDrawerContainer.component';
 import { KeyValue } from '../../../common/KeyValue.component';
 import { LayoutGrid } from '../../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../../common/LayoutGrid/LayoutGridItem';
@@ -18,12 +23,36 @@ interface PrimaryEntitySummaryProps {
 }
 
 export const PrimaryEntitySummary = ({ application, openModal, activeBorrower }: PrimaryEntitySummaryProps) => {
+  const { isNewCrm } = useCurrentUser();
+  const [openBusinessDrawer, closeBusinessDrawer, isBusinessDrawerOpen] = useModal(
+    Modal.AddStructureOrganisationDrawer
+  );
+  const [openIndividualDrawer, closeIndividualDrawer, isIndividualDrawerOpen] = useModal(
+    Modal.AddStructureIndividualDrawer
+  );
+
   const isIndividual = useMemo(
     () =>
       activeBorrower?.entityType === ApplicationFormsEnquiryEnumsCommercialEntityType.Individual ||
       activeBorrower?.entityType === ApplicationFormsEnquiryEnumsCommercialEntityType.SoleTrader,
     [activeBorrower]
   );
+
+  const editLink = useMemo(() => {
+    if (isIndividual) {
+      return paths.applications.application.commercial.discovery.roleTree.structure.node.details.person.href(
+        application,
+        activeBorrower?.applicantPartId,
+        activeBorrower?.applicantPartId
+      );
+    }
+
+    return paths.applications.application.commercial.discovery.roleTree.structure.node.details.business.href(
+      application,
+      activeBorrower?.applicantPartId,
+      activeBorrower?.applicantPartId
+    );
+  }, [isIndividual, application, activeBorrower?.applicantPartId]);
 
   return (
     <>
@@ -42,21 +71,19 @@ export const PrimaryEntitySummary = ({ application, openModal, activeBorrower }:
         ) : (
           <Stack direction={'row'} spacing={1}>
             <Button
-              component={Link}
-              to={paths.applications.application.commercial.enquiry.primaryEntity.create.href(application)}
               variant={'contained'}
               data-testid={'page-borrower-button-set'}
               startIcon={<Add />}
+              onClick={openBusinessDrawer}
             >
               Organisation
             </Button>
 
             <Button
-              component={Link}
-              to={paths.applications.application.commercial.enquiry.primaryIndividual.create.href(application)}
               variant={'contained'}
               data-testid={'page-borrower-button-set'}
               startIcon={<Add />}
+              onClick={openIndividualDrawer}
             >
               Individual
             </Button>
@@ -81,21 +108,12 @@ export const PrimaryEntitySummary = ({ application, openModal, activeBorrower }:
             <Button
               key={'Borrower'}
               component={Link}
-              to={
-                isIndividual
-                  ? paths.applications.application.commercial.enquiry.primaryIndividual.edit.href(
-                      application,
-                      activeBorrower.id
-                    )
-                  : paths.applications.application.commercial.enquiry.primaryEntity.edit.href(
-                      application,
-                      activeBorrower.id
-                    )
-              }
+              to={editLink || ''}
               variant={'text'}
               data-testid={'page-borrower-button-edit'}
               color={'info'}
               startIcon={<Edit fontSize={'small'} />}
+              disabled={!editLink}
             >
               Edit
             </Button>
@@ -143,6 +161,24 @@ export const PrimaryEntitySummary = ({ application, openModal, activeBorrower }:
           />
         </Stack>
       )}
+
+      <AddBusinessToEntityStructureDrawerContainer
+        open={isBusinessDrawerOpen}
+        onClose={closeBusinessDrawer}
+        application={application}
+        partKindId={NodifiEnumKindsPart.Applicant}
+        onSuccess={closeBusinessDrawer}
+        canAccessCrm={isNewCrm}
+      />
+
+      <AddPersonToEntityStructureDrawerContainer
+        open={isIndividualDrawerOpen}
+        onClose={closeIndividualDrawer}
+        application={application}
+        partKindId={NodifiEnumKindsPart.Applicant}
+        onSuccess={() => closeIndividualDrawer()}
+        canAccessCrm={isNewCrm}
+      />
     </>
   );
 };

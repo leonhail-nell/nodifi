@@ -67,21 +67,16 @@ class Ruleset
         ];
     }
 
-    public static function person(string $prefix = '')
+    public static function person(string $prefix = '', bool $requireNames = false)
     {
         return [
             "{$prefix}firstName" => [
-                'nullable',
+                $requireNames ? 'required' : 'nullable',
                 'string',
                 'max:255',
             ],
             "{$prefix}lastName" => [
-                'nullable',
-                'string',
-                'max:255',
-            ],
-            "{$prefix}middleName" => [
-                'nullable',
+                $requireNames ? 'required' : 'nullable',
                 'string',
                 'max:255',
             ],

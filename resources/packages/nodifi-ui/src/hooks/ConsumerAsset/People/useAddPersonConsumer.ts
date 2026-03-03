@@ -1,11 +1,11 @@
 import { clientApi } from '@nodifi/client-api';
 import { queryKeys } from '@nodifi/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { AddPersonConsumerDrawerSchemaType, AddPersonConsumerFormSchemaType } from '../../../schemas';
+import { AddPersonConsumerDrawerSchemaType } from '../../../schemas';
 
 type AddPersonConsumerRequest = {
   application: string;
-  data: AddPersonConsumerFormSchemaType | AddPersonConsumerDrawerSchemaType;
+  data: AddPersonConsumerDrawerSchemaType;
 };
 
 export const useAddPersonConsumer = () => {
@@ -28,6 +28,9 @@ export const useAddPersonConsumer = () => {
       });
       queryClient.invalidateQueries({
         queryKey: ['applications', application, 'enablement', 'client-portal', 'people'],
+      });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.applications.availableContacts(application),
       });
     },
   });

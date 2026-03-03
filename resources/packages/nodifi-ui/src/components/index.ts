@@ -72,6 +72,7 @@ export { AmortisationCalculatorSummary } from './AmortisationCalculator/Amortisa
 export { AmortisationCalculatorSummaryValues } from './AmortisationCalculator/AmortisationCalculatorSummaryValues.component';
 
 // Applications components
+export { AddBusinessToEntityStructureDrawerContainer } from './Applications/AddBusinessToEntityStructureDrawerContainer.component';
 export { AddPersonConsumerDrawerContainer } from './Applications/AddPersonConsumerDrawerContainer.component';
 export { AddPersonToEntityStructureDrawerContainer } from './Applications/AddPersonToEntityStructureDrawerContainer.component';
 export { AddressHistoryDetails } from './Applications/AddressHistoryDetails.component';

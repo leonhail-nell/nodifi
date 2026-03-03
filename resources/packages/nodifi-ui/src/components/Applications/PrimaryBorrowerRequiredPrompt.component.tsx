@@ -5,32 +5,30 @@ import { Link } from 'react-router';
 type PrimaryBorrowerRequiredPromptProps = {
   title?: string;
   description?: string;
-  showSecondaryButton?: boolean;
   primaryButtonLink?: string;
-  secondaryButtonLink?: string;
+  onButtonClick?: () => void;
 };
 
 export const PrimaryBorrowerRequiredPrompt = ({
   title = 'No Primary Borrower Set',
   description = 'Please add a primary borrower prior to continue.',
-  showSecondaryButton = false,
   primaryButtonLink,
-  secondaryButtonLink,
+  onButtonClick,
 }: PrimaryBorrowerRequiredPromptProps) => {
   return (
     <Stack alignItems={'center'} spacing={2}>
-      <Typography variant="h2">{title}</Typography>
-      <Typography variant="body1" maxWidth={280} textAlign={'center'}>
+      <Typography variant={'h2'}>{title}</Typography>
+      <Typography maxWidth={280} textAlign={'center'}>
         {description}
       </Typography>
       <Stack direction={'row'} spacing={1}>
-        <Button component={Link} to={primaryButtonLink || ''} variant={'contained'} startIcon={<Add />}>
-          Organisation
-        </Button>
-
-        {showSecondaryButton && (
-          <Button component={Link} to={secondaryButtonLink || ''} variant={'contained'} startIcon={<Add />}>
-            Individual
+        {primaryButtonLink ? (
+          <Button component={Link} to={primaryButtonLink} variant={'contained'} startIcon={<Add />}>
+            Primary Borrower
+          </Button>
+        ) : (
+          <Button variant={'contained'} startIcon={<Add />} onClick={onButtonClick}>
+            Primary Borrower
           </Button>
         )}
       </Stack>

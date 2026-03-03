@@ -1,4 +1,3 @@
-import { GuarantorRoleTreeLayout } from '@/components/Layout/GuarantorRoleTreeLayout.component';
 import { businessIncomeLoader, guarantorLoader, roleTreeEditDetailsLoader } from '@nodifi/loaders';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { convertModule } from '@nodifi/utils';
@@ -16,7 +15,10 @@ export const guarantorRoutes = ({ queryClient }: { queryClient: QueryClient }): 
       },
       {
         path: paths.applications.application.individual.guarantor.roleTree.path,
-        element: <GuarantorRoleTreeLayout />,
+        lazy: async () =>
+          await import('@nodifi/pages/Applications/Application/RoleTree/GuarantorRoleTreeLayout.page').then(
+            convertModule()
+          ),
         children: [
           {
             path: paths.applications.application.individual.guarantor.roleTree.structure.path,

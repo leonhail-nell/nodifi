@@ -2,7 +2,7 @@ import Add from '@mui/icons-material/Add';
 import { Button, Menu, MenuItem, Stack } from '@mui/material';
 import { useCallback } from 'react';
 import { Modal } from '../../constants';
-import { useMenu, useModal } from '../../hooks';
+import { useCurrentUser, useMenu, useModal } from '../../hooks';
 import { EntityStructurePartKind } from '../../types';
 import { AddBusinessToEntityStructureDrawerContainer } from './AddBusinessToEntityStructureDrawerContainer.component';
 import { AddPersonToEntityStructureDrawerContainer } from './AddPersonToEntityStructureDrawerContainer.component';
@@ -11,10 +11,11 @@ type AddStructureMenuProps = {
   label: string;
   application: string;
   partKindId: EntityStructurePartKind;
-  canAccessCrm?: boolean;
+  disabled?: boolean;
 };
 
-export const AddStructureMenu = ({ label, application, partKindId, canAccessCrm = false }: AddStructureMenuProps) => {
+export const AddStructureMenu = ({ label, application, partKindId, disabled }: AddStructureMenuProps) => {
+  const { isNewCrm } = useCurrentUser();
   const { anchorEl, handleClick, handleClose, open } = useMenu();
   const [openIndividualDrawer, closeIndividualDrawer, isIndividualDrawerOpen] = useModal(
     Modal.AddStructureIndividualDrawer
@@ -36,7 +37,7 @@ export const AddStructureMenu = ({ label, application, partKindId, canAccessCrm 
   return (
     <>
       <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
-        <Button variant={'text'} startIcon={<Add />} onClick={handleClick}>
+        <Button variant={'text'} startIcon={<Add />} onClick={handleClick} disabled={disabled}>
           {label}
         </Button>
         <Menu
@@ -56,8 +57,8 @@ export const AddStructureMenu = ({ label, application, partKindId, canAccessCrm 
         open={isIndividualDrawerOpen}
         onClose={closeIndividualDrawer}
         application={application}
-        canAccessCrm={canAccessCrm}
         onSuccess={closeIndividualDrawer}
+        canAccessCrm={isNewCrm}
       />
 
       <AddBusinessToEntityStructureDrawerContainer
@@ -65,8 +66,8 @@ export const AddStructureMenu = ({ label, application, partKindId, canAccessCrm 
         open={isOrganisationDrawerOpen}
         onClose={closeOrganisationDrawer}
         application={application}
-        canAccessCrm={canAccessCrm}
         onSuccess={closeOrganisationDrawer}
+        canAccessCrm={isNewCrm}
       />
     </>
   );

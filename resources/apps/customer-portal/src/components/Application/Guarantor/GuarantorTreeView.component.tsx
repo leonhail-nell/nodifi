@@ -1,9 +1,9 @@
 import { NavigationBack } from '@/components/common/NavigationBack.component';
-import Add from '@mui/icons-material/Add';
-import { Button, Stack, Tab, Tabs, Typography } from '@mui/material';
+import { Stack, Tab, Tabs, Typography } from '@mui/material';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import {
+  AddStructureMenu,
   PageContainer,
   PageContent,
   PageHeader,
@@ -82,16 +82,7 @@ export const GuarantorTreeView = () => {
             ))}
           </Tabs>
 
-          <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
-            <Button
-              variant={'text'}
-              startIcon={<Add />}
-              component={Link}
-              to={paths.applications.application.individual.guarantor.create.href(application)}
-            >
-              Entity
-            </Button>
-          </Stack>
+          <AddStructureMenu label={'Guarantor'} application={application} partKindId={NodifiEnumKindsPart.Guarantor} />
         </Stack>
 
         {currentStructure && <RoleTreeFlow data={currentStructure} allowDeleteNode />}

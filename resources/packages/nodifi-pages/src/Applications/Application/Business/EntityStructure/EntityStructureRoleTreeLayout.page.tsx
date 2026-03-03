@@ -1,13 +1,18 @@
-import Add from '@mui/icons-material/Add';
-import { Button, Stack, Tab, Tabs, Typography } from '@mui/material';
+import { Stack, Tab, Tabs, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { NodifiEnumKindsPart } from '@nodifi/types';
-import { PageLoader, useEntityStructureLayoutRoute, useRoleTree } from '@nodifi/ui';
+import {
+  AddStructureMenu,
+  PageLoader,
+  useEntityStructureLayoutRoute,
+  useRoleTree,
+  useValidatedParams,
+} from '@nodifi/ui';
 import { useState } from 'react';
-import { Link, Outlet, useParams } from 'react-router';
+import { Link, Outlet } from 'react-router';
 
 const EntityStructureRoleTreeLayout = () => {
-  const { application } = useParams();
+  const { application } = useValidatedParams('application');
   const { data, isLoading } = useRoleTree(application, { throwOnError: true });
   const { isRoute } = useEntityStructureLayoutRoute();
   const [currentTab, setCurrentTab] = useState<string | false>(false);
@@ -48,21 +53,11 @@ const EntityStructureRoleTreeLayout = () => {
             ))}
           </Tabs>
 
-          <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
-            <Link
-              to={paths.applications.application.business.entityStructure.create.href(application)}
-              relative="path"
-              state={
-                {
-                  partKind: { name: 'Special Purpose Vehicle', id: NodifiEnumKindsPart.SpecialPurposeVehicle },
-                } satisfies { partKind: App.Data.KindData }
-              }
-            >
-              <Button variant={'text'} startIcon={<Add />}>
-                Entity
-              </Button>
-            </Link>
-          </Stack>
+          <AddStructureMenu
+            label={'Entity'}
+            application={application}
+            partKindId={NodifiEnumKindsPart.SpecialPurposeVehicle}
+          />
         </Stack>
       )}
 

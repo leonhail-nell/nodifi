@@ -7,10 +7,10 @@ import PersonOutlined from '@mui/icons-material/PersonOutlined';
 import Shuffle from '@mui/icons-material/Shuffle';
 import { Box, IconButton, List, ListItem, Stack, Theme, Typography } from '@mui/material';
 import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@nodifi/types';
-import { memo, ReactNode, useCallback, useMemo, useState } from 'react';
+import { memo, type ReactNode, useCallback, useMemo, useState } from 'react';
 import { Modal } from '../../constants';
 import { useMenu, useModal } from '../../hooks';
-import { EditSpvDialog } from '../Blocks/CommercialLending/Discovery/EditSpvDialog.component';
+import { EntityStructurePartKind } from '../../types';
 import { NodeMenu } from '../Blocks/CommercialLending/Discovery/NodeMenu.component';
 import { DeleteDialog } from './DeleteDialog.component';
 
@@ -23,7 +23,9 @@ interface RoleTreeListNodeProps {
   renderChildren: (children: App.ApplicationForms.RoleTree.Data.Responses.NodeData[]) => ReactNode;
   handleNodeClick: () => void;
   handleOnDeleteNode: () => void;
-  handleStructureDelete: (structureId: string) => void;
+  onEditPurpose: () => void;
+  onAddPerson: (parentPartId: string, partKindId: EntityStructurePartKind) => void;
+  onAddBusiness: (parentPartId: string, partKindId: EntityStructurePartKind) => void;
 }
 
 const EntityIcon = memo(({ isPersonEntity, isRootNode }: { isPersonEntity: boolean; isRootNode: boolean }) => {
@@ -76,13 +78,14 @@ export const RoleTreeListNode = ({
   renderChildren,
   handleNodeClick,
   handleOnDeleteNode,
-  handleStructureDelete,
+  onEditPurpose,
+  onAddPerson,
+  onAddBusiness,
 }: RoleTreeListNodeProps) => {
   const isRootNode = useMemo(() => depth === 0, [depth]);
   const isPersonEntity = useMemo(() => node.entity.kind.id === NodifiEnumKindsPerson.Individual, [node]);
   const { anchorEl, handleClick, handleClose } = useMenu();
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
-  const [openEditPurposeDialog, setOpenEditPurposeDialog] = useState(false);
   const [openChangePrimary] = useModal(Modal.ExistingEntitiesDrawer);
 
   const onRootNodeChange = useCallback(() => {
@@ -91,8 +94,8 @@ export const RoleTreeListNode = ({
       return;
     }
 
-    setOpenEditPurposeDialog(true);
-  }, [isPrimaryStructure, openChangePrimary]);
+    onEditPurpose();
+  }, [isPrimaryStructure, openChangePrimary, onEditPurpose]);
 
   const onDeleteNode = useCallback(() => {
     handleOnDeleteNode();
@@ -118,17 +121,6 @@ export const RoleTreeListNode = ({
 
   return (
     <>
-      {!isPrimaryStructure && (
-        <EditSpvDialog
-          title={'Edit Purpose'}
-          purpose={node.meta.purpose}
-          open={openEditPurposeDialog}
-          spvId={node.id}
-          onDelete={() => handleStructureDelete?.(node.id)}
-          onClose={() => setOpenEditPurposeDialog(false)}
-        />
-      )}
-
       <DeleteDialog
         onDelete={onDeleteNode}
         onClose={() => setOpenDeleteDialog(false)}
@@ -140,11 +132,6 @@ export const RoleTreeListNode = ({
           <Typography>
             Are you sure you want to delete {node.entity.name} from the structure? Any child nodes will also be unlinked
             from the tree.
-          </Typography>
-
-          <Typography>
-            This action cannot be undone, however the entity details are not deleted and can be re-added under the
-            select existing option when adding an entity.
           </Typography>
         </Stack>
       </DeleteDialog>
@@ -269,7 +256,13 @@ export const RoleTreeListNode = ({
               {(node.entity.kind.id === NodifiEnumKindsBusiness.Company ||
                 node.entity.kind.id === NodifiEnumKindsBusiness.Trust ||
                 node.entity.kind.id === NodifiEnumKindsBusiness.Partnership) && (
-                <NodeMenu nodeId={node.id} type={node.entity.kind.id} anchorEl={anchorEl} onClose={handleClose} />
+                <NodeMenu
+                  type={node.entity.kind.id}
+                  anchorEl={anchorEl}
+                  onClose={handleClose}
+                  onSelectIndividual={(kindId) => onAddPerson(node.id, kindId)}
+                  onSelectBusiness={(kindId) => onAddBusiness(node.id, kindId)}
+                />
               )}
 
               {isRootNode ? (

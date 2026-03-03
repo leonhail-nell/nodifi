@@ -20,6 +20,9 @@ export const useDeleteOrphanEntity = () => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.applications.forms.people.all(application),
       });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.applications.availableContacts(application),
+      });
     },
   });
 };

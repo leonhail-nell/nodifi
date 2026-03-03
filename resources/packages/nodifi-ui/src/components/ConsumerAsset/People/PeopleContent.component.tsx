@@ -2,11 +2,13 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
 import ShuffleOutlined from '@mui/icons-material/ShuffleOutlined';
 import { Button, Stack } from '@mui/material';
+import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import { NodifiEnumKindsPart, NodifiEnumValuesOccupancySituation } from '@nodifi/types';
 import { generatePersonData } from '@nodifi/utils';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router';
+import { useNavigate } from 'react-router';
+import { AddPersonConsumerDrawerContainer } from '../..';
 import { IdInformationDefaultValues, Modal } from '../../../constants';
 import {
   useApplicants,
@@ -18,6 +20,7 @@ import {
   usePersonAddresses,
   useRemovePerson,
   useUpdatePerson,
+  useValidatedParams,
 } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { editPersonDetailsSchema, EditPersonDetailsSchemaType } from '../../../schemas';
@@ -96,8 +99,9 @@ export const PeopleContent = () => {
   const [openCopyExistingDrawer] = useModal(Modal.PeopleCopyExistingAddress);
   const [, closeLinkDrawer, isLinkDrawerOpen] = useModal(Modal.ApplicationPersonLinkDrawer);
   const [, closePreviewDrawer, isPreviewDrawerOpen] = useModal(Modal.ApplicationPersonLinkedPreviewDrawer);
+  const [, closeAddPersonDrawer, isAddPersonDrawerOpen] = useModal(Modal.AddPersonConsumerDrawer);
   const [editAddressId, setEditAddressId] = useState<string>();
-  const { application: applicationId, person: personId } = useParams();
+  const { application: applicationId, person: personId } = useValidatedParams(['application', 'person']);
   const {
     data: person,
     isLoading: personIsLoading,
@@ -218,7 +222,7 @@ export const PeopleContent = () => {
 
   const handleDeleteAddress = useCallback(
     (addressId?: string) => {
-      if (applicationId && personId && addressId) {
+      if (addressId) {
         deleteAddress(
           { application: applicationId, person: personId, occupancy: addressId },
           {
@@ -235,13 +239,6 @@ export const PeopleContent = () => {
       return;
     }
 
-    if (!applicationId || !personId) {
-      return addNotification({
-        title: 'Application, person ID or address ID is missing',
-        severity: 'error',
-      });
-    }
-
     handleSubmit(
       (data) => {
         updatePerson({
@@ -255,46 +252,40 @@ export const PeopleContent = () => {
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [addNotification, applicationId, getIdInformation, handleSubmit, isDirty, personId, updatePerson]);
+  }, [applicationId, getIdInformation, handleSubmit, isDirty, personId, updatePerson]);
 
   const handleChangeToApplicant = useCallback(() => {
-    if (applicationId && personId) {
-      changePersonRole(
-        { application: applicationId, person: personId, partKind: NodifiEnumKindsPart.Applicant },
-        {
-          onSuccess: () => {
-            addNotification({ title: 'Successfully changed to applicant', severity: 'success' });
-          },
-          onError: () => addNotification({ title: 'Failed to change person role', severity: 'error' }),
-        }
-      );
-    }
+    changePersonRole(
+      { application: applicationId, person: personId, partKind: NodifiEnumKindsPart.Applicant },
+      {
+        onSuccess: () => {
+          addNotification({ title: 'Successfully changed to applicant', severity: 'success' });
+        },
+        onError: () => addNotification({ title: 'Failed to change person role', severity: 'error' }),
+      }
+    );
   }, [addNotification, applicationId, changePersonRole, personId]);
 
   const handleRemoveFromApplication = useCallback(() => {
-    if (applicationId && personId) {
-      removePerson(
-        { application: applicationId, person: personId },
-        {
-          onSuccess: () => navigate('../'),
-          onError: () => addNotification({ title: 'Failed to remove person from application', severity: 'error' }),
-        }
-      );
-    }
+    removePerson(
+      { application: applicationId, person: personId },
+      {
+        onSuccess: () => navigate('../'),
+        onError: () => addNotification({ title: 'Failed to remove person from application', severity: 'error' }),
+      }
+    );
   }, [addNotification, applicationId, navigate, personId, removePerson]);
 
   const handleChangeToNonBorrowingSpouse = useCallback(() => {
-    if (applicationId && personId) {
-      changePersonRole(
-        { application: applicationId, person: personId, partKind: NodifiEnumKindsPart.NonBorrowingSpouse },
-        {
-          onSuccess: () => {
-            addNotification({ title: 'Successfully changed to non borrowing spouse', severity: 'success' });
-          },
-          onError: () => addNotification({ title: 'Failed to change person role', severity: 'error' }),
-        }
-      );
-    }
+    changePersonRole(
+      { application: applicationId, person: personId, partKind: NodifiEnumKindsPart.NonBorrowingSpouse },
+      {
+        onSuccess: () => {
+          addNotification({ title: 'Successfully changed to non borrowing spouse', severity: 'success' });
+        },
+        onError: () => addNotification({ title: 'Failed to change person role', severity: 'error' }),
+      }
+    );
   }, [addNotification, applicationId, changePersonRole, personId]);
 
   const hasCurrentAddress = useMemo(() => {
@@ -377,8 +368,6 @@ export const PeopleContent = () => {
   );
 
   const handleUnlink = useCallback(() => {
-    if (!personId) return;
-
     updatePerson(
       {
         application: applicationId!,
@@ -469,6 +458,7 @@ export const PeopleContent = () => {
         />
       )}
       <EquifaxEnableIntegrationDrawer />
+
       {isNewCrm && (
         <>
           <ApplicationIndividualLinkDrawerContainer
@@ -492,6 +482,17 @@ export const PeopleContent = () => {
           />
         </>
       )}
+
+      <AddPersonConsumerDrawerContainer
+        open={isAddPersonDrawerOpen}
+        onClose={closeAddPersonDrawer}
+        application={applicationId}
+        onSuccess={(person: App.ApplicationForms.Data.Responses.PersonData) => {
+          closeAddPersonDrawer();
+          navigate(paths.applications.application.individual.people.person.href(applicationId, person.id));
+        }}
+        canAccessCrm={isNewCrm}
+      />
     </Stack>
   );
 };

@@ -41,6 +41,7 @@ const PeopleIndex = () => {
 
   const [openLinkDrawer] = useModal(Modal.ApplicationPersonLinkDrawer);
   const [openPreviewDrawer] = useModal(Modal.ApplicationPersonLinkedPreviewDrawer);
+  const [openAddPersonDrawer] = useModal(Modal.AddPersonConsumerDrawer);
 
   const isLinkedToContact = personData?.linkedIndividual?.id;
 
@@ -132,9 +133,7 @@ const PeopleIndex = () => {
         >
           <Tabs
             value={checkApplicantExists(tabValue)}
-            onChange={(_, value) =>
-              paths.applications.application.individual.people.create.path !== value ? setCurrentTab(value) : true
-            }
+            onChange={(_, value) => (value !== 'add-person' ? setCurrentTab(value) : true)}
           >
             {applicants?.map((applicant) => (
               <Tab
@@ -154,9 +153,8 @@ const PeopleIndex = () => {
             ))}
             {canAddApplicant && (
               <Tab
-                component={Link}
-                to={paths.applications.application.individual.people.create.href(application)}
-                value={paths.applications.application.individual.people.create.path}
+                onClick={openAddPersonDrawer}
+                value={'add-person'}
                 label={
                   <Stack spacing={0.5} direction={'row'}>
                     <Add />

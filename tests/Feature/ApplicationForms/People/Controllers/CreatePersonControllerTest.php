@@ -131,7 +131,6 @@ it('validates the payload', function () {
         ->assertValidationFields(
             'partKind',
             'personalDetails.firstName',
-            'personalDetails.middleName',
             'personalDetails.lastName',
             'personalDetails.phone',
             'personalDetails.email'
@@ -277,7 +276,39 @@ describe('NewCRM specific functionality', function () {
 
         $this->application = Application::factory()->withLoan()->create([
             'owner_user_id' => $this->actor->id,
+            'group_id' => $group->id,
         ]);
+    });
+
+    it('requires first name and last name when creating a new person', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields('personalDetails.firstName', 'personalDetails.lastName');
+    });
+
+    it('does not require first name and last name when selecting existing', function () {
+        $individual = Individual::factory()
+            ->ownedByBrokerGroup($this->actor->defaultGroup)
+            ->create();
+
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::nonBorrowingSpouse()->value,
+                'selectExisting' => true,
+                'existingIndividual' => $individual->id,
+            ]
+        )
+            ->assertCreated();
     });
 
     it('creates a person and linked individual', function () {
@@ -752,7 +783,21 @@ describe('customer portal user access', function () {
         $this->application = Application::factory()
             ->withLoan()
             ->hasAttached($this->actor)
-            ->create();
+            ->create([
+                'group_id' => $this->actor->default_group_id,
+            ]);
+    });
+
+    it('does not require first name and last name even with NewCRM group', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'partKind' => Part::applicant()->value,
+            ]
+        )
+            ->assertCreated();
     });
 
     it('can create a person without NewCRM access', function () {

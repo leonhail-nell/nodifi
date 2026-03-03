@@ -3,32 +3,38 @@ import { applications, applications as paths } from '@nodifi/paths/shared/applic
 import { groups } from '@nodifi/paths/shared/groups.paths';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
-import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
+import { EnumsApplicationsApplicationFormType, NodifiEnumKindsPart } from '@nodifi/types';
 import {
+  AddBusinessToEntityStructureDrawerContainer,
   DetailsPageTitle,
   DetailsTab,
   DetailsTabs,
   groupsTabs,
+  Modal,
   PageContainer,
   PageHeader,
   PrimaryBorrowerRequiredPrompt,
   useApplication,
   useApplicationTabs,
   useBusinessOrCommercialLayoutRoute,
+  useCurrentUser,
   useIndividualTabs,
+  useModal,
   useOrganisationTabs,
   usePlatformContext,
   useRoleTree,
   useRouteHandle,
 } from '@nodifi/ui';
-import { ReactElement, useMemo } from 'react';
-import { Outlet, useParams } from 'react-router-dom';
+import { ReactElement, useCallback, useMemo } from 'react';
+import { Outlet, useNavigate, useParams } from 'react-router-dom';
 
 const DetailsLayout = (): ReactElement => {
   const { application } = useParams();
+  const navigate = useNavigate();
   const { data: applicationData } = useApplication(application);
   const { data: roleTreeData } = useRoleTree(application);
   const { isAfx } = usePlatformContext();
+  const { isNewCrm } = useCurrentUser();
 
   const { context, showTabs } = useRouteHandle();
   const isLargeOrSmaller = useMediaQuery((theme) => theme.breakpoints.down('lg'));
@@ -36,6 +42,10 @@ const DetailsLayout = (): ReactElement => {
   const individualTabs = useIndividualTabs();
   const organisationTabs = useOrganisationTabs();
   const { isRoute } = useBusinessOrCommercialLayoutRoute();
+
+  const [openBusinessDrawer, closeBusinessDrawer, isBusinessDrawerOpen] = useModal(
+    Modal.AddStructureOrganisationDrawer
+  );
 
   const tabs: { [key: string]: DetailsTab[] } = useMemo(
     () => ({
@@ -52,13 +62,10 @@ const DetailsLayout = (): ReactElement => {
     [applicationData?.applicationFormType]
   );
 
-  const addPrimaryEntityPath = useMemo(
-    () =>
-      isCommercialApplication
-        ? paths.applications.application.commercial.enquiry.primaryEntity.create.href(application || '')
-        : paths.applications.application.business.entityStructure.addPrimaryBorrower.href(application),
-    [isCommercialApplication, application]
-  );
+  const handleBusinessSuccess = useCallback(() => {
+    closeBusinessDrawer();
+    navigate(paths.applications.application.business.entityStructure.href(application));
+  }, [closeBusinessDrawer, navigate, application]);
 
   return (
     <PageContainer size={false} disableGutters={true} sx={{ maxWidth: '100%', overflowX: 'hidden', pt: isAfx ? 3 : 0 }}>
@@ -85,16 +92,28 @@ const DetailsLayout = (): ReactElement => {
         <Stack width={'100%'} height={'100%'} direction={'row'} justifyContent={'center'} alignContent={'center'}>
           <Stack alignContent={'center'} justifyContent={'center'} width={350}>
             <PrimaryBorrowerRequiredPrompt
-              primaryButtonLink={addPrimaryEntityPath}
-              showSecondaryButton={isCommercialApplication}
-              secondaryButtonLink={paths.applications.application.commercial.enquiry.primaryIndividual.create.href(
-                application || ''
-              )}
+              primaryButtonLink={
+                isCommercialApplication
+                  ? paths.applications.application.commercial.enquiry.href(application)
+                  : undefined
+              }
+              onButtonClick={!isCommercialApplication ? openBusinessDrawer : undefined}
             />
           </Stack>
         </Stack>
       ) : (
         <Outlet />
+      )}
+
+      {application && !isCommercialApplication && (
+        <AddBusinessToEntityStructureDrawerContainer
+          open={isBusinessDrawerOpen}
+          onClose={closeBusinessDrawer}
+          application={application}
+          partKindId={NodifiEnumKindsPart.Applicant}
+          onSuccess={handleBusinessSuccess}
+          canAccessCrm={isNewCrm}
+        />
       )}
     </PageContainer>
   );

@@ -5,5 +5,6 @@ export { LayoutProvider, useLayoutProvider, type TypeOfModal } from './LayoutPro
 export { NavigationProvider, useNavigation } from './NavigationProvider';
 export { NotificationsProvider, useNotifications } from './NotificationsProvider';
 export { PlatformProvider, usePlatformContext } from './PlatformProvider';
+export { RoleTreeDrawerProvider, useRoleTreeDrawerActions } from './RoleTreeDrawer.provider';
 export { RoleTreeViewModeProvider, useRoleTreeViewModeContext } from './RoleTreeViewModeProvider';
 export { SimpleKYCProvider, useSimpleKYCContext } from './SimpleKYCProvider';

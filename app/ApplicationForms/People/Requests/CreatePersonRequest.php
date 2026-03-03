@@ -15,10 +15,16 @@ class CreatePersonRequest extends FormRequest
 {
     public function rules()
     {
-        $isNewCrmUser = $this->authenticatedUser()->defaultGroupOrFail()->can_access_new_crm;
+        $authenticatedUser = $this->authenticatedUser();
+        $brokerGroup = $this->application->groupOrFail();
+        $isNewCrmUser = $brokerGroup->can_access_new_crm;
+
+        $requireNames = $isNewCrmUser
+            && ! $authenticatedUser->isCustomerPortalUser()
+            && ! $this->boolean('selectExisting');
 
         return [
-            ...Ruleset::person('personalDetails.'),
+            ...Ruleset::person('personalDetails.', $requireNames),
             'partKind' => [
                 'required',
                 Rule::in([
@@ -43,7 +49,7 @@ class CreatePersonRequest extends FormRequest
                     'required_without:existingContact',
                     'prohibits:existingContact',
                     Rule::exists(Individual::class, 'id')
-                        ->where('owning_broker_group_id', $this->authenticatedUser()->defaultGroupOrFail()->id),
+                        ->where('owning_broker_group_id', $brokerGroup->id),
                 ]),
                 Rule::when($this->selectExisting && ! $isNewCrmUser, [
                     'prohibited',

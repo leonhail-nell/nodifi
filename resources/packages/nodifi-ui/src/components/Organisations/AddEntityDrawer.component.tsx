@@ -73,6 +73,7 @@ type AddEntityDrawerProps = {
   hasHardDuplicates?: boolean;
   errorText?: string;
   partKind?: EntityStructurePartKind | IndividualPartKind;
+  useNewCRM?: boolean;
 };
 
 export const AddEntityDrawer = ({
@@ -98,9 +99,11 @@ export const AddEntityDrawer = ({
   hasHardDuplicates,
   errorText,
   partKind,
+  useNewCRM = false,
 }: AddEntityDrawerProps) => {
   const [selectedEntity, setSelectedEntity] = useState('');
   const [isCreatingNew, setIsCreatingNew] = useState(false);
+  const showRequiredLabels = useMemo(() => isCreatingNew && useNewCRM, [isCreatingNew, useNewCRM]);
 
   const showConsumerRoles = useMemo(
     () => partKind === NodifiEnumKindsPart.Applicant || partKind === NodifiEnumKindsPart.NonBorrowingSpouse,
@@ -129,6 +132,13 @@ export const AddEntityDrawer = ({
     setSelectedEntity('');
     setIsCreatingNew(false);
   }, [open, reset, defaultValues, showConsumerRoles]);
+
+  useEffect(() => {
+    if (contacts.length === 0 && !isLoading && isFetchingNextPage) {
+      setSelectedEntity('');
+      setIsCreatingNew(true);
+    }
+  }, [contacts, isLoading, isFetchingNextPage]);
 
   const {
     firstName,
@@ -208,9 +218,33 @@ export const AddEntityDrawer = ({
     setIsCreatingNew(false);
   }, []);
 
-  const isButtonDisabled = isCreatingNew
-    ? isCreateDisabled || isMutating || isCreating || hasHardDuplicates
-    : !selectedEntity || isMutating;
+  const showFormErrors = useMemo(() => {
+    if (!isCreatingNew) {
+      return null;
+    }
+
+    if (type === CrmEnumsEntityType.Individual && useNewCRM) {
+      if (!firstName) return t('common.required', { ns: 'fields', field: 'First Name' });
+      if (!lastName) return t('common.required', { ns: 'fields', field: 'Last Name' });
+    }
+
+    if (type === CrmEnumsEntityType.Organisation) {
+      if (useNewCRM && !entityName) return t('common.required', { ns: 'fields', field: 'Entity Name' });
+      if (!entityType) return t('common.required', { ns: 'fields', field: 'Entity Type' });
+    }
+
+    const firstError = Object.values(errors).find((error) => error?.message);
+
+    return firstError?.message ?? null;
+  }, [isCreatingNew, type, useNewCRM, errors, firstName, lastName, entityName, entityType]);
+
+  const isButtonDisabled = useMemo(
+    () =>
+      isCreatingNew
+        ? isCreateDisabled || isMutating || isCreating || hasHardDuplicates || !!showFormErrors
+        : !selectedEntity || isMutating,
+    [hasHardDuplicates, isCreateDisabled, isCreating, isCreatingNew, isMutating, selectedEntity, showFormErrors]
+  );
 
   return (
     <BaseDrawer
@@ -219,7 +253,7 @@ export const AddEntityDrawer = ({
       onClose={handleClose}
       primaryAction={{
         text: actionLabel,
-        onClick: handleSubmit(onSubmit),
+        onClick: isCreatingNew ? handleSubmit(onSubmit) : onSubmit,
         buttonProps: {
           startIcon: <LinkIcon />,
           variant: 'contained',
@@ -234,8 +268,8 @@ export const AddEntityDrawer = ({
           variant: 'light',
         },
       }}
+      size={{ xs: '100%', md: BaseDrawerSizes.lg }}
       disableContentPadding
-      size={BaseDrawerSizes.lg}
     >
       <Stack sx={{ height: '100%', overflow: 'auto' }}>
         <Stack px={3} pb={2}>
@@ -286,19 +320,31 @@ export const AddEntityDrawer = ({
                 fieldId={'firstName'}
                 label={'First Name'}
                 disableHelperText
+                labelAdornment={
+                  showRequiredLabels ? (
+                    <Typography variant="small" fontStyle={'italic'}>
+                      Required
+                    </Typography>
+                  ) : undefined
+                }
                 renderField={(error, id) => <TextField {...register('firstName')} id={id} error={error} />}
               />
               <FieldWrapper
                 fieldId={'lastName'}
                 label={'Last Name'}
                 disableHelperText
+                labelAdornment={
+                  showRequiredLabels ? (
+                    <Typography variant="small" fontStyle={'italic'}>
+                      Required
+                    </Typography>
+                  ) : undefined
+                }
                 renderField={(error, id) => <TextField {...register('lastName')} id={id} error={error} />}
               />
               <FieldWrapper
                 fieldId={'phone'}
                 label={'Phone'}
-                error={!!errors?.phone}
-                errorMessage={errors?.phone?.message}
                 renderField={(error, id) => (
                   <MaskedPhoneField
                     slotProps={{
@@ -317,8 +363,6 @@ export const AddEntityDrawer = ({
                 <FieldWrapper
                   fieldId={'email'}
                   label={'Email'}
-                  error={!!errors.email}
-                  errorMessage={errors.email?.message}
                   renderField={(error) => (
                     <TextField
                       slotProps={{
@@ -341,12 +385,26 @@ export const AddEntityDrawer = ({
                 fieldId={'entityName'}
                 label={'Entity Name'}
                 disableHelperText
+                labelAdornment={
+                  isCreatingNew && useNewCRM ? (
+                    <Typography variant="small" fontStyle={'italic'}>
+                      Required
+                    </Typography>
+                  ) : undefined
+                }
                 renderField={() => <TextField {...register('entityName')} />}
               />
               <FieldWrapper
                 fieldId={'entityType'}
                 label={'Organisation Type'}
                 disableHelperText
+                labelAdornment={
+                  isCreatingNew ? (
+                    <Typography variant="small" fontStyle={'italic'}>
+                      Required
+                    </Typography>
+                  ) : undefined
+                }
                 renderField={() => (
                   <Controller
                     control={control}
@@ -367,13 +425,13 @@ export const AddEntityDrawer = ({
               <FieldWrapper
                 fieldId={'abn'}
                 label={'ABN'}
-                disableHelperText
+                disableHelperText={!isCreatingNew}
                 renderField={() => <AbnField name={'abn'} control={control} showSearchButton={false} />}
               />
               <FieldWrapper
                 fieldId={'acn'}
                 label={'ACN'}
-                disableHelperText
+                disableHelperText={!isCreatingNew}
                 renderField={() => <MaskedField id={'acn'} control={control} name={'acn'} format={'### ### ###'} />}
               />
             </LayoutGrid>
@@ -439,10 +497,10 @@ export const AddEntityDrawer = ({
                           />
                         </LayoutGrid>
                       )}
-                      {errorText && (
+                      {(errorText || showFormErrors) && (
                         <Stack spacing={1} mt={1}>
                           <Typography color={'error.main'} variant={'small'}>
-                            {errorText}
+                            {showFormErrors ?? errorText}
                           </Typography>
                         </Stack>
                       )}
@@ -459,7 +517,7 @@ export const AddEntityDrawer = ({
           )}
           {!isLoading &&
             contacts?.map((item, index) => (
-              <ListItem key={item.id} dense divider={index !== contacts?.length - 1} sx={{ pl: 0 }}>
+              <ListItem key={item.id} disablePadding divider={index !== contacts?.length - 1}>
                 <ListItemButton onClick={() => handleContactSelect(item.id)} disableRipple>
                   <ListItemIcon sx={{ minWidth: 60, alignSelf: 'center', justifyContent: 'center' }}>
                     <Radio edge="start" checked={selectedEntity === item.id} tabIndex={-1} />
