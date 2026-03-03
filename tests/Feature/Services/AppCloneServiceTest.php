@@ -408,6 +408,46 @@ it('clones correctly when address and occupancy is attached to both a person and
         ->parts_count->toBe(4);
 });
 
+it('returns 403 when the authenticated user cannot access the application', function () {
+    Event::fake(Cloned::class);
+
+    $application = Application::factory()->grouped()->owned()->consumerIndividual()->create();
+
+    $user = $this->resolveActor('user');
+    Passport::actingAs($user);
+
+    AppCloneService::$routeName = 'clone';
+
+    $service = new AppCloneService([
+        'data' => [
+            'source-application-id' => $application->id,
+        ],
+    ], false);
+
+    $service->run();
+
+    expect($service->responseStatus)->toBe(403);
+
+    Event::assertNotDispatched(Cloned::class);
+});
+
+it('returns 400 when source-application-id is missing from the payload', function () {
+    Event::fake(Cloned::class);
+
+    AppCloneService::$routeName = 'clone';
+
+    $service = new AppCloneService([
+        'data' => [],
+    ], false);
+
+    $service->run();
+
+    expect($service->responseStatus)->toBe(400);
+    expect($service->responseData['message'])->toBe('The member data.source-application-id is required.');
+
+    Event::assertNotDispatched(Cloned::class);
+});
+
 it('clones correctly when there are multiple director with complete FO and occupancies in a company', function () {
     $application = Application::factory()->grouped()->commercialEntity()->create();
 

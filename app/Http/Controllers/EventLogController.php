@@ -89,11 +89,6 @@ class EventLogController extends Controller
 
                 break;
 
-            case User::registeredEvent():
-                $this->store(['user' => $event->user]);
-
-                break;
-
             case SimpleKycRequestSent::NAME:
                 $this->store([
                     'user' => Auth::user(),

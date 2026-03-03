@@ -2,8 +2,12 @@
 
 namespace App\Events\Calculation;
 
+use Illuminate\Foundation\Events\Dispatchable;
+
 class Calculate
 {
+    use Dispatchable;
+
     public $application;
 
     public $calculation;

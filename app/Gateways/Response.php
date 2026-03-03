@@ -16,6 +16,8 @@ abstract class Response implements MockResponseInterface
 
     abstract protected int $priority { get; }
 
+    private ?int $restoreSeed = null;
+
     public function __construct(
         protected Generator $faker,
         protected ?PendingRequest $request = null,
@@ -31,8 +33,29 @@ abstract class Response implements MockResponseInterface
         return $this->priority;
     }
 
+    public function setRestoreSeed(int $seed): static
+    {
+        $this->restoreSeed = $seed;
+
+        return $this;
+    }
+
     public function status(): int
     {
         return $this->status;
+    }
+
+    /**
+     * Restore the faker seed to the value set by the registry, if one was provided.
+     *
+     * Call this at the end of data() in responses that perform their own internal
+     * re-seeding, to prevent mt_rand() state pollution for subsequent responses
+     * in the same test execution cycle.
+     */
+    protected function restoreSeed(): void
+    {
+        if ($this->restoreSeed !== null) {
+            $this->faker->seed($this->restoreSeed);
+        }
     }
 }

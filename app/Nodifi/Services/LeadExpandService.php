@@ -235,7 +235,7 @@ class LeadExpandService extends Service
 
         $lead->update(['expanded' => 1]);
 
-        event(new Expand($lead));
+        Expand::dispatch($lead);
     }
 
     /**

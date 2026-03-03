@@ -2,11 +2,14 @@
 
 namespace App\Events\Application;
 
+use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
 class Invited
 {
+    use Dispatchable;
+
     public $user;
 
     public $application;

@@ -42,36 +42,45 @@ class ContactMultipleResponse extends SalesforceResponse
     public function data(): array
     {
         $fingerprint = sha1($this->getQueryFromRequest()->value());
+        $baseSeed = crc32("{$fingerprint}|contact|multiple|{$this->count}");
 
-        $this->faker->seed(crc32("{$fingerprint}|contact|multiple|{$this->count}"));
+        $records = collect()->times($this->count)->map(function (int $i) use ($baseSeed) {
+            // Re-seed before each record to ensure determinism regardless of
+            // any external mt_rand() calls between iterations.
+            $this->faker->seed($baseSeed + $i);
+
+            $id = $this->generateId();
+            $firstName = $this->getQueryFromRequest()->between('%', '%')->before(' ')->value();
+            $lastName = $this->faker->lastName();
+
+            return [
+                'attributes' => [
+                    'type' => 'Contact',
+                    'url' => '/services/data/v51.0/sobjects/Contact/'.$id,
+                ],
+                'Id' => $id,
+                'Email' => vsprintf('%s.%s@%s', [
+                    strtolower($firstName),
+                    strtolower($lastName),
+                    $this->faker->safeEmailDomain(),
+                ]),
+                'FirstName' => Str::of($firstName)->title()->value(),
+                'LastName' => $lastName,
+                'Phone' => $this->faker->e164PhoneNumber(),
+                'MobilePhone' => $this->faker->e164PhoneNumber(),
+                'MyCRMID__c' => 'MOCK_CRM_'.$this->faker->numberBetween(1000, 9999),
+                'NodifiID__c' => 'MOCK_NODIFI_'.$this->faker->numberBetween(1000, 9999),
+            ];
+        })->all();
+
+        // Restore the registry seed so subsequent faker calls in the same
+        // execution cycle are not polluted by our internal re-seeding.
+        $this->restoreSeed();
 
         return [
             'totalSize' => $this->count,
             'done' => true,
-            'records' => collect()->times($this->count)->map(function (int $i) {
-                $id = $this->generateId();
-                $firstName = $this->getQueryFromRequest()->between('%', '%')->before(' ')->value();
-                $lastName = $this->faker->lastName();
-
-                return [
-                    'attributes' => [
-                        'type' => 'Contact',
-                        'url' => '/services/data/v51.0/sobjects/Contact/'.$id,
-                    ],
-                    'Id' => $id,
-                    'Email' => vsprintf('%s.%s@%s', [
-                        strtolower($firstName),
-                        strtolower($lastName),
-                        $this->faker->safeEmailDomain(),
-                    ]),
-                    'FirstName' => Str::of($firstName)->title()->value(),
-                    'LastName' => $lastName,
-                    'Phone' => $this->faker->e164PhoneNumber(),
-                    'MobilePhone' => $this->faker->e164PhoneNumber(),
-                    'MyCRMID__c' => 'MOCK_CRM_'.$this->faker->numberBetween(1000, 9999),
-                    'NodifiID__c' => 'MOCK_NODIFI_'.$this->faker->numberBetween(1000, 9999),
-                ];
-            })->all(),
+            'records' => $records,
         ];
     }
 }

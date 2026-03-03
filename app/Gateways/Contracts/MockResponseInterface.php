@@ -21,6 +21,15 @@ interface MockResponseInterface
      */
     public function priority(): int;
 
+    /**
+     * Set the seed to restore after data() generation completes.
+     *
+     * Called by the registry after seeding for the response, so that responses
+     * which do their own internal re-seeding can restore the registry seed once
+     * done, preventing global mt_rand() state pollution between responses.
+     */
+    public function setRestoreSeed(int $seed): static;
+
     public function shouldHandle(): bool;
 
     public function status(): int;

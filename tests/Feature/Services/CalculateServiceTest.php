@@ -66,6 +66,23 @@ test('should be able to dispatch calculate event when calculate service is ran',
     });
 });
 
+test('dispatches only the Calculate event and no others', function () {
+    Event::fake([Calculate::class]);
+
+    $service = new CalculateService([
+        'data' => [
+            'application-id' => $this->application->getKey(),
+        ],
+    ], false);
+
+    $service->run();
+
+    $this->assertSame(200, $service->responseStatus);
+
+    Event::assertDispatched(Calculate::class, fn (Calculate $event) => $event->application->is($this->application));
+    Event::assertDispatchedTimes(Calculate::class, 1);
+});
+
 test('should validate data attribute in payload', function () {
     $service = new CalculateService([], false);
     $service->run();

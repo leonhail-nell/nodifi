@@ -2,7 +2,6 @@
 
 namespace App\Listeners;
 
-use App\Events\User\Registered;
 use App\Events\UserSetting\Updated;
 use App\Http\Helpers\Console;
 use App\Models\Application\QuoteSetting;
@@ -11,12 +10,6 @@ use Illuminate\Events\Dispatcher;
 
 class QuoteSettingEventSubscriber
 {
-    public function createDefaultTemplate($event, $userSettingEvent = null)
-    {
-        // lets make sure we get the fresh config data
-        $this->defaultQuotationTemplate($event->user->id);
-    }
-
     /**
      * User setting updates.
      */
@@ -43,7 +36,6 @@ class QuoteSettingEventSubscriber
      */
     public function subscribe(Dispatcher $events)
     {
-        $events->listen(Registered::class, [self::class, 'createDefaultTemplate']);
         $events->listen(Updated::class, [self::class, 'updatesFromUserSetting']);
     }
 

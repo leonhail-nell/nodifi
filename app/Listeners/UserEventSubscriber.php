@@ -3,19 +3,10 @@
 namespace App\Listeners;
 
 use App\Events\Application\Invited;
-use App\Events\User\Registered;
-use App\Http\Controllers\EventLogController;
 use Illuminate\Events\Dispatcher;
-use Illuminate\Support\Facades\Auth;
 
 class UserEventSubscriber
 {
-    public function log($event)
-    {
-        $eventLog = new EventLogController();
-        $eventLog->create($event, $event->eventName);
-    }
-
     /**
      * note:.
      *
@@ -56,27 +47,11 @@ class UserEventSubscriber
         $user->userSetting()->create($setting);
     }
 
-    public function attachCreator($event)
-    {
-        $authUser = Auth::user();
-        $user = $event->user;
-
-        if (is_null($authUser) || $user->creator) {
-            return;
-        } // return if was created through eloquent or user already has creator
-
-        $user->creator()->associate($authUser)->save();
-    }
-
     /**
      * Register the listeners for the subscriber.
      */
     public function subscribe(Dispatcher $events)
     {
-        $events->listen(Registered::class, [self::class, 'addDefaultRole']);
-        $events->listen(Registered::class, [self::class, 'addDefaultSetting']);
-        $events->listen(Registered::class, [self::class, 'attachCreator']);
-
         $events->listen(Invited::class, [self::class, 'addDefaultRole']);
         $events->listen(Invited::class, [self::class, 'addDefaultSetting']);
     }

@@ -3,11 +3,14 @@
 namespace App\Events\Application;
 
 use App\User;
+use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
 class Cloned
 {
+    use Dispatchable;
+
     public $application;
 
     public $clonedApp;

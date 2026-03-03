@@ -155,17 +155,7 @@ class AppCloneService extends Service
 
     private function cloneRelationships($parent, $clone, $relationships, $source = '')
     {
-        // debug
-        // if ($clone instanceof \App\Models\Application\Application) {
-        //     $this->clone->delete(); dd($relationships);
-        // }
-
         foreach ($relationships as $relationship) {
-            // debug
-            // if ($clone instanceof \App\Models\Application\Asset && $relationship == 'address') {
-            //     dd([get_class($parent), get_class($clone), $source, collect($clone->$relationship)->isNotEmpty()]);
-            // }
-
             if (collect($parent->$relationship)->isEmpty()) {
                 continue;
             }
@@ -294,8 +284,8 @@ class AppCloneService extends Service
         }
     }
 
-    private function getClassName($modelClass)
+    private function getClassName($class)
     {
-        return Str::afterLast($modelClass, '\\');
+        return class_basename($class);
     }
 }

@@ -174,11 +174,6 @@ class User extends Authenticatable implements LodataReadonly
         return 'users.loggedIn';
     }
 
-    public static function registeredEvent()
-    {
-        return 'users.registered';
-    }
-
     /**
      * ! ATTENTION:
      * * This is used by the following resources allAccessible method. Please be aware when updating this function.

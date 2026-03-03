@@ -42,10 +42,12 @@ class AutograbResponseRegistry implements ResponseRegistryInterface
             return null;
         }
 
-        $this->faker->seed(crc32(sha1(json_encode(
+        $seed = crc32(sha1(json_encode(
             $request->getMethod() === Method::GET ? ($request->query()->all() ?: []) : ($request->body()?->all() ?: [])
-        ) ?: '')));
+        ) ?: ''));
 
-        return $handler;
+        $this->faker->seed($seed);
+
+        return $handler->setRestoreSeed($seed);
     }
 }

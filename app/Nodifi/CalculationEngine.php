@@ -10,34 +10,6 @@ use App\Models\Application\Calculation;
 abstract class CalculationEngine
 {
     /**
-     * Status code constants. If adding more, copy them from here: https://www.restapitutorial.com/httpstatuscodes.html.
-     */
-    protected const STATUS_200 = '200 OK';
-
-    protected const STATUS_400 = '400 Bad Request';
-
-    /**
-     * The resources that can be calculated by this calculation engine.
-     *
-     * @var array
-     */
-    private static $calculableResources = [
-        'applications',
-    ];
-
-    // public accessors for statuses
-
-    public static function status200()
-    {
-        return self::STATUS_200;
-    }
-
-    public static function status400()
-    {
-        return self::STATUS_400;
-    }
-
-    /**
      * Calculates values in the application by running all
      * calculations supported for all resources attached to the given application.
      */
@@ -65,10 +37,5 @@ abstract class CalculationEngine
         ]);
 
         return $calculation;
-    }
-
-    public static function getCalculableResources()
-    {
-        return self::$calculableResources;
     }
 }

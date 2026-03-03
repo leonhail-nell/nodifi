@@ -64,19 +64,19 @@ it('query with multiple contacts pattern', function () {
             ],
         ])
         ->records->{0}->toMatchArray([
-            'Email' => 'michael.hansen@example.org',
+            'Email' => 'michael.roob@example.net',
             'FirstName' => 'Michael',
-            'LastName' => 'Hansen',
+            'LastName' => 'Roob',
         ])
         ->records->{1}->toMatchArray([
-            'Email' => 'michael.ankunding@example.org',
+            'Email' => 'michael.runte@example.com',
             'FirstName' => 'Michael',
-            'LastName' => 'Ankunding',
+            'LastName' => 'Runte',
         ])
         ->records->{2}->toMatchArray([
-            'Email' => 'michael.botsford@example.org',
+            'Email' => 'michael.flatley@example.net',
             'FirstName' => 'Michael',
-            'LastName' => 'Botsford',
+            'LastName' => 'Flatley',
         ]);
 });
 
