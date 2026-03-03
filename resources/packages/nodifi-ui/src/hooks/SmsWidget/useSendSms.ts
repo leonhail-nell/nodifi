@@ -25,21 +25,25 @@ export const useSendSms = (rowsPerPage: number, application?: string) => {
           : { message: data.message, recipientId: data.recipientId }
       ),
     onMutate: async (newSms: CreateSmsRequest) => {
-      await queryClient.cancelQueries({ queryKey: ['applications', application, 'sms', rowsPerPage] });
+      await queryClient.cancelQueries({ queryKey: ['applications', application, 'sms', 'messages', rowsPerPage] });
 
-      return pushNewOptimisticSms(queryClient, ['applications', application, 'sms', rowsPerPage, 1], newSms);
+      return pushNewOptimisticSms(
+        queryClient,
+        ['applications', application, 'sms', 'messages', rowsPerPage, 1],
+        newSms
+      );
     },
     onError: (_, newSms, previousSmsList) => {
       updatePendingSms(
         queryClient,
-        ['applications', application, 'sms', rowsPerPage, 1],
+        ['applications', application, 'sms', 'messages', rowsPerPage, 1],
         { ...newSms, status: SMSEnumsSmsStatus.FailedToSend },
         previousSmsList
       );
     },
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ['applications', application, 'sms'],
+        queryKey: ['applications', application, 'sms', 'messages'],
       });
     },
   });

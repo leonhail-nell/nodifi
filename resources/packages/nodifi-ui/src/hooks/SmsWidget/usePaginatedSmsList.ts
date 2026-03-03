@@ -10,7 +10,7 @@ export const usePaginatedSmsList = (
 ) => {
   const query = useQuery<App.SMS.Data.Responses.SmsListData>({
     placeholderData: keepPreviousData,
-    queryKey: ['applications', application, 'sms', rowsPerPage, page],
+    queryKey: ['applications', application, 'sms', 'messages', rowsPerPage, page],
     queryFn: () => {
       const params = new URLSearchParams();
       params.set('page', page.toString());

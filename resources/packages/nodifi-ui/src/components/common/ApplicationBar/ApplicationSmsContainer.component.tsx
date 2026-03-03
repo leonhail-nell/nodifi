@@ -43,22 +43,17 @@ export const ApplicationSmsContainer = () => {
 
       const selectedRecipient = recipients?.find((r) => r.id === data.recipientId);
 
-      try {
-        await sendSms({
-          ...data,
-          recipientName: selectedRecipient?.name ?? null,
-          smsSender: sms?.smsSender ?? 'Nodifi',
-        });
-
-        setValue('message', '');
-      } catch (error) {
-        console.error('Failed to send SMS:', error);
-      }
+      sendSms({
+        ...data,
+        recipientName: selectedRecipient?.name ?? null,
+        smsSender: sms?.smsSender ?? 'Nodifi',
+      });
+      setValue('message', '');
     },
     [isSending, recipients, sendSms, sms?.smsSender, setValue]
   );
 
-  const onSubmit = handleSubmit(handleSendSms);
+  const onSubmit = handleSubmit(handleSendSms, (errors) => console.error('Form errors: ', errors));
 
   const handleTemplateClick = useCallback(
     (template: App.SMS.Data.Responses.Template) => {
@@ -80,7 +75,7 @@ export const ApplicationSmsContainer = () => {
 
     setCurrentTemplateName(updatedTemplate?.name || currentTemplateName);
     setValue('message', updatedTemplate?.text || '');
-  }, [currentTemplateName, templateCategories, setValue]);
+  }, [currentTemplateName, setValue, templateCategories]);
 
   if (isMessagesLoading || isRecipientsLoading) {
     return (

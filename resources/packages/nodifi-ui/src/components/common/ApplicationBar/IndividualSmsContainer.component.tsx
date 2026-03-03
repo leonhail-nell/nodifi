@@ -45,25 +45,20 @@ export const IndividualSmsContainer = () => {
   const { setValue, handleSubmit } = methods;
 
   const handleSendSms = useCallback(
-    async (data: CreateSmsSchemaType) => {
+    (data: CreateSmsSchemaType) => {
       if (isSending) return;
 
-      try {
-        await sendSms({
-          message: data.message,
-          recipientName: individualData?.fullname ?? null,
-          smsSender: sms?.smsSender ?? 'Nodifi',
-        });
-
-        setValue('message', '');
-      } catch (error) {
-        console.error('Failed to send SMS:', error);
-      }
+      sendSms({
+        message: data.message,
+        recipientName: individualData?.fullname ?? null,
+        smsSender: sms?.smsSender ?? 'Nodifi',
+      });
+      setValue('message', '');
     },
     [isSending, sendSms, sms?.smsSender, setValue, individualData?.fullname]
   );
 
-  const onSubmit = handleSubmit(handleSendSms);
+  const onSubmit = handleSubmit(handleSendSms, (errors) => console.error('Form errors: ', errors));
 
   const handleTemplateClick = useCallback(
     (template: App.SMS.Data.Responses.Template) => {

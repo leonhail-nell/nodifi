@@ -14,21 +14,25 @@ export const useSendIndividualSms = (rowsPerPage: number, individualId?: string)
         { message: data.message }
       ),
     onMutate: async (newSms: SmsOptimisticPayload) => {
-      await queryClient.cancelQueries({ queryKey: ['individuals', individualId, 'sms', rowsPerPage] });
+      await queryClient.cancelQueries({ queryKey: ['individuals', individualId, 'sms', 'messages', rowsPerPage] });
 
-      return pushNewOptimisticSms(queryClient, ['individuals', individualId, 'sms', rowsPerPage, 1], newSms);
+      return pushNewOptimisticSms(
+        queryClient,
+        ['individuals', individualId, 'sms', 'messages', rowsPerPage, 1],
+        newSms
+      );
     },
     onError: (_, newSms, previousSmsList) => {
       updatePendingSms(
         queryClient,
-        ['individuals', individualId, 'sms', rowsPerPage, 1],
+        ['individuals', individualId, 'sms', 'messages', rowsPerPage, 1],
         { ...newSms, status: SMSEnumsSmsStatus.FailedToSend },
         previousSmsList
       );
     },
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ['individuals', individualId, 'sms'],
+        queryKey: ['individuals', individualId, 'sms', 'messages'],
       });
     },
   });
