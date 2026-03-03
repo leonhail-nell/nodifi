@@ -160,7 +160,7 @@ describe(AnnualiseFinancialPeriodController::class, function () {
             ->tap(fn (TestResponse $response) => expect($response)
                 ->toHaveDataStructure(Period::class)
                 ->and($response->json())
-                ->incomeExpenseAdjustments->{0}->description->toBeNull()
+                ->incomeExpenseAdjustments->{0}->description->toBe('')
                 ->incomeExpenseAdjustments->{0}->amount->toBeNull()
                 ->totalIncomeExpenseAdjustments->value->toEqual(0)
             );

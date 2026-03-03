@@ -19,5 +19,7 @@ class CollectedIncomeExpenseAdjustment extends Data
         public DataCollection $periods,
         #[LiteralTypeScriptType('string')]
         public ?string $description = '',
-    ) {}
+    ) {
+        $this->description ??= '';
+    }
 }

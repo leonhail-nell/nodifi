@@ -17,7 +17,9 @@ class IncomeExpenseAdjustment extends Data
         public ?Money $amount,
         #[LiteralTypeScriptType('string')]
         public ?string $description = '',
-    ) {}
+    ) {
+        $this->description ??= '';
+    }
 
     public function toAnnual(string $numberOfMonths): self
     {
