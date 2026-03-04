@@ -10,11 +10,13 @@ use App\Models\Application\Address;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\MyCRM\MyCrm;
+use App\MyCRM\Requests\Contacts\CreatePersonContactRequest;
 use App\MyCRM\Requests\Contacts\UpdatePersonContactRequest;
 use App\Nodifi\Enum\Values\State;
 use App\User;
 use App\Values\AustralianPhoneNumber;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Exceptions;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Tests\TenantedTestCase;
@@ -370,6 +372,8 @@ it('updates existing address rather than creating new one', function () {
 it('updates individual with MyCRM sync when individual has mycrm_id and owner has mycrm_id', function () {
     config(['services.mycrm.sync_enabled' => true]);
 
+    test()->withoutDefer();
+
     $owner = User::factory()->create(['mycrm_id' => '12345']);
 
     $brokerGroup = Group::factory()->newcrm()->create();
@@ -419,8 +423,10 @@ it('updates individual with MyCRM sync when individual has mycrm_id and owner ha
         ->email->toBe('jane@example.test');
 });
 
-it('updates individual without MyCRM sync when individual lacks mycrm_id', function () {
+it('creates person in MyCRM when updating individual without mycrm_id and owner has mycrm_id', function () {
     config(['services.mycrm.sync_enabled' => true]);
+
+    test()->withoutDefer();
 
     $owner = User::factory()->create(['mycrm_id' => '12345']);
 
@@ -433,10 +439,21 @@ it('updates individual without MyCRM sync when individual lacks mycrm_id', funct
             'mycrm_id' => null,
             'first_name' => 'John',
             'last_name' => 'Smith',
+            'phone' => AustralianPhoneNumber::make('0445786315'),
         ]);
 
-    // Mock MyCRM client to ensure no requests are sent
-    app()->instance(MyCrm::class, $mockedClient = test()->mycrmClient([]));
+    $mockedClient = test()->mycrmClient([
+        GetClientCredentialsTokenRequest::class => MockResponse::make([
+            'access_token' => 'test_access_token',
+        ], status: 200),
+        CreatePersonContactRequest::class => MockResponse::make([
+            'personId' => 888,
+            'firstName' => 'Jane',
+            'lastName' => 'Doe',
+        ], status: 201),
+    ]);
+
+    app()->instance(MyCrm::class, $mockedClient);
 
     $updated = app(UpdateIndividual::class)->__invoke(
         individual: $individual,
@@ -445,12 +462,11 @@ it('updates individual without MyCRM sync when individual lacks mycrm_id', funct
         isSoleTrader: false,
     );
 
-    // Assert no MyCRM requests were sent
-    $mockedClient->getMockClient()->assertNothingSent();
+    $mockedClient->getMockClient()->assertSent(CreatePersonContactRequest::class);
 
     expect($updated)
         ->toBeInstanceOf(Individual::class)
-        ->mycrm_id->toBeNull()
+        ->mycrm_id->toBe(888)
         ->first_name->toBe('Jane')
         ->last_name->toBe('Doe');
 });
@@ -524,6 +540,8 @@ it('can change the owner of an individual', function () {
 
 it('syncs to new owner mycrm when changing owner and individual has mycrm_id', function () {
     config(['services.mycrm.sync_enabled' => true]);
+
+    test()->withoutDefer();
 
     $originalOwner = User::factory()->create(['mycrm_id' => '11111']);
     $newOwner = User::factory()->create(['mycrm_id' => '22222']);
@@ -607,4 +625,99 @@ it('does not sync to mycrm when changing to owner without mycrm_id', function ()
         ->toBeInstanceOf(Individual::class)
         ->owning_user_id->toBe($newOwnerWithoutMyCrm->id)
         ->mycrm_id->toBe(999);
+});
+
+it('continues local update when MyCRM update fails', function () {
+    config(['services.mycrm.sync_enabled' => true]);
+
+    test()->withoutDefer();
+
+    Exceptions::fake();
+
+    $owner = User::factory()->create(['mycrm_id' => '12345']);
+
+    $brokerGroup = Group::factory()->newcrm()->create();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->ownedBy($owner)
+        ->create([
+            'mycrm_id' => 999,
+            'first_name' => 'John',
+            'last_name' => 'Smith',
+            'phone' => AustralianPhoneNumber::make('0445786315'),
+        ]);
+
+    $mockedClient = test()->mycrmClient([
+        GetClientCredentialsTokenRequest::class => MockResponse::make([
+            'access_token' => 'test_access_token',
+        ], status: 200),
+        UpdatePersonContactRequest::class => MockResponse::make([
+            'error' => 'Internal Server Error',
+        ], status: 500),
+    ]);
+
+    app()->instance(MyCrm::class, $mockedClient);
+
+    $updated = app(UpdateIndividual::class)->__invoke(
+        individual: $individual,
+        firstName: 'Jane',
+        lastName: 'Doe',
+        isSoleTrader: false,
+    );
+
+    expect($updated)
+        ->toBeInstanceOf(Individual::class)
+        ->mycrm_id->toBe(999)
+        ->first_name->toBe('Jane')
+        ->last_name->toBe('Doe');
+
+    Exceptions::assertReportedCount(1);
+});
+
+it('continues local update when MyCRM create fails for individual without mycrm_id', function () {
+    config(['services.mycrm.sync_enabled' => true]);
+
+    test()->withoutDefer();
+
+    Exceptions::fake();
+
+    $owner = User::factory()->create(['mycrm_id' => '12345']);
+
+    $brokerGroup = Group::factory()->newcrm()->create();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->ownedBy($owner)
+        ->create([
+            'mycrm_id' => null,
+            'first_name' => 'John',
+            'last_name' => 'Smith',
+        ]);
+
+    $mockedClient = test()->mycrmClient([
+        GetClientCredentialsTokenRequest::class => MockResponse::make([
+            'access_token' => 'test_access_token',
+        ], status: 200),
+        CreatePersonContactRequest::class => MockResponse::make([
+            'error' => 'Internal Server Error',
+        ], status: 500),
+    ]);
+
+    app()->instance(MyCrm::class, $mockedClient);
+
+    $updated = app(UpdateIndividual::class)->__invoke(
+        individual: $individual,
+        firstName: 'Jane',
+        lastName: 'Doe',
+        isSoleTrader: false,
+    );
+
+    expect($updated)
+        ->toBeInstanceOf(Individual::class)
+        ->mycrm_id->toBeNull()
+        ->first_name->toBe('Jane')
+        ->last_name->toBe('Doe');
+
+    Exceptions::assertReportedCount(1);
 });

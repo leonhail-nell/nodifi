@@ -11,11 +11,13 @@ use App\Crm\Enums\IntroducerCategory;
 use App\Data\FullAddress;
 use App\Models\Application\Address;
 use App\Models\Crm\Individual;
+use App\MyCRM\Data\Contacts\People\CreatePersonData;
 use App\MyCRM\Data\Contacts\People\UpdatePersonData;
-use App\Nodifi\Enum\Values\Country;
 use App\User;
 use App\Values\AustralianPhoneNumber;
 use Carbon\CarbonInterface;
+
+use function Illuminate\Support\defer;
 
 final readonly class UpdateIndividual
 {
@@ -54,6 +56,7 @@ final readonly class UpdateIndividual
         ?string $introducerBankAccountNumber = null,
         bool $marketingConsent = false,
         ?User $ownedByUser = null,
+        bool $deferMyCrmSync = true,
     ): Individual {
         $attributes = [
             'first_name' => $firstName,
@@ -123,28 +126,39 @@ final readonly class UpdateIndividual
 
         $individual->refresh();
 
-        $this->updateInMyCrm($individual);
+        $deferMyCrmSync
+            ? defer(fn () => $this->syncWithMyCrm($individual))
+            : $this->syncWithMyCrm($individual);
 
         return $individual;
     }
 
-    private function updateInMyCrm(Individual $individual): void
+    private function syncWithMyCrm(Individual $individual): void
     {
-        if (blank($individual->mycrm_id) || blank($individual->owner?->mycrm_id)) {
+        if (blank($individual->owner?->mycrm_id)) {
             return;
         }
 
-        $this->syncIndividualWithMyCrm->updatePerson(
-            mycrmId: $individual->mycrm_id,
-            adviserId: (int) $individual->owner->mycrm_id,
-            data: new UpdatePersonData(
-                email: $individual->email ?? '',
-                mobilePhone: $individual->phone?->value() ?? '',
-                firstName: $individual->first_name,
-                middleName: $individual->middle_name ?? '',
-                lastName: $individual->last_name ?? '',
-                dateOfBirth: $individual->date_of_birth,
-                consentMarketing: $individual->marketing_consent,
+        if (blank($individual->mycrm_id)) {
+            $mycrmId = rescue(
+                fn () => $this->syncIndividualWithMyCrm->createPerson(
+                    adviserId: (int) $individual->owner->mycrm_id,
+                    data: CreatePersonData::fromIndividual($individual),
+                ),
+            );
+
+            if (filled($mycrmId)) {
+                $individual->update(['mycrm_id' => $mycrmId]);
+            }
+
+            return;
+        }
+
+        rescue(
+            fn () => $this->syncIndividualWithMyCrm->updatePerson(
+                mycrmId: $individual->mycrm_id,
+                adviserId: (int) $individual->owner->mycrm_id,
+                data: UpdatePersonData::fromIndividual($individual),
             ),
         );
     }

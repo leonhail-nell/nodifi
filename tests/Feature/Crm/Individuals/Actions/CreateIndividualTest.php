@@ -9,6 +9,7 @@ use App\Models\Crm\Individual;
 use App\MyCRM\MyCrm;
 use App\MyCRM\Requests\Contacts\CreatePersonContactRequest;
 use App\User;
+use Illuminate\Support\Facades\Exceptions;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Tests\TenantedTestCase;
@@ -370,6 +371,8 @@ it('creates a complete sole trader individual with all fields', function () {
 it('creates an individual with mycrm sync when owner has mycrm_id', function () {
     config(['services.mycrm.sync_enabled' => true]);
 
+    test()->withoutDefer();
+
     $broker = User::factory()->create(['mycrm_id' => '12345']);
 
     $brokerGroup = Group::factory()->newcrm()->create();
@@ -407,6 +410,73 @@ it('creates an individual with mycrm sync when owner has mycrm_id', function () 
         ->first_name->toBe('John')
         ->last_name->toBe('Smith')
         ->email->toBe('john@example.test');
+});
+
+it('creates local individual even when MyCRM sync fails', function () {
+    config(['services.mycrm.sync_enabled' => true]);
+
+    test()->withoutDefer();
+
+    Exceptions::fake();
+
+    $broker = User::factory()->create(['mycrm_id' => '12345']);
+
+    $brokerGroup = Group::factory()->newcrm()->create();
+
+    $mockedClient = test()->mycrmClient([
+        GetClientCredentialsTokenRequest::class => MockResponse::make([
+            'access_token' => 'test_access_token',
+        ], status: 200),
+        CreatePersonContactRequest::class => MockResponse::make([
+            'error' => 'Internal Server Error',
+        ], status: 500),
+    ]);
+
+    app()->instance(MyCrm::class, $mockedClient);
+
+    $individual = app(CreateIndividual::class)->__invoke(
+        ownedByUser: $broker,
+        ownedByBrokerGroup: $brokerGroup,
+        firstName: 'John',
+        lastName: 'Smith',
+        email: 'john@example.test',
+        phone: '0445786315',
+    );
+
+    expect($individual)
+        ->toBeInstanceOf(Individual::class)
+        ->mycrm_id->toBeNull()
+        ->first_name->toBe('John')
+        ->last_name->toBe('Smith');
+
+    Exceptions::assertReportedCount(1);
+});
+
+it('defers MyCRM creation to after the individual is persisted', function () {
+    config(['services.mycrm.sync_enabled' => true]);
+
+    // No withoutDefer() — MyCRM call should not happen during __invoke()
+    $broker = User::factory()->create(['mycrm_id' => '12345']);
+
+    $brokerGroup = Group::factory()->newcrm()->create();
+
+    app()->instance(MyCrm::class, $mockedClient = test()->mycrmClient([]));
+
+    $individual = app(CreateIndividual::class)->__invoke(
+        ownedByUser: $broker,
+        ownedByBrokerGroup: $brokerGroup,
+        firstName: 'John',
+        lastName: 'Smith',
+        email: 'john@example.test',
+        phone: '0445786315',
+    );
+
+    // Individual created locally with null mycrm_id — MyCRM call deferred
+    expect($individual)
+        ->toBeInstanceOf(Individual::class)
+        ->mycrm_id->toBeNull();
+
+    $mockedClient->getMockClient()->assertNothingSent();
 });
 
 it('creates an individual without MyCRM sync when owner lacks mycrm_id', function () {

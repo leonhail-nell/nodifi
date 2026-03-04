@@ -13,6 +13,45 @@ uses()->group(
 );
 
 describe(UpdatePersonData::class, function () {
+    it('uses the fallback mobile phone when mobilePhone is empty', function () {
+        $person = new UpdatePersonData(
+            email: 'test.person@nodifi.test',
+            mobilePhone: '',
+            firstName: 'Test',
+            middleName: '',
+            lastName: 'Person',
+            dateOfBirth: null,
+        );
+
+        expect($person->mobilePhone)->toBe(UpdatePersonData::FALLBACK_MOBILE_PHONE);
+    });
+
+    it('uses the fallback mobile phone when mobilePhone is blank whitespace', function () {
+        $person = new UpdatePersonData(
+            email: 'test.person@nodifi.test',
+            mobilePhone: '   ',
+            firstName: 'Test',
+            middleName: '',
+            lastName: 'Person',
+            dateOfBirth: null,
+        );
+
+        expect($person->mobilePhone)->toBe(UpdatePersonData::FALLBACK_MOBILE_PHONE);
+    });
+
+    it('preserves the provided mobile phone when mobilePhone is filled', function () {
+        $person = new UpdatePersonData(
+            email: 'test.person@nodifi.test',
+            mobilePhone: '0498765432',
+            firstName: 'Test',
+            middleName: '',
+            lastName: 'Person',
+            dateOfBirth: null,
+        );
+
+        expect($person->mobilePhone)->toBe('0498765432');
+    });
+
     it('maps a salesforce person onto a mycrm entity', function () {
         $contact = new ContactData(
             id: '0039200000lVvn4AAC',

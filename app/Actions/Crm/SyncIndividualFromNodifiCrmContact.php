@@ -68,6 +68,7 @@ final readonly class SyncIndividualFromNodifiCrmContact
             website: $contact->website,
             abnRegistrationDate: $contact->abnRegistrationDate,
             gstRegistrationDate: $contact->gstRegistrationDate,
+            deferMyCrmSync: false,
         );
     }
 
@@ -91,6 +92,7 @@ final readonly class SyncIndividualFromNodifiCrmContact
             website: $contact->website,
             abnRegistrationDate: $contact->abnRegistrationDate,
             gstRegistrationDate: $contact->gstRegistrationDate,
+            deferMyCrmSync: false,
         );
     }
 }

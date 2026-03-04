@@ -15,6 +15,8 @@ use App\User;
 use App\Values\AustralianPhoneNumber;
 use Carbon\CarbonInterface;
 
+use function Illuminate\Support\defer;
+
 final readonly class CreateIndividual
 {
     public function __construct(
@@ -43,6 +45,7 @@ final readonly class CreateIndividual
         ?string $website = null,
         ?CarbonInterface $abnRegistrationDate = null,
         ?CarbonInterface $gstRegistrationDate = null,
+        bool $deferMyCrmSync = true,
     ): Individual {
         $hasDuplicates = $this->checkForDuplicates->__invoke(
             ownedByBrokerGroup: $ownedByBrokerGroup,
@@ -56,19 +59,7 @@ final readonly class CreateIndividual
             throw new UnacknowledgedDuplicateIndividualException();
         }
 
-        $mycrmId = $this->createInMyCrm(
-            ownedByUser: $ownedByUser,
-            firstName: $firstName,
-            lastName: $lastName,
-            middleName: $middleName,
-            phone: $phone,
-            email: $email,
-            dateOfBirth: $dateOfBirth,
-            marketingConsent: $marketingConsent,
-        );
-
         $individual = Individual::create([
-            'mycrm_id' => $mycrmId,
             'owning_user_id' => $ownedByUser->id,
             'owning_broker_group_id' => $ownedByBrokerGroup->id,
             'first_name' => $firstName,
@@ -100,42 +91,31 @@ final readonly class CreateIndividual
             )->save();
         }
 
+        $this->syncWithMyCrm($individual, $marketingConsent, $deferMyCrmSync);
+
         return $individual;
     }
 
     /**
      * Create the individual in MyCRM if the owner has a MyCRM account.
-     *
-     * @return int|null The MyCRM person ID, or null if not synced
      */
-    private function createInMyCrm(
-        User $ownedByUser,
-        string $firstName,
-        string $lastName,
-        ?string $middleName,
-        ?string $phone,
-        ?string $email,
-        ?CarbonInterface $dateOfBirth,
-        bool $marketingConsent,
-    ): ?int {
-        if (blank($ownedByUser->mycrm_id)) {
-            return null;
+    private function syncWithMyCrm(Individual $individual, bool $marketingConsent, bool $deferMyCrmSync): void
+    {
+        if (blank($individual->owner?->mycrm_id)) {
+            return;
         }
 
-        return $this->syncIndividualWithMyCrm->createPerson(
-            adviserId: (int) $ownedByUser->mycrm_id,
-            data: new CreatePersonData(
-                email: $email ?? '',
-                allocatedAdviserId: (int) $ownedByUser->mycrm_id,
-                gender: null,
-                mobilePhone: $phone ?? '',
-                firstName: $firstName,
-                middleName: $middleName ?? '',
-                lastName: $lastName,
-                dateOfBirth: $dateOfBirth,
-                addresses: [],
-                consentMarketing: $marketingConsent,
-            ),
-        );
+        $syncMyCrm = function () use ($individual, $marketingConsent): void {
+            $mycrmId = rescue(fn () => $this->syncIndividualWithMyCrm->createPerson(
+                adviserId: (int) $individual->owner->mycrm_id,
+                data: CreatePersonData::fromIndividual($individual, $marketingConsent)
+            ));
+
+            if (filled($mycrmId)) {
+                $individual->update(['mycrm_id' => $mycrmId]);
+            }
+        };
+
+        $deferMyCrmSync ? defer($syncMyCrm) : $syncMyCrm();
     }
 }

@@ -7,9 +7,12 @@ namespace App\Crm\Organisations\Actions;
 use App\Actions\MyCrm\SyncOrganisationWithMyCrm;
 use App\Enums\TrustType;
 use App\Models\Crm\Organisation;
+use App\MyCRM\Data\Contacts\Entities\CreateEntityData;
 use App\MyCRM\Data\Contacts\Entities\UpdateEntityData;
 use App\Nodifi\Enum\Kinds;
 use App\Values\AustralianPhoneNumber;
+
+use function Illuminate\Support\defer;
 
 final readonly class UpdateOrganisation
 {
@@ -24,6 +27,7 @@ final readonly class UpdateOrganisation
         ?string $businessName = null,
         ?string $phone = null,
         ?TrustType $trustType = null,
+        bool $deferMyCrmSync = true,
     ): Organisation {
         $organisation->update([
             'kind_id' => $entityType,
@@ -37,32 +41,42 @@ final readonly class UpdateOrganisation
 
         $organisation->refresh();
 
-        $this->updateInMyCrm($organisation);
+        $deferMyCrmSync
+            ? defer(fn () => $this->syncWithMyCrm($organisation))
+            : $this->syncWithMyCrm($organisation);
 
         return $organisation;
     }
 
     /**
-     * Update the organisation in MyCRM if it has a mycrm_id and owner has mycrm_id.
+     * Sync the organisation with MyCRM — creating if no mycrm_id exists, updating otherwise.
      */
-    private function updateInMyCrm(Organisation $organisation): void
+    private function syncWithMyCrm(Organisation $organisation): void
     {
-        if (blank($organisation->mycrm_id) || blank($organisation->owner?->mycrm_id)) {
+        if (blank($organisation->owner?->mycrm_id)) {
             return;
         }
 
-        $this->syncOrganisationWithMyCrm->updateEntity(
-            mycrmId: $organisation->mycrm_id,
-            adviserId: (int) $organisation->owner->mycrm_id,
-            data: new UpdateEntityData(
-                businessNumber: $organisation->abn,
-                companyNumber: $organisation->acn,
-                name: $organisation->legal_name,
-                companyName: $organisation->business_name,
-                industryCode: null,
-                email: null, // Organisation model doesn't have email field
-                phoneNumber: $organisation->phone?->value(),
-                notes: null,
+        if (blank($organisation->mycrm_id)) {
+            $mycrmId = rescue(
+                fn () => $this->syncOrganisationWithMyCrm->createEntity(
+                    adviserId: (int) $organisation->owner->mycrm_id,
+                    data: CreateEntityData::fromOrganisation($organisation),
+                ),
+            );
+
+            if (filled($mycrmId)) {
+                $organisation->update(['mycrm_id' => $mycrmId]);
+            }
+
+            return;
+        }
+
+        rescue(
+            fn () => $this->syncOrganisationWithMyCrm->updateEntity(
+                mycrmId: $organisation->mycrm_id,
+                adviserId: (int) $organisation->owner->mycrm_id,
+                data: UpdateEntityData::fromOrganisation($organisation),
             ),
         );
     }

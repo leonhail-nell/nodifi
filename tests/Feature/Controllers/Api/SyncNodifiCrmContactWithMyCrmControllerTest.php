@@ -19,6 +19,7 @@ use App\MyCRM\Requests\Contacts\UpdatePersonContactRequest;
 use App\MyCRM\Requests\Contacts\UpdatePersonSegmentationRequest;
 use App\Salesforce\Enums\SalesforceObject;
 use App\User;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
 use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
@@ -823,7 +824,9 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
         ]);
     });
 
-    it('returns errors from mycrm in a more consumable manner', function () {
+    it('creates local individual and reports MyCRM error when MyCRM sync fails', function () {
+        Exceptions::fake();
+
         Saloon::fake([
             LoginApiUser::class => MockResponse::make([
                 'instance_url' => 'https://salesforce.test',
@@ -862,6 +865,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                 'status' => 400,
                 'detail' => 'LastName is required',
             ], status: 400),
+            UpdatePersonSegmentationRequest::class => MockResponse::make(status: 204),
         ]);
 
         Passport::actingAs(test()->resolveActor('user'));
@@ -874,12 +878,20 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
             'mycrm_id' => 12093487,
         ]);
 
+        // MyCRM fails but the individual is still created locally; the controller
+        // sees mycrm_id => null and returns NoContent rather than propagating the error
         postJson(route('api.v2.salesforce.contacts.store'), [
             'id' => '0039200000lVvn4AAC',
             'type' => SalesforceObject::Contact->value,
-        ])->assertBadRequest()->assertJson(function (AssertableJson $json) {
-            $json->where('message', 'Validation Error: LastName is required');
-        });
+        ])->assertNoContent();
+
+        // The MyCRM error was reported (auditable) rather than silently swallowed
+        Exceptions::assertReportedCount(1);
+
+        // The individual was still created locally
+        expect(Individual::firstWhere('external_id', '0039200000lVvn4AAC'))
+            ->not->toBeNull()
+            ->mycrm_id->toBeNull();
     });
 
     it('creates Individual records for NodifiCRM groups', function () {

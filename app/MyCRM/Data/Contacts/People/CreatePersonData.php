@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\MyCRM\Data\Contacts\People;
 
+use App\Models\Crm\Individual;
 use App\MyCRM\Data;
 use App\MyCRM\Data\AddressData;
 use App\MyCRM\Enums\Gender;
@@ -16,6 +17,12 @@ use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
 
 final class CreatePersonData extends Data
 {
+    /**
+     * MyCRM requires a non-empty mobile phone number to create a person.
+     * This fallback is used when no phone number is available.
+     */
+    public const string FALLBACK_MOBILE_PHONE = '0400000000';
+
     /**
      * @param  \App\MyCRM\Data\AddressData[]  $addresses
      */
@@ -39,7 +46,9 @@ final class CreatePersonData extends Data
         public bool $privacyActSigned = false,
         #[SerializedPath('[consentOptions][thirdPartyDisclosure]')]
         public bool $thirdPartyDisclosure = false,
-    ) {}
+    ) {
+        $this->mobilePhone = filled($mobilePhone) ? $mobilePhone : self::FALLBACK_MOBILE_PHONE;
+    }
 
     public static function fromArray(array $parameters): static
     {
@@ -54,6 +63,23 @@ final class CreatePersonData extends Data
             dateOfBirth: ($date = $parameters['dateOfBirth'] ?? '') ? Date::parse($date) : null,
             title: $parameters['title'] ?? '',
             addresses: array_map(AddressData::fromArray(...), $parameters['addresses'] ?? []),
+        );
+    }
+
+    public static function fromIndividual(Individual $individual, bool $marketingConsent = false): static
+    {
+        return new self(
+            email: (string) $individual->email,
+            allocatedAdviserId: (int) $individual->owner?->mycrm_id,
+            gender: null,
+            mobilePhone: (string) $individual->phone?->value(),
+            firstName: (string) $individual->first_name,
+            middleName: (string) $individual->middle_name,
+            lastName: (string) $individual->last_name,
+            dateOfBirth: $individual->date_of_birth,
+            title: '',
+            addresses: [],
+            consentMarketing: $marketingConsent,
         );
     }
 

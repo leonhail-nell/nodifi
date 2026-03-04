@@ -12,6 +12,7 @@ use App\MyCRM\MyCrm;
 use App\MyCRM\Requests\Contacts\CreateEntityContactRequest;
 use App\Nodifi\Enum\Kinds;
 use App\User;
+use Illuminate\Support\Facades\Exceptions;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Tests\TenantedTestCase;
@@ -226,6 +227,8 @@ describe(CreateOrganisation::class, function () {
         it('creates organisation with MyCRM sync when owner has mycrm_id', function () {
             config(['services.mycrm.sync_enabled' => true]);
 
+            test()->withoutDefer();
+
             $mockedClient = test()->mycrmClient([
                 GetClientCredentialsTokenRequest::class => MockResponse::make([
                     'access_token' => 'test_access_token',
@@ -281,6 +284,42 @@ describe(CreateOrganisation::class, function () {
                 ->mycrm_id->toBeNull()
                 ->owning_user_id->toBe($owner->id)
                 ->legal_name->toBe('Test Company Pty Ltd');
+        });
+
+        it('creates local organisation even when MyCRM sync fails', function () {
+            config(['services.mycrm.sync_enabled' => true]);
+
+            test()->withoutDefer();
+
+            Exceptions::fake();
+
+            $owner = User::factory()->create(['mycrm_id' => '98765']);
+            $group = Group::factory()->create();
+
+            $mockedClient = test()->mycrmClient([
+                GetClientCredentialsTokenRequest::class => MockResponse::make([
+                    'access_token' => 'test_access_token',
+                ], status: 200),
+                CreateEntityContactRequest::class => MockResponse::make([
+                    'error' => 'Internal Server Error',
+                ], status: 500),
+            ]);
+
+            app()->instance(MyCrm::class, $mockedClient);
+
+            $organisation = app(CreateOrganisation::class)->__invoke(
+                ownedByUser: $owner,
+                ownedByBrokerGroup: $group,
+                entityType: Kinds\Business::company(),
+                legalName: 'Test Company Pty Ltd',
+            );
+
+            expect($organisation)
+                ->toBeInstanceOf(Organisation::class)
+                ->mycrm_id->toBeNull()
+                ->legal_name->toBe('Test Company Pty Ltd');
+
+            Exceptions::assertReportedCount(1);
         });
     });
 });

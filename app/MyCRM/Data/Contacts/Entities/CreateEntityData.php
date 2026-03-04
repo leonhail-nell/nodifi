@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\MyCRM\Data\Contacts\Entities;
 
+use App\Models\Crm\Organisation;
 use App\MyCRM\Data;
 use App\MyCRM\Enums\EntityType;
 use App\Salesforce\Data\AccountData;
@@ -26,6 +27,23 @@ final class CreateEntityData extends Data
         public int $allocatedAdviserId,
         public array $addresses,
     ) {}
+
+    public static function fromOrganisation(Organisation $organisation): static
+    {
+        return new self(
+            type: EntityType::fromLabel($organisation->kind?->name),
+            businessNumber: $organisation->abn,
+            companyNumber: $organisation->acn,
+            name: $organisation->legal_name ?? '',
+            companyName: $organisation->business_name,
+            industryCode: null,
+            email: null,
+            phoneNumber: $organisation->phone?->value(),
+            notes: null,
+            allocatedAdviserId: (int) $organisation->owner?->mycrm_id,
+            addresses: [],
+        );
+    }
 
     public static function fromNodifiCrm(AccountData $data): static
     {

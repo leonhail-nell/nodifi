@@ -18,7 +18,7 @@ describe(CreatePersonData::class, function () {
             email: 'test.person@nodifi.test',
             allocatedAdviserId: 0,
             gender: null,
-            mobilePhone: '',
+            mobilePhone: '0412345678',
             firstName: 'Test',
             middleName: '',
             lastName: 'Person',
@@ -31,13 +31,61 @@ describe(CreatePersonData::class, function () {
             ->email->toBe('test.person@nodifi.test')
             ->allocatedAdviserId->toBe(123456)
             ->gender->toBeNull()
-            ->mobilePhone->toBe('')
+            ->mobilePhone->toBe('0412345678')
             ->firstName->toBe('Test')
             ->middleName->toBe('')
             ->lastName->toBe('Person')
             ->dateOfBirth->toBeNull()
             ->title->toBe('Director')
             ->addresses->toBeEmpty();
+    });
+
+    it('uses the fallback mobile phone when mobilePhone is empty', function () {
+        $person = new CreatePersonData(
+            email: 'test.person@nodifi.test',
+            allocatedAdviserId: 0,
+            gender: null,
+            mobilePhone: '',
+            firstName: 'Test',
+            middleName: '',
+            lastName: 'Person',
+            dateOfBirth: null,
+            addresses: [],
+        );
+
+        expect($person->mobilePhone)->toBe(CreatePersonData::FALLBACK_MOBILE_PHONE);
+    });
+
+    it('uses the fallback mobile phone when mobilePhone is blank whitespace', function () {
+        $person = new CreatePersonData(
+            email: 'test.person@nodifi.test',
+            allocatedAdviserId: 0,
+            gender: null,
+            mobilePhone: '   ',
+            firstName: 'Test',
+            middleName: '',
+            lastName: 'Person',
+            dateOfBirth: null,
+            addresses: [],
+        );
+
+        expect($person->mobilePhone)->toBe(CreatePersonData::FALLBACK_MOBILE_PHONE);
+    });
+
+    it('preserves the provided mobile phone when mobilePhone is filled', function () {
+        $person = new CreatePersonData(
+            email: 'test.person@nodifi.test',
+            allocatedAdviserId: 0,
+            gender: null,
+            mobilePhone: '0498765432',
+            firstName: 'Test',
+            middleName: '',
+            lastName: 'Person',
+            dateOfBirth: null,
+            addresses: [],
+        );
+
+        expect($person->mobilePhone)->toBe('0498765432');
     });
 
     it('maps a salesforce contact onto a mycrm person', function () {
