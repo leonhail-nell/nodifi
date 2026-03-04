@@ -91,7 +91,7 @@ final class OpportunitySummaryData extends Data
                 ->all(),
             involvedParties: PartTree::make($application)
                 ->entities()
-                ->map(InvolvedPartyRowData::fromPersonOrBusiness(...))
+                ->map(fn (Person|Business $entity) => InvolvedPartyRowData::fromPersonOrBusiness($entity, $application))
                 ->values()
                 ->all(),
             relatedContacts: $application

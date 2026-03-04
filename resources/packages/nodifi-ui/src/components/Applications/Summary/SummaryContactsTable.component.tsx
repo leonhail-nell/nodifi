@@ -2,8 +2,8 @@ import AddOutlinedIcon from '@mui/icons-material/AddOutlined';
 import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
 import PersonOutlineOutlined from '@mui/icons-material/PersonOutlineOutlined';
 import { Button, Stack, Typography } from '@mui/material';
-import { NodifiEnumApplicantType, NodifiEnumKindsPart } from '@nodifi/types';
-import { formatPhoneWithPattern, getKindById } from '@nodifi/utils';
+import { NodifiEnumApplicantType } from '@nodifi/types';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router';
@@ -76,7 +76,7 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
   const formatRole = useCallback((data: SummaryContactsTableData) => {
     switch (data.category) {
       case 'involvedParties':
-        return data.roles.map((value: string) => getKindById(NodifiEnumKindsPart, value).name).join(', ');
+        return data.roles;
       case 'relatedContacts':
         return data.roles.join(', ');
     }
@@ -108,7 +108,6 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
         },
       }),
       columnHelper.accessor('roles', {
-        id: 'Roles',
         header: 'Roles',
         size: 250,
         meta: {
@@ -184,12 +183,12 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
           groupConfigs: [
             {
               id: 'involvedParties',
-              name: 'Involved Parties',
+              name: 'Key Parties',
               alwaysShow: true,
             },
             {
               id: 'relatedContacts',
-              name: 'Related Contacts',
+              name: 'Related Parties',
               alwaysShow: true,
             },
           ],

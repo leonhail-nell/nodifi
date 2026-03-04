@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Crm\Deals\Enum\DealRole;
+use App\Crm\Deals\Enum\KeyPartyRole;
 use App\Crm\Deals\Enum\RelatedContactType;
 use App\Enums\Leads;
 use App\Enums\ProductType;
@@ -222,7 +223,7 @@ it('returns an enquiry summary', function () {
                     ->where('partyType', ApplicantType::business()->value)
                     ->has('id')
                     ->where('name', 'Applicant Company')
-                    ->where('roles', [Kinds\Part::applicant()->value])
+                    ->where('roles', KeyPartyRole::Applicant->value)
                     ->where('phone', '1300000001')
                     ->where('email', null)
                 )
@@ -230,7 +231,7 @@ it('returns an enquiry summary', function () {
                     ->where('partyType', ApplicantType::person()->value)
                     ->has('id')
                     ->where('name', 'Director One')
-                    ->where('roles', [Kinds\Part::director()->value])
+                    ->where('roles', '')
                     ->where('phone', '0400000001')
                     ->where('email', 'director.one@person.test')
                 )
@@ -238,7 +239,7 @@ it('returns an enquiry summary', function () {
                     ->where('partyType', ApplicantType::person()->value)
                     ->has('id')
                     ->where('name', 'Director Two')
-                    ->where('roles', [Kinds\Part::director()->value, Kinds\Part::trustee()->value])
+                    ->where('roles', '')
                     ->where('phone', '0400000002')
                     ->where('email', 'director.two@person.test')
                 )
@@ -246,7 +247,7 @@ it('returns an enquiry summary', function () {
                     ->where('partyType', ApplicantType::business()->value)
                     ->has('id')
                     ->where('name', 'Trust Company')
-                    ->where('roles', [Kinds\Part::guarantor()->value])
+                    ->where('roles', '')
                     ->where('phone', '1300000003')
                     ->where('email', null))
             )
