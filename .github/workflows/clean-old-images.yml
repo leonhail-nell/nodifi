@@ -1,0 +1,25 @@
+name: clean-old-images
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: "Run in dry-run mode (no actual deletions)"
+        type: boolean
+        default: true
+      cut-off:
+        description: "Delete images older than this duration. Parsed by the humantime Rust library (e.g. '30days', '3months', '1year')."
+        type: string
+        default: "3months"
+
+jobs:
+  clean-old-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: snok/container-retention-policy@v3.0.1
+        with:
+          account: positivegroup
+          token: ${{ secrets.TOKEN_GHCR_CLEANUP }}
+          cut-off: ${{ inputs.cut-off }}
+          image-names: "nodifi-data"
+          dry-run: ${{ inputs.dry-run }}

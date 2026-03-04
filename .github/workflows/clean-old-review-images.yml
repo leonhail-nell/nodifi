@@ -1,11 +1,11 @@
-name: cleanup-ghcr
+name: clean-old-review-images
 
 on:
   pull_request:
     types: [ closed ]
 
 jobs:
-  clean-ghcr:
+  clean-old-review-images:
     runs-on: ubuntu-latest
 
     steps:
