@@ -1,6 +1,7 @@
 import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
 import CalculateOutlined from '@mui/icons-material/CalculateOutlined';
 import CorporateFareOutlined from '@mui/icons-material/CorporateFareOutlined';
+import DirectionsCarOutlined from '@mui/icons-material/DirectionsCarOutlined';
 import FeedOutlined from '@mui/icons-material/FeedOutlined';
 import FormatListBulletedOutlined from '@mui/icons-material/FormatListBulletedOutlined';
 import MapsHomeWorkOutlined from '@mui/icons-material/MapsHomeWorkOutlined';
@@ -32,6 +33,14 @@ export const CRMTools: CRMTool[] = [
     link: '/abr/search/abn',
     description: 'Search the Australian Business Register database to find ABN\u2019s and their company details.',
     icon: SearchOutlined,
+    category: 'asset',
+  },
+  {
+    id: 'autograb',
+    label: 'AutoGrab',
+    link: '/autograb',
+    description: 'Get vehicle information and price guides.',
+    icon: DirectionsCarOutlined,
     category: 'asset',
   },
   {
