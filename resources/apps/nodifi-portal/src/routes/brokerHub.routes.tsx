@@ -64,6 +64,10 @@ export const brokerHubRoutes = ({ queryClient }: { queryClient: QueryClient }): 
           },
         ],
       },
+      {
+        path: paths.brokerHub.brokerResources.path,
+        lazy: async () => await import('@nodifi/pages/BrokerHub/BrokerResources.page').then(convertModule()),
+      },
     ],
   },
 ];

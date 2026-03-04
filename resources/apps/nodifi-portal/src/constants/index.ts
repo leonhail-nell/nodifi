@@ -1,13 +1,13 @@
 import AutoStoriesOutlinedIcon from '@mui/icons-material/AutoStoriesOutlined';
 import BuildOutlinedIcon from '@mui/icons-material/BuildOutlined';
 import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
-import CorporateFareOutlinedIcon from '@mui/icons-material/CorporateFareOutlined';
 import DashboardOutlined from '@mui/icons-material/DashboardOutlined';
 import FolderOutlinedIcon from '@mui/icons-material/FolderOutlined';
 import ForwardToInboxOutlinedIcon from '@mui/icons-material/ForwardToInboxOutlined';
-import LibraryBooksOutlinedIcon from '@mui/icons-material/LibraryBooksOutlined';
 import PersonOutlined from '@mui/icons-material/PersonOutlined';
+import PlagiarismOutlinedIcon from '@mui/icons-material/PlagiarismOutlined';
 import RequestQuoteOutlinedIcon from '@mui/icons-material/RequestQuoteOutlined';
+import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
@@ -20,7 +20,7 @@ export const defaults = {
 } as const;
 
 export const navigationItems = (user?: App.Data.UserData): NavigationItem[] => {
-  const { isNewCRM, isMyCRM } = crmDataFromUser(user);
+  const { isNewCRM } = crmDataFromUser(user);
 
   const items: NavigationItem[] = [];
 
@@ -44,23 +44,21 @@ export const navigationItems = (user?: App.Data.UserData): NavigationItem[] => {
   });
 
   items.push({
-    route: paths.brokerHub.lmgAssetFinanceKnowledge.href(),
+    route: paths.knowledge.path,
     label: 'Knowledge',
     icon: AutoStoriesOutlinedIcon,
   });
 
-  if (isMyCRM) {
-    items.push({
-      route: paths.tools.equifax.href(),
-      label: 'Equifax',
-      icon: CorporateFareOutlinedIcon,
-    });
-  }
+  items.push({
+    route: paths.equifax.path,
+    label: 'Equifax',
+    icon: PlagiarismOutlinedIcon,
+  });
 
   items.push({
     route: paths.brokerHub.path,
     label: 'Resources',
-    icon: LibraryBooksOutlinedIcon,
+    icon: SchoolOutlinedIcon,
   });
 
   items.push({

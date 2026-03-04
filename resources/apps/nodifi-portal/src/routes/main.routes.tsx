@@ -5,7 +5,7 @@ import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v7'
 import { ensuresUnauthenticated, ProtectedRoute } from '@nodifi/auth';
 import { crmLoader, CrmLoaderData, redirectsLegacyV2Routes } from '@nodifi/loaders';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
-import { ApplicationErrorBoundary, HandleViteModuleError, PageLoader } from '@nodifi/ui';
+import { ApplicationErrorBoundary, BrokerHubProvider, HandleViteModuleError, PageLoader } from '@nodifi/ui';
 import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router';
@@ -15,6 +15,7 @@ import { bankStatementsRoutes } from './bankStatements.routes';
 import { brokerHubRoutes } from './brokerHub.routes';
 import { businessDashboardRoutes } from './businessDashboard.routes';
 import { documentCollectionRoutes } from './documentCollection.routes';
+import { equifaxRoutes } from './equifax.routes';
 import { groupsRoutes } from './groups.routes';
 import { individualsRoutes } from './individuals.routes';
 import { marketplaceRoutes } from './marketplace.routes';
@@ -148,6 +149,18 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                   },
                 ],
               },
+              {
+                path: paths.knowledge.path,
+                element: <BrokerHubProvider />,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () =>
+                      await import('@nodifi/pages/BrokerHub/AssetFinanceKnowledge.page').then(convertModule()),
+                  },
+                ],
+              },
+              ...equifaxRoutes(),
               ...businessDashboardRoutes(),
               ...newReferralRoutes({ queryClient }),
               ...systemManagementRoutes(),

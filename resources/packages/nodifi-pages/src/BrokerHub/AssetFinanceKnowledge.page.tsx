@@ -5,6 +5,7 @@ import {
   KnowledgeBaseChatProvider,
   useKnowledgeBaseChat,
 } from '@nodifi/insights';
+import { nodifiPortalPaths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { brokerHub as paths } from '@nodifi/paths/shared/brokerHub.paths';
 import {
   BrokerHubAssetFinancePageContent,
@@ -15,6 +16,7 @@ import {
   PageHeader,
   PageTitle,
   useBrokerHubContext,
+  useRouteMatch,
 } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -24,6 +26,7 @@ const AssetFinanceKnowledgeContent = () => {
   const { parsedLenders, loanType, reset } = useBrokerHubContext();
   const { isFullscreen, isMinimised, handleOpen, hasExistingConversation } = useKnowledgeBaseChat();
   const navigate = useNavigate();
+  const { routeMatch: knowledgeRoute } = useRouteMatch([nodifiPortalPaths.knowledge.path]);
 
   const handleNavigateBack = useCallback(() => {
     reset();
@@ -47,7 +50,7 @@ const AssetFinanceKnowledgeContent = () => {
           <PageHeader>
             <Stack direction={'row'} justifyContent={'space-between'}>
               <PageTitle
-                startAdornment={<NavigationBack label="Resources" onClick={handleNavigateBack} />}
+                startAdornment={!knowledgeRoute && <NavigationBack label="Resources" onClick={handleNavigateBack} />}
                 title="LMG Asset Finance Knowledge"
               />
 

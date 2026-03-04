@@ -1,5 +1,5 @@
 import { Box } from '@mui/material';
-import { CrmLoaderData } from '@nodifi/loaders';
+import { nodifiPortalPaths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { tools as paths } from '@nodifi/paths/shared/tools.paths';
 import {
   EquifaxContent,
@@ -8,11 +8,11 @@ import {
   PageContainer,
   PageHeader,
   PageTitle,
-  useRouteLoaderData,
+  useRouteMatch,
 } from '@nodifi/ui';
 
 const Equifax = () => {
-  const { isNodifiCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
+  const { routeMatch: equifaxRoute } = useRouteMatch([nodifiPortalPaths.equifax.path]);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
@@ -20,7 +20,7 @@ const Equifax = () => {
         <PageTitle
           startAdornment={
             <>
-              <NavigationBack label="Tools" to={paths.tools.href()} hide={isNodifiCRM} />
+              {!equifaxRoute && <NavigationBack label="Tools" to={paths.tools.href()} />}
               <Box component="img" src={LenderResultsLogo.equifax} alt="Equifax" maxHeight={40} />
             </>
           }

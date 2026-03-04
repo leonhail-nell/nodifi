@@ -1,11 +1,33 @@
 import { Stack, Typography } from '@mui/material';
-import { CRMTools, LayoutGrid, NavigationCard, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
+import { CrmLoaderData } from '@nodifi/loaders';
+import { tools as paths } from '@nodifi/paths/shared/tools.paths';
+import {
+  CRMTools,
+  LayoutGrid,
+  NavigationCard,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  useRouteLoaderData,
+} from '@nodifi/ui';
 import { useMemo } from 'react';
 import { Link } from 'react-router';
 
 const MyCRMTools = () => {
-  const assetTools = useMemo(() => CRMTools.filter((tool) => tool.category === 'asset'), []);
-  const commercialTools = useMemo(() => CRMTools.filter((tool) => tool.category === 'commercial'), []);
+  const { isNewCRM } = useRouteLoaderData<CrmLoaderData>(paths.tools.path);
+
+  const filteredTools = useMemo(
+    () => (isNewCRM ? CRMTools.filter((tool) => tool.id !== 'equifaxReports') : CRMTools),
+    [isNewCRM]
+  );
+
+  const assetTools = useMemo(() => filteredTools.filter((tool) => tool.category === 'asset'), [filteredTools]);
+
+  const commercialTools = useMemo(
+    () => filteredTools.filter((tool) => tool.category === 'commercial'),
+    [filteredTools]
+  );
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>

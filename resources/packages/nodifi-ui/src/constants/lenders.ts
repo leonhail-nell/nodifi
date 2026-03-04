@@ -1,6 +1,6 @@
 import { EnumsLenderSlug, NodifiBrokerBibleEnumsCategory, NodifiBrokerBibleEnumsIndustry } from '@nodifi/types';
 
-export const LENDER_RESOURCES_FOLDER_ID = '219624292607';
+export const LENDER_RESOURCES_FOLDER_ID = '238619545422';
 
 export const LenderLogos = {
   ACL: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-acl.png`,

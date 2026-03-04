@@ -104,6 +104,10 @@ export const nodifiPortalPaths = createPaths({
     path: 'interactions/console',
     href: () => '/interactions/console' as const,
   },
+  knowledge: {
+    path: 'knowledge',
+    href: () => '/knowledge' as const,
+  },
   ...authPaths,
   ...accountPaths,
   ...applications,
