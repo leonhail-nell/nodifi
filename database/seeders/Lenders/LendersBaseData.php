@@ -456,7 +456,7 @@ class LendersBaseData
             'name' => 'flexicommercial',
             'slug' => Enums\LenderSlug::FlexiCommercial->value,
             'logo' => 'lender-logo-flexicomm',
-            'business_name' => 'Flexicommerical Pty Ltd',
+            'business_name' => 'FlexiCommercial Pty Ltd',
             'website_url' => 'https://www.flexicommercial.com.au',
             'address' => [
                 'street_number' => 'Level 14/255',
