@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Observers\Application;
 
+use App\Actions\Applications\GenerateEnquiryReference;
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\Crm\Actions\SendApplicationAssignedNotification;
 use App\Models\Application\Application;
@@ -21,6 +22,7 @@ use Illuminate\Support\Str;
 class ApplicationObserver
 {
     public function __construct(
+        private readonly GenerateEnquiryReference $generateEnquiryReference,
         private readonly SendApplicationAssignedNotification $sendApplicationAssignedNotification,
     ) {}
 
@@ -28,6 +30,12 @@ class ApplicationObserver
     {
         // Only generate a guid if one has not already been set
         $application->guid = blank($application->guid) ? Str::orderedUuid()->toString() : $application->guid;
+
+        // Only generate an enquiry reference if one has not already been set
+        if (blank($application->enquiry_reference)) {
+            $application->enquiry_reference = $this->generateEnquiryReference->__invoke();
+        }
+
         $application->status = ApplicationStatus::new();
         $application->stage = ApplicationStage::new();
     }

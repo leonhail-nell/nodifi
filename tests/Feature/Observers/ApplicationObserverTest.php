@@ -13,6 +13,34 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 describe(ApplicationObserver::class, function () {
+    describe('enquiry_reference', function () {
+        it('generates an enquiry reference when creating an application', function () {
+            $application = Application::factory()->consumerIndividual()->create();
+
+            expect($application->enquiry_reference)
+                ->toBeString()
+                ->toMatch('/^[ABCDEFGHJKLMNPQRSTUVWXYZ]{2}-[23456789]{4}$/');
+        });
+
+        it('does not override an existing enquiry reference', function () {
+            $application = Application::factory()->consumerIndividual()->create([
+                'enquiry_reference' => 'AB-2345',
+            ]);
+
+            expect($application->enquiry_reference)->toBe('AB-2345');
+        });
+
+        it('generates unique enquiry references across multiple applications', function () {
+            $applications = Application::factory()->count(10)->create([
+                'enquiry_reference' => null,
+            ]);
+
+            $references = $applications->pluck('enquiry_reference');
+
+            expect($references->unique()->count())->toBe(10);
+        });
+    });
+
     it('will default the settlement date to now if it\'s not already set', function () {
         Date::setTestNow('2024-10-11 11:00:00');
 

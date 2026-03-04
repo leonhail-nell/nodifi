@@ -61,6 +61,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
  * @property string $guid
+ * @property string|null $enquiry_reference
  * @property \App\Nodifi\Enum\Values\ApplicationType|null $type
  * @property-read \App\Enums\ReferralType $referral_type
  * @property-read \App\User|null $loan_writer
@@ -123,6 +124,7 @@ class Application extends Model
     /** @var list<string> */
     protected $fillable = [
         'guid',
+        'enquiry_reference',
         'description',
         'meta_data',
         'archived_at',
@@ -160,6 +162,7 @@ class Application extends Model
     protected $casts = [
         'id' => 'string',
         'guid' => 'string',
+        'enquiry_reference' => 'string',
         'description' => 'string',
         'group_id' => 'string',
         'owner_user_id' => 'string',
