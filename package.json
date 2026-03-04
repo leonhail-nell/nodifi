@@ -10,7 +10,7 @@
     "generate": "php -d memory_limit=-1 artisan app:generate-typescript",
     "lint": "turbo lint",
     "lint:fix": "turbo lint -- --fix",
-    "typecheck": "turbo typecheck",
+    "typecheck": "turbo typecheck --concurrency=4",
     "test:vitest": "turbo test",
     "app:asset-finance-exchange": "turbo dev --filter @nodifi/asset-finance-exchange",
     "app:introducer-portal": "turbo watch dev --filter @nodifi/introducer-portal",

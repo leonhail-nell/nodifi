@@ -266,7 +266,7 @@ jobs:
           php artisan test:reset-parallel
           php -d memory_limit=-1 vendor/bin/pest -p -c phpunit.parallel.xml --display-incomplete --display-skipped --display-deprecations --display-errors --display-warnings --shard=${{ matrix.shard }}/5
   typecheck:
-    runs-on: ubuntu-latest-4-cores
+    runs-on: ubuntu-latest-16-cores
     steps:
       - uses: actions/checkout@v4
       - name: Setup PHP

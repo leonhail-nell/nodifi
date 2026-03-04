@@ -2,7 +2,14 @@
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
     "//#generate": {
-      "dependsOn": []
+      "dependsOn": [],
+      "inputs": [
+        "app/**/*.php"
+      ],
+      "outputs": [
+        "resources/packages/nodifi-types/src/generated.d.ts",
+        "resources/packages/nodifi-types/src/enums.ts"
+      ]
     },
     "lint": {
       "dependsOn": [
@@ -11,8 +18,10 @@
     },
     "typecheck": {
       "dependsOn": [
-        "//#generate",
-        "^typecheck"
+        "//#generate"
+      ],
+      "outputs": [
+        "**/*.tsbuildinfo"
       ]
     },
     "build": {
