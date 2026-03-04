@@ -93,7 +93,6 @@ export const ApplicationBar = () => {
               ...(applicationData?.introducerDetails ? [applicationBarTabs.introducer] : []),
               applicationBarTabs.todo,
               applicationBarTabs.scratch,
-              applicationBarTabs.marketing,
               applicationBarTabs.sms,
             ]
           : []),
