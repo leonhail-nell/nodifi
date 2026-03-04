@@ -193,14 +193,6 @@ class AppServiceProvider extends ServiceProvider
 
     private function overrideCorsService(): void
     {
-        $this->app->bind(CorsService::class, function ($app) {
-            $config = $app['config']->get('cors', []);
-
-            if (config('features.cors_via_platform_domains.enabled')) {
-                return new NodifiCorsService($config);
-            }
-
-            return new CorsService($config);
-        });
+        $this->app->bind(CorsService::class, NodifiCorsService::class);
     }
 }

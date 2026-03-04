@@ -44,13 +44,10 @@ it('has allow origin headers on non excepted routes', function () {
         ->assertHeaderMissing('Access-Control-Allow-Headers');
 });
 
-it('does not return cors headers if the origin is not in platform domains', function () {
-    config(['features.cors_via_platform_domains.enabled' => true]);
-
-    // This config no longer has any effect
+it('does not return cors headers if the origin is not in platform domains or cors config', function () {
     config(['cors.allowed_origins' => [
-        'https://c.domain.com/',
-        'https://d.domain.com/',
+        'a.domain.com',
+        'b.domain.com',
     ]]);
 
     Route::get('/test-route', fn () => 'All good!')
@@ -68,12 +65,9 @@ it('does not return cors headers if the origin is not in platform domains', func
 });
 
 it('returns cors headers if the origin is in platform domains', function () {
-    config(['features.cors_via_platform_domains.enabled' => true]);
-
-    // This config no longer has any effect
     config(['cors.allowed_origins' => [
-        'https://c.domain.com/',
-        'https://d.domain.com/',
+        'not-matching.com',
+        'also-not-matching.com',
     ]]);
 
     Route::get('/test-route', fn () => 'All good!')
@@ -88,4 +82,54 @@ it('returns cors headers if the origin is in platform domains', function () {
     ])
         ->assertOk()
         ->assertHeader('Access-Control-Allow-Origin', 'https://b.domain.com/');
+});
+
+it('returns cors headers if the origin is explicitly allowed in cors config', function () {
+    config(['cors.allowed_origins' => [
+        'mycrm.finance',
+        'other-allowed.com',
+    ]]);
+
+    Route::get('/test-route', fn () => 'All good!')
+        ->middleware(HandleCors::class);
+
+    $this->get('/test-route', [
+        'Origin' => 'https://mycrm.finance',
+    ])
+        ->assertOk()
+        ->assertHeader('Access-Control-Allow-Origin', 'https://mycrm.finance');
+});
+
+it('does not return cors headers if the origin has no matching platform domain or cors config entry', function () {
+    config(['cors.allowed_origins' => [
+        'mycrm.finance',
+        'other-allowed.com',
+    ]]);
+
+    Route::get('/test-route', fn () => 'All good!')
+        ->middleware(HandleCors::class);
+
+    PlatformDomain::factory()->create(['domain' => 'safe.domain.com']);
+
+    $this->get('/test-route', [
+        'Origin' => 'https://evil.com',
+    ])
+        ->assertOk()
+        ->assertHeaderMissing('Access-Control-Allow-Origin');
+});
+
+it('does not return cors headers when origin header is missing', function () {
+    config(['cors.allowed_origins' => [
+        'mycrm.finance',
+        'other-allowed.com',
+    ]]);
+
+    Route::get('/test-route', fn () => 'All good!')
+        ->middleware(HandleCors::class);
+
+    PlatformDomain::factory()->create(['domain' => 'mycrm.finance']);
+
+    $this->get('/test-route')
+        ->assertOk()
+        ->assertHeaderMissing('Access-Control-Allow-Origin');
 });

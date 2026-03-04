@@ -6,14 +6,7 @@ return [
     'paths' => ['*'],
 
     'allowed_origins' => collect([
-        '*.nodifi.cloud',
-        '*.nodificloud.com',
-        '*.nodifi.com.au',
-        '*.positivelendingsolutions.com.au',
-        '*.onlineloans.com.au',
-        '*.mycrm.finance',
-        '*.assetfinanceexchange.com.au',
-        '*.assetfinance.exchange',
+        'mycrm.finance',
         ...explode(',', (string) env('NC_ALLOWED_ORIGINS')) ?? [],
     ])->unless(env('APP_ENV') === 'production', fn (Collection $origins) => $origins->merge([
         '*.localhost:3000',
