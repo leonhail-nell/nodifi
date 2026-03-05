@@ -41,10 +41,10 @@ export const OrganinsationApplicationTable = () => {
       lastUpdated: '2023-08-20',
     },
   ];
-  const columnHelper = createColumnHelper<App.Crm.Individuals.Data.Responses.ApplicationRowData>();
+  const columnHelper = createColumnHelper<App.Crm.Data.Responses.ApplicationRowData>();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const columns = useMemo<ColumnDef<App.Crm.Individuals.Data.Responses.ApplicationRowData, any>[]>(
+  const columns = useMemo<ColumnDef<App.Crm.Data.Responses.ApplicationRowData, any>[]>(
     () => [
       columnHelper.accessor('description', {
         header: 'Description',

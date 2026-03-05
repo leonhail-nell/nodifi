@@ -2,10 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Crm\Individuals\Data\Responses;
+namespace App\Crm\Data\Responses;
 
 use App\Data\Data;
-use App\Enablement\Support\LoanDetails;
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -31,10 +30,7 @@ final class ApplicationRowData extends Data
         return new self(
             id: $application->id,
             guid: $application->guid,
-            description: $application->description ?? vsprintf('%s %s', [
-                LoanDetails::fromApplication($application)->amountRequired()->toDollars(allowWholeNumber: true),
-                $application->loan?->description,
-            ]),
+            description: $application->display_description,
             assignedTo: $application->owner?->name,
             status: $application->status,
             lender: $application->loan?->lender_name,

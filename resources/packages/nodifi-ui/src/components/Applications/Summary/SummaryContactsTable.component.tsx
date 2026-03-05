@@ -209,7 +209,7 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
                   onClick={() => openAddRelatedContactDrawer()}
                   startIcon={<AddOutlinedIcon />}
                 >
-                  Contact
+                  Party
                 </Button>
               )}
             </Stack>

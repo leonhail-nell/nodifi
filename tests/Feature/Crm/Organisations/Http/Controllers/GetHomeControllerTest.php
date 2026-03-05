@@ -150,7 +150,10 @@ beforeEach(function () {
                 'actual_risk_fee' => 0,
             ]);
 
-            $app->update(['status' => ApplicationStatus::closedWon()]);
+            $app->update([
+                'status' => ApplicationStatus::closedWon(),
+                'description' => 'Tesla purchase for fleet',
+            ]);
 
             $owner = Business::factory()
                 ->create([
@@ -252,7 +255,10 @@ beforeEach(function () {
                 'roles' => [DealRole::Accountant],
             ]);
 
-            $app->update(['status' => ApplicationStatus::submitted()]);
+            $app->update([
+                'status' => ApplicationStatus::submitted(),
+                'description' => 'Related contact deal',
+            ]);
         });
 });
 
@@ -298,7 +304,7 @@ it('can get organisation data', function () {
             ->has('applications.0', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->has('guid')
-                ->where('description', '2023 Nissan Leaf 2')
+                ->where('description', '$38,000 2023 Nissan Leaf 2')
                 ->where('assignedTo', 'testing.user')
                 ->where('status', ApplicationStatus::submitted()->value)
                 ->where('lender', 'Westpac')
@@ -308,7 +314,7 @@ it('can get organisation data', function () {
             ->has('applications.1', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->has('guid')
-                ->where('description', '2025 Ford Ranger Raptor')
+                ->where('description', '$68,538.77 2025 Ford Ranger Raptor')
                 ->where('assignedTo', 'testing.user')
                 ->where('status', ApplicationStatus::draft()->value)
                 ->where('lender', 'Pepper')
@@ -331,7 +337,7 @@ it('can get organisation data', function () {
                 ->has('applicationGuid')
                 ->where('roles', ['Beneficial Owner', 'Accountant'])
                 ->where('applicant', 'Some Other Business')
-                ->where('description', '2024 Tesla Model 3 X')
+                ->where('description', 'Tesla purchase for fleet')
                 ->where('status', ApplicationStatus::closedWon()->value)
                 ->where('lender', 'Capital')
                 ->has('lastUpdated')
@@ -341,7 +347,7 @@ it('can get organisation data', function () {
                 ->has('applicationGuid')
                 ->where('roles', [DealRole::Accountant->value])
                 ->where('applicant', $this->app6->name)
-                ->where('description', $this->app6->loan->description)
+                ->where('description', 'Related contact deal')
                 ->where('status', ApplicationStatus::submitted()->value)
                 ->where('lender', $this->app6->loan->lender_name)
                 ->has('lastUpdated')

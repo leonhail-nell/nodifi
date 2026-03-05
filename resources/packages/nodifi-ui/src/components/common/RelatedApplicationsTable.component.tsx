@@ -8,16 +8,12 @@ import { DateFormat } from '../../constants';
 import { LenderLogo } from './LenderLogo.component';
 import { NodifiTable } from './NodifiTable/NodifiTable.component';
 
-type RelatedApplicationRowDataType =
-  | App.Crm.Individuals.Data.Responses.RelatedRowApplicationData
-  | App.Crm.Organisations.Data.Responses.RelatedApplicationRowData;
+type RelatedApplicationRowDataType = App.Crm.Data.Responses.RelatedApplicationRowData;
 
 export const RelatedApplicationsTable = ({
   applications = [],
 }: {
-  applications:
-    | App.Crm.Individuals.Data.Responses.RelatedRowApplicationData[]
-    | App.Crm.Organisations.Data.Responses.RelatedApplicationRowData[];
+  applications: App.Crm.Data.Responses.RelatedApplicationRowData[];
 }) => {
   const navigate = useNavigate();
   const columnHelper = createColumnHelper<RelatedApplicationRowDataType>();

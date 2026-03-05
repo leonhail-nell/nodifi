@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Crm\Individuals\Data\Responses;
+namespace App\Crm\Data\Responses;
 
 use App\Data\Data;
-use App\Enablement\Support\LoanDetails;
+use App\Models\Application\Business;
 use App\Models\Application\Person;
 use App\Models\Crm\RelatedContact;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -15,7 +15,7 @@ use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-final class RelatedRowApplicationData extends Data
+final class RelatedApplicationRowData extends Data
 {
     public function __construct(
         public readonly string $id,
@@ -37,13 +37,24 @@ final class RelatedRowApplicationData extends Data
             applicationGuid: $person->application?->guid ?: '',
             roles: $person->parentParts->pluck('kind.name')->filter()->unique()->values()->toArray(),
             applicant: $person->application?->name,
-            description: $person->application->description ?? vsprintf('%s %s', [
-                LoanDetails::fromApplication($person->applicationOrFail())->amountRequired()->toDollars(allowWholeNumber: true),
-                $person->applicationOrFail()->loanOrFail()->description,
-            ]),
+            description: $person->application?->display_description,
             status: $person->application?->status,
             lender: $person->application?->loan?->lender_name,
             lastUpdated: $person->application?->updated_at,
+        );
+    }
+
+    public static function fromBusiness(Business $business): self
+    {
+        return new self(
+            id: $business->application?->id ?: '',
+            applicationGuid: $business->application?->guid ?: '',
+            roles: $business->parentParts->pluck('kind.name')->filter()->unique()->values()->toArray(),
+            applicant: $business->application?->name,
+            description: $business->application?->display_description,
+            status: $business->application?->status,
+            lender: $business->application?->loan?->lender_name,
+            lastUpdated: $business->application?->updated_at,
         );
     }
 
@@ -54,7 +65,7 @@ final class RelatedRowApplicationData extends Data
             applicationGuid: $contact->application->guid ?: '',
             roles: $contact->roles->toArray(),
             applicant: $contact->application->name,
-            description: $contact->application->loan?->description,
+            description: $contact->application->display_description,
             status: $contact->application->status,
             lender: $contact->application->loan?->lender_name,
             lastUpdated: $contact->application->updated_at,

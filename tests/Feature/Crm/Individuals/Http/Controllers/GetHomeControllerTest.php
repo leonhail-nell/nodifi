@@ -159,7 +159,10 @@ beforeEach(function () {
                 'actual_risk_fee' => 0,
             ]);
 
-            $app->update(['status' => ApplicationStatus::closedWon()]);
+            $app->update([
+                'status' => ApplicationStatus::closedWon(),
+                'description' => 'Tesla purchase for fleet',
+            ]);
 
             $director = Person::factory()
                 ->fromIndividual($this->individual)
@@ -227,6 +230,7 @@ beforeEach(function () {
 
             $app->update([
                 'status' => ApplicationStatus::submitted(),
+                'description' => 'Related contact deal',
             ]);
 
             RelatedContact::create([
@@ -331,7 +335,7 @@ it('can get individual data', function () {
                 ->has('applicationGuid')
                 ->where('roles', ['Director'])
                 ->where('applicant', 'Some Business')
-                ->where('description', '$448,977.48 2024 Tesla Model 3 X')
+                ->where('description', 'Tesla purchase for fleet')
                 ->where('status', ApplicationStatus::closedWon()->value)
                 ->where('lender', 'Capital')
                 ->has('lastUpdated')
@@ -341,7 +345,7 @@ it('can get individual data', function () {
                 ->has('applicationGuid')
                 ->where('roles', [DealRole::Accountant->value])
                 ->where('applicant', 'Another Business')
-                ->where('description', '2024 Test Loan X')
+                ->where('description', 'Related contact deal')
                 ->where('status', ApplicationStatus::submitted()->value)
                 ->where('lender', 'Pepper')
                 ->has('lastUpdated')

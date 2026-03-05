@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Data\Responses;
 
+use App\Crm\Data\Responses\ApplicationRowData;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Data\Data;
@@ -38,7 +39,7 @@ class OrganisationIntroducerData extends Data
         public string $introducerBankAccountName,
         /** @var \App\Crm\Organisations\Data\Responses\OrganisationIntroducerContactRowData[] */
         public array $introducerContacts,
-        /** @var \App\Crm\Organisations\Data\Responses\ApplicationRowData[] */
+        /** @var \App\Crm\Data\Responses\ApplicationRowData[] */
         public array $applications,
         /** @var \App\Crm\Organisations\Data\Responses\LoanRowData[] */
         public array $loans,

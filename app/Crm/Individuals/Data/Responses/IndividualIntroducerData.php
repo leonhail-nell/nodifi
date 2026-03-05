@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Data\Responses;
 
+use App\Crm\Data\Responses\ApplicationRowData;
 use App\Crm\Enums\PortalAccountStatus;
 use App\Data\Data;
 use App\Enablement\Support\LoanDetails;
@@ -33,7 +34,7 @@ class IndividualIntroducerData extends Data
         public string $organisationName,
         public string $introducerEmail,
         public string $introducerPhone,
-        /** @var \App\Crm\Individuals\Data\Responses\ApplicationRowData[] */
+        /** @var \App\Crm\Data\Responses\ApplicationRowData[] */
         public array $applications,
         /** @var \App\Crm\Individuals\Data\Responses\LoanRowData[] */
         public array $loans,

@@ -239,7 +239,7 @@ export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryCo
         </>
       )}
 
-      <Typography variant={'h4'}>Contacts</Typography>
+      <Typography variant={'h4'}>Parties</Typography>
       {summary?.unlinkedApplicants.length ? (
         <ContentSection
           heading={`${summary?.unlinkedApplicants.length} Unlinked Applicants`}

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Data\Responses;
 
+use App\Crm\Data\Responses\ApplicationRowData;
+use App\Crm\Data\Responses\RelatedApplicationRowData;
 use App\Data\Data;
 use App\Enums\Leads;
 use App\Models\Crm\Individual;
@@ -41,28 +43,28 @@ final class HomeData extends Data
         public readonly Money $totalLending,
         public readonly Money $totalCommission,
         public readonly int $activeLoans,
-        /** @var \App\Crm\Individuals\Data\Responses\ApplicationRowData[] $applications */
+        /** @var \App\Crm\Data\Responses\ApplicationRowData[] $applications */
         public readonly array $applications,
         /** @var \App\Crm\Individuals\Data\Responses\LoanRowData[] $loans */
         public readonly array $loans,
-        /** @var \App\Crm\Individuals\Data\Responses\RelatedRowApplicationData[] $relatedApplications */
+        /** @var \App\Crm\Data\Responses\RelatedApplicationRowData[] $relatedApplications */
         public readonly array $relatedApplications,
     ) {}
 
     public static function fromIndividual(Individual $individual): self
     {
         $peopleOnRelatedApplications = $individual->peopleOnRelatedApplications()
-            ->map(RelatedRowApplicationData::fromPerson(...));
+            ->map(RelatedApplicationRowData::fromPerson(...));
 
         $relatedContactsOnApplications = $individual
             ->relatedContacts
             ->filter(fn (RelatedContact $contact) => $contact->roles->isNotEmpty())
-            ->map(RelatedRowApplicationData::fromRelatedContact(...));
+            ->map(RelatedApplicationRowData::fromRelatedContact(...));
 
         $relatedApplications = $peopleOnRelatedApplications
             ->concat($relatedContactsOnApplications)
             ->groupBy('id')
-            ->map(fn (Collection $group) => RelatedRowApplicationData::from([
+            ->map(fn (Collection $group) => RelatedApplicationRowData::from([
                 ...$group->first()?->toArray() ?? [],
                 'roles' => $group->flatMap->roles->unique()->values()->all(),
                 'lastUpdated' => $group->max('lastUpdated'),

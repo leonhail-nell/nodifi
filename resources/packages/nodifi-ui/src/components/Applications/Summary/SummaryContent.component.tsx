@@ -174,7 +174,7 @@ export const SummaryContent = ({ summary, application }: SummaryContentProps) =>
       <Typography variant={'h4'}>Purchases Summary</Typography>
       <NodifiTable data={summary?.purchasesSummary ?? []} columns={columns} showFooter fillHeight={false} />
 
-      <Typography variant={'h4'}>Contacts</Typography>
+      <Typography variant={'h4'}>Parties</Typography>
       {summary?.unlinkedApplicants?.length ? (
         <ContentSection
           heading={`${summary.unlinkedApplicants.length} Unlinked Applicants`}

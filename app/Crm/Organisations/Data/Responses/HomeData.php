@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Data\Responses;
 
+use App\Crm\Data\Responses\ApplicationRowData;
+use App\Crm\Data\Responses\RelatedApplicationRowData;
 use App\Data\Data;
 use App\Models\Crm\Organisation;
 use App\Models\Crm\RelatedContact;
@@ -29,13 +31,13 @@ class HomeData extends Data
         /** @var \App\Crm\Organisations\Data\Responses\KeyContactRowData[] $keyContacts */
         public array $keyContacts,
 
-        /** @var \App\Crm\Organisations\Data\Responses\ApplicationRowData[] $applications */
+        /** @var \App\Crm\Data\Responses\ApplicationRowData[] $applications */
         public array $applications,
 
         /** @var \App\Crm\Organisations\Data\Responses\LoanRowData[] $loans */
         public array $loans,
 
-        /** @var \App\Crm\Organisations\Data\Responses\RelatedApplicationRowData[] $relatedApplications */
+        /** @var \App\Crm\Data\Responses\RelatedApplicationRowData[] $relatedApplications */
         public array $relatedApplications,
     ) {}
 

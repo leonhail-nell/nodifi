@@ -6,6 +6,7 @@ namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Application as LenderApplication;
 use App\Enablement\Enums\IndividualDetailsStatus;
+use App\Enablement\Support\LoanDetails;
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\ClosedReason;
 use App\Enums\LoanTerm;
@@ -85,6 +86,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
  * @property float $actual_partner_split
  * @property string|null $name
  * @property string $display_name
+ * @property-read string $display_description
  * @property-read string $file_path
  * @property-read string|null $normalised_external_reference
  */
@@ -1842,6 +1844,14 @@ class Application extends Model
     protected function displayName(): Attribute
     {
         return Attribute::get(fn () => $this->name ?: sprintf('Application %s', $this->id));
+    }
+
+    protected function displayDescription(): Attribute
+    {
+        return Attribute::get(fn () => $this->description ?? vsprintf('%s %s', [
+            LoanDetails::fromApplication($this)->amountRequired()->toDollars(allowWholeNumber: true),
+            $this->loan?->description,
+        ]));
     }
 
     protected function filePath(): Attribute
