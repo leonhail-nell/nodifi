@@ -230,8 +230,8 @@ it('returns a deal summary', function () {
             ->has('balloon', fn (AssertableJson $json) => $json
                 ->where('method', FinancialMethod::Percentage->value)
                 ->has('amount', fn (AssertableJson $json) => $json
-                    ->where('value', '11952.63')
-                    ->where('currency', '$11,952.63')
+                    ->where('value', '11852.63')
+                    ->where('currency', '$11,852.63')
                 )
                 ->where('percentage', 10)
             )

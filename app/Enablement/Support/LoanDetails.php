@@ -294,7 +294,7 @@ final class LoanDetails
         return FixedPayment::forMethod(
             method: $this->balloonMethod,
             amount: $this->balloonAmount,
-            ofAmount: $this->amountFinanced(),
+            ofAmount: $this->amountRequired(),
             percentage: BigDecimal::of($this->balloonPercentage ?: 0)
         );
     }

@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export interface CreateQuoteRequest {
   id?: string;
+  application?: string;
   loanProduct?: string;
   name?: string;
   description?: string;

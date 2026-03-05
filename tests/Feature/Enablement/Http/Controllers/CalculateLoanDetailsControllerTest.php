@@ -94,7 +94,7 @@ it('returns the correct data structure for a loan', function () {
             ->totalUpfrontFees->value->toBe('4300.00')
             ->maturityDate->toBe('2031-02-02')
             ->balloon->method->toBe(FinancialMethod::Percentage->value)
-            ->balloon->amount->value->toBe('3650.01')
+            ->balloon->amount->value->toBe('3200.01')
             ->balloon->percentage->toBe(10)
             ->brokerageMethod->toBe(BrokerageMethod::ExGstDollar->value)
             ->brokerageIncGst->method->toBe(FinancialMethod::Dollar->value)
@@ -196,5 +196,35 @@ it('returns structured payments', function () {
         ->tap(fn ($response) => expect($response->json())
             ->amortisationOutput->schedule->{0}->additionalPayment->amount->value->toBe('10000.00')
             ->amortisationOutput->schedule->{0}->additionalPayment->plusRegularPayment->toBeTrue()
+        );
+});
+
+it('calculates the balloon percentage based on amount required', function () {
+    $application = Application::factory()->commercialEntity()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    $this->data['balloon'] = [
+        'amount' => 18_000,
+        'percentage' => 30.0,
+        'method' => FinancialMethod::Percentage,
+    ];
+
+    $this->data['requiredLoanAmount'] = 60_000;
+
+    postJson(
+        uri: route(
+            name: 'api.v2.applications.enablement.loan-details.calculate',
+            parameters: ['application' => $application->guid]
+        ),
+        data: $this->data,
+    )
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->balloon->method->toBe(FinancialMethod::Percentage->value)
+            ->balloon->amount->value->toBe('18000.00')
+            ->balloon->percentage->toBe(30)
         );
 });

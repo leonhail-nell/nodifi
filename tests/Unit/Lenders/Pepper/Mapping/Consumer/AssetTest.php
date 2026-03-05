@@ -258,7 +258,7 @@ it('resolves fields from a purchase', function () {
 
     expect(Asset::fromModel($purchase->refresh()))
         ->assetCost->toFloat()->toBe(10_000.0)
-        ->balloonAmount->toFloat()->toBe(1_100.0)
+        ->balloonAmount->toFloat()->toBe(1_000.0)
         ->bikeType->toBeNull()
         ->category->toBe(AssetCategory::motorvehicle())
         ->class->toBe(AssetClass::new())

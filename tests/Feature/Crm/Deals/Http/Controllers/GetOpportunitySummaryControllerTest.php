@@ -246,8 +246,8 @@ it('returns an opportunity summary', function () {
             ->has('balloon', fn (AssertableJson $json) => $json
                 ->where('method', FinancialMethod::Percentage->value)
                 ->has('amount', fn (AssertableJson $json) => $json
-                    ->where('value', '6953.88')
-                    ->where('currency', '$6,953.88')
+                    ->where('value', '6853.88')
+                    ->where('currency', '$6,853.88')
                 )
                 ->where('percentage', 10)
             )

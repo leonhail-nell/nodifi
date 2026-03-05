@@ -146,6 +146,7 @@ const EditLenderComparison = () => {
           id: quote.id,
         }),
         name: quoteName,
+        application: applicationId,
       },
       {
         onSuccess: () => {
@@ -165,7 +166,7 @@ const EditLenderComparison = () => {
         },
       }
     );
-  }, [editQuote, quote, navigate, addNotification, formState, quoteName]);
+  }, [editQuote, quote, navigate, addNotification, formState, quoteName, applicationId]);
 
   const handleDrawerSave = useCallback(
     (onSuccess?: () => void) => {
