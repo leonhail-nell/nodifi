@@ -751,6 +751,9 @@ export { ProfitCalculationSummary } from './PropertyDevelopmentFundingWorksheet/
 export { PropertiesTable } from './PropertyDevelopmentFundingWorksheet/PropertiesTable.component';
 export { PropertyDevelopmentFundingWorksheetForm } from './PropertyDevelopmentFundingWorksheet/PropertyDevelopmentFundingWorksheetForm.component';
 
+// Reports components
+export { PipelineSettlements } from './BusinessDashboard/PipelineSettlements.component';
+
 // Quotes components
 export { AddQuoteSelector } from './Quotes/AddQuoteSelector.component';
 export { ApplicantSituationForm } from './Quotes/ApplicantSituationForm.component';
@@ -929,6 +932,7 @@ export { HandleViteModuleError } from './common/HandleViteModuleError.component'
 export { IconTile } from './common/IconTile.component';
 export { ItemSelector, type ItemSelectorItem } from './common/ItemSelector.component';
 export { KeyValue } from './common/KeyValue.component';
+export { LenderLogo } from './common/LenderLogo.component';
 export { Logo } from './common/Logo.component';
 export { MasterScaleRange } from './common/MasterScaleRange.component';
 export { MenuToggleButton } from './common/MenuToggleButton.component';

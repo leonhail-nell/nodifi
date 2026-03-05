@@ -99,6 +99,10 @@ export const nodifiPortalPaths = createPaths({
   businessDashboard: {
     path: 'business-dashboard',
     href: () => '/business-dashboard' as const,
+    pipelineSettlements: {
+      path: 'pipeline-settlements',
+      href: () => `/business-dashboard/pipeline-settlements` as const,
+    },
   },
   interactions: {
     path: 'interactions/console',

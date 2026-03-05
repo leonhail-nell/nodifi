@@ -914,6 +914,12 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         Route::prefix('business')->name('business.')->group(function () {
             Route::get('active-deals', Dashboard\GetActiveDealsController::class)->name('active-deals');
         });
+
+        Route::prefix('broker')->name('broker.')->group(function () {
+            Route::prefix('pipeline')->name('pipeline.')->group(function () {
+                Route::get('settlements/expanded', Dashboard\GetPipelineSettlementsExpandedController::class)->name('settlements.expanded');
+            });
+        });
     });
 
     Route::prefix('calculators')->name('calculators.')->group(function () {

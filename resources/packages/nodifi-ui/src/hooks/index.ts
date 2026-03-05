@@ -514,6 +514,9 @@ export { usePropertyDevelopmentFundingWorksheetExport } from './PropertyDevelopm
 export { usePropertyDevelopmentFundingWorksheetForm } from './PropertyDevelopmentFundingWorksheet/usePropertyDevelopmentFundingWorksheetForm';
 export { usePropertyDevelopmentFundingWorksheetFormExport } from './PropertyDevelopmentFundingWorksheet/usePropertyDevelopmentFundingWorksheetFormExport';
 
+// Reports
+export { usePipelineSettlementsExpanded } from './CrmDashboard/usePipelineSettlementsExpanded';
+
 // Quotes
 export { useCreateLoanCalculator } from './Quotes/useCreateLoanCalculator';
 export { useCreateQuote } from './Quotes/useCreateQuote';
