@@ -32,6 +32,7 @@ class ApplicationData extends Data
     public function __construct(
         public string $id,
         public string $guid,
+        public string $enquiryReference,
         public string $ownerUsername,
         public string $ownerFirstName,
         public string $ownerLastName,
@@ -92,6 +93,7 @@ class ApplicationData extends Data
         return new self(
             $application->id,
             $application->guid ?: '',
+            $application->enquiry_reference ?: '',
             $application->owner?->username ?: '',
             $application->owner?->first_name ?: '',
             $application->owner?->last_name ?: '',
@@ -154,6 +156,7 @@ class ApplicationData extends Data
         return new self(
             id: $this->id,
             guid: $this->guid,
+            enquiryReference: $this->enquiryReference,
             ownerUsername: $this->ownerUsername,
             ownerFirstName: $this->ownerFirstName,
             ownerLastName: $this->ownerLastName,

@@ -53,7 +53,7 @@ export const DetailsPageTitle = () => {
       showCoPilot?: boolean;
       showLocked?: boolean;
       applicationDetails?: {
-        enquiryNumber?: string;
+        enquiryReference?: string;
         description?: string;
       };
     };
@@ -100,7 +100,7 @@ export const DetailsPageTitle = () => {
           applicationData?.applicationUserContext?.isCoPilotReferredBy &&
           applicationData.applicationUserContext.isEditApplicationDisabled,
         applicationDetails: {
-          enquiryNumber: '',
+          enquiryReference: applicationData?.enquiryReference ?? undefined,
           description: applicationData?.description ?? undefined,
         },
       },
@@ -135,7 +135,7 @@ export const DetailsPageTitle = () => {
             {detailsPageTitleData[context].applicationDetails && (
               <Stack alignItems={'flex-end'}>
                 <Typography variant={'body2'}>
-                  {detailsPageTitleData[context].applicationDetails.enquiryNumber}
+                  {detailsPageTitleData[context].applicationDetails.enquiryReference || '\u00A0'}
                 </Typography>
                 {applicationData?.description ? (
                   <Stack direction={'row'} spacing={0.5} sx={{ cursor: 'pointer' }} onClick={openDescriptionDialog}>

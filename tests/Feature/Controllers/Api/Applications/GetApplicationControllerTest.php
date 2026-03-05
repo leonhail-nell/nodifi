@@ -53,6 +53,41 @@ it('returns an application structure', function () {
         ]);
 });
 
+it('returns the enquiry reference', function () {
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+        'enquiry_reference' => 'AB-2345',
+    ]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'enquiryReference' => 'AB-2345',
+        ]);
+});
+
+it('returns an empty enquiry reference when not set', function () {
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $application->update(['enquiry_reference' => null]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'enquiryReference' => '',
+        ]);
+});
+
 it('returns correct co-pilot referral flag when actor is not the referrer', function () {
     $application = Application::factory()->coPilotApplication()->create([
         'owner_user_id' => $actor = $this->resolveActor('user'),
@@ -322,7 +357,6 @@ it('allows standalone CRM users to update the application owner', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->dump()
         ->tap(
             fn (TestResponse $response) => expect($response->json())
                 ->applicationUserContext->canUpdateApplicationOwner->toBeTrue()
