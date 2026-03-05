@@ -37,6 +37,11 @@ export const NewIndividualForm = ({ control, register, errors, isSubmitting }: N
             label="First Name"
             error={!!errors.applicant?.newIndividual?.firstName}
             errorMessage={errors.applicant?.newIndividual?.firstName?.message}
+            labelAdornment={
+              <Typography variant="small" fontStyle={'italic'}>
+                Required
+              </Typography>
+            }
             renderField={(error, id) => (
               <TextField
                 id={id}
@@ -65,6 +70,11 @@ export const NewIndividualForm = ({ control, register, errors, isSubmitting }: N
             label="Last Name"
             error={!!errors.applicant?.newIndividual?.lastName}
             errorMessage={errors.applicant?.newIndividual?.lastName?.message}
+            labelAdornment={
+              <Typography variant="small" fontStyle={'italic'}>
+                Required
+              </Typography>
+            }
             renderField={(error, id) => (
               <TextField
                 id={id}

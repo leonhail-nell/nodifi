@@ -25,7 +25,7 @@ export const editOrganisationSchema = z
       .min(9, { error: t('maskedNumber.acn', { ns: 'fields' }) })
       .or(z.literal(''))
       .optional(),
-    legalName: z.string(),
+    legalName: z.string().min(1, 'Legal entity name is required'),
     businessName: z.string().optional(),
     primaryBusinessLocation: addressFieldFormSchema.nullable(),
     website: z.string().optional().nullable(),

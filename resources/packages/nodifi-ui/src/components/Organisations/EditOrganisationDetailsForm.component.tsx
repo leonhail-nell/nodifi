@@ -170,6 +170,8 @@ export const EditOrganisationDetailsForm = () => {
           <FieldWrapper
             fieldId={'legalName'}
             label={'Legal Entity Name'}
+            error={!!errors.legalName}
+            errorMessage={errors.legalName?.message}
             labelAdornment={
               <Typography variant="small" fontStyle={'italic'}>
                 Required

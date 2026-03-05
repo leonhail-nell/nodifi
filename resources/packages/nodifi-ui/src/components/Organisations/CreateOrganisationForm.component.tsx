@@ -168,6 +168,13 @@ export const CreateOrganisationForm = ({
           <FieldWrapper
             fieldId={'legalName'}
             label={'Legal Entity Name'}
+            error={!!errors.legalName}
+            errorMessage={errors.legalName?.message}
+            labelAdornment={
+              <Typography variant="small" fontStyle={'italic'}>
+                Required
+              </Typography>
+            }
             renderField={(error, id) => <TextField id={id} error={error} {...register('legalName')} />}
           />
         </LayoutGridItem>

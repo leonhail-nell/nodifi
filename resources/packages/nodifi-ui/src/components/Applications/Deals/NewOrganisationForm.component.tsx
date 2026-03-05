@@ -69,6 +69,11 @@ export const NewOrganisationForm = ({
             label="Entity Type"
             error={!!errors.applicant?.newOrganisation?.entityType}
             errorMessage={errors.applicant?.newOrganisation?.entityType?.message}
+            labelAdornment={
+              <Typography variant="small" fontStyle={'italic'}>
+                Required
+              </Typography>
+            }
             renderField={(error) => (
               <Controller
                 control={control}
@@ -156,6 +161,11 @@ export const NewOrganisationForm = ({
               label="Legal Entity Name"
               error={!!errors.applicant?.newOrganisation?.legalName}
               errorMessage={errors.applicant?.newOrganisation?.legalName?.message}
+              labelAdornment={
+                <Typography variant="small" fontStyle={'italic'}>
+                  Required
+                </Typography>
+              }
               renderField={(error, id) => (
                 <TextField
                   id={id}

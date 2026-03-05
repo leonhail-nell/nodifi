@@ -180,23 +180,26 @@ it('updates organisation with minimal data', function () {
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::partnership()->value,
+        'legalName' => 'Updated Partnership',
     ])
         ->assertOk()
         ->assertJson(
             fn (AssertableJson $json) => $json
                 ->where('id', $this->organisation->id)
                 ->where('organisationType', Kinds\Business::partnership()->value)
+                ->where('legalEntityName', 'Updated Partnership')
                 ->etc()
         );
     expect($this->organisation->refresh())
         ->kind_id->toBe(Kinds\Business::partnership()->value)
+        ->legal_name->toBe('Updated Partnership')
         ->trust_type->toBeNull();
 });
 
 it('validates required fields', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [])
         ->assertUnprocessable()
-        ->assertJsonValidationErrors(['entityType']);
+        ->assertJsonValidationErrors(['entityType', 'legalName']);
 });
 
 it('allows updating to trust entity type without a trust type', function () {
@@ -206,17 +209,20 @@ it('allows updating to trust entity type without a trust type', function () {
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::trust()->value,
+        'legalName' => 'Still A Trust',
     ])
         ->assertOk();
 
     expect($this->organisation->refresh())
         ->kind_id->toBe(Kinds\Business::trust()->value)
+        ->legal_name->toBe('Still A Trust')
         ->trust_type->toBeNull();
 });
 
 it('validates ABN format', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'abn' => '123456789', // Too short
     ])
         ->assertUnprocessable()
@@ -224,6 +230,7 @@ it('validates ABN format', function () {
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'abn' => '123456789012', // Too long
     ])
         ->assertUnprocessable()
@@ -233,6 +240,7 @@ it('validates ABN format', function () {
 it('validates ACN format', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'acn' => '12345678', // Too short
     ])
         ->assertUnprocessable()
@@ -240,6 +248,7 @@ it('validates ACN format', function () {
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'acn' => '1234567890', // Too long
     ])
         ->assertUnprocessable()
@@ -249,6 +258,7 @@ it('validates ACN format', function () {
 it('validates website URL format', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'website' => 'invalid-url',
     ])
         ->assertUnprocessable()
@@ -258,6 +268,7 @@ it('validates website URL format', function () {
 it('validates email formats', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'introducerPrimaryEmail' => 'invalid-email',
     ])
         ->assertUnprocessable()
@@ -265,6 +276,7 @@ it('validates email formats', function () {
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'introducerSecondaryEmail' => 'invalid-email',
     ])
         ->assertUnprocessable()
@@ -274,6 +286,7 @@ it('validates email formats', function () {
 it('validates BSB format', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'introducerBankAccountBsb' => '1234567', // Too long
     ])
         ->assertUnprocessable()
@@ -283,6 +296,7 @@ it('validates BSB format', function () {
 it('validates postcode format', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'primaryBusinessLocation' => [
             'postcode' => '12345', // Too long
         ],
@@ -294,6 +308,7 @@ it('validates postcode format', function () {
 it('validates state enum', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'primaryBusinessLocation' => [
             'state' => 'Invalid State',
         ],
@@ -311,6 +326,7 @@ it('blocks update when ABN duplicate exists', function () {
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'abn' => '44444444444',
     ])
         ->assertUnprocessable()
@@ -326,6 +342,7 @@ it('blocks update when ACN duplicate exists', function () {
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'acn' => '444444444',
     ])
         ->assertUnprocessable()
@@ -339,6 +356,7 @@ it('allows update when no duplicates exist', function () {
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'abn' => '66666666666',
         'acn' => '666666666',
     ])
@@ -374,6 +392,7 @@ it('validates entity type enum', function () {
 it('validates trust type enum', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::trust()->value,
+        'legalName' => 'Some Name',
         'trustType' => 'invalid-trust-type',
     ])
         ->assertUnprocessable()
@@ -383,6 +402,7 @@ it('validates trust type enum', function () {
 it('validates introducer agreement type enum', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'introducerAgreementType' => 'invalid-agreement-type',
     ])
         ->assertUnprocessable()
@@ -392,6 +412,7 @@ it('validates introducer agreement type enum', function () {
 it('validates introducer category enum', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'introducerAgreementType' => IntroducerAgreementType::AFX->value,
         'introducerCategory' => 'invalid-category',
     ])
@@ -402,6 +423,7 @@ it('validates introducer category enum', function () {
 it('requires introducer other category when category is Other', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'introducerAgreementType' => IntroducerAgreementType::AFX->value,
         'introducerCategory' => IntroducerCategory::Other->value,
         'introducerOtherCategory' => null,
@@ -413,6 +435,7 @@ it('requires introducer other category when category is Other', function () {
 it('requires introducer category when agreement type is not None', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'introducerAgreementType' => IntroducerAgreementType::AFX->value,
         'introducerCategory' => null,
     ])
@@ -423,6 +446,7 @@ it('requires introducer category when agreement type is not None', function () {
 it('validates phone number format', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'phone' => 'invalid-phone',
     ])
         ->assertUnprocessable()
@@ -432,6 +456,7 @@ it('validates phone number format', function () {
 it('validates date formats', function () {
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'abnRegistrationDate' => '2023-02-30', // Invalid date (February doesn't have 30 days)
         'introducerAgreementType' => IntroducerAgreementType::None->value,
     ])
@@ -440,6 +465,7 @@ it('validates date formats', function () {
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'gstRegistrationDate' => '2023-13-01', // Invalid month
         'introducerAgreementType' => IntroducerAgreementType::None->value,
     ])
@@ -456,6 +482,7 @@ it('updates primary business location when provided', function () {
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Updated Name for Location',
         'introducerAgreementType' => IntroducerAgreementType::None->value,
         'primaryBusinessLocation' => [
             'streetNumber' => '999',
@@ -489,6 +516,7 @@ it('configures a partner portal if required', function () {
 
     patchJson(route('api.v2.organisations.update', ['organisation' => $this->organisation->id]), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Partner Portal Test',
         'introducerAgreementType' => IntroducerAgreementType::PrivatePaid->value,
         'introducerCategory' => IntroducerCategory::Lawyer->value,
     ])->assertOk();

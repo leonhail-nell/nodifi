@@ -92,6 +92,7 @@ it('creates organisation with minimal required data', function () {
 
     postJson(route('api.v2.organisations.store'), [
         'entityType' => Kinds\Business::partnership()->value,
+        'legalName' => 'Minimal Partnership',
     ])->assertCreated()
         ->assertJson(fn (AssertableJson $json) => $json->has('id')->etc());
 
@@ -99,7 +100,7 @@ it('creates organisation with minimal required data', function () {
         ->kind_id->toBe(Kinds\Business::partnership()->value)
         ->abn->toBeNull()
         ->acn->toBeNull()
-        ->legal_name->toBeNull()
+        ->legal_name->toBe('Minimal Partnership')
         ->business_name->toBeNull()
         ->trust_type->toBeNull();
 });
@@ -239,7 +240,7 @@ it('fails creation when duplicate check is triggered for abn and acn', function 
     // Mock that duplicates exist
     CheckForDuplicates::shouldBeInvoked()
         ->once()
-        ->withArgs([$user->defaultGroup, '11111111111', '111111111', null, null])
+        ->withArgs([$user->defaultGroup, '11111111111', '111111111', 'Some Name', null])
         ->andReturn(collect([Organisation::factory()->make()]))
         ->shouldReceive('__invoke')
         ->once()
@@ -250,6 +251,7 @@ it('fails creation when duplicate check is triggered for abn and acn', function 
 
     postJson(route('api.v2.organisations.store'), [
         'entityType' => Kinds\Business::company()->value,
+        'legalName' => 'Some Name',
         'abn' => '11111111111',
         'acn' => '111111111',
         'duplicatesChecked' => true,
@@ -268,6 +270,7 @@ it('validates entity type enum', function () {
 
     postJson(route('api.v2.organisations.store'), [
         'entityType' => 'invalid-type',
+        'legalName' => 'Some Name',
     ])
         ->assertUnprocessable()
         ->assertJsonValidationErrors(['entityType']);
@@ -283,6 +286,7 @@ it('validates trust type enum', function () {
 
     postJson(route('api.v2.organisations.store'), [
         'entityType' => Kinds\Business::trust()->value,
+        'legalName' => 'Some Name',
         'trustType' => 'invalid-trust-type',
     ])
         ->assertUnprocessable()
@@ -301,6 +305,7 @@ it('dispatches the job to create the box folder', function () {
         uri: route('api.v2.organisations.store'),
         data: [
             'entityType' => Kinds\Business::partnership()->value,
+            'legalName' => 'Test Box Folder Creation',
         ]
     )->assertCreated()
         ->assertJson(fn (AssertableJson $json) => $json->has('id')->etc());

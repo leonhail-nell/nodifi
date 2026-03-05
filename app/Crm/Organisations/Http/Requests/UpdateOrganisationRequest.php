@@ -38,7 +38,7 @@ class UpdateOrganisationRequest extends FormRequest
                 'size:9',
             ],
             'legalName' => [
-                'nullable',
+                'required',
                 'string',
                 'max:255',
             ],

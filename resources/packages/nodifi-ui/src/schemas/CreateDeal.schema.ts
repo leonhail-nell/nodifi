@@ -36,7 +36,7 @@ const newOrganisationSchema = z.object({
     .min(9, { error: t('maskedNumber.acn', { ns: 'fields' }) })
     .or(z.literal(''))
     .optional(),
-  legalName: z.string().optional(),
+  legalName: z.string().min(1, 'Legal entity name is required'),
   businessName: z.string().optional(),
 });
 
