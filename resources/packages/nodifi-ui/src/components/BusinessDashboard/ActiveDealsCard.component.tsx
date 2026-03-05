@@ -1,18 +1,18 @@
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
+import { Box, CircularProgress } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import ApexCharts from 'apexcharts';
 import { useMemo } from 'react';
 import ReactApexChart from 'react-apexcharts';
-
-import type { ActiveDealsData } from './businessDashboard.types';
+import { ColourSequence } from '../../constants/charts';
+import { ContentLoader } from '../common/ContentLoader.component';
 
 interface ActiveDealsCardProps {
-  data: ActiveDealsData;
+  isLoading?: boolean;
+  data?: App.Data.Charts.CategoricalData;
 }
 
-export const ActiveDealsCard = ({ data }: ActiveDealsCardProps) => {
+export const ActiveDealsCard = ({ isLoading, data }: ActiveDealsCardProps) => {
   const options: ApexCharts.ApexOptions = useMemo(
     () => ({
       chart: {
@@ -24,8 +24,8 @@ export const ActiveDealsCard = ({ data }: ActiveDealsCardProps) => {
       plotOptions: {
         bar: {
           horizontal: true,
-          barHeight: '100%',
-          borderRadius: 4,
+          barHeight: 16,
+          borderRadius: 8,
         },
       },
       xaxis: {
@@ -33,65 +33,69 @@ export const ActiveDealsCard = ({ data }: ActiveDealsCardProps) => {
         labels: { show: false },
         axisBorder: { show: false },
         axisTicks: { show: false },
+        // We add some padding on the chart boundaries as ApexCharts cuts
+        // off the edge of the bar.
+        max: (data?.series[0]?.total ?? 0) + (data?.series[0]?.total ?? 0) * 0.01,
+        min: 0,
       },
       yaxis: {
-        labels: { show: false },
+        labels: { show: true },
       },
       grid: { show: false },
       dataLabels: { enabled: false },
       tooltip: {
-        y: {
-          formatter: (val: number) => `${val} deals`,
+        theme: 'dark',
+        markee: () => false,
+        style: {
+          fontSize: '12px',
+          fontFamily: 'Inter',
         },
       },
       legend: { show: false },
-      colors: data.statuses.map((s) => s.colour),
+      colors: [...ColourSequence],
     }),
     [data]
   );
 
   const series = useMemo(
     () =>
-      data.statuses.map((status) => ({
-        name: status.label,
-        data: [status.count],
+      data?.categories?.map((category, index) => ({
+        name: category,
+        data: [data.series[0].values[index]],
       })),
     [data]
   );
 
   return (
-    <Card>
-      <CardContent>
+    <Box p={2} bgcolor={'grey.50'} height={120} position={'relative'}>
+      {!data && <ContentLoader isLoading />}
+
+      {data && (
         <Stack spacing={1}>
           <Stack direction="row" alignItems="baseline" spacing={1}>
-            <Typography variant="h6">Active Deals</Typography>
-            <Typography variant="h4" fontWeight="bold">
-              {data.total}
+            <Typography variant="body2" color="textSecondary">
+              Active Deals
+              {isLoading && <CircularProgress sx={{ marginLeft: 1 }} size="12px" />}
             </Typography>
           </Stack>
 
-          <ReactApexChart options={options} series={series} type="bar" height={60} />
+          {data.series[0].total > 0 ? (
+            <Box my={-2}>
+              <ReactApexChart options={options} series={series} type="bar" height={60} />
+            </Box>
+          ) : (
+            <Box height={28} alignItems="center">
+              <Typography variant="small">No data for selection.</Typography>
+            </Box>
+          )}
 
           <Stack direction="row" spacing={2} flexWrap="wrap">
-            {data.statuses.map((status) => (
-              <Stack key={status.label} direction="row" alignItems="center" spacing={0.5}>
-                <span
-                  style={{
-                    width: 10,
-                    height: 10,
-                    borderRadius: '50%',
-                    backgroundColor: status.colour,
-                    display: 'inline-block',
-                  }}
-                />
-                <Typography variant="caption" color="text.secondary">
-                  {status.label} ({status.count})
-                </Typography>
-              </Stack>
-            ))}
+            <Typography variant="h4" fontWeight="bold">
+              {data?.series[0]?.total}
+            </Typography>
           </Stack>
         </Stack>
-      </CardContent>
-    </Card>
+      )}
+    </Box>
   );
 };

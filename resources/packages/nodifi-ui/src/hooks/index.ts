@@ -109,6 +109,9 @@ export { useUpdateSecurity } from './Applications/useUpdateSecurity';
 export { useValidatePrivacyAndCreditGuide } from './Applications/useValidatePrivacyAndCreditGuide';
 export { useGetAvailableOwnersForCrmEntities } from './useGetAvailableOwnersForCrmEntities';
 
+// CRM Dashboard
+export { useGetCrmDashboardActiveDeals } from './CrmDashboard/useGetCrmDashboardActiveDeals';
+
 // Asset Finance Exchange
 export { useCreateCoPilotApplication } from './AssetFinanceExchange/useCreateCoPilotApplication';
 export { useCreateReferral } from './AssetFinanceExchange/useCreateReferral';

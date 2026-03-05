@@ -591,6 +591,7 @@ export { MaskedField } from './Forms/MaskedField.component';
 export { MaskedNumberField } from './Forms/MaskedNumberField.component';
 export { MaskedPhoneField } from './Forms/MaskedPhoneField.component';
 export { MonthYearField } from './Forms/MonthYearField.component';
+export { MultipleAccessibleUsersField } from './Forms/MultipleAccessibleUsersField.component';
 export { PercentageField } from './Forms/PercentageField.component';
 export { RadioCheckField } from './Forms/RadioCheckField.component';
 export { SearchField } from './Forms/SearchField.component';

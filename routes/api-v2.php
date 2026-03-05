@@ -64,6 +64,7 @@ use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
 use App\ClientPortal\Http\Controllers as ClientPortal;
 use App\Crm\Collections\Http\Controllers as Collections;
+use App\Crm\Dashboard\Http\Controllers as Dashboard;
 use App\Crm\Deals\Http\Controllers as Deals;
 use App\Crm\Enums\ScratchpadEntityType;
 use App\Crm\Http\Controllers as Crm;
@@ -906,6 +907,12 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::get('notes/{brokerNote:id}', Deals\GetNoteController::class)->name('notes.show');
             Route::patch('notes/{brokerNote:id}', Deals\UpdateNoteController::class)->name('notes.update');
             Route::delete('notes/{brokerNote:id}', Deals\DeleteNoteController::class)->name('notes.destroy');
+        });
+    });
+
+    Route::middleware(RequireCrmAccess::class)->prefix('crm-dashboard')->name('crm-dashboard.')->group(function () {
+        Route::prefix('business')->name('business.')->group(function () {
+            Route::get('active-deals', Dashboard\GetActiveDealsController::class)->name('active-deals');
         });
     });
 

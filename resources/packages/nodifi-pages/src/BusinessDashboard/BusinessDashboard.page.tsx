@@ -1,23 +1,21 @@
-import Autocomplete from '@mui/material/Autocomplete';
-import Chip from '@mui/material/Chip';
+import { Stack } from '@mui/material';
 import TextField from '@mui/material/TextField';
 import {
   ActiveDealsCard,
-  type BrokerOption,
   ConversionRatesSection,
   DealOverviewSection,
   FinancialYearSection,
+  LayoutGrid,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   PipelineSection,
+  useGetCrmDashboardActiveDeals,
 } from '@nodifi/ui';
+import { MultipleAccessibleUsersField } from '@nodifi/ui/src/components/Forms/MultipleAccessibleUsersField.component';
 import { useState } from 'react';
-
 import {
-  activeDeals,
-  brokerOptions,
   conversionRates,
   dealOverview,
   financialYear,
@@ -26,7 +24,11 @@ import {
 } from './businessDashboard.mockData';
 
 const BusinessDashboard = () => {
-  const [selectedBrokers, setSelectedBrokers] = useState<BrokerOption[]>([]);
+  const [selectedBrokers, setSelectedBrokers] = useState<App.Data.UserListData[]>([]);
+
+  const { data: activeDeals, isFetching } = useGetCrmDashboardActiveDeals({
+    userIds: selectedBrokers.map((o) => o.id),
+  });
 
   return (
     <PageContainer size="xl" disableGutters={false} sx={{ paddingTop: 4 }}>
@@ -35,25 +37,22 @@ const BusinessDashboard = () => {
       </PageHeader>
 
       <PageContent gap={4}>
-        <Autocomplete
-          multiple
-          options={brokerOptions}
-          getOptionLabel={(option) => option.name}
-          value={selectedBrokers}
-          onChange={(_event, newValue) => setSelectedBrokers(newValue)}
-          renderTags={(value, getTagProps) =>
-            value.map((option, index) => (
-              <Chip label={option.name} size="small" {...getTagProps({ index })} key={option.id} />
-            ))
-          }
-          renderInput={(params) => <TextField {...params} label="Filter by Broker" placeholder="Select brokers…" />}
-        />
+        <Stack spacing={3}>
+          <MultipleAccessibleUsersField
+            onChange={(_, users) => setSelectedBrokers(users)}
+            canOwnApplications
+            renderInput={(params) => <TextField placeholder="Filter by broker..." {...params} />}
+          />
 
-        <ActiveDealsCard data={activeDeals} />
-        <ConversionRatesSection data={conversionRates} />
-        <DealOverviewSection data={dealOverview} />
-        <PipelineSection settlements={pipelineSettlements} projected={pipelineProjected} />
-        <FinancialYearSection data={financialYear} />
+          <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+            <ActiveDealsCard isLoading={isFetching} data={activeDeals} />
+          </LayoutGrid>
+
+          <ConversionRatesSection data={conversionRates} />
+          <DealOverviewSection data={dealOverview} />
+          <PipelineSection settlements={pipelineSettlements} projected={pipelineProjected} />
+          <FinancialYearSection data={financialYear} />
+        </Stack>
       </PageContent>
     </PageContainer>
   );

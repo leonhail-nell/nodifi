@@ -4,7 +4,7 @@ import { useAccessibleUsers, useDebounce } from '../../hooks';
 
 interface AccessibleUsersFieldProps extends Omit<
   AutocompleteProps<App.Data.UserListData, false, boolean | undefined, false>,
-  'loading' | 'getOptionLabel' | 'onInputChange' | 'options' | 'filterOptions' | 'value'
+  'loading' | 'getOptionLabel' | 'onInputChange' | 'options' | 'filterOptions' | 'value' | 'multiple'
 > {
   value?: string;
   defaultSelectedUser?: App.Data.UserListData | null;
@@ -40,10 +40,10 @@ export const AccessibleUsersField = ({
       onInputChange={(_, newInputValue) => setInputValue(newInputValue)}
       options={users?.data || []}
       value={selectedUser || null}
-      onChange={(_, newValue, reason) => {
+      onChange={(event, newValue, reason) => {
         setSelectedUser(newValue);
         setInputValue('');
-        onChange?.(_, newValue, reason);
+        onChange?.(event, newValue, reason);
       }}
     />
   );
