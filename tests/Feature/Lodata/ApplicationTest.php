@@ -161,6 +161,36 @@ it('exposes the box folder id on the application', function () {
         });
 });
 
+it('exposes the enquiry reference on the application', function () {
+    test()->actingAs($actor = $this->resolveActor('user'));
+
+    $application = Application::factory()->owned($actor)->create([
+        'enquiry_reference' => 'AB-2345',
+    ]);
+
+    getJson("/odata/Applications({$application->id})")
+        ->tap(function (TestResponse $r) {
+            expect(json_decode($r->streamedContent()))
+                ->enquiry_reference->toBe('AB-2345');
+        });
+});
+
+it('allows the enquiry reference to be updated', function () {
+    Queue::fake();
+
+    $actor = $this->resolveActor('user');
+    $this->actingAs($actor);
+
+    $application = Application::factory()->owned($actor)->create();
+
+    patchJson("/odata/Applications({$application->id})", [
+        'enquiry_reference' => 'SF-99999',
+    ])->assertOk();
+
+    expect($application->refresh())
+        ->enquiry_reference->toBe('SF-99999');
+});
+
 it('updates the partner split', function () {
     Queue::fake();
 

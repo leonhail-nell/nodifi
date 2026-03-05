@@ -9,18 +9,19 @@ use Aws\BedrockRuntime\BedrockRuntimeClient;
 use Aws\MockHandler;
 use Aws\Result;
 
-function createStreamedResponse(string $response, string $id, ?string $interactionId = null): string
+function createStreamedResponse(string $response, string $id, ?string $interactionId = null, ?string $textId = null): string
 {
     $messageMetadata = $interactionId ? ',"messageMetadata":{"interactionId":"'.$interactionId.'","rating":null}' : '';
+    $textId ??= 'id_some_text_part_id';
 
     return <<<STREAMED
 data: {"type":"start","messageId":"{$id}"{$messageMetadata}}
 
-data: {"type":"text-start","id":"id_some_text_part_id"}
+data: {"type":"text-start","id":"{$textId}"}
 
-data: {"type":"text-delta","id":"id_some_text_part_id","delta":"{$response}"}
+data: {"type":"text-delta","id":"{$textId}","delta":"{$response}"}
 
-data: {"type":"text-end","id":"id_some_text_part_id"}
+data: {"type":"text-end","id":"{$textId}"}
 
 data: {"type":"finish"}
 

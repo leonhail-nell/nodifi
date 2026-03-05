@@ -9,6 +9,7 @@ use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\Date;
 use Psr\Http\Message\RequestInterface;
 use Tests\Concerns\HasPayloads;
+use Tests\Concerns\HasQuotes;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
@@ -18,6 +19,7 @@ use function Pest\Laravel\withoutExceptionHandling;
 uses(
     TenantedTestCase::class,
     HasPayloads::class,
+    HasQuotes::class,
     MocksGuzzle::class
 )->group('Quotes');
 

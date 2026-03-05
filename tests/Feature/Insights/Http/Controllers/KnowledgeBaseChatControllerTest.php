@@ -15,10 +15,6 @@ use function Tests\Helpers\mockBedrockRetrieveAndConverseResponse;
 
 uses(TenantedTestCase::class);
 
-beforeEach(function () {
-    Str::createRandomStringsNormally();
-});
-
 describe(KnowledgeBaseChatController::class, function () {
     it('authenticates the endpoint', function () {
         postJson(route('api.v2.insights.interactions.knowledge-base.chat'))->assertUnauthorized();
@@ -29,12 +25,6 @@ describe(KnowledgeBaseChatController::class, function () {
 
         mockBedrockRetrieveAndConverseResponse('Based on the retrieved documents, here are some motorcycle loan options.');
 
-        Str::createRandomStringsUsingSequence([
-            '',                // Session::generateSessionId() in Illuminate\Session\Store
-            '',                // Validator::__construct() generating a unique validation ID
-            'some_text_part_id', // StreamAwsBedrockConverse::__invoke() generating $textId
-        ]);
-
         $res = postJson(
             uri: route('api.v2.insights.interactions.knowledge-base.chat'),
             data: [
@@ -44,12 +34,14 @@ describe(KnowledgeBaseChatController::class, function () {
             ]
         );
 
-        $id = Str::betweenFirst($res->streamedContent(), '"messageId":"', '"');
-        $interactionId = Str::betweenFirst($res->streamedContent(), '"interactionId":"', '"');
+        $streamedContent = $res->streamedContent();
+        $id = Str::betweenFirst($streamedContent, '"messageId":"', '"');
+        $interactionId = Str::betweenFirst($streamedContent, '"interactionId":"', '"');
+        $textId = Str::betweenFirst($streamedContent, '"type":"text-start","id":"', '"');
 
         $res
             ->assertCreated()
-            ->assertStreamedContent(createStreamedResponse('Based on the retrieved documents, here are some motorcycle loan options.', $id, $interactionId));
+            ->assertStreamedContent(createStreamedResponse('Based on the retrieved documents, here are some motorcycle loan options.', $id, $interactionId, $textId));
 
         $interaction = InsightsInteraction::where('id', $interactionId)->first();
 
@@ -74,12 +66,6 @@ describe(KnowledgeBaseChatController::class, function () {
 
         mockBedrockRetrieveAndConverseResponse('Based on the retrieved documents, here are some motorcycle loan options.');
 
-        Str::createRandomStringsUsingSequence([
-            '',                  // Session::generateSessionId() in Illuminate\Session\Store
-            '',                  // Validator::__construct() generating a unique validation ID
-            'some_text_part_id', // StreamAwsBedrockConverse::__invoke() generating $textId
-        ]);
-
         $res = postJson(
             uri: route('api.v2.insights.interactions.knowledge-base.chat'),
             data: [
@@ -90,9 +76,11 @@ describe(KnowledgeBaseChatController::class, function () {
 
         $res->assertCreated();
 
-        $id = Str::betweenFirst($res->streamedContent(), '"messageId":"', '"');
+        $streamedContent = $res->streamedContent();
+        $id = Str::betweenFirst($streamedContent, '"messageId":"', '"');
+        $textId = Str::betweenFirst($streamedContent, '"type":"text-start","id":"', '"');
 
-        $res->assertStreamedContent(createStreamedResponse('Based on the retrieved documents, here are some motorcycle loan options.', $id, $interaction->id));
+        $res->assertStreamedContent(createStreamedResponse('Based on the retrieved documents, here are some motorcycle loan options.', $id, $interaction->id, $textId));
 
         expect($interaction->refresh())
             ->messages->toHaveCount(2)
@@ -105,12 +93,6 @@ describe(KnowledgeBaseChatController::class, function () {
 
         mockBedrockRetrieveAndConverseResponse('Based on the retrieved documents, here are some motorcycle loan options.');
 
-        Str::createRandomStringsUsingSequence([
-            '',                  // Session::generateSessionId() in Illuminate\Session\Store
-            '',                  // Validator::__construct() generating a unique validation ID
-            'some_text_part_id', // StreamAwsBedrockConverse::__invoke() generating $textId
-        ]);
-
         $res = postJson(
             uri: route('api.v2.insights.interactions.knowledge-base.chat'),
             data: [
@@ -119,12 +101,14 @@ describe(KnowledgeBaseChatController::class, function () {
             ]
         );
 
-        $id = Str::betweenFirst($res->streamedContent(), '"messageId":"', '"');
-        $interactionId = Str::betweenFirst($res->streamedContent(), '"interactionId":"', '"');
+        $streamedContent = $res->streamedContent();
+        $id = Str::betweenFirst($streamedContent, '"messageId":"', '"');
+        $interactionId = Str::betweenFirst($streamedContent, '"interactionId":"', '"');
+        $textId = Str::betweenFirst($streamedContent, '"type":"text-start","id":"', '"');
 
         $res
             ->assertCreated()
-            ->assertStreamedContent(createStreamedResponse('Based on the retrieved documents, here are some motorcycle loan options.', $id, $interactionId));
+            ->assertStreamedContent(createStreamedResponse('Based on the retrieved documents, here are some motorcycle loan options.', $id, $interactionId, $textId));
 
         $interaction = InsightsInteraction::where('id', $interactionId)->first();
 
@@ -155,12 +139,6 @@ describe(KnowledgeBaseChatController::class, function () {
 
         mockBedrockRetrieveAndConverseResponse('Based on the retrieved documents, here are some motorcycle loan options.');
 
-        Str::createRandomStringsUsingSequence([
-            '',                  // Session::generateSessionId() in Illuminate\Session\Store
-            '',                  // Validator::__construct() generating a unique validation ID
-            'some_text_part_id', // StreamAwsBedrockConverse::__invoke() generating $textId
-        ]);
-
         $res = postJson(
             uri: route('api.v2.insights.interactions.knowledge-base.chat'),
             data: [
@@ -185,12 +163,6 @@ describe(KnowledgeBaseChatController::class, function () {
         Passport::actingAs($this->resolveActor('user'));
 
         mockBedrockRetrieveAndConverseResponse('Based on the retrieved documents, here are some motorcycle loan options.');
-
-        Str::createRandomStringsUsingSequence([
-            '',                  // Session::generateSessionId() in Illuminate\Session\Store
-            '',                  // Validator::__construct() generating a unique validation ID
-            'some_text_part_id', // StreamAwsBedrockConverse::__invoke() generating $textId
-        ]);
 
         $res = postJson(
             uri: route('api.v2.insights.interactions.knowledge-base.chat'),
@@ -241,12 +213,6 @@ describe(KnowledgeBaseChatController::class, function () {
         $this->travelTo(now()->addMinutes(5));
 
         mockBedrockRetrieveAndConverseResponse('Here are more specific motorcycle loan options.');
-
-        Str::createRandomStringsUsingSequence([
-            '',                  // Session::generateSessionId() in Illuminate\Session\Store
-            '',                  // Validator::__construct() generating a unique validation ID
-            'some_text_part_id', // StreamAwsBedrockConverse::__invoke() generating $textId
-        ]);
 
         $res = postJson(
             uri: route('api.v2.insights.interactions.knowledge-base.chat'),
