@@ -15,12 +15,12 @@ import { useRouteMatch } from '../../../../hooks/useRouteMatch';
 import { Motion } from '../../Motion';
 
 const StyledIconButton = styled(IconButton, {
-  shouldForwardProp: (prop) => prop !== 'isLargeOrLarger',
-})<StyledSidebarNavigationIconButtonProps>(({ theme, isLargeOrLarger }) => ({
+  shouldForwardProp: (prop) => prop !== 'isXlOrLarger',
+})<StyledSidebarNavigationIconButtonProps>(({ theme, isXlOrLarger }) => ({
   p: 0,
   minWidth: '0',
-  width: isLargeOrLarger ? '46px' : '34px',
-  height: isLargeOrLarger ? '46px' : '34px',
+  width: isXlOrLarger ? '46px' : '34px',
+  height: isXlOrLarger ? '46px' : '34px',
   alignItems: 'center',
   zIndex: 100,
   justifyContent: 'center',
@@ -74,8 +74,8 @@ const StyledFloatingNavigationItem = styled(Stack, {
 }));
 
 export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }: NavigationProps) => {
-  const isLargeOrLarger = useMediaQuery((theme) => theme.breakpoints.up('lg'));
-  const [isOpen, setIsOpen] = useState(isLargeOrLarger ? true : false);
+  const isXlOrLarger = useMediaQuery((theme) => theme.breakpoints.up('xl'));
+  const [isOpen, setIsOpen] = useState(isXlOrLarger ? true : false);
   const { routeMatch: currentPage } = useRouteMatch(items.map((item) => item.route));
   const theme = useTheme();
 
@@ -91,14 +91,14 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
   const SMALL_FONT_SIZE = 14;
   const OFFSET = 340 + 45;
 
-  const navigationWidth = useMemo(() => (isLargeOrLarger ? LARGE_WIDTH : SMALL_WIDTH), [isLargeOrLarger]);
+  const navigationWidth = useMemo(() => (isXlOrLarger ? LARGE_WIDTH : SMALL_WIDTH), [isXlOrLarger]);
   const navigationSlideAnimation = useMemo(() => (isOpen ? OFFSET : 0), [isOpen, OFFSET]);
-  const navigationPaddingX = useMemo(() => (isLargeOrLarger ? LARGE_PADDING_X : SMALL_PADDING_X), [isLargeOrLarger]);
-  const navigationPaddingY = useMemo(() => (isLargeOrLarger ? LARGE_PADDING_Y : SMALL_PADDING_Y), [isLargeOrLarger]);
-  const sidebarWidth = useMemo(() => (isLargeOrLarger ? LARGE_SIDEBAR_WIDTH : SMALL_SIDEBAR_WIDTH), [isLargeOrLarger]);
-  const navigationBuffer = useMemo(() => (isLargeOrLarger ? '-440px' : '-425px'), [isLargeOrLarger]);
-  const sidebarStretchAnimationValue = useMemo(() => (isLargeOrLarger ? 380 : 43), [isLargeOrLarger]);
-  const sidebarAppIcon = useMemo(() => (isLargeOrLarger ? 46 : 32), [isLargeOrLarger]);
+  const navigationPaddingX = useMemo(() => (isXlOrLarger ? LARGE_PADDING_X : SMALL_PADDING_X), [isXlOrLarger]);
+  const navigationPaddingY = useMemo(() => (isXlOrLarger ? LARGE_PADDING_Y : SMALL_PADDING_Y), [isXlOrLarger]);
+  const sidebarWidth = useMemo(() => (isXlOrLarger ? LARGE_SIDEBAR_WIDTH : SMALL_SIDEBAR_WIDTH), [isXlOrLarger]);
+  const navigationBuffer = useMemo(() => (isXlOrLarger ? '-440px' : '-425px'), [isXlOrLarger]);
+  const sidebarStretchAnimationValue = useMemo(() => (isXlOrLarger ? 380 : 43), [isXlOrLarger]);
+  const sidebarAppIcon = useMemo(() => (isXlOrLarger ? 46 : 32), [isXlOrLarger]);
   const defaultLogo = `${import.meta.env.VITE_S3_URL}/img/nodifi-logo.svg`;
   const smallLogo = useMemo(
     () => getThemeLogo({ logos, size: 'small', preference: theme.palette.sidebar.logoPreference }) ?? defaultLogo,
@@ -111,7 +111,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
 
   return (
     <>
-      {!isLargeOrLarger && (
+      {!isXlOrLarger && (
         <Motion type="fade" value={1} animate={isOpen} initial={{ opacity: 0 }}>
           <Stack
             component={'div'}
@@ -142,12 +142,12 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
           <Stack
             flexGrow={1}
             sx={(theme) => ({
-              p: isLargeOrLarger ? 2 : 1,
+              p: isXlOrLarger ? 2 : 1,
               backgroundColor: theme.palette.tertiary.main,
               alignItems: 'center',
               justifyContent: 'start',
             })}
-            spacing={isLargeOrLarger ? 4 : 2}
+            spacing={isXlOrLarger ? 4 : 2}
           >
             <Stack width={'100%'} height={sidebarAppIcon} justifyContent={'center'}>
               {smallLogo ? (
@@ -173,7 +173,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
               )}
             </Stack>
 
-            <StyledIconButton onClick={() => setIsOpen((prev) => !prev)} isLargeOrLarger={isLargeOrLarger}>
+            <StyledIconButton onClick={() => setIsOpen((prev) => !prev)} isXlOrLarger={isXlOrLarger}>
               <Motion
                 key={'sidebar-button'}
                 type={'rotate'}
@@ -199,12 +199,12 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
                 px={navigationPaddingX}
                 py={navigationPaddingY}
                 gradient={gradient}
-                spacing={isLargeOrLarger ? 8 : 4}
+                spacing={isXlOrLarger ? 8 : 4}
                 borderRadius={2}
                 width={navigationWidth}
                 pattern={pattern}
               >
-                <Stack height={isLargeOrLarger ? '64px' : '42px'} alignItems={'center'} justifyContent={'center'}>
+                <Stack height={isXlOrLarger ? '64px' : '42px'} alignItems={'center'} justifyContent={'center'}>
                   {largeLogo && (
                     <Box
                       component="img"
@@ -231,10 +231,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
                         route={item.route}
                       >
                         <item.icon />
-                        <Typography
-                          variant={'h6'}
-                          sx={{ fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE }}
-                        >
+                        <Typography variant={'h6'} sx={{ fontSize: isXlOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE }}>
                           {item.label}
                         </Typography>
                       </StyledFloatingNavigationItem>
@@ -248,7 +245,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
                           href={item.externalHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={() => !isLargeOrLarger && setIsOpen(false)}
+                          onClick={() => !isXlOrLarger && setIsOpen(false)}
                           sx={{ textDecoration: 'none' }}
                         >
                           {content}
@@ -257,7 +254,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
                     }
 
                     return (
-                      <Link key={item.label} to={item.route} onClick={() => !isLargeOrLarger && setIsOpen(false)}>
+                      <Link key={item.label} to={item.route} onClick={() => !isXlOrLarger && setIsOpen(false)}>
                         {content}
                       </Link>
                     );
@@ -288,7 +285,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
                         variant={'h6'}
                         color={'#ffffff'}
                         sx={{
-                          fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE,
+                          fontSize: isXlOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE,
                           lineHeight: 0,
                           color: 'inherit',
                         }}

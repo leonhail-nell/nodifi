@@ -27,7 +27,14 @@ export const DefaultLayout = () => {
         </Stack>
 
         <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden', height: '100dvh' }}>
-          <Stack direction={'row'} sx={{ overflowY: 'auto', height: '100%', '> *': { width: '100%' } }}>
+          <Stack
+            direction={'row'}
+            sx={{
+              overflowY: 'auto',
+              height: '100%',
+              '> *': { width: '100%' },
+            }}
+          >
             <Outlet />
 
             {showApplicationBar && <ApplicationBar />}

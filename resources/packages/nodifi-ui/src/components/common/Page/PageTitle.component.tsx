@@ -36,7 +36,7 @@ export const PageTitle = ({
   const Icon = icon;
 
   const theme = useTheme();
-  const isLargeOrSmaller = useMediaQuery((theme) => theme.breakpoints.down('lg'));
+  const isMobileOnly = useMediaQuery((theme) => theme.breakpoints.down('md'));
 
   const titleFontSize = useMemo(() => (variant !== 'compact' ? 'h2' : 'h5'), [variant]);
   const subtitleFontSize = useMemo(() => (variant !== 'compact' ? 'h3' : 'h6'), [variant]);
@@ -75,7 +75,7 @@ export const PageTitle = ({
 
         {endAdornment && isValidElement(endAdornment) && <Stack>{endAdornment}</Stack>}
 
-        {showApplicationBar && isLargeOrSmaller && variant !== 'flexible' && (
+        {showApplicationBar && isMobileOnly && variant !== 'flexible' && (
           <Button
             variant="contained"
             sx={(theme) => ({

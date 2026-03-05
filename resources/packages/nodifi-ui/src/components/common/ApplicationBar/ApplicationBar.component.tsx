@@ -13,7 +13,7 @@ import { groups } from '@nodifi/paths/shared/groups.paths';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
 import { CrmEnumsScratchpadEntityType, TypeOfEnumsApplicationsApplicationFormType } from '@nodifi/types';
-import { useCallback, useLayoutEffect, useMemo, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useBlocker, useNavigate, useParams } from 'react-router-dom';
 import { EasingValue } from '../../../constants';
 import { useApplication, useCurrentUser, useRouteHandle } from '../../../hooks';
@@ -68,6 +68,10 @@ const applicationBarTabs = {
   },
 } as const;
 
+const TAB_STRIP_WIDTH = 64;
+const CONTENT_PANEL_WIDTH = 288;
+const APPLICATIONBAR_WIDTH = TAB_STRIP_WIDTH + CONTENT_PANEL_WIDTH;
+
 export const ApplicationBar = () => {
   const { application, individual, organisation, group } = useParams();
   const { isAfx } = usePlatformContext();
@@ -78,10 +82,13 @@ export const ApplicationBar = () => {
   const { isNewCrm } = useCurrentUser();
   const { data: applicationData } = useApplication(application);
   const [currentTab, setCurrentTab] = useState<string>('');
-  const isLargeOrLarger = useMediaQuery((theme) => theme.breakpoints.up('lg'));
+  const currentTabRef = useRef(currentTab);
+  currentTabRef.current = currentTab;
+  const isXlOrLarger = useMediaQuery((theme) => theme.breakpoints.up('xl'));
+  const isMediumOrLarger = useMediaQuery((theme) => theme.breakpoints.up('md'));
   const navigate = useNavigate();
 
-  const APPLICATIONBAR_WIDTH = 352;
+  const isTablet = useMemo(() => isMediumOrLarger && !isXlOrLarger, [isMediumOrLarger, isXlOrLarger]);
 
   const applicationBarTabsByContext = useMemo(
     () => ({
@@ -176,8 +183,27 @@ export const ApplicationBar = () => {
     }
   }, [applicationContext, context, navigate, application, individual, organisation, group]);
 
+  const handleTabClick = useCallback(
+    (tabId: string) => {
+      if (!isXlOrLarger && !isApplicationBarOpen) {
+        handleOpenApplicationBar(true);
+        setCurrentTab(tabId);
+        return;
+      }
+
+      if (!isXlOrLarger && currentTabRef.current === tabId) {
+        handleOpenApplicationBar(false);
+        return;
+      }
+
+      setCurrentTab(tabId);
+    },
+    [isXlOrLarger, isApplicationBarOpen, handleOpenApplicationBar]
+  );
+
   useBlocker(({ currentLocation, nextLocation }) => {
-    if (!isLargeOrLarger && currentLocation.pathname !== nextLocation.pathname) {
+    // Close the content panel on route changes for tablet and mobile
+    if (!isXlOrLarger && currentLocation.pathname !== nextLocation.pathname) {
       handleOpenApplicationBar(false);
     }
 
@@ -185,44 +211,124 @@ export const ApplicationBar = () => {
   });
 
   useLayoutEffect(() => {
-    if (isLargeOrLarger) {
+    if (isXlOrLarger) {
       handleOpenApplicationBar(true);
     }
 
     if (context) {
       setCurrentTab(applicationBarTabsByContext[context]?.[0]?.id || '');
     }
-  }, [isLargeOrLarger, applicationBarTabsByContext, context, setCurrentTab, handleOpenApplicationBar]);
+  }, [isXlOrLarger, applicationBarTabsByContext, context, setCurrentTab, handleOpenApplicationBar]);
+
+  // Shared dark overlay backdrop for tablet and mobile
+  const backdrop = useMemo(
+    () => (
+      <Motion
+        type={'fade'}
+        value={1}
+        animate={isApplicationBarOpen}
+        initial={{ opacity: 0 }}
+        style={{ position: 'fixed', zIndex: 4 }}
+      >
+        <Stack
+          component={'div'}
+          sx={{
+            position: 'fixed',
+            width: '100%',
+            height: '100%',
+            backgroundColor: 'rgba(0,0,0,0.5)',
+            pointerEvents: isApplicationBarOpen ? 'auto' : 'none',
+            zIndex: 1,
+          }}
+          onClick={() => handleOpenApplicationBar(false)}
+        />
+      </Motion>
+    ),
+    [isApplicationBarOpen, handleOpenApplicationBar]
+  );
+
+  // Shared content panel (white section with entity info, edit button, and tab content)
+  const contentPanel = useMemo(
+    () => (
+      <Stack flexGrow={1} height={'100%'}>
+        <Stack p={2} alignContent={'center'} justifyContent={'center'} gap={1}>
+          {!isAfx && (
+            <AssignedToEntity
+              entityType={entityType}
+              entityId={application || organisation || group || individual || ''}
+            />
+          )}
+
+          {context === applications.applications.path && <ApplicationStageAndStatus />}
+
+          <Box>
+            <Button
+              variant={'light'}
+              onClick={handleEditContext}
+              sx={{ color: (theme) => theme.palette.primary.main, width: '100%' }}
+              disabled={handleDisableEditContext}
+            >
+              Edit {context && t(`${context}.singular`, { ns: 'context' })}
+            </Button>
+          </Box>
+        </Stack>
+
+        <Stack flex={1} overflow={'auto'} px={2} pb={10} minHeight={0}>
+          {applicationBarContent}
+        </Stack>
+      </Stack>
+    ),
+    [
+      isAfx,
+      entityType,
+      application,
+      organisation,
+      group,
+      individual,
+      context,
+      handleEditContext,
+      handleDisableEditContext,
+      applicationBarContent,
+    ]
+  );
+
+  // Shared grey tab strip (icons column)
+  const tabStrip = useMemo(
+    () => (
+      <Stack
+        justifyContent={'flex-start'}
+        alignItems={'center'}
+        height={'100%'}
+        maxWidth={TAB_STRIP_WIDTH}
+        minWidth={TAB_STRIP_WIDTH}
+        p={1}
+        sx={(theme) => ({
+          background: theme.palette.grey[50],
+          borderLeft: `1px solid ${theme.palette.grey[300]}`,
+        })}
+      >
+        {(context ? (applicationBarTabsByContext[context] ?? []) : []).map((tab) => (
+          <ApplicationBarTab
+            key={tab.id}
+            id={tab.id}
+            name={tab.name}
+            icon={tab.icon}
+            currentTab={currentTab}
+            onClick={() => handleTabClick(tab.id)}
+          />
+        ))}
+      </Stack>
+    ),
+    [applicationBarTabsByContext, context, currentTab, handleTabClick]
+  );
 
   if (!context || !applicationBarTabsByContext[context]) {
     return null;
   }
 
-  return (
-    <>
-      {!isLargeOrLarger && (
-        <Motion
-          type={'fade'}
-          value={1}
-          animate={isApplicationBarOpen}
-          initial={{ opacity: 0 }}
-          style={{ position: 'fixed', zIndex: 4 }}
-        >
-          <Stack
-            component={'div'}
-            sx={{
-              position: 'fixed',
-              width: '100%',
-              height: '100%',
-              backgroundColor: 'rgba(0,0,0,0.5)',
-              pointerEvents: isApplicationBarOpen ? 'click' : 'none',
-              zIndex: 1,
-            }}
-            onClick={() => handleOpenApplicationBar(false)}
-          />
-        </Motion>
-      )}
-
+  // Desktop (lg+): Full bar always visible in layout flow
+  if (isXlOrLarger) {
+    return (
       <Motion
         key={'application-bar-stretch'}
         type={'stretch'}
@@ -230,18 +336,18 @@ export const ApplicationBar = () => {
         ease={EasingValue.Default}
         animate={isApplicationBarOpen}
         initial={{ width: 0 }}
-        style={{ position: isLargeOrLarger ? 'relative' : 'fixed', zIndex: 5, minWidth: APPLICATIONBAR_WIDTH }}
+        style={{ position: 'relative', zIndex: 5, minWidth: APPLICATIONBAR_WIDTH }}
       >
         <Stack
           direction={'row'}
-          sx={{
+          sx={(theme) => ({
             height: '100%',
             position: 'fixed',
             right: 0,
             width: 0,
-            background: '#fff',
+            background: theme.palette.background.paper,
             transition: 'width 0.1s ease-in-out',
-          }}
+          })}
         >
           <Motion
             key={'application-bar-slide'}
@@ -255,7 +361,6 @@ export const ApplicationBar = () => {
             <Stack
               direction={'row'}
               sx={(theme) => ({
-                marginLeft: isLargeOrLarger ? 0 : 'auto',
                 position: 'relative',
                 height: '100%',
                 width: '100%',
@@ -266,57 +371,152 @@ export const ApplicationBar = () => {
                 borderColor: theme.palette.grey[300],
               })}
             >
-              <Stack flexGrow={1} height={'100%'}>
-                <Stack p={2} alignContent={'center'} justifyContent={'center'} gap={1}>
-                  {!isAfx && (
-                    <AssignedToEntity
-                      entityType={entityType}
-                      entityId={application || organisation || group || individual || ''}
-                    />
-                  )}
+              {contentPanel}
+              {tabStrip}
+            </Stack>
+          </Motion>
+        </Stack>
+      </Motion>
+    );
+  }
 
-                  {context === applications.applications.path && <ApplicationStageAndStatus />}
+  // Tablet (md to lg): Tab strip always visible fixed on right; content panel slides in as overlay
+  if (isTablet) {
+    return (
+      <>
+        {backdrop}
 
-                  <Box>
-                    <Button
-                      variant={'light'}
-                      onClick={handleEditContext}
-                      sx={{ color: (theme) => theme.palette.primary.main, width: '100%' }}
-                      disabled={handleDisableEditContext}
-                    >
-                      Edit {t(`${context}.singular`, { ns: 'context' })}
-                    </Button>
-                  </Box>
-                </Stack>
-
-                <Stack flex={1} overflow={'auto'} px={2} pb={10} minHeight={0}>
-                  {applicationBarContent}
-                </Stack>
-              </Stack>
-
+        {/* Content panel — slides in from the right as an overlay */}
+        <Motion
+          key={'application-bar-content-stretch'}
+          type={'stretch'}
+          value={CONTENT_PANEL_WIDTH}
+          ease={EasingValue.Default}
+          animate={isApplicationBarOpen}
+          initial={{ width: 0 }}
+          style={{
+            position: 'fixed',
+            zIndex: 5,
+            minWidth: isApplicationBarOpen ? CONTENT_PANEL_WIDTH : 0,
+          }}
+        >
+          <Stack
+            direction={'row'}
+            sx={(theme) => ({
+              height: '100%',
+              position: 'fixed',
+              right: TAB_STRIP_WIDTH,
+              width: 0,
+              background: theme.palette.background.paper,
+              transition: 'width 0.1s ease-in-out',
+            })}
+          >
+            <Motion
+              key={'application-bar-content-slide'}
+              type={'slide'}
+              value={isApplicationBarOpen ? CONTENT_PANEL_WIDTH : 0}
+              direction={'left'}
+              ease={EasingValue.Default}
+              animate={isApplicationBarOpen}
+              initial={{ x: '0px' }}
+            >
               <Stack
-                justifyContent={'flex-start'}
-                alignItems={'center'}
-                height={'100%'}
-                maxWidth={64}
-                minWidth={64}
-                p={1}
+                direction={'row'}
                 sx={(theme) => ({
-                  background: theme.palette.grey[50],
-                  borderLeft: `1px solid ${theme.palette.grey[300]}`,
+                  marginLeft: 'auto',
+                  position: 'relative',
+                  height: '100%',
+                  width: '100%',
+                  minWidth: CONTENT_PANEL_WIDTH,
+                  maxWidth: CONTENT_PANEL_WIDTH,
+                  backgroundColor: theme.palette.background.paper,
+                  borderLeft: '1px solid',
+                  borderColor: theme.palette.grey[300],
                 })}
               >
-                {applicationBarTabsByContext[context].map((tab) => (
-                  <ApplicationBarTab
-                    key={tab.id}
-                    id={tab.id}
-                    name={tab.name}
-                    icon={tab.icon}
-                    currentTab={currentTab}
-                    onClick={() => setCurrentTab(tab.id)}
-                  />
-                ))}
+                {contentPanel}
               </Stack>
+            </Motion>
+          </Stack>
+        </Motion>
+
+        {/* Grey tab strip — stretches in with entrance animation, always visible after */}
+        <Motion
+          key={'application-bar-tab-stretch'}
+          type={'stretch'}
+          value={TAB_STRIP_WIDTH}
+          ease={EasingValue.Default}
+          animate={true}
+          initial={{ width: 0 }}
+          style={{ position: 'relative', zIndex: 6, minWidth: TAB_STRIP_WIDTH }}
+        >
+          <Stack
+            direction={'row'}
+            sx={{
+              height: '100%',
+              position: 'fixed',
+              right: 0,
+              width: TAB_STRIP_WIDTH,
+            }}
+          >
+            {tabStrip}
+          </Stack>
+        </Motion>
+      </>
+    );
+  }
+
+  // Mobile (below md): Fully hidden, opens as full-width overlay
+  return (
+    <>
+      {backdrop}
+
+      {/* Full ApplicationBar — slides in from the right */}
+      <Motion
+        key={'application-bar-stretch'}
+        type={'stretch'}
+        value={APPLICATIONBAR_WIDTH}
+        ease={EasingValue.Default}
+        animate={isApplicationBarOpen}
+        initial={{ width: 0 }}
+        style={{ position: 'fixed', zIndex: 5, minWidth: isApplicationBarOpen ? APPLICATIONBAR_WIDTH : 0 }}
+      >
+        <Stack
+          direction={'row'}
+          sx={(theme) => ({
+            height: '100%',
+            position: 'fixed',
+            right: 0,
+            width: 0,
+            background: theme.palette.background.paper,
+            transition: 'width 0.1s ease-in-out',
+          })}
+        >
+          <Motion
+            key={'application-bar-slide'}
+            type={'slide'}
+            value={isApplicationBarOpen ? APPLICATIONBAR_WIDTH : 0}
+            direction={'left'}
+            ease={EasingValue.Default}
+            animate={isApplicationBarOpen}
+            initial={{ x: '0px' }}
+          >
+            <Stack
+              direction={'row'}
+              sx={(theme) => ({
+                marginLeft: 'auto',
+                position: 'relative',
+                height: '100%',
+                width: '100%',
+                minWidth: APPLICATIONBAR_WIDTH,
+                maxWidth: APPLICATIONBAR_WIDTH,
+                backgroundColor: theme.palette.background.paper,
+                borderLeft: '1px solid',
+                borderColor: theme.palette.grey[300],
+              })}
+            >
+              {contentPanel}
+              {tabStrip}
             </Stack>
           </Motion>
         </Stack>

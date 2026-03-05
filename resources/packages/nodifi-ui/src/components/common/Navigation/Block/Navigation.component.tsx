@@ -45,7 +45,7 @@ export const Navigation = ({ logos, pattern, items, footer, onLogout }: Navigati
   const { routeMatch: currentPage } = useRouteMatch(items.map((item) => item.route));
 
   const theme = useTheme();
-  const isLargeOrLarger = useMediaQuery((theme) => theme.breakpoints.up('lg'));
+  const isXlOrLarger = useMediaQuery((theme) => theme.breakpoints.up('xl'));
 
   const LARGE_WIDTH = 256;
   const LARGE_PADDING = 2;
@@ -55,11 +55,11 @@ export const Navigation = ({ logos, pattern, items, footer, onLogout }: Navigati
   const SMALL_FONT_SIZE = 12;
   const SIDEBAR_WIDTH = 0;
 
-  const defaultFontSize = useMemo(() => (isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE), [isLargeOrLarger]);
-  const navigationWidth = useMemo(() => (isLargeOrLarger ? LARGE_WIDTH : SMALL_WIDTH), [isLargeOrLarger]);
+  const defaultFontSize = useMemo(() => (isXlOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE), [isXlOrLarger]);
+  const navigationWidth = useMemo(() => (isXlOrLarger ? LARGE_WIDTH : SMALL_WIDTH), [isXlOrLarger]);
   const navigationSlideAnimation = useMemo(() => (isNavigationOpen ? LARGE_WIDTH : 0), [isNavigationOpen]);
-  const navigationPadding = useMemo(() => (isLargeOrLarger ? LARGE_PADDING : SMALL_PADDING), [isLargeOrLarger]);
-  const sidebarStretchAnimationValue = useMemo(() => (isLargeOrLarger ? LARGE_WIDTH : SMALL_WIDTH), [isLargeOrLarger]);
+  const navigationPadding = useMemo(() => (isXlOrLarger ? LARGE_PADDING : SMALL_PADDING), [isXlOrLarger]);
+  const sidebarStretchAnimationValue = useMemo(() => (isXlOrLarger ? LARGE_WIDTH : SMALL_WIDTH), [isXlOrLarger]);
   const defaultLogo = `${import.meta.env.VITE_S3_URL}/img/nodifi-logo.svg`;
   const largeLogo = useMemo(
     () => getThemeLogo({ logos, size: 'large', preference: 'dark' }) ?? defaultLogo,
@@ -67,14 +67,14 @@ export const Navigation = ({ logos, pattern, items, footer, onLogout }: Navigati
   );
 
   useLayoutEffect(() => {
-    if (isLargeOrLarger) {
+    if (isXlOrLarger) {
       handleOpenNavigation(true);
     }
-  }, [isLargeOrLarger, handleOpenNavigation]);
+  }, [isXlOrLarger, handleOpenNavigation]);
 
   return (
     <>
-      {!isLargeOrLarger && (
+      {!isXlOrLarger && (
         <Motion type={'fade'} value={1} animate={isNavigationOpen} initial={{ opacity: 0 }}>
           <Stack
             component={'div'}
@@ -98,7 +98,7 @@ export const Navigation = ({ logos, pattern, items, footer, onLogout }: Navigati
         ease={EasingValue.Default}
         animate={isNavigationOpen}
         initial={{ width: SIDEBAR_WIDTH }}
-        style={{ position: isLargeOrLarger ? 'relative' : 'fixed', zIndex: 2 }}
+        style={{ position: isXlOrLarger ? 'relative' : 'fixed', zIndex: 2 }}
       >
         <Stack
           direction={'row'}
@@ -158,7 +158,7 @@ export const Navigation = ({ logos, pattern, items, footer, onLogout }: Navigati
                         href={item.externalHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={() => !isLargeOrLarger && handleOpenNavigation(false)}
+                        onClick={() => !isXlOrLarger && handleOpenNavigation(false)}
                         sx={{ textDecoration: 'none' }}
                       >
                         {content}
@@ -170,7 +170,7 @@ export const Navigation = ({ logos, pattern, items, footer, onLogout }: Navigati
                     <Link
                       key={item.label}
                       to={item.route}
-                      onClick={() => !isLargeOrLarger && handleOpenNavigation(false)}
+                      onClick={() => !isXlOrLarger && handleOpenNavigation(false)}
                       style={{ textDecoration: 'none' }}
                     >
                       {content}

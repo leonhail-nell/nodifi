@@ -45,31 +45,31 @@ interface IModal {
 const LayoutContext = createContext<LayoutProviderContext | null>(null);
 
 export const LayoutProvider = ({ children }: LayoutProviderProps): ReactElement => {
-  const isLargeOrSmaller = useMediaQuery((theme) => theme.breakpoints.down('lg'));
+  const isXlOrSmaller = useMediaQuery((theme) => theme.breakpoints.down('xl'));
   const [isNavigationOpen, setIsNavigationOpen] = useState(false);
   const [isApplicationBarOpen, setIsApplicationBarOpen] = useState(false);
   const [modals, setModals] = useState<Modals>();
 
   const handleOpenNavigation = useCallback(
     (open: boolean) => {
-      if (isLargeOrSmaller) {
+      if (isXlOrSmaller) {
         setIsApplicationBarOpen(false);
       }
 
       setIsNavigationOpen(open);
     },
-    [isLargeOrSmaller]
+    [isXlOrSmaller]
   );
 
   const handleOpenApplicationBar = useCallback(
     (open: boolean) => {
-      if (isLargeOrSmaller) {
+      if (isXlOrSmaller) {
         setIsNavigationOpen(false);
       }
 
       setIsApplicationBarOpen(open);
     },
-    [isLargeOrSmaller]
+    [isXlOrSmaller]
   );
 
   const handleClose = useCallback<CloseModalFn>(
@@ -124,11 +124,11 @@ export const LayoutProvider = ({ children }: LayoutProviderProps): ReactElement 
   );
 
   useLayoutEffect(() => {
-    if (isLargeOrSmaller) {
+    if (isXlOrSmaller) {
       setIsNavigationOpen(false);
       setIsApplicationBarOpen(false);
     }
-  }, [isLargeOrSmaller]);
+  }, [isXlOrSmaller]);
 
   const contextValue = useMemo(
     () => ({

@@ -16,7 +16,7 @@ export interface StyledSidebarNavigationItemProps {
 }
 
 export interface StyledSidebarNavigationIconButtonProps {
-  isLargeOrLarger?: boolean;
+  isXlOrLarger?: boolean;
 }
 
 export interface NavigationProps {
