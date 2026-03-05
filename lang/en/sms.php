@@ -53,11 +53,5 @@ return [
             'Follow Up 3' => "Hi :first_name, I'm ready to assist with your finance approval as soon as I have your supporting documents. Please return them today so we can lock in your approval! Give me a call anytime if you have any queries at all.\n  \n:broker_name from :broker_group \n:broker_phone",
             'Follow Up 4' => "Hi :first_name, just following up on the documents that I require to help with your finance approval. If you no longer require the loan, please send an email to :broker_email to advise, and I will close your application for you.\n \n:broker_name from :broker_group \n:broker_phone",
         ],
-        'Bank Statements' => [
-            '3 Months Personal' => "Hi :first_name \nAs part of your loan assessment, we require 3 months bank statements from all personal transaction accounts. This can be completed easily by following the secure link below and following the prompts.\n \nPlease email us at :broker_email if you have any questions.\n \n:bankstatements_3_months_personal \nRegards, :broker_name \n:broker_group",
-            '6 Months Personal' => "Hi :first_name \nAs part of your loan assessment, we require 6 months bank statements from all personal transaction accounts. This can be completed easily by following the secure link below and following the prompts.\n \nPlease email us at :broker_email if you have any questions.\n \n:bankstatements_6_months_personal \nRegards, :broker_name \n:broker_group",
-            '3 Months Business' => "Hi :first_name \nAs part of your loan assessment, we require 3 months bank statements from all business transaction accounts. This can be completed easily by following the secure link below and following the prompts.\n \nPlease email us at :broker_email if you have any questions.\n \n:bankstatements_3_months_business \nRegards, :broker_name \n:broker_group",
-            '6 Months Business' => "Hi :first_name \nAs part of your loan assessment, we require 6 months bank statements from all business transaction accounts. This can be completed easily by following the secure link below and following the prompts.\n \nPlease email us at :broker_email if you have any questions.\n \n:bankstatements_6_months_business \nRegards, :broker_name \n:broker_group",
-        ],
     ],
 ];

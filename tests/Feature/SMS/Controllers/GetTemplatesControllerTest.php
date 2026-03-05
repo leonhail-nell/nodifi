@@ -45,7 +45,7 @@ describe(GetTemplatesController::class, function () {
         )
             ->assertOk()
             ->tap(function ($response) {
-                expect(collect($response->json())->pluck('name')->toArray())->toEqual(['Lead', 'Application', 'Supporting Documents', 'Bank Statements'])
+                expect(collect($response->json())->pluck('name')->toArray())->toEqual(['Lead', 'Application', 'Supporting Documents'])
                     ->and($response->json()[0])
                     ->name->toBe('Lead')
                     ->templates->toHaveCount(5)
@@ -55,9 +55,6 @@ describe(GetTemplatesController::class, function () {
                     ->templates->toHaveCount(20)
                     ->and($response->json()[2])
                     ->name->toBe('Supporting Documents')
-                    ->templates->toHaveCount(4)
-                    ->and($response->json()[3])
-                    ->name->toBe('Bank Statements')
                     ->templates->toHaveCount(4);
             });
     });
