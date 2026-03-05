@@ -1,5 +1,4 @@
-import { Box } from '@mui/material';
-import { nodifiPortalPaths } from '@nodifi/paths/apps/nodifi-portal.paths';
+import { Box, Stack } from '@mui/material';
 import { tools as paths } from '@nodifi/paths/shared/tools.paths';
 import {
   EquifaxContent,
@@ -8,21 +7,29 @@ import {
   PageContainer,
   PageHeader,
   PageTitle,
-  useRouteMatch,
+  useCurrentUser,
 } from '@nodifi/ui';
 
 const Equifax = () => {
-  const { routeMatch: equifaxRoute } = useRouteMatch([nodifiPortalPaths.equifax.path]);
+  const { isMyCRM } = useCurrentUser();
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <PageTitle
+          variant={'flexible'}
           startAdornment={
-            <>
-              {!equifaxRoute && <NavigationBack label="Tools" to={paths.tools.href()} />}
-              <Box component="img" src={LenderResultsLogo.equifax} alt="Equifax" maxHeight={40} />
-            </>
+            <Stack justifyContent={'flex-start'} spacing={6}>
+              {isMyCRM && <NavigationBack label="Tools" to={paths.tools.href()} />}
+              <Box
+                component="img"
+                src={LenderResultsLogo.equifax}
+                alt="Equifax"
+                maxHeight={40}
+                maxWidth={210}
+                sx={{ mt: isMyCRM ? 0 : 2 }}
+              />
+            </Stack>
           }
         />
       </PageHeader>
