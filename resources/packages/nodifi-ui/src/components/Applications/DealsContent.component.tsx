@@ -117,7 +117,7 @@ export const DealsContent = ({
     () => [
       createSelectionColumn(),
       columnHelper.accessor('name', {
-        header: 'Application Name',
+        header: 'Deal Name',
         minSize: 200,
         maxSize: 400,
         enableSorting: true,

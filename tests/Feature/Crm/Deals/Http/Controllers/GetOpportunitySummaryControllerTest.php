@@ -361,3 +361,62 @@ it('returns an opportunity summary', function () {
             ->where('settlementConditions', '<p>This is <strong>bold</strong> text with <br> line breaks and malicious content</p>')
         );
 });
+
+it('excludes scratchpad notes from the latest note', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->create();
+
+    $application->brokerNotes()->create([
+        'subject' => 'Scratchpad',
+        'content' => 'Private scratchpad content',
+        'is_scratchpad' => true,
+        'created_by_id' => $this->broker->id,
+    ]);
+
+    getJson(
+        uri: route('api.v2.deals.opportunity-summary', [
+            'application' => $application->guid,
+        ]),
+    )
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->where('latestNote', null)
+            ->etc()
+        );
+});
+
+it('returns the latest non-scratchpad note when a scratchpad exists', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->create();
+
+    $application->brokerNotes()->create([
+        'subject' => 'Scratchpad',
+        'content' => 'Private scratchpad content',
+        'is_scratchpad' => true,
+        'created_by_id' => $this->broker->id,
+    ]);
+
+    $application->brokerNotes()->create([
+        'subject' => 'Visible Note',
+        'content' => 'This should be returned',
+        'is_scratchpad' => false,
+        'created_by_id' => $this->broker->id,
+    ]);
+
+    getJson(
+        uri: route('api.v2.deals.opportunity-summary', [
+            'application' => $application->guid,
+        ]),
+    )
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('latestNote', fn (AssertableJson $json) => $json
+                ->where('heading', 'Visible Note')
+                ->where('body', 'This should be returned')
+                ->etc()
+            )
+            ->etc()
+        );
+});

@@ -44,7 +44,10 @@ final class EnquirySummaryData extends Data
     public static function fromApplication(Application $application): self
     {
         $lead = $application->lead;
-        $latestNote = $application->brokerNotes()->latest()->first();
+        $latestNote = $application->brokerNotes()
+            ->latest()
+            ->withoutScratchpad()
+            ->first();
 
         return new self(
             status: $application->status,
