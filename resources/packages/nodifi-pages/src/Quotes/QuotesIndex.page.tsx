@@ -1,4 +1,5 @@
 import Add from '@mui/icons-material/Add';
+import { Stack } from '@mui/material';
 import { quotes as paths } from '@nodifi/paths/shared/quotes.paths';
 import {
   ActionButtons,
@@ -26,14 +27,18 @@ const QuotesIndex = () => {
   }, [navigate]);
 
   return (
-    <PageContainer size={'xl'} disableGutters={false}>
-      <PageHeader>
-        <PageTitle title="Quotes" endAdornment={<PageTitleActionButtons actions={pageActions} />} />
-      </PageHeader>
+    <PageContainer size={false}>
+      <Stack direction={'row'} sx={{ height: '100%', width: '100%' }}>
+        <Stack flex={1} minWidth={0} minHeight={0}>
+          <PageHeader paddingX={{ xs: 1, sm: 2 }}>
+            <PageTitle title="Quotes" endAdornment={<PageTitleActionButtons actions={pageActions} />} />
+          </PageHeader>
 
-      <PageContent>
-        <QuotesContent />
-      </PageContent>
+          <PageContent minHeight={0} overflow={'hidden'} paddingBottom={0}>
+            <QuotesContent />
+          </PageContent>
+        </Stack>
+      </Stack>
     </PageContainer>
   );
 };

@@ -1,14 +1,14 @@
 import { clientApi } from '@nodifi/client-api';
-import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
-import { Paginator } from '../../types';
+import { keepPreviousData } from '@tanstack/react-query';
+import { usePaginatedInfiniteScroll } from '../usePaginatedInfiniteScroll';
 
 interface useGetQuotesInfiniteParams {
   filter?: string;
   rowsPerPage?: number;
 }
 
-export const useGetQuotesInfinite = ({ filter, rowsPerPage = 10 }: useGetQuotesInfiniteParams) => {
-  return useInfiniteQuery<Paginator<App.Quotes.Data.StandaloneQuoteIndexData>>({
+export const useGetQuotesInfinite = ({ filter = '', rowsPerPage = 20 }: useGetQuotesInfiniteParams) => {
+  return usePaginatedInfiniteScroll<App.Quotes.Data.StandaloneQuoteIndexData>({
     queryKey: ['quotes-infinite', filter, rowsPerPage],
     queryFn: async ({ pageParam }) => {
       return await clientApi.get('standalone-quotes', {
@@ -17,18 +17,8 @@ export const useGetQuotesInfinite = ({ filter, rowsPerPage = 10 }: useGetQuotesI
         per_page: rowsPerPage,
       });
     },
-    initialPageParam: 0,
+    initialPageParam: 1,
     placeholderData: keepPreviousData,
-    getNextPageParam: (lastPage) => {
-      if (!lastPage.meta) return undefined;
-
-      const { current_page, last_page } = lastPage.meta;
-
-      if (current_page < last_page) {
-        return current_page + 1;
-      }
-
-      return undefined;
-    },
+    staleTime: 0,
   });
 };

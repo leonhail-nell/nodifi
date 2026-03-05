@@ -15,6 +15,7 @@ interface NodifiTableSearchProps {
   view?: TypeOfCrmEnumsListViewOption;
   onViewChange?: (view: TypeOfCrmEnumsListViewOption) => void;
   viewOptions?: ViewOption[];
+  enableViews?: boolean;
 }
 
 const defaultViewOptionLabels: Record<TypeOfCrmEnumsListViewOption, string> = {
@@ -39,24 +40,28 @@ export const NodifiTableSearch = ({
   view,
   onViewChange,
   viewOptions = defaultViewOptions,
+  enableViews = true,
 }: NodifiTableSearchProps): ReactElement => {
   return (
     <Stack direction={'row'} spacing={2} mb={2} paddingX={2}>
-      <Box width={300}>
-        <Autocomplete
-          value={viewOptions.find((opt) => opt.value === view)}
-          isOptionEqualToValue={(option, value) => option.value === value.value}
-          getOptionLabel={(option) => option.label ?? defaultViewOptionLabels[option.value] ?? ''}
-          options={viewOptions}
-          onChange={(_, newValue) => {
-            if (newValue && onViewChange) {
-              onViewChange(newValue.value);
-            }
-          }}
-          renderInput={(params) => <TextField {...params} placeholder="Select" />}
-          disableClearable
-        />
-      </Box>
+      {enableViews && (
+        <Box width={300}>
+          <Autocomplete
+            value={viewOptions.find((opt) => opt.value === view)}
+            isOptionEqualToValue={(option, value) => option.value === value.value}
+            getOptionLabel={(option) => option.label ?? defaultViewOptionLabels[option.value] ?? ''}
+            options={viewOptions}
+            onChange={(_, newValue) => {
+              if (newValue && onViewChange) {
+                onViewChange(newValue.value);
+              }
+            }}
+            renderInput={(params) => <TextField {...params} placeholder="Select" />}
+            disableClearable
+          />
+        </Box>
+      )}
+
       <TextField
         fullWidth
         placeholder={'Search this list'}

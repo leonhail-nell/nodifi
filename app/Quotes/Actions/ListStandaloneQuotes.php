@@ -17,7 +17,7 @@ class ListStandaloneQuotes
     public function __invoke(
         User $user,
         ?string $filter = null,
-        int $page = 0,
+        int $page = 1,
         int $rowsPerPage = 10,
     ): LengthAwarePaginator {
         $loanCalculatorQuery = Calculator::with('user')
@@ -48,7 +48,7 @@ class ListStandaloneQuotes
             ->paginate(
                 perPage: $rowsPerPage,
                 columns: ['id', 'created_at'],
-                page: $page + 1,
+                page: $page,
             );
 
         $loanCalculators = Calculator::with('user')

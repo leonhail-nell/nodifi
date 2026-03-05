@@ -56,7 +56,7 @@ describe(GetStandaloneQuotesController::class, function () {
         Date::setTestNow('2025-04-30');
 
         getJson(route('api.v2.standalone-quotes.index', [
-            'page' => 0,
+            'page' => 1,
             'per_page' => 10,
         ]))
             ->assertOk()
@@ -99,7 +99,7 @@ describe(GetStandaloneQuotesController::class, function () {
         expect($calculator->application)->not->toBenull();
 
         getJson(route('api.v2.standalone-quotes.index', [
-            'page' => 0,
+            'page' => 1,
             'per_page' => 10,
         ]))
             ->assertOk()
@@ -140,7 +140,7 @@ describe(GetStandaloneQuotesController::class, function () {
         ]);
 
         getJson(route('api.v2.standalone-quotes.index', [
-            'page' => 0,
+            'page' => 1,
             'per_page' => 10,
         ]))
             ->assertOk()
@@ -185,7 +185,7 @@ describe(GetStandaloneQuotesController::class, function () {
             ->create(['application_id' => null]);
 
         getJson(route('api.v2.standalone-quotes.index', [
-            'page' => 0,
+            'page' => 1,
             'per_page' => 10,
         ]))
             ->assertOk()
@@ -215,7 +215,7 @@ describe(GetStandaloneQuotesController::class, function () {
 
         getJson(route('api.v2.standalone-quotes.index', [
             'filter' => 'Amortisation',
-            'page' => 0,
+            'page' => 1,
         ]))
             ->assertOk()
             ->tap(function (TestResponse $response) {
@@ -243,7 +243,7 @@ describe(GetStandaloneQuotesController::class, function () {
             ]);
 
         getJson(route('api.v2.standalone-quotes.index', [
-            'page' => 0,
+            'page' => 1,
             'per_page' => 10,
         ]))
             ->assertOk()

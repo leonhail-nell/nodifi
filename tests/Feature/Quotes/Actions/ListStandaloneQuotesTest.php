@@ -229,7 +229,7 @@ describe(ListStandaloneQuotes::class, function () {
             ->perPage()->toBe(10)
             ->currentPage()->toBe(1);
 
-        expect(app(ListStandaloneQuotes::class)->__invoke($this->user, page: 1))
+        expect(app(ListStandaloneQuotes::class)->__invoke($this->user, page: 2))
             ->toHaveCount(2)
             ->total()->toBe(12)
             ->perPage()->toBe(10)
