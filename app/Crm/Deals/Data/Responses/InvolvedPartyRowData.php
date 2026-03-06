@@ -11,8 +11,8 @@ use App\Models\Application\Business;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\ApplicantType;
-use App\Nodifi\Enum\Kinds;
 use App\Values\AustralianPhoneNumber;
+use Illuminate\Database\Eloquent\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -22,7 +22,9 @@ final class InvolvedPartyRowData extends Data
         public readonly ApplicantType $partyType,
         public readonly string $id,
         public readonly string $name,
-        public readonly string $roles,
+        /** @var \App\Crm\Deals\Enum\KeyPartyRole[] */
+        public readonly array $roles,
+        public readonly ?string $purpose,
         public readonly ?string $phone,
         public readonly ?string $email,
     ) {}
@@ -33,7 +35,8 @@ final class InvolvedPartyRowData extends Data
             partyType: ApplicantType::person(),
             id: $person->id,
             name: $person->display_name,
-            roles: self::resolveLabel($person, $application),
+            roles: self::resolveRoles($person, $application),
+            purpose: self::resolvePurpose($person->parentParts),
             phone: filled($person->mobile_phone)
                 ? AustralianPhoneNumber::make($person->mobile_phone)->value()
                 : null,
@@ -43,11 +46,14 @@ final class InvolvedPartyRowData extends Data
 
     public static function fromBusiness(Business $business, Application $application): self
     {
+        $parts = $business->parentParts;
+
         return new self(
             partyType: ApplicantType::business(),
             id: $business->id,
             name: $business->display_name,
-            roles: self::resolveLabel($business, $application),
+            roles: self::resolveRoles($business, $application),
+            purpose: self::resolvePurpose($parts),
             phone: filled($business->business_phone_number)
                 ? AustralianPhoneNumber::make($business->business_phone_number)->value()
                 : null,
@@ -62,25 +68,44 @@ final class InvolvedPartyRowData extends Data
             : self::fromBusiness($entity, $application);
     }
 
-    private static function resolveLabel(Person|Business $entity, Application $application): string
+    /**
+     * @return array<KeyPartyRole>
+     */
+    private static function resolveRoles(Person|Business $entity, Application $application): array
     {
         $parts = $entity->parentParts;
-
-        if ($application->isConsumer()) {
-            return match (true) {
-                $parts->contains('kind_id', Kinds\Part::applicant()->value) => KeyPartyRole::Applicant->value,
-                $parts->contains('kind_id', Kinds\Part::nonBorrowingSpouse()->value) => KeyPartyRole::KeyIndividual->value,
-                default => '',
-            };
-        }
-
-        $spvPart = $parts->first(fn (Part $part) => $part->isSpecialPurposeVehicle());
+        $entityRole = $entity instanceof Person ? KeyPartyRole::KeyIndividual : KeyPartyRole::KeyOrganisation;
+        $hasRolesBeyondGuarantor = $parts->count() > $parts->filter(fn (Part $part) => $part->isGuarantor())->count();
+        $hasRolesBeyondTrustee = $parts->count() > $parts->filter(fn (Part $part) => $part->isTrustee())->count();
+        $applicantEntity = $application->loanOrFail()->primaryStructure()?->child;
+        $isTrusteeOfApplicant = filled($applicantEntity) && $parts->contains(
+            fn (Part $part) => $part->isTrustee()
+                && $part->parent_partable_id === $applicantEntity->id
+                && $part->parent_partable_type === $applicantEntity->getMorphClass(),
+        );
 
         return match (true) {
-            $parts->contains(fn (Part $part) => $part->isApplicant()) => KeyPartyRole::Applicant->value,
-            ! is_null($spvPart) => $spvPart->metadata->purpose,
-            $entity instanceof Person => KeyPartyRole::KeyIndividual->value,
-            $entity instanceof Business => KeyPartyRole::KeyOrganisation->value,
+            $parts->contains(fn (Part $part) => $part->isApplicant()) => [KeyPartyRole::Applicant],
+            $parts->contains(fn (Part $part) => $part->isGuarantor()) => [KeyPartyRole::Guarantor, ...($hasRolesBeyondGuarantor ? [$entityRole] : [])],
+            $parts->contains(fn (Part $part) => $part->isNonBorrowingSpouse()) => [KeyPartyRole::KeyIndividual],
+            filled($parts->first(fn (Part $part) => $part->isSpecialPurposeVehicle())?->metadata->purpose) => [KeyPartyRole::Spv],
+            $isTrusteeOfApplicant => [KeyPartyRole::Trustee, ...($hasRolesBeyondTrustee ? [$entityRole] : [])],
+            default => [$entityRole],
         };
+    }
+
+    /**
+     * @param  Collection<int, Part>  $parts
+     */
+    private static function resolvePurpose(Collection $parts): ?string
+    {
+        $purpose = $parts->firstWhere(fn (Part $part) => filled($part->metadata->purpose))?->metadata->purpose;
+
+        return filled($purpose) ? $purpose : null;
+    }
+
+    public function sortPriority(): int
+    {
+        return $this->roles ? $this->roles[0]->sortPriority() : PHP_INT_MAX;
     }
 }

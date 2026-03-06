@@ -196,6 +196,11 @@ class Part extends Model implements FamResource
         );
     }
 
+    public function isTrustee(): bool
+    {
+        return $this->kind_type === PartKind::trustee();
+    }
+
     protected function metadataPurpose(): Attribute
     {
         return Attribute::make(

@@ -109,6 +109,10 @@ final class DealSummaryData extends Data
             involvedParties: PartTree::make($application)
                 ->entities()
                 ->map(fn (Person|Business $entity) => InvolvedPartyRowData::fromPersonOrBusiness($entity, $application))
+                ->sortBy([
+                    fn (InvolvedPartyRowData $a, InvolvedPartyRowData $b) => $a->sortPriority() <=> $b->sortPriority(),
+                    ['name', 'asc'],
+                ])
                 ->values()
                 ->all(),
             relatedContacts: $application

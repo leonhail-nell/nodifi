@@ -2,7 +2,7 @@ import AddOutlinedIcon from '@mui/icons-material/AddOutlined';
 import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
 import PersonOutlineOutlined from '@mui/icons-material/PersonOutlineOutlined';
 import { Button, Stack, Typography } from '@mui/material';
-import { NodifiEnumApplicantType } from '@nodifi/types';
+import { CrmDealsEnumKeyPartyRole, NodifiEnumApplicantType } from '@nodifi/types';
 import { formatPhoneWithPattern } from '@nodifi/utils';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useCallback, useMemo, useState } from 'react';
@@ -76,7 +76,15 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
   const formatRole = useCallback((data: SummaryContactsTableData) => {
     switch (data.category) {
       case 'involvedParties':
-        return data.roles;
+        return (
+          data.roles
+            ?.map((role) =>
+              (role === CrmDealsEnumKeyPartyRole.Spv || role === CrmDealsEnumKeyPartyRole.Guarantor) && data.purpose
+                ? data.purpose
+                : role
+            )
+            .join(', ') ?? ''
+        );
       case 'relatedContacts':
         return data.roles.join(', ');
     }

@@ -14,7 +14,25 @@ enum KeyPartyRole: string
 {
     case Applicant = 'Applicant';
 
+    case Trustee = 'Trustee';
+
+    case Guarantor = 'Guarantor';
+
     case KeyIndividual = 'Key Individual';
 
     case KeyOrganisation = 'Key Organisation';
+
+    case Spv = 'SPV';
+
+    public function sortPriority(): int
+    {
+        return match ($this) {
+            self::Applicant => 1,
+            self::Trustee => 2,
+            self::Guarantor => 3,
+            self::Spv => 4,
+            self::KeyIndividual => 5,
+            self::KeyOrganisation => 6,
+        };
+    }
 }
