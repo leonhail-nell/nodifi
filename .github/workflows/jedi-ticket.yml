@@ -1,0 +1,227 @@
+name: Jedi Ticket Handler
+
+# on:
+#   repository_dispatch:
+#     types: [jedi-ticket]
+#   workflow_dispatch:
+#     inputs:
+#       ticket_id:
+#         description: 'ClickUp ticket ID'
+#         required: true
+#         type: string
+#       ticket_url:
+#         description: 'ClickUp ticket URL'
+#         required: true
+#         type: string
+#       title:
+#         description: 'Ticket title'
+#         required: true
+#         type: string
+#       description:
+#         description: 'Ticket description'
+#         required: true
+#         type: string
+#       priority:
+#         description: 'Ticket priority'
+#         required: false
+#         default: 'normal'
+#         type: string
+
+concurrency:
+  group: jedi-ticket-${{ github.event.client_payload.ticket_id || inputs.ticket_id }}
+  cancel-in-progress: false
+
+jobs:
+  create-plan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+    env:
+      TICKET_ID: ${{ github.event.client_payload.ticket_id || inputs.ticket_id }}
+      TICKET_URL: ${{ github.event.client_payload.ticket_url || inputs.ticket_url }}
+      TICKET_TITLE: ${{ github.event.client_payload.title || inputs.title }}
+      TICKET_DESCRIPTION: ${{ github.event.client_payload.description || inputs.description }}
+      TICKET_PRIORITY: ${{ github.event.client_payload.priority || inputs.priority }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      # --- Setup Jedi Framework ---
+      - name: Clone ask-jeeves repo
+        shell: bash
+        run: |
+          git clone --depth 1 \
+            https://x-access-token:${{ secrets.ASK_JEEVES_PAT }}@github.com/positivegroup/ask-jeeves.git \
+            /tmp/ask-jeeves
+
+      - name: Run install.sh
+        shell: bash
+        run: |
+          chmod +x /tmp/ask-jeeves/ben-zotti/jedi/install.sh
+          /tmp/ask-jeeves/ben-zotti/jedi/install.sh "${{ github.workspace }}"
+
+      - name: Verify bootstrap
+        shell: bash
+        run: |
+          WS="${{ github.workspace }}"
+          MISSING=0
+          for dir in config templates agents components bin; do
+            if [ -d "$WS/.claude/jedi/$dir" ]; then echo "  OK .claude/jedi/$dir/"; else echo "  MISSING .claude/jedi/$dir/"; MISSING=1; fi
+          done
+          if [ -f "$WS/.claude/commands/jdi/init.md" ]; then echo "  OK init.md"; else echo "  MISSING init.md"; MISSING=1; fi
+          if [ "$MISSING" -eq 1 ]; then echo "::error::Jedi bootstrap incomplete."; exit 1; fi
+
+      - name: Save learnings baseline
+        shell: bash
+        run: |
+          LEARNINGS="${{ github.workspace }}/.claude/jedi/learnings"
+          if [ -d "$LEARNINGS" ]; then cp -r "$LEARNINGS" /tmp/ask-jeeves-learnings-baseline; fi
+
+      - name: Restore codebase cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ github.workspace }}/.jdi/codebase/
+          key: jedi-codebase-${{ github.sha }}-
+          restore-keys: jedi-codebase-
+
+      - name: Clean up clone
+        shell: bash
+        run: rm -rf /tmp/ask-jeeves
+      # --- End Setup ---
+
+      - name: Run Jedi -- Create Plan
+        id: jedi-plan
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          allowed_tools: |
+            Skill
+            Read
+            Write
+            Edit
+            Glob
+            Grep
+            Bash(git *)
+            Bash(gh *)
+            Bash(bun *)
+            Bash(composer *)
+            Bash(php *)
+            Bash(cat *)
+            Bash(ls *)
+            Bash(mkdir *)
+            Bash(cp *)
+            Bash(mv *)
+            Bash(find *)
+            Bash(head *)
+            Bash(tail *)
+            Bash(wc *)
+            Bash(diff *)
+            Bash(sort *)
+            Bash(sed *)
+            Bash(grep *)
+            Bash(curl *)
+          prompt: |
+            You are Jedi, an autonomous engineering agent. Create an
+            implementation plan for a ClickUp ITHD ticket.
+
+            ## SAFETY RULES — NON-NEGOTIABLE
+            - NEVER push to master or main branches
+            - NEVER merge any pull requests
+            - NEVER run `git push --force`
+
+            ## Ticket Details
+            - **ID:** ${{ env.TICKET_ID }}
+            - **URL:** ${{ env.TICKET_URL }}
+            - **Title:** ${{ env.TICKET_TITLE }}
+            - **Priority:** ${{ env.TICKET_PRIORITY }}
+
+            ## Description
+            ${{ env.TICKET_DESCRIPTION }}
+
+            ## Instructions
+            1. Run `/jdi:init` to initialise the Jedi framework (MANDATORY first step).
+            2. Analyse the ticket and research the codebase.
+            3. Run `/jdi:create-plan` with the ticket details.
+            4. Create branch `jedi/ithd-${{ env.TICKET_ID }}` from master.
+            5. Commit the plan files to the branch.
+            6. Run `/jdi:generate-pr` to create a draft PR.
+               Title: "plan: ${{ env.TICKET_TITLE }} (ITHD-${{ env.TICKET_ID }})"
+               Body must include:
+               - Link to ClickUp ticket: ${{ env.TICKET_URL }}
+               - Summary of the plan
+               - Files that will be created/modified
+               - Note: "Comment `@jedi implement` to begin implementation."
+            7. Output the PR URL as: JEDI_PR_URL=<url>
+
+          claude_args: |
+            --model claude-sonnet-4-6
+            --max-turns 30
+
+      - name: Extract PR URL
+        id: extract-pr
+        shell: bash
+        run: |
+          PR_URL=$(echo "${{ steps.jedi-plan.outputs.response }}" | grep -oP 'JEDI_PR_URL=\K.*' | head -1)
+          if [ -z "$PR_URL" ]; then
+            PR_URL=$(gh pr list --head "jedi/ithd-${{ env.TICKET_ID }}" --json url --jq '.[0].url')
+          fi
+          echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Comment PR link on ClickUp ticket
+        if: steps.extract-pr.outputs.pr_url != ''
+        shell: bash
+        run: |
+          curl -s -X POST \
+            "https://api.clickup.com/api/v2/task/${{ env.TICKET_ID }}/comment" \
+            -H "Authorization: ${{ secrets.CLICKUP_API_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d "{
+              \"comment_text\": \"Jedi has created an implementation plan.\\n\\nPR: ${{ steps.extract-pr.outputs.pr_url }}\\n\\nAn engineer needs to review the plan and comment \`@jedi implement\` on the PR to proceed.\",
+              \"notify_all\": false
+            }"
+
+      # --- Sync Learnings ---
+      - name: Check for new learnings
+        if: always()
+        id: check-learnings
+        shell: bash
+        run: |
+          LEARNINGS_DIR="${{ github.workspace }}/.claude/jedi/learnings"
+          if [ -d "$LEARNINGS_DIR" ] && [ -d "/tmp/ask-jeeves-learnings-baseline" ]; then
+            DIFF=$(diff -rq /tmp/ask-jeeves-learnings-baseline "$LEARNINGS_DIR" 2>/dev/null || true)
+            if [ -n "$DIFF" ]; then echo "has_new=true" >> "$GITHUB_OUTPUT"; else echo "has_new=false" >> "$GITHUB_OUTPUT"; fi
+          else echo "has_new=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Push learnings to ask-jeeves
+        if: always() && steps.check-learnings.outputs.has_new == 'true'
+        shell: bash
+        run: |
+          MAX_RETRIES=3; RETRY=0
+          while [ $RETRY -lt $MAX_RETRIES ]; do
+            rm -rf /tmp/ask-jeeves-push
+            git clone --depth 5 https://x-access-token:${{ secrets.ASK_JEEVES_PAT_WRITE }}@github.com/positivegroup/ask-jeeves.git /tmp/ask-jeeves-push
+            cp -r "${{ github.workspace }}/.claude/jedi/learnings/"* /tmp/ask-jeeves-push/ben-zotti/jedi/learnings/
+            cd /tmp/ask-jeeves-push
+            git config user.name "jedi-ci[bot]"; git config user.email "jedi-ci[bot]@users.noreply.github.com"
+            git add ben-zotti/jedi/learnings/
+            if git diff --staged --quiet; then echo "No changes."; break; fi
+            git commit -m "chore(learnings): sync from CI run ${{ github.run_id }}"
+            if git push; then echo "Pushed."; break; else RETRY=$((RETRY + 1)); sleep $((RETRY * 2)); fi
+          done
+          rm -rf /tmp/ask-jeeves-push
+
+      - name: Cache codebase analysis
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ github.workspace }}/.jdi/codebase/
+          key: jedi-codebase-${{ github.sha }}-${{ github.run_id }}
+      # --- End Sync ---

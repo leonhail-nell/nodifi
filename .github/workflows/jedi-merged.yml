@@ -1,0 +1,37 @@
+name: Jedi PR Merged
+
+# on:
+#   pull_request:
+#     types: [closed]
+#
+jobs:
+  update-clickup:
+    if: |
+      github.event.pull_request.merged == true &&
+      startsWith(github.event.pull_request.head.ref, 'jedi/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extract ClickUp ticket ID
+        id: ticket
+        shell: bash
+        run: |
+          BRANCH="${{ github.event.pull_request.head.ref }}"
+          TICKET_ID=$(echo "$BRANCH" | sed 's/jedi\/ithd-//')
+          echo "ticket_id=$TICKET_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Update ClickUp ticket
+        shell: bash
+        run: |
+          curl -s -X PUT \
+            "https://api.clickup.com/api/v2/task/${{ steps.ticket.outputs.ticket_id }}" \
+            -H "Authorization: ${{ secrets.CLICKUP_API_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d '{"status": "complete"}'
+
+          curl -s -X POST \
+            "https://api.clickup.com/api/v2/task/${{ steps.ticket.outputs.ticket_id }}/comment" \
+            -H "Authorization: ${{ secrets.CLICKUP_API_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d "{
+              \"comment_text\": \"PR merged into production.\\n\\nPR: ${{ github.event.pull_request.html_url }}\\nMerged by: ${{ github.event.pull_request.merged_by.login }}\"
+            }"
