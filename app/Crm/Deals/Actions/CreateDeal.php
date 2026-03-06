@@ -20,6 +20,7 @@ use App\Models\Application\Person;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\Nodifi\Support\PartTree\Enums\CyclicDependencyStrategy;
@@ -182,6 +183,9 @@ final readonly class CreateDeal
             'purpose' => $purpose,
             'notes' => filled($notes) ? Str::squish(Purifier::clean($notes)) : null,
             'expanded' => true,
+            'loan_type' => filled($purpose)
+                ? ($purpose === Purpose::Unsecured ? LoanType::unsecured()->value : LoanType::assetFinance()->value)
+                : null,
         ];
 
         // Add referral information to the lead for private introducers.

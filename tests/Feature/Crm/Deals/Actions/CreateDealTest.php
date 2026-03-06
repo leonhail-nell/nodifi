@@ -6,10 +6,12 @@ use App\Crm\Deals\Actions\CreateDeal;
 use App\Crm\Notifications\ApplicationAssigned;
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\ProductType;
+use App\Enums\Leads\Purpose;
 use App\Models\Application\Calculator;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\Nodifi\Enum\Values\LoanType;
 use App\User;
 use Tests\TenantedTestCase;
 
@@ -126,4 +128,40 @@ it('creates scorecards for sole trader applicants', function () {
         // One scorecard, and an aggregate for the consolidated group.
         ->toHaveCount(2)
         ->reject->isFinancialScorecard()->toHaveCount(0);
+});
+
+it('sets loan type to unsecured when purpose is unsecured', function () {
+    $applicant = Individual::factory()
+        ->ownedBy($this->user)
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    $application = $this->action->__invoke(
+        assignTo: $this->user,
+        applicationType: ApplicationFormType::Individual,
+        productType: ProductType::ConsumerLoan,
+        applicant: $applicant,
+        leadPurpose: Purpose::Unsecured,
+    );
+
+    expect($application->leads()->first())
+        ->loan_type->toBe(LoanType::unsecured()->value);
+});
+
+it('sets loan type to asset finance when purpose is not unsecured', function () {
+    $applicant = Individual::factory()
+        ->ownedBy($this->user)
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    $application = $this->action->__invoke(
+        assignTo: $this->user,
+        applicationType: ApplicationFormType::Individual,
+        productType: ProductType::ConsumerLoan,
+        applicant: $applicant,
+        leadPurpose: Purpose::MotorVehicle,
+    );
+
+    expect($application->leads()->first())
+        ->loan_type->toBe(LoanType::assetFinance()->value);
 });

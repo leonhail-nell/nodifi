@@ -12,6 +12,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Support\PartTree\PartTree;
 use App\User;
 use Illuminate\Testing\Fluent\AssertableJson;
@@ -188,7 +189,44 @@ describe(CreateDealController::class, function () {
             ->source->toBe(Source::WebformContact)
             ->purchase_1_purchase_price->toEqual(50000)
             ->purpose->toBe(Purpose::MotorVehicle)
-            ->notes->toBe('Customer wants a new car loan');
+            ->notes->toBe('Customer wants a new car loan')
+            ->loan_type->toBe(LoanType::assetFinance()->value);
+    });
+
+    it('sets loan type to unsecured when purpose is unsecured', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+            'lead' => [
+                'source' => Source::WebformContact->value,
+                'purpose' => Purpose::Unsecured->value,
+            ],
+        ])
+            ->assertCreated();
+
+        $lead = Application::first()->leads()->first();
+
+        expect($lead)
+            ->loan_type->toBe(LoanType::unsecured()->value);
+    });
+
+    it('sets loan type to null when no purpose is provided', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+        ])
+            ->assertCreated();
+
+        $lead = Application::first()->leads()->first();
+
+        expect($lead)
+            ->loan_type->toBeNull();
     });
 
     it('creates a deal with private introducer referral', function () {
