@@ -1,6 +1,7 @@
 name: Jedi Ticket Handler
 
-# on:
+on:
+  workflow_dispatch:
 #   repository_dispatch:
 #     types: [jedi-ticket]
 #   workflow_dispatch:
