@@ -26,6 +26,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     LodataString(name: 'lead_type', source: 'lead_type'),
     LodataString(name: 'application_type', source: 'application_type'),
     LodataString(name: 'form', source: 'form'),
+    LodataString(name: 'source', source: 'source'),
     LodataBoolean(name: 'expanded', source: 'expanded'),
     LodataBoolean(name: 'should_expand', source: 'should_expand'),
     LodataString(name: 'finance_for_business_purposes', source: 'finance_for_business_purposes'),
