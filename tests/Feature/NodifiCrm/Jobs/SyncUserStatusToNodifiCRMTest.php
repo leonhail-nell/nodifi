@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\NodifiCrm\Jobs;
 
-use App\NodifiCRM\Jobs\DeactivateUser;
+use App\NodifiCRM\Jobs\SyncUserStatusToNodifiCRM;
 use App\User;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -18,7 +18,7 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class)
     ->group('SalesforceNodifiCrm');
 
-describe(DeactivateUser::class, function () {
+describe(SyncUserStatusToNodifiCRM::class, function () {
     it('forgets the cache of salesforce owner id', function () {
         Saloon::fake([
             LoginApiUser::class => MockResponse::fixture('salesforce/user/auth'),
@@ -33,16 +33,16 @@ describe(DeactivateUser::class, function () {
         Cache::forever('nodificrm.userId.1234', '1234');
 
         Log::shouldReceive('info')
-            ->with('Deactivating user in NodifiCRM: 1234')
+            ->with('Updating user status 0 in NodifiCRM: 1234')
             ->once();
 
         Log::shouldReceive('info')
-            ->with('Successfully deactivated user in NodifiCRM', Mockery::type('array'))
+            ->with('Successfully updated the user status in NodifiCRM', Mockery::type('array'))
             ->once();
 
         Log::shouldReceive('error')->withAnyArgs()->never();
 
-        DeactivateUser::dispatch($user);
+        SyncUserStatusToNodifiCRM::dispatch($user);
         expect(Cache::get('nodificrm.userId.1234'))->toBeNull();
     });
 });

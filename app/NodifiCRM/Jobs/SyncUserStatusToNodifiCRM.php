@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use Saloon\Exceptions\Request\RequestException;
 
-class DeactivateUser extends NodifiCrmJob implements ShouldQueue
+class SyncUserStatusToNodifiCRM extends NodifiCrmJob implements ShouldQueue
 {
     public $queue = 'nodificrm';
 
@@ -20,21 +20,23 @@ class DeactivateUser extends NodifiCrmJob implements ShouldQueue
     public function handle(
         SalesforceApi $salesforce,
     ): void {
-        Log::info('Deactivating user in NodifiCRM: '.$this->user->id);
+        Log::info('Updating user status '.$this->user->active.' in NodifiCRM: '.$this->user->id);
 
         try {
             $salesforce->updateRecord('User/NodifiUserId__c', $this->user->id, [
-                'IsActive' => false,
+                'IsActive' => (bool) ($this->user->active),
             ]);
 
-            Log::info('Successfully deactivated user in NodifiCRM', [
+            Log::info('Successfully updated the user status in NodifiCRM', [
                 'user_id' => $this->user->id,
+                'status' => $this->user->active,
             ]);
 
             Cache::forget("nodificrm.userId.{$this->user->id}");
         } catch (RequestException $e) {
-            Log::warning('Unable to deactivate user in NodifiCRM', [
+            Log::warning('Unable to update user status in NodifiCRM', [
                 'user_id' => $this->user->id,
+                'status' => $this->user->active,
                 'error' => $e->getMessage(),
             ]);
         }

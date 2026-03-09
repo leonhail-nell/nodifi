@@ -5,8 +5,12 @@ declare(strict_types=1);
 namespace Tests\Feature\Observers;
 
 use App\Nodifi\Enum\RoleName;
+use App\NodifiCRM\Jobs\SyncUserStatusToNodifiCRM;
+use App\Notifications\UserStatusNotification;
 use App\Observers\UserObserver;
 use App\User;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Queue;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -48,4 +52,52 @@ describe(UserObserver::class, function () {
     it('assigns the `registered` role when the user is created', function () {
         expect($this->user->hasRole(RoleName::Registered))->toBeTrue();
     });
+
+    it('dispatches job when user status is updated', function () {
+        Queue::fake();
+        Notification::fake();
+
+        $user = User::factory()->inactive()->nodifi()->create();
+
+        $user->update(['active' => true]);
+
+        Queue::assertPushed(SyncUserStatusToNodifiCRM::class);
+    });
+
+    it('sends notification when user status is updated', function (
+        bool $isActive,
+        string $expected,
+    ) {
+        Queue::fake();
+        Notification::fake();
+        config(['services.slack.notifications.deactivation_channel' => 'https://slack/services/test']);
+
+        $user = User::factory()->nodifi()->create([
+            'active' => $isActive ? false : true,
+        ]);
+
+        $user->update([
+            'active' => $isActive,
+            'email' => 'anne.smith@test.com',
+        ]);
+
+        Notification::assertSentOnDemand(
+            UserStatusNotification::class,
+            function ($notification, $channels, $notifiable) use ($user, $expected) {
+                $slackMessage = $notification->toSlack($notifiable)->toArray();
+
+                return $slackMessage['blocks'][0]['text']['text'] === sprintf('🚨 %s (%s) %s', $user->name, 'anne.smith@test.com', $expected);
+            });
+
+        Queue::assertPushed(SyncUserStatusToNodifiCRM::class);
+    })->with([
+        'Deactivate User' => [
+            false,
+            'Deactivated',
+        ],
+        'Restore User' => [
+            true,
+            'Activated',
+        ],
+    ]);
 });

@@ -9,7 +9,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 use Illuminate\Notifications\Slack\SlackMessage;
 
-class UserDeactivated extends Notification
+class UserStatusNotification extends Notification
 {
     use Queueable;
 
@@ -27,8 +27,10 @@ class UserDeactivated extends Notification
 
     public function toSlack(object $notifiable): SlackMessage
     {
+        $status = $this->user->active ? 'Activated' : 'Deactivated';
+
         return (new SlackMessage())
-            ->headerBlock(sprintf('🚨 %s (%s) Deactivated', $this->user->name, $this->user->email))
+            ->headerBlock(sprintf('🚨 %s (%s) %s', $this->user->name, $this->user->email, $status))
             ->sectionBlock(function ($block) {
                 $block->field("*Group:*\n{$this->user->defaultGroup?->name}")->markdown();
                 $block->field("*CRM:*\n{$this->user->defaultGroup?->crm?->toLabel()}")->markdown();

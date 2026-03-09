@@ -5,7 +5,6 @@ namespace App\Providers;
 use App\Console\Commands\SyncApplicationsToNodifiCRM;
 use App\ExternalApi\Crm\Fetchers\NodifiCRMFetcher;
 use App\NodifiCRM\Data\TROGenerator;
-use App\NodifiCRM\Jobs\DeactivateUser;
 use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\PushAttributionToNodifiCRM;
 use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
@@ -17,6 +16,7 @@ use App\NodifiCRM\Jobs\SyncNoteToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncPrivateIntroducer;
 use App\NodifiCRM\Jobs\SyncReferredByApplication;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncUserStatusToNodifiCRM;
 use App\PositiveSalaryPackaging\Jobs\PushLeadToPSP;
 use App\PositiveSalaryPackaging\Jobs\SyncIntroducer as PspSyncIntroducer;
 use App\Salesforce\InstanceManager;
@@ -56,7 +56,7 @@ class SalesforceServiceProvider extends ServiceProvider
                 SyncNoteToNodifiCrm::class,
                 SyncPrivateIntroducer::class,
                 SyncReferredByApplication::class,
-                DeactivateUser::class,
+                SyncUserStatusToNodifiCRM::class,
                 NodifiCRMFetcher::class,
             ],
 
