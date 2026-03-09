@@ -12,22 +12,21 @@ import {
   PageTitle,
   PipelineSection,
   useGetCrmDashboardActiveDeals,
+  useGetCrmDashboardConversionRates,
 } from '@nodifi/ui';
 import { MultipleAccessibleUsersField } from '@nodifi/ui/src/components/Forms/MultipleAccessibleUsersField.component';
-import { useState } from 'react';
-import {
-  conversionRates,
-  dealOverview,
-  financialYear,
-  pipelineProjected,
-  pipelineSettlements,
-} from './businessDashboard.mockData';
+import { useMemo, useState } from 'react';
+import { dealOverview, financialYear, pipelineProjected, pipelineSettlements } from './businessDashboard.mockData';
 
 const BusinessDashboard = () => {
   const [selectedBrokers, setSelectedBrokers] = useState<App.Data.UserListData[]>([]);
 
-  const { data: activeDeals, isFetching } = useGetCrmDashboardActiveDeals({
-    userIds: selectedBrokers.map((o) => o.id),
+  const userIds = useMemo(() => selectedBrokers.map((o) => o.id), [selectedBrokers]);
+
+  const { data: activeDeals, isFetching } = useGetCrmDashboardActiveDeals({ userIds });
+
+  const { data: conversionRates, isFetching: isFetchingConversionRates } = useGetCrmDashboardConversionRates({
+    userIds,
   });
 
   return (
@@ -48,7 +47,8 @@ const BusinessDashboard = () => {
             <ActiveDealsCard isLoading={isFetching} data={activeDeals} />
           </LayoutGrid>
 
-          <ConversionRatesSection data={conversionRates} />
+          <ConversionRatesSection isLoading={isFetchingConversionRates} data={conversionRates} />
+
           <DealOverviewSection data={dealOverview} />
           <PipelineSection settlements={pipelineSettlements} projected={pipelineProjected} />
           <FinancialYearSection data={financialYear} />

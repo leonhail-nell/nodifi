@@ -67,7 +67,7 @@ export const ActiveDealsCard = ({ isLoading, data }: ActiveDealsCardProps) => {
   );
 
   return (
-    <Box p={2} bgcolor={'grey.50'} height={120} position={'relative'}>
+    <Box p={2} bgcolor={'grey.50'} height={130} position={'relative'}>
       {!data && <ContentLoader isLoading />}
 
       {data && (
@@ -90,7 +90,7 @@ export const ActiveDealsCard = ({ isLoading, data }: ActiveDealsCardProps) => {
           )}
 
           <Stack direction="row" spacing={2} flexWrap="wrap">
-            <Typography variant="h4" fontWeight="bold">
+            <Typography variant="h1" fontWeight="bold">
               {data?.series[0]?.total}
             </Typography>
           </Stack>

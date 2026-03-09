@@ -111,6 +111,7 @@ export { useGetAvailableOwnersForCrmEntities } from './useGetAvailableOwnersForC
 
 // CRM Dashboard
 export { useGetCrmDashboardActiveDeals } from './CrmDashboard/useGetCrmDashboardActiveDeals';
+export { useGetCrmDashboardConversionRates } from './CrmDashboard/useGetCrmDashboardConversionRates';
 
 // Asset Finance Exchange
 export { useCreateCoPilotApplication } from './AssetFinanceExchange/useCreateCoPilotApplication';

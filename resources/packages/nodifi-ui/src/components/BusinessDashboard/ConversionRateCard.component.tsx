@@ -1,27 +1,26 @@
+import { CircularProgress } from '@mui/material';
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
 import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-
+import { ContentLoader } from '@nodifi/ui/src/components';
 import type { ConversionRateData } from './businessDashboard.types';
 
 interface ConversionRateCardProps {
+  isLoading: boolean;
   data: ConversionRateData;
 }
 
-export const ConversionRateCard = ({ data }: ConversionRateCardProps) => {
+export const ConversionRateCard = ({ isLoading, data }: ConversionRateCardProps) => {
   return (
-    <Card sx={{ height: '100%' }}>
-      <CardContent>
-        <Stack spacing={1.5}>
-          <Typography variant="subtitle2" color="text.secondary">
-            {data.label}
-          </Typography>
+    <Box p={2} bgcolor={'grey.50'} height={134} position={'relative'}>
+      {!data && <ContentLoader isLoading />}
 
-          <Typography variant="h3" fontWeight="bold">
-            {data.percentage}%
+      {data && (
+        <Stack spacing={1.5}>
+          <Typography variant="body2" color="textSecondary">
+            {data.label}
+            {isLoading && <CircularProgress sx={{ marginLeft: 1 }} size="12px" />}
           </Typography>
 
           <Box>
@@ -56,8 +55,12 @@ export const ConversionRateCard = ({ data }: ConversionRateCardProps) => {
               ))}
             </Box>
           </Box>
+
+          <Typography variant="h2" fontWeight="bold">
+            {data.percentage.toFixed(0)}%
+          </Typography>
         </Stack>
-      </CardContent>
-    </Card>
+      )}
+    </Box>
   );
 };
