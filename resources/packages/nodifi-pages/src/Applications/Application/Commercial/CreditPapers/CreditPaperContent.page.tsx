@@ -10,6 +10,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageTitle,
   UnsavedChangesDialog,
   creditPaperContentSchema,
   useCreditPaper,
@@ -81,14 +82,17 @@ const CreditPaperContent = (): ReactElement => {
   return (
     <>
       <UnsavedChangesDialog shouldBlock={false} onNavigate={handleSave} />
-
       <PageContainer size={'xl'} disableGutters={false}>
         <PageHeader>
-          <Typography variant={'h2'}>Content</Typography>
-          <Typography variant={'body1'}>
-            Customise the content to be included in the credit paper, you can add your own blocks of content or use the
-            guided wizard to quickly populate the document.
-          </Typography>
+          <PageTitle
+            title={'Content'}
+            subtitle={
+              <Typography variant={'body1'} sx={{ paddingTop: 2 }}>
+                Customise the content to be included in the credit paper, you can add your own blocks of content or use
+                the guided wizard to quickly populate the document.
+              </Typography>
+            }
+          />
         </PageHeader>
 
         <PageContent>
