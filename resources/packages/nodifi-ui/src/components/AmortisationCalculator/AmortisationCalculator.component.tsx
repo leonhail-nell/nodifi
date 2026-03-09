@@ -28,9 +28,15 @@ import { t } from '@nodifi/i18n';
 import { EnumsFinancialMethod, EnumsLenderSlug, NodifiEnumValuesPaymentTerm } from '@nodifi/types';
 import { isNumber, itemExists } from '@nodifi/utils';
 import currency from 'currency.js';
+import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { UseFormReturn, useFieldArray, useForm, useWatch } from 'react-hook-form';
-import { AmortisationCalculatorPaymentFrequencyDefault, ProductType, TypeOfProductType } from '../../constants';
+import {
+  AmortisationCalculatorPaymentFrequencyDefault,
+  DateFormat,
+  ProductType,
+  TypeOfProductType,
+} from '../../constants';
 import { useLenders } from '../../hooks';
 import { StructuredPaymentPeriodsRequest } from '../../hooks/AmortisationCalculator/useStructuredPaymentPeriods';
 import {
@@ -601,7 +607,7 @@ export const AmortisationCalculator = ({
                       {fields.map((field, index) => (
                         <StyledTableRow noHover noCursor key={field.id}>
                           <TableCell>{field.period}</TableCell>
-                          <TableCell>{field.date}</TableCell>
+                          <TableCell>{format(field.date, DateFormat.DAY_MONTH_YEAR)}</TableCell>
                           <TableCell>
                             <CurrencyField
                               fullWidth
