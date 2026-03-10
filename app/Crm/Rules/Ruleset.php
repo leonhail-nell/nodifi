@@ -14,9 +14,6 @@ final readonly class Ruleset
         $prefix = filled($prefix) ? "{$prefix}." : '';
 
         return [
-            "{$prefix}*" => [
-                'required',
-            ],
             "{$prefix}streetNumber" => [
                 'nullable',
                 'string',
