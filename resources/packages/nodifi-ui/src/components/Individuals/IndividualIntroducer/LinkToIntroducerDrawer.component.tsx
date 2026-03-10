@@ -66,7 +66,7 @@ export const LinkToIntroducerDrawer = () => {
         {
           onSuccess: (data) => {
             handleClose();
-            navigate(individualPaths.individuals.individual.introducer.introducer.href(individual, data.id));
+            navigate(individualPaths.individuals.individual.introducer.introducer.edit.href(individual, data.id));
           },
         }
       );
