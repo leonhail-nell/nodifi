@@ -14,7 +14,7 @@ export const LoansTable = ({
   showStartDate = true,
   showMaturityDate = true,
 }: {
-  loans: App.Crm.Individuals.Data.Responses.LoanRowData[];
+  loans?: App.Crm.Individuals.Data.Responses.LoanRowData[];
   showStartDate?: boolean;
   showMaturityDate?: boolean;
 }) => {

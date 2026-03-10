@@ -193,11 +193,9 @@ const Home = () => {
               onSetPrimaryContact={handleSetPrimaryContact}
             />
           )}
-          {!!organisationData.applications.length && <ApplicationsTable applications={organisationData.applications} />}
-          {!!organisationData.loans.length && <LoansTable loans={organisationData.loans} />}
-          {!!organisationData.relatedApplications.length && (
-            <RelatedApplicationsTable applications={organisationData.relatedApplications} />
-          )}
+          <ApplicationsTable applications={organisationData?.applications} />
+          <LoansTable loans={organisationData?.loans} />
+          <RelatedApplicationsTable applications={organisationData?.relatedApplications} />
           <DeleteDialog
             onDelete={handleRemoveContact}
             onClose={closeDeleteDialog}

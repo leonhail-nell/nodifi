@@ -129,10 +129,8 @@ export const OrganisationIntroducerContent = ({
           }
         />
       )}
-      {!!introducerData.applications.length && <ApplicationsTable applications={introducerData.applications} />}
-      {!!introducerData.loans.length && (
-        <LoansTable loans={introducerData.loans} showStartDate={false} showMaturityDate={false} />
-      )}
+      <ApplicationsTable applications={introducerData.applications} />
+      <LoansTable loans={introducerData.loans} showStartDate={false} showMaturityDate={false} />
     </Stack>
   );
 };

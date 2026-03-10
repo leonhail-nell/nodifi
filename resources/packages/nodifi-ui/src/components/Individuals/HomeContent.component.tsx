@@ -114,11 +114,9 @@ export const HomeContent = () => {
         />
       )}
 
-      {!!individualData?.applications.length && <ApplicationsTable applications={individualData.applications} />}
-      {!!individualData?.loans.length && <LoansTable loans={individualData.loans} />}
-      {!!individualData?.relatedApplications.length && (
-        <RelatedApplicationsTable applications={individualData.relatedApplications} />
-      )}
+      <ApplicationsTable applications={individualData?.applications} />
+      <LoansTable loans={individualData?.loans} />
+      <RelatedApplicationsTable applications={individualData?.relatedApplications} />
     </>
   );
 };

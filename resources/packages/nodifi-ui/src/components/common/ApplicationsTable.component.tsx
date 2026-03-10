@@ -12,7 +12,7 @@ import { NodifiTable } from './NodifiTable/NodifiTable.component';
 export const ApplicationsTable = ({
   applications = [],
 }: {
-  applications: App.Crm.Data.Responses.ApplicationRowData[];
+  applications?: App.Crm.Data.Responses.ApplicationRowData[];
 }) => {
   const navigate = useNavigate();
   const columnHelper = createColumnHelper<App.Crm.Data.Responses.ApplicationRowData>();

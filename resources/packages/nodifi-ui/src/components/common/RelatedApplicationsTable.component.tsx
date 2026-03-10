@@ -13,7 +13,7 @@ type RelatedApplicationRowDataType = App.Crm.Data.Responses.RelatedApplicationRo
 export const RelatedApplicationsTable = ({
   applications = [],
 }: {
-  applications: App.Crm.Data.Responses.RelatedApplicationRowData[];
+  applications?: App.Crm.Data.Responses.RelatedApplicationRowData[];
 }) => {
   const navigate = useNavigate();
   const columnHelper = createColumnHelper<RelatedApplicationRowDataType>();
@@ -73,8 +73,6 @@ export const RelatedApplicationsTable = ({
     ],
     [columnHelper]
   );
-
-  if (applications.length === 0) return null;
 
   return (
     <Stack spacing={2}>
