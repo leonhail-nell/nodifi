@@ -116,6 +116,10 @@ export const DealsContent = ({
   const columns = useMemo<ColumnDef<App.Data.Applications.ApplicationRowData, any>[]>(
     () => [
       createSelectionColumn(),
+      columnHelper.accessor('enquiryReference', {
+        header: 'Enquiry #',
+        size: 80,
+      }),
       columnHelper.accessor('name', {
         header: 'Deal Name',
         minSize: 200,
@@ -132,10 +136,6 @@ export const DealsContent = ({
             {row.original.name}
           </Stack>
         ),
-      }),
-      columnHelper.accessor('enquiryReference', {
-        header: 'Enquiry Ref',
-        size: 140,
       }),
       columnHelper.accessor('owner.name', {
         header: 'Assigned To',
