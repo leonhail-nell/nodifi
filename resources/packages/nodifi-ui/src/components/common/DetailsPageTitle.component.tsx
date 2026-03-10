@@ -64,7 +64,7 @@ export const DetailsPageTitle = () => {
         subtitle: [
           formatPhoneWithPattern(individualData?.phone),
           individualData?.email,
-          individualData?.postalAddress?.state,
+          individualData?.residentialAddress?.state,
         ]
           .filter(Boolean)
           .join(' • '),
