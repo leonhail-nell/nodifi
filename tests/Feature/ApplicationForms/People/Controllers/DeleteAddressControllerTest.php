@@ -93,4 +93,19 @@ describe('the update address for application form endpoint', function () {
 
         assertDatabaseCount(Expense::class, 0);
     });
+
+    it('deletes an occupancy without an address', function () {
+        $this->person->occupancies()->save(
+            $occupancy = Occupancy::factory()->create()
+        );
+
+        deleteJson(route('api.v2.applications.forms.people.addresses.destroy', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+            'occupancy' => $occupancy->id,
+        ]), [], $this->authenticateAsActor())
+            ->assertNoContent();
+
+        assertDatabaseCount(Occupancy::class, 1);
+    });
 });

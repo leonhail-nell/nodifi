@@ -415,10 +415,7 @@ export const PeopleContent = () => {
               handleUpdate();
               openCopyApplicantDrawer();
             }}
-            onDelete={(id) => {
-              handleUpdate();
-              handleDeleteAddress(id);
-            }}
+            onDelete={(id) => handleDeleteAddress(id)}
           />
           <PeopleActions
             onClickChangeToApplicant={handleChangeToApplicant}

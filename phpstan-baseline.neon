@@ -1081,12 +1081,6 @@ parameters:
 			path: app/ApplicationForms/People/Controllers/CreateAddressController.php
 
 		-
-			message: '#^Parameter \#2 \$address of static method Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Application\\Expense\>\:\:forPersonAndAddress\(\) expects App\\Models\\Application\\Address, App\\Models\\Application\\Address\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/ApplicationForms/People/Controllers/DeleteAddressController.php
-
-		-
 			message: '#^Cannot access property \$childParts on App\\Models\\Application\\Loan\|null\.$#'
 			identifier: property.nonObject
 			count: 1

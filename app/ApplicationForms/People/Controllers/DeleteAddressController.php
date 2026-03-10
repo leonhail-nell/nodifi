@@ -24,6 +24,10 @@ class DeleteAddressController extends Controller
 
     public function removeAccommodationExpenses(Person $person, Occupancy $occupancy): void
     {
+        if (is_null($occupancy->address)) {
+            return;
+        }
+
         Expense::forPersonAndAddress(
             $person,
             $occupancy->address
