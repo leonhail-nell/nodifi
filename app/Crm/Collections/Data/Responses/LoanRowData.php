@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Crm\Collections\Data\Responses;
 
 use App\Data\Data;
-use App\Enablement\Support\LoanDetails;
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Loan;
 use Carbon\CarbonInterface;
@@ -28,10 +27,7 @@ final class LoanRowData extends Data
     {
         return new self(
             id: $loan->applicationOrFail()->guid,
-            description: vsprintf('%s %s', [
-                LoanDetails::fromLoan($loan)->amountRequired()->toDollars(allowWholeNumber: true),
-                $loan->description,
-            ]),
+            description: $loan->applicationOrFail()->display_description,
             assignedTo: $loan->applicationOrFail()->owner?->name,
             productType: ProductType::tryFromLoanOrDefault($loan),
             lender: $loan->lender_name,

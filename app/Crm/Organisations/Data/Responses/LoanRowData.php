@@ -31,7 +31,7 @@ final class LoanRowData extends Data
         return new self(
             id: $loan->id,
             applicationGuid: $application->guid,
-            description: $loan->description,
+            description: $loan->applicationOrFail()->display_description,
             assignedTo: $application->owner?->name,
             productType: ProductType::tryFromLoanOrDefault($loan),
             lender: $loan->lender_name,

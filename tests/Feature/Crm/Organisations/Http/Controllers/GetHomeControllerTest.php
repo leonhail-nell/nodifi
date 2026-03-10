@@ -324,7 +324,7 @@ it('can get organisation data', function () {
             ->has('loans.0', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->has('applicationGuid')
-                ->where('description', '2022 John Deere Tractor Green')
+                ->where('description', '$33,070.45 2022 John Deere Tractor Green')
                 ->where('assignedTo', 'testing.user')
                 ->where('productType', ProductType::ChattelMortgageSSA->value)
                 ->where('lender', 'Money3')

@@ -9,6 +9,7 @@ use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Enablement\Support\LoanDetails;
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\ClosedReason;
+use App\Enums\Applications\ProductType;
 use App\Enums\LoanTerm;
 use App\Enums\ReferralType;
 use App\Enums\TermSlug;
@@ -1848,10 +1849,24 @@ class Application extends Model
 
     protected function displayDescription(): Attribute
     {
-        return Attribute::get(fn () => $this->description ?? vsprintf('%s %s', [
-            LoanDetails::fromApplication($this)->amountRequired()->toDollars(allowWholeNumber: true),
-            $this->loan?->description,
-        ]));
+        return Attribute::get(function () {
+            if ($this->description) {
+                return $this->description;
+            }
+
+            $loanDetails = LoanDetails::fromApplication($this);
+
+            $amount = $loanDetails->amountRequired()->isPositive()
+                ? $loanDetails->amountRequired()->toDollars(allowWholeNumber: true)
+                : null;
+
+            $description = match ($loanDetails->productType) {
+                ProductType::BusinessFunding => 'Working Capital',
+                default => $this->loan?->description,
+            };
+
+            return trim(implode(' ', array_filter([$amount, $description])));
+        });
     }
 
     protected function filePath(): Attribute
