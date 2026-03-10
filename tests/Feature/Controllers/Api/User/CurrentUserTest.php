@@ -75,6 +75,7 @@ it('returns broker group banking details', function () {
                     'target' => 'Submit as Tick n Flick',
                 ],
                 'crm' => Crm::MyCRM->value,
+                'isStandalone' => false,
                 'isHubOwner' => false,
                 'canSubmitCoPilot' => false,
                 'canUseEquifax' => false,

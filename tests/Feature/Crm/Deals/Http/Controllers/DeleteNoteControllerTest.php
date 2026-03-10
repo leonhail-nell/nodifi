@@ -65,7 +65,7 @@ it('cannot delete a note from different application', function () {
     expect(Note::find($note->id))->not->toBeNull();
 });
 
-it('can delete note for application owned by different group when user has crm access', function () {
+it('cannot delete note for application owned by different group', function () {
     $otherBrokerGroup = Group::factory()
         ->newcrm()
         ->create();
@@ -83,7 +83,7 @@ it('can delete note for application owned by different group when user has crm a
             'application' => $otherApplication->guid,
             'brokerNote' => $note->id,
         ]))
-        ->assertNoContent();
+        ->assertForbidden();
 
-    expect(Note::find($note->id))->toBeNull();
+    expect(Note::find($note->id))->not->toBeNull();
 });

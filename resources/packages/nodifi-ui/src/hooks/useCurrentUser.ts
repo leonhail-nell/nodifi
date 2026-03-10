@@ -37,7 +37,11 @@ export const useCurrentUser = (enabled = true) => {
     return !!isNodifiCRM || !!isMyCRM;
   }, [isNodifiCRM, isMyCRM]);
 
+  const isStandalone = useMemo(() => {
+    return currentUser.data?.user?.defaultGroup?.isStandalone;
+  }, [currentUser.data?.user?.defaultGroup?.isStandalone]);
+
   const impersonation = currentUser.data?.impersonation ?? null;
 
-  return { ...currentUser, isMyCRM, isNodifiCRM, isCRM, isNewCrm, impersonation };
+  return { ...currentUser, isMyCRM, isNodifiCRM, isCRM, isNewCrm, impersonation, isStandalone };
 };

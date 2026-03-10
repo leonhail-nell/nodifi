@@ -901,7 +901,12 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::delete('{relatedContact}', Deals\RemoveRelatedContactController::class)->name('destroy')
                     ->can('delete', 'relatedContact');
             });
+        });
+    });
 
+    // Notes is now available to standalone and newcrm users
+    Route::middleware(AuthorizeApplicationForms::class)->prefix('deals')->name('deals.')->group(function () {
+        Route::prefix('{application:guid}')->group(function () {
             Route::get('notes', Deals\GetNotesController::class)->name('notes.index');
             Route::post('notes', Deals\CreateNoteController::class)->name('notes.store');
             Route::get('notes/{brokerNote:id}', Deals\GetNoteController::class)->name('notes.show');

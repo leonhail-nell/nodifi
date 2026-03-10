@@ -79,7 +79,7 @@ export const ApplicationBar = () => {
     applicationBarControl: { isApplicationBarOpen, handleOpenApplicationBar },
   } = useLayoutProvider();
   const { context } = useRouteHandle();
-  const { isNewCrm } = useCurrentUser();
+  const { isNewCrm, isStandalone } = useCurrentUser();
   const { data: applicationData } = useApplication(application);
   const [currentTab, setCurrentTab] = useState<string>('');
   const currentTabRef = useRef(currentTab);
@@ -96,13 +96,10 @@ export const ApplicationBar = () => {
         ...(applicationData?.applicationFormType === 'individual' ? [applicationBarTabs.contacts] : []),
         applicationBarTabs.actions,
         ...(isNewCrm
-          ? [
-              ...(applicationData?.introducerDetails ? [applicationBarTabs.introducer] : []),
-              applicationBarTabs.todo,
-              applicationBarTabs.scratch,
-              applicationBarTabs.sms,
-            ]
+          ? [...(applicationData?.introducerDetails ? [applicationBarTabs.introducer] : []), applicationBarTabs.todo]
           : []),
+
+        ...(isNewCrm || isStandalone ? [applicationBarTabs.scratch, applicationBarTabs.sms] : []),
       ],
       [paths.individuals.path]: [
         applicationBarTabs.actions,
@@ -113,7 +110,7 @@ export const ApplicationBar = () => {
       [paths.organisations.path]: [applicationBarTabs.actions, applicationBarTabs.scratch],
       [paths.groups.path]: [applicationBarTabs.scratch],
     }),
-    [applicationData?.applicationFormType, applicationData?.introducerDetails, isNewCrm]
+    [applicationData?.applicationFormType, applicationData?.introducerDetails, isNewCrm, isStandalone]
   );
 
   const entityType = useMemo(() => {

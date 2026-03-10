@@ -2,7 +2,7 @@ import DataObjectOutlined from '@mui/icons-material/DataObjectOutlined';
 import ExploreOutlined from '@mui/icons-material/ExploreOutlined';
 import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
-import { EnumsApplicationsProductType, EnumsCrm, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
+import { EnumsApplicationsProductType, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router';
 import {
@@ -22,16 +22,14 @@ import { useCurrentUser } from './useCurrentUser';
 export const useApplicationTabs = (): DetailsTab[] => {
   const { application } = useParams();
   const { data: applicationData, isPending } = useApplication(application);
-  const { data: currentUser } = useCurrentUser();
   const { isCommercial, isBusiness, isIndividualForBusiness, isIndividualNotForBusiness } = useApplicationType();
   const { isSuccess: isSuccessPrimaryScenario } = usePrimaryScenario(application, {
     enabled: isCommercial,
   });
-
-  const isNewCRM = currentUser?.user?.defaultGroup?.crm === EnumsCrm.NewCRM;
+  const { isStandalone, isNewCrm } = useCurrentUser();
 
   const summaryTab = useMemo(() => {
-    if (!isNewCRM) {
+    if (!isNewCrm) {
       return [];
     }
 
@@ -52,22 +50,22 @@ export const useApplicationTabs = (): DetailsTab[] => {
         icon: SummarizeOutlined,
       },
     ];
-  }, [isNewCRM, applicationData?.status]);
+  }, [isNewCrm, applicationData?.status]);
 
   const filterCrmTabs = useCallback(
     (tabs: DetailsTab[]) => {
-      if (!isNewCRM) {
+      if (!isNewCrm && !isStandalone) {
         return tabs.filter((tab) => tab.route !== paths.applications.application.notes.path);
       }
 
       return tabs;
     },
-    [isNewCRM]
+    [isNewCrm, isStandalone]
   );
 
   const dataTab = useMemo(
     () =>
-      isNewCRM
+      isNewCrm
         ? [
             {
               label: 'Data',
@@ -76,7 +74,7 @@ export const useApplicationTabs = (): DetailsTab[] => {
             },
           ]
         : [],
-    [isNewCRM]
+    [isNewCrm]
   );
 
   const includesAmortisation = useMemo(
