@@ -14,7 +14,7 @@ class GetCopyableAddressesController
         Application $application,
         Person $person,
     ) {
-        return OccupancyData::collection(
+        return OccupancyData::collect(
             $application
                 ->load('addresses.occupancies')
                 ->addresses

@@ -11,6 +11,6 @@ class ApplicationLendersController
 {
     public function __invoke(
     ) {
-        return LenderData::collection(Lender::all());
+        return LenderData::collect(Lender::all());
     }
 }

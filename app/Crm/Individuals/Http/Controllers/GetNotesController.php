@@ -7,6 +7,7 @@ namespace App\Crm\Individuals\Http\Controllers;
 use App\Crm\Data\Responses\NoteData;
 use App\Crm\Http\Requests\GetNotesRequest;
 use App\Models\Crm\Individual;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class GetNotesController
 {
@@ -14,14 +15,15 @@ class GetNotesController
         Individual $individual,
         GetNotesRequest $request,
     ) {
-        return NoteData::collection(
+        return NoteData::collect(
             $individual->notes()
                 ->withoutScratchpad()
                 ->orderByDesc('updated_at')
                 ->paginate(
                     perPage: $request->rowsPerPage(),
                     page: $request->page(),
-                )
+                ),
+            PaginatedDataCollection::class
         );
     }
 }

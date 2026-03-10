@@ -51,7 +51,7 @@ class CreatePendingReferralHubAgreement
         if ($referralFee->feeType === ReferralHubFeeType::FlatFee) {
             return [
                 'fee_type' => ReferralHubFeeType::FlatFee,
-                'flat_fees' => $referralFee->fees->toArray(),
+                'flat_fees' => $referralFee->fees,
                 'percentage_fees' => null,
             ];
         }
@@ -59,7 +59,7 @@ class CreatePendingReferralHubAgreement
         return [
             'fee_type' => ReferralHubFeeType::Percentage,
             'flat_fees' => null,
-            'percentage_fees' => $referralFee->fees->toArray(),
+            'percentage_fees' => $referralFee->fees,
         ];
     }
 }

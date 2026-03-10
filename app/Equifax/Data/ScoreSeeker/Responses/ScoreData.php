@@ -36,13 +36,13 @@ class ScoreData extends Data
             $scores = [$scores];
         }
 
-        return static::collection(collect($scores)->filter()->map(function (array $score) {
+        return static::collect(collect($scores)->filter()->map(function (array $score) {
             return new static(
                 scoreCardId: ScoreCardId::from(Arr::get($score, 'vs:scorecard._attributes.id'))->toInterfaceScoreCard(),
                 riskOdd: Arr::get($score, 'vs:risk-odds'),
                 score: Arr::get($score, 'vs:score-masterscale'),
             );
-        })->values());
+        })->values(), DataCollection::class);
     }
 
     /**

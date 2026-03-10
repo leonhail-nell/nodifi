@@ -12,6 +12,7 @@ use App\ReferralHubs\Actions\TerminateOwnedReferralHubAgreement;
 use App\ReferralHubs\Data\ReferralFees\ReferralFeeData;
 use App\ReferralHubs\Data\ReferralHubAgreementMetaData;
 use App\ReferralHubs\Http\Requests\UpdateReferralHubAgreementRequest;
+use Spatie\LaravelData\DataCollection;
 
 class UpdateOwnedReferralHubAgreementController extends Controller
 {
@@ -34,7 +35,7 @@ class UpdateOwnedReferralHubAgreementController extends Controller
             user: $hubOwner,
             group: $existingGroup,
             referralHub: $referralHub,
-            referralFees: ReferralFeeData::collection(ReferralFeeData::fromUpdateReferralHubAgreementRequest($request))
+            referralFees: ReferralFeeData::collect(ReferralFeeData::fromUpdateReferralHubAgreementRequest($request), DataCollection::class)
         );
 
         $sendUpdatedReferralHubAgreement($referralHubAgreement->group, $referralHub);

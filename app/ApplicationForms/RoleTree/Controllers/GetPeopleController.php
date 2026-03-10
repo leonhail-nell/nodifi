@@ -19,7 +19,7 @@ final readonly class GetPeopleController
     ) {
         $parent = Part::find($request->input('parentPartId'))?->child;
 
-        return PersonEntityData::collection(
+        return PersonEntityData::collect(
             $application
                 ->people
                 ->reject->detectCyclicDependency($parent)

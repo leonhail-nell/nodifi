@@ -59,10 +59,10 @@ class CreditPaperReportData extends Data
             ),
             structure: StructureData::from(),
             proposedScenario: ProposedScenarioData::from(),
-            businessDetails: BusinessData::collection([]),
-            personDetails: PersonData::collection([]),
-            businessFeasibilities: FeasibilityData::collection([]),
-            personFeasibilities: FeasibilityData::collection([])
+            businessDetails: BusinessData::collect([], DataCollection::class),
+            personDetails: PersonData::collect([], DataCollection::class),
+            businessFeasibilities: FeasibilityData::collect([], DataCollection::class),
+            personFeasibilities: FeasibilityData::collect([], DataCollection::class)
         );
     }
 
@@ -170,23 +170,25 @@ class CreditPaperReportData extends Data
             ),
             structure: new StructureData(),
             businessStructureTree: new BusinessStructureTreeData(
-                structures: BusinessStructureTreeNodeData::collection(
+                structures: BusinessStructureTreeNodeData::collect(
                     $request->collect('reportData.businessStructureTree.structures')
                         ->map(fn ($arr) => new BusinessStructureTreeNodeData(
                             id: data_get($arr, 'id'),
                             enabled: data_get($arr, 'enabled'),
                         ))
-                        ->all()
+                        ->all(),
+                    DataCollection::class
                 )
             ),
             peopleStructureTree: new BusinessStructureTreeData(
-                structures: BusinessStructureTreeNodeData::collection(
+                structures: BusinessStructureTreeNodeData::collect(
                     $request->collect('reportData.businessStructureTree.personStructures')
                         ->map(fn ($arr) => new BusinessStructureTreeNodeData(
                             id: data_get($arr, 'id'),
                             enabled: data_get($arr, 'enabled'),
                         ))
-                        ->all()
+                        ->all(),
+                    DataCollection::class
                 )
             ),
             proposedScenario: new ProposedScenarioData(
@@ -198,18 +200,19 @@ class CreditPaperReportData extends Data
                 sourceAndFunds: $request->input('reportData.proposedScenario.sourceAndFunds'),
                 facilitiesDetailsBreakdown: $request->input('reportData.proposedScenario.facilitiesDetailsBreakdown'),
             ),
-            businessDetails: BusinessData::collection(
+            businessDetails: BusinessData::collect(
                 $request->collect('reportData.businessDetails.businesses')->map(fn ($arr) => new BusinessData(
                     id: data_get($arr, 'id'),
                     details: data_get($arr, 'details'),
                     financialScorecard: data_get($arr, 'financialScorecard'),
                     financialAnalysis: data_get($arr, 'financialAnalysis'),
-                ))
+                )),
+                DataCollection::class
             ),
             spvDetails: $request->collect('reportData.businessDetails.people')
                 ->map(BusinessData::fromArray(...))
                 ->all(),
-            personDetails: PersonData::collection(
+            personDetails: PersonData::collect(
                 $request->collect('reportData.peopleDetails.people')->map(fn ($arr) => new PersonData(
                     id: data_get($arr, 'id'),
                     personalDetails: data_get($arr, 'personalDetails'),
@@ -219,27 +222,30 @@ class CreditPaperReportData extends Data
                     assetsAndLiabilities: data_get($arr, 'assetsAndLiabilities'),
                     incomes: data_get($arr, 'incomes'),
                     generalExpenses: data_get($arr, 'generalExpenses'),
-                ))
+                )),
+                DataCollection::class
             ),
-            businessFeasibilities: FeasibilityData::collection(
+            businessFeasibilities: FeasibilityData::collect(
                 $request->collect('reportData.feasibility.businesses')->map(fn ($arr) => new FeasibilityData(
                     id: data_get($arr, 'id'),
-                    calculators: CalculatorData::collection(collect(data_get($arr, 'tools'))->map(fn ($arr) => new CalculatorData(
+                    calculators: CalculatorData::collect(collect(data_get($arr, 'tools'))->map(fn ($arr) => new CalculatorData(
                         id: data_get($arr, 'id'),
                         enabled: data_get($arr, 'enabled'),
-                    ))),
+                    )), DataCollection::class),
                     pageBreak: data_get($arr, 'pageBreak') ?: false,
-                ))
+                )),
+                DataCollection::class
             ),
-            personFeasibilities: FeasibilityData::collection(
+            personFeasibilities: FeasibilityData::collect(
                 $request->collect('reportData.feasibility.people')->map(fn ($arr) => new FeasibilityData(
                     id: data_get($arr, 'id'),
-                    calculators: CalculatorData::collection(collect(data_get($arr, 'tools'))->map(fn ($arr) => new CalculatorData(
+                    calculators: CalculatorData::collect(collect(data_get($arr, 'tools'))->map(fn ($arr) => new CalculatorData(
                         id: data_get($arr, 'id'),
                         enabled: data_get($arr, 'enabled'),
-                    ))),
+                    )), DataCollection::class),
                     pageBreak: data_get($arr, 'pageBreak') ?: false,
-                ))
+                )),
+                DataCollection::class
             )
         );
     }

@@ -33,7 +33,7 @@ class Input extends CalculatorInput
             description: $request->input('description'),
             sellingPercentage: $request->float('sellingPercentage'),
             totalPresales: Money::make($request->input('totalPresales')),
-            properties: PropertyData::collection($request->collect('properties')),
+            properties: PropertyData::collect($request->collect('properties'), DataCollection::class),
             developmentCosts: DevelopmentCosts::from($request->input('developmentCosts')),
         );
     }

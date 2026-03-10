@@ -19,6 +19,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\DataCollection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptType;
 
 #[TypeScript]
 class ReferralFeeData extends Data
@@ -27,8 +28,8 @@ class ReferralFeeData extends Data
         public readonly ReferralHubLoanType $loanType,
         public readonly ReferralHubFeeType $feeType,
         public readonly string $description,
-        /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\Responses\ReferralFees\FlatFeeData|\App\ReferralHubs\Data\Responses\ReferralFees\PercentageFeeData> $fees */
-        public readonly Collection $fees,
+        #[TypeScriptType('(\App\ReferralHubs\Data\Responses\ReferralFees\FlatFeeData|\App\ReferralHubs\Data\Responses\ReferralFees\PercentageFeeData)[]')]
+        public readonly array $fees,
         /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\Responses\ReferralFees\AdditionalFeeData> $additionalFees */
         public readonly Collection $additionalFees = new Collection(),
     ) {}
@@ -55,7 +56,7 @@ class ReferralFeeData extends Data
             loanType: ReferralHubLoanType::from($rate['loanType']),
             feeType: $feeType = ReferralHubFeeType::from($rate['feeType']),
             description: '',
-            fees: collect($rate['fees'])->map(fn ($fee) => self::formatFeesArray($feeType, $fee)),
+            fees: collect($rate['fees'])->map(fn ($fee) => self::formatFeesArray($feeType, $fee))->all(),
         ));
     }
 
@@ -73,10 +74,10 @@ class ReferralFeeData extends Data
         );
     }
 
-    private static function formatFees(?DataCollection $fees): Collection
+    private static function formatFees(?DataCollection $fees): array
     {
         if (is_null($fees)) {
-            return collect();
+            return [];
         }
 
         return $fees->toCollection()
@@ -84,7 +85,8 @@ class ReferralFeeData extends Data
                 $fee instanceof FlatFeeData => Responses\FlatFeeData::fromFlatFee($fee),
                 $fee instanceof PercentageFeeData => Responses\PercentageFeeData::fromPercentageFee($fee),
             })
-            ->values();
+            ->values()
+            ->all();
     }
 
     private static function describeFee(ReferralHubFee|ReferralHubAgreementFee $fee): string

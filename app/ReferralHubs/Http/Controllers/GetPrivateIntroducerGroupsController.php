@@ -19,8 +19,9 @@ class GetPrivateIntroducerGroupsController extends Controller
         Request $request,
         GetPrivateIntroducerGroups $action,
     ): DataCollection {
-        return GroupListData::collection(
-            $action($request->authenticatedUser())
+        return GroupListData::collect(
+            $action($request->authenticatedUser()),
+            DataCollection::class
         );
     }
 }

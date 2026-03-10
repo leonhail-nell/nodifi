@@ -19,10 +19,11 @@ class GetOwnedReferralHubGroupsController extends Controller
         Request $request,
         GetReferralHubGroups $getReferralHubGroups,
     ): DataCollection {
-        return GroupListData::collection(
+        return GroupListData::collect(
             $getReferralHubGroups(
                 user: $request->user()
-            )
+            ),
+            DataCollection::class
         );
     }
 }

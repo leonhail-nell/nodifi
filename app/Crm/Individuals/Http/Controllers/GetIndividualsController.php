@@ -11,6 +11,7 @@ use App\Models\Crm\Individual;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use Spatie\Activitylog\Models\Activity;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 final readonly class GetIndividualsController
 {
@@ -21,7 +22,7 @@ final readonly class GetIndividualsController
         $view = $request->enum('view', ListViewOption::class) ?: ListViewOption::All;
         $user = $request->authenticatedUser();
 
-        return IndividualRowData::collection(
+        return IndividualRowData::collect(
             $user
                 ->defaultGroupOrFail()
                 ->individuals()
@@ -123,7 +124,8 @@ final readonly class GetIndividualsController
                 ->paginate(
                     perPage: $request->rowsPerPage(),
                     page: $request->page(),
-                )
+                ),
+            PaginatedDataCollection::class
         );
     }
 }

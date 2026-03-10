@@ -18,6 +18,7 @@ use App\Nodifi\Money\Money;
 use App\Nodifi\Support\PartTree\PartTree;
 use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptType;
 
 #[TypeScript]
 final class OpportunitySummaryData extends Data
@@ -41,7 +42,7 @@ final class OpportunitySummaryData extends Data
         public readonly ?Frequency $paymentFrequency,
         public readonly ?FixedPayment $balloon,
         public readonly ?NoteData $latestNote,
-        /** @var array<\App\Crm\Deals\Data\Responses\PersonData|\App\Crm\Deals\Data\Responses\BusinessData> $unlinkedApplicants */
+        #[TypeScriptType('(\App\Crm\Deals\Data\Responses\PersonData|\App\Crm\Deals\Data\Responses\BusinessData)[]')]
         public readonly array $unlinkedApplicants,
         /** @var array<\App\Crm\Deals\Data\Responses\InvolvedPartyRowData> $involvedParties */
         public readonly array $involvedParties,

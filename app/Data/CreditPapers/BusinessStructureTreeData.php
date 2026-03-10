@@ -14,6 +14,6 @@ class BusinessStructureTreeData extends Data
         #[DataCollectionOf(BusinessStructureTreeNodeData::class)]
         public ?DataCollection $structures = null,
     ) {
-        $this->structures ??= BusinessStructureTreeNodeData::collection([]);
+        $this->structures ??= BusinessStructureTreeNodeData::collect([], DataCollection::class);
     }
 }

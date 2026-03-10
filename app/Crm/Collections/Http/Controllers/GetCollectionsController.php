@@ -7,13 +7,14 @@ namespace App\Crm\Collections\Http\Controllers;
 use App\Crm\Collections\Data\Responses\CollectionRowData;
 use App\Crm\Collections\Http\Requests\GetCollectionsRequest;
 use Illuminate\Database\Eloquent\Builder;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 final readonly class GetCollectionsController
 {
     public function __invoke(
         GetCollectionsRequest $request,
     ) {
-        return CollectionRowData::collection(
+        return CollectionRowData::collect(
             $request
                 ->authenticatedUser()
                 ->defaultGroupOrFail()
@@ -44,7 +45,8 @@ final readonly class GetCollectionsController
                 ->paginate(
                     perPage: $request->rowsPerPage(),
                     page: $request->page(),
-                )
+                ),
+            PaginatedDataCollection::class
         );
     }
 }

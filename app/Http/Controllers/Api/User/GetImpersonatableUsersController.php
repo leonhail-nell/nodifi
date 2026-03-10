@@ -14,6 +14,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
+use Spatie\LaravelData\DataCollection;
 
 final class GetImpersonatableUsersController
 {
@@ -50,7 +51,7 @@ final class GetImpersonatableUsersController
             ->map(fn (Collection $groupUsers, $groupId) => new ImpersonatableGroupData(
                 groupId: $groupId ? (string) $groupId : null,
                 groupName: $groupUsers->first()->defaultGroup->name ?? 'Ungrouped',
-                users: ImpersonatableUserData::collection($groupUsers),
+                users: ImpersonatableUserData::collect($groupUsers, DataCollection::class),
             ))
             ->sortBy('groupName')
             ->values();

@@ -14,6 +14,7 @@ use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\PropertyData;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\PropertyDevelopmentFundingWorksheet;
 use App\Models\Application\Calculator;
 use App\Nodifi\Money\Money;
+use Spatie\LaravelData\DataCollection;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -31,7 +32,7 @@ it('calculates correct values from input', function () {
         description: '',
         sellingPercentage: 13,
         totalPresales: Money::make(50000),
-        properties: PropertyData::collection([
+        properties: PropertyData::collect([
             new PropertyData(
                 index: 0,
                 typeOfProperty: 'Apartment',
@@ -44,7 +45,7 @@ it('calculates correct values from input', function () {
                 units: '1',
                 unitValue: Money::make(1000000)
             ),
-        ]),
+        ], DataCollection::class),
         developmentCosts: new DevelopmentCosts(
             acquisition: new Acquisition(
                 landValuation: $fixedCost,
@@ -111,14 +112,14 @@ it('returns zero percentage calculation if divisor would be zero', function () {
         description: '',
         sellingPercentage: 0,
         totalPresales: Money::make(0),
-        properties: PropertyData::collection([
+        properties: PropertyData::collect([
             new PropertyData(
                 index: 3,
                 typeOfProperty: 'House',
                 units: '1',
                 unitValue: Money::make(100000)
             ),
-        ]),
+        ], DataCollection::class),
         developmentCosts: new DevelopmentCosts(
             acquisition: new Acquisition(
                 landValuation: $fixedCost,

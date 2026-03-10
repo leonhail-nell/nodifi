@@ -8,7 +8,6 @@ use App\Equifax\Data\EnquiryAmount;
 use App\Equifax\Data\ScoreSeeker\Mapper\ScoreSeekerCaseMapper;
 use App\Equifax\Enums\CommercialAccountTypeCode;
 use App\Equifax\Requests\ScoreSeekerFormRequest;
-use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\MapOutputName;
 use Spatie\LaravelData\Optional;
 
@@ -21,10 +20,10 @@ class CommercialEnquiryData extends EnquiryData
         public Optional|string $enquiryClientReference,
     ) {}
 
-    public static function prepareForPipeline(Collection $properties): Collection
+    public static function prepareForPipeline(array $properties): array
     {
         $properties['enquiryAmount'] = [
-            'enquiryAmount' => $properties->get('enquiryAmount'),
+            'enquiryAmount' => $properties['enquiryAmount'],
         ];
 
         return $properties;

@@ -8,6 +8,7 @@ use App\Actions\Users\GetAccessibleUsers;
 use App\Data\UserListData;
 use App\Http\Requests\Api\Applications\GetAvailableOwnersRequest;
 use App\Models\Application\Application;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 final readonly class GetAvailableOwnersController
 {
@@ -16,13 +17,13 @@ final readonly class GetAvailableOwnersController
         Application $application,
         GetAccessibleUsers $getAccessibleUsers,
     ) {
-        return UserListData::collection($getAccessibleUsers->__invoke(
+        return UserListData::collect($getAccessibleUsers->__invoke(
             user: $request->authenticatedUser(),
             canOwnApplications: true,
             nameFilter: $request->input('filter'),
             groupId: $application->group_id,
             page: $request->page(),
             perPage: $request->rowsPerPage(20),
-        ));
+        ), PaginatedDataCollection::class);
     }
 }

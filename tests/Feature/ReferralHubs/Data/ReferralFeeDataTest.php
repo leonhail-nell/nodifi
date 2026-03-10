@@ -118,12 +118,12 @@ describe(ReferralHubAgreement::class, function () {
         expect($data = ReferralFeeData::fromUpdateReferralHubAgreementRequest($request))
             ->toHaveCount(2);
 
-        expect($data[0]->fees->first())
+        expect($data[0]->fees[0])
             ->minimumNaf->toFloat()->toBe(900.0)
             ->feePaid->toFloat()->toBe(200.0)
             ->maximumNaf->toFloat()->toBe(4000.0);
 
-        expect($data[1]->fees->first())
+        expect($data[1]->fees[0])
             ->amount->toBe(100.0)
             ->maximum->toFloat()->toBe(300.0);
     });

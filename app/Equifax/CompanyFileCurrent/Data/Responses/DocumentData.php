@@ -40,9 +40,9 @@ class DocumentData extends Data
             formCode: Arr::get($array, 'ns7:form-code', ''),
             processedDate: Carbon::make(Arr::get($array, 'ns7:processed-date.ns7:date')),
             effectiveDate: Carbon::make(Arr::get($array, 'ns7:effective-date.ns7:date')),
-            additionalDocuments: AdditionalDocumentData::collection(collect(self::toInnerArrayItem($additionalDocuments))->map(
+            additionalDocuments: AdditionalDocumentData::collect(collect(self::toInnerArrayItem($additionalDocuments))->map(
                 fn ($document) => AdditionalDocumentData::fromArray($document)
-            )),
+            ), DataCollection::class),
             numberOfPages: Arr::get($array, 'ns7:number-of-pages', '0'),
             state: State::tryFromNull(Arr::get($array, 'ns7:state')),
             status: Arr::get($array, 'ns7:document-status', ''),

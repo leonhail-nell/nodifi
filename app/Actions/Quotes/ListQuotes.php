@@ -7,6 +7,7 @@ namespace App\Actions\Quotes;
 use App\Data\Quotes\QuoteSettingData;
 use App\Http\Requests\Pages\ListApplicationsRequest;
 use App\Models\Application\QuoteSetting;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class ListQuotes
 {
@@ -32,12 +33,11 @@ class ListQuotes
             $quotes->where('user_id', $request->userFilter());
         }
 
-        return QuoteSettingData::collection($quotes
+        return QuoteSettingData::collect($quotes
             ->orderBy($request->sortField('created_at'), $request->sortOrder())
             ->paginate(
                 perPage: $request->rowsPerPage,
                 page: $request->page()
-            )
-        );
+            ), PaginatedDataCollection::class);
     }
 }

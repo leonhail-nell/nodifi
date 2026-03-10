@@ -12,7 +12,7 @@ class GetPeopleController
     public function __invoke(
         Application $application,
     ) {
-        return PersonData::collection(
+        return PersonData::collect(
             $application
                 ->people
                 ->reject->isKeyContact()

@@ -19,11 +19,11 @@ uses(TestCase::class);
 
 describe('Financial scorecard pdf data', function () {
     beforeEach(function () {
-        $this->collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collection([
+        $this->collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect([
             new CollectedIncomeExpenseAdjustment(
                 id: 'CW2stD8F',
                 description: 'Insurance',
-                periods: CollectedIncomeExpenseAdjustmentPeriod::collection([
+                periods: CollectedIncomeExpenseAdjustmentPeriod::collect([
                     new CollectedIncomeExpenseAdjustmentPeriod(
                         year: '2023',
                         amount: Money::make(12_000)
@@ -32,12 +32,12 @@ describe('Financial scorecard pdf data', function () {
                         year: '2024',
                         amount: Money::make(10_000)
                     ),
-                ])
+                ], DataCollection::class)
             ),
             new CollectedIncomeExpenseAdjustment(
                 id: '4KIg9eqT',
                 description: 'Rent',
-                periods: CollectedIncomeExpenseAdjustmentPeriod::collection([
+                periods: CollectedIncomeExpenseAdjustmentPeriod::collect([
                     new CollectedIncomeExpenseAdjustmentPeriod(
                         year: '2023',
                         amount: Money::make(23_000)
@@ -46,9 +46,9 @@ describe('Financial scorecard pdf data', function () {
                         year: '2024',
                         amount: Money::make(15_000)
                     ),
-                ])
+                ], DataCollection::class)
             ),
-        ]);
+        ], DataCollection::class);
 
         $this->scorecard = new Scorecard(
             businessName: 'Consolidated Group',
@@ -58,7 +58,7 @@ describe('Financial scorecard pdf data', function () {
             description: 'description',
             toYear: '2024',
             collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
-            periods: Period::collection([period('2024', DataType::Interim, '3'), period('2023', DataType::Interim, '3')]),
+            periods: Period::collect([period('2024', DataType::Interim, '3'), period('2023', DataType::Interim, '3')], DataCollection::class),
         );
 
         $this->financialScorecard = new FinancialScorecard($this->scorecard);
@@ -82,11 +82,11 @@ describe('Financial scorecard pdf data', function () {
     });
 
     it('returns zero if year has no adjustment with the given description', function () {
-        $collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collection([
+        $collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect([
             new CollectedIncomeExpenseAdjustment(
                 id: 'CW2stD8F',
                 description: 'Insurance',
-                periods: CollectedIncomeExpenseAdjustmentPeriod::collection([
+                periods: CollectedIncomeExpenseAdjustmentPeriod::collect([
                     new CollectedIncomeExpenseAdjustmentPeriod(
                         year: '2023',
                         amount: Money::make(12_000)
@@ -95,19 +95,19 @@ describe('Financial scorecard pdf data', function () {
                         year: '2024',
                         amount: Money::make(10_000)
                     ),
-                ])
+                ], DataCollection::class)
             ),
             new CollectedIncomeExpenseAdjustment(
                 id: '4KIg9eqT',
                 description: 'Rent',
-                periods: CollectedIncomeExpenseAdjustmentPeriod::collection([
+                periods: CollectedIncomeExpenseAdjustmentPeriod::collect([
                     new CollectedIncomeExpenseAdjustmentPeriod(
                         year: '2023',
                         amount: Money::make(23_000)
                     ),
-                ])
+                ], DataCollection::class)
             ),
-        ]);
+        ], DataCollection::class);
 
         $this->scorecard->collectedIncomeExpenseAdjustments = $collectedIncomeExpenseAdjustments;
         expect($dto = $this->financialScorecard->incomeExpenseAdjustmentByYearAndDescription())

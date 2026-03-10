@@ -11,6 +11,7 @@ use App\Nodifi\Abr\Exceptions\AbrClientException;
 use App\Nodifi\Abr\Requests\SearchNameRequest;
 use Illuminate\Http\Response;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class SearchByNameController
 {
@@ -33,12 +34,12 @@ class SearchByNameController
                 ->slice(($request->page()) * $request->rowsPerPage(), $request->rowsPerPage())
                 ->values();
 
-            return SearchResult::collection(new LengthAwarePaginator(
+            return SearchResult::collect(new LengthAwarePaginator(
                 $slicedResults,
                 $response->numberOfRecords,
                 $request->rowsPerPage(),
                 $request->page() + 1,
-            ));
+            ), PaginatedDataCollection::class);
         } catch (AbrClientException $e) {
             return response()->json([
                 'error' => $e->getMessage(),

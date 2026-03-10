@@ -32,7 +32,7 @@ class AddressHistoryData extends Data
             ->values();
 
         return new self(
-            addresses: AddressData::collection($occupancies),
+            addresses: AddressData::collect($occupancies, DataCollection::class),
             totalOccupancyTime: self::toYearsMonths($person->total_occupancy_duration)
         );
     }

@@ -9,7 +9,6 @@ use App\Equifax\Data\ScoreSeeker\Address\AddressesData;
 use App\Equifax\Data\ScoreSeeker\Mapper\ScoreSeekerCaseMapper;
 use App\Equifax\Enums\Gender;
 use Carbon\CarbonInterface;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\Attributes\MapInputName;
 use Spatie\LaravelData\Attributes\MapOutputName;
@@ -30,16 +29,18 @@ class SubjectIdentityData extends Data
         public EmploymentData $employment,
     ) {}
 
-    public static function prepareForPipeline(Collection $properties): Collection
+    public static function prepareForPipeline(array $properties): array
     {
+        $props = collect($properties);
+
         $properties['dateOfBirth'] = Date::parse($properties['dateOfBirth']);
-        $properties['currentName'] = $properties->only('familyName', 'firstGivenName', 'otherGivenName');
+        $properties['currentName'] = $props->only('familyName', 'firstGivenName', 'otherGivenName')->toArray();
         $properties['addresses'] = [
-            'address' => $properties->only('currentAddress', 'previousAddress')->values()->toArray(),
+            'address' => $props->only('currentAddress', 'previousAddress')->values(),
         ];
-        $properties['driversLicence'] = $properties->only('driversLicenceNumber');
+        $properties['driversLicence'] = $props->only('driversLicenceNumber')->toArray();
         $properties['employment'] = [
-            'employer' => $properties->only('employerName')->toArray(),
+            'employer' => $props->only('employerName')->toArray(),
         ];
 
         return $properties;

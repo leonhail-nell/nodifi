@@ -73,12 +73,6 @@ parameters:
 			path: app/Actions/Applications/GetSubmissions.php
 
 		-
-			message: '#^Method App\\Actions\\Applications\\GetSubmissions\:\:__invoke\(\) should return Illuminate\\Support\\Collection\<\(int\|string\), App\\Data\\Applications\\ApplicationListData\> but returns Illuminate\\Support\\Enumerable\<\(int\|string\), App\\Data\\Applications\\ApplicationListData\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Actions/Applications/GetSubmissions.php
-
-		-
 			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:active\(\)\.$#'
 			identifier: method.notFound
 			count: 1
@@ -1465,12 +1459,6 @@ parameters:
 			path: app/Calculators/BusinessActivityStatements/BusinessActivityStatement.php
 
 		-
-			message: '#^Parameter \#1 \$map of method Spatie\\LaravelData\\DataCollection\<\(int\|string\),App\\Calculators\\BusinessActivityStatements\\Data\\FiscalQuarter\>\:\:map\(\) expects callable\(App\\Calculators\\BusinessActivityStatements\\Data\\FiscalQuarter, int\|string\)\: App\\Calculators\\BusinessActivityStatements\\Data\\FiscalQuarter, Closure\(App\\Calculators\\BusinessActivityStatements\\Data\\FiscalQuarter\)\: App\\Calculators\\BusinessActivityStatements\\Data\\QuarterlyTotals given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Calculators/BusinessActivityStatements/BusinessActivityStatement.php
-
-		-
 			message: '#^Parameter \#1 \$quarterlyTotals of method App\\Calculators\\BusinessActivityStatements\\BusinessActivityStatement\:\:totals\(\) expects Illuminate\\Support\\Collection\<\(int\|string\), App\\Calculators\\BusinessActivityStatements\\Data\\Totals\>, Illuminate\\Support\\Enumerable\<\(int\|string\), App\\Calculators\\BusinessActivityStatements\\Data\\QuarterlyTotals\> given\.$#'
 			identifier: argument.type
 			count: 1
@@ -2277,12 +2265,6 @@ parameters:
 		-
 			message: '#^Method App\\Calculators\\StructuredPayments\\Data\\AmortisationFormData\:\:fromArray\(\) should return static\(App\\Calculators\\StructuredPayments\\Data\\AmortisationFormData\) but returns App\\Calculators\\StructuredPayments\\Data\\AmortisationFormData\.$#'
 			identifier: return.type
-			count: 1
-			path: app/Calculators/StructuredPayments/Data/AmortisationFormData.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),App\\Calculators\\StructuredPayments\\Data\\Input\\ScheduledPayment\>\:\:map\(\) expects callable\(App\\Calculators\\StructuredPayments\\Data\\Input\\ScheduledPayment, int\|string\)\: App\\Calculators\\StructuredPayments\\Data\\AdditionalPayment, Closure\(array\)\: App\\Calculators\\StructuredPayments\\Data\\AdditionalPayment given\.$#'
-			identifier: argument.type
 			count: 1
 			path: app/Calculators/StructuredPayments/Data/AmortisationFormData.php
 
@@ -4061,12 +4043,6 @@ parameters:
 			identifier: nullsafe.neverNull
 			count: 3
 			path: app/Google/Data/Place.php
-
-		-
-			message: '#^Method App\\Google\\SaloonRequests\\AutocompleteRequest\:\:createDtoFromResponse\(\) should return Spatie\\LaravelData\\DataCollection but returns Spatie\\LaravelData\\CursorPaginatedDataCollection\<\(int\|string\), App\\Google\\Data\\SimpleAddress\>\|Spatie\\LaravelData\\DataCollection\<\(int\|string\), App\\Google\\Data\\SimpleAddress\>\|Spatie\\LaravelData\\PaginatedDataCollection\<\(int\|string\), App\\Google\\Data\\SimpleAddress\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Google/SaloonRequests/AutocompleteRequest.php
 
 		-
 			message: '#^Parameter \#1 \$user of callable App\\Actions\\Group\\GetAccessibleGroups expects App\\User, App\\User\|null given\.$#'
@@ -15541,12 +15517,6 @@ parameters:
 			path: app/PartnerPortal/Referrals/Http/Controllers/GetTotalReferralsController.php
 
 		-
-			message: '#^Method App\\PartnerPortal\\Referrals\\Http\\Controllers\\ListReferralsController\:\:__invoke\(\) should return Spatie\\LaravelData\\PaginatedDataCollection but returns Spatie\\LaravelData\\CursorPaginatedDataCollection\<\(int\|string\), App\\PartnerPortal\\Referrals\\Data\\Responses\\ReferralData\>\|Spatie\\LaravelData\\DataCollection\<\(int\|string\), App\\PartnerPortal\\Referrals\\Data\\Responses\\ReferralData\>\|Spatie\\LaravelData\\PaginatedDataCollection\<\(int\|string\), App\\PartnerPortal\\Referrals\\Data\\Responses\\ReferralData\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/PartnerPortal/Referrals/Http/Controllers/ListReferralsController.php
-
-		-
 			message: '#^Parameter \$dateFrom of callable App\\PartnerPortal\\Referrals\\Actions\\ListReferrals expects Carbon\\CarbonImmutable\|null, Illuminate\\Support\\Carbon\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -16423,12 +16393,6 @@ parameters:
 			path: app/ReferralHubs/Actions/UpdateReferralHub.php
 
 		-
-			message: '#^Method App\\ReferralHubs\\Data\\ReferralFees\\ReferralFeeData\:\:formatFees\(\) should return Illuminate\\Support\\Collection but returns Illuminate\\Support\\Enumerable\<int, App\\ReferralHubs\\Data\\Responses\\ReferralFees\\FlatFeeData\|App\\ReferralHubs\\Data\\Responses\\ReferralFees\\PercentageFeeData\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/ReferralHubs/Data/ReferralFees/ReferralFeeData.php
-
-		-
 			message: '#^Unsafe call to private method App\\ReferralHubs\\Data\\ReferralFees\\ReferralFeeData\:\:describeFee\(\) through static\:\:\.$#'
 			identifier: staticClassAccess.privateMethod
 			count: 1
@@ -16555,12 +16519,6 @@ parameters:
 			path: app/ReferralHubs/Http/Controllers/GetReferralHubsController.php
 
 		-
-			message: '#^Method App\\ReferralHubs\\Http\\Controllers\\GetReferralHubsController\:\:__invoke\(\) should return Spatie\\LaravelData\\PaginatedDataCollection but returns Spatie\\LaravelData\\CursorPaginatedDataCollection\<\(int\|string\), App\\ReferralHubs\\Data\\ReferralHubData\>\|Spatie\\LaravelData\\DataCollection\<\(int\|string\), App\\ReferralHubs\\Data\\ReferralHubData\>\|Spatie\\LaravelData\\PaginatedDataCollection\<\(int\|string\), App\\ReferralHubs\\Data\\ReferralHubData\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/ReferralHubs/Http/Controllers/GetReferralHubsController.php
-
-		-
 			message: '#^Parameter \$user of callable App\\ReferralHubs\\Actions\\GetReferralHubs expects App\\User, App\\User\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -16617,12 +16575,6 @@ parameters:
 		-
 			message: '#^Cannot access property \$defaultGroup on App\\User\|null\.$#'
 			identifier: property.nonObject
-			count: 1
-			path: app/ReferralHubs/Http/Controllers/UpdateOwnedReferralHubSettingsController.php
-
-		-
-			message: '#^Parameter \$fees of class App\\ReferralHubs\\Data\\ReferralFees\\ReferralFeeData constructor expects Illuminate\\Support\\Collection&iterable\<App\\ReferralHubs\\Data\\Responses\\ReferralFees\\FlatFeeData\|App\\ReferralHubs\\Data\\Responses\\ReferralFees\\PercentageFeeData\>, Illuminate\\Support\\Collection\<\(int\|string\), App\\ReferralHubs\\Data\\ReferralFees\\FlatFeeData\|App\\ReferralHubs\\Data\\ReferralFees\\PercentageFeeData\> given\.$#'
-			identifier: argument.type
 			count: 1
 			path: app/ReferralHubs/Http/Controllers/UpdateOwnedReferralHubSettingsController.php
 

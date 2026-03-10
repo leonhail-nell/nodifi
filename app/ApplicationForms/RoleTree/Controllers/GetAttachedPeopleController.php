@@ -12,7 +12,7 @@ class GetAttachedPeopleController
 {
     public function __invoke(Application $application)
     {
-        return PersonData::collection(
+        return PersonData::collect(
             PartTree::make($application)->people()
         );
     }

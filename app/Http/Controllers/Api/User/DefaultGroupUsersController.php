@@ -13,7 +13,7 @@ class DefaultGroupUsersController extends Controller
 {
     public function __invoke(Request $request)
     {
-        return UserData::collection(
+        return UserData::collect(
             User::active()
                 ->whereNotNull('default_group_id')
                 ->where('default_group_id', $request->user()->default_group_id)

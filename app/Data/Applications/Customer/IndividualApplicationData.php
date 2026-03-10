@@ -48,12 +48,12 @@ final class IndividualApplicationData extends Data
             status: $application->status ?: ApplicationStatus::draft(),
             applicants: $applicants
                 ->map(NodeData::fromPart(...))
-                ->toArray(),
+                ->all(),
             bankStatementRequests: $person?->bankStatementRequests
                 ->reject(fn ($request) => $request->is_expired || $request->is_revoked)
                 ->map(ClientExistingRequestRowData::fromBankStatementRequest(...))
                 ->values()
-                ->toArray()
+                ->all()
                 ?: [],
             isSoleTrader: $application->isCommercial(),
             factFindLocked: $application->fact_find_locked,

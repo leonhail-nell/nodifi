@@ -7,6 +7,7 @@ namespace App\Crm\Organisations\Http\Controllers;
 use App\Crm\Organisations\Http\Requests\GetApplicableIndividualsRequest;
 use App\Data\ApplicableEntityData;
 use App\Models\Crm\Organisation;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class GetApplicableIndividualsController
 {
@@ -14,7 +15,7 @@ class GetApplicableIndividualsController
         Organisation $organisation,
         GetApplicableIndividualsRequest $request,
     ) {
-        return ApplicableEntityData::collection($request
+        return ApplicableEntityData::collect($request
             ->authenticatedUser()
             ->defaultGroupOrFail()
             ->individuals()
@@ -41,7 +42,8 @@ class GetApplicableIndividualsController
             ->paginate(
                 perPage: $request->rowsPerPage(),
                 page: $request->page(),
-            )
+            ),
+            PaginatedDataCollection::class
         );
     }
 }

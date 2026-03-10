@@ -73,7 +73,7 @@ class Period extends Data
 
     public static function fromRequest(DataCollection $periods): DataCollection
     {
-        return self::collection(
+        return self::collect(
             $periods->map(fn ($period) => new self(
                 year: $period->year,
                 dataType: $period->dataType,
@@ -90,7 +90,7 @@ class Period extends Data
                 dividends: $period->dividends,
                 balanceSheet: $period->balanceSheet,
                 lending: $period->lending,
-            )));
+            )), DataCollection::class);
     }
 
     public static function blank(): static

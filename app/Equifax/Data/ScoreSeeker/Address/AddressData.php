@@ -11,7 +11,6 @@ use App\Equifax\Enums\CountryCode;
 use App\Equifax\Enums\FormRequest\CountryCodeType;
 use App\Equifax\Enums\State;
 use App\Equifax\Enums\StreetType;
-use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\Hidden;
 use Spatie\LaravelData\Attributes\MapOutputName;
 
@@ -39,10 +38,10 @@ class AddressData extends Data
         }
     }
 
-    public static function prepareForPipeline(Collection $properties): Collection
+    public static function prepareForPipeline(array $properties): array
     {
-        $properties['countryCode'] = CountryCodeType::from($properties->get('countryCode'))->toCode();
-        $properties['streetType'] = StreetType::tryFrom($properties->get('streetType') ?? '');
+        $properties['countryCode'] = CountryCodeType::from($properties['countryCode'])->toCode();
+        $properties['streetType'] = StreetType::tryFrom($properties['streetType'] ?? '');
 
         return $properties;
     }

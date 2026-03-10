@@ -6,6 +6,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\Calculators\StructuredPayments\Actions\CalculateStructuredPayments;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\StructuredPayments\Data\Input\FixedPayment;
+use App\Calculators\StructuredPayments\Data\Input\ScheduledPayment;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enablement\Data\UpdateLoanDetailsData;
 use App\Enablement\Enums\BrokerageMethod;
@@ -151,24 +152,24 @@ it('maps values from a loan calculator', function () {
                 brokerage: new FixedPayment(method: FinancialMethod::Dollar, amount: '2000.00', percentage: '0'),
                 itcApplies: true,
                 structuredPayments: [
-                    [
+                    ScheduledPayment::fromArray([
                         'period' => 1,
                         'date' => Date::today(),
                         'paymentAmount' => '2000.00',
                         'plusRegularPayment' => false,
-                    ],
-                    [
+                    ]),
+                    ScheduledPayment::fromArray([
                         'period' => 25,
                         'date' => Date::today()->addMonths(25),
                         'paymentAmount' => '2000.00',
                         'plusRegularPayment' => true,
-                    ],
-                    [
+                    ]),
+                    ScheduledPayment::fromArray([
                         'period' => 36,
                         'date' => Date::today()->addMonths(36),
                         'paymentAmount' => '1500.00',
                         'plusRegularPayment' => false,
-                    ],
+                    ]),
                 ],
                 regularRepaymentAdjustment: '100.00',
                 notes: 'These are some notes',

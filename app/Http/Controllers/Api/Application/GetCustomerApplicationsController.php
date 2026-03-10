@@ -13,7 +13,7 @@ final readonly class GetCustomerApplicationsController
     public function __invoke(
         GetApplicationsRequest $request,
     ) {
-        return ApplicationData::collection(
+        return ApplicationData::collect(
             $request->authenticatedUser()
                 ->applications()
                 ->whereNot(

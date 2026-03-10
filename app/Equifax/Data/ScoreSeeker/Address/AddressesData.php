@@ -24,10 +24,10 @@ class AddressesData extends Data
     public static function fromRequest(ScoreSeekerFormRequest $request): self
     {
         return static::from([
-            'address' => AddressData::collection(array_filter([
+            'address' => AddressData::collect(array_filter([
                 $request->currentAddress,
                 $request->previousAddress,
-            ])),
+            ]), DataCollection::class),
         ]);
     }
 }

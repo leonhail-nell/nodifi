@@ -62,17 +62,19 @@ class CommercialScenarioData extends Data
 
         $partTree = PartTree::make($commercialScenario->application);
 
-        $entities = CommercialScenarioEntityData::collection($commercialScenario
+        $entities = CommercialScenarioEntityData::collect($commercialScenario
             ->commercialScenarioEntities
             ->filter(fn ($scenarioEntity) => filled($scenarioEntity->entity) && $partTree->has($scenarioEntity->entity))
-            ->values()
+            ->values(),
+            DataCollection::class
         );
 
-        $sourcesOfAdditionalFunds = SourcesOfAdditionalFundsData::collection(
-            $commercialScenario->sources_of_additional_funds->map(fn ($facility) => SourcesOfAdditionalFundsData::fromCommercialScenarioFacility($facility))
+        $sourcesOfAdditionalFunds = SourcesOfAdditionalFundsData::collect(
+            $commercialScenario->sources_of_additional_funds->map(fn ($facility) => SourcesOfAdditionalFundsData::fromCommercialScenarioFacility($facility)),
+            DataCollection::class
         );
 
-        $securities = CommercialScenarioSecurityData::collection($commercialScenario->commercialScenarioSecurities);
+        $securities = CommercialScenarioSecurityData::collect($commercialScenario->commercialScenarioSecurities, DataCollection::class);
 
         $hasSummarisedFinancials = $commercialScenario->application?->loan?->hasConsolidatedGroup() && $commercialScenario
             ->application

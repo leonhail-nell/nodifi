@@ -13,7 +13,7 @@ class TeamMembersController extends Controller
 {
     public function __invoke(Group $group)
     {
-        return TeamMember::collection(
+        return TeamMember::collect(
             User::forGroup($group->id)
                 ->whereHas('userSetting', function ($query) {
                     $query->where('show_on_website', 1);

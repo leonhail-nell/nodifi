@@ -8,6 +8,7 @@ use App\Data\CreditPapers;
 use App\Models\Application\Application;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Spatie\LaravelData\DataCollection;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\CreditPaper>
@@ -55,15 +56,15 @@ class CreditPaperFactory extends Factory
                     servicing: true,
                     commentary: false,
                 ),
-                businessDetails: CreditPapers\BusinessData::collection([
+                businessDetails: CreditPapers\BusinessData::collect([
                     new CreditPapers\BusinessData(
                         id: '1',
                         details: true,
                         financialScorecard: false,
                         financialAnalysis: false,
                     ),
-                ]),
-                personDetails: CreditPapers\PersonData::collection([
+                ], DataCollection::class),
+                personDetails: CreditPapers\PersonData::collect([
                     new CreditPapers\PersonData(
                         id: '2',
                         personalDetails: false,
@@ -73,31 +74,31 @@ class CreditPaperFactory extends Factory
                         assetsAndLiabilities: false,
                         generalExpenses: false,
                     ),
-                ]),
-                businessFeasibilities: CreditPapers\FeasibilityData::collection([
+                ], DataCollection::class),
+                businessFeasibilities: CreditPapers\FeasibilityData::collect([
                     new CreditPapers\FeasibilityData(
                         id: '3',
-                        calculators: CreditPapers\CalculatorData::collection([
+                        calculators: CreditPapers\CalculatorData::collect([
                             new CreditPapers\CalculatorData(
                                 id: '4',
                                 enabled: true
                             ),
-                        ]),
+                        ], DataCollection::class),
                         pageBreak: false,
                     ),
-                ]),
-                personFeasibilities: CreditPapers\FeasibilityData::collection([
+                ], DataCollection::class),
+                personFeasibilities: CreditPapers\FeasibilityData::collect([
                     new CreditPapers\FeasibilityData(
                         id: '5',
-                        calculators: CreditPapers\CalculatorData::collection([
+                        calculators: CreditPapers\CalculatorData::collect([
                             new CreditPapers\CalculatorData(
                                 id: '6',
                                 enabled: false
                             ),
-                        ]),
+                        ], DataCollection::class),
                         pageBreak: false,
                     ),
-                ])
+                ], DataCollection::class)
             ),
         ]);
     }

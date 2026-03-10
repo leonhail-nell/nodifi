@@ -8,6 +8,7 @@ use App\Crm\Individuals\Http\Requests\GetIntroducerApplicableOrganisationsReques
 use App\Data\ApplicableEntityData;
 use App\Enums\Platform;
 use App\Models\Crm\Individual;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class GetIntroducerApplicableOrganisationsController
 {
@@ -21,7 +22,7 @@ class GetIntroducerApplicableOrganisationsController
             ->introducer_organisations
             ->pluck('id');
 
-        return ApplicableEntityData::collection($request
+        return ApplicableEntityData::collect($request
             ->authenticatedUser()
             ->defaultGroupOrFail()
             ->organisations()
@@ -41,7 +42,8 @@ class GetIntroducerApplicableOrganisationsController
             ->paginate(
                 perPage: $request->rowsPerPage(),
                 page: $request->page(),
-            )
+            ),
+            PaginatedDataCollection::class
         );
     }
 }

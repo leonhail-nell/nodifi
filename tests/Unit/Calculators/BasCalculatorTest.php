@@ -9,6 +9,7 @@ use App\Calculators\BusinessActivityStatements\Data\BasCalculatorInput;
 use App\Calculators\BusinessActivityStatements\Data\FiscalQuarter;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Facades\Date;
+use Spatie\LaravelData\DataCollection;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -22,7 +23,7 @@ it('calculates the correct values', function (BasCalculatorInput $input) {
     'One Quarter' => [fn () => new BasCalculatorInput(
         name: 'Happy Hogan',
         description: "This is a test of the ship's navigation computer.",
-        fiscalQuarters: FiscalQuarter::collection([
+        fiscalQuarters: FiscalQuarter::collect([
             new FiscalQuarter(
                 endDate: Date::parse('2022-06-30'),
                 totalSalesExGst: Money::make(100000),
@@ -32,12 +33,12 @@ it('calculates the correct values', function (BasCalculatorInput $input) {
                 adjustments: Money::make(10000),
                 salariesAndWages: Money::make(12000),
             ),
-        ])
+        ], DataCollection::class)
     )],
     'Negative Adjustment' => [fn () => new BasCalculatorInput(
         name: 'Happy Hogan',
         description: "This is a test of the ship's navigation computer.",
-        fiscalQuarters: FiscalQuarter::collection([
+        fiscalQuarters: FiscalQuarter::collect([
             new FiscalQuarter(
                 endDate: Date::parse('2022-06-30'),
                 totalSalesExGst: Money::make(100000),
@@ -47,12 +48,12 @@ it('calculates the correct values', function (BasCalculatorInput $input) {
                 adjustments: Money::make(-10000),
                 salariesAndWages: Money::make(12000),
             ),
-        ])
+        ], DataCollection::class)
     )],
     'Zeroes' => [fn () => new BasCalculatorInput(
         name: 'Happy Hogan',
         description: "This is a test of the ship's navigation computer.",
-        fiscalQuarters: FiscalQuarter::collection([
+        fiscalQuarters: FiscalQuarter::collect([
             new FiscalQuarter(
                 endDate: Date::parse('2022-06-30'),
                 totalSalesExGst: Money::make(0),
@@ -62,12 +63,12 @@ it('calculates the correct values', function (BasCalculatorInput $input) {
                 adjustments: Money::make(0),
                 salariesAndWages: Money::make(0),
             ),
-        ])
+        ], DataCollection::class)
     )],
     'Four Quarters' => [fn () => new BasCalculatorInput(
         name: 'Happy Hogan',
         description: "This is a test of the ship's navigation computer.",
-        fiscalQuarters: FiscalQuarter::collection([
+        fiscalQuarters: FiscalQuarter::collect([
             new FiscalQuarter(
                 endDate: Date::parse('2022-06-30'),
                 totalSalesExGst: Money::make(100000),
@@ -104,6 +105,6 @@ it('calculates the correct values', function (BasCalculatorInput $input) {
                 adjustments: Money::make(10000),
                 salariesAndWages: Money::make(12000),
             ),
-        ])
+        ], DataCollection::class)
     )],
 ]);

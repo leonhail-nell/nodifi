@@ -25,15 +25,17 @@ class FeasibilityData extends Data
     public static function fromApplication(Application $application): self
     {
         return new static(
-            businesses: BusinessCalculatorData::collection(
+            businesses: BusinessCalculatorData::collect(
                 $application->businesses
                     ->filter(fn (Business $business) => $business->calculators()->exists())
-                    ->values()
+                    ->values(),
+                DataCollection::class
             ),
-            people: PersonCalculatorData::collection(
+            people: PersonCalculatorData::collect(
                 $application->people
                     ->filter(fn (Person $person) => $person->calculators()->exists())
-                    ->values()
+                    ->values(),
+                DataCollection::class
             ),
         );
     }

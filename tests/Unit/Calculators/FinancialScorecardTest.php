@@ -30,6 +30,7 @@ use App\Models\Application\Calculator;
 use App\Models\Application\FinancialAnalysis;
 use App\Nodifi\Money\Money;
 use InvalidArgumentException;
+use Spatie\LaravelData\DataCollection;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -37,7 +38,7 @@ uses(TenantedTestCase::class)
 
 describe('Financial Scorecard calculator', function () {
     beforeEach(function () {
-        $this->collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collection([
+        $this->collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect([
             [
                 'id' => 'income-adjustment-1',
                 'description' => 'my first income adjustment',
@@ -68,7 +69,7 @@ describe('Financial Scorecard calculator', function () {
                     ],
                 ],
             ],
-        ]);
+        ], DataCollection::class);
     });
 
     it('generates a financial analysis from a scorecard', function () {
@@ -79,8 +80,8 @@ describe('Financial Scorecard calculator', function () {
             periodType: PeriodType::Financial,
             description: "Mike's Elite Crayon Emporium",
             toYear: '2024',
-            periods: Period::collection([periodCle2020(), periodCle2021()]),
-            collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collection([])
+            periods: Period::collect([periodCle2020(), periodCle2021()], DataCollection::class),
+            collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class)
         );
         expect(new FinancialAnalysisData($scorecard))
             ->profitabilities->toHaveCount(2)
@@ -190,13 +191,13 @@ describe('Financial Scorecard calculator', function () {
             taxPaid: Money::make(rand(0, 100_000)),
             interestPaid: Money::make(rand(0, 100_000)),
             depreciationAmount: Money::make(rand(0, 100_000)),
-            incomeExpenseAdjustments: IncomeExpenseAdjustment::collection([
+            incomeExpenseAdjustments: IncomeExpenseAdjustment::collect([
                 [
                     'id' => '1',
                     'description' => 'PAYG',
                     'amount' => Money::make(rand(0, 100_000)),
                 ],
-            ]),
+            ], DataCollection::class),
             ownersSalaryAdjustments: Money::make(rand(0, 100_000)),
             dividends: Money::make(rand(0, 100_000)),
             balanceSheet: new BalanceSheet(
@@ -292,7 +293,7 @@ describe('Financial Scorecard calculator', function () {
 
     it('can annualise an interim period with the list of expense adjustments', function () {
         $period = period('2024', DataType::Interim, '3');
-        $period->incomeExpenseAdjustments = IncomeExpenseAdjustment::collection([
+        $period->incomeExpenseAdjustments = IncomeExpenseAdjustment::collect([
             [
                 'id' => '1',
                 'description' => 'PAYG',
@@ -303,7 +304,7 @@ describe('Financial Scorecard calculator', function () {
                 'description' => 'Rent',
                 'amount' => 23_000,
             ],
-        ]);
+        ], DataCollection::class);
 
         expect($period->annualise())
             ->numberOfMonths->toBe('12')
@@ -410,10 +411,10 @@ describe('Financial Scorecard calculator', function () {
             description: 'description',
             toYear: '2022',
             collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
-            periods: Period::fromRequest(Period::collection([
+            periods: Period::fromRequest(Period::collect([
                 periodCle2020(),
                 periodCle2021(),
-            ])),
+            ], DataCollection::class)),
         );
 
         $aggregateChild = new Scorecard(
@@ -424,10 +425,10 @@ describe('Financial Scorecard calculator', function () {
             description: 'child description',
             toYear: '2023',
             collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
-            periods: Period::fromRequest(Period::collection([
+            periods: Period::fromRequest(Period::collect([
                 periodCle2021(),
                 period('2022', DataType::Finalised),
-            ])),
+            ], DataCollection::class)),
         );
 
         expect($aggregated = $consolidatedGroup->aggregate($aggregateChild))
@@ -594,7 +595,7 @@ describe('Financial Scorecard calculator', function () {
             'id' => '123',
             'numberOfPeriods' => '1',
             'periodType' => PeriodType::Financial->value,
-            'collectedIncomeExpenseAdjustments' => CollectedIncomeExpenseAdjustment::collection([
+            'collectedIncomeExpenseAdjustments' => CollectedIncomeExpenseAdjustment::collect([
                 [
                     'id' => 'income-adjustment-1',
                     'description' => 'my first income adjustment',
@@ -623,7 +624,7 @@ describe('Financial Scorecard calculator', function () {
                         ],
                     ],
                 ],
-            ]),
+            ], DataCollection::class),
             'periods' => [period('2024', DataType::Interim)->toArray()],
         ]));
 
@@ -640,10 +641,10 @@ describe('Financial Scorecard calculator', function () {
     });
 
     it('calculates the total income expense with list of expense adjustments', function () {
-        $period = Period::collection([
+        $period = Period::collect([
             period('2020', DataType::Interim),
             period('2021', DataType::Interim),
-        ]);
+        ], DataCollection::class);
 
         expect(Period::fromRequest($period))
             ->toHaveCount(2)
@@ -661,10 +662,10 @@ describe('Financial Scorecard calculator', function () {
             toYear: '2022',
             collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
             periods: Period::fromRequest(
-                Period::collection([
+                Period::collect([
                     period('2020'),
                     period('2021'),
-                ])
+                ], DataCollection::class)
             ),
         );
 
@@ -676,10 +677,10 @@ describe('Financial Scorecard calculator', function () {
             description: 'child description',
             toYear: '2023',
             collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
-            periods: Period::fromRequest(Period::collection([
+            periods: Period::fromRequest(Period::collect([
                 period('2021'),
                 period('2022', DataType::Finalised),
-            ])),
+            ], DataCollection::class)),
         );
 
         expect($aggregated = $consolidatedGroup->aggregate($aggregateChild))
@@ -715,7 +716,7 @@ function periodCle2020(): Period
         taxPaid: Money::make(130_000),
         interestPaid: Money::make(80_000),
         depreciationAmount: Money::make(6_432),
-        incomeExpenseAdjustments: IncomeExpenseAdjustment::collection([
+        incomeExpenseAdjustments: IncomeExpenseAdjustment::collect([
             [
                 'id' => '1',
                 'description' => 'PAYG',
@@ -726,7 +727,7 @@ function periodCle2020(): Period
                 'description' => 'Rent',
                 'amount' => 30_000,
             ],
-        ]),
+        ], DataCollection::class),
         ownersSalaryAdjustments: Money::make(-150_000),
         dividends: Money::make(175_000),
         balanceSheet: new BalanceSheet(
@@ -760,7 +761,7 @@ function periodCle2021(): Period
         taxPaid: Money::make(175_000),
         interestPaid: Money::make(82_000),
         depreciationAmount: Money::make(12_544),
-        incomeExpenseAdjustments: IncomeExpenseAdjustment::collection([
+        incomeExpenseAdjustments: IncomeExpenseAdjustment::collect([
             [
                 'id' => '1',
                 'description' => 'PAYG',
@@ -771,7 +772,7 @@ function periodCle2021(): Period
                 'description' => 'Rent',
                 'amount' => -13_000,
             ],
-        ]),
+        ], DataCollection::class),
         ownersSalaryAdjustments: Money::make(-150_000),
         dividends: Money::make(125_000),
         balanceSheet: new BalanceSheet(
@@ -809,7 +810,7 @@ function period(
         taxPaid: Money::make(15_000),
         interestPaid: Money::make(0),
         depreciationAmount: Money::make(8_000),
-        incomeExpenseAdjustments: IncomeExpenseAdjustment::collection([
+        incomeExpenseAdjustments: IncomeExpenseAdjustment::collect([
             [
                 'id' => '1',
                 'description' => 'PAYG',
@@ -820,7 +821,7 @@ function period(
                 'description' => 'Rent',
                 'amount' => 20000,
             ],
-        ]),
+        ], DataCollection::class),
         ownersSalaryAdjustments: Money::make(30_000),
         dividends: Money::make(5_000),
         balanceSheet: new BalanceSheet(

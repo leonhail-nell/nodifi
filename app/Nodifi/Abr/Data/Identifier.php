@@ -7,7 +7,6 @@ namespace App\Nodifi\Abr\Data;
 use App\Enums\YesNo;
 use App\Nodifi\Abr\Casts\AbrDateCast;
 use Carbon\CarbonInterface;
-use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -24,9 +23,9 @@ class Identifier extends Data
     #[WithCast(AbrDateCast::class)]
     public ?CarbonInterface $replacedFrom;
 
-    public static function prepareForPipeline(Collection $properties): Collection
+    public static function prepareForPipeline(array $properties): array
     {
-        $properties['isCurrentIndicator'] = ($properties->get('isCurrentIndicator') === 'Y') ? YesNo::Yes : YesNo::No;
+        $properties['isCurrentIndicator'] = ($properties['isCurrentIndicator'] === 'Y') ? YesNo::Yes : YesNo::No;
 
         return $properties;
     }

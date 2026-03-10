@@ -7,12 +7,13 @@ namespace App\Insights\Http\Controllers;
 use App\Insights\Data\Responses\InteractionData;
 use App\Insights\Http\Requests\GetInteractionsRequest;
 use Illuminate\Database\Eloquent\Builder;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 final readonly class GetInteractionsController
 {
     public function __invoke(GetInteractionsRequest $request)
     {
-        return InteractionData::collection(
+        return InteractionData::collect(
             $request->authenticatedUser()
                 ->insightsInteractions()
                 ->when(filled($request->string('filter')),
@@ -23,7 +24,8 @@ final readonly class GetInteractionsController
                 ->paginate(
                     perPage: $request->rowsPerPage(),
                     page: $request->page()
-                )
+                ),
+            PaginatedDataCollection::class
         );
     }
 }

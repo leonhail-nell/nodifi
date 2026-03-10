@@ -34,7 +34,7 @@ class PersonOccupancyHistoryData extends Data
         return new self(
             addresses: $occupancies
                 ->map(OccupancyData::fromOccupancy(...))
-                ->toArray(),
+                ->all(),
             totalOccupancyTime: self::toYearsMonths($person->total_occupancy_duration),
             hasSufficientHistory: $person->total_occupancy_duration->y >= self::REQUIRED_OCCUPANCY_HISTORY,
         );

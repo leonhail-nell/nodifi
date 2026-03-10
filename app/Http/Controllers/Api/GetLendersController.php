@@ -18,8 +18,11 @@ final readonly class GetLendersController
     public function __invoke(
         Request $request,
     ): DataCollection {
-        return LenderData::collection($request->authenticatedUser()->defaultGroup?->lenders()->orderBy('name')->get()
-            ->pushWhen($request->boolean('includeOther'), Lender::firstWhere('slug', LenderSlug::Other))
+        $lenders = $request->authenticatedUser()->defaultGroup?->lenders()->orderBy('name')->get() ?? collect();
+
+        return LenderData::collect(
+            $lenders->pushWhen($request->boolean('includeOther'), Lender::firstWhere('slug', LenderSlug::Other)),
+            DataCollection::class
         );
     }
 }

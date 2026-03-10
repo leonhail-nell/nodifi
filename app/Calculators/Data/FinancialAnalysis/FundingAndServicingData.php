@@ -32,7 +32,7 @@ class FundingAndServicingData extends Data
         return new static(
             charts: $analysis->funding_and_servicing_charts ?: collect(),
             comments: $analysis->funding_and_servicing_comments ?: '',
-            data: ServicingRatios::collection($analysis->calculator->input->periods->toCollection()->sortByDesc('year')->values()),
+            data: ServicingRatios::collect($analysis->calculator->input->periods->toCollection()->sortByDesc('year')->values(), DataCollection::class),
         );
     }
 }

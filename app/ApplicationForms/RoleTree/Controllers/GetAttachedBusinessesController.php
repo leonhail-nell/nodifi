@@ -12,7 +12,7 @@ class GetAttachedBusinessesController
 {
     public function __invoke(Application $application)
     {
-        return BusinessData::collection(
+        return BusinessData::collect(
             PartTree::make($application)->businesses()
         );
     }

@@ -31,7 +31,7 @@ class UserData extends Data
     public static function fromUser(User $user): UserData
     {
         /** @var \Spatie\LaravelData\DataCollection<\App\Data\Groups\GroupData> */
-        $groups = GroupData::collection($user->groups);
+        $groups = GroupData::collect($user->groups, DataCollection::class);
 
         return new self(
             $user->id,

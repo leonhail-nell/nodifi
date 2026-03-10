@@ -9,12 +9,13 @@ use App\ApplicationForms\Feasibility\Requests\GetBusinessCalculatorRequest;
 use App\Calculators\Enums\CalculatorType;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class GetBusinessCalculatorController extends Controller
 {
     public function __invoke(GetBusinessCalculatorRequest $request, Application $application)
     {
-        return BusinessCalculatorData::collection(
+        return BusinessCalculatorData::collect(
             $application->businesses()
                 ->whereHas(
                     'calculators',
@@ -24,7 +25,8 @@ class GetBusinessCalculatorController extends Controller
                 ->paginate(
                     perPage: $request->rowsPerPage(),
                     page: $request->page()
-                )
+                ),
+            PaginatedDataCollection::class
         );
     }
 }

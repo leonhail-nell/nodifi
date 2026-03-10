@@ -8,6 +8,7 @@ use App\Crm\Deals\Data\Responses\IndividualData;
 use App\Crm\Deals\Http\Requests\SearchRequest;
 use App\Models\Application\Application;
 use App\Models\Crm\RelatedContact;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 final readonly class SearchIndividualsController
 {
@@ -15,7 +16,7 @@ final readonly class SearchIndividualsController
         SearchRequest $request,
         Application $application,
     ) {
-        return IndividualData::collection($request
+        return IndividualData::collect($request
             ->authenticatedUser()
             ->defaultGroupOrFail()
             ->individuals()
@@ -29,7 +30,8 @@ final readonly class SearchIndividualsController
             ->paginate(
                 perPage: $request->rowsPerPage(),
                 page: $request->page(),
-            )
+            ),
+            PaginatedDataCollection::class
         );
     }
 }

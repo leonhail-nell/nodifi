@@ -25,7 +25,7 @@ class BasCalculatorInput extends CalculatorInput
         return new static(
             name: $request->input('name') ?: '',
             description: $request->input('description') ?: '',
-            fiscalQuarters: FiscalQuarter::collection($request->input('fiscalQuarters'))
+            fiscalQuarters: FiscalQuarter::collect($request->input('fiscalQuarters'), DataCollection::class)
         );
     }
 }

@@ -42,7 +42,6 @@ class GetSubmissions
             $query->where('owner_user_id', $request->userFilter());
         }
 
-        return ApplicationListData::collection($query->get())
-            ->toCollection();
+        return ApplicationListData::collect($query->get(), Collection::class);
     }
 }

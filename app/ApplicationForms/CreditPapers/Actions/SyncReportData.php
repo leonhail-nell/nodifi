@@ -87,13 +87,13 @@ class SyncReportData
 
     private function syncBusinesses(CreditPaper $creditPaper, Collection $businesses): DataCollection
     {
-        return Data\BusinessData::collection($businesses->map(
+        return Data\BusinessData::collect($businesses->map(
             fn ($business) => $creditPaper
                 ->report_data
                 ->businessDetails
                 ->filter(fn ($b) => $b->id === $business->id)
                 ->first() ?: Data\BusinessData::fromBusiness($business)
-        ));
+        ), DataCollection::class);
     }
 
     private function syncSpv(CreditPaper $creditPaper, Collection $spvPeople): array
@@ -115,18 +115,18 @@ class SyncReportData
 
     private function syncPeople(CreditPaper $creditPaper, Collection $people): DataCollection
     {
-        return Data\PersonData::collection($people->map(
+        return Data\PersonData::collect($people->map(
             fn ($person) => $creditPaper
                 ->report_data
                 ->personDetails
                 ->filter(fn ($b) => $b->id === $person->id)
                 ->first() ?: Data\PersonData::from($person)
-        ));
+        ), DataCollection::class);
     }
 
-    private function syncCalculators(?Data\FeasibilityData $feasibilityData, Collection $calculators)
+    private function syncCalculators(?Data\FeasibilityData $feasibilityData, Collection $calculators): DataCollection
     {
-        return Data\CalculatorData::collection($calculators
+        return Data\CalculatorData::collect($calculators
             ->reject->isFinancialScorecard()
             ->values()
             ->map(
@@ -134,12 +134,12 @@ class SyncReportData
                     ?->calculators
                     ->filter(fn ($c) => $c->id === $calculator->id)
                     ->first() ?: Data\CalculatorData::from($calculator)
-            ));
+            ), DataCollection::class);
     }
 
     private function syncBusinessFeasibilities(CreditPaper $creditPaper, Collection $businesses): DataCollection
     {
-        return Data\FeasibilityData::collection(
+        return Data\FeasibilityData::collect(
             $businesses
                 ->map(function (Business $business) use ($creditPaper) {
                     $existingData = $creditPaper
@@ -155,13 +155,14 @@ class SyncReportData
                     );
                 })
                 ->filter(fn (Data\FeasibilityData $feasibility) => filled($feasibility->calculators))
-                ->values()
+                ->values(),
+            DataCollection::class
         );
     }
 
     private function syncPersonFeasibilities(CreditPaper $creditPaper, Collection $people): DataCollection
     {
-        return Data\FeasibilityData::collection(
+        return Data\FeasibilityData::collect(
             $people
                 ->map(function (Person $person) use ($creditPaper) {
                     $existingData = $creditPaper
@@ -177,7 +178,8 @@ class SyncReportData
                     );
                 })
                 ->filter(fn (Data\FeasibilityData $feasibility) => filled($feasibility->calculators))
-                ->values()
+                ->values(),
+            DataCollection::class
         );
     }
 
@@ -219,13 +221,14 @@ class SyncReportData
         $structures = collect($creditPaper->report_data->businessStructureTree->structures?->toCollection() ?? []);
 
         return new Data\BusinessStructureTreeData(
-            structures: Data\BusinessStructureTreeNodeData::collection(
+            structures: Data\BusinessStructureTreeNodeData::collect(
                 $parts
                     ->map(fn ($part) => new Data\BusinessStructureTreeNodeData(
                         id: $part->id,
                         enabled: $structures->first(fn ($data) => $data->id === $part->id)->enabled ?? true,
                     ))
-                    ->all()
+                    ->all(),
+                DataCollection::class
             )
         );
     }
@@ -240,13 +243,14 @@ class SyncReportData
         $structures = collect($creditPaper->report_data->peopleStructureTree->structures?->toCollection() ?? []);
 
         return new Data\BusinessStructureTreeData(
-            structures: Data\BusinessStructureTreeNodeData::collection(
+            structures: Data\BusinessStructureTreeNodeData::collect(
                 $parts
                     ->map(fn ($part) => new Data\BusinessStructureTreeNodeData(
                         id: $part->id,
                         enabled: $structures->first(fn ($data) => $data->id === $part->id)->enabled ?? true,
                     ))
-                    ->all()
+                    ->all(),
+                DataCollection::class
             )
         );
     }

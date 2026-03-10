@@ -8,6 +8,7 @@ use App\Crm\Organisations\Http\Requests\GetIntroducerApplicableIndividualsReques
 use App\Data\ApplicableEntityData;
 use App\Models\Crm\Organisation;
 use Illuminate\Http\Response;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class GetIntroducerApplicableIndividualsController
 {
@@ -30,7 +31,7 @@ class GetIntroducerApplicableIndividualsController
             ->introducerIndividualsForBrokerGroup($organisation->owningBrokerGroup)
             ->pluck('id');
 
-        return ApplicableEntityData::collection($organisation
+        return ApplicableEntityData::collect($organisation
             ->owningBrokerGroup
             ->individuals()
             ->whereNotIn('id', $attachedIndividualIds)
@@ -38,7 +39,8 @@ class GetIntroducerApplicableIndividualsController
             ->paginate(
                 perPage: $request->rowsPerPage(),
                 page: $request->page(),
-            )
+            ),
+            PaginatedDataCollection::class
         );
     }
 }

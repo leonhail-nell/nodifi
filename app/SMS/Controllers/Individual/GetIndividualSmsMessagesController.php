@@ -48,6 +48,6 @@ final class GetIndividualSmsMessagesController
 
         $smsMessages->setCollection($groupConsecutive);
 
-        return SmsData::collection($smsMessages);
+        return SmsData::collect($smsMessages, PaginatedDataCollection::class);
     }
 }

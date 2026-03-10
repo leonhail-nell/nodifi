@@ -12,7 +12,7 @@ class GetAvailableRecipientsController
     public function __invoke(
         Application $application,
     ) {
-        return RecipientData::collection(
+        return RecipientData::collect(
             $application
                 ->people
                 ->filter->mobile_phone

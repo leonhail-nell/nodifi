@@ -9,12 +9,13 @@ use App\ApplicationForms\Feasibility\Requests\GetPeopleCalculatorRequest;
 use App\Calculators\Enums\CalculatorType;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class GetPeopleCalculatorController extends Controller
 {
     public function __invoke(GetPeopleCalculatorRequest $request, Application $application)
     {
-        return PersonCalculatorData::collection(
+        return PersonCalculatorData::collect(
             $application->people()
                 ->whereHas(
                     'calculators',
@@ -24,7 +25,8 @@ class GetPeopleCalculatorController extends Controller
                 ->paginate(
                     perPage: $request->rowsPerPage(),
                     page: $request->page()
-                )
+                ),
+            PaginatedDataCollection::class
         );
     }
 }

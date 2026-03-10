@@ -21,6 +21,7 @@ use App\Nodifi\Serviceability\Calculator\Plenti;
 use App\Nodifi\Serviceability\Calculator\SocietyOne;
 use App\Nodifi\Serviceability\Calculator\Wisr;
 use App\Nodifi\Serviceability\DataTransferObjects\ServiceabilityInput;
+use Spatie\LaravelData\DataCollection;
 
 class CalculateServiceability
 {
@@ -48,9 +49,9 @@ class CalculateServiceability
     {
         $input = ServiceabilityInput::fromRequest($request);
 
-        return LenderData::collection(collect($this->calculators)
+        return LenderData::collect(collect($this->calculators)
             ->map(function ($calculator) use ($input) {
                 return LenderData::fromServiceabilityResult($calculator::make($input));
-            }));
+            }), DataCollection::class);
     }
 }

@@ -12,7 +12,7 @@ class GetAccommodationExpensesController
     public function __invoke(
         Application $application,
     ) {
-        return ExpenseData::collection($application
+        return ExpenseData::collect($application
             ->expenses
             ->filter->isAccommodationExpense()
             ->values()

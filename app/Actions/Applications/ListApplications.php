@@ -9,6 +9,7 @@ use App\Enums\Applications\ApplicationList;
 use App\Http\Requests\Pages\ListApplicationsRequest;
 use App\Models\Application\Application;
 use Illuminate\Database\Eloquent\Builder;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class ListApplications
 {
@@ -44,13 +45,14 @@ class ListApplications
             )
             ->when($list, fn (Builder $applications) => $this->filterByApplicationList($applications, $list));
 
-        return ApplicationListData::collection($applications
+        return ApplicationListData::collect($applications
             ->orderBy($request->sortField('created_at'), $request->sortOrder())
             ->paginate(
                 perPage: $request->rowsPerPage(),
                 page: $request->page()
             )
-            ->withQueryString()
+            ->withQueryString(),
+            PaginatedDataCollection::class
         );
     }
 

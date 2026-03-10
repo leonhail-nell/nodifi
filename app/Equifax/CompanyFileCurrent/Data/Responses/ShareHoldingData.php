@@ -35,9 +35,9 @@ class ShareHoldingData extends Data
             numberHeld: Arr::get($share, 'ns7:number-held', ''),
             beneficiallyOwned: YesNo::from(Arr::get($share, 'ns7:beneficially-owned')),
             fullyPaid: YesNo::from(Arr::get($share, 'ns7:fully-paid')),
-            members: OfficerData::collection(collect(self::toInnerArrayItem(Arr::get($array, 'ns7:members.ns7:member') ?: []))->map(
+            members: OfficerData::collect(collect(self::toInnerArrayItem(Arr::get($array, 'ns7:members.ns7:member') ?: []))->map(
                 fn ($member) => OfficerData::fromArray($member, $share)
-            )),
+            ), DataCollection::class),
         );
     }
 }

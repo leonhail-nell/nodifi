@@ -16,6 +16,7 @@ use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\User;
 use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
 use Illuminate\Support\Carbon;
+use Spatie\LaravelData\DataCollection;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -178,14 +179,14 @@ it('syncs structure data', function () {
     $reportData = $this->paper->report_data;
     $spv = $this->application->loan->specialPurposeVehicles()->first();
     $reportData->businessStructureTree = new BusinessStructureTreeData(
-        structures: BusinessStructureTreeNodeData::collection([
+        structures: BusinessStructureTreeNodeData::collect([
             new BusinessStructureTreeNodeData(
                 id: $this->paper->application->loan->primaryStructure()->id,
             ),
             new BusinessStructureTreeNodeData(
                 id: $spv->id,
             ),
-        ])
+        ], DataCollection::class)
     );
     $this->paper->update([
         'report_data' => $reportData,

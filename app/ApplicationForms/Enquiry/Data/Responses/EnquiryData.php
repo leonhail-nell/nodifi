@@ -41,7 +41,7 @@ class EnquiryData extends Data
         return new self(
             id: $application->id,
             applicationGuid: $application->guid,
-            keyContacts: KeyContactData::collection($application->people->filter->isKeyContact()->values()),
+            keyContacts: KeyContactData::collect($application->people->filter->isKeyContact()->values(), DataCollection::class),
             primaryBorrower: BorrowerData::tryFrom($application->primaryBusiness() ?: $application->primaryApplicant()),
             initialRequirements: $application->commercialEnquiry?->initial_requirements ?: '',
             customerBackground: $application->commercialEnquiry?->customer_background ?: '',
@@ -50,7 +50,7 @@ class EnquiryData extends Data
             numberOfEmployees: $application->commercialEnquiry?->number_of_employees,
             primaryBank: CommercialLenderData::tryFrom($application->commercialEnquiry?->primaryBank ?: $application->commercialEnquiry?->other_bank),
             tenureWithBank: $application->commercialEnquiry?->tenure_with_primary_bank,
-            otherLenders: CommercialLenderData::collection($application->commercialEnquiry?->all_other_lenders ?: []),
+            otherLenders: CommercialLenderData::collect($application->commercialEnquiry?->all_other_lenders ?: [], DataCollection::class),
             financialConduct: $application->commercialEnquiry?->financial_conduct,
             atoConduct: $application->commercialEnquiry?->ato_conduct,
         );

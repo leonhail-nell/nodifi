@@ -7,6 +7,7 @@ namespace App\Crm\Organisations\Http\Controllers;
 use App\Crm\Organisations\Http\Requests\GetApplicableOrganisationsRequest;
 use App\Data\ApplicableEntityData;
 use App\Models\Crm\Organisation;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class GetApplicableOrganisationsController
 {
@@ -14,7 +15,7 @@ class GetApplicableOrganisationsController
         Organisation $organisation,
         GetApplicableOrganisationsRequest $request,
     ) {
-        return ApplicableEntityData::collection($request
+        return ApplicableEntityData::collect($request
             ->authenticatedUser()
             ->defaultGroupOrFail()
             ->organisations()
@@ -44,7 +45,8 @@ class GetApplicableOrganisationsController
             ->paginate(
                 perPage: $request->rowsPerPage(),
                 page: $request->page(),
-            )
+            ),
+            PaginatedDataCollection::class
         );
     }
 }

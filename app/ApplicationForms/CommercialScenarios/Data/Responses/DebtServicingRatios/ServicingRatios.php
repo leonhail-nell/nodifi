@@ -28,7 +28,7 @@ class ServicingRatios extends Data
     {
         return new static(
             years: $years,
-            data: ServicingRatioData::collection([
+            data: ServicingRatioData::collect([
                 ServicingRatioData::from(
                     $existingServicingRatios->map->debtToEbitda,
                     $years,
@@ -44,7 +44,7 @@ class ServicingRatios extends Data
                     $years,
                     ServicingRatioData::INTEREST_DEBT
                 ),
-            ]),
+            ], DataCollection::class),
         );
     }
 
@@ -56,7 +56,7 @@ class ServicingRatios extends Data
     {
         return new static(
             years: $years,
-            data: ServicingRatioData::collection([
+            data: ServicingRatioData::collect([
                 ServicingRatioData::from(
                     $proposedServicingRatios->map->debtToEbitda,
                     $years,
@@ -72,7 +72,7 @@ class ServicingRatios extends Data
                     $years,
                     ServicingRatioData::INTEREST_DEBT
                 ),
-            ]),
+            ], DataCollection::class),
         );
     }
 }

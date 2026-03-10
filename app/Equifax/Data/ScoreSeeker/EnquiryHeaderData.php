@@ -9,7 +9,6 @@ use App\Equifax\Data\ScoreSeeker\Mapper\ScoreSeekerCaseMapper;
 use App\Equifax\Enums\DataLevel;
 use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\PermissionTypeCode;
-use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\MapOutputName;
 
 #[MapOutputName(ScoreSeekerCaseMapper::class)]
@@ -22,9 +21,9 @@ class EnquiryHeaderData extends Data
         public DataLevel $productDataLevelCode = DataLevel::Comprehensive,
     ) {}
 
-    public static function prepareForPipeline(Collection $properties): Collection
+    public static function prepareForPipeline(array $properties): array
     {
-        $properties['permissionTypeCode'] = PermissionType::from($properties->get('permissionType'))->toCode();
+        $properties['permissionTypeCode'] = PermissionType::from($properties['permissionType'])->toCode();
 
         return $properties;
     }

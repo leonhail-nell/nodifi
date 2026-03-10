@@ -8,6 +8,7 @@ use App\Crm\Deals\Data\Responses\OrganisationData;
 use App\Crm\Deals\Http\Requests\SearchRequest;
 use App\Models\Application\Application;
 use App\Models\Crm\RelatedContact;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 final readonly class SearchOrganisationsController
 {
@@ -15,7 +16,7 @@ final readonly class SearchOrganisationsController
         SearchRequest $request,
         Application $application,
     ) {
-        return OrganisationData::collection($request
+        return OrganisationData::collect($request
             ->authenticatedUser()
             ->defaultGroupOrFail()
             ->organisations()
@@ -29,7 +30,8 @@ final readonly class SearchOrganisationsController
             ->paginate(
                 perPage: $request->rowsPerPage(),
                 page: $request->page(),
-            )
+            ),
+            PaginatedDataCollection::class
         );
     }
 }

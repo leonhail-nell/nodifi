@@ -46,8 +46,9 @@ class CalculatorData extends Data
             input: $calculator->input,
             output: CalculatorOutput::fromCalculator($calculator),
             analysis: ! is_null($calculator->input) ? FinancialAnalysisData::optional($calculator->analysis) : null,
-            parties: PartyData::collection(
+            parties: PartyData::collect(
                 $calculator->businesses->merge($calculator->people),
+                DataCollection::class
             ),
             aggregationMethod: static::aggregationMethod($calculator),
             dataSource: $calculator->data_source,

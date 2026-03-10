@@ -122,7 +122,7 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
             monthlyFee: Money::make($input['monthlyFee'] ?? null)->toDecimal(),
             brokerage: FixedPayment::fromArray($input['brokerage'] ?? []),
             itcApplies: (bool) ($input['itcApplies'] ?? ''),
-            structuredPayments: collect($input['structuredPayments'] ?? [])->map(ScheduledPayment::fromArray(...))->toArray(),
+            structuredPayments: collect($input['structuredPayments'] ?? [])->map(ScheduledPayment::fromArray(...))->all(),
             regularRepaymentAdjustment: $input['regularRepaymentAdjustment'] ?? '0.00',
             notes: $input['notes'] ?? '',
         );
@@ -169,7 +169,7 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
             itcApplies: $details->itcApplies,
             structuredPayments: $details->scheduledPayments
                 ->map->toCalculatorInput()
-                ->toArray(),
+                ->all(),
             regularRepaymentAdjustment: $details->adjustedRegularRepayment()->toDecimal(),
             notes: '',
             lender: $details->lender ? LenderData::fromLender($details->lender) : null,
@@ -269,7 +269,12 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
             isCarLoan: $this->isCarLoan,
             lctApplies: $this->lctApplies,
             isFuelEfficient: $this->fuelEfficient,
-            additionalPayments: collect($this->structuredPayments)->map(AdditionalPayment::fromArray(...)),
+            additionalPayments: collect($this->structuredPayments)->map(fn (ScheduledPayment $payment) => new AdditionalPayment(
+                period: $payment->period,
+                date: $payment->date,
+                amount: Money::make($payment->paymentAmount),
+                plusRegularPayment: $payment->plusRegularPayment,
+            )),
             purchaseAmountExGst: Money::make($this->purchaseAmountExGst),
             isGstExempt: $this->isGstExempt,
         );

@@ -27,7 +27,7 @@ class PropertyTotal extends Data
     public static function fromPropertyDataCollection(Collection $properties): self
     {
         return new static(
-            grossValues: $grossValues = PropertyGross::collection($properties),
+            grossValues: $grossValues = PropertyGross::collect($properties, DataCollection::class),
             totalProperties: $properties->map->units->sum(),
             grossRealisableValue: $grossValues->reduce(fn (Money $carry, PropertyGross $property) => $carry->add($property->grossValue), Money::make(0)),
         );

@@ -17,6 +17,7 @@ use App\ReferralHubs\Data\ReferralFees\ReferralFeeData;
 use App\User;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Spatie\LaravelData\DataCollection;
 use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
@@ -54,32 +55,32 @@ describe(CreatePendingReferralHubAgreement::class, function () {
                 user: $this->hubUser,
                 group: $this->user->defaultGroup,
                 referralHub: $this->hub,
-                referralFees: ReferralFeeData::collection(
-                    [
-                        new ReferralFeeData(
-                            loanType: ReferralHubLoanType::ConsumerAsset,
-                            feeType: ReferralHubFeeType::FlatFee,
-                            description: '',
-                            fees: collect([
-                                new FlatFeeData(
-                                    minimumNaf: Money::make(900),
-                                    maximumNaf: Money::make(4000),
-                                    feePaid: Money::make(200)
-                                ),
-                            ])
-                        ),
+                referralFees: ReferralFeeData::collect(
+                    [new ReferralFeeData(
+                        loanType: ReferralHubLoanType::ConsumerAsset,
+                        feeType: ReferralHubFeeType::FlatFee,
+                        description: '',
+                        fees: [
+                            new FlatFeeData(
+                                minimumNaf: Money::make(900),
+                                maximumNaf: Money::make(4000),
+                                feePaid: Money::make(200)
+                            ),
+                        ]
+                    ),
                         new ReferralFeeData(
                             loanType: ReferralHubLoanType::PersonalLoan,
                             feeType: ReferralHubFeeType::Percentage,
                             description: '',
-                            fees: collect([
+                            fees: [
                                 new PercentageFeeData(
                                     amount: 200.5,
                                     maximum: Money::make(2000),
                                 ),
-                            ])
+                            ]
                         ),
-                    ]
+                    ],
+                    DataCollection::class
                 ))
         )->toBeInstanceOf(ReferralHubAgreement::class)
             ->and($referralHubAgreement)

@@ -38,7 +38,7 @@ class ServicingExercise extends Data
         return new static(
             businessName: $availableServicings->first()->name,
             years: $years,
-            data: ServicingExerciseData::collection([
+            data: ServicingExerciseData::collect([
                 ServicingExerciseData::from(
                     $availableServicings->map->netProfitBeforeTax,
                     $years,
@@ -64,7 +64,7 @@ class ServicingExercise extends Data
                     $years,
                     ServicingExerciseData::OWNERS_SALARY_ADJUSTMENTS
                 ),
-            ]),
+            ], DataCollection::class),
         );
     }
 
@@ -76,7 +76,7 @@ class ServicingExercise extends Data
         return new static(
             businessName: $proposedCommitment->name,
             years: $years,
-            data: ServicingExerciseData::collection(
+            data: ServicingExerciseData::collect(
                 $proposedCommitment->repayments->map(
                     fn (CommittedRepayment $committedRepayment) => ServicingExerciseData::from(
                         collect($years)->map(fn () => $committedRepayment->proposedAnnualRepayment),
@@ -84,6 +84,7 @@ class ServicingExercise extends Data
                         $committedRepayment->proposedProduct->value,
                     ),
                 ),
+                DataCollection::class
             ),
         );
     }
@@ -97,13 +98,13 @@ class ServicingExercise extends Data
         return new static(
             businessName: null,
             years: $years,
-            data: ServicingExerciseData::collection([
+            data: ServicingExerciseData::collect([
                 ServicingExerciseData::from(
                     $calculations,
                     $years,
                     $label,
                 ),
-            ]),
+            ], DataCollection::class),
         );
     }
 }

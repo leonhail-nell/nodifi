@@ -7,6 +7,7 @@ namespace App\ApplicationForms\CommercialScenarios\Controllers;
 use App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioRowData;
 use App\ApplicationForms\CommercialScenarios\Requests\GetScenariosRequest;
 use App\Models\Application\Application;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class GetScenariosController
 {
@@ -14,13 +15,14 @@ class GetScenariosController
     {
         $perPage = $request->get('per_page') ? $request->rowsPerPage() : $application->commercialScenarios()->count();
 
-        return CommercialScenarioRowData::collection(
+        return CommercialScenarioRowData::collect(
             $application->commercialScenarios()
                 ->orderBy('created_at', 'desc')
                 ->paginate(
                     perPage: $perPage,
                     page: $request->page()
-                )
+                ),
+            PaginatedDataCollection::class
         );
     }
 }

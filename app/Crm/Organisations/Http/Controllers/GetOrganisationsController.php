@@ -12,6 +12,7 @@ use App\Models\Crm\Organisation;
 use App\Nodifi\Support\PartTree\PartGroup;
 use Illuminate\Database\Eloquent\Builder;
 use Spatie\Activitylog\Models\Activity;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class GetOrganisationsController
 {
@@ -20,7 +21,7 @@ class GetOrganisationsController
         $view = $request->enum('view', ListViewOption::class) ?: ListViewOption::All;
         $user = $request->authenticatedUser();
 
-        return OrganisationRowData::collection(
+        return OrganisationRowData::collect(
             $user
                 ->defaultGroupOrFail()
                 ->organisations()
@@ -132,7 +133,8 @@ class GetOrganisationsController
                 ->paginate(
                     perPage: $request->rowsPerPage(),
                     page: $request->page(),
-                )
+                ),
+            PaginatedDataCollection::class
         );
     }
 }

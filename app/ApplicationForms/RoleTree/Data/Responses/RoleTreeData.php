@@ -35,7 +35,7 @@ class RoleTreeData extends Data
             hasConsolidatedGroup: (bool) $application->loan?->hasConsolidatedGroup(),
             consolidatedGroupName: $application->loan?->consolidated_group_name ?: '',
             financialScorecardId: static::getFinancialScorecardId($partTree, $application),
-            structures: NodeData::collection($structures)
+            structures: NodeData::collect($structures, DataCollection::class)
         );
     }
 
@@ -47,7 +47,7 @@ class RoleTreeData extends Data
             hasConsolidatedGroup: false,
             consolidatedGroupName: '',
             financialScorecardId: '',
-            structures: NodeData::collection($structures)
+            structures: NodeData::collect($structures, DataCollection::class)
         );
     }
 

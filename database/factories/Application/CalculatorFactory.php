@@ -17,6 +17,7 @@ use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\PropertyData;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\StructuredPayments\Data\Input\FixedPayment;
+use App\Calculators\StructuredPayments\Data\Input\ScheduledPayment;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
@@ -28,6 +29,7 @@ use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
+use Spatie\LaravelData\DataCollection;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\Calculator>
@@ -45,7 +47,7 @@ class CalculatorFactory extends Factory
             'input' => new BasCalculatorInput(
                 name: 'Happy Hogan',
                 description: "This is a test of the ship's navigation computer.",
-                fiscalQuarters: FiscalQuarter::collection([
+                fiscalQuarters: FiscalQuarter::collect([
                     new FiscalQuarter(
                         endDate: CarbonImmutable::parse('2023-06-30'),
                         totalSalesExGst: Money::make(1_000_000),
@@ -55,7 +57,7 @@ class CalculatorFactory extends Factory
                         adjustments: Money::make(1_000),
                         salariesAndWages: Money::make(250_000),
                     ),
-                ])
+                ], DataCollection::class)
             ),
             'data_source' => DataSource::All,
         ];
@@ -317,7 +319,7 @@ class CalculatorFactory extends Factory
                 description: 'A summary of Smith Scaffolding property investments.',
                 sellingPercentage: 13,
                 totalPresales: Money::make(50000),
-                properties: PropertyData::collection([
+                properties: PropertyData::collect([
                     new PropertyData(
                         index: 0,
                         typeOfProperty: 'Apartment',
@@ -330,7 +332,7 @@ class CalculatorFactory extends Factory
                         units: '1',
                         unitValue: Money::make(1000000)
                     ),
-                ]),
+                ], DataCollection::class),
                 developmentCosts: new DevelopmentCosts(
                     acquisition: new Acquisition(
                         landValuation: $fixedCost,
@@ -449,24 +451,24 @@ class CalculatorFactory extends Factory
                 brokerage: new FixedPayment(method: FinancialMethod::Dollar, amount: '2000.00', percentage: '0'),
                 itcApplies: false,
                 structuredPayments: [
-                    [
+                    ScheduledPayment::fromArray([
                         'period' => 1,
                         'date' => Date::today(),
                         'paymentAmount' => '2000.00',
                         'plusRegularPayment' => false,
-                    ],
-                    [
+                    ]),
+                    ScheduledPayment::fromArray([
                         'period' => 25,
                         'date' => Date::today()->addMonths(25),
                         'paymentAmount' => '2000.00',
                         'plusRegularPayment' => false,
-                    ],
-                    [
+                    ]),
+                    ScheduledPayment::fromArray([
                         'period' => 36,
                         'date' => Date::today()->addMonths(36),
                         'paymentAmount' => '1500.00',
                         'plusRegularPayment' => false,
-                    ],
+                    ]),
                 ],
                 regularRepaymentAdjustment: '0.00',
                 notes: 'These are some notes',

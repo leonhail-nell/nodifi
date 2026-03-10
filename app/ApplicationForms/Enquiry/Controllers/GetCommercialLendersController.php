@@ -13,7 +13,7 @@ class GetCommercialLendersController extends Controller
 {
     public function __invoke()
     {
-        return CommercialLenderData::collection(
+        return CommercialLenderData::collect(
             Lender::query()->supports(LenderFeature::CommercialLending)
                 ->orderBy('name')
                 ->get()

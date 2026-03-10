@@ -9,6 +9,7 @@ use App\ApplicationForms\Data\Responses\PersonData;
 use App\Models\Application\Application;
 use App\Models\Application\CommercialScenario;
 use App\Nodifi\Support\PartTree\PartTree;
+use Spatie\LaravelData\DataCollection;
 
 class GetAvailableScenarioSecuritiesOwners
 {
@@ -19,8 +20,8 @@ class GetAvailableScenarioSecuritiesOwners
         $roleTree = PartTree::make($application);
 
         return [
-            'businesses' => BusinessData::collection($roleTree->businesses()),
-            'people' => PersonData::collection($roleTree->people()),
+            'businesses' => BusinessData::collect($roleTree->businesses(), DataCollection::class),
+            'people' => PersonData::collect($roleTree->people(), DataCollection::class),
         ];
     }
 }

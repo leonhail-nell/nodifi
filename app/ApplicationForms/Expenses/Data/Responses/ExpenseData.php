@@ -37,7 +37,7 @@ class ExpenseData extends Data
             kind: KindData::fromKind($expense->kind),
             address: AddressData::tryFrom($expense->address),
             owner: $expense->people->map->display_name->join(' and '),
-            assignedPeople: PersonData::collection($expense->people),
+            assignedPeople: PersonData::collect($expense->people, DataCollection::class),
             amount: Money::make($expense->payment_amount ?: 0),
             frequency: Frequency::whenFilled($expense->payment_frequency),
             monthlyAmount: $expense->monthly_amount

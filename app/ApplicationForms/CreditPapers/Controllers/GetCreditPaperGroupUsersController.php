@@ -7,6 +7,7 @@ namespace App\ApplicationForms\CreditPapers\Controllers;
 use App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperContent\BrokerContactDetailsUserData;
 use App\Models\Application\Application;
 use App\Models\Application\CreditPaper;
+use Spatie\LaravelData\DataCollection;
 
 class GetCreditPaperGroupUsersController
 {
@@ -14,8 +15,9 @@ class GetCreditPaperGroupUsersController
         Application $application,
         CreditPaper $creditPaper,
     ) {
-        return collect(BrokerContactDetailsUserData::collection(
-            $creditPaper->application->group?->users->filter->active
+        return collect(BrokerContactDetailsUserData::collect(
+            $creditPaper->application->group?->users->filter->active ?? collect(),
+            DataCollection::class
         )->toCollection())
             ->sortBy('name')
             ->values()

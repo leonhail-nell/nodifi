@@ -10,6 +10,7 @@ use App\Data\Applications\ApplicationRowData;
 use App\Enums\Applications\ListProduct;
 use App\Enums\Applications\ListStatus;
 use App\Http\Requests\Api\Applications\GetApplicationsRequest;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 final readonly class GetApplicationsController
 {
@@ -19,7 +20,7 @@ final readonly class GetApplicationsController
     ) {
         $user = $request->authenticatedUser();
 
-        return ApplicationRowData::collection($getApplications->__invoke(
+        return ApplicationRowData::collect($getApplications->__invoke(
             user: $user,
             page: $request->page(),
             perPage: $request->rowsPerPage(),
@@ -41,6 +42,6 @@ final readonly class GetApplicationsController
             filterCommercial: $request->collect('product')
                 ->contains(ListProduct::Commercial->value),
             recentlyViewed: $request->input('view') === ListViewOption::RecentlyViewed->value && ($user->defaultGroup->can_access_new_crm ?? false)
-        ));
+        ), PaginatedDataCollection::class);
     }
 }

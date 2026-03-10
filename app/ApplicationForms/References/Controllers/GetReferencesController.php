@@ -11,7 +11,7 @@ class GetReferencesController
 {
     public function __invoke(Application $application)
     {
-        return ReferenceData::collection($application
+        return ReferenceData::collect($application
             ->references
         );
     }

@@ -15,10 +15,11 @@ final class GetTodosController
      */
     public function __invoke(Application $application): DataCollection
     {
-        return TodoData::collection(
+        return TodoData::collect(
             $application->todos()
                 ->latest()
-                ->get()
+                ->get(),
+            DataCollection::class
         );
     }
 }

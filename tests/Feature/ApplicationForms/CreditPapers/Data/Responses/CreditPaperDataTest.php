@@ -17,6 +17,7 @@ use App\Models\Application\CreditPaper;
 use App\Models\Application\Person;
 use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
 use Illuminate\Support\Facades\Date;
+use Spatie\LaravelData\DataCollection;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)->group('ApplicationForms');
@@ -105,12 +106,12 @@ describe(FeasibilityCalculatorData::class, function () {
                 ]),
                 new CreditPapers\FeasibilityData(
                     id: 'not used',
-                    calculators: CreditPapers\CalculatorData::collection([
+                    calculators: CreditPapers\CalculatorData::collect([
                         new CreditPapers\CalculatorData(
                             id: '1234',
                             enabled: true,
                         ),
-                    ])
+                    ], DataCollection::class)
                 )
             )
         )
@@ -130,12 +131,12 @@ describe(FeasibilityCalculatorData::class, function () {
                 ]),
                 new CreditPapers\FeasibilityData(
                     id: 'not used',
-                    calculators: CreditPapers\CalculatorData::collection([
+                    calculators: CreditPapers\CalculatorData::collect([
                         new CreditPapers\CalculatorData(
                             id: '1234',
                             enabled: true
                         ),
-                    ])
+                    ], DataCollection::class)
                 ),
             )
         )

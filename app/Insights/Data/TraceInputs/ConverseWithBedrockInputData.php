@@ -28,7 +28,7 @@ class ConverseWithBedrockInputData extends TraceInputData
         return new self(
             userQuery: $context->userQuery,
             conversationHistory: $context->conversationHistory?->values()->toArray(),
-            retrievalResults: $context->retrievalResults?->values()->toArray(),
+            retrievalResults: $context->retrievalResults?->values()->all(),
             llmModel: $context->llmModel,
             temperature: $context->temperature,
             stream: $context->stream,

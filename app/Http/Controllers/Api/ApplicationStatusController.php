@@ -11,6 +11,6 @@ class ApplicationStatusController
 {
     public function __invoke(
     ) {
-        return ApplicationStatusData::collection(ApplicationStatus::toValues());
+        return ApplicationStatusData::collect(ApplicationStatus::toValues());
     }
 }

@@ -8,6 +8,7 @@ use App\Crm\Organisations\Http\Requests\GetApplicableKeyContactsRequest;
 use App\Data\ApplicableEntityData;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class GetApplicableKeyContactsController
 {
@@ -24,7 +25,7 @@ class GetApplicableKeyContactsController
             ->pluck('child.id')
             ->filter();
 
-        return ApplicableEntityData::collection($request
+        return ApplicableEntityData::collect($request
             ->authenticatedUser()
             ->defaultGroupOrFail()
             ->individuals()
@@ -39,7 +40,8 @@ class GetApplicableKeyContactsController
             ->paginate(
                 perPage: $request->rowsPerPage(),
                 page: $request->page(),
-            )
+            ),
+            PaginatedDataCollection::class
         );
     }
 }

@@ -11,7 +11,7 @@ final readonly class GetConsoleInteractionsController
 {
     public function __invoke(Request $request)
     {
-        return InteractionData::collection(
+        return InteractionData::collect(
             $request->authenticatedUser()
                 ->insightsInteractions()
                 ->latest()

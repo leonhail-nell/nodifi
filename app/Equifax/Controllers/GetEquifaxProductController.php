@@ -12,7 +12,7 @@ class GetEquifaxProductController
 {
     public function __invoke(Request $request)
     {
-        return ProductData::collection(
+        return ProductData::collect(
             collect(Product::cases())
                 ->reject(fn (Product $product) => $product === Product::CompanyFileComprehensive)
                 ->values()

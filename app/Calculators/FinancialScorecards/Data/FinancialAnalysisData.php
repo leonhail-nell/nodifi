@@ -23,7 +23,7 @@ class FinancialAnalysisData extends Data
     {
         $this->profitabilities = Profitability::fromPeriods(...$scorecard->periods);
         $this->cashFlows = CashFlow::fromPeriods(...$scorecard->periods);
-        $this->cashRatios = FinancialAnalysisCashRatio::collection($scorecard->periods);
+        $this->cashRatios = FinancialAnalysisCashRatio::collect($scorecard->periods, DataCollection::class);
     }
 
     public static function fromScorecard(Scorecard $scorecard): static

@@ -14,7 +14,7 @@ class GetAccommodationExpensesForPersonController
         Application $application,
         Person $person,
     ) {
-        return ExpenseData::collection($person
+        return ExpenseData::collect($person
             ->expenses
             ->filter->isAccommodationExpense()
             ->values()

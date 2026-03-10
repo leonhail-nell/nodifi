@@ -17,7 +17,7 @@ class RetrieveQueriesOutputData extends TraceOutputData
     public static function fromKnowledgeBaseRagContext(KnowledgeBaseRagContext $context): self
     {
         return new self(
-            retrievalResults: $context->retrievalResults?->values()->toArray(),
+            retrievalResults: $context->retrievalResults?->values()->all(),
         );
     }
 }

@@ -98,35 +98,35 @@ class CompanyFileCurrentData extends EquifaxResponseData
                 'ns5:asic-organisation-extract.ns7:company-details') ?: []),
             organisation: OrganisationData::fromArray(Arr::get($company,
                 'ns5:asic-organisation-extract.ns7:organisation-details.ns7:organisation-detail') ?: []),
-            addresses: AddressData::collection(collect(self::toInnerArrayItem($addresses))->map(
+            addresses: AddressData::collect(collect(self::toInnerArrayItem($addresses))->map(
                 fn ($address) => AddressData::fromArray($address)
-            )),
-            officers: OfficerData::collection(collect(self::toInnerArrayItem($officers))->map(
+            ), DataCollection::class),
+            officers: OfficerData::collect(collect(self::toInnerArrayItem($officers))->map(
                 fn ($officer) => OfficerData::fromArray($officer)
-            )),
+            ), DataCollection::class),
             shareStructure: ShareStructureData::fromArray(Arr::get($company,
                 'ns5:asic-organisation-extract.ns7:share-structure.ns7:share-capital') ?: []),
-            shareHoldings: ShareHoldingData::collection(collect(self::toInnerArrayItem($shareHoldings))->map(
+            shareHoldings: ShareHoldingData::collect(collect(self::toInnerArrayItem($shareHoldings))->map(
                 fn ($shareHolding) => ShareHoldingData::fromArray($shareHolding)
-            )),
-            documents: DocumentData::collection(collect(self::toInnerArrayItem($documents))->map(
+            ), DataCollection::class),
+            documents: DocumentData::collect(collect(self::toInnerArrayItem($documents))->map(
                 fn ($document) => DocumentData::fromArray($document)
-            )),
-            externalAdminDocuments: DocumentData::collection(collect(self::toInnerArrayItem($externalDocuments))->map(
+            ), DataCollection::class),
+            externalAdminDocuments: DocumentData::collect(collect(self::toInnerArrayItem($externalDocuments))->map(
                 fn ($externalDocument) => DocumentData::fromArray($externalDocument)
-            )),
-            preAsicDocuments: DocumentData::collection(collect(self::toInnerArrayItem($preAsicDocuments))->map(
+            ), DataCollection::class),
+            preAsicDocuments: DocumentData::collect(collect(self::toInnerArrayItem($preAsicDocuments))->map(
                 fn ($preAsicDocument) => DocumentData::fromArray($preAsicDocument)
-            )),
-            financialReports: FinancialReportData::collection(collect(self::toInnerArrayItem($financialReports))->map(
+            ), DataCollection::class),
+            financialReports: FinancialReportData::collect(collect(self::toInnerArrayItem($financialReports))->map(
                 fn ($financialReport) => FinancialReportData::fromArray($financialReport)
-            )),
-            annualReturns: AnnualReturnData::collection(collect(self::toInnerArrayItem($annualReturns))->map(
+            ), DataCollection::class),
+            annualReturns: AnnualReturnData::collect(collect(self::toInnerArrayItem($annualReturns))->map(
                 fn ($annualReturn) => AnnualReturnData::fromArray($annualReturn)
-            )),
-            charges: ChargeData::collection(collect(self::toInnerArrayItem($charges))->map(
+            ), DataCollection::class),
+            charges: ChargeData::collect(collect(self::toInnerArrayItem($charges))->map(
                 fn ($charge) => ChargeData::fromArray($charge)
-            )),
+            ), DataCollection::class),
             generalMessages: collect(self::toInnerArrayItem($generalMessages))->map(
                 fn ($generalMessage) => trim(Arr::get($generalMessage, 'cfc:message-string', ''))
             ),

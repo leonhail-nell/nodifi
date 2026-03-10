@@ -8,6 +8,7 @@ use App\Data\Groups\GroupListData;
 use App\Models\Application\Group;
 use App\User;
 use Illuminate\Contracts\Database\Eloquent\Builder;
+use Spatie\LaravelData\DataCollection;
 
 class GetAccessibleGroups
 {
@@ -27,6 +28,6 @@ class GetAccessibleGroups
             ->when(! is_null($forUser), fn (Builder $query) => $query->accessible($forUser))
             ->when(filled($nameFilter), fn (Builder $query) => $query->whereNameLike((string) $nameFilter));
 
-        return GroupListData::collection($query->get());
+        return GroupListData::collect($query->get(), DataCollection::class);
     }
 }

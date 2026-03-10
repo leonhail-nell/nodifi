@@ -33,8 +33,9 @@ class ServicingRatioData extends Data
     {
         return new static(
             label: $type,
-            values: ServicingRatioValue::collection(
+            values: ServicingRatioValue::collect(
                 $values->map(fn (string $value, int $index) => new ServicingRatioValue(year: $years[$index], data: $value)),
+                DataCollection::class
             ),
         );
     }

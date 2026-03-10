@@ -29,7 +29,7 @@ class AutocompleteRequest extends Request
 
     public function createDtoFromResponse(Response $response): DataCollection
     {
-        return SimpleAddress::collection($response->json('predictions'));
+        return SimpleAddress::collect($response->json('predictions'), DataCollection::class);
     }
 
     protected function defaultQuery(): array

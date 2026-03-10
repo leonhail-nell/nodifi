@@ -39,12 +39,12 @@ class Input extends CalculatorInput
     {
         return new static(
             description: $request->input('description'),
-            cash: AssetLiability::collection($request->input('cash')),
-            property: AssetLiability::collection($request->input('property')),
-            business: AssetLiability::collection($request->input('business')),
-            investment: AssetLiability::collection($request->input('investment')),
-            vehicle: AssetLiability::collection($request->input('vehicle')),
-            other: AssetLiability::collection($request->input('other')),
+            cash: AssetLiability::collect($request->input('cash'), DataCollection::class),
+            property: AssetLiability::collect($request->input('property'), DataCollection::class),
+            business: AssetLiability::collect($request->input('business'), DataCollection::class),
+            investment: AssetLiability::collect($request->input('investment'), DataCollection::class),
+            vehicle: AssetLiability::collect($request->input('vehicle'), DataCollection::class),
+            other: AssetLiability::collect($request->input('other'), DataCollection::class),
         );
     }
 
@@ -58,47 +58,53 @@ class Input extends CalculatorInput
 
         return new self(
             description: null,
-            cash: AssetLiability::collection(
+            cash: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::cash())
                     )
                 ),
+                DataCollection::class,
             ),
-            property: AssetLiability::collection(
+            property: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::property())
                     )
                 ),
+                DataCollection::class,
             ),
-            business: AssetLiability::collection(
+            business: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::business())
                     )
                 ),
+                DataCollection::class,
             ),
-            investment: AssetLiability::collection(
+            investment: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::investment())
                     )
                 ),
+                DataCollection::class,
             ),
-            vehicle: AssetLiability::collection(
+            vehicle: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::vehicle())
                     )
                 ),
+                DataCollection::class,
             ),
-            other: AssetLiability::collection(
+            other: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::other())
                     )
                 ),
+                DataCollection::class,
             ),
         );
     }
@@ -110,47 +116,53 @@ class Input extends CalculatorInput
 
         return new self(
             description: null,
-            cash: AssetLiability::collection(
+            cash: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::cash())
                     )
                 ),
+                DataCollection::class,
             ),
-            property: AssetLiability::collection(
+            property: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::property())
                     )
                 ),
+                DataCollection::class,
             ),
-            business: AssetLiability::collection(
+            business: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::business())
                     )
                 ),
+                DataCollection::class,
             ),
-            investment: AssetLiability::collection(
+            investment: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::investment())
                     )
                 ),
+                DataCollection::class,
             ),
-            vehicle: AssetLiability::collection(
+            vehicle: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::vehicle())
                     )
                 ),
+                DataCollection::class,
             ),
-            other: AssetLiability::collection(
+            other: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::other())
                     )
                 ),
+                DataCollection::class,
             ),
         );
     }
@@ -164,47 +176,53 @@ class Input extends CalculatorInput
 
         return new self(
             description: null,
-            cash: AssetLiability::collection(
+            cash: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...($assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::cash()))
                     )
                 ),
+                DataCollection::class,
             ),
-            property: AssetLiability::collection(
+            property: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::property())
                     )
                 ),
+                DataCollection::class,
             ),
-            business: AssetLiability::collection(
+            business: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::business())
                     )
                 ),
+                DataCollection::class,
             ),
-            investment: AssetLiability::collection(
+            investment: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::investment())
                     )
                 ),
+                DataCollection::class,
             ),
-            vehicle: AssetLiability::collection(
+            vehicle: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::vehicle())
                     )
                 ),
+                DataCollection::class,
             ),
-            other: AssetLiability::collection(
+            other: AssetLiability::collect(
                 self::groupAssetLiabilities(
                     FinancialObject::collection(
                         ...$assetsLiabilities->filter->hasKind(...StatementOfPositionKindMap::other())
                     )
                 ),
+                DataCollection::class,
             ),
         );
     }

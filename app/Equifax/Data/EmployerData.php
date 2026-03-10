@@ -6,7 +6,6 @@ namespace App\Equifax\Data;
 
 use App\Data\Data;
 use App\Equifax\Enums\EmploymentType;
-use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\Hidden;
 
 class EmployerData extends Data
@@ -17,9 +16,9 @@ class EmployerData extends Data
         public ?string $name = null,
     ) {}
 
-    public static function prepareForPipeline(Collection $properties): Collection
+    public static function prepareForPipeline(array $properties): array
     {
-        $properties['name'] = trim($properties->get('employerName') ?? '') ?: null;
+        $properties['name'] = trim($properties['employerName'] ?? '') ?: null;
         $properties['type'] = EmploymentType::Current;
 
         return $properties;

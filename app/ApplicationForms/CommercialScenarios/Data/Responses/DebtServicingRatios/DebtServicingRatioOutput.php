@@ -50,17 +50,17 @@ class DebtServicingRatioOutput extends Data
                 $debtServicingPeriods->map->existingServicingRatio,
                 $years
             ),
-            availableServicing: ServicingExercise::collection([
+            availableServicing: ServicingExercise::collect([
                 ...$availableServicingByBusiness->map(
                     fn (Collection $availableServicings) => ServicingExercise::from($availableServicings, $years)
                 ),
                 ServicingExercise::from($debtServicingPeriods->map->totalAvailableForServicing, $years, ServicingExercise::AVAILABLE_SERVICING),
-            ]),
-            commitments: ServicingExercise::collection([...$debtServicingRatio->proposedCommitments->map(
+            ], DataCollection::class),
+            commitments: ServicingExercise::collect([...$debtServicingRatio->proposedCommitments->map(
                 fn (ProposedCommitment $proposedCommitment) => ServicingExercise::from($proposedCommitment, $years)
             ),
                 ServicingExercise::from($debtServicingPeriods->map->totalCommitments, $years, ServicingExercise::TOTAL_COMMITMENTS),
-            ]),
+            ], DataCollection::class),
             surplusOrDeficit: ServicingExercise::fromTotalCalculations(
                 $debtServicingPeriods->map->surplusOrDeficit,
                 $years,

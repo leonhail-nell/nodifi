@@ -46,21 +46,20 @@ describe(UpdateReferralFee::class, function () {
             ->__invoke(
                 referralHub: ReferralHub::factory()->create(),
                 user: User::factory()->create(),
-                referralFees: ReferralFeeData::collection(
-                    [
-                        new ReferralFeeData(
-                            loanType: ReferralHubLoanType::ConsumerAsset,
-                            feeType: ReferralHubFeeType::FlatFee,
-                            description: '',
-                            fees: collect([
-                                new FlatFeeData(
-                                    minimumNaf: Money::make(900),
-                                    maximumNaf: Money::make(4000),
-                                    feePaid: Money::make(200)
-                                ),
-                            ])
-                        ),
-                    ])));
+                referralFees: [
+                    new ReferralFeeData(
+                        loanType: ReferralHubLoanType::ConsumerAsset,
+                        feeType: ReferralHubFeeType::FlatFee,
+                        description: '',
+                        fees: [
+                            new FlatFeeData(
+                                minimumNaf: Money::make(900),
+                                maximumNaf: Money::make(4000),
+                                feePaid: Money::make(200)
+                            ),
+                        ]
+                    ),
+                ]));
     })->throws(AuthorizationException::class);
 
     it('can update existing referral fee', function () {
@@ -68,22 +67,20 @@ describe(UpdateReferralFee::class, function () {
             ->__invoke(
                 referralHub: $this->referralHub,
                 user: $this->user,
-                referralFees: ReferralFeeData::collection(
-                    [
-                        new ReferralFeeData(
-                            loanType: ReferralHubLoanType::ConsumerAsset,
-                            feeType: ReferralHubFeeType::FlatFee,
-                            description: '',
-                            fees: collect([
-                                new FlatFeeData(
-                                    minimumNaf: Money::make(900),
-                                    maximumNaf: Money::make(4000),
-                                    feePaid: Money::make(200)
-                                ),
-                            ])
-                        ),
-                    ]
-                ))
+                referralFees: [
+                    new ReferralFeeData(
+                        loanType: ReferralHubLoanType::ConsumerAsset,
+                        feeType: ReferralHubFeeType::FlatFee,
+                        description: '',
+                        fees: [
+                            new FlatFeeData(
+                                minimumNaf: Money::make(900),
+                                maximumNaf: Money::make(4000),
+                                feePaid: Money::make(200)
+                            ),
+                        ]
+                    ),
+                ])
         )->toBeInstanceOf(ReferralHub::class);
 
         expect($data = ReferralFeeData::fromReferralHub($this->referralHub))->toHaveCount(1)
@@ -101,27 +98,25 @@ describe(UpdateReferralFee::class, function () {
             ->__invoke(
                 referralHub: $this->referralHub,
                 user: $this->user,
-                referralFees: ReferralFeeData::collection(
-                    [
-                        new ReferralFeeData(
-                            loanType: ReferralHubLoanType::PersonalLoan,
-                            feeType: ReferralHubFeeType::FlatFee,
-                            description: '',
-                            fees: collect([
-                                new FlatFeeData(
-                                    minimumNaf: Money::make(500),
-                                    maximumNaf: Money::make(2000),
-                                    feePaid: Money::make(100)
-                                ),
-                                new FlatFeeData(
-                                    minimumNaf: Money::make(200),
-                                    maximumNaf: Money::make(1000),
-                                    feePaid: Money::make(50)
-                                ),
-                            ])
-                        ),
-                    ]
-                ))
+                referralFees: [
+                    new ReferralFeeData(
+                        loanType: ReferralHubLoanType::PersonalLoan,
+                        feeType: ReferralHubFeeType::FlatFee,
+                        description: '',
+                        fees: [
+                            new FlatFeeData(
+                                minimumNaf: Money::make(500),
+                                maximumNaf: Money::make(2000),
+                                feePaid: Money::make(100)
+                            ),
+                            new FlatFeeData(
+                                minimumNaf: Money::make(200),
+                                maximumNaf: Money::make(1000),
+                                feePaid: Money::make(50)
+                            ),
+                        ]
+                    ),
+                ])
         )->toBeInstanceOf(ReferralHub::class);
 
         expect($data = ReferralFeeData::fromReferralHub($this->referralHub))->toHaveCount(2)
@@ -143,21 +138,19 @@ describe(UpdateReferralFee::class, function () {
             ->__invoke(
                 referralHub: $this->referralHub,
                 user: $this->user,
-                referralFees: ReferralFeeData::collection(
-                    [
-                        new ReferralFeeData(
-                            loanType: ReferralHubLoanType::PersonalLoan,
-                            feeType: ReferralHubFeeType::Percentage,
-                            description: '',
-                            fees: collect([
-                                new PercentageFeeData(
-                                    amount: 200.5,
-                                    maximum: Money::make(2000),
-                                ),
-                            ])
-                        ),
-                    ]
-                ))
+                referralFees: [
+                    new ReferralFeeData(
+                        loanType: ReferralHubLoanType::PersonalLoan,
+                        feeType: ReferralHubFeeType::Percentage,
+                        description: '',
+                        fees: [
+                            new PercentageFeeData(
+                                amount: 200.5,
+                                maximum: Money::make(2000),
+                            ),
+                        ]
+                    ),
+                ])
         )->toBeInstanceOf(ReferralHub::class);
 
         expect($data = ReferralFeeData::fromReferralHub($this->referralHub))->toHaveCount(2)
@@ -176,52 +169,48 @@ describe(UpdateReferralFee::class, function () {
             ->__invoke(
                 referralHub: $this->referralHub,
                 user: $this->user,
-                referralFees: ReferralFeeData::collection(
-                    [
-                        new ReferralFeeData(
-                            loanType: ReferralHubLoanType::PersonalLoan,
-                            feeType: ReferralHubFeeType::FlatFee,
-                            description: '',
-                            fees: collect([
-                                new FlatFeeData(
-                                    minimumNaf: Money::make(500),
-                                    maximumNaf: Money::make(2000),
-                                    feePaid: Money::make(100)
-                                ),
-                                new FlatFeeData(
-                                    minimumNaf: Money::make(200),
-                                    maximumNaf: Money::make(1000),
-                                    feePaid: Money::make(50)
-                                ),
-                            ])
-                        ),
-                    ]
-                ));
+                referralFees: [
+                    new ReferralFeeData(
+                        loanType: ReferralHubLoanType::PersonalLoan,
+                        feeType: ReferralHubFeeType::FlatFee,
+                        description: '',
+                        fees: [
+                            new FlatFeeData(
+                                minimumNaf: Money::make(500),
+                                maximumNaf: Money::make(2000),
+                                feePaid: Money::make(100)
+                            ),
+                            new FlatFeeData(
+                                minimumNaf: Money::make(200),
+                                maximumNaf: Money::make(1000),
+                                feePaid: Money::make(50)
+                            ),
+                        ]
+                    ),
+                ]);
 
         app(UpdateReferralFee::class)
             ->__invoke(
                 referralHub: $this->referralHub,
                 user: $this->user,
-                referralFees: ReferralFeeData::collection(
-                    [
-                        new ReferralFeeData(
-                            loanType: ReferralHubLoanType::PersonalLoan,
-                            feeType: ReferralHubFeeType::Percentage,
-                            description: '',
-                            fees: collect([
-                                new PercentageFeeData(
-                                    amount: 200.5,
-                                    maximum: Money::make(2000),
-                                ),
-                            ])
-                        ),
-                    ]
-                ));
+                referralFees: [
+                    new ReferralFeeData(
+                        loanType: ReferralHubLoanType::PersonalLoan,
+                        feeType: ReferralHubFeeType::Percentage,
+                        description: '',
+                        fees: [
+                            new PercentageFeeData(
+                                amount: 200.5,
+                                maximum: Money::make(2000),
+                            ),
+                        ]
+                    ),
+                ]);
 
         expect($data = ReferralFeeData::fromReferralHub($this->referralHub->refresh())->first())
             ->loanType->toBe(ReferralHubLoanType::PersonalLoan)
             ->feeType->toBe(ReferralHubFeeType::Percentage)
-            ->and($data->fees->first())
+            ->and($data->fees[0])
             ->amount->toBe(200.5)
             ->maximum->toFloat()->toBe(2000.0);
     });

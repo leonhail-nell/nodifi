@@ -26,7 +26,7 @@ class Input extends CalculatorInput
         return new self(
             name: $request->input('name') ?: '',
             description: $request->input('description') ?: '',
-            leases: Lease::collection(
+            leases: Lease::collect(
                 $request->collect('leases')->map(
                     fn (array $lease) => new Lease(
                         address: $lease['address'] ?? '',
@@ -35,6 +35,7 @@ class Input extends CalculatorInput
                         remainingTerm: (string) ($lease['remainingTerm'] ?? 0),
                     ),
                 ),
+                DataCollection::class,
             ),
         );
     }

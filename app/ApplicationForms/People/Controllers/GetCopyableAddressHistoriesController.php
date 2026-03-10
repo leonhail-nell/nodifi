@@ -14,7 +14,7 @@ class GetCopyableAddressHistoriesController
         Application $application,
         Person $person,
     ) {
-        return PersonData::collection(
+        return PersonData::collect(
             $application
                 ->load('people.occupancies')
                 ->people

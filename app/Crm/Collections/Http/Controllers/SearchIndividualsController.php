@@ -7,6 +7,7 @@ namespace App\Crm\Collections\Http\Controllers;
 use App\Crm\Collections\Data\Responses\IndividualData;
 use App\Crm\Collections\Http\Requests\SearchIndividualsRequest;
 use App\Models\Crm\Collection;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 final readonly class SearchIndividualsController
 {
@@ -14,7 +15,7 @@ final readonly class SearchIndividualsController
         SearchIndividualsRequest $request,
         Collection $collection,
     ) {
-        return IndividualData::collection($request
+        return IndividualData::collect($request
             ->authenticatedUser()
             ->defaultGroupOrFail()
             ->individuals()
@@ -23,7 +24,8 @@ final readonly class SearchIndividualsController
             ->paginate(
                 perPage: $request->rowsPerPage(defaultRowsPerPage: 50),
                 page: $request->page(),
-            )
+            ),
+            PaginatedDataCollection::class
         );
     }
 }

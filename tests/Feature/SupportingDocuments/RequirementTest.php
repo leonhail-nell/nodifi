@@ -355,17 +355,17 @@ class RequirementTest extends TenantedTestCase
         return [
             'Bank Statements' => [
                 BankStatements::class,
-                'Bank statements',
+                'Bank Statements',
                 'bank_statement',
             ],
             'Proof of Identity' => [
                 ProofOfIdentity::class,
-                'Proof of identity',
+                'Proof Of Identity',
                 'proof_of_identity',
             ],
             'Proof of Income' => [
                 ProofOfIncome::class,
-                'Proof of income',
+                'Proof Of Income',
                 'proof_of_income',
             ],
         ];
@@ -376,7 +376,7 @@ class RequirementTest extends TenantedTestCase
         return [
             'Proof of Property' => [
                 ProofOfProperty::class,
-                'Proof of property',
+                'Proof Of Property',
                 'proof_of_property',
             ],
         ];

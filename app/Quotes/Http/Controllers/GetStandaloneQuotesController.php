@@ -9,6 +9,7 @@ use App\Quotes\Actions\ListStandaloneQuotes;
 use App\Quotes\Data\StandaloneQuoteIndexData;
 use App\Quotes\Requests\StandaloneQuoteRequest;
 use Illuminate\Support\Facades\Gate;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class GetStandaloneQuotesController
 {
@@ -19,11 +20,11 @@ class GetStandaloneQuotesController
         Gate::forUser($user = $request->authenticatedUser())
             ->authorize('viewAny', QuoteSetting::class);
 
-        return StandaloneQuoteIndexData::collection($listStandaloneQuotes(
+        return StandaloneQuoteIndexData::collect($listStandaloneQuotes(
             user: $user,
             filter: $request->input('filter'),
             page: $request->page(),
             rowsPerPage: $request->rowsPerPage(),
-        ));
+        ), PaginatedDataCollection::class);
     }
 }

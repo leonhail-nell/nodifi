@@ -6,6 +6,7 @@ namespace App\Enablement\Data;
 
 use App\Calculators\StructuredPayments\Actions\CalculateStructuredPayments;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
+use App\Calculators\StructuredPayments\Data\Input\ScheduledPayment;
 use App\Enablement\Enums\BrokerageMethod;
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\Applications\ProductType;
@@ -296,7 +297,12 @@ final class UpdateLoanDetailsData
             lctApplies: $input->lctApplies,
             isFuelEfficient: $input->isFuelEfficient,
             scheduledPayments: collect($structuredPayments)
-                ->map(ScheduledPaymentData::fromRequestArray(...)),
+                ->map(fn (ScheduledPayment $payment) => new ScheduledPaymentData(
+                    period: $payment->period,
+                    date: $payment->date,
+                    paymentAmount: new Money($payment->paymentAmount),
+                    plusRegularPayment: $payment->plusRegularPayment,
+                )),
         );
     }
 }

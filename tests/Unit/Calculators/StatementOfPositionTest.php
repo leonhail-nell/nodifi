@@ -16,13 +16,14 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
+use Spatie\LaravelData\DataCollection;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
     ->group('Calculators');
 
 it('calculates correct values', function () {
-    $property = AssetLiability::collection([
+    $property = AssetLiability::collect([
         [
             'asset' => new AssetLiabilityValue(
                 description: 'Owner Occupied Home',
@@ -42,18 +43,18 @@ it('calculates correct values', function () {
                 description: null
             ),
         ],
-    ]);
+    ], DataCollection::class);
 
     $calculator = app(StatementOfPosition::class);
 
     $statementOfPosition = $calculator(new Input(
         description: 'Description of Calculator',
-        cash: AssetLiability::collection([]),
+        cash: AssetLiability::collect([], DataCollection::class),
         property: $property,
-        business: AssetLiability::collection([]),
-        investment: AssetLiability::collection([]),
-        vehicle: AssetLiability::collection([]),
-        other: AssetLiability::collection([]),
+        business: AssetLiability::collect([], DataCollection::class),
+        investment: AssetLiability::collect([], DataCollection::class),
+        vehicle: AssetLiability::collect([], DataCollection::class),
+        other: AssetLiability::collect([], DataCollection::class),
     ));
 
     expect($statementOfPosition)
@@ -65,7 +66,7 @@ it('calculates correct values', function () {
 });
 
 it('calculates correct values even if contains empty data rows', function () {
-    $property = AssetLiability::collection([
+    $property = AssetLiability::collect([
         [
             'asset' => new AssetLiabilityValue(
                 description: 'Owner Occupied Home',
@@ -105,18 +106,18 @@ it('calculates correct values even if contains empty data rows', function () {
                 description: null
             ),
         ],
-    ]);
+    ], DataCollection::class);
 
     $calculator = app(StatementOfPosition::class);
 
     $statementOfPosition = $calculator(new Input(
         description: 'Description of Calculator',
-        cash: AssetLiability::collection([]),
+        cash: AssetLiability::collect([], DataCollection::class),
         property: $property,
-        business: AssetLiability::collection([]),
-        investment: AssetLiability::collection([]),
-        vehicle: AssetLiability::collection([]),
-        other: AssetLiability::collection([]),
+        business: AssetLiability::collect([], DataCollection::class),
+        investment: AssetLiability::collect([], DataCollection::class),
+        vehicle: AssetLiability::collect([], DataCollection::class),
+        other: AssetLiability::collect([], DataCollection::class),
     ));
 
     expect($statementOfPosition)

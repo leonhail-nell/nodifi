@@ -77,7 +77,7 @@ describe(ApplicationReferralHub::class, function () {
         app(RealignReferralHubFees::class)->__invoke($this->hub);
 
         $this->hub->refresh()->fees->firstWhere('loan_type', ReferralHubLoanType::PersonalLoan)->update([
-            'flat_fees' => FlatFeeData::collection([
+            'flat_fees' => FlatFeeData::collect([
                 new FlatFeeData(
                     minimumNaf: Money::make(0),
                     maximumNaf: Money::make(24_000),

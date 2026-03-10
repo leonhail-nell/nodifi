@@ -18,7 +18,7 @@ readonly class ListReferralsController
         ListReferralsRequest $request,
         ListReferrals $listReferrals,
     ): PaginatedDataCollection {
-        return ReferralData::collection(
+        return ReferralData::collect(
             $listReferrals(
                 user: $request->user(),
                 page: $request->page(),
@@ -29,7 +29,8 @@ readonly class ListReferralsController
                 dateTo: $request->date('dateTo'),
                 name: $request->nameFilter(),
                 userFilter: User::find($request->userFilter()),
-            )
+            ),
+            PaginatedDataCollection::class
         );
     }
 }

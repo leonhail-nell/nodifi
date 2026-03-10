@@ -9,6 +9,7 @@ use App\Data\ApplicableEntityData;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use Illuminate\Auth\Access\AuthorizationException;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 final readonly class GetApplicableIndividualsController
 {
@@ -22,7 +23,7 @@ final readonly class GetApplicableIndividualsController
             exception: new AuthorizationException('You do not have access to the NewCRM.'),
         );
 
-        return ApplicableEntityData::collection($application
+        return ApplicableEntityData::collect($application
             ->groupOrFail()
             ->individuals()
             ->notArchived()
@@ -48,7 +49,8 @@ final readonly class GetApplicableIndividualsController
             ->paginate(
                 perPage: $request->rowsPerPage(),
                 page: $request->page(),
-            )
+            ),
+            PaginatedDataCollection::class
         );
     }
 }

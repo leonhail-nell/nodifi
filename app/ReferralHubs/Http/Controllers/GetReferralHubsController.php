@@ -19,7 +19,7 @@ class GetReferralHubsController extends Controller
         GetReferralHubsRequest $request,
         GetReferralHubs $getReferralHubs,
     ): PaginatedDataCollection {
-        return ReferralHubData::collection(
+        return ReferralHubData::collect(
             $getReferralHubs(
                 user: $request->user(),
                 loanType: $request->enum('loan_type', ReferralHubLoanType::class),
@@ -31,7 +31,8 @@ class GetReferralHubsController extends Controller
             )->through(fn (ReferralHub $hub) => ReferralHubData::fromReferralHub(
                 referralHub: $hub,
                 user: $request->user(),
-            ))
+            )),
+            PaginatedDataCollection::class
         );
     }
 }

@@ -6,7 +6,6 @@ namespace App\Equifax\Data;
 
 use App\Data\Data;
 use App\Nodifi\Money\Money;
-use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\Hidden;
 
 class EnquiryAmount extends Data
@@ -16,9 +15,9 @@ class EnquiryAmount extends Data
         public Money $enquiryAmount,
     ) {}
 
-    public static function prepareForPipeline(Collection $properties): Collection
+    public static function prepareForPipeline(array $properties): array
     {
-        $properties['enquiryAmount'] = Money::make($properties->get('enquiryAmount') ?? 0);
+        $properties['enquiryAmount'] = Money::make($properties['enquiryAmount'] ?? 0);
 
         return $properties;
     }

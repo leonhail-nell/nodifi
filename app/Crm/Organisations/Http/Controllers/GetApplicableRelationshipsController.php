@@ -10,6 +10,7 @@ use App\Crm\Organisations\Data\Responses\ApplicableRelationshipData;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use Illuminate\Support\Facades\DB;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 class GetApplicableRelationshipsController
 {
@@ -57,6 +58,6 @@ class GetApplicableRelationshipsController
             )
             ->through(fn ($item) => $item->entity_type::find($item->id));
 
-        return ApplicableRelationshipData::collection($paginated);
+        return ApplicableRelationshipData::collect($paginated, PaginatedDataCollection::class);
     }
 }

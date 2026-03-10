@@ -9,13 +9,14 @@ use App\Calculators\WALE\Data\Lease;
 use App\Calculators\WALE\Data\Output;
 use App\Calculators\WALE\WaleCalculator;
 use App\Nodifi\Money\Money;
+use Spatie\LaravelData\DataCollection;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
     ->group('Calculators');
 
 it('calculates correct values', function () {
-    $currentLeases = Lease::collection([
+    $currentLeases = Lease::collect([
         new Lease(
             address: '123 Fake Street',
             lettableArea: '100',
@@ -28,7 +29,7 @@ it('calculates correct values', function () {
             annualRent: Money::make(300_000),
             remainingTerm: '2.25',
         ),
-    ]);
+    ], DataCollection::class);
 
     $calculator = app(WaleCalculator::class);
 
@@ -49,7 +50,7 @@ it('calculates correct values', function () {
 });
 
 it('handles if the totals sum to zero', function () {
-    $currentLeases = Lease::collection([
+    $currentLeases = Lease::collect([
         new Lease(
             address: '123 Fake Street',
             lettableArea: '0',
@@ -62,7 +63,7 @@ it('handles if the totals sum to zero', function () {
             annualRent: Money::make(0),
             remainingTerm: '2.25',
         ),
-    ]);
+    ], DataCollection::class);
 
     $calculator = app(WaleCalculator::class);
 
@@ -83,14 +84,14 @@ it('handles if the totals sum to zero', function () {
 });
 
 it('calculates lease totals using nulls', function () {
-    $currentLeases = Lease::collection([
+    $currentLeases = Lease::collect([
         new Lease(
             address: null,
             lettableArea: null,
             annualRent: null,
             remainingTerm: null,
         ),
-    ]);
+    ], DataCollection::class);
 
     $calculator = app(WaleCalculator::class);
 
@@ -106,7 +107,7 @@ it('calculates lease totals using nulls', function () {
 });
 
 it('calculates leases using nulls', function () {
-    $currentLeases = Lease::collection([
+    $currentLeases = Lease::collect([
         new Lease(
             address: null,
             lettableArea: '100',
@@ -119,7 +120,7 @@ it('calculates leases using nulls', function () {
             annualRent: null,
             remainingTerm: null,
         ),
-    ]);
+    ], DataCollection::class);
 
     $calculator = app(WaleCalculator::class);
 

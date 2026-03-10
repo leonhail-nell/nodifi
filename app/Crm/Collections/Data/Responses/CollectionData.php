@@ -42,11 +42,11 @@ final class CollectionData extends Data
             applications: $collection->notWonApplicationsFromMembersAsApplicant()
                 ->map(ApplicationRowData::fromApplication(...))
                 ->values()
-                ->toArray(),
+                ->all(),
             loans: $collection->wonLoansFromMembersAsApplicant()
                 ->map(LoanRowData::fromLoan(...))
                 ->values()
-                ->toArray(),
+                ->all(),
         );
     }
 }

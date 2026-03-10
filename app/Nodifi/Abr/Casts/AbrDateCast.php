@@ -8,6 +8,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\Casts\Cast;
+use Spatie\LaravelData\Support\Creation\CreationContext;
 use Spatie\LaravelData\Support\DataProperty;
 
 class AbrDateCast implements Cast
@@ -16,7 +17,7 @@ class AbrDateCast implements Cast
         public string $format = 'Y-m-d',
     ) {}
 
-    public function cast(DataProperty $property, mixed $value, array $context): mixed
+    public function cast(DataProperty $property, mixed $value, array $properties, CreationContext $context): mixed
     {
         if (blank($value)) {
             return null;
@@ -26,7 +27,7 @@ class AbrDateCast implements Cast
             return null;
         }
 
-        $format = $context['format'] ?? 'Y-m-d';
+        $format = $this->format;
 
         if (is_array($value) && Arr::has($value, ['Hour', 'Minute', 'Second'])) {
             $format = 'Y-m-d H:i:s';
@@ -40,7 +41,7 @@ class AbrDateCast implements Cast
             ]);
         }
 
-        return ($date = rescue(fn (): CarbonImmutable|false => Date::createFromFormat($format, $value), report: false))
+        return ($date = rescue(fn (): ?CarbonImmutable => Date::createFromFormat($format, $value) ?: null, report: false))
             ? $date->startOfDay()
             : null;
     }

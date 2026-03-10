@@ -32,14 +32,14 @@ class Scorecard extends CalculatorInput
         #[DataCollectionOf(Period::class)]
         public ?DataCollection $collectedPeriods = null,
     ) {
-        $this->collectedPeriods ??= Period::collection([]);
+        $this->collectedPeriods ??= Period::collect([], DataCollection::class);
     }
 
-    public static function prepareForPipeline(Collection $properties): Collection
+    public static function prepareForPipeline(array $properties): array
     {
-        $properties['businessName'] = $properties->get('businessName') ?: '';
-        $properties['businessId'] = $properties->get('businessId') ?: '';
-        $properties['collectedIncomeExpenseAdjustments'] = $properties->get('collectedIncomeExpenseAdjustments') ?: [];
+        $properties['businessName'] = $properties['businessName'] ?? '' ?: '';
+        $properties['businessId'] = $properties['businessId'] ?? '' ?: '';
+        $properties['collectedIncomeExpenseAdjustments'] = $properties['collectedIncomeExpenseAdjustments'] ?? [] ?: [];
 
         return $properties;
     }
@@ -47,10 +47,10 @@ class Scorecard extends CalculatorInput
     public static function fromArray(array $data): self
     {
         /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment> */
-        $collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collection($data['collectedIncomeExpenseAdjustments'] ?? []);
+        $collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect($data['collectedIncomeExpenseAdjustments'] ?? [], DataCollection::class);
 
         /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\Period> $collectedPeriods */
-        $collectedPeriods = Period::collection($data['collectedPeriods'] ?? []);
+        $collectedPeriods = Period::collect($data['collectedPeriods'] ?? [], DataCollection::class);
 
         return new self(
             businessName: $data['businessName'] ?? '',
@@ -68,7 +68,7 @@ class Scorecard extends CalculatorInput
     public static function fromRequest(FinancialScorecardRequest $request): static
     {
         /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment> */
-        $collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collection($request->input('collectedIncomeExpenseAdjustments') ?? []);
+        $collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect($request->input('collectedIncomeExpenseAdjustments') ?? [], DataCollection::class);
 
         return new static(
             businessName: $request->input('businessName') ?? '',
@@ -79,7 +79,7 @@ class Scorecard extends CalculatorInput
             collectedIncomeExpenseAdjustments: $collectedIncomeExpenseAdjustments,
             periodType: $request->enum('periodType', PeriodType::class),
             periods: Period::fromRequest(new DataCollection(Period::class, $request->input('periods'))),
-            collectedPeriods: Period::collection($request->input('collectedPeriods')),
+            collectedPeriods: Period::collect($request->input('collectedPeriods'), DataCollection::class),
         );
     }
 
@@ -93,9 +93,9 @@ class Scorecard extends CalculatorInput
             description: '',
             toYear: (string) Date::today()->year,
             collectedIncomeExpenseAdjustments: new DataCollection(CollectedIncomeExpenseAdjustment::class, []),
-            periods: Period::collection([
+            periods: Period::collect([
                 Period::blank(),
-            ]),
+            ], DataCollection::class),
         );
     }
 
@@ -117,11 +117,12 @@ class Scorecard extends CalculatorInput
             description: $this->description,
             toYear: (string) $periods->keys()->max(),
             collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments->merge($scorecard->collectedIncomeExpenseAdjustments),
-            periods: Period::collection(
+            periods: Period::collect(
                 $periods->transform(fn (Collection $periods) => $periods->reduce(
                     fn (Period $carry, Period $period) => $carry->aggregate($period),
                     Period::blank()
                 ))->values(),
+                DataCollection::class,
             ),
         );
     }

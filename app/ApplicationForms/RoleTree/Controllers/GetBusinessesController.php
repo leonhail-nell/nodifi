@@ -21,7 +21,7 @@ final readonly class GetBusinessesController
             ->first()
             ?->child;
 
-        return BusinessEntityData::collection(
+        return BusinessEntityData::collect(
             $application
                 ->businesses
                 ->reject(fn ($business) => is_null($business->kind_id))

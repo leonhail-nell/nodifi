@@ -41,7 +41,7 @@ class BusinessValueData extends Data
     ): static {
         return new static(
             comments: $analysis->business_value ?: '',
-            data: BusinessValuationData::collection(
+            data: BusinessValuationData::collect(
                 $analysis->calculator->input->periods->toCollection()
                     ->sortByDesc('year')
                     ->take(4)
@@ -50,7 +50,8 @@ class BusinessValueData extends Data
                         year: $period->year,
                         ebitdaMultiplier: (float) data_get($analysis->earnings_multiple?->firstWhere('year', $period->year), 'ebitda_multiplier') ?: 1
                     ))
-                    ->values()
+                    ->values(),
+                DataCollection::class,
             )
         );
     }

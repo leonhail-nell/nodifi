@@ -43,10 +43,10 @@ class Profitability extends Data
     public static function fromPeriods(Period ...$periods): DataCollection
     {
         // we need to prepend null here to ensure the previousPeriod is null for the first iteration
-        return self::collection(collect($periods)->sortBy('year')->prepend(null)->sliding(2)->map(fn ($periods) => new self(
+        return self::collect(collect($periods)->sortBy('year')->prepend(null)->sliding(2)->map(fn ($periods) => new self(
             period1: $periods->first(),
             period2: $periods->last()
-        )));
+        )), DataCollection::class);
     }
 
     public function grossProfitMarginPercentage(): float

@@ -26,7 +26,7 @@ it('maps documents correctly', function () {
     );
 
     expect(
-        $document = DocumentData::collection(collect($documents)->map(
+        $document = DocumentData::collect(collect($documents)->map(
             fn ($document) => DocumentData::fromArray($document)
         ))
     )->toHaveCount(2)
@@ -67,7 +67,7 @@ it('maps pre-asic documents correctly', function () {
     }
 
     expect(
-        $document = DocumentData::collection(collect($documents)->map(
+        $document = DocumentData::collect(collect($documents)->map(
             fn ($document) => DocumentData::fromArray($document)
         ))
     )->toHaveCount(1)
@@ -89,7 +89,7 @@ it('maps external admin documents correctly', function () {
     );
 
     expect(
-        $document = DocumentData::collection(collect($documents)->map(
+        $document = DocumentData::collect(collect($documents)->map(
             fn ($document) => DocumentData::fromArray($document)
         ))
     )->toHaveCount(2)
@@ -142,7 +142,7 @@ it('maps documents with one record', function () {
         ],
     ];
     expect(
-        $document = DocumentData::collection(collect(self::toInnerArrayItem($documents))->map(
+        $document = DocumentData::collect(collect(self::toInnerArrayItem($documents))->map(
             fn ($document) => DocumentData::fromArray($document)
         ))
     )->toHaveCount(1)

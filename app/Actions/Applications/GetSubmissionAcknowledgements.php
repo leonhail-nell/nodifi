@@ -9,6 +9,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Term;
 use App\Models\Application\TermGroup;
 use RuntimeException;
+use Spatie\LaravelData\DataCollection;
 
 final readonly class GetSubmissionAcknowledgements
 {
@@ -27,7 +28,7 @@ final readonly class GetSubmissionAcknowledgements
                 $acknowledgements = $termGroup->terms->filter(fn (Term $term) => $term->slug === 'privacy-disclosure-statements')->values();
             }
 
-            return TermData::collection($acknowledgements);
+            return TermData::collect($acknowledgements, DataCollection::class);
         }
 
         $entities = collect([$application->primaryApplicant()])->mergeWhen(! is_null($application->secondaryPerson()), [$application->secondaryPerson()]);
@@ -41,7 +42,7 @@ final readonly class GetSubmissionAcknowledgements
             };
         })->values();
 
-        return TermData::collection($acknowledgements);
+        return TermData::collect($acknowledgements, DataCollection::class);
     }
 
     private function privacySignedByCommercialEntities(Application $application): bool

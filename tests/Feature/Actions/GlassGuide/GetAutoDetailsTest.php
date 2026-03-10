@@ -14,6 +14,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use RicorocksDigitalAgency\Soap\Facades\Soap;
 use RicorocksDigitalAgency\Soap\Response\Response;
+use Spatie\LaravelData\DataCollection;
 use Spatie\Snapshots\MatchesSnapshots;
 use stdClass;
 use Tests\Concerns\HasPayloads;
@@ -67,7 +68,7 @@ class GetAutoDetailsTest extends TestCase
         ]));
 
         Soap::assertSentCount(1);
-        $this->assertMatchesSnapshot(AutoDetailsData::collection($result)->toArray());
+        $this->assertMatchesSnapshot(AutoDetailsData::collect($result, DataCollection::class)->toArray());
     }
 
     #[Test]
@@ -97,7 +98,7 @@ class GetAutoDetailsTest extends TestCase
         ]));
 
         Soap::assertSentCount(1);
-        $this->assertMatchesSnapshot(AutoDetailsData::collection($result)->toArray());
+        $this->assertMatchesSnapshot(AutoDetailsData::collect($result, DataCollection::class)->toArray());
     }
 
     #[Test]

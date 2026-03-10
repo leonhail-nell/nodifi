@@ -21,7 +21,7 @@ final class SubmissionAcknowledgementsData extends Data
     public static function fromTerms(DataCollection $terms): self
     {
         return new self(
-            acknowledgements: TermData::collection($terms),
+            acknowledgements: TermData::collect($terms, DataCollection::class),
         );
     }
 }

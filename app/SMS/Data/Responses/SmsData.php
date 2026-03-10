@@ -31,7 +31,7 @@ class SmsData extends Data
             to: $smsCollection->first()?->recipient?->display_name
                 ?: $smsCollection->first()?->individual?->display_name
                 ?: $smsCollection->first()?->mobile_number,
-            messages: SmsMessageData::collection($smsCollection->values()),
+            messages: SmsMessageData::collect($smsCollection->values(), DataCollection::class),
             smsSender: $smsCollection->first()?->sms_from_name ?: self::DEFAULT_SMS_SENDER,
         );
     }

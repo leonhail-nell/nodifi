@@ -17,7 +17,6 @@ use App\ReferralHubs\Data\ReferralHubData;
 use App\ReferralHubs\Http\Requests\UpdateReferralSettingsRequest;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
 
 class UpdateOwnedReferralHubSettingsController extends Controller
 {
@@ -38,7 +37,7 @@ class UpdateOwnedReferralHubSettingsController extends Controller
             $updateReferralFee(
                 user: $user,
                 referralHub: $referralHub,
-                referralFees: ReferralFeeData::collection(self::getReferralFee($request))
+                referralFees: self::getReferralFee($request)
             );
         }
 
@@ -69,13 +68,13 @@ class UpdateOwnedReferralHubSettingsController extends Controller
         };
     }
 
-    private static function getReferralFee(UpdateReferralSettingsRequest $request): Collection
+    private static function getReferralFee(UpdateReferralSettingsRequest $request): array
     {
-        return collect($request->input('rates'))->map(fn ($referralFee) => new ReferralFeeData(
+        return array_map(fn ($referralFee) => new ReferralFeeData(
             loanType: ReferralHubLoanType::from($referralFee['loanType']),
             feeType: $referralHubFeeType = ReferralHubFeeType::from($referralFee['feeType']),
             description: '',
-            fees: collect($referralFee['fees'])->map(fn ($fee) => self::resolveFeeData($referralHubFeeType, $fee))
-        ));
+            fees: array_map(fn ($fee) => self::resolveFeeData($referralHubFeeType, $fee), $referralFee['fees'])
+        ), $request->array('rates'));
     }
 }

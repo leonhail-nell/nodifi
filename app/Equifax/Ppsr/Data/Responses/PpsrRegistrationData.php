@@ -26,11 +26,11 @@ class PpsrRegistrationData extends Data
             $details = [$details];
         }
 
-        return static::collection(collect($details)->filter()->map(function (array $resultDetail) {
+        return static::collect(collect($details)->filter()->map(function (array $resultDetail) {
             return new static(
                 registrationNumber: Arr::get($resultDetail, 'ns5:RegistrationDetail.ns5:RegistrationNumber') ?: '',
                 restrictionDetail: Arr::get($resultDetail, 'ns5:RestrictionDetail.ns5:RestrictedAccessDetail.ns5:RestrictedAccessReasonDescription') ?: '',
             );
-        })->values());
+        })->values(), DataCollection::class);
     }
 }

@@ -20,6 +20,7 @@ use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
 use Illuminate\Support\Facades\Date;
 use Laravel\Passport\Passport;
+use Spatie\LaravelData\DataCollection;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
@@ -276,8 +277,8 @@ describe(CalculateDebtServicingRatiosController::class, function () {
                 businessId: '',
                 numberOfPeriods: '1',
                 periodType: PeriodType::Financial,
-                collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collection([]),
-                periods: Period::collection([$scorecard->input->periods->first()]),
+                collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
+                periods: Period::collect([$scorecard->input->periods->first()], DataCollection::class),
                 toYear: '2024',
             ),
             'created_at' => Date::now()->addDay(),

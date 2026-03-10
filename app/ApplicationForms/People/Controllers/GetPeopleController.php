@@ -12,6 +12,6 @@ class GetPeopleController extends Controller
 {
     public function __invoke(Application $application)
     {
-        return PersonData::collection($application->people);
+        return PersonData::collect($application->people);
     }
 }

@@ -27,9 +27,9 @@ class CalculatorController
         Request $request,
         Models\Application\Application $application,
     ): PaginatedDataCollection {
-        return CalculatorData::collection($application->calculators()->paginate(
+        return CalculatorData::collect($application->calculators()->paginate(
             perPage: min($request->integer('perPage') ?: 30, 100),
-        ));
+        ), PaginatedDataCollection::class);
     }
 
     public function show(

@@ -16,6 +16,7 @@ use App\Nodifi\Money\Money;
 use Brick\Math\BigNumber;
 use Brick\Math\RoundingMode;
 use Illuminate\Support\Collection;
+use Spatie\LaravelData\DataCollection;
 
 final readonly class CalculateDebtServicingRatios
 {
@@ -41,8 +42,8 @@ final readonly class CalculateDebtServicingRatios
             ->commercialScenarioEntities;
 
         return new DebtServicingRatios(
-            proposedCommitments: ProposedCommitment::collection($entities),
-            years: Period::collection($scorecardPeriodsByYear->map(fn (Collection $year) => new Period(
+            proposedCommitments: ProposedCommitment::collect($entities, DataCollection::class),
+            years: Period::collect($scorecardPeriodsByYear->map(fn (Collection $year) => new Period(
                 year: $year->first()->year,
                 totalCommitments: Money::make(0)->add(...$entities->map->proposed_annual_repayment),
                 existingServicingRatio: new ExistingServicingRatios(
@@ -61,11 +62,12 @@ final readonly class CalculateDebtServicingRatios
                         Money::make(0)->add(...$entities->map->existing_annual_repayment)
                     ),
                 ),
-                availableServicings: AvailableServicing::collection(
+                availableServicings: AvailableServicing::collect(
                     $scorecards->map(fn (Scorecard $scorecard) => AvailableServicing::from(
                         $scorecard,
                         $year->first()->year
-                    ))
+                    )),
+                    DataCollection::class
                 ),
                 proposedServicingRatio: new ProposedServicingRatios(
                     debtToEbitda: $this->ratio(
@@ -83,7 +85,7 @@ final readonly class CalculateDebtServicingRatios
                         Money::make(0)->add(...$entities->map->proposed_annual_repayment)
                     ),
                 )
-            )))
+            )), DataCollection::class)
         );
     }
 

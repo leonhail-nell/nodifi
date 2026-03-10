@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Api;
 use App\Actions\Users\GetAccessibleUsers;
 use App\Data\UserListData;
 use App\Http\Requests\Api\GetAccessibleUsersRequest;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 final readonly class AccessibleUsersController
 {
@@ -14,13 +15,13 @@ final readonly class AccessibleUsersController
         GetAccessibleUsersRequest $request,
         GetAccessibleUsers $getAccessibleUsers,
     ) {
-        return UserListData::collection($getAccessibleUsers->__invoke(
+        return UserListData::collect($getAccessibleUsers->__invoke(
             user: $request->authenticatedUser(),
             canOwnApplications: $request->boolean('canOwnApplications'),
             nameFilter: $request->input('filter'),
             groupId: $request->input('groupId'),
             page: $request->page(),
             perPage: $request->rowsPerPage(20),
-        ));
+        ), PaginatedDataCollection::class);
     }
 }

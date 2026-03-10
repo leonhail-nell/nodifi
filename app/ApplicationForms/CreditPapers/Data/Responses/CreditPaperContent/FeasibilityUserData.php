@@ -28,12 +28,12 @@ class FeasibilityUserData extends Data
         return new self(
             id: $person->id,
             name: $person->display_name,
-            tools: FeasibilityCalculatorData::collection($feasibilityData->calculatorsForModel($person)->map(
+            tools: FeasibilityCalculatorData::collect($feasibilityData->calculatorsForModel($person)->map(
                 fn ($calculatorData) => FeasibilityCalculatorData::from(
                     $person->calculators->find($calculatorData->id),
                     $calculatorData
                 )
-            ))
+            ), DataCollection::class)
         );
     }
 }

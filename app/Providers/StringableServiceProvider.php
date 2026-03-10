@@ -16,7 +16,7 @@ class StringableServiceProvider extends ServiceProvider
     {
         Stringable::macro('ucwords', function (?string $separators = null): Stringable {
             /** @var \Illuminate\Support\Stringable $this */
-            return new Stringable(ucwords($this->value, $separators)); // @phpstan-ignore-line
+            return new Stringable(is_null($separators) ? ucwords($this->value) : ucwords($this->value, $separators)); // @phpstan-ignore-line
         });
 
         Stringable::macro('toPhoneNumber', function (bool $replaceCountryPrefix = false): Stringable {

@@ -17,6 +17,7 @@ use App\Nodifi\Support\PartTree\PartTree;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptType;
 
 #[TypeScript]
 final class DealSummaryData extends Data
@@ -46,7 +47,7 @@ final class DealSummaryData extends Data
         public readonly Money $totalPurchasePrice,
         public readonly Money $totalDepositTrade,
         public readonly Money $totalAmountRequired,
-        /** @var array<\App\Crm\Deals\Data\Responses\PersonData|\App\Crm\Deals\Data\Responses\BusinessData> $unlinkedApplicants */
+        #[TypeScriptType('(\App\Crm\Deals\Data\Responses\PersonData|\App\Crm\Deals\Data\Responses\BusinessData)[]')]
         public readonly array $unlinkedApplicants,
         /** @var array<\App\Crm\Deals\Data\Responses\InvolvedPartyRowData> $involvedParties */
         public readonly array $involvedParties,

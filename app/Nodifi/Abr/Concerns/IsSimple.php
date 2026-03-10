@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Nodifi\Abr\Concerns;
 
 use App\Enums\YesNo;
-use Illuminate\Support\Collection;
 
 trait IsSimple
 {
@@ -13,9 +12,9 @@ trait IsSimple
 
     public YesNo $isCurrentIndicator;
 
-    public static function prepareForPipeline(Collection $properties): Collection
+    public static function prepareForPipeline(array $properties): array
     {
-        $properties->put('isCurrentIndicator', $properties->get('isCurrentIndicator') === 'Y' ? YesNo::Yes : YesNo::No);
+        $properties['isCurrentIndicator'] = $properties['isCurrentIndicator'] === 'Y' ? YesNo::Yes : YesNo::No;
 
         return $properties;
     }

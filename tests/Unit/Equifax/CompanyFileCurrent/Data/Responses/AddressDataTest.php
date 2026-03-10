@@ -21,7 +21,7 @@ it('maps address data correctly', function () {
     );
 
     expect(
-        $address = AddressData::collection(collect($addresses)->map(
+        $address = AddressData::collect(collect($addresses)->map(
             fn ($addresses) => AddressData::fromArray($addresses)
         ))
     )
@@ -46,7 +46,7 @@ it('maps the unit number in address data correctly', function () {
     );
 
     expect(
-        $address = AddressData::collection(collect($addresses)->map(
+        $address = AddressData::collect(collect($addresses)->map(
             fn ($addresses) => AddressData::fromArray($addresses)
         ))
     )

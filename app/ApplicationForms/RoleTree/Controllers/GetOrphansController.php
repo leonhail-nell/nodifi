@@ -26,6 +26,6 @@ final readonly class GetOrphansController
             ->merge($orphanedBusinesses)
             ->values();
 
-        return OrphanEntityData::collection($combined);
+        return OrphanEntityData::collect($combined);
     }
 }

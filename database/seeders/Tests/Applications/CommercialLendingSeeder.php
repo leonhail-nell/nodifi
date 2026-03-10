@@ -55,6 +55,7 @@ use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
+use Spatie\LaravelData\DataCollection;
 
 class CommercialLendingSeeder extends Seeder
 {
@@ -366,8 +367,8 @@ class CommercialLendingSeeder extends Seeder
                 description: 'description',
                 toYear: '2024',
                 periodType: PeriodType::Financial,
-                collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collection([]),
-                periods: Period::collection([
+                collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
+                periods: Period::collect([
                     new Period(
                         year: '2020',
                         dataType: DataType::Finalised,
@@ -484,7 +485,7 @@ class CommercialLendingSeeder extends Seeder
                             nonCurrentLoans: Money::make(0),
                         )
                     ),
-                ]),
+                ], DataCollection::class),
             ),
         ]));
 
@@ -530,8 +531,8 @@ class CommercialLendingSeeder extends Seeder
                 description: 'description',
                 toYear: '2024',
                 periodType: PeriodType::Financial,
-                collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collection([]),
-                periods: Period::collection([
+                collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
+                periods: Period::collect([
                     new Period(
                         year: '2020',
                         dataType: DataType::Finalised,
@@ -648,7 +649,7 @@ class CommercialLendingSeeder extends Seeder
                             nonCurrentLoans: Money::make(0),
                         )
                     ),
-                ]),
+                ], DataCollection::class),
             ),
         ]));
 
@@ -660,7 +661,7 @@ class CommercialLendingSeeder extends Seeder
             'type' => CalculatorType::StatementOfPosition,
             'input' => new Input(
                 description: "Gary Smith's assets and liabilities.",
-                cash: AssetLiability::collection([
+                cash: AssetLiability::collect([
                     [
                         'asset' => new AssetLiabilityValue(
                             description: 'Gary keeps "rainy day" savings.',
@@ -671,8 +672,8 @@ class CommercialLendingSeeder extends Seeder
                             description: null
                         ),
                     ],
-                ]),
-                property: AssetLiability::collection([
+                ], DataCollection::class),
+                property: AssetLiability::collect([
                     [
                         'asset' => new AssetLiabilityValue(
                             description: 'Owner occupied home.',
@@ -693,8 +694,8 @@ class CommercialLendingSeeder extends Seeder
                             description: null
                         ),
                     ],
-                ]),
-                business: AssetLiability::collection([
+                ], DataCollection::class),
+                business: AssetLiability::collect([
                     [
                         'asset' => new AssetLiabilityValue(
                             description: 'Stock on Hand',
@@ -715,8 +716,8 @@ class CommercialLendingSeeder extends Seeder
                             description: 'Annual Business Rent/Expenses'
                         ),
                     ],
-                ]),
-                investment: AssetLiability::collection([
+                ], DataCollection::class),
+                investment: AssetLiability::collect([
                     [
                         'asset' => new AssetLiabilityValue(
                             description: 'DogeCoin',
@@ -727,8 +728,8 @@ class CommercialLendingSeeder extends Seeder
                             description: 'Cost of DogeCoin'
                         ),
                     ],
-                ]),
-                vehicle: AssetLiability::collection([
+                ], DataCollection::class),
+                vehicle: AssetLiability::collect([
                     [
                         'asset' => new AssetLiabilityValue(
                             description: 'Racing Car (Bed)',
@@ -749,8 +750,8 @@ class CommercialLendingSeeder extends Seeder
                             description: null
                         ),
                     ],
-                ]),
-                other: AssetLiability::collection([
+                ], DataCollection::class),
+                other: AssetLiability::collect([
                     [
                         'asset' => new AssetLiabilityValue(
                             description: null,
@@ -761,7 +762,7 @@ class CommercialLendingSeeder extends Seeder
                             description: 'Personal Development Loan'
                         ),
                     ],
-                ]),
+                ], DataCollection::class),
             ),
         ]));
 
@@ -910,7 +911,7 @@ class CommercialLendingSeeder extends Seeder
             'input' => new BasCalculatorInput(
                 name: 'Business Activity Statement for Smith Scaffolding.',
                 description: 'Outlines the previous two fiscal quarters.',
-                fiscalQuarters: FiscalQuarter::collection([
+                fiscalQuarters: FiscalQuarter::collect([
                     new FiscalQuarter(
                         endDate: CarbonImmutable::parse('2023-06-30'),
                         totalSalesExGst: Money::make(1_204_230),
@@ -929,7 +930,7 @@ class CommercialLendingSeeder extends Seeder
                         adjustments: Money::make(1_639),
                         salariesAndWages: Money::make(252_352),
                     ),
-                ])
+                ], DataCollection::class)
             ),
         ]));
 
@@ -947,7 +948,7 @@ class CommercialLendingSeeder extends Seeder
                 description: 'A summary of Smith Scaffolding property investments.',
                 sellingPercentage: 13,
                 totalPresales: Money::make(50000),
-                properties: PropertyData::collection([
+                properties: PropertyData::collect([
                     new PropertyData(
                         index: 0,
                         typeOfProperty: 'Apartment',
@@ -960,7 +961,7 @@ class CommercialLendingSeeder extends Seeder
                         units: '1',
                         unitValue: Money::make(1000000)
                     ),
-                ]),
+                ], DataCollection::class),
                 developmentCosts: new DevelopmentCosts(
                     acquisition: new Acquisition(
                         landValuation: $fixedCost,
@@ -1049,10 +1050,10 @@ class CommercialLendingSeeder extends Seeder
                 proposedScenario: new CreditPapers\ProposedScenarioData(
                     id: $primaryBorrowerCommercialScenario->id
                 ),
-                businessDetails: CreditPapers\BusinessData::collection([]),
-                personDetails: CreditPapers\PersonData::collection([]),
-                businessFeasibilities: CreditPapers\FeasibilityData::collection([]),
-                personFeasibilities: CreditPapers\FeasibilityData::collection([])
+                businessDetails: CreditPapers\BusinessData::collect([], DataCollection::class),
+                personDetails: CreditPapers\PersonData::collect([], DataCollection::class),
+                businessFeasibilities: CreditPapers\FeasibilityData::collect([], DataCollection::class),
+                personFeasibilities: CreditPapers\FeasibilityData::collect([], DataCollection::class)
             ),
         ])
             ->application()->associate($application)

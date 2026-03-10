@@ -38,8 +38,9 @@ class ServicingExerciseData extends Data
     {
         return new static(
             label: $label,
-            values: ServicingExerciseValue::collection(
+            values: ServicingExerciseValue::collect(
                 $values->map(fn (Money $value, int $index) => new ServicingExerciseValue(year: $years[$index], data: $value)),
+                DataCollection::class
             ),
         );
     }

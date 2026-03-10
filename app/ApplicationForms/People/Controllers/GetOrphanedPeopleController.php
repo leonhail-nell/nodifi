@@ -12,7 +12,7 @@ class GetOrphanedPeopleController
     public function __invoke(
         Application $application,
     ) {
-        return PersonData::collection($application
+        return PersonData::collect($application
             ->people
             ->filter->isOrphan()
             ->values()

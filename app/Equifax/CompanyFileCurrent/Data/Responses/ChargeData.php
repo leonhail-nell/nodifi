@@ -41,12 +41,12 @@ class ChargeData extends Data
             createdDate: Carbon::make(Arr::get($array, 'ns7:created-date.ns7:date')),
             expiryDate: Carbon::make(Arr::get($array, 'ns7:expiry-date.ns7:date')),
             preAsicChargeNumber: Arr::get($array, 'ns7:pre-asic-charge-number', ''),
-            chargees: ChargeeData::collection(collect(self::toInnerArrayItem(Arr::get($array, 'ns7:chargees.ns7:chargee') ?: []))->map(
+            chargees: ChargeeData::collect(collect(self::toInnerArrayItem(Arr::get($array, 'ns7:chargees.ns7:chargee') ?: []))->map(
                 fn ($chargee) => ChargeeData::fromArray($chargee)
-            )),
-            documents: DocumentData::collection(collect(self::toInnerArrayItem(Arr::get($array, 'ns7:charge-documents.ns7:charge-document') ?: []))->map(
+            ), DataCollection::class),
+            documents: DocumentData::collect(collect(self::toInnerArrayItem(Arr::get($array, 'ns7:charge-documents.ns7:charge-document') ?: []))->map(
                 fn ($document) => DocumentData::fromArray($document)
-            )),
+            ), DataCollection::class),
         );
     }
 }

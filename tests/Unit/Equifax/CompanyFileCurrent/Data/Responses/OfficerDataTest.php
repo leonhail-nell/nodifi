@@ -28,9 +28,9 @@ beforeEach(function () {
 });
 
 it('maps officer data correctly', function () {
-    expect($officers = OfficerData::collection(collect($this->officers)->map(
+    expect($officers = OfficerData::collect(collect($this->officers)->map(
         fn ($officer) => OfficerData::fromArray($officer)
-    )))->toBeInstanceOf(DataCollection::class)
+    ), DataCollection::class))->toBeInstanceOf(DataCollection::class)
         ->toHaveCount(5)
         ->and($officers[0])
         ->toBeInstanceOf(OfficerData::class)

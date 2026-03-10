@@ -41,10 +41,10 @@ class CashFlow extends Data
      */
     public static function fromPeriods(Period ...$periods): DataCollection
     {
-        return self::collection(collect($periods)->sortBy('year')->prepend(null)->sliding(2)->map(fn ($periods) => new self(
+        return self::collect(collect($periods)->sortBy('year')->prepend(null)->sliding(2)->map(fn ($periods) => new self(
             period1: $periods->first(),
             period2: $periods->last()
-        )));
+        )), DataCollection::class);
     }
 
     public function cashReceivedFromCustomers(): ?Money

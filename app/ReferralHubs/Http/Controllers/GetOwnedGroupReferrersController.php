@@ -31,11 +31,12 @@ class GetOwnedGroupReferrersController extends Controller
             Response::HTTP_FORBIDDEN
         );
 
-        return ReferrerData::collection(
+        return ReferrerData::collect(
             $group
                 ->users
                 ->sortBy->name
-                ->values()
+                ->values(),
+            DataCollection::class
         );
     }
 }

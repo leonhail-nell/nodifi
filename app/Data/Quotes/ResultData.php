@@ -53,7 +53,7 @@ class ResultData extends Data
 
         $lenderQuoteAlgorithms = LenderQuoteAlgorithm::with('lender')->get();
 
-        return static::collection(
+        return static::collect(
             collect(data_get($decoded, 'lenders'))
                 ->where('quotable', 'Yes')
                 ->map(fn ($data, $lenderQuoteAlgorithmSlug) => static::fromQuoteResultArray(
@@ -62,7 +62,8 @@ class ResultData extends Data
                     $quoteSetting->amount_required ?: 0,
                     $data,
                 ))
-                ->values()
+                ->values(),
+            DataCollection::class,
         );
     }
 
