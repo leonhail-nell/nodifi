@@ -130,6 +130,20 @@ it('can filter applications by name', function () {
     )->count())->toBe(5);
 });
 
+it('can filter applications by enquiry reference', function () {
+    $application = $this->businessApplications->first();
+    $application->update(['enquiry_reference' => 'ENQ-12345']);
+
+    $results = $this->action->__invoke(
+        user: $this->gam,
+        nameFilter: 'ENQ-12345',
+    );
+
+    expect($results)
+        ->toHaveCount(1)
+        ->first()->id->toBe($application->id);
+});
+
 it('can filter applications by different statuses', function (array $statuses, int $expectedCount) {
     expect($this->action->__invoke(
         user: $this->gam,

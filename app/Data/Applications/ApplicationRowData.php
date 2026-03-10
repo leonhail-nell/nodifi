@@ -18,6 +18,7 @@ final class ApplicationRowData extends Data
     public function __construct(
         public string $id,
         public string $guid,
+        public ?string $enquiryReference,
         public string $name,
         public ?UserData $owner,
         public ?LenderData $lender,
@@ -34,6 +35,7 @@ final class ApplicationRowData extends Data
         return new self(
             $application->id,
             $application->guid,
+            $application->enquiry_reference,
             $application->display_name,
             UserData::tryFrom($application->owner),
             LenderData::tryFrom($application->loan?->actualLender),

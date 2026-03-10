@@ -133,6 +133,10 @@ export const DealsContent = ({
           </Stack>
         ),
       }),
+      columnHelper.accessor('enquiryReference', {
+        header: 'Enquiry Ref',
+        size: 140,
+      }),
       columnHelper.accessor('owner.name', {
         header: 'Assigned To',
         size: 150,

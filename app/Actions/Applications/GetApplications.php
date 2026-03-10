@@ -62,7 +62,12 @@ final readonly class GetApplications
             'businesses.parentParts',
             'leads',
         ])
-            ->when(filled($nameFilter), fn (Builder $query) => $query->whereNameLike($nameFilter))
+            ->when(filled($nameFilter), fn (Builder $query) => $query
+                ->where(fn (Builder $query) => $query
+                    ->whereNameLike($nameFilter)
+                    ->orWhere('enquiry_reference', 'like', "%{$nameFilter}%")
+                )
+            )
             ->when($searchUsers->isNotEmpty(), fn (Builder $query) => $query->whereIntegerInRaw('owner_user_id', $searchUsers))
             ->when(
                 value: $recentlyViewed,
