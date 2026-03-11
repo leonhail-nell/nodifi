@@ -126,6 +126,7 @@ class Business extends Model implements CanHaveInsights, FamResource
      */
     protected $casts = [
         'id' => 'string',
+        'application_id' => 'string',
         'organisation_id' => 'string',
         'kind_id' => 'string',
         'external_reference' => 'string',

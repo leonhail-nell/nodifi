@@ -59,10 +59,8 @@ class TestingSeeder extends Seeder
     protected function clients(): self
     {
         tap(App::make(ClientRepository::class), function (ClientRepository $clientRepository) {
-            $user = User::firstWhere('username', 'testing.admin');
-
-            $clientRepository->createPasswordGrantClient($user->id, 'testing', App::make('url')->to(''));
-            $clientRepository->createPersonalAccessClient($user->id, 'testing pat', App::make('url')->to(''));
+            $clientRepository->createPasswordGrantClient('testing');
+            $clientRepository->createPersonalAccessGrantClient('testing pat');
         });
 
         return $this;

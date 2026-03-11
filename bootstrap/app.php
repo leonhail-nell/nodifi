@@ -9,7 +9,12 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Support\Facades\Route;
+use Laravel\Passport\Passport;
 use Spatie\Csp\AddCspHeaders;
+
+// Disable device code grant before routes are registered, as this application
+// does not use it and the Passport v13 route file requires FQCN controllers.
+Passport::$deviceCodeGrantEnabled = false;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withProviders([
@@ -94,9 +99,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
 
         $middleware->alias([
-            'auth.guest' => \App\Http\Middleware\AuthenticateWithGuest::class,
-            'auth.token' => \App\Http\Middleware\AuthToken::class,
-            'client' => \Laravel\Passport\Http\Middleware\CheckClientCredentials::class,
+            'client' => \Laravel\Passport\Http\Middleware\CheckToken::class,
             'feature' => \App\Http\Middleware\FeatureFlag::class,
             'headers' => \App\Http\Middleware\Headers::class,
             'password.require' => \App\Http\Middleware\RequirePassword::class,
@@ -110,9 +113,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\HandleEmbedding::class,
             \App\Http\Middleware\HandleImpersonation::class,
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
-            \App\Http\Middleware\AuthToken::class,
             \Illuminate\Auth\Middleware\Authenticate::class,
-            \App\Http\Middleware\AuthenticateWithGuest::class,
             \Illuminate\Session\Middleware\AuthenticateSession::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             \Illuminate\Auth\Middleware\Authorize::class,

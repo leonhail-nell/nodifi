@@ -54,6 +54,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        Passport::ignoreRoutes();
+
         Password::defaults(fn () => Password::min(12)->mixedCase()->letters()->numbers()->symbols()->uncompromised());
 
         $this->app->bind(ExceptionHandler::class, Handler::class);
@@ -128,8 +130,6 @@ class AppServiceProvider extends ServiceProvider
                 $email->sendMail();
             }
         });
-
-        Passport::ignoreRoutes();
 
         $this->app->register(PassportServiceProvider::class);
         $this->configureRateLimiting();

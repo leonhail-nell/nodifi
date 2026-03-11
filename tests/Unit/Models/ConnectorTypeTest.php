@@ -5,13 +5,9 @@ declare(strict_types=1);
 use App\Lenders\Credentials\Credentials;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-uses(
-    TenantedTestCase::class,
-    MocksSnowflakes::class,
-)->group('LenderConnectors');
+uses(TenantedTestCase::class)->group('LenderConnectors');
 
 it('returns only active connector types', function () {
     ConnectorType::factory()->active()->create([

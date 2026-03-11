@@ -17,6 +17,7 @@ use App\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Request;
 use Laravel\Passport\Passport;
+use Laravel\Passport\Token;
 
 class EventLogController extends Controller
 {
@@ -170,13 +171,18 @@ class EventLogController extends Controller
         }
 
         // client
-        $client = $data['client'] ?? getMiddlewareData('AuthToken', 'auth.client');
+        /** @var \App\User|null $authUser */
+        $authUser = Auth::user();
+
+        /** @var Token|null $passportToken */
+        $passportToken = $authUser?->token();
+        $client = $data['client'] ?? $passportToken?->client_id;
 
         $client = Passport::client()->find($client);
         $eventLogs->client()->associate($client);
 
         // token
-        $eventLogs->token_name = config('auth.token.name');
+        $eventLogs->token_name = $passportToken?->name;
 
         // meta
         if (isset($data['meta']) && is_array($data['meta'])) {

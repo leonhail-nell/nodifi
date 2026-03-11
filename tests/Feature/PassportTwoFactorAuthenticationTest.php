@@ -28,7 +28,7 @@ it('authenticates a user that does not have 2FA set up', function () {
 
     postJson(route('passport.token'), [
         'client_id' => $client->id,
-        'client_secret' => $client->secret,
+        'client_secret' => $client->plainSecret,
         'username' => 'testing.2fa',
         'password' => 'secret',
         'grant_type' => 'password',
@@ -53,7 +53,7 @@ it('authenticates a user that does not have 2FA confimed', function () {
 
     postJson(route('passport.token'), [
         'client_id' => $client->id,
-        'client_secret' => $client->secret,
+        'client_secret' => $client->plainSecret,
         'username' => 'testing.2fa',
         'password' => 'secret',
         'grant_type' => 'password',
@@ -98,7 +98,7 @@ it('requests a 2FA code if 2FA is set up and no code is provided', function () {
 
     postJson(route('passport.token'), [
         'client_id' => $client->id,
-        'client_secret' => $client->secret,
+        'client_secret' => $client->plainSecret,
         'username' => 'testing.2fa',
         'password' => 'secret',
         'grant_type' => 'password',
@@ -130,7 +130,7 @@ it('fails if 2FA is set up and an invalid code is provided', function () {
 
     postJson(route('passport.token'), [
         'client_id' => $client->id,
-        'client_secret' => $client->secret,
+        'client_secret' => $client->plainSecret,
         'username' => 'testing.2fa',
         'password' => 'secret',
         'code' => 'I will fail',
@@ -163,7 +163,7 @@ it('verifies 2FA code and returns a token', function () {
 
     postJson(route('passport.token'), [
         'client_id' => $client->id,
-        'client_secret' => $client->secret,
+        'client_secret' => $client->plainSecret,
         'username' => 'testing.2fa',
         'password' => 'secret',
         'code' => 'I will pass',
@@ -199,7 +199,7 @@ it('does not require a two factor code when refreshing a token', function () {
 
     $refreshToken = postJson(route('passport.token'), [
         'client_id' => $client->id,
-        'client_secret' => $client->secret,
+        'client_secret' => $client->plainSecret,
         'username' => 'testing.2fa',
         'password' => 'secret',
         'code' => 'I will pass',
@@ -208,7 +208,7 @@ it('does not require a two factor code when refreshing a token', function () {
 
     postJson(route('passport.token'), [
         'client_id' => $client->id,
-        'client_secret' => $client->secret,
+        'client_secret' => $client->plainSecret,
         'refresh_token' => $refreshToken,
         'grant_type' => 'refresh_token',
     ])

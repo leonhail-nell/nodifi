@@ -23,13 +23,11 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Tests\Concerns\HasPayloads;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
     HasPayloads::class,
-    MocksSnowflakes::class,
 )->group('Lenders', 'SubmitApplication', 'SubmitApplicationRequests');
 
 beforeEach(function () {

@@ -6,13 +6,9 @@ use App\Actions\Applications\Archive;
 use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\Date;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-uses(
-    TenantedTestCase::class,
-    MocksSnowflakes::class,
-)->group('Applications');
+uses(TenantedTestCase::class)->group('Applications');
 
 beforeEach(function () {
     $this->travelTo('2018-06-24 11:59:59');

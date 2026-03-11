@@ -356,8 +356,8 @@ class SimpleKyc extends FillApplicationStrategy
     private function findOrCreateOccupancy(Address $address, Person $person): Occupancy
     {
         return $this->application->refresh()->occupancies->first(
-            fn (Occupancy $occupancy) => $occupancy->address_id === $address->id
-                && $occupancy->person_id === $person->id
+            fn (Occupancy $occupancy) => $occupancy->address_id === (string) $address->id
+                && $occupancy->person_id === (string) $person->id
         ) ?: $this->application->occupancies()->save(Occupancy::make());
     }
 }

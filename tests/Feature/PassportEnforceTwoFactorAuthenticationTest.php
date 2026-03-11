@@ -571,7 +571,7 @@ describe('Passport two factor authentication', function () {
 
     function createClient(string $name = 'nodifi-cloud'): Client
     {
-        return App::make(ClientRepository::class)->createPasswordGrantClient(null, $name, '');
+        return App::make(ClientRepository::class)->createPasswordGrantClient($name);
     }
 
     function enable2fa(User $user): void
@@ -634,11 +634,11 @@ describe('Passport two factor authentication', function () {
 
     function requestClientCredentials(?Client $client = null): TestResponse
     {
-        $client ??= createClient();
+        $client ??= App::make(ClientRepository::class)->createClientCredentialsGrantClient('nodifi-cloud');
 
         return postJson(route('passport.token'), [
             'client_id' => $client->id,
-            'client_secret' => $client->secret,
+            'client_secret' => $client->plainSecret,
             'grant_type' => 'client_credentials',
         ]);
     }

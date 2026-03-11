@@ -141,7 +141,7 @@ The Nodifi `arbor.yaml` configuration extends the Laravel preset with custom set
 - **Platform domains setup:** Inserts local domain mappings into database
 - **Frontend dependencies:** Installs and builds with `bun install --linker=hoisted && bun run build`
 - **Laravel Passport:** Generates encryption keys
-- **PHPUnit configuration:** Updates test database names in `phpunit.xml` and `phpunit.parallel.xml`
+- **PHPUnit configuration:** Updates test database names in `phpunit.xml` and `phpunit.parallel.xml` (both generated from their `.dist` templates)
 
 This is a baseline setup to get you up and running quickly. For additional configuration needs, consult `.env.example`. If updates to `.env.op` are required, these can be made via PR to the repository.
 

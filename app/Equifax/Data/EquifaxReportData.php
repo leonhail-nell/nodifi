@@ -58,7 +58,7 @@ class EquifaxReportData extends Data
             },
             reportType: $equifax->report_type,
             description: $equifax->description,
-            status: $equifax->status ?: Status::Pending,
+            status: $equifax->status,
             equifaxId: $equifax->equifax_id,
             formRequest: $formRequest ?: [],
             links: [

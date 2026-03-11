@@ -34,6 +34,7 @@ parameters:
     noModelMake: false
     checkNullables: true
     checkUnionTypes: true
+    reportUnmatchedIgnoredErrors: false
 
     ergebnis:
         declareStrictTypes:

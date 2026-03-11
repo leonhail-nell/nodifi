@@ -19,13 +19,9 @@ use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-uses(
-    TenantedTestCase::class,
-    MocksSnowflakes::class,
-)->group('Lenders-Money3-ActualSubmission');
+uses(TenantedTestCase::class)->group('Lenders-Money3-ActualSubmission');
 
 beforeEach(function () {
     $this->travelTo(Date::now());

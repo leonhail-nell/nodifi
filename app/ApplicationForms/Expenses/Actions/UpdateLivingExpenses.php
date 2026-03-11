@@ -25,7 +25,7 @@ class UpdateLivingExpenses
             )
         );
 
-        if (is_null($expense->id)) {
+        if (! $expense->exists) {
             $expense->save();
         }
 

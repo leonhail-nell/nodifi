@@ -14,12 +14,11 @@ use App\User;
 use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseHas;
 
-uses(TenantedTestCase::class, MocksSnowflakes::class)
+uses(TenantedTestCase::class)
     ->group('SalesforcePositiveSalaryPackaging');
 
 beforeEach(function () {

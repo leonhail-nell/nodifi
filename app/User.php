@@ -247,6 +247,18 @@ class User extends Authenticatable implements LodataReadonly
     }
 
     /**
+     * Get the user provider name for Passport.
+     *
+     * Overrides the default Passport implementation which only supports the
+     * 'eloquent' driver, whereas this application uses a custom 'nodifi' driver
+     * that extends EloquentUserProvider.
+     */
+    public function getProviderName(): string
+    {
+        return 'users';
+    }
+
+    /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Crm\Individual, $this>
      */
     public function individuals(): BelongsToMany

@@ -70,7 +70,7 @@ class ParseProductBible implements ShouldQueue
 
     private function resolveCategory(Lender $lender, array $record, string $key): bool
     {
-        $value = Arr::get($lender->categories, $key);
+        $value = Arr::get($lender->categories ?? [], $key);
         $record = Arr::get($record, "lender.categories.{$key}");
 
         if (! is_null($value)) {

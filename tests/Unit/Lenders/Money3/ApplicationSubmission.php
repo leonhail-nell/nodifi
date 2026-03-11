@@ -8,7 +8,6 @@ use App\Models\Application\LenderSubmission;
 use Database\Seeders\Tests\Applications\Consumer\Money3Seeder;
 use PHPUnit\Framework\Attributes\Group;
 use Tests\Concerns\InvokesActions;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 #[Group('Lenders')]
@@ -17,7 +16,6 @@ use Tests\TenantedTestCase;
 abstract class ApplicationSubmission extends TenantedTestCase
 {
     use InvokesActions;
-    use MocksSnowflakes;
 
     protected Application $application;
 

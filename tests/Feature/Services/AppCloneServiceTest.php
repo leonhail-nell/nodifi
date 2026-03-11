@@ -19,15 +19,11 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
 use Laravel\Passport\Passport;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseMissing;
 
-uses(
-    TenantedTestCase::class,
-    MocksSnowflakes::class,
-)->group('Services');
+uses(TenantedTestCase::class)->group('Services');
 
 beforeEach(function () {
     Passport::actingAs($this->actor = $this->resolveActor('admin'));

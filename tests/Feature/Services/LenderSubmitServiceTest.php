@@ -33,14 +33,12 @@ use Mockery\MockInterface;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\Concerns\MocksGuzzle;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\Fakes\Nodifi\Lenders\SubmitApplication as FakeSubmitApplication;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
     MocksGuzzle::class,
-    MocksSnowflakes::class,
 )->group('Services', 'ApplicationSubmitService', 'Lenders', 'LenderSubmit', 'LenderConnectors');
 
 beforeEach(function () {

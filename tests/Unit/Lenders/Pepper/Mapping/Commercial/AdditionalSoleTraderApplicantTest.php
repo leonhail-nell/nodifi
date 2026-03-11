@@ -10,13 +10,9 @@ use Database\Seeders\Tests\PepperCommercialSoleTraderApplicationTestSeeder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-uses(
-    TenantedTestCase::class,
-    MocksSnowflakes::class
-)->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Pepper', 'Lenders-Pepper-Mapping');
+uses(TenantedTestCase::class)->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Pepper', 'Lenders-Pepper-Mapping');
 
 beforeEach(function () {
     $this->travelTo('2022-11-01');

@@ -74,17 +74,17 @@ class Lender extends Model
 
     public function isMidPrime(): bool
     {
-        return Arr::get($this->categories, 'midprime') === true;
+        return Arr::get($this->categories ?? [], 'midprime') === true;
     }
 
     public function isPrime(): bool
     {
-        return Arr::get($this->categories, 'prime') === true;
+        return Arr::get($this->categories ?? [], 'prime') === true;
     }
 
     public function isSubPrime(): bool
     {
-        return Arr::get($this->categories, 'subprime') === true;
+        return Arr::get($this->categories ?? [], 'subprime') === true;
     }
 
     public function scopeActive(Builder $query): void

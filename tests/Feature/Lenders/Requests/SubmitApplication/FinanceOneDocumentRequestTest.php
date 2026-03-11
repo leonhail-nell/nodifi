@@ -10,7 +10,6 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\HasPayloads;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 #[Group('Lenders')]
@@ -20,7 +19,6 @@ class FinanceOneDocumentRequestTest extends TenantedTestCase
 {
     use HasPayloads;
     use MatchesSnapshots;
-    use MocksSnowflakes;
 
     protected function setUp(): void
     {

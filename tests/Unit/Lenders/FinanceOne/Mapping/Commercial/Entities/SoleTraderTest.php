@@ -10,13 +10,9 @@ use App\Lenders\Integrations\FinanceOne\Enum\LicenceType;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Arr;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\Unit\Lenders\FinanceOne\ApplicationSubmission;
 
-uses(
-    ApplicationSubmission::class,
-    MocksSnowflakes::class,
-)->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
+uses(ApplicationSubmission::class)->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
 it('correctly maps the sole trader', function () {
     $soleTrader = SoleTrader::fromPerson($this->application->getPrimaryPerson())->toArray();

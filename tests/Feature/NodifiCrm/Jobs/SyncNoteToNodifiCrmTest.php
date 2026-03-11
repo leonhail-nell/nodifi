@@ -14,12 +14,11 @@ use myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\PendingRequest;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\withoutExceptionHandling;
 
-uses(TenantedTestCase::class, MocksSnowflakes::class)
+uses(TenantedTestCase::class)
     ->group('SalesforceNodifiCrm');
 
 it('does not sync if application group does not use NodifiCRM', function () {

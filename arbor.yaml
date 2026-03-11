@@ -177,13 +177,14 @@ scaffold:
       value: false
       file: .env.testing
 
-    # Copy phpunit.xml.dist to phpunit.xml and update database variables
+    # Copy .dist templates to local (gitignored) phpunit configs and update database variables
     - name: bash.run
       command: |
         cp phpunit.xml.dist phpunit.xml
-        sed -i '' 's|<server name="DB_DATABASE" value="[^"]*"|<server name="DB_DATABASE" value="test_nodifi_{{ .DbSuffix }}"|' phpunit.parallel.xml phpunit.xml
-        sed -i '' 's|<server name="QUOTES_DB_DATABASE" value="[^"]*"|<server name="QUOTES_DB_DATABASE" value="test_quotes_{{ .DbSuffix }}"|' phpunit.parallel.xml phpunit.xml
-        sed -i '' 's|<server name="KNOWLEDGE_DB_DATABASE" value="[^"]*"|<server name="KNOWLEDGE_DB_DATABASE" value="test_knowledge_{{ .DbSuffix }}"|' phpunit.parallel.xml phpunit.xml
+        cp phpunit.parallel.xml.dist phpunit.parallel.xml
+        sed -i '' 's|name="DB_DATABASE" value="[^"]*"|name="DB_DATABASE" value="test_nodifi_{{ .DbSuffix }}"|' phpunit.parallel.xml phpunit.xml
+        sed -i '' 's|name="QUOTES_DB_DATABASE" value="[^"]*"|name="QUOTES_DB_DATABASE" value="test_quotes_{{ .DbSuffix }}"|' phpunit.parallel.xml phpunit.xml
+        sed -i '' 's|name="KNOWLEDGE_DB_DATABASE" value="[^"]*"|name="KNOWLEDGE_DB_DATABASE" value="test_knowledge_{{ .DbSuffix }}"|' phpunit.parallel.xml phpunit.xml
 
     # Generate Passport keys (after composer install and key:generate from preset)
     - name: php.laravel
@@ -191,29 +192,81 @@ scaffold:
 
     # Run additional migrations (preset handles main migrate:fresh --seed)
     - name: php.laravel
-      args: ["migrate:fresh", "--database=quotes", "--path=database/migrations/quotes", "--force", "--quiet"]
+      args:
+        [
+          "migrate:fresh",
+          "--database=quotes",
+          "--path=database/migrations/quotes",
+          "--force",
+          "--quiet",
+        ]
 
     - name: php.laravel
-      args: ["migrate:fresh", "--database=knowledge", "--path=database/migrations/knowledge", "--force", "--quiet"]
+      args:
+        [
+          "migrate:fresh",
+          "--database=knowledge",
+          "--path=database/migrations/knowledge",
+          "--force",
+          "--quiet",
+        ]
 
     # Run additional seeders (preset runs main db:seed via migrate:fresh --seed)
     - name: php.laravel
-      args: ["db:seed", "--class=Database\\Seeders\\PlatformsSeeder", "--force", "--quiet"]
+      args:
+        [
+          "db:seed",
+          "--class=Database\\Seeders\\PlatformsSeeder",
+          "--force",
+          "--quiet",
+        ]
 
     - name: php.laravel
-      args: ["db:seed", "--class=Database\\Seeders\\Tenant\\App\\AppTenantSeeder", "--force", "--quiet"]
+      args:
+        [
+          "db:seed",
+          "--class=Database\\Seeders\\Tenant\\App\\AppTenantSeeder",
+          "--force",
+          "--quiet",
+        ]
 
     - name: php.laravel
-      args: ["db:seed", "--class=Database\\Seeders\\IntroducerPortalUserSeeder", "--force", "--quiet"]
+      args:
+        [
+          "db:seed",
+          "--class=Database\\Seeders\\IntroducerPortalUserSeeder",
+          "--force",
+          "--quiet",
+        ]
 
     - name: php.laravel
-      args: ["db:seed", "--class=Database\\Seeders\\CustomerPortalUserSeeder", "--force", "--quiet"]
+      args:
+        [
+          "db:seed",
+          "--class=Database\\Seeders\\CustomerPortalUserSeeder",
+          "--force",
+          "--quiet",
+        ]
 
     - name: php.laravel
-      args: ["db:seed", "--class=Database\\Seeders\\Quotes\\QuotesSystemSeeder", "--database=quotes", "--force", "--quiet"]
+      args:
+        [
+          "db:seed",
+          "--class=Database\\Seeders\\Quotes\\QuotesSystemSeeder",
+          "--database=quotes",
+          "--force",
+          "--quiet",
+        ]
 
     - name: php.laravel
-      args: ["db:seed", "--class=Database\\Seeders\\Knowledge\\HemsTableSeeder", "--database=knowledge", "--force", "--quiet"]
+      args:
+        [
+          "db:seed",
+          "--class=Database\\Seeders\\Knowledge\\HemsTableSeeder",
+          "--database=knowledge",
+          "--force",
+          "--quiet",
+        ]
 
     - name: php.laravel
       args: ["app:generate-typescript", "--quiet"]

@@ -13,13 +13,11 @@ Scramble::registerUiRoute('docs/api');
 Scramble::registerJsonSpecificationRoute('docs/api.json');
 
 /** Inline Document Previews */
-Route::get('brokerage-and-origination-invoice/preview', BrokerageAndOriginationFeeInvoice\PreviewDocumentController::class)
-    ->name('brokerage-and-origination-invoice.preview');
+Route::get('brokerage-and-origination-invoice/preview', BrokerageAndOriginationFeeInvoice\PreviewDocumentController::class);
 
 /* Platform routes */
 Route::get('/', PlatformController::class);
 Route::get('/{any?}', PlatformController::class)->where('any', '.*');
-Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class)->name('two-factor.confirm-setup');
+Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class);
 Route::post('/account-setup', AccountSetupController::class)
-    ->middleware(['guest:'.config('fortify.guard')])
-    ->name('account-setup');
+    ->middleware(['guest:'.config('fortify.guard')]);

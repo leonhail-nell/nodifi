@@ -16,13 +16,9 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-uses(
-    TenantedTestCase::class,
-    MocksSnowflakes::class,
-)->group('Services');
+uses(TenantedTestCase::class)->group('Services');
 
 beforeEach(function () {
     Service::$routeName = 'invite';

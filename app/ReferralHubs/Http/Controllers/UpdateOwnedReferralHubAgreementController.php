@@ -31,11 +31,14 @@ class UpdateOwnedReferralHubAgreementController extends Controller
 
         $terminateOwnedReferralHubAgreement($hubOwner, $referralHubAgreement, sendTerminateMailable: false);
 
+        /** @var DataCollection<array-key, ReferralFeeData> $referralFees */
+        $referralFees = ReferralFeeData::collect(ReferralFeeData::fromUpdateReferralHubAgreementRequest($request), DataCollection::class);
+
         $newReferralHubAgreement = $createReferralHubAgreement(
             user: $hubOwner,
             group: $existingGroup,
             referralHub: $referralHub,
-            referralFees: ReferralFeeData::collect(ReferralFeeData::fromUpdateReferralHubAgreementRequest($request), DataCollection::class)
+            referralFees: $referralFees
         );
 
         $sendUpdatedReferralHubAgreement($referralHubAgreement->group, $referralHub);

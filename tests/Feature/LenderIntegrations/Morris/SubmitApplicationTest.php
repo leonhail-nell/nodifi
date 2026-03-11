@@ -23,13 +23,9 @@ use Laravel\Passport\Passport;
 use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-uses(
-    TenantedTestCase::class,
-    MocksSnowflakes::class,
-)->group('Lenders', 'Lenders-Morris');
+uses(TenantedTestCase::class)->group('Lenders', 'Lenders-Morris');
 
 beforeEach(function () {
     $this->travelTo('2022-12-02 10:00:00');

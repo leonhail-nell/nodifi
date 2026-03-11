@@ -34,7 +34,6 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 #[Group('DocumentGeneration')]
@@ -42,7 +41,6 @@ use Tests\TenantedTestCase;
 #[Group('DocumentGeneration-PrivacyDisclosure')]
 class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 {
-    use MocksSnowflakes;
     use WithFaker;
 
     protected ?DocumentsPrivacyDisclosure $privacyDisclosure = null;

@@ -5,17 +5,16 @@ declare(strict_types=1);
 namespace Tests\Unit;
 
 use App\Http\Helpers\TenantUserHelpers;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-uses(
-    TenantedTestCase::class,
-    MocksSnowflakes::class,
-);
+uses(TenantedTestCase::class);
 
 beforeEach(function () {
     // It's unlikely we'll ever have parallel processing of 31 cores, and this is the max allowed.
     $this->setSnowflakeWorkerId(31);
+
+    // Reset the sequence to 0 so the hardcoded snowflake ID assertion is stable.
+    $this->resetSnowflakeSequence();
 
     $this->travelTo('2023-11-22 13:52:00.000');
 });

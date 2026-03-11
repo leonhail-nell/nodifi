@@ -14,6 +14,7 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\HasNodifi;
 use Tests\Concerns\HasPayloads;
 use Tests\Concerns\ManagesViteAssets;
+use Tests\Concerns\MocksSnowflakes;
 
 abstract class TenantedTestCase extends TestCase
 {
@@ -21,10 +22,13 @@ abstract class TenantedTestCase extends TestCase
     use HasNodifi;
     use HasPayloads;
     use ManagesViteAssets;
+    use MocksSnowflakes;
 
     protected function setUp(): void
     {
         parent::setUp();
+
+        $this->mockSnowflakes();
 
         // Don't try to resolve frontend assets. They will not exist.
         $this->withoutTenantedVite();

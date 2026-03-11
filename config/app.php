@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Facade;
 
 return [
+    'timezone' => env('APP_TIMEZONE', 'Australia/Adelaide'),
+
     'tenant_key' => env('APP_TENANT_KEY'),
 
     'tenant_domain' => env('APP_TENANT_DOMAIN', 'nodifi.cloud'),

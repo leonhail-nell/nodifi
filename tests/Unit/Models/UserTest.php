@@ -15,20 +15,19 @@ use App\Models\Application\ReferralHubAgreement;
 use App\Nodifi\Enum\RoleName;
 use App\Role;
 use App\User;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\travelTo;
 
-uses(
-    TenantedTestCase::class,
-    MocksSnowflakes::class,
-);
+uses(TenantedTestCase::class);
 
 it('fetches the next id', function (): void {
     $this->travelTo('2023-12-14 16:18:00.000');
 
     $this->setSnowflakeWorkerId(31);
+
+    // Reset the sequence to 0 so the hardcoded snowflake ID assertion is stable.
+    $this->resetSnowflakeSequence();
 
     // Make sure that the nextId is the current latest + 1 (because we mock the Snowflake generation)
     $this->assertSame(860192526827778048, User::make()->nextId());

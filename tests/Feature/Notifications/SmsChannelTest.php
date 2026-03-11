@@ -18,7 +18,9 @@ class TestNotification extends Notification
 {
     public function via()
     {
-        return SmsChannel::class;
+        return [
+            SmsChannel::class,
+        ];
     }
 
     public function toSms(): SmsMessage
@@ -31,7 +33,9 @@ class TestNotificationWithoutSms extends Notification
 {
     public function via()
     {
-        return SmsChannel::class;
+        return [
+            SmsChannel::class,
+        ];
     }
 }
 
@@ -39,7 +43,9 @@ class TestNotificationWithIncorrectSms extends Notification
 {
     public function via()
     {
-        return SmsChannel::class;
+        return [
+            SmsChannel::class,
+        ];
     }
 
     public function toSms(): string

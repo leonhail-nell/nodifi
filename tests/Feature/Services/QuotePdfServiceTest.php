@@ -8,13 +8,11 @@ use App\Nodifi\Service;
 use App\Nodifi\Services\MakeFileService;
 use Illuminate\Support\Facades\Date;
 use Tests\Concerns\MocksGuzzle;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
     MocksGuzzle::class,
-    MocksSnowflakes::class,
 )->group('Services');
 
 beforeEach(function () {

@@ -5,7 +5,6 @@ namespace Tests\Unit\Lenders\FinanceOne\Commercial;
 use App\Models\Application\Application;
 use Database\Seeders\Tests\FinanceOneCommercialApplicationTestSeeder;
 use PHPUnit\Framework\Attributes\Group;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 #[Group('Lenders')]
@@ -13,8 +12,6 @@ use Tests\TenantedTestCase;
 #[Group('Lenders-FinanceOne')]
 abstract class ApplicationSubmission extends TenantedTestCase
 {
-    use MocksSnowflakes;
-
     protected Application $application;
 
     protected function setUp(): void

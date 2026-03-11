@@ -19,13 +19,9 @@ use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
 use Database\Seeders\Scenarios\SoleTraderWithDealerMotorVehicleSale;
 use Illuminate\Support\Facades\Date;
 use Laravel\Passport\Passport;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-uses(
-    TenantedTestCase::class,
-    MocksSnowflakes::class,
-)->group('Documents');
+uses(TenantedTestCase::class)->group('Documents');
 
 beforeEach(function () {
     $this->travelTo('2017-06-15');

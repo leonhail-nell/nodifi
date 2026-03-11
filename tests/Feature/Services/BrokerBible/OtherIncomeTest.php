@@ -42,7 +42,7 @@ it('disallows guest users', function () {
         ->getJson(route('run-broker-bible', [
             'appendix' => 'other-income',
         ]), $this->authenticateAsGuest())
-        ->assertForbidden();
+        ->assertUnauthorized();
 });
 
 it('returns lenders with only other income facets', function () {

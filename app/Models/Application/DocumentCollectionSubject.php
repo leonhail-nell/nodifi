@@ -84,7 +84,7 @@ class DocumentCollectionSubject extends Model
     public function isForPerson(?Person $person = null): bool
     {
         if (filled($person)) {
-            return $this->person_id === $person->id;
+            return $this->person_id === (string) $person->id;
         }
 
         return filled($this->person_id);

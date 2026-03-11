@@ -38,7 +38,7 @@ it('disallows unauthenticated users', function () {
 it('disallows guest users', function () {
     $this
         ->getJson(route('run-broker-bible'), $this->authenticateAsGuest())
-        ->assertForbidden();
+        ->assertUnauthorized();
 });
 
 it('returns lenders', function () {

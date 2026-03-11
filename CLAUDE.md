@@ -9,7 +9,7 @@ Finance broker platform connecting brokers, customers, and 20+ lending instituti
 ```bash
 composer test # Run full Pest test suite
 composer test tests/Feature/MyTest.php # Run specific test file
-composer ptest # Parallel tests (faster, excludes Central group)
+composer ptest # Parallel tests (faster)
 composer check-style # Check code style (Laravel Pint)
 composer fix-style # Auto-fix code style
 composer stan # PHPStan static analysis

@@ -29,11 +29,10 @@ use myoutdeskllc\SalesforcePhp\Requests\SObjects\UpdateRecord;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\PendingRequest;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\SalesforceFixture;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class, MocksSnowflakes::class)
+uses(TenantedTestCase::class)
     ->group('SalesforceNodifiCrm');
 
 beforeEach(function () {

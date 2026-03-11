@@ -17,7 +17,6 @@ use Illuminate\Http\Request;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 class GetSubmissionsTestRequest extends ListApplicationsRequest {}
@@ -26,7 +25,6 @@ class GetSubmissionsTestRequest extends ListApplicationsRequest {}
 class GetSubmissionsTest extends TenantedTestCase
 {
     use InteractsWithTime;
-    use MocksSnowflakes;
 
     private GetSubmissions $action;
 

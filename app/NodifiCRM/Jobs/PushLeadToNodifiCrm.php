@@ -53,7 +53,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
-        $leadSource = $this->lead->form->toLeadSource();
+        $leadSource = $this->lead->form?->toLeadSource();
         $loanAmount = $this->lead->application->loan->amount ?? $this->lead->purchase_1_purchase_price ?? 0;
 
         $data = array_filter([
@@ -82,7 +82,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'LeadType__c' => filled($this->lead->business_1_name) ? 'Organisation' : 'Individual',
             'PreferredLoanAmount__c' => $loanAmount,
             'NodifiApplicationExternalID__c' => $this->lead->application->id,
-            'LeadSource' => $leadSource->value,
+            'LeadSource' => $leadSource?->value,
             'ReferralType__c' => $this->lead->form?->toReferralType()?->value,
             'IsIntegration__c' => true,
         ]);
@@ -148,7 +148,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         }
 
         // Some forms are always for a specific owner, so we set it, otherwise Salesforce handles the distribution.
-        if ($this->lead->form->isNodifiCX() || $this->lead->form->isEmbr()) {
+        if ($this->lead->form?->isNodifiCx() || $this->lead->form?->isEmbr()) {
             $data['OwnerId'] = $salesforceUser->id;
             $data['Direct_Allocation__c'] = true;
         }

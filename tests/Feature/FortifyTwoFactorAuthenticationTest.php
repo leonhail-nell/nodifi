@@ -322,7 +322,7 @@ describe('Enforces Two-factor using Email', function () {
 
         Date::setTestNow('2020-01-01 00:04:59');
 
-        postJson(route('two-factor.confirm-setup', ['group' => $user->defaultGroup]), [
+        postJson('http://nodifi-portal/two-factor-confirm', [
             'code' => $user->refresh()->two_factor_notification_code,
         ])->assertNoContent();
 
@@ -358,7 +358,7 @@ describe('Enforces Two-factor using Email', function () {
 
         Date::setTestNow('2020-01-01 00:05:00');
 
-        postJson(route('two-factor.confirm-setup', ['group' => $user->defaultGroup]), [
+        postJson('http://nodifi-portal/two-factor-confirm', [
             'code' => $user->refresh()->two_factor_notification_code,
         ])->assertUnprocessable();
 
@@ -396,7 +396,7 @@ describe('Enforces Two-factor using Email', function () {
             'two_factor_notification_code' => '111112',
         ]);
 
-        postJson(route('two-factor.confirm-setup', ['group' => $user->defaultGroup]), [
+        postJson('http://nodifi-portal/two-factor-confirm', [
             'code' => '111111',
         ])->assertUnprocessable();
 
@@ -436,7 +436,7 @@ describe('Enforces Two-factor using Email', function () {
                 'two_factor_notification_code' => null,
             ]);
 
-        postJson(route('two-factor.confirm-setup', ['group' => $user->defaultGroup]), [
+        postJson('http://nodifi-portal/two-factor-confirm', [
             'code' => '111111',
         ])->assertUnprocessable();
 
@@ -475,7 +475,7 @@ describe('Enforces Two-factor using Email', function () {
                 'two_factor_notification_code_expires_at' => null,
             ]);
 
-        postJson(route('two-factor.confirm-setup', ['group' => $user->defaultGroup]), [
+        postJson('http://nodifi-portal/two-factor-confirm', [
             'code' => $user->refresh()->two_factor_notification_code,
         ])->assertUnprocessable();
 

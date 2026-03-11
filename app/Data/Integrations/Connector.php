@@ -13,7 +13,7 @@ class Connector extends Data
 {
     public function __construct(
         public string $id,
-        public string $ownerUserId,
+        public ?string $ownerUserId,
         public ConnectorType $type,
     ) {}
 

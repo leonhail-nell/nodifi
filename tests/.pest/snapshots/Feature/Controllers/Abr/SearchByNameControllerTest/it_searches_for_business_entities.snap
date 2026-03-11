@@ -4,16 +4,19 @@
         {
             "url": "\/?page=1",
             "label": "&laquo; Previous",
+            "page": 1,
             "active": false
         },
         {
             "url": "\/?page=1",
             "label": "1",
+            "page": 1,
             "active": false
         },
         {
             "url": null,
             "label": "Next &raquo;",
+            "page": null,
             "active": false
         }
     ],

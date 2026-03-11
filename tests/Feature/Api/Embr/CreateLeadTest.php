@@ -21,7 +21,6 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\PendingRequest;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseEmpty;
@@ -31,7 +30,6 @@ use function Pest\Laravel\postJson;
 uses(
     TenantedTestCase::class,
     AuthenticatesApiUsers::class,
-    MocksSnowflakes::class,
 );
 
 beforeEach(function () {

@@ -7,13 +7,9 @@ use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
 use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-uses(
-    TenantedTestCase::class,
-    MocksSnowflakes::class,
-)->group('LenderConnectors');
+uses(TenantedTestCase::class)->group('LenderConnectors');
 
 it('encrypts the connector credentials', function () {
     /** @var \App\Models\Application\Connector $connector */

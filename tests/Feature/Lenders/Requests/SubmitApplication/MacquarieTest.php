@@ -12,13 +12,11 @@ use Database\Seeders\Tests\MacquarieCommercialApplicationTestSeeder;
 use Database\Seeders\Tests\MacquarieConsumerApplicationTestSeeder;
 use Illuminate\Support\Facades\Storage;
 use Tests\Concerns\HasPayloads;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
     HasPayloads::class,
-    MocksSnowflakes::class,
 )->group('Lenders', 'Lenders-Macquarie', 'SubmitApplication', 'SubmitApplicationRequests');
 
 beforeEach(function () {

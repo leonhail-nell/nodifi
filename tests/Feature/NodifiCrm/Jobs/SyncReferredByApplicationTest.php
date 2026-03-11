@@ -16,10 +16,9 @@ use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
 use myoutdeskllc\SalesforcePhp\Requests\SObjects\UpdateRecord;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class, MocksSnowflakes::class)
+uses(TenantedTestCase::class)
     ->group('SalesforceNodifiCrm');
 
 beforeEach(function () {

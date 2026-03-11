@@ -184,6 +184,7 @@ jobs:
       - name: Start MySQL
         run: |
           sudo systemctl start mysql.service
+          sudo mysqladmin --wait=30 ping -h 127.0.0.1 -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}}
           mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'CREATE DATABASE ${{env.DB_DATABASE}}' -h 127.0.0.1
           mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'CREATE DATABASE ${{env.QUOTES_DB_DATABASE}}' -h 127.0.0.1
           mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'CREATE DATABASE ${{env.KNOWLEDGE_DB_DATABASE}}' -h 127.0.0.1
@@ -264,7 +265,7 @@ jobs:
         run: |
           sudo apt-get update --allow-releaseinfo-change
           php artisan test:reset-parallel
-          php -d memory_limit=-1 vendor/bin/pest -p -c phpunit.parallel.xml --display-incomplete --display-skipped --display-deprecations --display-errors --display-warnings --shard=${{ matrix.shard }}/5
+          php -d memory_limit=-1 vendor/bin/pest -p -c phpunit.parallel.xml.dist --display-incomplete --display-skipped --display-deprecations --display-errors --display-warnings --shard=${{ matrix.shard }}/5
   typecheck:
     runs-on: ubuntu-latest-16-cores
     steps:

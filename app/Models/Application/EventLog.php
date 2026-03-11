@@ -95,7 +95,7 @@ class EventLog extends Model
      */
     public function client(): BelongsTo
     {
-        return $this->belongsTo(Passport::clientModel()); // @phpstan-ignore-line
+        return $this->belongsTo(Passport::clientModel());
     }
 
     /**

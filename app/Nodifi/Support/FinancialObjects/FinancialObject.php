@@ -175,7 +175,9 @@ final readonly class FinancialObject
 
     public function attachParty(Person|Business $entity): self
     {
-        $entity->assets()->syncWithoutDetaching($this->asset?->id);
+        if ($this->asset !== null) {
+            $entity->assets()->syncWithoutDetaching($this->asset->id);
+        }
         $entity->liabilities()->syncWithoutDetaching($this->liabilities->pluck('id'));
         $entity->expenses()->syncWithoutDetaching($this->expenses->pluck('id'));
 
@@ -352,8 +354,8 @@ final readonly class FinancialObject
     {
         return $this->asset?->id === $entity->id
             || $this->income?->id === $entity->id
-            || $this->liabilities->containsStrict('id', $entity->id)
-            || $this->expenses->containsStrict('id', $entity->id);
+            || $this->liabilities->containsStrict(fn (Liability $l) => $l->id === $entity->id)
+            || $this->expenses->containsStrict(fn (Expense $e) => $e->id === $entity->id);
     }
 
     public function doesntHave(Asset|Income|Liability|Expense $entity): bool

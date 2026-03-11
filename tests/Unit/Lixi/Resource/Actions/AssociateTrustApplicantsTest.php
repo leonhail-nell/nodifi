@@ -12,13 +12,11 @@ use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
 use Illuminate\Support\Arr;
 use Tests\Concerns\InvokesActions;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
     InvokesActions::class,
-    MocksSnowflakes::class,
 )->group('Lixi', 'Lixi-Action');
 
 describe(AssociateTrustApplicants::class, function () {

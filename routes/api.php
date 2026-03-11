@@ -64,7 +64,7 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\RecoveryCodeController;
 use Laravel\Fortify\Http\Controllers\TwoFactorAuthenticationController;
 use Laravel\Fortify\Http\Controllers\TwoFactorQrCodeController;
-use Laravel\Passport\Http\Middleware\CheckClientCredentials;
+use Laravel\Passport\Http\Middleware\CheckToken;
 use Spatie\Csp\AddCspHeaders;
 
 Route::domain(config('app.external_api_domain'))->middleware([
@@ -129,7 +129,7 @@ Route::prefix('api')->group(function () {
             });
 
         Route::name('integrations.')
-            ->withoutMiddleware(['api', CheckClientCredentials::class])
+            ->withoutMiddleware(['api', CheckToken::class])
             ->group(function () {
                 Route::middleware('client:'.Scope::LoanOptionsIntegration->value)->group(function () {
                     Route::prefix('lixi')->name('lixi.')->group(function () {
@@ -165,8 +165,8 @@ Route::prefix('api')->group(function () {
             ->name('kyc.reports.tree.show');
 
         Route::prefix('v1')->group(function () {
-            // Auth : Forgot Password
-            Route::prefix('password')->middleware(['auth.token', 'auth.guest:api'])->group(function () {
+            // Auth : Forgot Password — intentionally unauthenticated (token not required)
+            Route::prefix('password')->group(function () {
                 Route::post('forgot-password', [ForgotPasswordController::class, 'forgotPassword']);
                 Route::post('reset', [ResetPasswordController::class, 'resetPassword']);
             });
@@ -175,7 +175,7 @@ Route::prefix('api')->group(function () {
             Route::post('bid/{application:guid}/sign', BidPdfSignController::class)->name('bid-sign');
 
             // Proxies
-            Route::middleware(['auth.token', 'auth.guest:api', 'request.identify'])->group(function () {
+            Route::middleware(['auth:mycrm,api,sanctum', 'request.identify'])->group(function () {
                 Route::get('box-token', [BoxController::class, 'token'])->name('box-token');
 
                 Route::post('two-factor-enable', [TwoFactorAuthenticationController::class, 'store'])->name('api.v1.2fa.enable');

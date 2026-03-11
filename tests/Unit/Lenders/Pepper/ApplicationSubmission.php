@@ -5,7 +5,6 @@ namespace Tests\Unit\Lenders\Pepper;
 use App\Models\Application\Application;
 use Database\Seeders\Tests\Applications\Consumer\PepperSeeder;
 use PHPUnit\Framework\Attributes\Group;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 #[Group('Lenders')]
@@ -13,8 +12,6 @@ use Tests\TenantedTestCase;
 #[Group('Lenders-Pepper')]
 abstract class ApplicationSubmission extends TenantedTestCase
 {
-    use MocksSnowflakes;
-
     protected Application $application;
 
     protected function setUp(): void

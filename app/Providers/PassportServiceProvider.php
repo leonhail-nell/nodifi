@@ -38,8 +38,6 @@ class PassportServiceProvider extends ServiceProvider
         $this->registerScopes();
 
         Auth::extend('mycrm', fn () => new MyCrmGuard(request()->bearerToken() ?? ''));
-
-        Passport::ignoreRoutes();
     }
 
     private function registerScopes()

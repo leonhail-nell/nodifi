@@ -17,6 +17,7 @@ use App\Models\Application\Lender;
 use App\Models\Application\Note;
 use App\Models\Application\Person;
 use App\User;
+use Flat3\Lodata\Facades\Lodata;
 use Illuminate\Support\ServiceProvider;
 
 class LodataServiceProvider extends ServiceProvider
@@ -27,17 +28,31 @@ class LodataServiceProvider extends ServiceProvider
             return;
         }
 
-        (new EloquentEntitySet(Lender::class))->discover();
-        (new EloquentEntitySet(Application::class))->discover();
-        (new EloquentEntitySet(Lead::class))->discover();
-        (new EloquentEntitySet(Person::class))->discover();
-        (new EloquentEntitySet(Business::class))->discover();
-        (new EloquentEntitySet(User::class))->discover();
-        (new EloquentEntitySet(Group::class))->discover();
-        (new EloquentEntitySet(FinancialLog::class))->discover();
-        (new EloquentEntitySet(Kind::class))->discover();
-        (new EloquentEntitySet(Part::class))->discover();
-        (new EloquentEntitySet(Note::class))->discover();
-        (new EloquentEntitySet(Purchase::class))->discover();
+        // Pre-register all entity sets with Lodata before calling discover() on any of them.
+        // This prevents discoverRelationship() from falling back to auto-discovering base
+        // Eloquent models (which lack PHP 8 attribute-based property definitions and would
+        // trigger DBAL table introspection, failing when tables do not yet exist).
+        $entitySets = [
+            new EloquentEntitySet(Lender::class),
+            new EloquentEntitySet(Application::class),
+            new EloquentEntitySet(Lead::class),
+            new EloquentEntitySet(Person::class),
+            new EloquentEntitySet(Business::class),
+            new EloquentEntitySet(User::class),
+            new EloquentEntitySet(Group::class),
+            new EloquentEntitySet(FinancialLog::class),
+            new EloquentEntitySet(Kind::class),
+            new EloquentEntitySet(Part::class),
+            new EloquentEntitySet(Note::class),
+            new EloquentEntitySet(Purchase::class),
+        ];
+
+        foreach ($entitySets as $entitySet) {
+            Lodata::add($entitySet);
+        }
+
+        foreach ($entitySets as $entitySet) {
+            $entitySet->discover();
+        }
     }
 }

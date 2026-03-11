@@ -22,12 +22,15 @@ final readonly class UploadDocumentCollectionRequestController
         CreateDocumentCollectionFile $createDocumentCollectionFile,
         AcceptDocumentCollectionTerms $acceptDocumentCollectionTerms,
     ) {
-        throw_if(
-            is_null($person = $application->findPersonByCustomerUser($request->authenticatedUser()))
-            || $person->id !== $documentCollectionRequest->recipient_id
-            || ! $documentCollectionRequest->is_enabled_in_client_portal,
-            new AuthorizationException()
-        );
+        $person = $application->findPersonByCustomerUser($request->authenticatedUser());
+
+        if (
+            is_null($person)
+            || (string) $person->id !== $documentCollectionRequest->recipient_id
+            || ! $documentCollectionRequest->is_enabled_in_client_portal
+        ) {
+            throw new AuthorizationException();
+        }
 
         /** @var \Illuminate\Http\UploadedFile $file */
         $file = $request->file('file');

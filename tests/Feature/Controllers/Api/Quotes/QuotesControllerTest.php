@@ -14,7 +14,6 @@ use App\Nodifi\Enum\Values\SaleType;
 use Illuminate\Support\Facades\Log;
 use Tests\Concerns\HasQuotes;
 use Tests\Concerns\MocksGuzzle;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\patchJson;
@@ -23,7 +22,6 @@ use function Pest\Laravel\postJson;
 uses(
     TenantedTestCase::class,
     MocksGuzzle::class,
-    MocksSnowflakes::class,
     HasQuotes::class,
 )->group('Services', 'Quotes');
 

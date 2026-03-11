@@ -8,13 +8,11 @@ use App\Models\Application\Application;
 use Database\Seeders\Tests\Applications\Commercial\PepperSeeder as PepperCommercialSeeder;
 use Database\Seeders\Tests\Applications\Consumer\PepperSeeder as PepperConsumerSeeder;
 use Tests\Concerns\HasPayloads;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
     HasPayloads::class,
-    MocksSnowflakes::class,
 );
 
 beforeEach(function () {

@@ -495,7 +495,7 @@ class Group extends Model implements LodataReadonly
 
     public function formatAddressLocality(): string
     {
-        $locality = Str::of(collect([$this->suburb, $this->state?->value, $this->postcode])->join(' '))
+        $locality = Str::of((string) collect([$this->suburb, $this->state?->value, $this->postcode])->filter()->join(' '))
             ->squish()
             ->value();
 

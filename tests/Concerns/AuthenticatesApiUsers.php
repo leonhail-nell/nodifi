@@ -42,7 +42,7 @@ trait AuthenticatesApiUsers
         $token = $this
             ->postJson(route('passport.token'), [
                 'client_id' => $client->id,
-                'client_secret' => $client->secret,
+                'client_secret' => $client->plainSecret,
                 'grant_type' => 'client_credentials',
                 'scope' => $scope?->value ?: '',
             ])
@@ -78,7 +78,7 @@ trait AuthenticatesApiUsers
         $token = $this
             ->postJson(route('passport.token'), [
                 'client_id' => $client->id,
-                'client_secret' => $client->secret,
+                'client_secret' => $client->plainSecret,
                 'username' => $user->username,
                 'password' => $password,
                 'grant_type' => 'password',
@@ -102,13 +102,13 @@ trait AuthenticatesApiUsers
     public function createClient(?User $user = null, bool $personal = false): Client
     {
         if ($personal) {
-            return App::make(ClientRepository::class)->createPersonalAccessClient($user ? $user->id : null, 'Personal Access Client', '');
+            return App::make(ClientRepository::class)->createPersonalAccessGrantClient('Personal Access Client');
         }
 
         if ($user) {
-            return App::make(ClientRepository::class)->createPasswordGrantClient($user->id, 'Password grant client', '');
+            return App::make(ClientRepository::class)->createPasswordGrantClient('Password grant client', confidential: true);
         }
 
-        return App::make(ClientRepository::class)->create(null, 'Client credentials', '');
+        return App::make(ClientRepository::class)->createClientCredentialsGrantClient('Client credentials');
     }
 }

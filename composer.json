@@ -18,38 +18,38 @@
     "ext-zip": "^1.15",
     "archtechx/enums": "^0.3.2",
     "aws/aws-sdk-php": "^3.337",
-    "based/momentum-trail": "^0.3",
+    "based/momentum-trail": "^0.4",
     "brick/math": "^0.12.1",
     "brick/money": "^0.10.0",
     "brick/phonenumber": "^0.5.0",
     "dedoc/scramble": "^0.13",
     "dompdf/dompdf": "^2.0.8",
-    "flat3/lodata": "5.33.7",
+    "flat3/lodata": "^5.34",
     "flynsarmy/csv-seeder": "^2.0",
-    "glhd/bits": "^0.4.1",
+    "glhd/bits": "^0.6",
     "google/apiclient": "^2.18.2",
     "gotenberg/gotenberg-php": "^2.12.0",
     "guzzlehttp/guzzle": "^7.9.2",
     "kaiserkiwi/nova-queue-management": "^1.4.0",
     "konnco/pdf-merge": "^2.2.3",
-    "laravel/fortify": "^1.24.5",
-    "laravel/framework": "^11.41.3",
+    "laravel/fortify": "^1.25",
+    "laravel/framework": "^12.53",
     "laravel/horizon": "^5.30.2",
     "laravel/nova": "^5.0.0",
     "laravel/nova-pennant": "^1.0.1",
-    "laravel/passport": "^12.4.1",
+    "laravel/passport": "^13.0",
     "laravel/pennant": "^1.15.1",
     "laravel/sanctum": "^4.0.8",
     "laravel/slack-notification-channel": "^3.6",
     "laravel/socialite": "^5.17.1",
     "laravel/tinker": "^2.10.1",
     "laravel/ui": "^4.6.1",
-    "lcobucci/jwt": "^4.3",
+    "lcobucci/jwt": "^5.4",
     "league/flysystem-aws-s3-v3": "^3.29.0",
     "league/iso3166": "^4.3.2",
     "maatwebsite/laravel-nova-excel": "^1.3.13",
     "markrogoyski/math-php": "^2.11",
-    "markwalet/nova-modal-response": "^0.3.1",
+    "markwalet/nova-modal-response": "^1.0",
     "mews/purifier": "^3.4",
     "myoutdeskllc/salesforce-php": "dev-feature/saloon-v3",
     "nyholm/psr7": "^1.8.2",
@@ -57,7 +57,7 @@
     "outl1ne/nova-multiselect-field": "^5.0.1",
     "phpoffice/phpword": "^1.3",
     "predis/predis": "^2.3.0",
-    "ricorocks-digital-agency/soap": "^2.0",
+    "ricorocks-digital-agency/soap": "^3.0",
     "saloonphp/cache-plugin": "^3.0",
     "saloonphp/laravel-plugin": "^3.5",
     "saloonphp/saloon": "^3.10.1",
@@ -84,14 +84,14 @@
     "symfony/serializer": "^7.2",
     "tightenco/ziggy": "^2.5.1",
     "twilio/sdk": "^8.4",
-    "vinkla/hashids": "^12.0",
+    "vinkla/hashids": "^13.0",
     "vyuldashev/xml-to-array": "^1.1"
   },
   "require-dev": {
     "barryvdh/laravel-ide-helper": "^3.5.4",
     "ergebnis/phpstan-rules": "^2.10",
     "fakerphp/faker": "^1.24.1",
-    "laracraft-tech/laravel-xhprof": "^1.1.0",
+    "laracraft-tech/laravel-xhprof": "^1.2",
     "larastan/larastan": "3.6.0",
     "laravel/pint": "1.23.0",
     "mockery/mockery": "^1.6.12",
@@ -99,11 +99,10 @@
     "pestphp/pest": "^4.0",
     "pestphp/pest-plugin-laravel": "^4.0",
     "phpstan/phpstan": "2.1.22",
-    "sixlive/json-schema-assertions": "dev-main as 2.2.999",
-    "sixlive/laravel-json-schema-assertions": "dev-main",
     "soloterm/dumps": "^1.0",
     "spatie/laravel-ray": "^1.39.1",
-    "spatie/phpunit-snapshot-assertions": "^5.1.7"
+    "spatie/phpunit-snapshot-assertions": "^5.1.7",
+    "laravel/pail": "^1.2.2"
   },
   "config": {
     "optimize-autoloader": true,
@@ -132,7 +131,7 @@
       "Tests\\": "tests/"
     }
   },
-  "minimum-stability": "dev",
+  "minimum-stability": "stable",
   "prefer-stable": true,
   "scripts": {
     "pre-autoload-dump": [
@@ -163,6 +162,7 @@
     "ptest": [
       "rm -rf storage/tenant* || true",
       "Composer\\Config::disableProcessTimeout",
+      "test -f phpunit.parallel.xml || cp phpunit.parallel.xml.dist phpunit.parallel.xml",
       "php -d memory_limit=-1 artisan test -p -c phpunit.parallel.xml --display-incomplete --display-skipped --display-deprecations --display-errors --display-notices --display-warnings --recreate-databases --processes=${PTEST_PROCESSES:-10}"
     ],
     "helpers": [
@@ -177,9 +177,29 @@
     ],
     "stan-baseline": [
       "@php vendor/bin/phpstan analyse --level 5 --configuration phpstan.neon  --generate-baseline --memory-limit=-1"
+    ],
+    "dev": [
+      "Composer\\Config::disableProcessTimeout",
+      "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite --kill-others"
+    ],
+    "setup": [
+      "composer install",
+      "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+      "@php artisan key:generate",
+      "@php artisan migrate --force",
+      "npm install",
+      "npm run build"
+    ],
+    "pre-package-uninstall": [
+      "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
     ]
   },
   "extra": {
+    "laravel": {
+      "dont-discover": [
+        "laravel/passport"
+      ]
+    },
     "aws/aws-sdk-php": [
       "BedrockAgentRuntime",
       "BedrockRuntime",

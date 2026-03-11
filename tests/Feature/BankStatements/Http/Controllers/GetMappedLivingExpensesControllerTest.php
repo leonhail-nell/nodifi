@@ -14,15 +14,11 @@ use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\User;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
 
-uses(
-    TenantedTestCase::class,
-    MocksSnowflakes::class,
-);
+uses(TenantedTestCase::class);
 
 it("maps bank statement values to the application's living expenses", function () {
     $application = Application::factory()

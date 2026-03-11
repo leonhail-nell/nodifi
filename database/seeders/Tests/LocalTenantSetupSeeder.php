@@ -27,7 +27,7 @@ class LocalTenantSetupSeeder extends Seeder
             return;
         }
 
-        $clientRepository->createPasswordGrantClient(null, 'admin', 'http://localhost');
+        $clientRepository->createPasswordGrantClient('admin');
     }
 
     private function createAdminUser()

@@ -8,13 +8,11 @@ use Database\Seeders\Tests\Applications\Commercial\PepperSeeder as PepperCommerc
 use Database\Seeders\Tests\Applications\Consumer\PepperSeeder as PepperConsumerSeeder;
 use Illuminate\Validation\ValidationException;
 use Tests\Concerns\HasPayloads;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
     HasPayloads::class,
-    MocksSnowflakes::class,
 );
 
 beforeEach(function () {

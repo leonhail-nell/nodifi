@@ -14,11 +14,10 @@ use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
 use myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Concerns\MocksSnowflakes;
 use Tests\SalesforceFixture;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class, MocksSnowflakes::class)
+uses(TenantedTestCase::class)
     ->group('SalesforceNodifiCrm');
 
 beforeEach(function () {

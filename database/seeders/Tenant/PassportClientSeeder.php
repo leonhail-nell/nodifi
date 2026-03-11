@@ -24,8 +24,6 @@ abstract class PassportClientSeeder extends Seeder
         ],
     ];
 
-    protected $redirect = 'http://localhost';
-
     protected ClientRepository $clientRepository;
 
     public function __construct(ClientRepository $clientRepository)
@@ -59,9 +57,9 @@ abstract class PassportClientSeeder extends Seeder
             }
 
             if ($personalAccess) {
-                $clientRepository->createPersonalAccessClient(null, $name, $this->redirect);
+                $clientRepository->createPersonalAccessGrantClient($name);
             } else {
-                $clientRepository->createPasswordGrantClient(null, $name, $this->redirect);
+                $clientRepository->createPasswordGrantClient($name);
             }
         }
     }

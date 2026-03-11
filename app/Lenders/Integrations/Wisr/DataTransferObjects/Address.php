@@ -74,7 +74,7 @@ final class Address extends DataTransferObject
             'propertyContactName' => $occupancy->address->references->first()?->name,
             'propertyContactNumber' => $occupancy->address->references->first()?->phone,
             'residencyStatus' => ResidencyStatus::fromNodifi($occupancy->residential_situation),
-            'startDate' => $occupancy->start_date->format('m/Y'),
+            'startDate' => $occupancy->start_date?->format('m/Y'),
             'state' => State::fromNodifi($occupancy->address->state),
             'streetName' => $occupancy->address->street_name,
             'streetNumber' => $occupancy->address->street_number,

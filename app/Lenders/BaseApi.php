@@ -64,7 +64,7 @@ abstract class BaseApi
     ) {
         $this->encrypter ??= App::make(Encrypter::class);
 
-        $this->lender = $this->application->loan->actualLender ?: Lender::fromQuoteAlgorithmSlug($lenderSlug);
+        $this->lender = $this->application->loan?->actualLender ?: Lender::fromQuoteAlgorithmSlug($lenderSlug);
         $this->lenderSubmission ??= $this->application->getActiveLenderSubmissionFromLender($this->lender);
 
         // * Load all the enums
