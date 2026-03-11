@@ -276,6 +276,7 @@ it('returns individual introducer data for an individual that is a sole trader, 
             ->soleTraderIntroducerGroup->introducerContacts->toHaveCount(1)
             ->soleTraderIntroducerGroup->introducerContacts->{0}->id->toBe($soleTraderUser->id)
             ->introducerUsers->toHaveCount(1)
+            ->introducerUsers->{0}->organisationId->toBe($organisation->id)
             ->introducerUsers->{0}->isActive->toBeTrue()
             ->introducerUsers->{0}->roles->toContain('Introducer')
             ->introducerUsers->{0}->roles->toContain('Support')

@@ -4,6 +4,7 @@ import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import LocalPhoneOutlinedIcon from '@mui/icons-material/LocalPhoneOutlined';
 import { Alert, Box, Chip, IconButton, Stack, Typography } from '@mui/material';
 import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
+import { organisations as orgPaths } from '@nodifi/paths/shared/organisations.paths';
 import { useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AssetFinanceExchangeLogo } from '../../../constants';
@@ -67,7 +68,13 @@ export const IndividualIntroducerContent = ({
       <Stack spacing={2}>
         <Typography variant={'h4'}>Introducer Details</Typography>
         <LayoutGrid breakPoints={{ xs: 12, sm: 4 }}>
-          <Stack spacing={1} direction={'row'} alignItems={'center'}>
+          <Stack
+            spacing={1}
+            direction={'row'}
+            alignItems={'center'}
+            sx={{ cursor: 'pointer' }}
+            onClick={() => navigate(orgPaths.organisations.organisation.href(introducer.organisationId))}
+          >
             <IconTile
               icon={BusinessOutlinedIcon}
               bgColour={'grey.200'}

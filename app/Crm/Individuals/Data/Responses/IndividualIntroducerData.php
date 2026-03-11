@@ -21,6 +21,7 @@ class IndividualIntroducerData extends Data
 {
     public function __construct(
         public string $id,
+        public string $organisationId,
         public bool $isActive,
         public bool $isGroupActive,
         public bool $isAfx,
@@ -49,6 +50,10 @@ class IndividualIntroducerData extends Data
 
         return new self(
             id: $introducerUser->id,
+            organisationId: $group
+                ->introducerOrganisations
+                ->first()
+                ?->id ?: '',
             isActive: $introducerUser->isActiveIntroducer(),
             isGroupActive: $introducerUser->defaultGroupOrFail()->active,
             isAfx: $group->usesAfx(),
