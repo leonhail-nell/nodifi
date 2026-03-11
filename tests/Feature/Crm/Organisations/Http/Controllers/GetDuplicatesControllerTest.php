@@ -53,7 +53,19 @@ it('returns a list if there are duplicates', function () {
         'businessName' => 'bar',
     ]))
         ->assertOk()
-        ->assertJsonCount(3);
+        ->assertJsonCount(3)
+        ->assertJsonStructure([
+            '*' => [
+                'id',
+                'name',
+                'abn',
+                'acn',
+                'createdAt',
+                'updatedAt',
+                'isArchived',
+                'isStrict',
+            ],
+        ]);
 });
 
 it('does not override strict duplicates', function () {

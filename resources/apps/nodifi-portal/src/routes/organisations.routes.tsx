@@ -13,10 +13,6 @@ export const organisationsRoutes = (): RouteObject[] => [
         lazy: async () => await import('@nodifi/pages/Organisations/Organisations.page').then(convertModule()),
       },
       {
-        path: paths.organisations.duplicates.path,
-        lazy: async () => await import('@nodifi/pages/Organisations/DuplicateOrganisations.page').then(convertModule()),
-      },
-      {
         path: paths.organisations.create.path,
         lazy: async () => await import('@nodifi/pages/Organisations/CreateOrganisation.page').then(convertModule()),
       },
@@ -55,6 +51,11 @@ export const organisationsRoutes = (): RouteObject[] => [
           {
             path: paths.organisations.organisation.notes.path,
             lazy: async () => await import('@nodifi/pages/Organisations/Notes.page').then(convertModule()),
+          },
+          {
+            path: paths.organisations.organisation.duplicates.path,
+            lazy: async () =>
+              await import('@nodifi/pages/Organisations/DuplicateOrganisations.page').then(convertModule()),
           },
           {
             path: paths.organisations.organisation.entityStructure.path,

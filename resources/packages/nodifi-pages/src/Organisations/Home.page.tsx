@@ -1,7 +1,9 @@
 import CampaignOutlinedIcon from '@mui/icons-material/CampaignOutlined';
 import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
+import RecentActorsOutlined from '@mui/icons-material/RecentActorsOutlined';
 import { Stack, Typography } from '@mui/material';
+import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
 import {
   AddKeyContactDrawer,
   ApplicationsTable,
@@ -16,6 +18,7 @@ import {
   LoansTable,
   Modal,
   NewCrmInsightItem,
+  PageAlert,
   PageContainer,
   PageContent,
   PageHeader,
@@ -23,6 +26,8 @@ import {
   PageTitle,
   RelatedApplicationsTable,
   useDeleteOrganisationKeyContact,
+  useGetDuplicateOrganisations,
+  useGetOrganisation,
   useGetOrganisationHome,
   useMakePrimaryKeyContact,
   useModal,
@@ -38,9 +43,22 @@ const Home = () => {
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
   const { data: organisationData, isSuccess } = useGetOrganisationHome(organisation, { throwOnError: true });
+  const { data: organisationDetails } = useGetOrganisation(organisation);
+  const { data: duplicatesData } = useGetDuplicateOrganisations(
+    {
+      abn: organisationDetails?.abn,
+      ...(organisationDetails?.acn && { acn: organisationDetails.acn }),
+      ...(organisationDetails?.legalEntityName && { legalName: organisationDetails.legalEntityName }),
+      ...(organisationDetails?.businessName && { businessName: organisationDetails.businessName }),
+    },
+    {
+      enabled: !!organisationDetails,
+    }
+  );
+
   const { mutate: deleteKeyContact, isPending: isDeleteKeyContactPending } = useDeleteOrganisationKeyContact();
   const { mutate: makePrimaryKeyContact, isPending: isMakePrimaryKeyContactPending } = useMakePrimaryKeyContact();
-  const [openAddKeyCContact] = useModal(Modal.AddKeyContactDrawer);
+  const [openAddKeyContact] = useModal(Modal.AddKeyContactDrawer);
   const [openDeleteDialog, closeDeleteDialog, isOpenDeleteDialog] = useModal(Modal.DeleteDialog);
   const [selectedContact, setSelectedContact] = useState('');
 
@@ -81,7 +99,7 @@ const Home = () => {
     );
   }, [organisation, selectedContact, addNotification, deleteKeyContact, closeDeleteDialog]);
 
-  const handleSetPrimaryContact = useCallback(
+  const handleSetPrimaryKeyContact = useCallback(
     (contactId: string) => {
       if (!organisation) return;
 
@@ -116,6 +134,27 @@ const Home = () => {
         <PageTitle variant={'flexible'} title={'Home'} />
       </PageHeader>
       <PageContent spacing={2}>
+        <Stack spacing={1}>
+          {organisationDetails?.isArchived && (
+            <PageAlert
+              severity="warning"
+              variant="standard"
+              label={'This organisation is currently archived, to un-archive edit their details.'}
+            />
+          )}
+          {!!duplicatesData && duplicatesData.length > 1 && (
+            <PageAlert
+              severity="info"
+              variant="standard"
+              icon={<RecentActorsOutlined />}
+              label={'Potential duplicate organisations found, please review to remove duplicates.'}
+              primaryAction={{
+                text: 'View',
+                onClick: () => navigate(paths.organisations.organisation.duplicates.href(organisation)),
+              }}
+            />
+          )}
+        </Stack>
         <Stack spacing={3}>
           <InsightsSection insights={getInsightsData} />
           <Typography variant={'h4'}>Business Details</Typography>
@@ -184,13 +223,13 @@ const Home = () => {
             <KeyContactsTable
               contacts={organisationData.keyContacts}
               isLoading={isMakePrimaryKeyContactPending}
-              onAddContact={openAddKeyCContact}
+              onAddContact={openAddKeyContact}
               onViewContact={(id) => navigate(`/individuals/${id}`)}
               onRemoveContact={(contact) => {
                 setSelectedContact(contact);
                 openDeleteDialog();
               }}
-              onSetPrimaryContact={handleSetPrimaryContact}
+              onSetPrimaryContact={handleSetPrimaryKeyContact}
             />
           )}
           <ApplicationsTable applications={organisationData?.applications} />

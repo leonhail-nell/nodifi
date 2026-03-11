@@ -6,6 +6,9 @@ namespace App\Crm\Organisations\Data\Responses;
 
 use App\Data\Data;
 use App\Models\Crm\Organisation;
+use DateTimeImmutable;
+use Spatie\LaravelData\Attributes\WithTransformer;
+use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -16,6 +19,11 @@ class DuplicateData extends Data
         public string $name,
         public string $abn,
         public string $acn,
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
+        public ?DateTimeImmutable $createdAt,
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
+        public ?DateTimeImmutable $updatedAt,
+        public bool $isArchived,
         public bool $isStrict,
     ) {}
 
@@ -26,6 +34,9 @@ class DuplicateData extends Data
             name: $organisation->display_name,
             abn: $organisation->abn ?: '',
             acn: $organisation->acn ?: '',
+            createdAt: $organisation->created_at,
+            updatedAt: $organisation->updated_at,
+            isArchived: $organisation->isArchived(),
             isStrict: false,
         );
     }
@@ -37,6 +48,9 @@ class DuplicateData extends Data
             name: $this->name,
             abn: $this->abn,
             acn: $this->acn,
+            createdAt: $this->createdAt,
+            updatedAt: $this->updatedAt,
+            isArchived: $this->isArchived,
             isStrict: true,
         );
     }

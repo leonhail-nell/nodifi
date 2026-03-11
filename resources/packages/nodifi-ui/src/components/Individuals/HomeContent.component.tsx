@@ -64,7 +64,7 @@ export const HomeContent = () => {
             <PageAlert
               severity="warning"
               variant="standard"
-              label={'This user is currently archived, to un-archive edit their details.'}
+              label={'This individual is currently archived, to un-archive edit their details.'}
             />
           )}
           {!!birthdayMessage && (
@@ -86,7 +86,7 @@ export const HomeContent = () => {
               severity="info"
               variant="standard"
               icon={<RecentActorsOutlined />}
-              label={'Potential duplicate contacts found, please review contacts to remove duplicates.'}
+              label={'Potential duplicate individual found, please review to remove duplicates.'}
               primaryAction={{
                 text: 'View',
                 onClick: () => navigate(paths.individuals.individual.duplicates.href(individual)),
