@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Nodifi\Enum\RoleName;
 use App\User;
 use App\Values\ImpersonationToken;
 use Closure;
@@ -40,6 +41,12 @@ class HandleImpersonation
         $impersonatedUser = User::query()->find($token->impersonatedUserId);
 
         if ($impersonatedUser instanceof User) {
+            if ($impersonatedUser->hasRole(RoleName::Admin)) {
+                ImpersonationToken::clear($request);
+
+                return $next($request);
+            }
+
             Auth::guard('web')->setUser($impersonatedUser);
         } else {
             ImpersonationToken::clear($request);

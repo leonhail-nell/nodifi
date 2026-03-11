@@ -65,7 +65,6 @@ class UserSetting extends Model
         'can_use_application_forms',
         'can_execute_referral_hub_agreement',
         'can_use_document_data_via_mycrm',
-        'can_impersonate_users',
         'asset_broker',
         'restrict_to_lightning_lenders',
         'introducer',

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions\Users;
 
 use App\Enums\Platform;
+use App\Nodifi\Enum\RoleName;
 use App\User;
 use App\Values\ImpersonationToken;
 use Illuminate\Http\Request;
@@ -35,6 +36,12 @@ final readonly class StartImpersonation
         if (! $targetUser->userSetting?->b2b) {
             throw ValidationException::withMessages([
                 'user' => 'The target user is not a B2B user.',
+            ]);
+        }
+
+        if ($targetUser->hasRole(RoleName::Admin)) {
+            throw ValidationException::withMessages([
+                'user' => 'Admin users cannot be impersonated.',
             ]);
         }
 

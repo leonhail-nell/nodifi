@@ -103,6 +103,19 @@ describe(StartImpersonationController::class, function () {
             ->assertJsonValidationErrors('impersonation');
     });
 
+    it('rejects impersonation of admin users', function () {
+        $targetUser = User::factory()->active()->b2b()->admin()->create();
+
+        $this
+            ->actingAs($this->actor)
+            ->postJson(
+                route('api.v2.users.impersonation.start', $targetUser),
+                headers: ['referer' => 'localhost'],
+            )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('user');
+    });
+
     it('rejects self-impersonation', function () {
         $this->actor->userSetting()->update(['b2b' => 1]);
         $this->actor->refresh();
@@ -249,6 +262,29 @@ describe(HandleImpersonation::class, function () {
             ->assertJsonPath('user.id', $this->actor->id);
     });
 
+    it('clears token when impersonated user becomes an admin', function () {
+        $targetUser = User::factory()->active()->b2b()->create();
+
+        $token = encryptedImpersonationToken($this->actor->id, $targetUser->id);
+
+        // Target user becomes an admin after token was created
+        $targetUser->roles()->attach(['1-1', '5-1']);
+        $targetUser->load('roles');
+
+        $this
+            ->actingAs($this->actor)
+            ->withSession([
+                'impersonation_token' => $token,
+            ])
+            ->getJson(
+                route('api.v2.users.current-user'),
+                ['referer' => 'localhost'],
+            )
+            ->assertOk()
+            ->assertJsonPath('impersonation', null)
+            ->assertJsonPath('user.id', $this->actor->id);
+    });
+
     it('clears token when impersonator loses permission', function () {
         $targetUser = User::factory()->active()->b2b()->create();
 
@@ -310,6 +346,24 @@ describe(GetImpersonatableUsersController::class, function () {
             ->all();
 
         expect($userIds)->not->toContain($inactiveUser->id);
+    });
+
+    it('does not include admin users', function () {
+        $adminUser = User::factory()->active()->b2b()->admin()->create();
+
+        $response = $this
+            ->actingAs($this->actor)
+            ->getJson(
+                route('api.v2.users.impersonation.users'),
+                ['referer' => 'localhost'],
+            )
+            ->assertOk();
+
+        $userIds = collect($response->json())
+            ->flatMap(fn ($group) => collect($group['users'])->pluck('id'))
+            ->all();
+
+        expect($userIds)->not->toContain($adminUser->id);
     });
 
     it('does not include non-b2b users', function () {
