@@ -4,6 +4,7 @@ import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
 import SendOutlinedIcon from '@mui/icons-material/SendOutlined';
 import { Box, Button, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
+import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
 import { CrmEnumsPortalAccountStatus } from '@nodifi/types';
 import {
   CheckboxField,
@@ -128,6 +129,7 @@ const EditIntroducerDetails = () => {
               description: 'Successfully updated introducer details.',
               severity: 'success',
             });
+            navigate(paths.individuals.individual.introducer.introducer.href(individual, introducer));
           },
           onError: () => {
             addNotification({
@@ -138,7 +140,7 @@ const EditIntroducerDetails = () => {
         }
       );
     })();
-  }, [individual, introducer, handleSubmit, updateIntroducer, addNotification]);
+  }, [individual, introducer, handleSubmit, navigate, updateIntroducer, addNotification]);
 
   const handleCreateAccount = useCallback(() => {
     if (!individual || !introducer) return;
@@ -251,7 +253,10 @@ const EditIntroducerDetails = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack title={'Back'} to={'../'} />
+        <NavigationBack
+          title={'Back'}
+          to={paths.individuals.individual.introducer.introducer.href(individual, introducer)}
+        />
         <PageTitle title={'Edit Introducer Details'} />
       </PageHeader>
       <PageContent>
@@ -402,7 +407,7 @@ const EditIntroducerDetails = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../'),
+          onClick: () => navigate(paths.individuals.individual.introducer.introducer.href(individual, introducer)),
         }}
       />
     </PageContainer>
