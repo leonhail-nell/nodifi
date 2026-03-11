@@ -83,6 +83,16 @@ final readonly class CreateDeal
             notes: $leadNotes,
         );
 
+        // Save lead notes as a broker note on the deal
+        if (filled($leadNotes)) {
+            $application->brokerNotes()->forceCreate([
+                'html_content' => Str::squish(Purifier::clean($leadNotes)),
+                'subject' => 'Deal creation notes',
+                'created_by_id' => $assignTo->id,
+                'updated_by_id' => $assignTo->id,
+            ]);
+        }
+
         return $application;
     }
 

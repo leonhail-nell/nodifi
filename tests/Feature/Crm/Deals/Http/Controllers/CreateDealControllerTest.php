@@ -191,6 +191,32 @@ describe(CreateDealController::class, function () {
             ->purpose->toBe(Purpose::MotorVehicle)
             ->notes->toBe('Customer wants a new car loan')
             ->loan_type->toBe(LoanType::assetFinance()->value);
+
+        $note = $application->brokerNotes()->first();
+        expect($note)
+            ->not->toBeNull()
+            ->subject->toBe('Deal creation notes')
+            ->content->toContain('Customer wants a new car loan')
+            ->created_by_id->toEqual($this->user->id);
+    });
+
+    it('does not create a broker note when lead notes are not provided', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+            'lead' => [
+                'source' => Source::WebformContact->value,
+                'amount' => 50000,
+                'purpose' => Purpose::MotorVehicle->value,
+            ],
+        ])
+            ->assertCreated();
+
+        $application = Application::first();
+        expect($application->brokerNotes()->count())->toBe(0);
     });
 
     it('sets loan type to unsecured when purpose is unsecured', function () {
