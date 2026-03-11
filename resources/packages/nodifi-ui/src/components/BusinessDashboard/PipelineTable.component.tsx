@@ -9,7 +9,6 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
-
 import type { PipelineBrokerRow } from './businessDashboard.types';
 
 const currencyFormatter = new Intl.NumberFormat('en-AU', {
@@ -21,9 +20,10 @@ const currencyFormatter = new Intl.NumberFormat('en-AU', {
 interface PipelineTableProps {
   title: string;
   rows: PipelineBrokerRow[];
+  onViewMore?: () => void;
 }
 
-export const PipelineTable = ({ title, rows }: PipelineTableProps) => {
+export const PipelineTable = ({ title, rows, onViewMore }: PipelineTableProps) => {
   const totalRecords = rows.reduce((sum, row) => sum + row.records, 0);
   const totalCommission = rows.reduce((sum, row) => sum + row.totalCommission, 0);
 
@@ -40,7 +40,9 @@ export const PipelineTable = ({ title, rows }: PipelineTableProps) => {
                 {totalRecords} records &middot; {currencyFormatter.format(totalCommission)} total commission
               </Typography>
             </Stack>
-            <Button size="small">View More</Button>
+            <Button size="small" onClick={onViewMore}>
+              View More
+            </Button>
           </Stack>
 
           <TableContainer>

@@ -8,6 +8,14 @@ import { KeyValue } from '../common/KeyValue.component';
 import { LenderLogo } from '../common/LenderLogo.component';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 
+type SettlementsTableRow =
+  | App.Crm.Dashboard.Data.Responses.PipelineSettlementsExpandedBrokerData
+  | App.Crm.Dashboard.Data.Responses.PipelineSettlementsExpandedDealData;
+
+const isBrokerRow = (
+  row: SettlementsTableRow
+): row is App.Crm.Dashboard.Data.Responses.PipelineSettlementsExpandedBrokerData => 'deals' in row;
+
 const ExGSTHeader = ({ label }: { label: string }) => (
   <Stack>
     <span>{label}</span>
@@ -19,94 +27,125 @@ const ExGSTHeader = ({ label }: { label: string }) => (
 
 export const PipelineSettlements = ({
   data,
+  shouldGroupByBroker = false,
 }: {
   data: App.Crm.Dashboard.Data.Responses.PipelineSettlementsExpandedData;
+  shouldGroupByBroker: boolean;
 }) => {
-  const columnHelper = createColumnHelper<App.Crm.Dashboard.Data.Responses.PipelineSettlementsExpandedRowData>();
+  const columnHelper = createColumnHelper<SettlementsTableRow>();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const columns: ColumnDef<App.Crm.Dashboard.Data.Responses.PipelineSettlementsExpandedRowData, any>[] = [
+  const columns: ColumnDef<SettlementsTableRow, any>[] = [
     columnHelper.accessor('enquiryNumber', {
       header: 'Enquiry Number',
-      size: 140,
-      meta: { textOverflow: true },
-    }),
-    columnHelper.accessor('applicantName', {
-      header: 'Applicant Name',
       minSize: 200,
-      meta: { textOverflow: true },
-    }),
-    columnHelper.accessor('settlementDate', {
-      header: 'Settlement Date',
-      size: 140,
-      cell: (context) => {
-        const value = context.getValue();
-        return value ? format(new Date(value), DateFormat.DAY_MONTH_YEAR) : '-';
-      },
+      cell: ({ row }) =>
+        isBrokerRow(row.original) ? (
+          <Typography variant={'body2'}>{row.original.brokerName}</Typography>
+        ) : (
+          row.original.enquiryNumber
+        ),
       meta: { textOverflow: true },
     }),
     columnHelper.accessor('dealName', {
       header: 'Deal Name',
       minSize: 200,
+      cell: ({ row }) => (isBrokerRow(row.original) ? null : row.original.dealName),
+      meta: { textOverflow: true },
+    }),
+    columnHelper.accessor('settlementDate', {
+      header: 'Settlement Date',
+      size: 140,
+      cell: ({ row }) => {
+        if (isBrokerRow(row.original)) return null;
+        const value = row.original.settlementDate;
+        return value ? format(new Date(value), DateFormat.DAY_MONTH_YEAR) : '-';
+      },
       meta: { textOverflow: true },
     }),
     columnHelper.accessor('lender', {
       header: 'Lender',
       size: 120,
-      cell: ({ row }) => {
-        return row.original.lender ? (
+      cell: ({ row }) =>
+        !isBrokerRow(row.original) && row.original.lender ? (
           <LenderLogo slug={row.original.lender.slug} name={row.original.lender.name} maxWidth={100} maxHeight={20} />
-        ) : null;
-      },
+        ) : null,
     }),
     columnHelper.accessor('lenderReference', {
       header: 'Lender Reference',
-      size: 130,
+      size: 140,
+      cell: ({ row }) => (isBrokerRow(row.original) ? null : row.original.lenderReference),
       meta: { textOverflow: true },
     }),
     columnHelper.accessor('originationFee', {
       header: () => <ExGSTHeader label="Origination Fee" />,
       size: 140,
-      cell: ({ row }) => row.original.originationFee.currency,
+      cell: ({ row }) =>
+        isBrokerRow(row.original) ? (
+          <Typography variant={'body2'}>{row.original.totalOriginationFee.currency}</Typography>
+        ) : (
+          row.original.originationFee.currency
+        ),
       meta: { align: 'right', textOverflow: true },
     }),
     columnHelper.accessor('lenderRebate', {
       header: () => <ExGSTHeader label="Lender Rebate" />,
       size: 130,
-      cell: ({ row }) => row.original.lenderRebate.currency,
+      cell: ({ row }) =>
+        isBrokerRow(row.original) ? (
+          <Typography variant={'body2'}>{row.original.totalLenderRebate.currency}</Typography>
+        ) : (
+          row.original.lenderRebate.currency
+        ),
       meta: { align: 'right' },
     }),
     columnHelper.accessor('brokerage', {
       header: () => <ExGSTHeader label="Brokerage" />,
       size: 110,
-      cell: ({ row }) => row.original.brokerage.currency,
+      cell: ({ row }) =>
+        isBrokerRow(row.original) ? (
+          <Typography variant={'body2'}>{row.original.totalBrokerage.currency}</Typography>
+        ) : (
+          row.original.brokerage.currency
+        ),
       meta: { align: 'right' },
     }),
     columnHelper.accessor('totalCommission', {
       header: () => <ExGSTHeader label="Total Commission" />,
       size: 160,
-      cell: ({ row }) => row.original.totalCommission.currency,
+      cell: ({ row }) =>
+        isBrokerRow(row.original) ? (
+          <Typography variant={'body2'}>{row.original.totalCommission.currency}</Typography>
+        ) : (
+          row.original.totalCommission.currency
+        ),
       meta: { align: 'right' },
     }),
     columnHelper.accessor('naf', {
       header: 'NAF',
       size: 110,
-      cell: ({ row }) => row.original.naf.currency,
+      cell: ({ row }) =>
+        isBrokerRow(row.original) ? (
+          <Typography variant={'body2'}>{row.original.totalNaf.currency}</Typography>
+        ) : (
+          row.original.naf.currency
+        ),
       meta: { align: 'right' },
     }),
     columnHelper.accessor('introducer', {
       header: 'Introducer',
       minSize: 150,
-      cell: ({ row }) => row.original.introducer,
+      cell: ({ row }) => (isBrokerRow(row.original) ? null : row.original.introducer),
       meta: { textOverflow: true },
     }),
     columnHelper.accessor('introducerContact', {
       header: 'Introducer Contact',
       minSize: 150,
-      cell: ({ row }) => row.original.introducerContact,
+      cell: ({ row }) => (isBrokerRow(row.original) ? null : row.original.introducerContact),
       meta: { textOverflow: true },
     }),
-  ];
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  ] as ColumnDef<SettlementsTableRow, any>[];
 
   return (
     <Stack spacing={2}>
@@ -119,7 +158,22 @@ export const PipelineSettlements = ({
         <KeyValue keyText="Total NAF" valueText={data.totalNaf.currency} />
       </Stack>
 
-      <NodifiTable data={data.data} columns={columns} />
+      <NodifiTable
+        data={
+          shouldGroupByBroker
+            ? (data.brokers as SettlementsTableRow[])
+            : (data.brokers.flatMap((broker) => broker.deals) as SettlementsTableRow[])
+        }
+        columns={columns}
+        subRowConfig={
+          shouldGroupByBroker
+            ? {
+                getSubRows: (row) => (isBrokerRow(row) ? (row.deals as SettlementsTableRow[]) : undefined),
+                initiallyExpanded: true,
+              }
+            : undefined
+        }
+      />
     </Stack>
   );
 };

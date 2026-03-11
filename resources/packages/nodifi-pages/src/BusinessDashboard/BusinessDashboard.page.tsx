@@ -1,5 +1,6 @@
 import { Stack } from '@mui/material';
 import TextField from '@mui/material/TextField';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import {
   ActiveDealsCard,
   ConversionRatesSection,
@@ -15,11 +16,22 @@ import {
   useGetCrmDashboardConversionRates,
 } from '@nodifi/ui';
 import { MultipleAccessibleUsersField } from '@nodifi/ui/src/components/Forms/MultipleAccessibleUsersField.component';
-import { useMemo, useState } from 'react';
+import { useQueryStates } from 'nuqs';
+import { useMemo } from 'react';
+import { useNavigate } from 'react-router';
+import {
+  businessDashboardConfig,
+  businessDashboardSerializer,
+  filterOptionToUser,
+  userToFilterOption,
+} from './businessDashboard.config';
 import { dealOverview, financialYear, pipelineProjected, pipelineSettlements } from './businessDashboard.mockData';
 
 const BusinessDashboard = () => {
-  const [selectedBrokers, setSelectedBrokers] = useState<App.Data.UserListData[]>([]);
+  const navigate = useNavigate();
+  const [filters, setFilters] = useQueryStates(businessDashboardConfig);
+
+  const selectedBrokers = (filters.brokers ?? []).map(filterOptionToUser);
 
   const userIds = useMemo(() => selectedBrokers.map((o) => o.id), [selectedBrokers]);
 
@@ -38,7 +50,8 @@ const BusinessDashboard = () => {
       <PageContent gap={4}>
         <Stack spacing={3}>
           <MultipleAccessibleUsersField
-            onChange={(_, users) => setSelectedBrokers(users)}
+            defaultSelectedUsers={selectedBrokers}
+            onChange={(_, users) => setFilters({ brokers: users.map(userToFilterOption) })}
             canOwnApplications
             renderInput={(params) => <TextField placeholder="Filter by broker..." {...params} />}
           />
@@ -50,7 +63,18 @@ const BusinessDashboard = () => {
           <ConversionRatesSection isLoading={isFetchingConversionRates} data={conversionRates} />
 
           <DealOverviewSection data={dealOverview} />
-          <PipelineSection settlements={pipelineSettlements} projected={pipelineProjected} />
+          <PipelineSection
+            settlements={pipelineSettlements}
+            projected={pipelineProjected}
+            lastMonth={filters.lastMonth ?? false}
+            onLastMonthChange={(value) => setFilters({ lastMonth: value || null })}
+            onViewMoreSettlements={() =>
+              navigate({
+                pathname: paths.businessDashboard.pipelineSettlements.href(),
+                search: businessDashboardSerializer(filters),
+              })
+            }
+          />
           <FinancialYearSection data={financialYear} />
         </Stack>
       </PageContent>

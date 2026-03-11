@@ -1,6 +1,9 @@
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import {
   Box,
   CircularProgress,
+  IconButton,
   styled,
   Table,
   TableBody,
@@ -15,6 +18,7 @@ import {
 import { visuallyHidden } from '@mui/utils';
 import {
   ColumnDef,
+  ExpandedState,
   flexRender,
   getCoreRowModel,
   getExpandedRowModel,
@@ -25,12 +29,14 @@ import {
   SortingState,
   useReactTable,
 } from '@tanstack/react-table';
-import { ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useWindowSize } from '../../../hooks';
 import { calculateTableSizing } from './helpers/calculateTableSizing';
 import { ACTION_COLUMN_ID } from './helpers/createActionDisplayColumn';
 import { ACTIONS_COLUMN_ID } from './helpers/createActionsDisplayColumn';
 import { SELECTION_COLUMN_ID } from './helpers/createSelectionColumn';
+
+const SUB_ROW_EXPAND_COLUMN_WIDTH = 40;
 
 const StyledHeaderCell = styled(TableCell, {
   shouldForwardProp: (prop) =>
@@ -114,6 +120,17 @@ const StyledBodyCell = styled(TableCell, {
   }),
 }));
 
+const StyledExpandCell = styled(TableCell)({
+  '&&': {
+    width: SUB_ROW_EXPAND_COLUMN_WIDTH,
+    paddingTop: 0,
+    paddingBottom: 0,
+    paddingLeft: '4px',
+    paddingRight: '4px',
+    textAlign: 'center',
+  },
+});
+
 const StyledGroupRow = styled(TableRow)({
   backgroundColor: '#f5f5f5',
   '&:hover': {
@@ -183,6 +200,11 @@ type GroupingConfig<TData> = {
   }) => ReactNode;
 };
 
+type SubRowConfig<TData> = {
+  getSubRows: (originalRow: TData, index: number) => undefined | TData[];
+  initiallyExpanded?: boolean;
+};
+
 type NodifiTableProps<TData> = {
   data: TData[];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -195,6 +217,7 @@ type NodifiTableProps<TData> = {
   rowConfig?: {
     onClickRow?: (row: TData) => void;
   };
+  subRowConfig?: SubRowConfig<TData>;
   groupingConfig?: GroupingConfig<TData>;
   onChangeSelectedRows?: (data: TData[]) => void;
   isLoading?: boolean;
@@ -218,6 +241,7 @@ export const NodifiTable = <TData,>({
   slotProps,
   columns,
   rowConfig,
+  subRowConfig,
   groupingConfig,
   onChangeSelectedRows,
   getRowId: getRowIdProp,
@@ -239,6 +263,8 @@ export const NodifiTable = <TData,>({
   const rowSelection = useMemo(() => rowSelectionState ?? {}, [rowSelectionState]);
   const setRowSelection = onRowSelectionStateChange ?? (() => {});
 
+  const [subRowExpanded, setSubRowExpanded] = useState<ExpandedState>(subRowConfig?.initiallyExpanded ? true : {});
+
   const table = useReactTable<TData>({
     data,
     columns,
@@ -246,6 +272,7 @@ export const NodifiTable = <TData,>({
       size: 0,
       enableSorting: false,
     },
+    ...(subRowConfig && { getSubRows: subRowConfig.getSubRows }),
     ...(getRowIdProp && { getRowId: (row) => getRowIdProp(row) }),
     state: {
       rowSelection,
@@ -253,13 +280,18 @@ export const NodifiTable = <TData,>({
         grouping: groupingConfig.columnIds,
         ...(groupingConfig.expanded && { expanded: groupingConfig.expanded }),
       }),
+      ...(subRowConfig && { expanded: subRowExpanded }),
       ...(sortingConfig && { sorting: sortingConfig.sorting }),
     },
+    ...(subRowConfig && { onExpandedChange: setSubRowExpanded }),
     onRowSelectionChange: setRowSelection,
     ...(sortingConfig && { onSortingChange: sortingConfig.onSortingChange }),
     getCoreRowModel: getCoreRowModel(),
     ...(groupingConfig && {
       getGroupedRowModel: getGroupedRowModel(),
+      getExpandedRowModel: getExpandedRowModel(),
+    }),
+    ...(subRowConfig && {
       getExpandedRowModel: getExpandedRowModel(),
     }),
     manualSorting: true,
@@ -309,8 +341,10 @@ export const NodifiTable = <TData,>({
   }, [table, rowSelection, onChangeSelectedRows]);
 
   useLayoutEffect(() => {
+    const reservedWidth = subRowConfig ? SUB_ROW_EXPAND_COLUMN_WIDTH : 0;
+
     if (tableContainerRef.current) {
-      const initialColumnSizing = calculateTableSizing(headers, tableContainerRef.current?.clientWidth);
+      const initialColumnSizing = calculateTableSizing(headers, tableContainerRef.current?.clientWidth, reservedWidth);
 
       table.setColumnSizing(initialColumnSizing);
     }
@@ -318,7 +352,7 @@ export const NodifiTable = <TData,>({
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
       if (entry) {
-        const initialColumnSizing = calculateTableSizing(headers, entry.contentRect.width);
+        const initialColumnSizing = calculateTableSizing(headers, entry.contentRect.width, reservedWidth);
         table.setColumnSizing(initialColumnSizing);
       }
     });
@@ -331,7 +365,7 @@ export const NodifiTable = <TData,>({
       resizeObserver.disconnect();
     };
     // Use Dependencies to trigger a reset in column widths
-  }, [headers, windowDimensions.width, table]);
+  }, [headers, windowDimensions.width, table, subRowConfig]);
 
   return (
     <TableContainer
@@ -374,6 +408,7 @@ export const NodifiTable = <TData,>({
                   )}
                 </StyledHeaderCell>
               ))}
+              {subRowConfig && <StyledHeaderCell sx={{ width: SUB_ROW_EXPAND_COLUMN_WIDTH, padding: 0 }} />}
             </TableRow>
           ))}
         </TableHead>
@@ -400,6 +435,30 @@ export const NodifiTable = <TData,>({
                     })}
                   </StyledGroupCell>
                 </StyledGroupRow>
+              );
+            }
+
+            // Parent rows (have subRows) render with group styling and an expand/collapse button
+            if (row.subRows.length > 0) {
+              return (
+                <StyledBodyRow key={row.id}>
+                  {row.getVisibleCells().map((cell) => (
+                    <StyledBodyCell
+                      key={cell.id}
+                      cellWidth={cell.column.getSize()}
+                      cellAlign={cell.column.columnDef.meta?.align}
+                      hasTextOverflow={cell.column.columnDef.meta?.textOverflow}
+                      noPadding={cell.column.columnDef.meta?.noPadding}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </StyledBodyCell>
+                  ))}
+                  <StyledExpandCell>
+                    <IconButton size="small" onClick={() => row.toggleExpanded()}>
+                      {row.getIsExpanded() ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                    </IconButton>
+                  </StyledExpandCell>
+                </StyledBodyRow>
               );
             }
 
@@ -432,10 +491,18 @@ export const NodifiTable = <TData,>({
                       cellAlign={cell.column.columnDef.meta?.align}
                       isLastRow={rowIndex === rows.length - 1}
                     >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      {cell.getIsAggregated() && cell.column.columnDef.aggregatedCell
+                        ? flexRender(cell.column.columnDef.aggregatedCell, cell.getContext())
+                        : flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </StyledBodyCell>
                   );
                 })}
+                {subRowConfig && (
+                  <StyledBodyCell
+                    sx={{ width: SUB_ROW_EXPAND_COLUMN_WIDTH, padding: 0 }}
+                    isLastRow={rowIndex === rows.length - 1}
+                  />
+                )}
               </StyledBodyRow>
             );
           })}

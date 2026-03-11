@@ -2,7 +2,13 @@ export { DealsFilterSidebar, dealsFilterSerializer, type DealsFilterState } from
 export type { DealsFilterErrors } from './DealsFilterSidebar.component';
 export { dealsQueryState, type DealsFilterOption } from './DealsFilterSidebar.config';
 export { FilterSidebar } from './FilterSidebar.component';
-export { parseAsSortOrder, parseAsSortOrderLiteral } from './FilterSidebar.config';
+export {
+  parseAsFilterOption,
+  parseAsOptionId,
+  parseAsSortOrder,
+  parseAsSortOrderLiteral,
+  type FilterOption,
+} from './FilterSidebar.config';
 export { GroupsFilterSidebar, groupsFilterSerializer, type GroupsFilterState } from './GroupsFilterSidebar.component';
 export type { GroupsFilterErrors } from './GroupsFilterSidebar.component';
 export { groupsQueryState } from './GroupsFilterSidebar.config';

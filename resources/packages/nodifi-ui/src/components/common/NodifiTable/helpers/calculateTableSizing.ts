@@ -14,14 +14,16 @@ function getSize(size = 10, max = Number.MAX_SAFE_INTEGER, min = 10) {
  * @param {Header<DataType, unknown>[]} columns - An array of column headers. Each header contains
  *   metadata about the column, including size, constraints, and growth behavior.
  * @param {number} totalWidth - The total width available for the table, including padding and margins.
- *
+ * @param {number} reservedWidth - Space set aside for actions not explicitly defined in the ColumnDefs.
+ *   For example space for buttons to toggle row expansion.
  * @returns {Record<string, number>} An object mapping column IDs to their calculated sizes.
  */
 export const calculateTableSizing = <DataType>(
   columns: Header<DataType, unknown>[],
-  totalWidth: number
+  totalWidth: number,
+  reservedWidth: number = 0
 ): Record<string, number> => {
-  let totalAvailableWidth = totalWidth;
+  let totalAvailableWidth = totalWidth - reservedWidth;
   let totalIsGrow = 0;
 
   columns.forEach((header) => {

@@ -1,8 +1,10 @@
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Switch from '@mui/material/Switch';
-import { useState } from 'react';
-
+import TextField from '@mui/material/TextField';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import {
+  MultipleAccessibleUsersField,
+  NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
@@ -11,12 +13,31 @@ import {
   PipelineSettlements,
   usePipelineSettlementsExpanded,
 } from '@nodifi/ui';
+import { useQueryStates } from 'nuqs';
+import { useNavigate } from 'react-router';
+import {
+  businessDashboardConfig,
+  businessDashboardSerializer,
+  filterOptionToUser,
+  userToFilterOption,
+} from './businessDashboard.config';
+
+const SHOULD_GROUP_BY_BROKER = true;
 
 const PipelineSettlementsPage = () => {
-  const [showLastMonth, setShowLastMonth] = useState(false);
-  const { data, isLoading } = usePipelineSettlementsExpanded(showLastMonth);
+  const navigate = useNavigate();
 
-  if (isLoading) {
+  const [filters, setFilters] = useQueryStates(businessDashboardConfig);
+
+  const selectedBrokers = (filters.brokers ?? []).map(filterOptionToUser);
+  const lastMonth = filters.lastMonth ?? false;
+
+  const { data, isLoading } = usePipelineSettlementsExpanded({
+    lastMonth,
+    brokers: SHOULD_GROUP_BY_BROKER ? selectedBrokers : undefined,
+  });
+
+  if (isLoading || !data) {
     return <PageLoader isLoading={isLoading} />;
   }
 
@@ -25,9 +46,23 @@ const PipelineSettlementsPage = () => {
       <PageHeader>
         <PageTitle
           title="Pipeline | Settlements"
+          startAdornment={
+            <NavigationBack
+              label="Back"
+              buttonProps={{
+                onClick: () =>
+                  navigate({
+                    pathname: paths.businessDashboard.href(),
+                    search: businessDashboardSerializer(filters),
+                  }),
+              }}
+            />
+          }
           endAdornment={
             <FormControlLabel
-              control={<Switch checked={showLastMonth} onChange={(e) => setShowLastMonth(e.target.checked)} />}
+              control={
+                <Switch checked={lastMonth} onChange={(e) => setFilters({ lastMonth: e.target.checked || null })} />
+              }
               label="Last Month"
             />
           }
@@ -35,7 +70,16 @@ const PipelineSettlementsPage = () => {
       </PageHeader>
 
       <PageContent gap={2} isLoading={isLoading}>
-        {data && <PipelineSettlements data={data} />}
+        {SHOULD_GROUP_BY_BROKER && (
+          <MultipleAccessibleUsersField
+            defaultSelectedUsers={selectedBrokers}
+            onChange={(_, users) => setFilters({ brokers: users.map(userToFilterOption) })}
+            canOwnApplications
+            renderInput={(params) => <TextField placeholder="Filter by broker..." {...params} />}
+          />
+        )}
+
+        <PipelineSettlements data={data} shouldGroupByBroker={SHOULD_GROUP_BY_BROKER} />
       </PageContent>
     </PageContainer>
   );

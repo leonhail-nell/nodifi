@@ -13,7 +13,7 @@ use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-final class PipelineSettlementsExpandedRowData extends Data
+final class PipelineSettlementsExpandedDealData extends Data
 {
     public function __construct(
         public readonly string $id,

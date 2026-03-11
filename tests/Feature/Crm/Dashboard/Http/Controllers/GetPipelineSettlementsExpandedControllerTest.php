@@ -21,10 +21,11 @@ beforeEach(function () {
         ->create();
 
     $this->broker = User::factory()
+        ->groupAppManager()
         ->newcrm()
         ->create();
 
-    $this->broker->defaultGroup()->associate($this->brokerGroup);
+    $this->broker->defaultGroup()->associate($this->brokerGroup)->save();
     $this->broker->groups()->attach($this->brokerGroup);
 
     actingAs($this->broker);
@@ -43,10 +44,15 @@ it('returns settled applications owned by the authenticated user', function () {
         ->assertOk()
         ->assertJson(fn (AssertableJson $json) => $json
             ->where('totalRecords', 1)
-            ->has('data', 1, fn (AssertableJson $json) => $json
-                ->where('id', $application->id)
+            ->has('brokers', 1, fn (AssertableJson $json) => $json
                 ->where('brokerId', $this->broker->id)
                 ->where('brokerName', $this->broker->name)
+                ->has('deals', 1, fn (AssertableJson $json) => $json
+                    ->where('id', $application->id)
+                    ->where('brokerId', $this->broker->id)
+                    ->where('brokerName', $this->broker->name)
+                    ->etc()
+                )
                 ->etc()
             )
             ->etc()
@@ -98,25 +104,19 @@ it('returns the expected row data structure and values for each settlement', fun
                 ->where('value', '1000.00')
                 ->where('currency', '$1,000.00')
             )
-            ->has('data', 1, fn (AssertableJson $json) => $json
-                ->where('id', $application->id)
+            ->has('brokers', 1, fn (AssertableJson $json) => $json
                 ->where('brokerId', $this->broker->id)
                 ->where('brokerName', $this->broker->name)
-                ->where('enquiryNumber', 'YY-9236')
-                ->where('applicantName', null)
-                ->where('settlementDate', '2025-01-15')
-                ->has('dealName')
-                ->where('lender', null)
-                ->where('lenderReference', 'REF123')
-                ->has('originationFee', fn (AssertableJson $json) => $json
+                ->where('totalRecords', 1)
+                ->has('totalOriginationFee', fn (AssertableJson $json) => $json
                     ->where('value', '1000.00')
                     ->where('currency', '$1,000.00')
                 )
-                ->has('lenderRebate', fn (AssertableJson $json) => $json
+                ->has('totalLenderRebate', fn (AssertableJson $json) => $json
                     ->where('value', '500.00')
                     ->where('currency', '$500.00')
                 )
-                ->has('brokerage', fn (AssertableJson $json) => $json
+                ->has('totalBrokerage', fn (AssertableJson $json) => $json
                     ->where('value', '1000.00')
                     ->where('currency', '$1,000.00')
                 )
@@ -124,12 +124,43 @@ it('returns the expected row data structure and values for each settlement', fun
                     ->where('value', '2600.00')
                     ->where('currency', '$2,600.00')
                 )
-                ->has('naf', fn (AssertableJson $json) => $json
+                ->has('totalNaf', fn (AssertableJson $json) => $json
                     ->where('value', '1000.00')
                     ->where('currency', '$1,000.00')
                 )
-                ->where('introducer', null)
-                ->where('introducerContact', null)
+                ->has('deals', 1, fn (AssertableJson $json) => $json
+                    ->where('id', $application->id)
+                    ->where('brokerId', $this->broker->id)
+                    ->where('brokerName', $this->broker->name)
+                    ->where('enquiryNumber', 'YY-9236')
+                    ->where('applicantName', null)
+                    ->where('settlementDate', '2025-01-15')
+                    ->has('dealName')
+                    ->where('lender', null)
+                    ->where('lenderReference', 'REF123')
+                    ->has('originationFee', fn (AssertableJson $json) => $json
+                        ->where('value', '1000.00')
+                        ->where('currency', '$1,000.00')
+                    )
+                    ->has('lenderRebate', fn (AssertableJson $json) => $json
+                        ->where('value', '500.00')
+                        ->where('currency', '$500.00')
+                    )
+                    ->has('brokerage', fn (AssertableJson $json) => $json
+                        ->where('value', '1000.00')
+                        ->where('currency', '$1,000.00')
+                    )
+                    ->has('totalCommission', fn (AssertableJson $json) => $json
+                        ->where('value', '2600.00')
+                        ->where('currency', '$2,600.00')
+                    )
+                    ->has('naf', fn (AssertableJson $json) => $json
+                        ->where('value', '1000.00')
+                        ->where('currency', '$1,000.00')
+                    )
+                    ->where('introducer', null)
+                    ->where('introducerContact', null)
+                )
             )
         );
 });
@@ -149,7 +180,54 @@ it('excludes applications owned by other users', function () {
         ->assertOk()
         ->assertJson(fn (AssertableJson $json) => $json
             ->where('totalRecords', 0)
-            ->has('data', 0)
+            ->has('brokers', 0)
             ->etc()
         );
+});
+
+it('returns settlements for the specified broker when specific brokers are provided', function () {
+    $otherUser = User::factory()
+        ->newcrm()
+        ->create();
+
+    $otherUser->defaultGroup()->associate($this->brokerGroup)->save();
+    $otherUser->groups()->attach($this->brokerGroup);
+
+    $application = Application::factory()
+        ->won()
+        ->withLoan()
+        ->create([
+            'group_id' => $this->brokerGroup->id,
+            'owner_user_id' => $otherUser->id,
+        ]);
+
+    getJson(route('api.v2.crm-dashboard.broker.pipeline.settlements.expanded', [
+        'userIds' => [$otherUser->id],
+    ]))
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->where('totalRecords', 1)
+            ->has('brokers', 1, fn (AssertableJson $json) => $json
+                ->where('brokerId', $otherUser->id)
+                ->has('deals', 1, fn (AssertableJson $json) => $json
+                    ->where('id', $application->id)
+                    ->where('brokerId', $otherUser->id)
+                    ->etc()
+                )
+                ->etc()
+            )
+            ->etc()
+        );
+});
+
+it('rejects specific brokers that are not accessible to the authenticated user', function () {
+    $inaccessibleBroker = User::factory()
+        ->newcrm()
+        ->create();
+
+    getJson(route('api.v2.crm-dashboard.broker.pipeline.settlements.expanded', [
+        'userIds' => [$inaccessibleBroker->id],
+    ]))
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['userIds.0']);
 });
