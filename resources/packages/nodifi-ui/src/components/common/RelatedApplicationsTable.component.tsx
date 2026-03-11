@@ -32,6 +32,10 @@ export const RelatedApplicationsTable = ({
           </Stack>
         ),
       }),
+      columnHelper.accessor('enquiryReference', {
+        header: 'Enquiry #',
+        minSize: 120,
+      }),
       columnHelper.accessor('applicant', {
         header: 'Applicant',
         minSize: 150,

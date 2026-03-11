@@ -20,9 +20,13 @@ export const ApplicationsTable = ({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const columns = useMemo<ColumnDef<App.Crm.Data.Responses.ApplicationRowData, any>[]>(
     () => [
+      columnHelper.accessor('enquiryReference', {
+        header: 'Enquiry #',
+        minSize: 120,
+      }),
       columnHelper.accessor('description', {
         header: 'Description',
-        minSize: 260,
+        minSize: 180,
       }),
       columnHelper.accessor('assignedTo', {
         header: 'Assigned To',

@@ -304,6 +304,7 @@ it('can get organisation data', function () {
             ->has('applications.0', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->has('guid')
+                ->has('enquiryReference')
                 ->where('description', '$38,000 2023 Nissan Leaf 2')
                 ->where('assignedTo', 'testing.user')
                 ->where('status', ApplicationStatus::submitted()->value)
@@ -314,6 +315,7 @@ it('can get organisation data', function () {
             ->has('applications.1', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->has('guid')
+                ->has('enquiryReference')
                 ->where('description', '$68,538.77 2025 Ford Ranger Raptor')
                 ->where('assignedTo', 'testing.user')
                 ->where('status', ApplicationStatus::draft()->value)
@@ -335,6 +337,7 @@ it('can get organisation data', function () {
             ->has('relatedApplications.0', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->has('applicationGuid')
+                ->has('enquiryReference')
                 ->where('roles', ['Beneficial Owner', 'Accountant'])
                 ->where('applicant', 'Some Other Business')
                 ->where('description', 'Tesla purchase for fleet')
@@ -345,6 +348,7 @@ it('can get organisation data', function () {
             ->has('relatedApplications.1', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->has('applicationGuid')
+                ->has('enquiryReference')
                 ->where('roles', [DealRole::Accountant->value])
                 ->where('applicant', $this->app6->name)
                 ->where('description', 'Related contact deal')

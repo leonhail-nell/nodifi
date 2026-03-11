@@ -65,7 +65,7 @@ export const LoansTable = ({
     () => [
       columnHelper.accessor('description', {
         header: 'Description',
-        minSize: 260,
+        minSize: 300,
       }),
       columnHelper.accessor('assignedTo', {
         header: 'Assigned To',

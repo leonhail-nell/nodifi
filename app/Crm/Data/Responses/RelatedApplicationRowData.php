@@ -20,6 +20,7 @@ final class RelatedApplicationRowData extends Data
     public function __construct(
         public readonly string $id,
         public readonly string $applicationGuid,
+        public readonly string $enquiryReference,
         /** @var string[] $roles */
         public readonly array $roles,
         public readonly ?string $applicant,
@@ -35,6 +36,7 @@ final class RelatedApplicationRowData extends Data
         return new self(
             id: $person->application?->id ?: '',
             applicationGuid: $person->application?->guid ?: '',
+            enquiryReference: $person->application?->enquiry_reference ?: '',
             roles: $person->parentParts->pluck('kind.name')->filter()->unique()->values()->toArray(),
             applicant: $person->application?->name,
             description: $person->application?->display_description,
@@ -49,6 +51,7 @@ final class RelatedApplicationRowData extends Data
         return new self(
             id: $business->application?->id ?: '',
             applicationGuid: $business->application?->guid ?: '',
+            enquiryReference: $business->application?->enquiry_reference ?: '',
             roles: $business->parentParts->pluck('kind.name')->filter()->unique()->values()->toArray(),
             applicant: $business->application?->name,
             description: $business->application?->display_description,
@@ -63,6 +66,7 @@ final class RelatedApplicationRowData extends Data
         return new self(
             id: $contact->application->id ?: '',
             applicationGuid: $contact->application->guid ?: '',
+            enquiryReference: $contact->application->enquiry_reference ?: '',
             roles: $contact->roles->toArray(),
             applicant: $contact->application->name,
             description: $contact->application->display_description,
