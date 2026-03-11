@@ -305,7 +305,7 @@ it('can handle partial updates with nullable fields', function () {
         ->email->toBeNull();
 });
 
-it('can handle null addresses without errors', function () {
+it('can handle empty addresses by creating address rows with empty values', function () {
     $brokerGroup = Group::factory()
         ->newcrm()
         ->create();
@@ -323,15 +323,146 @@ it('can handle null addresses without errors', function () {
         firstName: 'Test',
         lastName: 'User',
         isSoleTrader: false,
-        residentialAddress: null,
-        postalAddress: null,
-        primaryBusinessLocation: null,
+        residentialAddress: new FullAddress(),
+        postalAddress: new FullAddress(),
+        primaryBusinessLocation: new FullAddress(),
     );
 
     expect($updated)
-        ->residential_address_id->toBeNull()
-        ->postal_address_id->toBeNull()
-        ->primary_business_location_id->toBeNull();
+        ->residential_address_id->not->toBeNull()
+        ->postal_address_id->not->toBeNull()
+        ->primary_business_location_id->not->toBeNull();
+
+    expect($updated->residentialAddress)
+        ->street_number->toBeNull()
+        ->street_name->toBeNull()
+        ->street_type->toBeNull()
+        ->suburb->toBeNull();
+
+    expect($updated->postalAddress)
+        ->street_number->toBeNull()
+        ->street_name->toBeNull()
+        ->street_type->toBeNull()
+        ->suburb->toBeNull();
+
+    expect($updated->primaryBusinessLocation)
+        ->street_number->toBeNull()
+        ->street_name->toBeNull()
+        ->street_type->toBeNull()
+        ->suburb->toBeNull();
+});
+
+it('can clear an existing residential address by passing empty FullAddress', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $existingAddress = Address::factory()->create([
+        'street_number' => '42',
+        'street_name' => 'Wallaby',
+        'street_type' => 'Way',
+        'suburb' => 'Sydney',
+        'state' => 'New South Wales',
+        'postcode' => '2000',
+    ]);
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->for($existingAddress, 'residentialAddress')
+        ->create();
+
+    $originalAddressId = $individual->residential_address_id;
+
+    $updated = app(UpdateIndividual::class)->__invoke(
+        individual: $individual,
+        firstName: $individual->first_name,
+        lastName: $individual->last_name,
+        isSoleTrader: false,
+        residentialAddress: new FullAddress(),
+    );
+
+    expect($updated)
+        ->residential_address_id->toBe($originalAddressId)
+        ->residentialAddress->street_number->toBeNull()
+        ->residentialAddress->street_name->toBeNull()
+        ->residentialAddress->street_type->toBeNull()
+        ->residentialAddress->suburb->toBeNull();
+});
+
+it('can clear an existing postal address by passing empty FullAddress', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $existingAddress = Address::factory()->create([
+        'street_number' => '10',
+        'street_name' => 'King',
+        'street_type' => 'Street',
+        'suburb' => 'Melbourne',
+        'state' => 'Victoria',
+        'postcode' => '3000',
+    ]);
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->for($existingAddress, 'postalAddress')
+        ->create();
+
+    $originalAddressId = $individual->postal_address_id;
+
+    $updated = app(UpdateIndividual::class)->__invoke(
+        individual: $individual,
+        firstName: $individual->first_name,
+        lastName: $individual->last_name,
+        isSoleTrader: false,
+        postalAddress: new FullAddress(),
+    );
+
+    expect($updated)
+        ->postal_address_id->toBe($originalAddressId)
+        ->postalAddress->street_number->toBeNull()
+        ->postalAddress->street_name->toBeNull()
+        ->postalAddress->street_type->toBeNull()
+        ->postalAddress->suburb->toBeNull();
+});
+
+it('can clear an existing primary business location by passing empty FullAddress', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $existingAddress = Address::factory()->create([
+        'street_number' => '5',
+        'street_name' => 'Queen',
+        'street_type' => 'Avenue',
+        'suburb' => 'Brisbane',
+        'state' => 'Queensland',
+        'postcode' => '4000',
+    ]);
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->for($existingAddress, 'primaryBusinessLocation')
+        ->create([
+            'is_sole_trader' => true,
+        ]);
+
+    $originalAddressId = $individual->primary_business_location_id;
+
+    $updated = app(UpdateIndividual::class)->__invoke(
+        individual: $individual,
+        firstName: $individual->first_name,
+        lastName: $individual->last_name,
+        isSoleTrader: true,
+        primaryBusinessLocation: new FullAddress(),
+    );
+
+    expect($updated)
+        ->primary_business_location_id->toBe($originalAddressId)
+        ->primaryBusinessLocation->street_number->toBeNull()
+        ->primaryBusinessLocation->street_name->toBeNull()
+        ->primaryBusinessLocation->street_type->toBeNull()
+        ->primaryBusinessLocation->suburb->toBeNull();
 });
 
 it('updates existing address rather than creating new one', function () {

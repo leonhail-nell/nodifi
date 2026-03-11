@@ -32,12 +32,12 @@ final readonly class UpdateIndividualController
             email: $request->input('email'),
             dateOfBirth: $request->date('dateOfBirth'),
             isSoleTrader: $request->boolean('isSoleTrader'),
-            residentialAddress: $this->prepareAddressDto($request->array('residentialAddress')),
-            postalAddress: $this->prepareAddressDto($request->array('postalAddress')),
+            residentialAddress: FullAddress::fromArray($request->array('residentialAddress')),
+            postalAddress: FullAddress::fromArray($request->array('postalAddress')),
             abn: $request->input('abn'),
             legalEntityName: $request->input('legalEntityName'),
             businessName: $request->input('businessName'),
-            primaryBusinessLocation: $this->prepareAddressDto($request->array('primaryBusinessLocation')),
+            primaryBusinessLocation: FullAddress::fromArray($request->array('primaryBusinessLocation')),
             website: $request->input('website'),
             abnRegistrationDate: $request->date('abnRegistrationDate'),
             gstRegistrationDate: $request->date('gstRegistrationDate'),
@@ -53,17 +53,5 @@ final readonly class UpdateIndividualController
         );
 
         return IndividualData::fromIndividual($updated);
-    }
-
-    /**
-     * Convert validated address array to FullAddress DTO
-     */
-    private function prepareAddressDto(array $address): ?FullAddress
-    {
-        if (empty($address)) {
-            return null;
-        }
-
-        return FullAddress::fromArray($address);
     }
 }

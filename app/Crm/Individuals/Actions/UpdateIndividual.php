@@ -93,7 +93,7 @@ final readonly class UpdateIndividual
 
         $individual->update($attributes);
 
-        if (filled($residentialAddress)) {
+        if (! is_null($residentialAddress)) {
             $residentialAddressModel = Address::updateOrCreate(
                 ['id' => $individual->residential_address_id],
                 $this->addressAttributesFromDto($residentialAddress)
@@ -102,7 +102,7 @@ final readonly class UpdateIndividual
             $individual->residential_address_id = $residentialAddressModel->id;
         }
 
-        if (filled($postalAddress)) {
+        if (! is_null($postalAddress)) {
             $postalAddressModel = Address::updateOrCreate(
                 ['id' => $individual->postal_address_id],
                 $this->addressAttributesFromDto($postalAddress)
@@ -111,7 +111,7 @@ final readonly class UpdateIndividual
             $individual->postal_address_id = $postalAddressModel->id;
         }
 
-        if (filled($primaryBusinessLocation)) {
+        if (! is_null($primaryBusinessLocation)) {
             $primaryBusinessLocationModel = Address::updateOrCreate(
                 ['id' => $individual->primary_business_location_id],
                 $this->addressAttributesFromDto($primaryBusinessLocation)
