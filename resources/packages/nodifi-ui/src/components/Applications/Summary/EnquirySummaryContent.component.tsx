@@ -7,9 +7,10 @@ import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
 import { Box, IconButton, Stack, Typography } from '@mui/material';
 import { NodifiEnumApplicantType, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
 import { CrmSummaryPageUnlinkedApplicantExpansion } from '@nodifi/utils/src/storageKeys';
+import { format } from 'date-fns';
 import { marked } from 'marked';
 import { useCallback, useMemo, useState } from 'react';
-import { Modal } from '../../../constants';
+import { DateFormat, Modal } from '../../../constants';
 import { useBusiness, useCurrentUser, useLocalStorage, useModal, usePerson, useThrottle } from '../../../hooks';
 import { useDecrementContactAttempts } from '../../../hooks/useDecrementContactAttempts';
 import { useIncrementContactAttempts } from '../../../hooks/useIncrementContactAttempts';
@@ -204,9 +205,20 @@ export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryCo
             columnSpacing={2}
             rowSpacing={2}
           >
-            <KeyValue keyText={'Created Date'} valueText={summary?.createdDate} />
-            <KeyValue keyText={'Closed Date'} valueText={summary?.closedDate} />
-            <KeyValue keyText={'Last Updated Date'} valueText={summary?.lastUpdatedDate} />
+            <KeyValue
+              keyText={'Created Date'}
+              valueText={summary?.createdDate ? format(summary.createdDate, DateFormat.DAY_MONTH_YEAR) : undefined}
+            />
+            <KeyValue
+              keyText={'Closed Date'}
+              valueText={summary?.closedDate ? format(summary.closedDate, DateFormat.DAY_MONTH_YEAR) : undefined}
+            />
+            <KeyValue
+              keyText={'Last Updated Date'}
+              valueText={
+                summary?.lastUpdatedDate ? format(summary.lastUpdatedDate, DateFormat.DAY_MONTH_YEAR) : undefined
+              }
+            />
           </LayoutGrid>
         </Stack>
       </Stack>
