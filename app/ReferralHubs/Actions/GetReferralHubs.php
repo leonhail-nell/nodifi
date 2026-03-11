@@ -42,7 +42,7 @@ class GetReferralHubs
             // By default, only show referral hubs that are open to receiving referrals
             ->acceptingReferrals()
             // Only show referral hubs that are open for new agreements when browsing the marketplace
-            ->when(! $hasAgreement, fn (Builder $query) => $query->openForNewAgreements())
+            ->when(! $hasAgreement, fn (Builder $query) => $query->openForNewAgreementsOrHasActiveAgreement($user->defaultGroup))
             // Only show referral hubs that are in your "strategic partner group" for example MoneyQuest brokers
             // should only see the MoneyQuest referral hub.
             ->when($user->defaultGroup->enterprise_id,

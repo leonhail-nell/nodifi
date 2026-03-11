@@ -595,6 +595,109 @@ describe(GetReferralHubs::class, function () {
             ->each(fn ($hub) => $hub->open_for_new_agreements->toBeTrue());
     });
 
+    it('will show closed-for-new-agreements hubs in default view when user has active agreement', function () {
+        $closedHub = ReferralHub::factory()
+            ->open()
+            ->closedForNewAgreements()
+            ->create();
+
+        ReferralHub::factory()
+            ->open()
+            ->createMany(2);
+
+        $group = $this->user->defaultGroup;
+
+        $groupAppManager = User::factory()
+            ->hasAttached($group)
+            ->groupAppManager()->active()
+            ->referralAgreementExecutor()
+            ->create([
+                'default_group_id' => $group->id,
+            ]);
+
+        ReferralHubAgreement::factory()
+            ->create([
+                'referral_hub_id' => $closedHub->id,
+                'group_id' => $group->id,
+                'executed_at' => now(),
+                'executed_by_id' => $groupAppManager->id,
+                'created_by_id' => $this->user->id,
+            ]);
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(3);
+    });
+
+    it('will hide closed-for-new-agreements hubs when user has only a terminated agreement', function () {
+        $closedHub = ReferralHub::factory()
+            ->open()
+            ->closedForNewAgreements()
+            ->create();
+
+        ReferralHub::factory()
+            ->open()
+            ->createMany(2);
+
+        $group = $this->user->defaultGroup;
+
+        $groupAppManager = User::factory()
+            ->hasAttached($group)
+            ->groupAppManager()->active()
+            ->referralAgreementExecutor()
+            ->create([
+                'default_group_id' => $group->id,
+            ]);
+
+        ReferralHubAgreement::factory()
+            ->terminated($groupAppManager)
+            ->create([
+                'referral_hub_id' => $closedHub->id,
+                'group_id' => $group->id,
+                'executed_at' => now(),
+                'executed_by_id' => $groupAppManager->id,
+                'created_by_id' => $this->user->id,
+            ]);
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(2);
+    });
+
+    it('will hide closed-for-new-agreements hubs when another group has the active agreement', function () {
+        $closedHub = ReferralHub::factory()
+            ->open()
+            ->closedForNewAgreements()
+            ->create();
+
+        ReferralHub::factory()
+            ->open()
+            ->createMany(2);
+
+        $otherUser = User::factory()->withDefaultGroup()->create();
+
+        $otherGroupAppManager = User::factory()
+            ->hasAttached($otherUser->defaultGroup)
+            ->groupAppManager()->active()
+            ->referralAgreementExecutor()
+            ->create([
+                'default_group_id' => $otherUser->defaultGroup->id,
+            ]);
+
+        ReferralHubAgreement::factory()
+            ->create([
+                'referral_hub_id' => $closedHub->id,
+                'group_id' => $otherUser->defaultGroup->id,
+                'executed_at' => now(),
+                'executed_by_id' => $otherGroupAppManager->id,
+                'created_by_id' => $otherUser->id,
+            ]);
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(2);
+    });
+
     it('will still show hubs closed for new agreements when filtering by existing agreement', function () {
         $hub = ReferralHub::factory()
             ->open()

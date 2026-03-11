@@ -9,6 +9,7 @@ const ReferralHubData: App.ReferralHubs.Data.ReferralHubData = {
   description:
     'Rerum rerum ut laborum non nihil nihil adipisci. Commodi iusto et impedit et quia harum. Eaque facere sed voluptatibus et iste iure laborum. Sit vel ea nam occaecati accusamus sint eaque.',
   available: true,
+  openForNewAgreements: true,
   supportsCoPilot: false,
   createdAt: '2024-08-22',
   fees: [
