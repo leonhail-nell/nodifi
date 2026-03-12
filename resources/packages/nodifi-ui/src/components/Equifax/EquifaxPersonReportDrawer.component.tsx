@@ -71,7 +71,7 @@ export const EquifaxPersonReportDrawer = ({
   const { data: reportData, isSuccess } = useGetApplicationEquifaxReports(application, true, {
     personId: personData.id,
   });
-  const { mutate: runApplyReport } = useCreateApplicationApplyReport();
+  const { mutate: runApplyReport, isPending: isApplyReportRunning } = useCreateApplicationApplyReport();
   const { addNotification } = useNotifications();
 
   const methods = useForm<EquifaxApplicationApplySchemaType>({
@@ -245,6 +245,7 @@ export const EquifaxPersonReportDrawer = ({
                   personData={personData}
                   productType={productType}
                   onClick={handleReportRun}
+                  isReportRunning={isApplyReportRunning}
                   otherProducts={availableProducts.filter((product) => product.title !== productType.title)}
                 />
               ) : (

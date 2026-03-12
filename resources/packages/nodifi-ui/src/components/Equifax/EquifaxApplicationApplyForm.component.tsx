@@ -40,6 +40,7 @@ interface EquifaxApplicationApplyFormProps {
   control: Control<EquifaxApplicationApplySchemaType>;
   handleProductSelection: (product: App.Equifax.Data.ProductData) => void;
   onClick?: () => void;
+  isReportRunning?: boolean;
   personData: EquifaxApplyPersonData;
   productType: App.Equifax.Data.ProductData;
   otherProducts: App.Equifax.Data.ProductData[];
@@ -50,6 +51,7 @@ export const EquifaxApplicationApplyForm = ({
   control,
   handleProductSelection,
   onClick,
+  isReportRunning,
   personData,
   productType,
   otherProducts,
@@ -225,7 +227,7 @@ export const EquifaxApplicationApplyForm = ({
 
         {onClick && (
           <Stack direction={'row'} justifyContent={'flex-end'}>
-            <Button variant={'contained'} onClick={onClick} disabled={!isValid}>
+            <Button variant={'contained'} onClick={onClick} disabled={!isValid || isReportRunning}>
               Run Report
             </Button>
           </Stack>
