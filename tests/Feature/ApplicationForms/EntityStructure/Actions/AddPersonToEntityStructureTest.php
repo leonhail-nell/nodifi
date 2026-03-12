@@ -10,10 +10,13 @@ use App\Enums\Platform;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
+use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\Nodifi\Support\AddCrmPart\AddCrmPart;
 use App\User;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -453,4 +456,376 @@ it('does not check for duplicates for customer portal users on CRM groups', func
         ->first_name->toBe('Duplicate')
         ->last_name->toBe('Person')
         ->individual_id->toBeNull();
+});
+
+it('does not create a crm part if the created person does not have an individual', function () {
+    // User does not use the standalone CRM, so an individual will not
+    // be created.
+    $user = User::factory()
+        ->withDefaultGroup()
+        ->create();
+
+    $application = Application::factory()
+        ->commercialEntity()
+        ->create([
+            'owner_user_id' => $user->id,
+            'group_id' => $user->defaultGroup->id,
+        ]);
+
+    $primaryBusiness = $application->primaryBusiness();
+
+    $part = app(AddPersonToEntityStructure::class)->__invoke(
+        application: $application,
+        authenticatedUser: $application->owner,
+        firstName: 'Foo',
+        lastName: 'Bar',
+        partKind: Kinds\Part::director(),
+        parent: $primaryBusiness->parentParts->first(),
+    );
+
+    expect($part->child)->individual_id->toBeNull();
+
+    // Four from the factory and one for the addition to the role tree.
+    expect(Part::count())->toBe(5);
+});
+
+it('does not create a crm part if the updated person does not have an individual', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create([
+            'platform' => Platform::Nodifi,
+        ]);
+
+    $application = Application::factory()
+        ->commercialEntity()
+        ->create([
+            'owner_user_id' => $user->id,
+            'group_id' => $user->defaultGroup->id,
+        ]);
+
+    $primaryBusiness = $application->primaryBusiness();
+
+    $person = $application->people()->save(Person::factory()->create());
+
+    $part = app(AddPersonToEntityStructure::class)->__invoke(
+        application: $application,
+        authenticatedUser: $application->owner,
+        firstName: 'Foo',
+        lastName: 'Bar',
+        partKind: Kinds\Part::director(),
+        parent: $primaryBusiness->parentParts->first(),
+
+        applicableEntityType: ApplicableEntityType::Person,
+        entityId: $person->id,
+    );
+
+    expect($part->child)->individual_id->toBeNull();
+
+    // Four from the factory and one for the addition to the role tree.
+    expect(Part::count())->toBe(5);
+});
+
+it('does not create a crm part if the parent is not in the crm', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create([
+            'platform' => Platform::Nodifi,
+        ]);
+
+    $application = Application::factory()
+        ->commercialEntity()
+        ->create([
+            'owner_user_id' => $user->id,
+            'group_id' => $user->defaultGroup->id,
+        ]);
+
+    $primaryBusiness = $application->primaryBusiness();
+
+    $person = $application->people()->save(Person::factory()
+        ->for(Individual::factory()->ownedByBrokerGroup($application->owner->defaultGroup))
+        ->create()
+    );
+
+    app(AddPersonToEntityStructure::class)->__invoke(
+        application: $application,
+        authenticatedUser: $application->owner,
+        firstName: 'Foo',
+        lastName: 'Bar',
+        partKind: Kinds\Part::director(),
+        parent: $primaryBusiness->parentParts->first(),
+
+        applicableEntityType: ApplicableEntityType::Person,
+        entityId: $person->id,
+    );
+
+    // Four from the factory and one for the addition to the role tree.
+    expect(Part::count())->toBe(5);
+});
+
+it('does not create a crm part if the part already exists', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create([
+            'platform' => Platform::Nodifi,
+        ]);
+
+    $application = Application::factory()
+        ->commercialEntity()
+        ->create([
+            'owner_user_id' => $user->id,
+            'group_id' => $user->defaultGroup->id,
+        ]);
+
+    $primaryBusiness = $application->primaryBusiness();
+
+    $primaryBusiness->organisation()->associate(Organisation::factory()
+        ->ownedByBrokerGroup($application->owner->defaultGroup)
+        ->create()
+    )->save();
+
+    $person = $application->people()->save(Person::factory()
+        ->for(Individual::factory()->ownedByBrokerGroup($application->owner->defaultGroup))
+        ->create()
+    );
+
+    AddCrmPart::make($primaryBusiness->organisation->owningBrokerGroup)
+        ->add($person->individual)
+        ->to($primaryBusiness->organisation)
+        ->as(Kinds\Part::director())
+        ->save();
+
+    app(AddPersonToEntityStructure::class)->__invoke(
+        application: $application,
+        authenticatedUser: $application->owner,
+        firstName: 'Foo',
+        lastName: 'Bar',
+        partKind: Kinds\Part::director(),
+        parent: $primaryBusiness->parentParts->first(),
+
+        applicableEntityType: ApplicableEntityType::Person,
+        entityId: $person->id,
+    );
+
+    // Four from the factory, one for the addition to the role tree, and one crm part.
+    expect(Part::count())->toBe(6);
+});
+
+it('does not create a crm part when adding a root entity', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create([
+            'platform' => Platform::Nodifi,
+        ]);
+
+    $application = Application::factory()
+        ->commercialEntity()
+        ->create([
+            'owner_user_id' => $user->id,
+            'group_id' => $user->defaultGroup->id,
+        ]);
+
+    $person = $application->people()->save(Person::factory()
+        ->for(Individual::factory()->ownedByBrokerGroup($application->owner->defaultGroup))
+        ->create()
+    );
+
+    app(AddPersonToEntityStructure::class)->__invoke(
+        application: $application,
+        authenticatedUser: $application->owner,
+        firstName: 'Foo',
+        lastName: 'Bar',
+        partKind: Kinds\Part::specialPurposeVehicle(),
+
+        applicableEntityType: ApplicableEntityType::Person,
+        entityId: $person->id,
+    );
+
+    // Four from the factory and one for the addition to the role tree.
+    expect(Part::count())->toBe(5);
+});
+
+it('creates a crm part when the individual is given', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create([
+            'platform' => Platform::Nodifi,
+        ]);
+
+    $application = Application::factory()
+        ->commercialEntity()
+        ->create([
+            'owner_user_id' => $user->id,
+            'group_id' => $user->defaultGroup->id,
+        ]);
+
+    $primaryBusiness = $application->primaryBusiness();
+
+    $primaryBusiness->organisation()->associate(Organisation::factory()
+        ->ownedByBrokerGroup($application->owner->defaultGroup)
+        ->create()
+    )->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($application->owner->defaultGroup)
+        ->create();
+
+    app(AddPersonToEntityStructure::class)->__invoke(
+        application: $application,
+        authenticatedUser: $application->owner,
+        firstName: 'Foo',
+        lastName: 'Bar',
+        partKind: Kinds\Part::director(),
+        parent: $primaryBusiness->parentParts->first(),
+
+        applicableEntityType: ApplicableEntityType::Individual,
+        entityId: $individual->id,
+    );
+
+    // Four from the factory, one for the addition to the role tree, and one crm part.
+    expect(Part::count())->toBe(6);
+
+    expect(Part::query()
+        ->where('parent_partable_id', $primaryBusiness->organisation->id)
+        ->where('parent_partable_type', $primaryBusiness->organisation->getMorphClass())
+        ->where('child_partable_id', $individual->id)
+        ->where('child_partable_type', $individual->getMorphClass())
+        ->where('kind_id', Kinds\Part::director()->value)
+        ->exists()
+    )->toBeTrue();
+});
+
+it('creates a crm part when the individual and person is created', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create([
+            'platform' => Platform::Nodifi,
+        ]);
+
+    $application = Application::factory()
+        ->commercialEntity()
+        ->create([
+            'owner_user_id' => $user->id,
+            'group_id' => $user->defaultGroup->id,
+        ]);
+
+    $primaryBusiness = $application->primaryBusiness();
+
+    $primaryBusiness->organisation()->associate(Organisation::factory()
+        ->ownedByBrokerGroup($application->owner->defaultGroup)
+        ->create()
+    )->save();
+
+    $part = app(AddPersonToEntityStructure::class)->__invoke(
+        application: $application,
+        authenticatedUser: $application->owner,
+        firstName: 'Foo',
+        lastName: 'Bar',
+        partKind: Kinds\Part::director(),
+        parent: $primaryBusiness->parentParts->first(),
+    );
+
+    // Four from the factory, one for the addition to the role tree, and one crm part.
+    expect(Part::count())->toBe(6);
+
+    expect(Part::query()
+        ->where('parent_partable_id', $primaryBusiness->organisation->id)
+        ->where('parent_partable_type', $primaryBusiness->organisation->getMorphClass())
+        ->where('child_partable_id', $part->child->individual->id)
+        ->where('child_partable_type', $part->child->individual->getMorphClass())
+        ->where('kind_id', Kinds\Part::director()->value)
+        ->exists()
+    )->toBeTrue();
+});
+
+it('does not create a crm part for an existing person', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create([
+            'platform' => Platform::Nodifi,
+        ]);
+
+    $application = Application::factory()
+        ->commercialEntity()
+        ->create([
+            'owner_user_id' => $user->id,
+            'group_id' => $user->defaultGroup->id,
+        ]);
+
+    $primaryBusiness = $application->primaryBusiness();
+
+    $primaryBusiness->organisation()->associate(Organisation::factory()
+        ->ownedByBrokerGroup($application->owner->defaultGroup)
+        ->create()
+    )->save();
+
+    $person = Person::factory()->create([
+        'application_id' => $application->id,
+    ]);
+
+    app(AddPersonToEntityStructure::class)->__invoke(
+        application: $application,
+        authenticatedUser: $application->owner,
+        firstName: 'Foo',
+        lastName: 'Bar',
+        partKind: Kinds\Part::director(),
+        parent: $primaryBusiness->parentParts->first(),
+
+        applicableEntityType: ApplicableEntityType::Person,
+        entityId: $person->id,
+    );
+
+    // Four from the factory, one for the addition to the role tree, and one crm part.
+    expect(Part::count())->toBe(5);
+});
+
+it('creates a crm part when the individual is not given but already on the person', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create([
+            'platform' => Platform::Nodifi,
+        ]);
+
+    $application = Application::factory()
+        ->commercialEntity()
+        ->create([
+            'owner_user_id' => $user->id,
+            'group_id' => $user->defaultGroup->id,
+        ]);
+
+    $primaryBusiness = $application->primaryBusiness();
+
+    $primaryBusiness->organisation()->associate(Organisation::factory()
+        ->ownedByBrokerGroup($application->owner->defaultGroup)
+        ->create()
+    )->save();
+
+    $person = Person::factory()
+        ->for(Individual::factory()->ownedByBrokerGroup($user->defaultGroup))
+        ->create([
+            'application_id' => $application->id,
+        ]);
+
+    $part = app(AddPersonToEntityStructure::class)->__invoke(
+        application: $application,
+        authenticatedUser: $application->owner,
+        firstName: 'Foo',
+        lastName: 'Bar',
+        partKind: Kinds\Part::director(),
+        parent: $primaryBusiness->parentParts->first(),
+
+        applicableEntityType: ApplicableEntityType::Person,
+        entityId: $person->id,
+    );
+
+    // Four from the factory, one for the addition to the role tree, and one crm part.
+    expect(Part::count())->toBe(6);
+
+    expect(Part::query()
+        ->where('parent_partable_id', $primaryBusiness->organisation->id)
+        ->where('parent_partable_type', $primaryBusiness->organisation->getMorphClass())
+        ->where('child_partable_id', $part->child->individual->id)
+        ->where('child_partable_type', $part->child->individual->getMorphClass())
+        ->where('kind_id', Kinds\Part::director()->value)
+        ->exists()
+    )->toBeTrue();
 });

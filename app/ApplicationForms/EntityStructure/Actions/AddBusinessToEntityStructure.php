@@ -16,9 +16,11 @@ use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Part;
+use App\Models\Application\Person;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\Nodifi\Support\AddCrmPart\AddCrmPart;
 use App\User;
 
 final readonly class AddBusinessToEntityStructure
@@ -113,6 +115,57 @@ final readonly class AddBusinessToEntityStructure
 
         $this->createEntityScorecard->__invoke($business->refresh());
 
+        $this->ensureRelationshipExistsInStandaloneCrm(
+            business: $business,
+            parent: $parent,
+            kind: $partKind,
+        );
+
         return $part;
+    }
+
+    private function ensureRelationshipExistsInStandaloneCrm(
+        Business $business,
+        ?Part $parent,
+        Kinds\Part $kind,
+    ): void {
+        // If the parent is null, this business is being added to the loan and
+        // does not require a relationship in the CRM.
+        if (is_null($parent)) {
+            return;
+        }
+
+        $organisation = $business->organisation;
+
+        $parentEntityInCrm = match (true) {
+            $parent->child instanceof Person => $parent->child->individual,
+            $parent->child instanceof Business => $parent->child->organisation,
+            default => null,
+        };
+
+        // If the user does not use the standalone CRM (or if the entities
+        // don't exist for some other reason) we cannot create
+        // the relationships.
+        if (is_null($parentEntityInCrm) || is_null($organisation)) {
+            return;
+        }
+
+        $existingPart = Part::query()
+            ->where('parent_partable_id', $parentEntityInCrm->id)
+            ->where('parent_partable_type', $parentEntityInCrm->getMorphClass())
+            ->where('child_partable_id', $organisation->id)
+            ->where('child_partable_type', $organisation->getMorphClass())
+            ->where('kind_id', $kind->value)
+            ->first();
+
+        if (filled($existingPart)) {
+            return;
+        }
+
+        AddCrmPart::make($parentEntityInCrm->owningBrokerGroup)
+            ->add($organisation)
+            ->to($parentEntityInCrm)
+            ->as($kind)
+            ->save();
     }
 }
