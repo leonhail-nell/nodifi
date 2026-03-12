@@ -95,6 +95,13 @@ describe(GetApplicationsController::class, function () {
             ->owner->email->toBe($this->actor->email)
             ->lender->toBeNull()
             ->isCoPilot->toBeFalse()
+            ->latestNote->toBeNull()
+            ->numberOfAttempts->toBeNull()
+            ->enquiryAmount->value->toBe('0.00')
+            ->leadPurpose->toBeNull()
+            ->totalCommissionExGst->value->toBe('0.00')
+            ->settlementDate->toBeNull()
+            ->state->toBeNull()
             ->and($response->json('data.1'))
             ->guid->toBe('test-guid')
             ->name->toBe('Test User')
@@ -106,6 +113,78 @@ describe(GetApplicationsController::class, function () {
             ->owner->email->toBe($this->actor->email)
             ->lender->slug->toBe('test-lender')
             ->isCoPilot->toBeFalse();
+    });
+
+    it('returns the new deal index fields when populated', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $application = Application::factory()
+            ->withPrimaryIndividualApplicant([
+                'first_name' => 'Test',
+                'last_name' => 'User',
+            ])
+            ->draft()
+            ->create([
+                'owner_user_id' => $this->actor->id,
+                'settlement_date' => '2025-12-01',
+            ]);
+
+        // Set up loan with commission fields
+        $application->loan?->forceFill([
+            'lead_loan_amount' => 50000.00,
+            'actual_broker_fee' => 110.00,
+            'actual_lender_rebate' => 220.00,
+            'actual_broker_commission_inc_gst' => 330.00,
+        ])->save();
+
+        // Create a lead with purpose and contact attempts
+        $application->leads()->create([
+            'purpose' => \App\Enums\Leads\Purpose::MotorVehicle,
+            'contact_attempts' => 3,
+        ]);
+
+        // Create a broker note (non-scratchpad)
+        $application->brokerNotes()->create([
+            'subject' => 'Test Note',
+            'content' => 'Note content',
+            'is_scratchpad' => false,
+            'created_by_id' => $this->actor->id,
+        ]);
+
+        // Create a scratchpad note (should be excluded)
+        $application->brokerNotes()->create([
+            'subject' => 'Scratchpad',
+            'content' => 'Should not appear',
+            'is_scratchpad' => true,
+            'created_by_id' => $this->actor->id,
+        ]);
+
+        // Set up address with state on primary applicant
+        $primaryApplicant = $application->primaryApplicant();
+        $address = \App\Models\Application\Address::factory()->create([
+            'state' => 'NSW',
+        ]);
+        $occupancy = $primaryApplicant->occupancies()->create([
+            'occupancy_situation' => \App\Models\Application\Occupancy::OCCUPANCY_CURRENT,
+        ]);
+        $occupancy->address()->associate($address);
+        $occupancy->save();
+
+        $response = getJson(
+            uri: route('api.v2.applications.index'),
+            headers: $this->authenticateAsActor(),
+        )->assertOk();
+
+        expect($response->json('data.0'))
+            ->latestNote->heading->toBe('Test Note')
+            ->latestNote->body->not->toBeNull()
+            ->latestNote->author->toBe($this->actor->name)
+            ->numberOfAttempts->toBe(3)
+            ->enquiryAmount->value->toBe('50000.00')
+            ->leadPurpose->toBe(\App\Enums\Leads\Purpose::MotorVehicle->value)
+            ->totalCommissionExGst->value->toBe('600.00')
+            ->settlementDate->not->toBeNull()
+            ->state->toBe('NSW');
     });
 
     it('validates the request filters', function () {
@@ -723,6 +802,604 @@ describe(GetApplicationsController::class, function () {
                 ->has('data', 2)
                 ->where('data.0.guid', 'older-app')
                 ->where('data.1.guid', 'newer-app')
+                ->etc()
+            );
+    });
+
+    it('sorts by settlement_date ascending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'settlement_date' => '2025-12-01',
+            'guid' => 'later-settlement',
+        ]);
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'settlement_date' => '2025-06-01',
+            'guid' => 'earlier-settlement',
+        ]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'settlement_date',
+                'order' => 1,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'earlier-settlement')
+                ->where('data.1.guid', 'later-settlement')
+                ->etc()
+            );
+    });
+
+    it('sorts by settlement_date descending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'settlement_date' => '2025-06-01',
+            'guid' => 'earlier-settlement',
+        ]);
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'settlement_date' => '2025-12-01',
+            'guid' => 'later-settlement',
+        ]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'settlement_date',
+                'order' => 0,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'later-settlement')
+                ->where('data.1.guid', 'earlier-settlement')
+                ->etc()
+            );
+    });
+
+    it('sorts by enquiry_amount ascending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $app1 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'higher-amount',
+        ]);
+        $app1->loan?->forceFill(['lead_loan_amount' => 100000.00])->save();
+
+        $app2 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'lower-amount',
+        ]);
+        $app2->loan?->forceFill(['lead_loan_amount' => 25000.00])->save();
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'enquiry_amount',
+                'order' => 1,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'lower-amount')
+                ->where('data.1.guid', 'higher-amount')
+                ->etc()
+            );
+    });
+
+    it('sorts by enquiry_amount descending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $app1 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'lower-amount',
+        ]);
+        $app1->loan?->forceFill(['lead_loan_amount' => 25000.00])->save();
+
+        $app2 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'higher-amount',
+        ]);
+        $app2->loan?->forceFill(['lead_loan_amount' => 100000.00])->save();
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'enquiry_amount',
+                'order' => 0,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'higher-amount')
+                ->where('data.1.guid', 'lower-amount')
+                ->etc()
+            );
+    });
+
+    it('sorts by number_of_attempts ascending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $app1 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'more-attempts',
+        ]);
+        $app1->leads()->create(['contact_attempts' => 10]);
+
+        $app2 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'fewer-attempts',
+        ]);
+        $app2->leads()->create(['contact_attempts' => 2]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'number_of_attempts',
+                'order' => 1,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'fewer-attempts')
+                ->where('data.1.guid', 'more-attempts')
+                ->etc()
+            );
+    });
+
+    it('sorts by number_of_attempts descending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $app1 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'fewer-attempts',
+        ]);
+        $app1->leads()->create(['contact_attempts' => 2]);
+
+        $app2 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'more-attempts',
+        ]);
+        $app2->leads()->create(['contact_attempts' => 10]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'number_of_attempts',
+                'order' => 0,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'more-attempts')
+                ->where('data.1.guid', 'fewer-attempts')
+                ->etc()
+            );
+    });
+
+    it('sorts by lead_purpose ascending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $app1 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'unsecured-app',
+        ]);
+        $app1->leads()->create(['purpose' => \App\Enums\Leads\Purpose::Unsecured]);
+
+        $app2 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'caravan-app',
+        ]);
+        $app2->leads()->create(['purpose' => \App\Enums\Leads\Purpose::Caravan]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'lead_purpose',
+                'order' => 1,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'caravan-app')
+                ->where('data.1.guid', 'unsecured-app')
+                ->etc()
+            );
+    });
+
+    it('sorts by lead_purpose descending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $app1 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'caravan-app',
+        ]);
+        $app1->leads()->create(['purpose' => \App\Enums\Leads\Purpose::Caravan]);
+
+        $app2 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'unsecured-app',
+        ]);
+        $app2->leads()->create(['purpose' => \App\Enums\Leads\Purpose::Unsecured]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'lead_purpose',
+                'order' => 0,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'unsecured-app')
+                ->where('data.1.guid', 'caravan-app')
+                ->etc()
+            );
+    });
+
+    it('sorts by total_commission_ex_gst ascending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $app1 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'higher-commission',
+        ]);
+        $app1->loan?->forceFill([
+            'actual_broker_fee' => 220.00,
+            'actual_lender_rebate' => 440.00,
+            'actual_broker_commission_inc_gst' => 660.00,
+        ])->save();
+
+        $app2 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'lower-commission',
+        ]);
+        $app2->loan?->forceFill([
+            'actual_broker_fee' => 110.00,
+            'actual_lender_rebate' => 220.00,
+            'actual_broker_commission_inc_gst' => 330.00,
+        ])->save();
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'total_commission_ex_gst',
+                'order' => 1,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'lower-commission')
+                ->where('data.1.guid', 'higher-commission')
+                ->etc()
+            );
+    });
+
+    it('sorts by total_commission_ex_gst descending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $app1 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'lower-commission',
+        ]);
+        $app1->loan?->forceFill([
+            'actual_broker_fee' => 110.00,
+            'actual_lender_rebate' => 220.00,
+            'actual_broker_commission_inc_gst' => 330.00,
+        ])->save();
+
+        $app2 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'higher-commission',
+        ]);
+        $app2->loan?->forceFill([
+            'actual_broker_fee' => 220.00,
+            'actual_lender_rebate' => 440.00,
+            'actual_broker_commission_inc_gst' => 660.00,
+        ])->save();
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'total_commission_ex_gst',
+                'order' => 0,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'higher-commission')
+                ->where('data.1.guid', 'lower-commission')
+                ->etc()
+            );
+    });
+
+    it('sorts by status ascending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Application::factory()->withLoan()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'new-app',
+        ]);
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'draft-app',
+        ]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'status',
+                'order' => 1,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'draft-app')
+                ->where('data.1.guid', 'new-app')
+                ->etc()
+            );
+    });
+
+    it('sorts by status descending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'draft-app',
+        ]);
+
+        Application::factory()->withLoan()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'new-app',
+        ]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'status',
+                'order' => 0,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'new-app')
+                ->where('data.1.guid', 'draft-app')
+                ->etc()
+            );
+    });
+
+    it('sorts by lender ascending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $app1 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'beta-lender-app',
+        ]);
+        $app1->loan?->forceFill([
+            'actual_lender_id' => Lender::create(['slug' => 'beta-lender', 'name' => 'Beta Lender'])->id,
+        ])->save();
+
+        $app2 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'alpha-lender-app',
+        ]);
+        $app2->loan?->forceFill([
+            'actual_lender_id' => Lender::create(['slug' => 'alpha-lender', 'name' => 'Alpha Lender'])->id,
+        ])->save();
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'lender',
+                'order' => 1,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'alpha-lender-app')
+                ->where('data.1.guid', 'beta-lender-app')
+                ->etc()
+            );
+    });
+
+    it('sorts by lender descending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $app1 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'alpha-lender-app',
+        ]);
+        $app1->loan?->forceFill([
+            'actual_lender_id' => Lender::create(['slug' => 'alpha-lender', 'name' => 'Alpha Lender'])->id,
+        ])->save();
+
+        $app2 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'beta-lender-app',
+        ]);
+        $app2->loan?->forceFill([
+            'actual_lender_id' => Lender::create(['slug' => 'beta-lender', 'name' => 'Beta Lender'])->id,
+        ])->save();
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'lender',
+                'order' => 0,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'beta-lender-app')
+                ->where('data.1.guid', 'alpha-lender-app')
+                ->etc()
+            );
+    });
+
+    it('sorts by required_loan_amount ascending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $app1 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'higher-amount',
+        ]);
+        $app1->loan?->forceFill(['actual_required_loan_amount' => 100000.00])->save();
+
+        $app2 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'lower-amount',
+        ]);
+        $app2->loan?->forceFill(['actual_required_loan_amount' => 25000.00])->save();
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'required_loan_amount',
+                'order' => 1,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'lower-amount')
+                ->where('data.1.guid', 'higher-amount')
+                ->etc()
+            );
+    });
+
+    it('sorts by required_loan_amount descending', function () {
+        $this->actor = $this->resolveActor('user');
+
+        $app1 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'lower-amount',
+        ]);
+        $app1->loan?->forceFill(['actual_required_loan_amount' => 25000.00])->save();
+
+        $app2 = Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $this->actor->id,
+            'guid' => 'higher-amount',
+        ]);
+        $app2->loan?->forceFill(['actual_required_loan_amount' => 100000.00])->save();
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'required_loan_amount',
+                'order' => 0,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'higher-amount')
+                ->where('data.1.guid', 'lower-amount')
+                ->etc()
+            );
+    });
+
+    it('sorts by owner ascending', function () {
+        $this->actor = $this->resolveActor('group_app_manager');
+
+        $ownerAlpha = User::factory()->active()->create([
+            'first_name' => 'Alpha',
+            'last_name' => 'Owner',
+        ]);
+        $this->actor->defaultGroup->users()->attach($ownerAlpha);
+
+        $ownerBeta = User::factory()->active()->create([
+            'first_name' => 'Beta',
+            'last_name' => 'Owner',
+        ]);
+        $this->actor->defaultGroup->users()->attach($ownerBeta);
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $ownerBeta->id,
+            'guid' => 'beta-owner-app',
+        ]);
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $ownerAlpha->id,
+            'guid' => 'alpha-owner-app',
+        ]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'owner',
+                'order' => 1,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'alpha-owner-app')
+                ->where('data.1.guid', 'beta-owner-app')
+                ->etc()
+            );
+    });
+
+    it('sorts by owner descending', function () {
+        $this->actor = $this->resolveActor('group_app_manager');
+
+        $ownerAlpha = User::factory()->active()->create([
+            'first_name' => 'Alpha',
+            'last_name' => 'Owner',
+        ]);
+        $this->actor->defaultGroup->users()->attach($ownerAlpha);
+
+        $ownerBeta = User::factory()->active()->create([
+            'first_name' => 'Beta',
+            'last_name' => 'Owner',
+        ]);
+        $this->actor->defaultGroup->users()->attach($ownerBeta);
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $ownerAlpha->id,
+            'guid' => 'alpha-owner-app',
+        ]);
+
+        Application::factory()->withLoan()->draft()->create([
+            'owner_user_id' => $ownerBeta->id,
+            'guid' => 'beta-owner-app',
+        ]);
+
+        getJson(
+            uri: route('api.v2.applications.index', [
+                'sort' => 'owner',
+                'order' => 0,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', 2)
+                ->where('data.0.guid', 'beta-owner-app')
+                ->where('data.1.guid', 'alpha-owner-app')
                 ->etc()
             );
     });

@@ -108,7 +108,21 @@ final class GetApplicationsRequest extends FormRequest implements HasPagination,
 
     protected function sortFields(): array
     {
-        return ['name', 'created_at', 'updated_at'];
+        return [
+            'name',
+            'created_at',
+            'updated_at',
+            'settlement_date',
+            'enquiry_amount',
+            'number_of_attempts',
+            'lead_purpose',
+            'total_commission_ex_gst',
+            'state',
+            'status',
+            'lender',
+            'required_loan_amount',
+            'owner',
+        ];
     }
 
     protected function prepareForValidation(): void
