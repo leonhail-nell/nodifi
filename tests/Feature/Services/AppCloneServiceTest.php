@@ -6,14 +6,18 @@ use App\Events\Application\Cloned;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Business;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
+use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Services\AppCloneService;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
@@ -582,4 +586,46 @@ it('clones correctly when there are multiple director with complete FO and occup
         ->businesses_count->toBe(1)
         ->people_count->toBe(3)
         ->parts_count->toBe(4);
+});
+
+it('clones crm entities', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    $application->people()->save($person = Person::factory()
+        ->for(Individual::factory()->ownedByBrokerGroup())
+        ->create()
+    );
+
+    AddApplicationPart::make($application)
+        ->add($person)
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    $application->businesses()->save($business = Business::factory()
+        ->for(Organisation::factory()->ownedByBrokerGroup())
+        ->create()
+    );
+
+    AddApplicationPart::make($application)
+        ->add($business)
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    AppCloneService::$routeName = 'clone';
+    $service = new AppCloneService([
+        'data' => [
+            'source-application-id' => $application->id,
+        ],
+    ], false);
+    $service->run();
+
+    $cloned = Application::find($service->responseData['data']['clone-application-id']);
+
+    expect($cloned)
+        ->people->first()->individual_id->not->toBeNull()
+        ->people->first()->individual_id->toBe($application->people->first()->individual_id)
+        ->businesses->first()->organisation->not->toBeNull()
+        ->businesses->first()->organisation_id->toBe($application->businesses->first()->organisation_id);
 });

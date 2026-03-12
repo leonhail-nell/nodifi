@@ -214,6 +214,18 @@ class AppCloneService extends Service
             $resourceClone->application()->associate($this->clone)->save();
         }
 
+        if ($resourceClone instanceof Person) {
+            $resourceClone->forceFill([
+                'individual_id' => $resource->individual_id,
+            ])->save();
+        }
+
+        if ($resourceClone instanceof Business) {
+            $resourceClone->forceFill([
+                'organisation_id' => $resource->organisation_id,
+            ])->save();
+        }
+
         $this->saveOrAssociate($clone, $relationship, $resourceClone);
 
         return $resourceClone;

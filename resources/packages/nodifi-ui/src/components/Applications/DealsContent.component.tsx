@@ -89,11 +89,13 @@ export const DealsContent = ({
       duplicateApplication(
         { application: application.guid },
         {
-          onSuccess: () => {
+          onSuccess: (data) => {
             addNotification({
               title: 'Application was successfully duplicated.',
               severity: 'success',
             });
+
+            navigate(`/applications/${data.guid}`);
           },
           onError: () => {
             addNotification({
@@ -104,7 +106,7 @@ export const DealsContent = ({
         }
       );
     },
-    [addNotification, duplicateApplication]
+    [addNotification, duplicateApplication, navigate]
   );
 
   const handleBulkEditSuccess = useCallback(() => {
