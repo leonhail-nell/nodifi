@@ -1,5 +1,4 @@
 // BusinessDashboard components
-export { ActiveDealsCard } from './BusinessDashboard/ActiveDealsCard.component';
 export type {
   ActiveDealsData,
   BrokerOption,
@@ -10,7 +9,6 @@ export type {
   FinancialYearData,
   PipelineBrokerRow,
 } from './BusinessDashboard/businessDashboard.types';
-export { ConversionRateCard } from './BusinessDashboard/ConversionRateCard.component';
 export { ConversionRatesSection } from './BusinessDashboard/ConversionRatesSection.component';
 export { DealOverviewSection } from './BusinessDashboard/DealOverviewSection.component';
 export { FinancialYearChart } from './BusinessDashboard/FinancialYearChart.component';

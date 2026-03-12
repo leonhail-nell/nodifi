@@ -919,6 +919,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         Route::prefix('business')->name('business.')->group(function () {
             Route::get('active-deals', Dashboard\GetActiveDealsController::class)->name('active-deals');
             Route::get('conversion-rates', Dashboard\GetConversionRatesController::class)->name('conversion-rates');
+            Route::get('deal-overview', Dashboard\GetDealOverviewController::class)->name('deal-overview');
         });
 
         Route::prefix('broker')->name('broker.')->group(function () {

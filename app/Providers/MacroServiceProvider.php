@@ -84,6 +84,11 @@ class MacroServiceProvider extends ServiceProvider
                 ?->shiftTimezone(config('app.timezone') ?: 'UTC')
                 ->startOfDay() ?: null;
         });
+
+        Request::macro('dateOrFail', function (string $key): CarbonInterface {
+            /** @var \Illuminate\Http\Request $this */
+            return $this->date($key) ?: throw new RuntimeException("Request is missing date for key `{$key}`.");
+        });
     }
 
     private function bootArrayMacros()

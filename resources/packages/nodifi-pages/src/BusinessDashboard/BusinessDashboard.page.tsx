@@ -1,9 +1,9 @@
-import { Stack } from '@mui/material';
+import { Divider, Stack } from '@mui/material';
 import TextField from '@mui/material/TextField';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import {
-  ActiveDealsCard,
   ConversionRatesSection,
+  DateFormat,
   DealOverviewSection,
   FinancialYearSection,
   LayoutGrid,
@@ -12,12 +12,15 @@ import {
   PageHeader,
   PageTitle,
   PipelineSection,
+  StatCard,
   useGetCrmDashboardActiveDeals,
   useGetCrmDashboardConversionRates,
+  useGetCrmDashboardDealOverview,
 } from '@nodifi/ui';
 import { MultipleAccessibleUsersField } from '@nodifi/ui/src/components/Forms/MultipleAccessibleUsersField.component';
+import { endOfDay, format, startOfMonth } from 'date-fns';
 import { useQueryStates } from 'nuqs';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import {
   businessDashboardConfig,
@@ -25,13 +28,15 @@ import {
   filterOptionToUser,
   userToFilterOption,
 } from './businessDashboard.config';
-import { dealOverview, financialYear, pipelineProjected, pipelineSettlements } from './businessDashboard.mockData';
+import { financialYear, pipelineProjected, pipelineSettlements } from './businessDashboard.mockData';
 
 const BusinessDashboard = () => {
   const navigate = useNavigate();
   const [filters, setFilters] = useQueryStates(businessDashboardConfig);
 
   const selectedBrokers = (filters.brokers ?? []).map(filterOptionToUser);
+  const [startDate, setStartDate] = useState<Date | null>(startOfMonth(new Date()));
+  const [endDate, setEndDate] = useState<Date | null>(endOfDay(new Date()));
 
   const userIds = useMemo(() => selectedBrokers.map((o) => o.id), [selectedBrokers]);
 
@@ -39,6 +44,12 @@ const BusinessDashboard = () => {
 
   const { data: conversionRates, isFetching: isFetchingConversionRates } = useGetCrmDashboardConversionRates({
     userIds,
+  });
+
+  const { data: dealOverview, isFetching: isFetchingDealOverview } = useGetCrmDashboardDealOverview({
+    userIds,
+    from: startDate && !isNaN(startDate.getTime()) ? format(startDate, DateFormat.YEAR_MONTH_DAY) : null,
+    to: endDate && !isNaN(endDate.getTime()) ? format(endDate, DateFormat.YEAR_MONTH_DAY) : null,
   });
 
   return (
@@ -57,12 +68,28 @@ const BusinessDashboard = () => {
           />
 
           <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
-            <ActiveDealsCard isLoading={isFetching} data={activeDeals} />
+            <StatCard
+              title="Active Deals"
+              format="number"
+              isLoading={isFetching}
+              data={activeDeals}
+              value={activeDeals?.series[0]?.total}
+            />
           </LayoutGrid>
 
           <ConversionRatesSection isLoading={isFetchingConversionRates} data={conversionRates} />
 
-          <DealOverviewSection data={dealOverview} />
+          <Divider sx={{ mx: 1, my: 2 }} />
+
+          <DealOverviewSection
+            isLoading={isFetchingDealOverview}
+            data={dealOverview}
+            startDate={startDate}
+            endDate={endDate}
+            onStartDateChange={setStartDate}
+            onEndDateChange={setEndDate}
+          />
+
           <PipelineSection
             settlements={pipelineSettlements}
             projected={pipelineProjected}
@@ -75,6 +102,7 @@ const BusinessDashboard = () => {
               })
             }
           />
+
           <FinancialYearSection data={financialYear} />
         </Stack>
       </PageContent>

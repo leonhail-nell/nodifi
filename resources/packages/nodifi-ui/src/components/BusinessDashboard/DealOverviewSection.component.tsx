@@ -1,57 +1,78 @@
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import { subDays } from 'date-fns';
-import { useState } from 'react';
 
+import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { DateFormat } from '../../constants';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
-import type { DealOverviewData } from './businessDashboard.types';
 import { StatCard } from './StatCard.component';
 
 interface DealOverviewSectionProps {
-  data: DealOverviewData;
+  isLoading?: boolean;
+  data?: App.Crm.Dashboard.Data.Responses.DealOverviewData;
+  startDate: Date | null;
+  endDate: Date | null;
+  onStartDateChange: (date: Date | null) => void;
+  onEndDateChange: (date: Date | null) => void;
 }
 
-export const DealOverviewSection = ({ data }: DealOverviewSectionProps) => {
-  const [startDate, setStartDate] = useState<Date | null>(subDays(new Date(), 90));
-  const [endDate, setEndDate] = useState<Date | null>(new Date());
-
+export const DealOverviewSection = ({
+  isLoading,
+  data,
+  startDate,
+  endDate,
+  onStartDateChange,
+  onEndDateChange,
+}: DealOverviewSectionProps) => {
   return (
-    <Stack spacing={2}>
+    <Stack spacing={4}>
       <Stack direction="row" alignItems="center" justifyContent="space-between" flexWrap="wrap" spacing={2}>
-        <Typography variant="h6">Deal Overview</Typography>
+        <Typography variant="h3">Deal Overview</Typography>
 
         <Stack direction="row" alignItems="center" spacing={1}>
-          <DatePicker
-            label="From"
+          <DesktopDatePicker
             value={startDate}
-            onChange={setStartDate}
+            onChange={onStartDateChange}
             format={DateFormat.DAY_MONTH_YEAR}
-            slotProps={{ textField: { size: 'small' } }}
+            maxDate={endDate ?? undefined}
           />
-          <Typography variant="body2" color="text.secondary">
-            —
+          <Typography variant="small" color="text.secondary" mx={1}>
+            -
           </Typography>
-          <DatePicker
-            label="To"
+          <DesktopDatePicker
             value={endDate}
-            onChange={setEndDate}
+            onChange={onEndDateChange}
             format={DateFormat.DAY_MONTH_YEAR}
-            slotProps={{ textField: { size: 'small' } }}
+            minDate={startDate ?? undefined}
           />
         </Stack>
       </Stack>
 
       <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
-        <StatCard label="New Deals" value={data.newDeals.total} format="number" statusBar={data.newDeals.statuses} />
-        <StatCard label="Settlements" value={data.settlements} format="number" />
-        <StatCard label="Amount Financed" value={data.amountFinanced} format="currency" />
         <StatCard
-          label="Commission Ex GST"
-          value={data.commissionExGst}
+          title="New Deals"
+          format="number"
+          isLoading={isLoading}
+          value={data?.newDeals.series[0]?.total}
+          data={data?.newDeals}
+        />
+        <StatCard
+          title="Settlements"
+          format="number"
+          isLoading={isLoading}
+          value={data?.dealOverview.series[0]?.values[0]}
+        />
+        <StatCard
+          title="Amount Financed"
           format="currency"
+          isLoading={isLoading}
+          value={data?.dealOverview.series[0]?.values[1]}
+        />
+        <StatCard
+          title="Commission Ex GST"
           subtitle="Origination + Lender Rebate + Brokerage"
+          format="currency"
+          isLoading={isLoading}
+          value={data?.dealOverview.series[0]?.values[2]}
         />
       </LayoutGrid>
     </Stack>

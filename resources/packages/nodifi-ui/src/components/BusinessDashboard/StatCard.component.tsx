@@ -1,31 +1,36 @@
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
+import { Box, CircularProgress, LinearProgress } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { formatCurrency, formatNumber } from '@nodifi/utils';
 import ApexCharts from 'apexcharts';
 import { useMemo } from 'react';
 import ReactApexChart from 'react-apexcharts';
-
-import type { DealStatus } from './businessDashboard.types';
+import { ContentLoader } from '../../components';
+import { ColourSequence } from '../../constants';
 
 interface StatCardProps {
-  label: string;
-  value: number;
-  format: 'number' | 'currency';
+  title: string;
+  format: 'number' | 'currency' | 'percentage';
   subtitle?: string;
-  statusBar?: DealStatus[];
+  // Supports a single aggregate value.
+  value?: number;
+  // Supports single series categorical data.
+  data?: App.Data.Charts.CategoricalData;
+  isLoading?: boolean;
 }
 
-const currencyFormatter = new Intl.NumberFormat('en-AU', {
-  style: 'currency',
-  currency: 'AUD',
-  maximumFractionDigits: 0,
-});
+export const StatCard = ({ title, value, format, subtitle, data, isLoading }: StatCardProps) => {
+  const formattedValue = useMemo(() => {
+    if (format === 'currency') {
+      return formatCurrency(value, 0);
+    }
 
-const numberFormatter = new Intl.NumberFormat('en-AU');
+    if (format === 'number') {
+      return formatNumber({ value }) || '0';
+    }
 
-export const StatCard = ({ label, value, format, subtitle, statusBar }: StatCardProps) => {
-  const formattedValue = format === 'currency' ? currencyFormatter.format(value) : numberFormatter.format(value);
+    return ((value ?? 0) * 100).toFixed(0) + '%';
+  }, [value, format]);
 
   const chartOptions: ApexCharts.ApexOptions = useMemo(
     () => ({
@@ -38,8 +43,8 @@ export const StatCard = ({ label, value, format, subtitle, statusBar }: StatCard
       plotOptions: {
         bar: {
           horizontal: true,
-          barHeight: '100%',
-          borderRadius: 4,
+          barHeight: 16,
+          borderRadius: 8,
         },
       },
       xaxis: {
@@ -47,53 +52,112 @@ export const StatCard = ({ label, value, format, subtitle, statusBar }: StatCard
         labels: { show: false },
         axisBorder: { show: false },
         axisTicks: { show: false },
+        // We add some padding on the chart boundaries as ApexCharts cuts
+        // off the edge of the bar.
+        max: (data?.series[0]?.total ?? 0) + (data?.series[0]?.total ?? 0) * 0.01,
+        min: 0,
       },
-      yaxis: { labels: { show: false } },
+      yaxis: {
+        labels: { show: true },
+      },
       grid: { show: false },
       dataLabels: { enabled: false },
       tooltip: {
-        y: {
-          formatter: (val: number) => `${val}`,
+        theme: 'dark',
+        markee: () => false,
+        style: {
+          fontSize: '12px',
+          fontFamily: 'Inter',
         },
       },
       legend: { show: false },
-      colors: statusBar?.map((s) => s.colour) ?? [],
+      colors: [...ColourSequence],
     }),
-    [statusBar]
+    [data]
   );
 
   const chartSeries = useMemo(
     () =>
-      statusBar?.map((status) => ({
-        name: status.label,
-        data: [status.count],
-      })) ?? [],
-    [statusBar]
+      data?.categories?.map((category, index) => ({
+        name: category,
+        data: [data.series[0]?.values[index]],
+      })),
+    [data]
   );
 
   return (
-    <Card sx={{ height: '100%' }}>
-      <CardContent>
-        <Stack spacing={1}>
-          <Typography variant="subtitle2" color="text.secondary">
-            {label}
-          </Typography>
+    <Box p={2} bgcolor={'grey.50'} height={142} position={'relative'}>
+      {isLoading && !data && value === undefined && <ContentLoader isLoading />}
 
-          <Typography variant="h4" fontWeight="bold">
-            {formattedValue}
-          </Typography>
-
-          {subtitle && (
-            <Typography variant="caption" color="text.secondary">
-              {subtitle}
+      {(!isLoading || data || value !== undefined) && (
+        <Stack spacing={0}>
+          <Stack direction="column" alignItems="baseline" spacing={0}>
+            <Typography variant="body2" color="textSecondary">
+              {title}
+              {isLoading && <CircularProgress sx={{ marginLeft: 1 }} size="12px" />}
             </Typography>
+            <Typography variant="small" color="textSecondary" mt={-0.5}>
+              {subtitle || <>&nbsp;</>}
+            </Typography>
+          </Stack>
+
+          {data && format === 'number' && data.series[0]?.total > 0 && (
+            <Box my={-2}>
+              <ReactApexChart options={chartOptions} series={chartSeries} type="bar" height={68} />
+            </Box>
           )}
 
-          {statusBar && statusBar.length > 0 && (
-            <ReactApexChart options={chartOptions} series={chartSeries} type="bar" height={30} />
+          {value !== undefined && format === 'percentage' && (
+            <Box height={36}>
+              <LinearProgress
+                variant="determinate"
+                value={value * 100}
+                color="primary"
+                sx={{
+                  marginTop: 0.5,
+                  marginX: 0.25,
+                  height: 16,
+                  borderRadius: 8,
+                  backgroundColor: 'grey.200',
+                  '& .MuiLinearProgress-bar': {
+                    borderRadius: 4,
+                  },
+                }}
+              />
+
+              <Box sx={{ position: 'relative', mt: 0, height: 16, mx: 1 }}>
+                {[0, 25, 50, 75, 100].map((marker) => (
+                  <Typography
+                    key={marker}
+                    variant="caption"
+                    color="text.secondary"
+                    sx={{
+                      position: 'absolute',
+                      left: `${marker}%`,
+                      transform: 'translateX(-50%)',
+                      fontSize: '0.65rem',
+                    }}
+                  >
+                    {marker}%
+                  </Typography>
+                ))}
+              </Box>
+            </Box>
           )}
+
+          {(!data || data?.series[0]?.total === 0) && (
+            <Box height={36} alignItems="center">
+              {data && <Typography variant="small">No data for selection.</Typography>}
+            </Box>
+          )}
+
+          <Stack direction="row" spacing={2} flexWrap="wrap">
+            <Typography variant="h1" fontWeight="bold">
+              {formattedValue}
+            </Typography>
+          </Stack>
         </Stack>
-      </CardContent>
-    </Card>
+      )}
+    </Box>
   );
 };

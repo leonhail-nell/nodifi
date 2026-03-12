@@ -23,4 +23,19 @@ class Ruleset
             ],
         ];
     }
+
+    public static function dateRange(string $prefix = ''): array
+    {
+        return [
+            $prefix.'from' => [
+                'required',
+                'date',
+            ],
+            $prefix.'to' => [
+                'required',
+                'date',
+                'after_or_equal:'.$prefix.'from',
+            ],
+        ];
+    }
 }
