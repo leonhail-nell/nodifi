@@ -2,11 +2,13 @@ import AddOutlinedIcon from '@mui/icons-material/AddOutlined';
 import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
 import PersonOutlineOutlined from '@mui/icons-material/PersonOutlineOutlined';
 import { Button, Stack, Typography } from '@mui/material';
+import { individuals } from '@nodifi/paths/shared/individuals.paths';
+import { organisations } from '@nodifi/paths/shared/organisations.paths';
 import { CrmDealsEnumKeyPartyRole, NodifiEnumApplicantType } from '@nodifi/types';
 import { formatPhoneWithPattern } from '@nodifi/utils';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useCallback, useMemo, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { Modal } from '../../../constants';
 import { useDeleteRelatedContact, useModal, useValidatedParams } from '../../../hooks';
 import { useNotifications } from '../../../providers';
@@ -26,6 +28,7 @@ interface SummaryContactsTableProps {
 
 export const SummaryContactsTable = ({ involvedParties, relatedContacts }: SummaryContactsTableProps) => {
   const [selectedContact, setSelectedContact] = useState<App.Crm.Deals.Data.Responses.RelatedContactData | null>(null);
+  const navigate = useNavigate();
   const [openAddRelatedContactDrawer] = useModal(Modal.AddRelatedContactDrawer);
   const [openEditRelatedContactDrawer] = useModal(Modal.EditRelatedContactDrawer);
   const columnHelper = createColumnHelper<SummaryContactsTableData>();
@@ -53,6 +56,24 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
       openEditRelatedContactDrawer();
     },
     [setSelectedContact, openEditRelatedContactDrawer]
+  );
+
+  const handleClickInvolvedParty = useCallback(
+    (entity: InvolvedPartyRow) => {
+      switch (entity.partyType) {
+        case NodifiEnumApplicantType.Business:
+          if (entity.organisationId) {
+            navigate(organisations.organisations.organisation.href(entity.organisationId));
+          }
+          break;
+        case NodifiEnumApplicantType.Person:
+          if (entity.individualId) {
+            navigate(individuals.individuals.individual.href(entity.individualId));
+          }
+          break;
+      }
+    },
+    [navigate]
   );
 
   const handleRemoveContact = useCallback(
@@ -92,9 +113,9 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
 
   const handleClickRow = useCallback(
     (row: SummaryContactsTableData) => {
-      return row.category === 'relatedContacts' ? handleClickContact(row) : null;
+      return row.category === 'relatedContacts' ? handleClickContact(row) : handleClickInvolvedParty(row);
     },
-    [handleClickContact]
+    [handleClickContact, handleClickInvolvedParty]
   );
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

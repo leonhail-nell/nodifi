@@ -21,6 +21,8 @@ final class InvolvedPartyRowData extends Data
     public function __construct(
         public readonly ApplicantType $partyType,
         public readonly string $id,
+        public readonly ?string $individualId,
+        public readonly ?string $organisationId,
         public readonly string $name,
         /** @var \App\Crm\Deals\Enum\KeyPartyRole[] */
         public readonly array $roles,
@@ -34,6 +36,8 @@ final class InvolvedPartyRowData extends Data
         return new self(
             partyType: ApplicantType::person(),
             id: $person->id,
+            individualId: $person->individual_id,
+            organisationId: null,
             name: $person->display_name,
             roles: self::resolveRoles($person, $application),
             purpose: self::resolvePurpose($person->parentParts),
@@ -51,6 +55,8 @@ final class InvolvedPartyRowData extends Data
         return new self(
             partyType: ApplicantType::business(),
             id: $business->id,
+            individualId: null,
+            organisationId: $business->organisation_id,
             name: $business->display_name,
             roles: self::resolveRoles($business, $application),
             purpose: self::resolvePurpose($parts),

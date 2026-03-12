@@ -222,6 +222,8 @@ it('returns an enquiry summary', function () {
                 ->has(0, fn (AssertableJson $json) => $json
                     ->where('partyType', ApplicantType::business()->value)
                     ->has('id')
+                    ->has('individualId')
+                    ->has('organisationId')
                     ->where('name', 'Applicant Company')
                     ->where('roles', [KeyPartyRole::Applicant->value])
                     ->where('purpose', null)
@@ -231,6 +233,8 @@ it('returns an enquiry summary', function () {
                 ->has(1, fn (AssertableJson $json) => $json
                     ->where('partyType', ApplicantType::business()->value)
                     ->has('id')
+                    ->has('individualId')
+                    ->has('organisationId')
                     ->where('name', 'Trust Company')
                     ->where('roles', [KeyPartyRole::Guarantor->value])
                     ->where('purpose', null)
@@ -240,6 +244,8 @@ it('returns an enquiry summary', function () {
                 ->has(2, fn (AssertableJson $json) => $json
                     ->where('partyType', ApplicantType::person()->value)
                     ->has('id')
+                    ->has('individualId')
+                    ->has('organisationId')
                     ->where('name', 'Director One')
                     ->where('roles', [KeyPartyRole::KeyIndividual->value])
                     ->where('purpose', null)
@@ -249,6 +255,8 @@ it('returns an enquiry summary', function () {
                 ->has(3, fn (AssertableJson $json) => $json
                     ->where('partyType', ApplicantType::person()->value)
                     ->has('id')
+                    ->has('individualId')
+                    ->has('organisationId')
                     ->where('name', 'Director Two')
                     ->where('roles', [KeyPartyRole::KeyIndividual->value])
                     ->where('purpose', null)
