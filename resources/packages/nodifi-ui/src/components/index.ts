@@ -911,6 +911,7 @@ export {
   individualsQueryState,
   organisationsFilterSerializer,
   organisationsQueryState,
+  parseAsDealListView,
 } from './common/FilterSidebar';
 export type {
   DealsFilterErrors,
@@ -950,7 +951,7 @@ export { createActionDisplayColumn } from './common/NodifiTable/helpers/createAc
 export { createActionsDisplayColumn } from './common/NodifiTable/helpers/createActionsDisplayColumn';
 export { createSelectionColumn } from './common/NodifiTable/helpers/createSelectionColumn';
 export { NodifiTable } from './common/NodifiTable/NodifiTable.component';
-export { NodifiTableSearch } from './common/NodifiTable/NodifiTableSearch.component';
+export { NodifiTableSearch, type ViewOption } from './common/NodifiTable/NodifiTableSearch.component';
 export { parseAsViewOption } from './common/NodifiTable/NodifiTableSearch.config';
 
 // common > icons components

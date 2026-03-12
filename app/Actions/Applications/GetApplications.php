@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications;
 
+use App\Crm\Deals\Enum\DealListView;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\User;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\Database\Query\Expression;
@@ -41,7 +43,7 @@ final readonly class GetApplications
         ?CarbonInterface $dateFrom = null,
         ?CarbonInterface $dateTo = null,
         bool $filterCommercial = false,
-        bool $recentlyViewed = false,
+        ?DealListView $view = null,
     ): LengthAwarePaginator {
         // Rather than performing a `whereHas` (`EXISTS`) query to get applications for accessible
         // users, we first fetch the accessible users for the relevant user we then filter down
@@ -90,6 +92,13 @@ final readonly class GetApplications
             ->when($searchUsers->isNotEmpty(), fn (Builder $query) => $query
                 ->whereIntegerInRaw('owner_user_id', $searchUsers)
             )
+            ->when($view === DealListView::MyOpenDeals, fn (Builder $query) => $query
+                ->where('applications.owner_user_id', $user->id)
+                ->whereNotIn('applications.status', [
+                    ApplicationStatus::closedWon(),
+                    ApplicationStatus::closedLost(),
+                ])
+            )
             ->when(filled($statuses), fn (Builder $query) => $query
                 ->whereIn('status', $statuses)
             )
@@ -117,7 +126,7 @@ final readonly class GetApplications
                 ->when($requiredLoanAmountMax > 0, fn (Builder $query) => $query->where('actual_required_loan_amount', '<=', $requiredLoanAmountMax))
             )
             ->when(
-                value: $recentlyViewed,
+                value: $view === DealListView::RecentlyViewed,
                 callback: fn (Builder $query) => $this->applyRecentlyViewed($query, $user, $sortField, $sortOrder),
                 default: fn (Builder $query) => $this->applyDefaultSort($query, $sortField, $sortOrder),
             )

@@ -162,7 +162,7 @@ describe(GetApplicationsController::class, function () {
         // Set up address with state on primary applicant
         $primaryApplicant = $application->primaryApplicant();
         $address = \App\Models\Application\Address::factory()->create([
-            'state' => 'NSW',
+            'state' => 'New South Wales',
         ]);
         $occupancy = $primaryApplicant->occupancies()->create([
             'occupancy_situation' => \App\Models\Application\Occupancy::OCCUPANCY_CURRENT,

@@ -3,29 +3,29 @@ import { Autocomplete, Box, Stack, TextField } from '@mui/material';
 import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import { ReactElement } from 'react';
 
-export interface ViewOption {
-  value: TypeOfCrmEnumsListViewOption;
+export interface ViewOption<TView extends string = string> {
+  value: TView;
   label?: string;
 }
 
-interface NodifiTableSearchProps {
+interface NodifiTableSearchProps<TView extends string = string> {
   searchTerm: string;
   onChange: (value: string) => void;
   onSearch: (value: string) => void;
-  view?: TypeOfCrmEnumsListViewOption;
-  onViewChange?: (view: TypeOfCrmEnumsListViewOption) => void;
-  viewOptions?: ViewOption[];
+  view?: TView;
+  onViewChange?: (view: TView) => void;
+  viewOptions?: ViewOption<TView>[];
   enableViews?: boolean;
 }
 
-const defaultViewOptionLabels: Record<TypeOfCrmEnumsListViewOption, string> = {
+const defaultViewOptionLabels: Record<string, string> = {
   [CrmEnumsListViewOption.RecentlyViewed]: 'Recently Viewed',
   [CrmEnumsListViewOption.All]: 'All',
   [CrmEnumsListViewOption.AllIntroducers]: 'All Introducers',
   [CrmEnumsListViewOption.UpcomingBirthdays]: 'Upcoming Birthdays',
 };
 
-const defaultViewOptions: ViewOption[] = [
+const defaultViewOptions: ViewOption<TypeOfCrmEnumsListViewOption>[] = [
   {
     value: CrmEnumsListViewOption.RecentlyViewed,
     label: defaultViewOptionLabels[CrmEnumsListViewOption.RecentlyViewed],
@@ -33,15 +33,15 @@ const defaultViewOptions: ViewOption[] = [
   { value: CrmEnumsListViewOption.All, label: defaultViewOptionLabels[CrmEnumsListViewOption.All] },
 ];
 
-export const NodifiTableSearch = ({
+export const NodifiTableSearch = <TView extends string = string>({
   searchTerm,
   onChange,
   onSearch,
   view,
   onViewChange,
-  viewOptions = defaultViewOptions,
+  viewOptions = defaultViewOptions as ViewOption<TView>[],
   enableViews = true,
-}: NodifiTableSearchProps): ReactElement => {
+}: NodifiTableSearchProps<TView>): ReactElement => {
   return (
     <Stack direction={'row'} spacing={2} mb={2} paddingX={2}>
       {enableViews && (

@@ -1,4 +1,5 @@
-import { createSerializer, parseAsArrayOf, parseAsNativeArrayOf, parseAsString } from 'nuqs';
+import { CrmDealsEnumDealListView, type TypeOfCrmDealsEnumDealListView } from '@nodifi/types';
+import { createParser, createSerializer, parseAsArrayOf, parseAsNativeArrayOf, parseAsString } from 'nuqs';
 import {
   type FilterOption,
   parseAsEnumOption,
@@ -9,6 +10,16 @@ import {
   parseAsSortOrder,
   parseAsSortOrderLiteral,
 } from './FilterSidebar.config';
+
+const dealListViewValues: TypeOfCrmDealsEnumDealListView[] = Object.values(CrmDealsEnumDealListView);
+
+const isDealListView = (value: string): value is TypeOfCrmDealsEnumDealListView =>
+  dealListViewValues.includes(value as TypeOfCrmDealsEnumDealListView);
+
+export const parseAsDealListView = createParser<TypeOfCrmDealsEnumDealListView>({
+  parse: (value: string) => (isDealListView(value) ? value : null),
+  serialize: (value: TypeOfCrmDealsEnumDealListView) => value,
+});
 
 export type DealsFilterOption = FilterOption;
 
@@ -43,6 +54,9 @@ const sortFieldMap: Record<string, string> = {
   name: 'name',
   createdAt: 'created_at',
   updatedAt: 'updated_at',
+  statusStage: 'status',
+  lender: 'lender',
+  state: 'state',
 };
 
 /**

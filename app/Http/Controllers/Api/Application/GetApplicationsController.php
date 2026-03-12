@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\Application;
 
 use App\Actions\Applications\GetApplications;
-use App\Crm\Enums\ListViewOption;
+use App\Crm\Deals\Enum\DealListView;
 use App\Data\Applications\ApplicationRowData;
 use App\Enums\Applications\ListProduct;
 use App\Enums\Applications\ListStatus;
@@ -19,6 +19,12 @@ final readonly class GetApplicationsController
         GetApplications $getApplications,
     ) {
         $user = $request->authenticatedUser();
+
+        $view = $request->enum('view', DealListView::class);
+
+        if ($view === DealListView::RecentlyViewed && ! ($user->defaultGroup->can_access_new_crm ?? false)) {
+            $view = null;
+        }
 
         return ApplicationRowData::collect($getApplications->__invoke(
             user: $user,
@@ -41,7 +47,7 @@ final readonly class GetApplicationsController
             dateTo: $request->date('dateTo'),
             filterCommercial: $request->collect('product')
                 ->contains(ListProduct::Commercial->value),
-            recentlyViewed: $request->input('view') === ListViewOption::RecentlyViewed->value && ($user->defaultGroup->can_access_new_crm ?? false)
+            view: $view,
         ), PaginatedDataCollection::class);
     }
 }

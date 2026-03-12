@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Actions\Applications\GetApplications;
+use App\Crm\Deals\Enum\DealListView;
 use App\Enums\Applications\ProductType;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
@@ -410,7 +411,7 @@ describe('recently viewed filter', function () {
 
         $result = $this->action->__invoke(
             user: $this->gam,
-            recentlyViewed: true,
+            view: DealListView::RecentlyViewed,
         );
 
         expect($result)
@@ -433,7 +434,7 @@ describe('recently viewed filter', function () {
 
         $result = $this->action->__invoke(
             user: $this->gam,
-            recentlyViewed: true,
+            view: DealListView::RecentlyViewed,
         );
 
         // Should be in reverse order (most recent first)
@@ -463,7 +464,7 @@ describe('recently viewed filter', function () {
 
         $result = $this->action->__invoke(
             user: $this->gam,
-            recentlyViewed: true,
+            view: DealListView::RecentlyViewed,
         );
 
         expect($result)
@@ -490,7 +491,7 @@ describe('recently viewed filter', function () {
 
         $result = $this->action->__invoke(
             user: $this->gam,
-            recentlyViewed: true,
+            view: DealListView::RecentlyViewed,
         );
 
         expect($result)
@@ -501,7 +502,7 @@ describe('recently viewed filter', function () {
     it('returns empty results when user has not viewed any applications', function () {
         $result = $this->action->__invoke(
             user: $this->gam,
-            recentlyViewed: true,
+            view: DealListView::RecentlyViewed,
         );
 
         expect($result)->toHaveCount(0);
@@ -525,7 +526,7 @@ describe('recently viewed filter', function () {
 
         $result = $this->action->__invoke(
             user: $this->gam,
-            recentlyViewed: true,
+            view: DealListView::RecentlyViewed,
             perPage: 250,
         );
 
@@ -553,7 +554,7 @@ describe('recently viewed filter', function () {
 
         $result = $this->action->__invoke(
             user: $this->gam,
-            recentlyViewed: true,
+            view: DealListView::RecentlyViewed,
             statuses: [ApplicationStatus::new()->value],
         );
 

@@ -1,6 +1,6 @@
 import FilterListOutlined from '@mui/icons-material/FilterListOutlined';
 import { IconButton, Stack, Tooltip } from '@mui/material';
-import { CrmEnumsListViewOption } from '@nodifi/types';
+import { CrmDealsEnumDealListView, TypeOfCrmDealsEnumDealListView } from '@nodifi/types';
 import {
   DealsContent,
   dealsFilterSerializer,
@@ -10,24 +10,75 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  parseAsViewOption,
+  parseAsDealListView,
   useApiValidationErrors,
   useApplicationsInfinite,
   useDebounce,
   useSortingState,
   type DealsFilterErrors,
+  type ViewOption,
 } from '@nodifi/ui';
+import { type VisibilityState } from '@tanstack/react-table';
 import { useQueryState, useQueryStates } from 'nuqs';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+
+const dealsViewOptions: ViewOption<TypeOfCrmDealsEnumDealListView>[] = [
+  { value: CrmDealsEnumDealListView.RecentlyViewed, label: 'Recently Viewed' },
+  { value: CrmDealsEnumDealListView.All, label: 'All' },
+  { value: CrmDealsEnumDealListView.MyOpenDeals, label: 'My Open Deals' },
+];
+
+const dealsColumnVisibility: Record<TypeOfCrmDealsEnumDealListView, VisibilityState> = {
+  [CrmDealsEnumDealListView.RecentlyViewed]: {
+    owner_name: false,
+    product: false,
+    requiredLoanAmount_currency: false,
+    updatedAt: false,
+  },
+  [CrmDealsEnumDealListView.All]: {
+    product: false,
+    createdAt: false,
+  },
+  [CrmDealsEnumDealListView.MyOpenDeals]: {
+    owner_name: false,
+    product: false,
+    requiredLoanAmount_currency: false,
+    updatedAt: false,
+  },
+};
 
 const Deals = () => {
   const [isFilterSidebarOpen, setIsFilterSidebarOpen] = useState(false);
-  const [view, setView] = useQueryState('view', parseAsViewOption.withDefault(CrmEnumsListViewOption.RecentlyViewed));
+  const [view, setView] = useQueryState(
+    'view',
+    parseAsDealListView.withDefault(CrmDealsEnumDealListView.RecentlyViewed)
+  );
   const [filters, setFilters] = useQueryStates(dealsQueryState);
 
   const debouncedFilters = useDebounce(filters, 400);
 
   const { sorting, onSortingChange } = useSortingState(filters.sort, filters.order, setFilters);
+
+  const isMyView = view === CrmDealsEnumDealListView.MyOpenDeals;
+  const columnVisibility = dealsColumnVisibility[view] ?? {};
+
+  const handleViewChange = useCallback(
+    (newView: TypeOfCrmDealsEnumDealListView) => {
+      setView(newView);
+      if (newView === CrmDealsEnumDealListView.MyOpenDeals) {
+        setIsFilterSidebarOpen(false);
+        setFilters({
+          ownerUserFilter: null,
+          product: null,
+          lenders: null,
+          statuses: null,
+          dateFrom: null,
+          dateTo: null,
+        });
+      }
+    },
+    [setView, setFilters]
+  );
 
   const { items, total, fetchNextPage, hasNextPage, isPending, isFetchingNextPage, isFetching, error } =
     useApplicationsInfinite({
@@ -47,38 +98,28 @@ const Deals = () => {
               title={'Deals'}
               variant={'flexible'}
               endAdornment={
-                <Stack direction={'row'} spacing={1}>
-                  {/* TODO: Implement export feature */}
-                  {/* <Tooltip title={'Export'} placement={'top'}>
-                    <IconButton color={'success'}>
-                      <IosShareOutlined />
-                    </IconButton>
-                  </Tooltip> */}
-                  {/* TODO: Implements column filtering */}
-                  {/* <Tooltip title={'Columns'} placement={'top'}>
-                    <IconButton color={'success'}>
-                      <ViewColumnOutlined />
-                    </IconButton>
-                  </Tooltip> */}
-                  <Tooltip title={isFilterSidebarOpen ? 'Hide Filters' : 'Show Filters'} placement={'top'}>
-                    <IconButton
-                      color={'success'}
-                      onClick={() => setIsFilterSidebarOpen(!isFilterSidebarOpen)}
-                      sx={
-                        isFilterSidebarOpen
-                          ? (theme) => ({
-                              backgroundColor: theme.palette.success.lighter,
-                              '.MuiSvgIcon-root': {
-                                fill: theme.palette.success.main,
-                              },
-                            })
-                          : undefined
-                      }
-                    >
-                      <FilterListOutlined />
-                    </IconButton>
-                  </Tooltip>
-                </Stack>
+                !isMyView ? (
+                  <Stack direction={'row'} spacing={1}>
+                    <Tooltip title={isFilterSidebarOpen ? 'Hide Filters' : 'Show Filters'} placement={'top'}>
+                      <IconButton
+                        color={'success'}
+                        onClick={() => setIsFilterSidebarOpen(!isFilterSidebarOpen)}
+                        sx={
+                          isFilterSidebarOpen
+                            ? (theme) => ({
+                                backgroundColor: theme.palette.success.lighter,
+                                '.MuiSvgIcon-root': {
+                                  fill: theme.palette.success.main,
+                                },
+                              })
+                            : undefined
+                        }
+                      >
+                        <FilterListOutlined />
+                      </IconButton>
+                    </Tooltip>
+                  </Stack>
+                ) : undefined
               }
             />
           </PageHeader>
@@ -94,7 +135,9 @@ const Deals = () => {
               fetchNextPage={fetchNextPage}
               searchable
               view={view}
-              onViewChange={setView}
+              onViewChange={handleViewChange}
+              viewOptions={dealsViewOptions}
+              columnVisibility={columnVisibility}
               searchTerm={filters.filter ?? ''}
               onSearchChange={(value) => setFilters({ filter: value || null })}
               sorting={sorting}
@@ -103,7 +146,13 @@ const Deals = () => {
           </PageContent>
         </Stack>
 
-        <DealsFilterSidebar isOpen={isFilterSidebarOpen} onOpenChange={setIsFilterSidebarOpen} errors={filterErrors} />
+        {!isMyView && (
+          <DealsFilterSidebar
+            isOpen={isFilterSidebarOpen}
+            onOpenChange={setIsFilterSidebarOpen}
+            errors={filterErrors}
+          />
+        )}
       </Stack>
     </PageContainer>
   );

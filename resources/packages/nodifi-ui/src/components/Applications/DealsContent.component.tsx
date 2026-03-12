@@ -1,12 +1,14 @@
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import { Stack, Tooltip, Typography } from '@mui/material';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
-import { TypeOfCrmEnumsListViewOption } from '@nodifi/types';
+import { TypeOfCrmDealsEnumDealListView } from '@nodifi/types';
+import { formatCurrency } from '@nodifi/utils';
 import {
   type ColumnDef,
   type OnChangeFn,
   type RowSelectionState,
   type SortingState,
+  type VisibilityState,
   createColumnHelper,
 } from '@tanstack/react-table';
 import { format } from 'date-fns/format';
@@ -23,7 +25,7 @@ import { LenderLogo } from '../common/LenderLogo.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
-import { NodifiTableSearch } from '../common/NodifiTable/NodifiTableSearch.component';
+import { NodifiTableSearch, type ViewOption } from '../common/NodifiTable/NodifiTableSearch.component';
 import { TableActions } from '../common/TableActions.component';
 import { BulkEditApplicationsDialog } from './BulkEditApplicationsDialog.component';
 
@@ -38,8 +40,10 @@ interface DealsContentProps {
   searchTerm: string;
   onSearchChange: (term: string) => void;
   searchable?: boolean;
-  view?: TypeOfCrmEnumsListViewOption;
-  onViewChange?: (view: TypeOfCrmEnumsListViewOption) => void;
+  view?: TypeOfCrmDealsEnumDealListView;
+  onViewChange?: (view: TypeOfCrmDealsEnumDealListView) => void;
+  viewOptions?: ViewOption<TypeOfCrmDealsEnumDealListView>[];
+  columnVisibility?: VisibilityState;
   sorting?: SortingState;
   onSortingChange?: OnChangeFn<SortingState>;
 }
@@ -55,6 +59,8 @@ export const DealsContent = ({
   searchable = false,
   view,
   onViewChange,
+  viewOptions,
+  columnVisibility,
   sorting = [],
   onSortingChange,
 }: DealsContentProps) => {
@@ -120,14 +126,13 @@ export const DealsContent = ({
       createSelectionColumn(),
       columnHelper.accessor('enquiryReference', {
         header: 'Enquiry #',
-        size: 80,
+        size: 120,
       }),
       columnHelper.accessor('name', {
         header: 'Deal Name',
-        minSize: 200,
-        maxSize: 400,
+        minSize: 256,
         enableSorting: true,
-        meta: { textOverflow: true },
+        meta: { textOverflow: true, isGrow: true },
         cell: ({ row }) => (
           <Stack direction={'row'} spacing={1} alignItems={'center'}>
             {row.original.isCoPilot && (
@@ -141,19 +146,22 @@ export const DealsContent = ({
       }),
       columnHelper.accessor('owner.name', {
         header: 'Assigned To',
-        size: 150,
+        minSize: 128,
+        meta: { textOverflow: true, isGrow: true },
       }),
       columnHelper.accessor('product', {
         header: 'Product',
         size: 160,
       }),
       columnHelper.accessor('statusStage', {
-        header: 'Status',
-        size: 200,
+        header: 'Status & Stage',
+        size: 300,
+        enableSorting: true,
       }),
       columnHelper.accessor('lender', {
         header: 'Lender',
-        size: 100,
+        size: 132,
+        enableSorting: true,
         cell: ({ row }) => (
           <Stack direction={'row'} alignItems={'center'}>
             {row.original.lender && (
@@ -167,13 +175,30 @@ export const DealsContent = ({
           </Stack>
         ),
       }),
-      columnHelper.accessor('requiredLoanAmount.currency', {
+      columnHelper.accessor('latestNote', {
+        id: 'latestNote',
+        header: 'Latest Note',
+        minSize: 150,
+        meta: { textOverflow: true, isGrow: true },
+        cell: ({ row }) => <Typography noWrap>{row.original.latestNote?.heading}</Typography>,
+      }),
+      columnHelper.accessor('requiredLoanAmount.value', {
         header: 'Required Amount',
-        size: 150,
+        size: 120,
+        cell: ({ row }) => {
+          const value = row.original.requiredLoanAmount?.value;
+          if (!value || value === '0') return '-';
+          return formatCurrency(value, 0);
+        },
+      }),
+      columnHelper.accessor('state', {
+        header: 'State',
+        size: 100,
+        enableSorting: true,
       }),
       columnHelper.accessor('createdAt', {
         header: 'Created',
-        size: 100,
+        size: 120,
         enableSorting: true,
         cell: ({ row }) => (
           <Typography variant="small" noWrap>
@@ -183,7 +208,7 @@ export const DealsContent = ({
       }),
       columnHelper.accessor('updatedAt', {
         header: 'Updated',
-        size: 100,
+        size: 120,
         enableSorting: true,
         cell: ({ row }) => (
           <Typography variant="small" noWrap>
@@ -236,6 +261,7 @@ export const DealsContent = ({
             onSearch={handleSearch}
             view={view}
             onViewChange={onViewChange}
+            viewOptions={viewOptions}
           />
         )}
 
@@ -250,6 +276,7 @@ export const DealsContent = ({
           onChangeSelectedRows={setSelectedApplications}
           onScrollEnd={inViewRef}
           scrollResetKey={view}
+          columnVisibility={columnVisibility}
           rowConfig={{
             onClickRow: (row: App.Data.Applications.ApplicationRowData) =>
               navigate(paths.applications.application.href(row.guid)),

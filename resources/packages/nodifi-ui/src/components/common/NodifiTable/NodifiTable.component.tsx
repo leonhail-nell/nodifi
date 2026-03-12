@@ -233,6 +233,7 @@ type NodifiTableProps<TData> = {
     sorting: SortingState;
     onSortingChange: OnChangeFn<SortingState>;
   };
+  columnVisibility?: Record<string, boolean>;
   scrollResetKey?: string | number;
 };
 
@@ -254,6 +255,7 @@ export const NodifiTable = <TData,>({
   fillHeight = true,
   onScrollEnd,
   sortingConfig,
+  columnVisibility,
   scrollResetKey,
 }: NodifiTableProps<TData>) => {
   const tableContainerRef = useRef<HTMLDivElement>(null);
@@ -282,6 +284,7 @@ export const NodifiTable = <TData,>({
       }),
       ...(subRowConfig && { expanded: subRowExpanded }),
       ...(sortingConfig && { sorting: sortingConfig.sorting }),
+      ...(columnVisibility !== undefined && { columnVisibility }),
     },
     ...(subRowConfig && { onExpandedChange: setSubRowExpanded }),
     onRowSelectionChange: setRowSelection,
@@ -307,8 +310,6 @@ export const NodifiTable = <TData,>({
     }
     return false;
   }, []);
-
-  const headers = useMemo(() => table.getFlatHeaders(), [table]);
 
   // Calculate which group values from labels doesn't have any data
   const emptyGroupValues = useMemo(() => {
@@ -341,6 +342,7 @@ export const NodifiTable = <TData,>({
   }, [table, rowSelection, onChangeSelectedRows]);
 
   useLayoutEffect(() => {
+    const headers = table.getHeaderGroups().flatMap((headerGroup) => headerGroup.headers);
     const reservedWidth = subRowConfig ? SUB_ROW_EXPAND_COLUMN_WIDTH : 0;
 
     if (tableContainerRef.current) {
@@ -364,8 +366,7 @@ export const NodifiTable = <TData,>({
     return () => {
       resizeObserver.disconnect();
     };
-    // Use Dependencies to trigger a reset in column widths
-  }, [headers, windowDimensions.width, table, subRowConfig]);
+  }, [table, windowDimensions.width, subRowConfig, columnVisibility]);
 
   return (
     <TableContainer

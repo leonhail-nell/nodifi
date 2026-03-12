@@ -8,6 +8,7 @@ use App\Crm\Deals\Data\Responses\NoteData;
 use App\Data\Data;
 use App\Data\LenderData;
 use App\Enums\Applications\ListProduct;
+use App\Enums\AuState;
 use App\Enums\Leads\Purpose;
 use App\Models\Application\Application;
 use App\Nodifi\Money\Money;
@@ -36,7 +37,7 @@ final class ApplicationRowData extends Data
         public ?Purpose $leadPurpose,
         public Money $totalCommissionExGst,
         public ?DateTimeImmutable $settlementDate,
-        public ?string $state,
+        public ?AuState $state,
     ) {}
 
     public static function fromApplication(Application $application): self
@@ -65,8 +66,11 @@ final class ApplicationRowData extends Data
             leadPurpose: $lead?->purpose,
             totalCommissionExGst: $loan ? $loan->total_commissions->removeGst() : Money::make(null),
             settlementDate: $application->settlement_date,
-            state: $application->primaryApplicant()?->current_address->state
-                ?? $application->primaryBusiness()?->current_address?->state,
+            state: AuState::fromName(
+                $application->primaryApplicant()?->current_address->state
+                ?? $application->primaryBusiness()?->current_address->state
+                ?? null,
+            ),
         );
     }
 }

@@ -12,7 +12,7 @@ import { dealsQueryState } from './DealsFilterSidebar.config';
 import { FilterSidebar } from './FilterSidebar.component';
 
 // Re-export for consumers
-export { dealsFilterSerializer, type DealsFilterState } from './DealsFilterSidebar.config';
+export { dealsFilterSerializer, parseAsDealListView, type DealsFilterState } from './DealsFilterSidebar.config';
 
 export interface DealsFilterErrors extends Record<string, string | undefined> {
   ownerUserFilter?: string;

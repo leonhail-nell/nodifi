@@ -1,12 +1,12 @@
 import { clientApi } from '@nodifi/client-api';
-import { TypeOfCrmEnumsListViewOption } from '@nodifi/types';
+import { TypeOfCrmDealsEnumDealListView } from '@nodifi/types';
 import { keepPreviousData } from '@tanstack/react-query';
 import { usePaginatedInfiniteScroll } from '../usePaginatedInfiniteScroll';
 
 interface UseApplicationsInfiniteParams {
   filters?: string;
   rowsPerPage?: number;
-  view?: TypeOfCrmEnumsListViewOption;
+  view?: TypeOfCrmDealsEnumDealListView;
 }
 
 export const useApplicationsInfinite = ({ view, filters = '', rowsPerPage = 20 }: UseApplicationsInfiniteParams) => {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Api\Applications;
 
-use App\Crm\Enums\ListViewOption;
+use App\Crm\Deals\Enum\DealListView;
 use App\Enums\Applications\ListProduct;
 use App\Enums\Applications\ListStatus;
 use App\Http\Requests\Concerns\Paginatable;
@@ -86,7 +86,7 @@ final class GetApplicationsRequest extends FormRequest implements HasPagination,
             'view' => [
                 'nullable',
                 'string',
-                Rule::enum(ListViewOption::class),
+                Rule::enum(DealListView::class),
             ],
             ...$this->paginationRules(),
             ...$this->sortingRules(),
