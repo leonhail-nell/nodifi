@@ -14,5 +14,6 @@ class CategoricalSeriesData extends Data
         /** @var float[] $values */
         public array $values,
         public float $total,
+        public string $label = '',
     ) {}
 }

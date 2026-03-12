@@ -1,0 +1,71 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Crm\Actions\Reports;
+
+use App\Concerns\FinancialYears;
+use App\Models\Application\Group;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+
+class FinancialYearNewDealsReport
+{
+    use FinancialYears;
+
+    /**
+     * @param  \Illuminate\Support\Collection<array-key, \App\User>|null  $brokers
+     * @return array<array{0: string, 1: array<array{0: string, 1: float}>}>
+     */
+    public function __invoke(
+        Group $brokerGroup,
+        ?Collection $brokers = null,
+    ) {
+        $thisFinancialYear = DB::table('applications')
+            // Filters.
+            ->where('group_id', $brokerGroup->id)
+            ->when(filled($brokers), fn ($q) => $q->whereIn('owner_user_id', $brokers?->pluck('id')))
+            ->whereBetween('applications.created_at', [
+                self::startOfFinancialYear(now()),
+                self::endOfFinancialYear(now()),
+            ])
+
+            // Grouping.
+            ->leftJoin('leads', 'leads.application_id', '=', 'applications.id')
+            ->selectRaw('DATE_FORMAT(applications.created_at, "%b") as month, leads.source as source, COUNT(*) as application_count')
+            ->groupByRaw('month, source')
+            ->get();
+
+        $lastFinancialYear = DB::table('applications')
+            // Filters.
+            ->where('group_id', $brokerGroup->id)
+            ->when(filled($brokers), fn ($q) => $q->whereIn('owner_user_id', $brokers?->pluck('id')))
+            ->whereBetween('applications.created_at', [
+                self::startOfFinancialYear(now()->subYear()),
+                self::endOfFinancialYear(now()->subYear()),
+            ])
+
+            // Grouping.
+            ->selectRaw('DATE_FORMAT(applications.created_at, "%b") as month, "Last Financial Year" as source, COUNT(*) as application_count')
+            ->groupByRaw('month, source')
+            ->get();
+
+        return collect(['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'])
+            ->mapToGroups(fn ($month) => [
+                $month => $thisFinancialYear
+                    ->filter(fn ($value) => $value->month === $month)
+                    ->concat($lastFinancialYear->filter(fn ($value) => $value->month === $month))
+                    ->values(),
+            ])
+            ->map(fn ($values) => $values
+                ->flatten()
+                ->groupBy(fn ($value) => $value->source ?: 'No Lead Source')
+                ->map->sum('application_count')
+                ->map(fn ($value, $key) => [$key, $value])
+                ->values()
+            )
+            ->map(fn ($value, $key) => [$key, $value->toArray()])
+            ->values()
+            ->toArray();
+    }
+}

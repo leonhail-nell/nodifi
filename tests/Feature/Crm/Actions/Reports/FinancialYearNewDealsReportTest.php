@@ -1,0 +1,383 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Crm\Actions\Reports\FinancialYearNewDealsReport;
+use App\Enums\Leads\Source;
+use App\Models\Application\Application;
+use App\Models\Application\Lead;
+use App\User;
+use Illuminate\Support\Facades\Date;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class);
+
+it('returns data in the correct format', function () {
+    Date::setTestNow('2026-03-11');
+
+    $user = User::factory()
+        ->newcrm()
+        ->create();
+
+    Application::factory()
+        ->state([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+        ])
+        ->createMany(4);
+
+    Application::factory()
+        ->times(4)
+        ->afterCreating(fn ($application) => $application
+            ->leads()
+            ->save(Lead::factory()->create([
+                'application_id' => $application->id,
+                'source' => Source::PaidFacebook,
+            ])))
+        ->state([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'created_at' => Date::now()->subMonth(),
+        ])
+        ->create();
+
+    Application::factory()
+        ->times(2)
+        ->afterCreating(fn ($application) => $application
+            ->leads()
+            ->save(Lead::factory()->create([
+                'application_id' => $application->id,
+                'source' => Source::PaidFacebook,
+            ])))
+        ->state([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'created_at' => Date::now()->subMonths(2),
+        ])
+        ->create();
+
+    Application::factory()
+        ->times(2)
+        ->afterCreating(fn ($application) => $application
+            ->leads()
+            ->save(Lead::factory()->create([
+                'application_id' => $application->id,
+                'source' => Source::PaidGoogle,
+            ])))
+        ->state([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'created_at' => Date::now()->subMonth(),
+        ])
+        ->create();
+
+    // Next financial year.
+    Application::factory()
+        ->times(1)
+        ->afterCreating(fn ($application) => $application
+            ->leads()
+            ->save(Lead::factory()->create([
+                'application_id' => $application->id,
+                'source' => Source::PaidFacebook,
+            ])))
+        ->state([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'created_at' => '2026-07-01 00:00:00',
+        ])
+        ->create();
+
+    // Last financial year.
+    Application::factory()
+        ->times(1)
+        ->afterCreating(fn ($application) => $application
+            ->leads()
+            ->save(Lead::factory()->create([
+                'application_id' => $application->id,
+                'source' => Source::PaidFacebook,
+            ])))
+        ->state([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'created_at' => '2025-06-30 23:59:59',
+        ])
+        ->create();
+
+    $result = app(FinancialYearNewDealsReport::class)->__invoke(
+        brokerGroup: $user->defaultGroup,
+    );
+
+    expect($result)->toEqual([
+        ['Jul', []],
+        ['Aug', []],
+        ['Sep', []],
+        ['Oct', []],
+        ['Nov', []],
+        ['Dec', []],
+        ['Jan', [
+            ['Paid - Facebook', 2],
+        ]],
+        ['Feb', [
+            ['Paid - Facebook', 4],
+            ['Paid - Google', 2],
+        ]],
+        ['Mar', [
+            ['No Lead Source', 4],
+        ]],
+        ['Apr', []],
+        ['May', []],
+        ['Jun', [
+            ['Last Financial Year', 1],
+        ]],
+    ]);
+});
+
+it('excludes applications belonging to another group', function () {
+    Date::setTestNow('2026-03-11');
+
+    $user = User::factory()->newcrm()->create();
+    $otherUser = User::factory()->newcrm()->create();
+
+    Application::factory()
+        ->state([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+        ])
+        ->createMany(3);
+
+    Application::factory()
+        ->state([
+            'group_id' => $otherUser->defaultGroup->id,
+            'owner_user_id' => $otherUser->id,
+        ])
+        ->createMany(2);
+
+    $result = app(FinancialYearNewDealsReport::class)->__invoke(
+        brokerGroup: $user->defaultGroup,
+    );
+
+    expect($result)->toEqual([
+        ['Jul', []],
+        ['Aug', []],
+        ['Sep', []],
+        ['Oct', []],
+        ['Nov', []],
+        ['Dec', []],
+        ['Jan', []],
+        ['Feb', []],
+        ['Mar', [
+            ['No Lead Source', 3],
+        ]],
+        ['Apr', []],
+        ['May', []],
+        ['Jun', []],
+    ]);
+});
+
+it('filters results to the specified brokers', function () {
+    Date::setTestNow('2026-03-11');
+
+    $user1 = User::factory()->newcrm()->create();
+    $user2 = User::factory()->create();
+    $user2->defaultGroup()->associate($user1->defaultGroup)->save();
+    $user2->groups()->attach($user1->defaultGroup);
+
+    Application::factory()
+        ->state([
+            'group_id' => $user1->defaultGroup->id,
+            'owner_user_id' => $user1->id,
+        ])
+        ->createMany(3);
+
+    Application::factory()
+        ->state([
+            'group_id' => $user1->defaultGroup->id,
+            'owner_user_id' => $user2->id,
+        ])
+        ->createMany(2);
+
+    $result = app(FinancialYearNewDealsReport::class)->__invoke(
+        brokerGroup: $user1->defaultGroup,
+        brokers: collect([$user1]),
+    );
+
+    expect($result)->toEqual([
+        ['Jul', []],
+        ['Aug', []],
+        ['Sep', []],
+        ['Oct', []],
+        ['Nov', []],
+        ['Dec', []],
+        ['Jan', []],
+        ['Feb', []],
+        ['Mar', [
+            ['No Lead Source', 3],
+        ]],
+        ['Apr', []],
+        ['May', []],
+        ['Jun', []],
+    ]);
+});
+
+it('includes applications created on the financial year start boundary', function () {
+    Date::setTestNow('2026-03-11');
+
+    $user = User::factory()->newcrm()->create();
+
+    Application::factory()
+        ->state([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'created_at' => '2025-07-01 00:00:00',
+        ])
+        ->create();
+
+    $result = app(FinancialYearNewDealsReport::class)->__invoke(
+        brokerGroup: $user->defaultGroup,
+    );
+
+    expect($result)->toEqual([
+        ['Jul', [
+            ['No Lead Source', 1],
+        ]],
+        ['Aug', []],
+        ['Sep', []],
+        ['Oct', []],
+        ['Nov', []],
+        ['Dec', []],
+        ['Jan', []],
+        ['Feb', []],
+        ['Mar', []],
+        ['Apr', []],
+        ['May', []],
+        ['Jun', []],
+    ]);
+});
+
+it('includes applications created on the financial year end boundary', function () {
+    Date::setTestNow('2026-03-11');
+
+    $user = User::factory()->newcrm()->create();
+
+    Application::factory()
+        ->state([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'created_at' => '2026-06-30 23:59:59',
+        ])
+        ->create();
+
+    $result = app(FinancialYearNewDealsReport::class)->__invoke(
+        brokerGroup: $user->defaultGroup,
+    );
+
+    expect($result)->toEqual([
+        ['Jul', []],
+        ['Aug', []],
+        ['Sep', []],
+        ['Oct', []],
+        ['Nov', []],
+        ['Dec', []],
+        ['Jan', []],
+        ['Feb', []],
+        ['Mar', []],
+        ['Apr', []],
+        ['May', []],
+        ['Jun', [
+            ['No Lead Source', 1],
+        ]],
+    ]);
+});
+
+it('includes last financial year applications created on the start boundary', function () {
+    Date::setTestNow('2026-03-11');
+
+    $user = User::factory()->newcrm()->create();
+
+    Application::factory()
+        ->state([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'created_at' => '2024-07-01 00:00:00',
+        ])
+        ->create();
+
+    $result = app(FinancialYearNewDealsReport::class)->__invoke(
+        brokerGroup: $user->defaultGroup,
+    );
+
+    expect($result)->toEqual([
+        ['Jul', [
+            ['Last Financial Year', 1],
+        ]],
+        ['Aug', []],
+        ['Sep', []],
+        ['Oct', []],
+        ['Nov', []],
+        ['Dec', []],
+        ['Jan', []],
+        ['Feb', []],
+        ['Mar', []],
+        ['Apr', []],
+        ['May', []],
+        ['Jun', []],
+    ]);
+});
+
+it('excludes applications created before the last financial year', function () {
+    Date::setTestNow('2026-03-11');
+
+    $user = User::factory()->newcrm()->create();
+
+    Application::factory()
+        ->state([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'created_at' => '2024-06-30 23:59:59',
+        ])
+        ->create();
+
+    $result = app(FinancialYearNewDealsReport::class)->__invoke(
+        brokerGroup: $user->defaultGroup,
+    );
+
+    expect($result)->toEqual([
+        ['Jul', []],
+        ['Aug', []],
+        ['Sep', []],
+        ['Oct', []],
+        ['Nov', []],
+        ['Dec', []],
+        ['Jan', []],
+        ['Feb', []],
+        ['Mar', []],
+        ['Apr', []],
+        ['May', []],
+        ['Jun', []],
+    ]);
+});
+
+it('returns all months as empty arrays when no applications exist', function () {
+    Date::setTestNow('2026-03-11');
+
+    $user = User::factory()->newcrm()->create();
+
+    $result = app(FinancialYearNewDealsReport::class)->__invoke(
+        brokerGroup: $user->defaultGroup,
+    );
+
+    expect($result)->toEqual([
+        ['Jul', []],
+        ['Aug', []],
+        ['Sep', []],
+        ['Oct', []],
+        ['Nov', []],
+        ['Dec', []],
+        ['Jan', []],
+        ['Feb', []],
+        ['Mar', []],
+        ['Apr', []],
+        ['May', []],
+        ['Jun', []],
+    ]);
+});
