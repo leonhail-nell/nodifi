@@ -3,6 +3,7 @@
 namespace Database\Factories\Application;
 
 use App\Enablement\Enums\PolicyProvider;
+use App\Enums\Purchases\ValuationMethod;
 use App\Enums\Purchases\VendorType;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
@@ -249,10 +250,48 @@ class PurchaseFactory extends Factory
         });
     }
 
+    public function commercialInvestment(): self
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) Kinds\Purchase::commercialInvestment(),
+            'purchase_price' => 750_000,
+            'cash_deposit' => 150_000,
+            'trade_in_amount' => 0,
+            'payout_amount' => 0,
+            'required_loan_amount' => 600_000,
+            'year_of_manufacture' => null,
+            'make' => null,
+            'model' => null,
+            'variant' => null,
+            'vin' => null,
+            'hin' => null,
+            'serial_number' => null,
+            'engine_number' => null,
+            'registration_number' => null,
+            'registration_state' => null,
+            'nvic' => null,
+            'odometer' => null,
+            'hours' => null,
+            'gst_on_property' => 25_000,
+            'valuer_name' => 'Property Valuer',
+            'valuation_method' => ValuationMethod::LicensedValuation,
+            'valuation_amount' => 1_200_000,
+            'valuation_date' => '2025-06-25',
+        ]);
+    }
+
     public function withAddress(): self
     {
         return $this->afterCreating(function (Purchase $purchase) {
             $purchase->address()->associate(Address::factory()->business()->create());
+        });
+    }
+
+    public function withPropertyAddress(?Address $address = null): self
+    {
+        return $this->afterCreating(function (Purchase $purchase) use ($address) {
+            $purchase->propertyAddress()->associate($address ?? Address::factory()->business()->create());
+            $purchase->save();
         });
     }
 

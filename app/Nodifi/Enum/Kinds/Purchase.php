@@ -51,6 +51,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self servicedApartment()
  * @method static self townhouse()
  * @method static self vacantLand()
+ * @method static self commercialInvestment()
  * @method static self realEstateConstruction()
  * @method static self insurance()
  * @method static self warranty()
@@ -95,6 +96,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static bool isServicedApartment(int|string $value = null)
  * @method static bool isTownhouse(int|string $value = null)
  * @method static bool isVacantLand(int|string $value = null)
+ * @method static bool isCommercialInvestment(int|string $value = null)
  * @method static bool isRealEstateConstruction(int|string $value = null)
  * @method static bool isInsurance(int|string $value = null)
  * @method static bool isWarranty(int|string $value = null)
@@ -164,6 +166,25 @@ class Purchase extends Kind
             self::POSSystems(),
             self::solarEquipment(),
             self::yellowGoods(),
+        ]);
+    }
+
+    public function isRealEstate(): bool
+    {
+        return in_array($this->value, [
+            self::realEstateEstablished(),
+            self::realEstateConstruction(),
+            self::apartmentUnitFlat(),
+            self::displayHome(),
+            self::duplex(),
+            self::fullyDetachedHouse(),
+            self::hobbyFarm(),
+            self::kitHome(),
+            self::semiDetachedHouse(),
+            self::servicedApartment(),
+            self::townhouse(),
+            self::vacantLand(),
+            self::commercialInvestment(),
         ]);
     }
 

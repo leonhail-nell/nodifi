@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Purchase as LenderPurchase;
+use App\Enums\Purchases\ValuationMethod;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Application\Concerns\HasInsights;
 use App\Models\Application\Concerns\InteractsWithKinds;
@@ -103,6 +104,13 @@ class Purchase extends Model implements CanHaveInsights, FamResource
         'vendor_type',
         'vendor_business',
         'is_financed',
+        'stamp_duty',
+        'gst_on_property',
+        'valuer_name',
+        'valuation_method',
+        'valuation_amount',
+        'valuation_date',
+        'property_address_id',
     ];
 
     /**
@@ -157,6 +165,13 @@ class Purchase extends Model implements CanHaveInsights, FamResource
         'lender' => 'array',
         'vendor_email' => 'string',
         'is_financed' => 'boolean',
+        'stamp_duty' => 'decimal:2',
+        'gst_on_property' => 'decimal:2',
+        'valuer_name' => 'string',
+        'valuation_method' => ValuationMethod::class,
+        'valuation_amount' => 'decimal:2',
+        'valuation_date' => 'date:Y-m-d',
+        'property_address_id' => 'string',
     ];
 
     public static function foreignKeyName()
@@ -218,6 +233,14 @@ class Purchase extends Model implements CanHaveInsights, FamResource
     public function address(): BelongsTo
     {
         return $this->belongsTo(Address::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     */
+    public function propertyAddress(): BelongsTo
+    {
+        return $this->belongsTo(Address::class, 'property_address_id');
     }
 
     /**
@@ -395,17 +418,23 @@ class Purchase extends Model implements CanHaveInsights, FamResource
     protected function formattedDescription(): Attribute
     {
         return Attribute::make(
-            get: fn () => filled($formattedDescription = Str::of(collect([
-                $this->year_of_manufacture,
-                $this->make,
-                $this->model,
-                $this->variant,
-            ])->implode(' '))
-                ->trim()
-                ->squish()
-                ->toString())
-                ? $formattedDescription
-                : (PurchaseKind::tryFromNull($this->kind_id)?->label ?: '')
+            get: function () {
+                if ($this->purchase_kind?->isRealEstate() && filled($this->propertyAddress)) {
+                    return $this->propertyAddress->fullAddress();
+                }
+
+                return filled($formattedDescription = Str::of(collect([
+                    $this->year_of_manufacture,
+                    $this->make,
+                    $this->model,
+                    $this->variant,
+                ])->implode(' '))
+                    ->trim()
+                    ->squish()
+                    ->toString())
+                    ? $formattedDescription
+                    : (PurchaseKind::tryFromNull($this->kind_id)?->label ?: '');
+            }
         );
     }
 

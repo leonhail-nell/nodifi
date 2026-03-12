@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
@@ -386,3 +387,24 @@ it('returns metadata for the purchase', function (?PurchaseKind $kind, array $at
         ],
     ],
 ]);
+
+it('uses property address as formatted description for real estate purchases', function () {
+    $address = Address::factory()->business()->create();
+
+    $purchase = Purchase::factory()
+        ->commercialInvestment()
+        ->withApplication()
+        ->withPropertyAddress($address)
+        ->create();
+
+    expect($purchase->formatted_description)->toBe($address->fullAddress());
+});
+
+it('falls back to kind label when real estate purchase has no property address', function () {
+    $purchase = Purchase::factory()
+        ->commercialInvestment()
+        ->withApplication()
+        ->create();
+
+    expect($purchase->formatted_description)->toBe('Commercial Investment');
+});
