@@ -57,6 +57,9 @@ const sortFieldMap: Record<string, string> = {
   statusStage: 'status',
   lender: 'lender',
   state: 'state',
+  numberOfAttempts: 'number_of_attempts',
+  enquiryAmount_value: 'enquiry_amount',
+  leadPurpose: 'lead_purpose',
 };
 
 /**

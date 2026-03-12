@@ -17,4 +17,6 @@ enum DealListView: string
     case RecentlyViewed = 'recentlyViewed';
 
     case MyOpenDeals = 'myOpenDeals';
+
+    case MyNew = 'myNew';
 }

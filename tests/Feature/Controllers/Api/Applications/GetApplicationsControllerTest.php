@@ -131,16 +131,16 @@ describe(GetApplicationsController::class, function () {
 
         // Set up loan with commission fields
         $application->loan?->forceFill([
-            'lead_loan_amount' => 50000.00,
             'actual_broker_fee' => 110.00,
             'actual_lender_rebate' => 220.00,
             'actual_broker_commission_inc_gst' => 330.00,
         ])->save();
 
-        // Create a lead with purpose and contact attempts
+        // Create a lead with purpose, contact attempts and enquiry amount
         $application->leads()->create([
             'purpose' => \App\Enums\Leads\Purpose::MotorVehicle,
             'contact_attempts' => 3,
+            'purchase_1_purchase_price' => 50000.00,
         ]);
 
         // Create a broker note (non-scratchpad)

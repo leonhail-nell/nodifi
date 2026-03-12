@@ -396,6 +396,57 @@ it('excludes archived applications', function () {
     )->total())->toBe(15);
 });
 
+describe('my new filter', function () {
+    it('returns only new applications owned by the requesting user', function () {
+        $result = $this->action->__invoke(
+            user: $this->gam,
+            view: DealListView::MyNew,
+        );
+
+        expect($result)
+            ->toHaveCount(5)
+            ->each(fn ($application) => $application
+                ->owner_user_id->toBe($this->gam->id)
+                ->status->value->toBe(ApplicationStatus::new()->value)
+            );
+    });
+
+    it('returns empty when the user has no new applications', function () {
+        $result = $this->action->__invoke(
+            user: $this->user,
+            view: DealListView::MyNew,
+        );
+
+        expect($result)->toHaveCount(0);
+    });
+
+    it('can combine with other filters', function () {
+        // Create additional new applications for gam with a different product type
+        $this->travel(15)->days(function () {
+            Application::factory()
+                ->for($this->gam, 'owner')
+                ->consumerIndividual()
+                ->createMany(2)
+                ->each(fn (Application $application) => $application->loan->update([
+                    'product_type' => ProductType::ConsumerLoan->value,
+                ]));
+        });
+
+        // Without product filter: 5 original + 2 new = 7
+        expect($this->action->__invoke(
+            user: $this->gam,
+            view: DealListView::MyNew,
+        ))->toHaveCount(7);
+
+        // With product filter: only the 2 consumer loan ones
+        expect($this->action->__invoke(
+            user: $this->gam,
+            view: DealListView::MyNew,
+            productTypes: [ProductType::ConsumerLoan],
+        ))->toHaveCount(2);
+    });
+});
+
 describe('recently viewed filter', function () {
     it('returns only applications the user has recently viewed', function () {
         // Create activity log entries for the user viewing some applications

@@ -175,6 +175,27 @@ export const DealsContent = ({
           </Stack>
         ),
       }),
+      columnHelper.accessor('numberOfAttempts', {
+        header: 'Attempts',
+        size: 100,
+        enableSorting: true,
+        cell: ({ row }) => row.original.numberOfAttempts,
+      }),
+      columnHelper.accessor('enquiryAmount.value', {
+        header: 'Enquiry Amount',
+        size: 120,
+        enableSorting: true,
+        cell: ({ row }) => {
+          const value = row.original.enquiryAmount?.value;
+          if (!value || value === '0') return '-';
+          return formatCurrency(value, 0);
+        },
+      }),
+      columnHelper.accessor('leadPurpose', {
+        header: 'Lead Purpose',
+        size: 140,
+        enableSorting: true,
+      }),
       columnHelper.accessor('latestNote', {
         id: 'latestNote',
         header: 'Latest Note',

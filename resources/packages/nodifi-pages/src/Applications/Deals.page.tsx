@@ -26,6 +26,7 @@ const dealsViewOptions: ViewOption<TypeOfCrmDealsEnumDealListView>[] = [
   { value: CrmDealsEnumDealListView.RecentlyViewed, label: 'Recently Viewed' },
   { value: CrmDealsEnumDealListView.All, label: 'All' },
   { value: CrmDealsEnumDealListView.MyOpenDeals, label: 'My Open Deals' },
+  { value: CrmDealsEnumDealListView.MyNew, label: 'My New' },
 ];
 
 const dealsColumnVisibility: Record<TypeOfCrmDealsEnumDealListView, VisibilityState> = {
@@ -34,16 +35,31 @@ const dealsColumnVisibility: Record<TypeOfCrmDealsEnumDealListView, VisibilitySt
     product: false,
     requiredLoanAmount_currency: false,
     updatedAt: false,
+    numberOfAttempts: false,
+    enquiryAmount_value: false,
+    leadPurpose: false,
   },
   [CrmDealsEnumDealListView.All]: {
     product: false,
     createdAt: false,
+    numberOfAttempts: false,
+    enquiryAmount_value: false,
+    leadPurpose: false,
   },
   [CrmDealsEnumDealListView.MyOpenDeals]: {
     owner_name: false,
     product: false,
     requiredLoanAmount_currency: false,
     updatedAt: false,
+    numberOfAttempts: false,
+    enquiryAmount_value: false,
+    leadPurpose: false,
+  },
+  [CrmDealsEnumDealListView.MyNew]: {
+    owner_name: false,
+    product: false,
+    lender: false,
+    requiredLoanAmount_value: false,
   },
 };
 
@@ -59,13 +75,13 @@ const Deals = () => {
 
   const { sorting, onSortingChange } = useSortingState(filters.sort, filters.order, setFilters);
 
-  const isMyView = view === CrmDealsEnumDealListView.MyOpenDeals;
+  const isMyView = view === CrmDealsEnumDealListView.MyOpenDeals || view === CrmDealsEnumDealListView.MyNew;
   const columnVisibility = dealsColumnVisibility[view] ?? {};
 
   const handleViewChange = useCallback(
     (newView: TypeOfCrmDealsEnumDealListView) => {
       setView(newView);
-      if (newView === CrmDealsEnumDealListView.MyOpenDeals) {
+      if (newView === CrmDealsEnumDealListView.MyOpenDeals || newView === CrmDealsEnumDealListView.MyNew) {
         setIsFilterSidebarOpen(false);
         setFilters({
           ownerUserFilter: null,

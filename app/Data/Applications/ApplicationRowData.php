@@ -62,7 +62,7 @@ final class ApplicationRowData extends Data
                 ? NoteData::fromBrokerNote($note)
                 : null,
             numberOfAttempts: $lead?->contact_attempts,
-            enquiryAmount: Money::make($loan?->lead_loan_amount),
+            enquiryAmount: Money::make($lead?->purchase_1_purchase_price),
             leadPurpose: $lead?->purpose,
             totalCommissionExGst: $loan ? $loan->total_commissions->removeGst() : Money::make(null),
             settlementDate: $application->settlement_date,

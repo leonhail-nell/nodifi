@@ -99,6 +99,10 @@ final readonly class GetApplications
                     ApplicationStatus::closedLost(),
                 ])
             )
+            ->when($view === DealListView::MyNew, fn (Builder $query) => $query
+                ->where('applications.owner_user_id', $user->id)
+                ->where('applications.status', ApplicationStatus::new())
+            )
             ->when(filled($statuses), fn (Builder $query) => $query
                 ->whereIn('status', $statuses)
             )
