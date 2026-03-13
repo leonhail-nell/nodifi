@@ -200,6 +200,87 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
         'primary_business_location_id',
     ];
 
+    protected $casts = [
+        'id' => 'string',
+        'individual_id' => 'string',
+        'application_id' => 'string',
+        'kind_id' => 'string',
+        'external_reference' => 'string',
+        'first_name' => 'string',
+        'middle_name' => 'string',
+        'last_name' => 'string',
+        'date_of_birth' => 'datetime:Y-m-d',
+        'marital_status' => 'string',
+        'number_of_dependants' => 'integer',
+        'age_of_dependants' => 'string',
+        'mobile_phone' => 'string',
+        'other_phone' => 'string',
+        'email' => 'string',
+        'primary_country_of_citizenship' => 'string',
+        'secondary_country_of_citizenship' => 'string',
+        'visa_expiry_date' => 'datetime:Y-m-d',
+        'previous_bankrupt' => 'string',
+        'bankruptcy_status' => BankruptcyStatus::class,
+        'bankruptcy_declared_date' => 'datetime:Y-m-d',
+        'bankruptcy_discharge_date' => 'datetime:Y-m-d',
+        'medicare_number' => 'string',
+        'medicare_expiry' => 'date:Y-m-d',
+        'medicare_colour_of_card' => 'string',
+        'medicare_position_on_card' => 'integer',
+        'drivers_licence_number' => 'string',
+        'drivers_licence_state' => 'string',
+        'drivers_licence_card_number' => 'string',
+        'drivers_licence_expiry' => 'datetime:Y-m-d',
+        'passport_number' => 'string',
+        'passport_expiry' => 'datetime:Y-m-d',
+        'passport_issue_date' => 'date:Y-m-d',
+        'passport_country_of_issue' => 'string',
+        'gender' => 'string',
+        'credit_status' => 'string',
+        'comprehensive_credit_score' => 'integer',
+        'comprehensive_credit_score_source' => 'string',
+        'visa' => 'string',
+        'lender' => 'array',
+        'lender_plenti_residency' => 'string',
+        'lender_plenti_forsee_repayment' => 'integer',
+        'lender_society_one_visa_status' => 'string',
+        'lender_pepper_residency' => 'string',
+        'lender_pepper_purpose' => 'string',
+        'lender_pepper_term_suit' => 'string',
+        'lender_pepper_term_suit_details' => 'string',
+        'lender_pepper_loan_looking_for' => 'array',
+        'lender_pepper_foreseeable_change' => 'integer',
+        'lender_pepper_change_expected' => 'string',
+        'lender_pepper_loan_repayment_after_change' => 'string',
+        'lender_pepper_increase_loan_amount' => 'integer',
+        'lender_pepper_is_balloon_payment' => 'integer',
+        'lender_pepper_balloon_payment' => 'string',
+        'lender_pepper_reduced_payment' => 'string',
+        'lender_pepper_detailed_reason_for_refinance' => 'string',
+        'lender_pepper_is_planning_to_retire' => 'integer',
+        'lender_pepper_response' => 'string',
+        'lender_pepper_details' => 'string',
+        'lender_pepper_relationship' => 'string',
+        'other_first_name' => 'string',
+        'other_middle_name' => 'string',
+        'other_last_name' => 'string',
+        'lender_wisr_bank_statement_preference' => 'string',
+        'lender_wisr_illion_document' => 'string',
+        'lender_wisr_has_significant_plan' => 'boolean',
+        'lender_wisr_expense_increase_short_term' => 'boolean',
+        'lender_wisr_expense_increase_long_term' => 'boolean',
+        'lender_wisr_income_decrease_short_term' => 'boolean',
+        'lender_wisr_income_decrease_long_term' => 'boolean',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'commercial_role' => 'string',
+        'is_sole_trader' => 'boolean',
+        'abn' => 'string',
+        'abn_registration_date' => 'date:Y-m-d',
+        'gst_registration_date' => 'date:Y-m-d',
+        'anzsic_code' => AnzsicCode::class,
+    ];
+
     public static function foreignKeyName()
     {
         return Person::FOREIGN_KEY_NAME;
@@ -569,7 +650,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     public function hasDriversLicence(): bool
     {
         return Str::of($this->drivers_licence_state)->isNotEmpty()
-            && Str::of($this->drivers_licence_expiry)->isNotEmpty()
+            && filled($this->drivers_licence_expiry)
             && Str::of($this->drivers_licence_number)->isNotEmpty()
             && Str::of($this->drivers_licence_card_number)->isNotEmpty();
     }
@@ -577,14 +658,14 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     public function hasMedicare(): bool
     {
         return Str::of($this->medicare_number)->isNotEmpty()
-            && Str::of($this->medicare_expiry)->isNotEmpty()
+            && filled($this->medicare_expiry)
             && Str::of($this->medicare_colour_of_card)->isNotEmpty()
             && Str::of($this->medicare_position_on_card)->isNotEmpty();
     }
 
     public function hasPassport(): bool
     {
-        return Str::of($this->passport_expiry)->isNotEmpty()
+        return filled($this->passport_expiry)
             && Str::of($this->passport_number)->isNotEmpty()
             && Str::of((string) $this->passport_country_of_issue)->isNotEmpty();
     }
@@ -598,7 +679,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     public function isDriversLicencePopulated(): bool
     {
         return Str::of($this->drivers_licence_state)->isNotEmpty()
-            || Str::of($this->drivers_licence_expiry)->isNotEmpty()
+            || filled($this->drivers_licence_expiry)
             || Str::of($this->drivers_licence_number)->isNotEmpty()
             || Str::of($this->drivers_licence_card_number)->isNotEmpty();
     }
@@ -606,14 +687,14 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     public function isMedicarePopulated(): bool
     {
         return Str::of($this->medicare_number)->isNotEmpty()
-            || Str::of($this->medicare_expiry)->isNotEmpty()
+            || filled($this->medicare_expiry)
             || Str::of($this->medicare_colour_of_card)->isNotEmpty()
             || Str::of($this->medicare_position_on_card)->isNotEmpty();
     }
 
     public function isPassportPopulated(): bool
     {
-        return Str::of($this->passport_expiry)->isNotEmpty()
+        return filled($this->passport_expiry)
             || Str::of($this->passport_number)->isNotEmpty()
             || Str::of((string) $this->passport_country_of_issue)->isNotEmpty()
             || Str::of((string) $this->passport_issue_date)->isNotEmpty();
@@ -782,95 +863,6 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
         return filled($this->application)
             ? $this->application
             : throw ApplicationException::noApplication($this);
-    }
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'id' => 'string',
-            'individual_id' => 'string',
-            'application_id' => 'string',
-            'kind_id' => 'string',
-            'external_reference' => 'string',
-            'first_name' => 'string',
-            'middle_name' => 'string',
-            'last_name' => 'string',
-            'date_of_birth' => 'datetime:Y-m-d',
-            'marital_status' => 'string',
-            'number_of_dependants' => 'integer',
-            'age_of_dependants' => 'string',
-            'mobile_phone' => 'string',
-            'other_phone' => 'string',
-            'email' => 'string',
-            'primary_country_of_citizenship' => 'string',
-            'secondary_country_of_citizenship' => 'string',
-            'visa_expiry_date' => 'datetime:Y-m-d',
-            'previous_bankrupt' => 'string',
-            'bankruptcy_status' => BankruptcyStatus::class,
-            'bankruptcy_declared_date' => 'datetime:Y-m-d',
-            'bankruptcy_discharge_date' => 'datetime:Y-m-d',
-            'medicare_number' => 'string',
-            'medicare_expiry' => 'date:Y-m-d',
-            'medicare_colour_of_card' => 'string',
-            'medicare_position_on_card' => 'integer',
-            'drivers_licence_number' => 'string',
-            'drivers_licence_state' => 'string',
-            'drivers_licence_card_number' => 'string',
-            'drivers_licence_expiry' => 'datetime:Y-m-d',
-            'passport_number' => 'string',
-            'passport_expiry' => 'datetime:Y-m-d',
-            'passport_issue_date' => 'date:Y-m-d',
-            'passport_country_of_issue' => 'string',
-            'gender' => 'string',
-            'credit_status' => 'string',
-            'comprehensive_credit_score' => 'integer',
-            'comprehensive_credit_score_source' => 'string',
-            'visa' => 'string',
-            'lender' => 'array',
-            'lender_plenti_residency' => 'string',
-            'lender_plenti_forsee_repayment' => 'integer',
-            'lender_society_one_visa_status' => 'string',
-            'lender_pepper_residency' => 'string',
-            'lender_pepper_purpose' => 'string',
-            'lender_pepper_term_suit' => 'string',
-            'lender_pepper_term_suit_details' => 'string',
-            'lender_pepper_loan_looking_for' => 'array',
-            'lender_pepper_foreseeable_change' => 'integer',
-            'lender_pepper_change_expected' => 'string',
-            'lender_pepper_loan_repayment_after_change' => 'string',
-            'lender_pepper_increase_loan_amount' => 'integer',
-            'lender_pepper_is_balloon_payment' => 'integer',
-            'lender_pepper_balloon_payment' => 'string',
-            'lender_pepper_reduced_payment' => 'string',
-            'lender_pepper_detailed_reason_for_refinance' => 'string',
-            'lender_pepper_is_planning_to_retire' => 'integer',
-            'lender_pepper_response' => 'string',
-            'lender_pepper_details' => 'string',
-            'lender_pepper_relationship' => 'string',
-            'other_first_name' => 'string',
-            'other_middle_name' => 'string',
-            'other_last_name' => 'string',
-            'lender_wisr_bank_statement_preference' => 'string',
-            'lender_wisr_illion_document' => 'string',
-            'lender_wisr_has_significant_plan' => 'boolean',
-            'lender_wisr_expense_increase_short_term' => 'boolean',
-            'lender_wisr_expense_increase_long_term' => 'boolean',
-            'lender_wisr_income_decrease_short_term' => 'boolean',
-            'lender_wisr_income_decrease_long_term' => 'boolean',
-            'created_at' => 'datetime',
-            'updated_at' => 'datetime',
-            'commercial_role' => 'string',
-            'is_sole_trader' => 'boolean',
-            'abn' => 'string',
-            'abn_registration_date' => 'date:Y-m-d',
-            'gst_registration_date' => 'date:Y-m-d',
-            'anzsic_code' => AnzsicCode::class,
-        ];
     }
 
     #[Scope]

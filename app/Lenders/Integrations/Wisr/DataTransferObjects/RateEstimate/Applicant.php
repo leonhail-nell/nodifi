@@ -30,7 +30,7 @@ final class Applicant extends BaseApplicant
         return new self([
             'addresses' => Address::fromPerson($person),
             'contact' => Contact::fromModel($person),
-            'doB' => $person->date_of_birth->format('d/m/Y'),
+            'doB' => $person->date_of_birth?->format('d/m/Y'),
             'employments' => Employment::fromPerson($person),
             'firstName' => $person->first_name,
             'householdDetails' => HouseholdDetails::fromModel($person),

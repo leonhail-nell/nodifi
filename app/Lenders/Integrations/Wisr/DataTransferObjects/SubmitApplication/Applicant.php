@@ -48,7 +48,7 @@ final class Applicant extends BaseApplicant
             ),
             'contact' => Contact::fromModel($person),
             'declarations' => Declarations::fromModel($person),
-            'doB' => $person->date_of_birth->format('d/m/Y'),
+            'doB' => $person->date_of_birth?->format('d/m/Y'),
             'employments' => Employment::fromPerson($person),
             'financialDetails' => FinancialDetails::fromModel($person),
             'firstName' => $person->first_name,
