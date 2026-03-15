@@ -447,6 +447,57 @@ describe('my new filter', function () {
     });
 });
 
+describe('my review filter', function () {
+    it('returns only review applications owned by the requesting user', function () {
+        $result = $this->action->__invoke(
+            user: $this->user,
+            view: DealListView::MyReview,
+        );
+
+        expect($result)
+            ->toHaveCount(3)
+            ->each(fn ($application) => $application
+                ->owner_user_id->toBe($this->user->id)
+                ->status->value->toBe(ApplicationStatus::review()->value)
+            );
+    });
+
+    it('returns empty when the user has no review applications', function () {
+        $result = $this->action->__invoke(
+            user: $this->gam,
+            view: DealListView::MyReview,
+        );
+
+        expect($result)->toHaveCount(0);
+    });
+
+    it('can combine with other filters', function () {
+        $this->travel(25)->days(function () {
+            Application::factory()
+                ->for($this->user, 'owner')
+                ->review()
+                ->consumerIndividual()
+                ->createMany(2)
+                ->each(fn (Application $application) => $application->loan->update([
+                    'product_type' => ProductType::ConsumerLoan->value,
+                ]));
+        });
+
+        // Without product filter: 3 original + 2 new = 5
+        expect($this->action->__invoke(
+            user: $this->user,
+            view: DealListView::MyReview,
+        ))->toHaveCount(5);
+
+        // With product filter: only the 2 consumer loan ones
+        expect($this->action->__invoke(
+            user: $this->user,
+            view: DealListView::MyReview,
+            productTypes: [ProductType::ConsumerLoan],
+        ))->toHaveCount(2);
+    });
+});
+
 describe('recently viewed filter', function () {
     it('returns only applications the user has recently viewed', function () {
         // Create activity log entries for the user viewing some applications

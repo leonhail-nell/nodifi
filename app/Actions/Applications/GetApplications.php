@@ -103,6 +103,10 @@ final readonly class GetApplications
                 ->where('applications.owner_user_id', $user->id)
                 ->where('applications.status', ApplicationStatus::new())
             )
+            ->when($view === DealListView::MyReview, fn (Builder $query) => $query
+                ->where('applications.owner_user_id', $user->id)
+                ->where('applications.status', ApplicationStatus::review())
+            )
             ->when(filled($statuses), fn (Builder $query) => $query
                 ->whereIn('status', $statuses)
             )
@@ -132,7 +136,7 @@ final readonly class GetApplications
             ->when(
                 value: $view === DealListView::RecentlyViewed,
                 callback: fn (Builder $query) => $this->applyRecentlyViewed($query, $user, $sortField, $sortOrder),
-                default: fn (Builder $query) => $this->applyDefaultSort($query, $sortField, $sortOrder),
+                default: fn (Builder $query) => $this->applyDefaultSort($query, $sortField, $sortOrder, $view),
             )
             ->paginate(perPage: $perPage, page: $page);
     }
@@ -195,10 +199,12 @@ final readonly class GetApplications
         }
     }
 
-    private function applyDefaultSort(Builder $query, ?string $sortField, ?string $sortOrder): void
+    private function applyDefaultSort(Builder $query, ?string $sortField, ?string $sortOrder, ?DealListView $view = null): void
     {
         if ($sortField !== null) {
             $this->applySorting($query, $sortField, (string) $sortOrder);
+        } elseif ($view === DealListView::MyReview) {
+            $query->orderByDesc('applications.updated_at');
         } else {
             $query->orderByDesc('applications.created_at');
         }
