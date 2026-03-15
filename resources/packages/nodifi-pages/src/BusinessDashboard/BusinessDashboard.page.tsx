@@ -13,6 +13,7 @@ import {
   PageTitle,
   PipelineSection,
   StatCard,
+  useCurrentUser,
   useGetCrmDashboardActiveDeals,
   useGetCrmDashboardConversionRates,
   useGetCrmDashboardDealOverview,
@@ -34,6 +35,7 @@ import { pipelineProjected, pipelineSettlements } from './businessDashboard.mock
 const BusinessDashboard = () => {
   const navigate = useNavigate();
   const [filters, setFilters] = useQueryStates(businessDashboardConfig);
+  const { data: currentUser, isFetching: isFetchingUser } = useCurrentUser();
 
   const selectedBrokers = (filters.brokers ?? []).map(filterOptionToUser);
   const [startDate, setStartDate] = useState<Date | null>(startOfMonth(new Date()));
@@ -61,9 +63,10 @@ const BusinessDashboard = () => {
         <PageTitle title="Business Dashboard" />
       </PageHeader>
 
-      <PageContent gap={4}>
+      <PageContent gap={4} isLoading={isFetchingUser}>
         <Stack spacing={3}>
           <MultipleAccessibleUsersField
+            groupId={currentUser?.user.defaultGroup?.id}
             defaultSelectedUsers={selectedBrokers}
             onChange={(_, users) => setFilters({ brokers: users.map(userToFilterOption) })}
             canOwnApplications
