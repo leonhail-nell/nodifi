@@ -36,7 +36,7 @@ final class InvolvedPartyRowData extends Data
         return new self(
             partyType: ApplicantType::person(),
             id: $person->id,
-            individualId: $person->individual_id,
+            individualId: $person->individual_id !== null ? (string) $person->individual_id : null,
             organisationId: null,
             name: $person->display_name,
             roles: self::resolveRoles($person, $application),

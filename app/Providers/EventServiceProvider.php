@@ -16,7 +16,6 @@ use App\Listeners\CommitmentEventSubscriber;
 use App\Listeners\EventLogEventSubscriber;
 use App\Listeners\FlowEventSubscriber;
 use App\Listeners\QuoteSettingEventSubscriber;
-use App\Listeners\StepEventSubscriber;
 use App\Listeners\UserEventSubscriber;
 use App\Listeners\UserLoggedIn;
 use App\Listeners\WebhookEventSubscriber;
@@ -69,7 +68,6 @@ class EventServiceProvider extends ServiceProvider
         FlowEventSubscriber::class,
         EventLogEventSubscriber::class,
         ApplicationEventSubscriber::class,
-        StepEventSubscriber::class,
         QuoteSettingEventSubscriber::class,
         CommitmentEventSubscriber::class,
         BidSubscriber::class,

@@ -3,7 +3,6 @@
 namespace Database\Seeders\Tests;
 
 use App\Http\Helpers\Console;
-use App\Nodifi\Services\EvaluateStepStatesService;
 use Illuminate\Database\Seeder;
 
 class InitStatusesSeeder extends Seeder
@@ -59,8 +58,6 @@ class InitStatusesSeeder extends Seeder
         ]);
 
         Console::log("Created Flow Status: {$flowStatus->id}", true);
-
-        // $stepsWithStates = EvaluateStepStatesService::getStepWithStates($flow);
 
         $flowConfig = $flow->config;
         $flowSteps = $flowConfig['flow']['steps'];
