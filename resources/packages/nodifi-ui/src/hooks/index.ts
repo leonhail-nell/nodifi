@@ -113,6 +113,7 @@ export { useGetAvailableOwnersForCrmEntities } from './useGetAvailableOwnersForC
 export { useGetCrmDashboardActiveDeals } from './CrmDashboard/useGetCrmDashboardActiveDeals';
 export { useGetCrmDashboardConversionRates } from './CrmDashboard/useGetCrmDashboardConversionRates';
 export { useGetCrmDashboardDealOverview } from './CrmDashboard/useGetCrmDashboardDealOverview';
+export { useGetCrmDashboardFinancialYear } from './CrmDashboard/useGetCrmDashboardFinancialYear';
 
 // Asset Finance Exchange
 export { useCreateCoPilotApplication } from './AssetFinanceExchange/useCreateCoPilotApplication';

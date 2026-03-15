@@ -16,6 +16,7 @@ import {
   useGetCrmDashboardActiveDeals,
   useGetCrmDashboardConversionRates,
   useGetCrmDashboardDealOverview,
+  useGetCrmDashboardFinancialYear,
 } from '@nodifi/ui';
 import { MultipleAccessibleUsersField } from '@nodifi/ui/src/components/Forms/MultipleAccessibleUsersField.component';
 import { endOfDay, format, startOfMonth } from 'date-fns';
@@ -28,7 +29,7 @@ import {
   filterOptionToUser,
   userToFilterOption,
 } from './businessDashboard.config';
-import { financialYear, pipelineProjected, pipelineSettlements } from './businessDashboard.mockData';
+import { pipelineProjected, pipelineSettlements } from './businessDashboard.mockData';
 
 const BusinessDashboard = () => {
   const navigate = useNavigate();
@@ -51,6 +52,8 @@ const BusinessDashboard = () => {
     from: startDate && !isNaN(startDate.getTime()) ? format(startDate, DateFormat.YEAR_MONTH_DAY) : null,
     to: endDate && !isNaN(endDate.getTime()) ? format(endDate, DateFormat.YEAR_MONTH_DAY) : null,
   });
+
+  const { data: financialYear, isFetching: isFetchingFinancialYear } = useGetCrmDashboardFinancialYear({ userIds });
 
   return (
     <PageContainer size="xl" disableGutters={false} sx={{ paddingTop: 4 }}>
@@ -103,7 +106,7 @@ const BusinessDashboard = () => {
             }
           />
 
-          <FinancialYearSection data={financialYear} />
+          <FinancialYearSection isLoading={isFetchingFinancialYear} data={financialYear} />
         </Stack>
       </PageContent>
     </PageContainer>

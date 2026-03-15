@@ -2,26 +2,32 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { formatCurrencyCompact } from '@nodifi/utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
-import type { FinancialYearData } from './businessDashboard.types';
 import { FinancialYearChart } from './FinancialYearChart.component';
 
 interface FinancialYearSectionProps {
-  data: FinancialYearData;
+  data: App.Crm.Dashboard.Data.Responses.FinancialYearReportData | undefined;
+  isLoading: boolean;
 }
 
-export const FinancialYearSection = ({ data }: FinancialYearSectionProps) => {
+export const FinancialYearSection = ({ data, isLoading }: FinancialYearSectionProps) => {
   return (
     <Stack spacing={2}>
-      <Typography variant="h6">This Financial Year</Typography>
+      <Typography variant="h3">This Financial Year</Typography>
 
       <LayoutGrid container spacing={2} breakPoints={{ xs: 12, md: 6 }}>
-        <FinancialYearChart title="New Deals" data={data.newDeals} />
-        <FinancialYearChart title="Settlements" data={data.settlements} />
-        <FinancialYearChart title="Amount Financed" data={data.amountFinanced} yAxisFormatter={formatCurrencyCompact} />
+        <FinancialYearChart title="New Deals" data={data?.newDeals} isLoading={isLoading} />
+        <FinancialYearChart title="Settlements" data={data?.settlements} isLoading={isLoading} />
+        <FinancialYearChart
+          title="Amount Financed"
+          isLoading={isLoading}
+          data={data?.amountFinanced}
+          yAxisFormatter={formatCurrencyCompact}
+        />
         <FinancialYearChart
           title="Commission Ex GST"
-          data={data.commissionExGst}
+          data={data?.commission}
           yAxisFormatter={formatCurrencyCompact}
+          isLoading={isLoading}
         />
       </LayoutGrid>
     </Stack>

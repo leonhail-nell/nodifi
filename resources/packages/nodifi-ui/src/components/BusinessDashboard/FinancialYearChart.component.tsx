@@ -1,42 +1,58 @@
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
+import { Box, CircularProgress, Stack } from '@mui/material';
 import Typography from '@mui/material/Typography';
-import ApexCharts from 'apexcharts';
 import { useMemo } from 'react';
 import ReactApexChart from 'react-apexcharts';
-
-import type { FinancialYearChartData } from './businessDashboard.types';
+import { ContentLoader } from '../../components';
+import { ColourSequence } from '../../constants';
 
 interface FinancialYearChartProps {
   title: string;
-  data: FinancialYearChartData;
+  data?: App.Data.Charts.CategoricalData;
+  isLoading: boolean;
   yAxisFormatter?: (val: number) => string;
 }
 
-export const FinancialYearChart = ({ title, data, yAxisFormatter }: FinancialYearChartProps) => {
+const PREV_FY_SERIES = 'Last Financial Year';
+
+export const FinancialYearChart = ({ title, data, yAxisFormatter, isLoading }: FinancialYearChartProps) => {
   const series: ApexAxisChartSeries = useMemo(
-    () => [
-      { name: 'Current Year', data: data.currentYear },
-      { name: 'Previous Year', data: data.previousYear },
-    ],
+    () =>
+      data?.series.map((s) =>
+        s.label === PREV_FY_SERIES
+          ? {
+              name: s.label,
+              type: 'line',
+              data: s.values,
+            }
+          : {
+              name: s.label,
+              type: 'column',
+              data: s.values,
+            }
+      ) ?? [],
     [data]
   );
 
-  const options: ApexCharts.ApexOptions = useMemo(
-    () => ({
+  const options: ApexCharts.ApexOptions = useMemo(() => {
+    const lastFYIndex = Math.max(0, data?.series.findIndex((s) => s.label === PREV_FY_SERIES) ?? 0);
+    const lastFYColour = ColourSequence[lastFYIndex % ColourSequence.length];
+
+    return {
       chart: {
-        type: 'bar',
+        type: 'line',
         toolbar: { show: false },
+        stacked: true,
+        height: 132,
       },
       plotOptions: {
         bar: {
           horizontal: false,
-          columnWidth: '60%',
-          borderRadius: 2,
+          columnWidth: '80%',
+          borderRadius: 0,
         },
       },
       xaxis: {
-        categories: data.months,
+        categories: data?.categories ?? [],
       },
       yaxis: {
         labels: {
@@ -45,16 +61,25 @@ export const FinancialYearChart = ({ title, data, yAxisFormatter }: FinancialYea
       },
       dataLabels: { enabled: false },
       stroke: {
-        show: true,
-        width: 2,
-        colors: ['transparent'],
+        curve: 'straight',
+        width: data?.series.map((s) => (s.label === PREV_FY_SERIES ? 2 : 0)) ?? [],
       },
-      colors: ['#1976D2', '#BDBDBD'],
+      colors: [...ColourSequence],
       legend: {
-        position: 'top',
-        horizontalAlign: 'right',
+        position: 'bottom',
+        horizontalAlign: 'left',
+        customLegendItems: ['Last Financial Year'],
+        markers: {
+          fillColors: [lastFYColour],
+        },
       },
       tooltip: {
+        theme: 'dark',
+        markee: () => false,
+        style: {
+          fontSize: '12px',
+          fontFamily: 'Inter',
+        },
         y: {
           formatter: yAxisFormatter ?? ((val: number) => String(val)),
         },
@@ -65,18 +90,25 @@ export const FinancialYearChart = ({ title, data, yAxisFormatter }: FinancialYea
       grid: {
         borderColor: '#f0f0f0',
       },
-    }),
-    [data, yAxisFormatter]
-  );
+    };
+  }, [data, yAxisFormatter]);
 
   return (
-    <Card>
-      <CardContent>
-        <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {title}
-        </Typography>
-        <ReactApexChart options={options} series={series} type="bar" height={280} />
-      </CardContent>
-    </Card>
+    <Box p={2} bgcolor={'grey.50'} position={'relative'} justifyContent="center" alignItems="center" height={350}>
+      {isLoading && !data && <ContentLoader isLoading />}
+
+      {data && (
+        <Stack spacing={0}>
+          <Stack direction="column" alignItems="baseline" spacing={0}>
+            <Typography variant="body2" color="textSecondary">
+              {title}
+              {isLoading && <CircularProgress sx={{ marginLeft: 1 }} size="12px" />}
+            </Typography>
+          </Stack>
+
+          <ReactApexChart options={options} series={series} type="bar" height={280} />
+        </Stack>
+      )}
+    </Box>
   );
 };
