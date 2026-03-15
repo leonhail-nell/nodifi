@@ -111,6 +111,10 @@ final readonly class GetApplications
                 ->where('applications.owner_user_id', $user->id)
                 ->where('applications.status', ApplicationStatus::submitted())
             )
+            ->when($view === DealListView::MyApproved, fn (Builder $query) => $query
+                ->where('applications.owner_user_id', $user->id)
+                ->where('applications.status', ApplicationStatus::approved())
+            )
             ->when(filled($statuses), fn (Builder $query) => $query
                 ->whereIn('status', $statuses)
             )
@@ -211,7 +215,7 @@ final readonly class GetApplications
             $query->orderByDesc('applications.updated_at');
         } else {
             $query->orderByDesc(match ($view) {
-                DealListView::MySubmitted => 'applications.updated_at',
+                DealListView::MySubmitted, DealListView::MyApproved => 'applications.updated_at',
                 default => 'applications.created_at',
             });
         }

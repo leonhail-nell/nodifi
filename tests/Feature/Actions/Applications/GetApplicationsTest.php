@@ -550,6 +550,58 @@ describe('my submitted filter', function () {
     });
 });
 
+describe('my approved filter', function () {
+    it('returns only approved applications owned by the requesting user', function () {
+        $result = $this->action->__invoke(
+            user: $this->user,
+            view: DealListView::MyApproved,
+        );
+
+        expect($result)
+            ->toHaveCount(5)
+            ->each(fn ($application) => $application
+                ->owner_user_id->toBe($this->user->id)
+                ->status->value->toBe(ApplicationStatus::approved()->value)
+            );
+    });
+
+    it('returns empty when the user has no approved applications', function () {
+        $result = $this->action->__invoke(
+            user: $this->gam,
+            view: DealListView::MyApproved,
+        );
+
+        expect($result)->toHaveCount(0);
+    });
+
+    it('can combine with other filters', function () {
+        // Create additional approved applications for user with a different product type
+        $this->travel(15)->days(function () {
+            Application::factory()
+                ->for($this->user, 'owner')
+                ->consumerIndividual()
+                ->approved()
+                ->createMany(2)
+                ->each(fn (Application $application) => $application->loan->update([
+                    'product_type' => ProductType::ConsumerLoan->value,
+                ]));
+        });
+
+        // Without product filter: 5 original + 2 new = 7
+        expect($this->action->__invoke(
+            user: $this->user,
+            view: DealListView::MyApproved,
+        ))->toHaveCount(7);
+
+        // With product filter: only the 2 consumer loan ones
+        expect($this->action->__invoke(
+            user: $this->user,
+            view: DealListView::MyApproved,
+            productTypes: [ProductType::ConsumerLoan],
+        ))->toHaveCount(2);
+    });
+});
+
 describe('recently viewed filter', function () {
     it('returns only applications the user has recently viewed', function () {
         // Create activity log entries for the user viewing some applications
