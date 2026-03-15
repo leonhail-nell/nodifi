@@ -28,6 +28,7 @@ const dealsViewOptions: ViewOption<TypeOfCrmDealsEnumDealListView>[] = [
   { value: CrmDealsEnumDealListView.MyOpenDeals, label: 'My Open Deals' },
   { value: CrmDealsEnumDealListView.MyNew, label: 'My New' },
   { value: CrmDealsEnumDealListView.MyReview, label: 'My Review' },
+  { value: CrmDealsEnumDealListView.MySubmitted, label: 'My Submitted' },
 ];
 
 const dealsColumnVisibility: Record<TypeOfCrmDealsEnumDealListView, VisibilityState> = {
@@ -71,6 +72,17 @@ const dealsColumnVisibility: Record<TypeOfCrmDealsEnumDealListView, VisibilitySt
     requiredLoanAmount_value: false,
     state: false,
   },
+  [CrmDealsEnumDealListView.MySubmitted]: {
+    enquiryReference: false,
+    owner_name: false,
+    product: false,
+    requiredLoanAmount_currency: false,
+    state: false,
+    createdAt: false,
+    numberOfAttempts: false,
+    enquiryAmount_value: false,
+    leadPurpose: false,
+  },
 };
 
 const Deals = () => {
@@ -88,7 +100,8 @@ const Deals = () => {
   const isMyView =
     view === CrmDealsEnumDealListView.MyOpenDeals ||
     view === CrmDealsEnumDealListView.MyNew ||
-    view === CrmDealsEnumDealListView.MyReview;
+    view === CrmDealsEnumDealListView.MyReview ||
+    view === CrmDealsEnumDealListView.MySubmitted;
   const columnVisibility = dealsColumnVisibility[view] ?? {};
 
   const handleViewChange = useCallback(
@@ -97,7 +110,8 @@ const Deals = () => {
       if (
         newView === CrmDealsEnumDealListView.MyOpenDeals ||
         newView === CrmDealsEnumDealListView.MyNew ||
-        newView === CrmDealsEnumDealListView.MyReview
+        newView === CrmDealsEnumDealListView.MyReview ||
+        newView === CrmDealsEnumDealListView.MySubmitted
       ) {
         setIsFilterSidebarOpen(false);
         setFilters({

@@ -21,4 +21,6 @@ enum DealListView: string
     case MyNew = 'myNew';
 
     case MyReview = 'myReview';
+
+    case MySubmitted = 'mySubmitted';
 }
