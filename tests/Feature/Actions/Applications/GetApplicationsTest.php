@@ -767,3 +767,68 @@ describe('recently viewed filter', function () {
         expect($result)->toHaveCount(5);
     });
 });
+
+describe('my committed filter', function () {
+    beforeEach(function () {
+        $this->travel(25)->days(function () {
+            $this->committedApplications = Application::factory()
+                ->for($this->user, 'owner')
+                ->committed()
+                ->consumerIndividual()
+                ->createMany(4);
+
+            $this->committedApplications->each(fn (Application $application) => $application->loan->update([
+                'product_type' => ProductType::ConsumerLoan->value,
+            ]));
+        });
+    });
+
+    it('returns only committed applications owned by the requesting user', function () {
+        $result = $this->action->__invoke(
+            user: $this->user,
+            view: DealListView::MyCommitted,
+        );
+
+        expect($result)
+            ->toHaveCount(4)
+            ->each(fn ($application) => $application
+                ->owner_user_id->toBe($this->user->id)
+                ->status->value->toBe(ApplicationStatus::committed()->value)
+            );
+    });
+
+    it('returns empty when the user has no committed applications', function () {
+        $result = $this->action->__invoke(
+            user: $this->gam,
+            view: DealListView::MyCommitted,
+        );
+
+        expect($result)->toHaveCount(0);
+    });
+
+    it('can combine with other filters', function () {
+        $this->travel(30)->days(function () {
+            Application::factory()
+                ->for($this->user, 'owner')
+                ->committed()
+                ->commercialEntity()
+                ->createMany(2)
+                ->each(fn (Application $application) => $application->loan->update([
+                    'product_type' => ProductType::ChattelMortgageSSA->value,
+                ]));
+        });
+
+        // Without product filter: 4 original + 2 new = 6
+        expect($this->action->__invoke(
+            user: $this->user,
+            view: DealListView::MyCommitted,
+        ))->toHaveCount(6);
+
+        // With product filter: only the 4 consumer loan ones
+        expect($this->action->__invoke(
+            user: $this->user,
+            view: DealListView::MyCommitted,
+            productTypes: [ProductType::ConsumerLoan],
+        ))->toHaveCount(4);
+    });
+});
