@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Data\Models;
 
 use App\ApplicationForms\Businesses\Requests\UpdateBusinessRequest;
-use App\ApplicationForms\Enquiry\Requests\CreatePrimaryEntityRequest;
-use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryEntityRequest;
 use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddSpvToRoleTreeRequest;
 use App\Data\Data;
@@ -36,8 +34,7 @@ class UpdateBusinessData extends Data
     ) {}
 
     public static function fromUpdateBusinessRequest(
-        UpdateBusinessRequest
-        |UpdatePrimaryEntityRequest $request,
+        UpdateBusinessRequest $request,
     ): self {
         return static::defaultOptional([
             'business_legal_name' => $request->optional('legalEntityName'),
@@ -62,40 +59,8 @@ class UpdateBusinessData extends Data
             ),
             'website' => $request->optional('website'),
             'notes' => $request->optional('businessNotes'),
-            'kind_id' => $request instanceof UpdateBusinessRequest
-                ? $request->optional('entityType')
-                : Optional::create(),
-            'organisation_id' => $request->optional('organisationId'),
-        ]);
-    }
-
-    public static function fromCreateBusinessRequest(
-        CreatePrimaryEntityRequest $request,
-    ): self {
-        return static::defaultOptional([
             'kind_id' => $request->optional('entityType'),
-            'business_legal_name' => $request->optional('legalEntityName'),
-            'abn_number' => $request->optional('abn'),
-            'acn_number' => $request->optional('acn'),
-            'registered_business_name' => $request->optional('businessName'),
-            'date_registered_abn' => $request->optional(
-                'abnRegistrationDate',
-                fn ($date) => Date::parse($date)
-            ),
-            'date_registered_gst' => $request->optional(
-                'gstRegistrationDate',
-                fn ($date) => Date::parse($date)
-            ),
-            'anzsic_code' => $request->optional(
-                'industry',
-                fn ($value) => AnzsicDescription::tryFromNull($value)?->toCode()
-            ),
-            'trust_type' => $request->optional(
-                'trustType',
-                fn ($value) => TrustType::tryFromNull($value)
-            ),
-            'website' => $request->optional('website'),
-            'notes' => $request->optional('businessNotes'),
+            'organisation_id' => $request->optional('organisationId'),
         ]);
     }
 

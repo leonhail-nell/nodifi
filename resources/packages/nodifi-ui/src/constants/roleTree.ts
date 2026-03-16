@@ -113,28 +113,3 @@ export const RoleTreeEditBusinessFormDefaults = {
   gstRegistrationDate: null,
   businessNotes: '',
 };
-
-export const AddPrimaryBorrowerFormDefaults = {
-  id: '',
-  entityType: undefined,
-  abn: '',
-  acn: '',
-  legalEntityName: '',
-  businessName: '',
-  industry: null,
-  address: {
-    placeId: undefined,
-    streetNumber: '',
-    streetName: '',
-    streetType: '',
-    suburb: '',
-    state: '',
-    postcode: '',
-    fullAddress: undefined,
-  },
-  website: '',
-  abnRegistrationDate: null,
-  gstRegistrationDate: null,
-  businessNotes: '',
-  selectExisting: false,
-};

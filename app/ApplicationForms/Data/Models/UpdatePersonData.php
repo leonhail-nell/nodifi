@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Data\Models;
 
-use App\ApplicationForms\Enquiry\Requests\CreateOrUpdatePrimaryIndividualRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
 use App\ApplicationForms\People\Requests\CreatePersonRequest;
 use App\ApplicationForms\People\Requests\UpdateBusinessDetailsRequest;
@@ -199,8 +198,7 @@ class UpdatePersonData extends Data
     public static function fromCreatePersonRequest(
         CreatePersonRequest
         |AddPersonToRoleTreeRequest
-        |AddIndividualEntityToRoleTreeRequest
-        |CreateOrUpdatePrimaryIndividualRequest $request,
+        |AddIndividualEntityToRoleTreeRequest $request,
     ): self {
         return static::defaultOptional([
             'first_name' => $request->optional('personalDetails.firstName'),

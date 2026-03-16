@@ -15,32 +15,5 @@ export const enquiry = {
           `/applications/${application}/commercial/enquiry/key-contacts/${id}/edit` as const,
       },
     },
-    primaryEntity: {
-      path: 'primary-entity',
-      href: (application: string) => `/applications/${application}/commercial/enquiry/primary-entity` as const,
-      create: {
-        path: 'create',
-        href: (application: string) => `/applications/${application}/commercial/enquiry/primary-entity/create` as const,
-      },
-      edit: {
-        path: ':id/edit',
-        href: (application: string, id: string) =>
-          `/applications/${application}/commercial/enquiry/primary-entity/${id}/edit` as const,
-      },
-    },
-    primaryIndividual: {
-      path: 'primary-individual',
-      href: (application: string) => `/applications/${application}/commercial/enquiry/primary-individual` as const,
-      create: {
-        path: 'create',
-        href: (application: string) =>
-          `/applications/${application}/commercial/enquiry/primary-individual/create` as const,
-      },
-      edit: {
-        path: ':id/edit',
-        href: (application: string, id: string) =>
-          `/applications/${application}/commercial/enquiry/primary-individual/${id}/edit` as const,
-      },
-    },
   },
 } as const;

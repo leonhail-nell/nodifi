@@ -31,5 +31,5 @@ export const entityStructureLoader = async ({ queryClient, application, structur
     );
   }
 
-  return redirect(paths.applications.application.business.entityStructure.addPrimaryBorrower.href(application));
+  return redirect(paths.applications.application.business.entityStructure.noPrimaryBorrower.href(application));
 };

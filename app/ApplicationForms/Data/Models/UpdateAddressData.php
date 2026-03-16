@@ -7,10 +7,7 @@ namespace App\ApplicationForms\Data\Models;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveInvestmentPropertyRequest;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveOwnerOccupiedPropertyRequest;
 use App\ApplicationForms\Businesses\Requests\UpdateBusinessRequest;
-use App\ApplicationForms\Enquiry\Requests\CreateOrUpdatePrimaryIndividualRequest;
-use App\ApplicationForms\Enquiry\Requests\CreatePrimaryEntityRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
-use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryEntityRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
 use App\ApplicationForms\People\Requests\UpdateBusinessDetailsRequest;
 use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
@@ -37,8 +34,6 @@ class UpdateAddressData extends Data
         UpdateBusinessDetailsRequest
         |UpdateBusinessRequest
         |AddBusinessToRoleTreeRequest
-        |UpdatePrimaryEntityRequest
-        |CreatePrimaryEntityRequest
         |UpdateAddressRequest
         |AddSpvToRoleTreeRequest
         |SaveOwnerOccupiedPropertyRequest
@@ -59,8 +54,7 @@ class UpdateAddressData extends Data
     public static function fromPersonalDetailsRequest(
         AddPersonToRoleTreeRequest
         |AddIndividualEntityToRoleTreeRequest
-        |UpdateKeyContactRequest
-        |CreateOrUpdatePrimaryIndividualRequest $request,
+        |UpdateKeyContactRequest $request,
     ): self {
         return new static(
             street_number: $request->optional('personalDetails.address.streetNumber'),

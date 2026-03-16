@@ -29,6 +29,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useOnInView } from 'react-intersection-observer';
 import { BaseDrawerSizes } from '../../constants';
+import { useApplicationType } from '../../hooks';
 import { getApplicableEntitySchema, GetApplicableEntitySchemaType } from '../../schemas/GetApplicableEntity.schema';
 import { EntityStructurePartKind, IndividualPartKind } from '../../types';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
@@ -102,13 +103,16 @@ export const AddEntityDrawer = ({
   partKind,
   useNewCRM = false,
 }: AddEntityDrawerProps) => {
+  const { isIndividualNotForBusiness } = useApplicationType();
   const [selectedEntity, setSelectedEntity] = useState('');
   const [isCreatingNew, setIsCreatingNew] = useState(false);
   const showRequiredLabels = useMemo(() => isCreatingNew && useNewCRM, [isCreatingNew, useNewCRM]);
 
   const showConsumerRoles = useMemo(
-    () => partKind === NodifiEnumKindsPart.Applicant || partKind === NodifiEnumKindsPart.NonBorrowingSpouse,
-    [partKind]
+    () =>
+      isIndividualNotForBusiness &&
+      (partKind === NodifiEnumKindsPart.Applicant || partKind === NodifiEnumKindsPart.NonBorrowingSpouse),
+    [partKind, isIndividualNotForBusiness]
   );
   const showPurposeField = useMemo(
     () => partKind === NodifiEnumKindsPart.SpecialPurposeVehicle || partKind === NodifiEnumKindsPart.Guarantor,

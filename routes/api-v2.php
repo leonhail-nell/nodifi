@@ -10,7 +10,6 @@ use App\ApplicationForms\AssetsAndLiabilities\Http\Middleware\InvestmentProperty
 use App\ApplicationForms\AssetsAndLiabilities\Http\Middleware\OwnerOccupiedPropertyAsset;
 use App\ApplicationForms\Businesses\Controllers as Businesses;
 use App\ApplicationForms\CommercialAsset\EntityStructure\Http\Controllers as CommercialAssetEntityStructure;
-use App\ApplicationForms\CommercialAsset\PrimaryBorrower\Http\Controllers as CommercialAssetPrimaryBorrower;
 use App\ApplicationForms\CommercialScenarios\Controllers as CommercialScenarios;
 use App\ApplicationForms\CommercialScenarios\Controllers\Facilities;
 use App\ApplicationForms\CommercialScenarios\Controllers\Securities;
@@ -318,16 +317,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 ->name('structured-payments.populate-loan');
 
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
-                Route::prefix('commercial-asset')->name('commercial-asset.')->group(function () {
-                    Route::prefix('primary-borrower')->name('primary-borrower.')->group(function () {
-                        Route::get('/', CommercialAssetPrimaryBorrower\GetPrimaryBorrowerController::class)->name('index');
-                        Route::post('/', CommercialAssetPrimaryBorrower\CreatePrimaryBorrowerController::class)->name('store');
-                    });
-
-                    Route::prefix('entity-structure')->name('entity-structure.')->group(function () {
-                        Route::get('/', CommercialAssetEntityStructure\GetRoleTreeController::class)->name('index');
-                    });
-                });
+                Route::get('commercial-asset/entity-structure', CommercialAssetEntityStructure\GetRoleTreeController::class)->name('commercial-asset.entity-structure.index');
 
                 Route::prefix('assets-liabilities')->name('assets-liabilities.')->group(function () {
                     Route::get('/', AssetsAndLiabilities\GetAssetsAndLiabilitiesController::class)->name('index');
@@ -444,19 +434,8 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                         Route::delete('{person:id}', Enquiry\KeyContacts\DeleteKeyContactController::class)->name('destroy');
                     });
 
-                    Route::prefix('business')->name('business.')->group(function () {
-                        Route::post('/', Enquiry\PrimaryBorrower\CreatePrimaryEntityController::class)->name('store');
-                        Route::get('{business:id}', Enquiry\PrimaryBorrower\GetPrimaryEntityController::class)->name('show');
-                        Route::patch('{business:id}', Enquiry\PrimaryBorrower\UpdatePrimaryEntityController::class)->name('update');
-                        Route::patch('{business:id}/make-primary', Enquiry\PrimaryBorrower\MakeEntityPrimaryBorrowerController::class)->name('make-primary');
-                    });
-
-                    Route::prefix('individual')->name('individual.')->group(function () {
-                        Route::get('/', Enquiry\PrimaryBorrower\GetPrimaryIndividualController::class)->name('show');
-                        Route::post('/', Enquiry\PrimaryBorrower\CreatePrimaryIndividualController::class)->name('store');
-                        Route::patch('{person:id}', Enquiry\PrimaryBorrower\UpdatePrimaryIndividualController::class)->name('update');
-                        Route::patch('{person:id}/make-primary', Enquiry\PrimaryBorrower\MakeIndividualPrimaryBorrowerController::class)->name('make-primary');
-                    });
+                    Route::patch('business/{business:id}/make-primary', Enquiry\PrimaryBorrower\MakeEntityPrimaryBorrowerController::class)->name('business.make-primary');
+                    Route::patch('individual/{person:id}/make-primary', Enquiry\PrimaryBorrower\MakeIndividualPrimaryBorrowerController::class)->name('individual.make-primary');
                 });
 
                 Route::prefix('expenses')->name('expenses.')->group(function () {

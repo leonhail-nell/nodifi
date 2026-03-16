@@ -164,13 +164,11 @@ export { useGetCalculators } from './Calculators/useGetCalculators';
 // Commercial Asset
 export { useAccommodationExpensesForPerson } from './CommercialAsset/useAccommodationExpensesForPerson';
 export { useAddIndividualSpv } from './CommercialAsset/useAddIndividualSpv';
-export { useAddPrimaryBorrower } from './CommercialAsset/useAddPrimaryBorrower';
 export { useCreateOrUpdateBusinessIncome } from './CommercialAsset/useCreateOrUpdateBusinessIncome';
 export { useEditMonthlyLivingExpensesForPerson } from './CommercialAsset/useEditMonthlyLivingExpensesForPerson';
 export { useEntityStructureBusinessIncome } from './CommercialAsset/useEntityStructureBusinessIncome';
 export { useEntityStructureLayoutRoute } from './CommercialAsset/useEntityStructureLayoutRoute';
 export { useEntityStructureRoleTree } from './CommercialAsset/useEntityStructureRoleTree';
-export { useGetPrimaryBorrower } from './CommercialAsset/useGetPrimaryBorrower';
 export { useMonthlyLivingExpensesForPerson } from './CommercialAsset/useMonthlyLivingExpensesForPerson';
 
 // Commercial Lending - Credit Papers
@@ -229,22 +227,16 @@ export { useGetAvailableOrganisations } from './EntityStructure/useGetAvailableO
 
 // Commercial Lending - Enquiry
 export { useAddKeyContact } from './CommercialLending/Enquiry/useAddKeyContact';
-export { useAddPrimaryEntity } from './CommercialLending/Enquiry/useAddPrimaryEntity';
 export { useChangePrimaryEntity } from './CommercialLending/Enquiry/useChangePrimaryEntity';
 export { useChangePrimaryIndividual } from './CommercialLending/Enquiry/useChangePrimaryIndividual';
 export { useCommercialEntities } from './CommercialLending/Enquiry/useCommercialEntities';
 export { useCommercialLenders } from './CommercialLending/Enquiry/useCommercialLenders';
-export { useCreatePrimaryIndividual } from './CommercialLending/Enquiry/useCreatePrimaryIndividual';
 export { useDeleteKeyContact } from './CommercialLending/Enquiry/useDeleteKeyContact';
 export { useEditKeyContact } from './CommercialLending/Enquiry/useEditKeyContact';
-export { useEditPrimaryEntity } from './CommercialLending/Enquiry/useEditPrimaryEntity';
 export { useEnquiry } from './CommercialLending/Enquiry/useEnquiry';
 export { useEnquiryPeople } from './CommercialLending/Enquiry/useEnquiryPeople';
 export { useKeyContact } from './CommercialLending/Enquiry/useKeyContact';
-export { usePrimaryEntity } from './CommercialLending/Enquiry/usePrimaryEntity';
-export { usePrimaryIndividual } from './CommercialLending/Enquiry/usePrimaryIndividual';
 export { useUpdateEnquiry } from './CommercialLending/Enquiry/useUpdateEnquiry';
-export { useUpdatePrimaryIndividual } from './CommercialLending/Enquiry/useUpdatePrimaryIndividual';
 
 // Commercial Lending - Feasibility
 export { usePaginatedBusinessesCalculator } from './CommercialLending/Feasibility/usePaginatedBusinessesCalculator';

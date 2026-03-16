@@ -13,7 +13,7 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
       {
         index: true,
         loader: async ({ params: { application } }: LoaderFunctionArgs) =>
-          redirect(paths.applications.application.business.entityStructure.addPrimaryBorrower.href(application)),
+          redirect(paths.applications.application.business.entityStructure.href(application)),
       },
       {
         path: paths.applications.application.business.entityStructure.path,
@@ -279,9 +279,9 @@ export const businessRoutes = ({ queryClient }: { queryClient: QueryClient }): R
             ],
           },
           {
-            path: paths.applications.application.business.entityStructure.addPrimaryBorrower.path,
+            path: paths.applications.application.business.entityStructure.noPrimaryBorrower.path,
             lazy: async () =>
-              await import('@nodifi/pages/Applications/Application/Business/EntityStructure/AddPrimaryBorrower.page').then(
+              await import('@nodifi/pages/Applications/Application/Commercial/NoPrimaryEntity.page').then(
                 convertModule()
               ),
           },

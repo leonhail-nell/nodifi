@@ -150,9 +150,9 @@ export const business = {
           href: (application: string) => `/applications/${application}/business/entity-structure/create/individual`,
         },
       },
-      addPrimaryBorrower: {
-        path: 'add-primary-borrower',
-        href: (application?: string) => `/applications/${application}/business/entity-structure/add-primary-borrower`,
+      noPrimaryBorrower: {
+        path: 'no-primary-borrower',
+        href: (application?: string) => `/applications/${application}/business/entity-structure/no-primary-borrower`,
       },
       orphans: {
         path: 'orphans',
