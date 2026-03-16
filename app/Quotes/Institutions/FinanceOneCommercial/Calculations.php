@@ -274,7 +274,7 @@ class Calculations implements Definitions
     {
         $rate = 0;
 
-        if ($this->isPrimaryAsset() == 'Yes' && $this->getActualAgeEOT() >= 25) {
+        if ($this->isPrimaryAsset() == 'Yes' && $this->getActualAgeEOT() > 25) {
             $rate += 2;
         }
 
