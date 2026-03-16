@@ -245,7 +245,9 @@ export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryCo
             </Stack>
             <Stack sx={{ width: '30%' }}>
               <Typography>{summary?.latestNote?.author}</Typography>
-              <Typography variant={'small'}>{summary?.latestNote?.createdAt}</Typography>
+              <Typography variant={'small'}>
+                {summary.latestNote.createdAt ? format(summary.latestNote.createdAt, DateFormat.DAY_MONTH_YEAR) : null}
+              </Typography>
             </Stack>
           </Stack>
         </>
