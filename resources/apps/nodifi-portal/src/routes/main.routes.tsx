@@ -1,6 +1,7 @@
 import { AuthenticationLayout } from '@/components/Layout/AuthenticationLayout.component';
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ErrorLayout } from '@/components/Layout/ErrorLayout.component';
+import { UnauthenticatedRedirect } from '@/components/UnauthenticatedRedirect.component';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v7';
 import { ensuresUnauthenticated, ProtectedRoute } from '@nodifi/auth';
 import { crmLoader, CrmLoaderData, redirectsLegacyV2Routes } from '@nodifi/loaders';
@@ -8,7 +9,7 @@ import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.pat
 import { ApplicationErrorBoundary, BrokerHubProvider, HandleViteModuleError, PageLoader } from '@nodifi/ui';
 import { convertModule, queryKeys } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router';
+import { redirect, RouteObject, RouterProvider } from 'react-router';
 import { applicationsRoutes } from './applications.routes';
 import { authenticationRoutes } from './authentication.routes';
 import { bankStatementsRoutes } from './bankStatements.routes';
@@ -37,6 +38,10 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
         path: 'v2/*',
       },
       {
+        path: paths.embedUnauthenticated.path,
+        lazy: async () => await import('../pages/UnauthenticatedEmbed.page').then(convertModule()),
+      },
+      {
         path: paths.home.path,
         loader: () => redirect(paths.applications.href()),
       },
@@ -61,7 +66,7 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
         element: (
           <ProtectedRoute
             onLoading={<PageLoader isLoading />}
-            onUnAuthenticated={<Navigate to={paths.login.href()} />}
+            onUnAuthenticated={<UnauthenticatedRedirect />}
             onAuthenticated={<DefaultLayout />}
           />
         ),

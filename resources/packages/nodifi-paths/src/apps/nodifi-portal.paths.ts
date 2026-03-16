@@ -37,6 +37,10 @@ export const nodifiPortalPaths = createPaths({
       href: () => 'credit-paper/create' as const,
     },
   },
+  embedUnauthenticated: {
+    path: 'embed-unauthenticated',
+    href: () => '/embed-unauthenticated' as const,
+  },
   clientDocumentSigned: {
     path: 'client-document-signed',
     href: () => '/client-document-signed' as const,

@@ -18,10 +18,6 @@ export const ProtectedRoute = ({
   }
 
   if (!authenticated) {
-    console.log(
-      `User is not authenticated, redirecting to login from current path: ${window.location.pathname}`,
-    );
-
     return onUnAuthenticated;
   }
 

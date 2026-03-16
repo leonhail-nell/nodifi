@@ -1,4 +1,5 @@
 import { setDatadogUser } from "@nodifi/datadog";
+import { TypeOfEnumsCrm } from "@nodifi/types";
 import { useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -34,10 +35,17 @@ export const useAuthClient = ({
     user?: App.Data.UserData;
     authenticated?: boolean;
     isLoading: boolean;
-  }>({ user: undefined, authenticated: undefined, isLoading: true });
+    crm?: TypeOfEnumsCrm;
+  }>({
+    user: undefined,
+    authenticated: undefined,
+    isLoading: true,
+    crm: undefined,
+  });
   const user = sanctumState.user;
   const authenticated = sanctumState.authenticated;
   const isLoading = sanctumState.isLoading;
+  const crm = sanctumState.crm;
   const isInitialized = useRef(false);
   const queryClient = useQueryClient();
 
@@ -47,7 +55,12 @@ export const useAuthClient = ({
 
   const setUser = useCallback(
     (user: App.Data.UserData, authenticated: boolean = true) => {
-      setSanctumState((prev) => ({ ...prev, user, authenticated }));
+      setSanctumState((prev) => ({
+        ...prev,
+        user,
+        authenticated,
+        crm: user.defaultGroup?.crm ?? undefined,
+      }));
       setDatadogUser({ currentUser: user });
     },
     [],
@@ -133,11 +146,12 @@ export const useAuthClient = ({
     } catch (error) {
       console.warn("Logout API call failed: ", error);
     } finally {
-      setSanctumState({
+      setSanctumState((prev) => ({
+        ...prev,
         user: undefined,
         authenticated: false,
         isLoading: false,
-      });
+      }));
 
       setDatadogUser({ currentUser: null });
 
@@ -404,6 +418,7 @@ export const useAuthClient = ({
 
   return {
     user,
+    crm,
     authenticated,
     login,
     isLoading,

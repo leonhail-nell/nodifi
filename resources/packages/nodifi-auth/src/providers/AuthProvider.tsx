@@ -10,6 +10,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({
 }) => {
   const {
     user,
+    crm,
     authenticated,
     login,
     logout,
@@ -32,6 +33,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({
   const authContextValue: AuthContextType = useMemo(
     () => ({
       user,
+      crm,
       authenticated,
       login,
       logout,
@@ -60,6 +62,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({
       twoFactorVerifyCode,
       twoFactorResend,
       user,
+      crm,
       resetPassword,
       accountSetup,
       csrf,

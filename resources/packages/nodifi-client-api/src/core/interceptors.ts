@@ -1,5 +1,5 @@
-import { AxiosInstance, AxiosResponse } from "axios";
 import { getAuthInstance } from "@nodifi/auth";
+import { AxiosInstance, AxiosResponse } from "axios";
 
 export const setupInterceptors = (
   axiosInstance: AxiosInstance,
