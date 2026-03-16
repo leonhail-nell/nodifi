@@ -49,6 +49,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Laravel\Passport\Contracts\OAuthenticatable;
 use Laravel\Passport\HasApiTokens;
 use Laravel\Pennant\Concerns\HasFeatures;
 use RuntimeException;
@@ -71,7 +72,7 @@ use Spatie\Activitylog\Traits\CausesActivity;
     LodataString(name: 'email', source: 'email'),
 ]
 #[ObservedBy(UserObserver::class)]
-class User extends Authenticatable implements LodataReadonly
+class User extends Authenticatable implements LodataReadonly, OAuthenticatable
 {
     use CausesActivity;
     use HasApiTokens;

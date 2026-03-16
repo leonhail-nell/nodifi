@@ -2,15 +2,15 @@
 
 return [
     /*
-     |--------------------------------------------------------------------------
-     | Passport Guard
-     |--------------------------------------------------------------------------
-     |
-     | Here you may specify which authentication guard Passport will use when
-     | authenticating users. This value should correspond with one of your
-     | guards that is already present in your "auth" configuration file.
-     |
-     */
+    |--------------------------------------------------------------------------
+    | Passport Guard
+    |--------------------------------------------------------------------------
+    |
+    | Here you may specify which authentication guard Passport will use when
+    | authenticating users. This value should correspond with one of your
+    | guards that is already present in your "auth" configuration file.
+    |
+    */
 
     'guard' => 'api',
 
@@ -31,49 +31,26 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Client UUIDs
+    | Passport Database Connection
     |--------------------------------------------------------------------------
     |
-    | By default, Passport uses auto-incrementing primary keys when assigning
-    | IDs to clients. However, if Passport is installed using the provided
-    | --uuids switch, this will be set to "true" and UUIDs will be used.
+    | By default, Passport's models will utilise your application's default
+    | database connection. If you wish to use a different connection you
+    | may specify the configured name of the database connection here.
     |
     */
 
-    'client_uuids' => false,
+    'connection' => env('PASSPORT_CONNECTION'),
 
     /*
     |--------------------------------------------------------------------------
-    | Personal Access Client
+    | Token Expiry
     |--------------------------------------------------------------------------
     |
-    | If you enable client hashing, you should set the personal access client
-    | ID and unhashed secret within your environment file. The values will
-    | get used while issuing fresh personal access tokens to your users.
+    | Application-specific token expiry values. These are read by the custom
+    | App\Providers\PassportServiceProvider to configure token lifetimes.
     |
     */
-
-    'personal_access_client' => [
-        'id' => env('PASSPORT_PERSONAL_ACCESS_CLIENT_ID'),
-        'secret' => env('PASSPORT_PERSONAL_ACCESS_CLIENT_SECRET'),
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Passport Storage Driver
-    |--------------------------------------------------------------------------
-    |
-    | This configuration value allows you to customize the storage options
-    | for Passport, such as the database connection that should be used
-    | by Passport's internal database models which store tokens, etc.
-    |
-    */
-
-    'storage' => [
-        'database' => [
-            'connection' => null,
-        ],
-    ],
 
     'token_expires_in' => env('PASSPORT_TOKEN_EXPIRES_IN_MINUTES', 5),
 
