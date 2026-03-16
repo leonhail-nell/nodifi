@@ -214,7 +214,7 @@ class KnockOuts implements Definitions
 
     private function loanAmountDocRules(): bool
     {
-        return $this->input->amountRequired < 500_000;
+        return $this->input->amountRequired < Definitions::FULL_DOC_RULE_MAXIMUM_LOAN_AMOUNT;
     }
 
     private function gstDocRules(): bool

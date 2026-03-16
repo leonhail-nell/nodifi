@@ -68,4 +68,6 @@ interface Definitions
     public const float RATE_LOADING_REFINANCE = 1.0;
 
     public const float RISK_FEE = 0.0;
+
+    public const int FULL_DOC_RULE_MAXIMUM_LOAN_AMOUNT = 2_000_000;
 }
