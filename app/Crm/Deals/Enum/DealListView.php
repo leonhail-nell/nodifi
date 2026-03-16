@@ -27,4 +27,6 @@ enum DealListView: string
     case MyApproved = 'myApproved';
 
     case MyCommitted = 'myCommitted';
+
+    case MySettlements = 'mySettlements';
 }

@@ -602,6 +602,76 @@ describe('my approved filter', function () {
     });
 });
 
+describe('my settlements filter', function () {
+    it('returns only settled applications owned by the requesting user', function () {
+        $this->travel(25)->days(function () {
+            Application::factory()
+                ->for($this->user, 'owner')
+                ->consumerIndividual()
+                ->settled()
+                ->createMany(3);
+        });
+
+        $result = $this->action->__invoke(
+            user: $this->user,
+            view: DealListView::MySettlements,
+        );
+
+        expect($result)
+            ->toHaveCount(3)
+            ->each(fn ($application) => $application
+                ->owner_user_id->toBe($this->user->id)
+                ->status->value->toBe(ApplicationStatus::closedWon()->value)
+            );
+    });
+
+    it('returns empty when the user has no settled applications', function () {
+        $result = $this->action->__invoke(
+            user: $this->gam,
+            view: DealListView::MySettlements,
+        );
+
+        expect($result)->toHaveCount(0);
+    });
+
+    it('can combine with other filters', function () {
+        $this->travel(15)->days(function () {
+            Application::factory()
+                ->for($this->user, 'owner')
+                ->consumerIndividual()
+                ->settled()
+                ->createMany(2)
+                ->each(fn (Application $application) => $application->loan->update([
+                    'product_type' => ProductType::ConsumerLoan->value,
+                ]));
+        });
+
+        $this->travel(20)->days(function () {
+            Application::factory()
+                ->for($this->user, 'owner')
+                ->commercialEntity()
+                ->settled()
+                ->createMany(3)
+                ->each(fn (Application $application) => $application->loan->update([
+                    'product_type' => ProductType::ChattelMortgageSSA->value,
+                ]));
+        });
+
+        // Without product filter: 2 + 3 = 5
+        expect($this->action->__invoke(
+            user: $this->user,
+            view: DealListView::MySettlements,
+        ))->toHaveCount(5);
+
+        // With product filter: only the 2 consumer loan ones
+        expect($this->action->__invoke(
+            user: $this->user,
+            view: DealListView::MySettlements,
+            productTypes: [ProductType::ConsumerLoan],
+        ))->toHaveCount(2);
+    });
+});
+
 describe('recently viewed filter', function () {
     it('returns only applications the user has recently viewed', function () {
         // Create activity log entries for the user viewing some applications

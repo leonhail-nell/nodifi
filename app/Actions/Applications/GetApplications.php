@@ -119,6 +119,10 @@ final readonly class GetApplications
                 ->where('applications.owner_user_id', $user->id)
                 ->where('applications.status', ApplicationStatus::committed())
             )
+            ->when($view === DealListView::MySettlements, fn (Builder $query) => $query
+                ->where('applications.owner_user_id', $user->id)
+                ->where('applications.status', ApplicationStatus::closedWon())
+            )
             ->when(filled($statuses), fn (Builder $query) => $query
                 ->whereIn('status', $statuses)
             )
@@ -217,7 +221,7 @@ final readonly class GetApplications
             $this->applySorting($query, $sortField, (string) $sortOrder);
         } else {
             $query->orderByDesc(match ($view) {
-                DealListView::MyReview, DealListView::MySubmitted, DealListView::MyApproved, DealListView::MyCommitted => 'applications.updated_at',
+                DealListView::MyReview, DealListView::MySubmitted, DealListView::MyApproved, DealListView::MyCommitted, DealListView::MySettlements => 'applications.updated_at',
                 default => 'applications.created_at',
             });
         }
