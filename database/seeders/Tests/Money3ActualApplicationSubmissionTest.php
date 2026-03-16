@@ -2,6 +2,7 @@
 
 namespace Database\Seeders\Tests;
 
+use App\Actions\Applications\CalculateApplication;
 use App\Enums\LenderSlug;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
@@ -22,8 +23,6 @@ use App\Nodifi\Enum\Kinds\Income as KindsIncome;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
-use App\Nodifi\Service;
-use App\Nodifi\Services\CalculateService;
 use App\User;
 use Database\Seeders\Terms\TermSeeder;
 use Illuminate\Database\Seeder;
@@ -395,11 +394,6 @@ class Money3ActualApplicationSubmissionTest extends Seeder
         $part3->child()->associate($secondary);
         $part3->save();
 
-        Service::$routeName = 'calculate';
-        (new CalculateService([
-            'data' => [
-                'application-id' => $application->id,
-            ],
-        ], false))->run();
+        (new CalculateApplication())->__invoke($application);
     }
 }

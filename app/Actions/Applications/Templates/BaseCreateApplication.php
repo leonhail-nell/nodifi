@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications\Templates;
 
+use App\Actions\Applications\CalculateApplication;
 use App\Enums\Applications\ProductType;
 use App\Enums\YesNo;
 use App\Events\Application\Created;
@@ -12,7 +13,6 @@ use App\Models\Application\Loan;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
-use App\Nodifi\Services\CalculateService;
 
 abstract class BaseCreateApplication
 {
@@ -39,12 +39,7 @@ abstract class BaseCreateApplication
 
     protected function runCalculation(Models\Application $application): void
     {
-        CalculateService::$routeName = 'calculate';
-        (new CalculateService([
-            'data' => [
-                'application-id' => $application->id,
-            ],
-        ], false))->run();
+        app(CalculateApplication::class)->__invoke($application);
     }
 
     protected function attachLoan(

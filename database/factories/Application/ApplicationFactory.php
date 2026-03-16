@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Actions\Applications\CalculateApplication;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Enums\GstMethod;
@@ -52,8 +53,6 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
-use App\Nodifi\Service;
-use App\Nodifi\Services\CalculateService;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\User;
 use Carbon\CarbonInterface;
@@ -913,13 +912,7 @@ class ApplicationFactory extends Factory
                 Box::factory()->make()
             );
 
-            Service::$routeName = 'calculate';
-
-            (new CalculateService([
-                'data' => [
-                    'application-id' => $application->id,
-                ],
-            ], false))->run();
+            app(CalculateApplication::class)->__invoke($application);
         });
     }
 
@@ -1086,13 +1079,7 @@ class ApplicationFactory extends Factory
                 Box::factory()->make()
             );
 
-            Service::$routeName = 'calculate';
-
-            (new CalculateService([
-                'data' => [
-                    'application-id' => $application->id,
-                ],
-            ], false))->run();
+            app(CalculateApplication::class)->__invoke($application);
         });
     }
 
@@ -1190,13 +1177,7 @@ class ApplicationFactory extends Factory
                 Box::factory()->make()
             );
 
-            Service::$routeName = 'calculate';
-
-            (new CalculateService([
-                'data' => [
-                    'application-id' => $application->id,
-                ],
-            ], false))->run();
+            app(CalculateApplication::class)->__invoke($application);
         });
     }
 
@@ -1229,13 +1210,7 @@ class ApplicationFactory extends Factory
                 Box::factory()->make()
             );
 
-            Service::$routeName = 'calculate';
-
-            (new CalculateService([
-                'data' => [
-                    'application-id' => $application->id,
-                ],
-            ], false))->run();
+            app(CalculateApplication::class)->__invoke($application);
         });
     }
 
@@ -1328,13 +1303,7 @@ class ApplicationFactory extends Factory
             $part3->child()->associate($person1);
             $part3->save();
 
-            Service::$routeName = 'calculate';
-
-            (new CalculateService([
-                'data' => [
-                    'application-id' => $application->id,
-                ],
-            ], false))->run();
+            app(CalculateApplication::class)->__invoke($application);
         });
     }
 
@@ -1439,13 +1408,7 @@ class ApplicationFactory extends Factory
                 Box::factory()->make()
             );
 
-            Service::$routeName = 'calculate';
-
-            (new CalculateService([
-                'data' => [
-                    'application-id' => $application->id,
-                ],
-            ], false))->run();
+            app(CalculateApplication::class)->__invoke($application);
         });
     }
 
@@ -1472,13 +1435,7 @@ class ApplicationFactory extends Factory
             $part->child()->associate($person);
             $part->save();
 
-            Service::$routeName = 'calculate';
-
-            (new CalculateService([
-                'data' => [
-                    'application-id' => $application->id,
-                ],
-            ], false))->run();
+            app(CalculateApplication::class)->__invoke($application);
         });
     }
 
@@ -1554,13 +1511,7 @@ class ApplicationFactory extends Factory
                 Purchase::factory()->make()
             );
 
-            Service::$routeName = 'calculate';
-
-            (new CalculateService([
-                'data' => [
-                    'application-id' => $application->id,
-                ],
-            ], false))->run();
+            app(CalculateApplication::class)->__invoke($application);
         });
     }
 
@@ -1585,13 +1536,7 @@ class ApplicationFactory extends Factory
             $part->child()->associate($person);
             $part->save();
 
-            Service::$routeName = 'calculate';
-
-            (new CalculateService([
-                'data' => [
-                    'application-id' => $application->id,
-                ],
-            ], false))->run();
+            app(CalculateApplication::class)->__invoke($application);
         });
     }
 
@@ -1667,13 +1612,7 @@ class ApplicationFactory extends Factory
                 Purchase::factory()->make()
             );
 
-            Service::$routeName = 'calculate';
-
-            (new CalculateService([
-                'data' => [
-                    'application-id' => $application->id,
-                ],
-            ], false))->run();
+            app(CalculateApplication::class)->__invoke($application);
         });
     }
 
@@ -1838,13 +1777,7 @@ class ApplicationFactory extends Factory
                 Box::factory()->make()
             );
 
-            Service::$routeName = 'calculate';
-
-            (new CalculateService([
-                'data' => [
-                    'application-id' => $application->id,
-                ],
-            ], false))->run();
+            app(CalculateApplication::class)->__invoke($application);
         });
     }
 

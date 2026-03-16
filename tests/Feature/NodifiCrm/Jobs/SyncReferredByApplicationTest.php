@@ -47,6 +47,10 @@ beforeEach(function () {
 
 describe(SyncReferredByApplication::class, function () {
     it('should skip sync if referrer does not use NodifiCRM', function () {
+        $application = Application::factory()
+            ->coPilotApplication()
+            ->createQuietly();
+
         Log::shouldReceive('info')->with('Referrer does not use NodifiCRM, skipping sync')->once();
 
         Saloon::fake([
@@ -55,10 +59,6 @@ describe(SyncReferredByApplication::class, function () {
                 'instance_url' => 'https://fake.salesforce.com',
             ]),
         ]);
-
-        $application = Application::factory()
-            ->coPilotApplication()
-            ->createQuietly();
 
         SyncReferredByApplication::dispatchSync($application);
     });

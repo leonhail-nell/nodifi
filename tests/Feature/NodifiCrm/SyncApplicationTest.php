@@ -221,6 +221,15 @@ it('syncs application information to an opportunity with no settlement date', fu
 });
 
 it('handles when no opportunity is not found', function () {
+    $application = Application::factory()->consumerIndividual()->createQuietly([
+        'id' => 25,
+        'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
+    ]);
+
+    $application->group->forceFill([
+        'crm' => Crm::NodifiCRM,
+    ])->save();
+
     Log::shouldReceive('info')->with('No opportunities with an application id (25) could be found.')->once();
 
     Saloon::fake([
@@ -245,15 +254,6 @@ it('handles when no opportunity is not found', function () {
             return MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 404);
         },
     ]);
-
-    $application = Application::factory()->consumerIndividual()->createQuietly([
-        'id' => 25,
-        'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
-    ]);
-
-    $application->group->forceFill([
-        'crm' => Crm::NodifiCRM,
-    ])->save();
 
     SyncApplicationToNodifiCrm::dispatch($application);
 });

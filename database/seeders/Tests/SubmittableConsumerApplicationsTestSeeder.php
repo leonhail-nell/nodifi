@@ -2,6 +2,7 @@
 
 namespace Database\Seeders\Tests;
 
+use App\Actions\Applications\CalculateApplication;
 use App\Enums\LenderSlug;
 use App\Lenders\Integrations\FinanceOne\Enum\LicenceClass;
 use App\Lenders\Integrations\FinanceOne\Enum\ProductType;
@@ -44,8 +45,6 @@ use App\Nodifi\Enum\Values\Lookups\Wisr\Industry;
 use App\Nodifi\Enum\Values\Lookups\Wisr\Occupation;
 use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
-use App\Nodifi\Service;
-use App\Nodifi\Services\CalculateService;
 use App\User;
 use Database\Seeders\Terms\TermSeeder;
 use Illuminate\Database\Seeder;
@@ -795,12 +794,7 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
             );
         }
 
-        Service::$routeName = 'calculate';
-        (new CalculateService([
-            'data' => [
-                'application-id' => $application->id,
-            ],
-        ], false))->run();
+        (new CalculateApplication())->__invoke($application);
     }
 
     private function setupLenderConnectors()

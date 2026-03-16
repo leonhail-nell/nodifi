@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders\Tests;
 
+use App\Actions\Applications\CalculateApplication;
 use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Macquarie\Enum\AssetSubtype;
 use App\Lenders\Integrations\Macquarie\Enum\BeneficiaryType;
@@ -32,8 +33,6 @@ use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
-use App\Nodifi\Service;
-use App\Nodifi\Services\CalculateService;
 use App\User;
 use Database\Seeders\Terms\TermSeeder;
 use Illuminate\Database\Seeder;
@@ -527,11 +526,6 @@ class MacquarieConsumerApplicationTestSeeder extends Seeder
             Reference::factory()->landlord()->create()
         );
 
-        Service::$routeName = 'calculate';
-        (new CalculateService([
-            'data' => [
-                'application-id' => $application->id,
-            ],
-        ], false))->run();
+        (new CalculateApplication())->__invoke($application);
     }
 }

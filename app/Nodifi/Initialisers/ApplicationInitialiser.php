@@ -2,14 +2,13 @@
 
 namespace App\Nodifi\Initialisers;
 
+use App\Actions\Applications\CalculateApplication;
 use App\Events\Application\Created;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\Group;
 use App\Models\Application\Occupancy;
-use App\Nodifi\Service;
 use App\Nodifi\Services\AppTemplateService;
-use App\Nodifi\Services\CalculateService;
 use Illuminate\Support\Facades\Event;
 
 abstract class ApplicationInitialiser
@@ -131,13 +130,7 @@ abstract class ApplicationInitialiser
      */
     protected function calculate(): void
     {
-        Service::$routeName = 'calculate';
-
-        (new CalculateService([
-            'data' => [
-                'application-id' => $this->application->id,
-            ],
-        ], false))->run();
+        app(CalculateApplication::class)->__invoke($this->application);
     }
 
     /**
