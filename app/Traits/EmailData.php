@@ -2,8 +2,6 @@
 
 namespace App\Traits;
 
-use Illuminate\Support\Facades\Password;
-
 trait EmailData
 {
     public static function getErrorPushtoSF($data)
@@ -87,29 +85,6 @@ trait EmailData
         ];
 
         return $data;
-    }
-
-    public function getInviteApplicantEmailBody($data)
-    {
-        $urlRedirect = data_get($data, 'urlRedirect');
-        $guid = data_get($data, 'application.guid');
-        $user = data_get($data, 'user');
-
-        $token = Password::broker()->getRepository()->create($user);
-
-        $urlRedirect = empty($urlRedirect) ? null : getTokenisedUrl("{$urlRedirect}?app={$guid}", $token);
-
-        return [
-            'token' => $token,
-            'guid' => $guid,
-            'url' => $urlRedirect,
-            'tenant' => getCurrentTenant(),
-            'is-recently-invited' => $user->isRecentlyInvited() ?? false,
-            'applicant-details' => [
-                'email' => $user->email,
-                'username' => $user->username,
-            ],
-        ];
     }
 
     public function getFlowCompletedByApplicantBody($application, $applicant, $applicantPerson)

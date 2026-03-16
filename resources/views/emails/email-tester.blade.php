@@ -65,8 +65,7 @@
 								    	applicant
 								    	<ul>
 											<li><a href="?template=users.applicant.welcome&to={{ $to }}" target="_blank">welcome</a></li>
-											<li><a href="?template=users.applicant.invite-to-edit&to={{ $to }}" target="_blank">invite-to-edit</a></li>
-											<li><a href="?template=users.applicant.completed-flow&to={{ $to }}" target="_blank">completed-flow</a></li>
+												<li><a href="?template=users.applicant.completed-flow&to={{ $to }}" target="_blank">completed-flow</a></li>
 								    	</ul>
 							    	</li>
 						    	</ul>

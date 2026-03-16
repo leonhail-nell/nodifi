@@ -89,7 +89,6 @@ export { usePrintIndividualApplication } from './Applications/usePrintIndividual
 export { useReadOnlyRoleTree } from './Applications/useReadOnlyRoleTree';
 export { useResendBid } from './Applications/useResendBid';
 export { useSendBid } from './Applications/useSendBid';
-export { useSendFactFind } from './Applications/useSendFactFind';
 export { useSendPrivacyAndCreditGuide } from './Applications/useSendPrivacyAndCreditGuide';
 export { useSubmitApiStatus } from './Applications/useSubmitApiStatus';
 export { useSubmitCoPilotApplication } from './Applications/useSubmitCoPilotApplication';

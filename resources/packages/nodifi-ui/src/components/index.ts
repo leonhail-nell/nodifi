@@ -140,7 +140,6 @@ export { SendBankStatementRequestDrawer } from './Applications/SendBankStatement
 export { SendBIDOrCPDDocumentDrawer } from './Applications/SendBIDOrCPDDocumentDrawer.component';
 export { SendDocumentsDialog } from './Applications/SendDocumentsDialog.component';
 export { SendDocumentsIndividualDetails } from './Applications/SendDocumentsIndividualDetails.component';
-export { SendFactFindDialog } from './Applications/SendFactFindDialog.component';
 export { SendPrivacyPolicyAndCreditGuideDialog } from './Applications/SendPrivacyPolicyAndCreditGuideDialog.component';
 export { ServicingMonthlyExpenses } from './Applications/ServicingMonthlyExpenses.component';
 export { ServicingMonthlyIncome } from './Applications/ServicingMonthlyIncome.component';

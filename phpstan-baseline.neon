@@ -595,18 +595,6 @@ parameters:
 			path: app/Actions/Widget/UpdateLeadFromTarget.php
 
 		-
-			message: '#^Parameter \#1 \$application of method App\\Actions\\Applications\\InviteApplicant\:\:__invoke\(\) expects App\\Models\\Application\\Application, App\\Models\\Application\\Application\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Actions/Widget/UpdateLeadFromTarget.php
-
-		-
-			message: '#^Parameter \#2 \$email of method App\\Actions\\Applications\\InviteApplicant\:\:__invoke\(\) expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Actions/Widget/UpdateLeadFromTarget.php
-
-		-
 			message: '#^Cannot call method application\(\) on App\\Models\\Application\\Address\|null\.$#'
 			identifier: method.nonObject
 			count: 1
@@ -7835,12 +7823,6 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Exceptions/Handler.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Exceptions/InviteApplicantException.php
 
 		-
 			message: '#^Match arm comparison between string\|null and App\\Enums\\Crm\:\:MyCRM is always false\.$#'
@@ -19823,18 +19805,6 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Nodifi/Services/GenerateBidPdfService.php
-
-		-
-			message: '#^Cannot access property \$name on App\\Models\\Application\\Group\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/InviteApplicantService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/InviteApplicantService.php
 
 		-
 			message: '#^Cannot call method update\(\) on App\\Models\\Application\\Business\|null\.$#'

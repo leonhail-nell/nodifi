@@ -39,7 +39,6 @@ export const Modal = {
   AmortisationCalculatorRepaymentRounding: 'amortisation-calculator-repayment-rounding-dialog',
   SearchAbnDrawer: 'search-abn-drawer',
   SendPrivacyPolicyAndCreditGuideDialog: 'send-privacy-policy-and-credit-guide-dialog',
-  SendFactFindDialog: 'send-fact-find-dialog',
   SubmitCoPilotDialog: 'submit-co-pilot-dialog',
   SendBIDOrCPDDocumentDrawer: 'send-bid-or-cpd-document-drawer',
   EditBidSecondaryLenderDrawer: 'edit-bid-secondary-lender-drawer',

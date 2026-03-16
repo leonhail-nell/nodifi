@@ -5,10 +5,6 @@ return [
         'leads_quote' => "Hi :name,\nThank you for requesting a finance quote. One of the team members from Online Loans Team will be in touch with you shortly to discuss.",
     ],
 
-    'nodifi' => [
-        'invite_applicant' => "Hi :firstName,\nPlease click the link below to start your application.\n:url\nRegards,\n:sender",
-    ],
-
     'privacy' => [
         'cgaq' => "Hi :name,\nThe link below will take you to our privacy consent, credit guide and quote form to sign securely. Please sign both sections to accept the terms. If you have any questions, you can reach out to your broker directly.\n:url",
         'privacy' => "Hi :name,\nThe link below will take you to our privacy consent form to sign securely. Please sign the document to accept the terms. If you have any questions, you can reach out to your broker directly.\n:url",

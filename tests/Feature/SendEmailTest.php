@@ -162,39 +162,6 @@ class SendEmailTest extends TenantedTestCase
     }
 
     #[Test]
-    public function it_sends_correct_applicant_invite_email(): void
-    {
-        /** @var \App\User $user */
-        $user = User::factory()->make();
-
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->make();
-
-        $data = (object) [
-            'to' => $user->email,
-            'bcc' => 'websupport@nodifi.com.au',
-            'subject' => 'Welcome to testing',
-            'body' => (new EmailSender())->getInviteApplicantEmailBody((object) [
-                'application' => $application,
-                'user' => $user,
-            ]),
-            'template' => 'emails/templates/users/applicant/invite-to-edit',
-        ];
-
-        (new EmailController($data))->sendMail();
-
-        Mail::assertSent(SendMail::class, function (SendMail $mail) use ($user, $application) {
-            return $mail->hasTo($user->email)
-                && $mail->hasBcc('websupport@nodifi.com.au')
-                && ! is_null($mail->data->body['token'])
-                && $mail->data->body['guid'] === $application->guid
-                && $mail->data->body['tenant'] === 'Nodifi'
-                && $mail->data->body['applicant-details']['email'] === $user->email
-                && $mail->data->body['applicant-details']['username'] === $user->username;
-        });
-    }
-
-    #[Test]
     public function it_sends_correct_flow_completed_by_applicant_email(): void
     {
         /** @var \App\User $applicant */

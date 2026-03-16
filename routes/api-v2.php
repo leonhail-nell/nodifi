@@ -579,7 +579,6 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::patch('change-application-owner', Enablement\ChangeApplicationOwnerController::class)->name('change-application-owner');
                 Route::patch('toggle-application-locked', Enablement\ToggleApplicationLockedController::class)->name('toggle-application-locked');
                 Route::get('individual-details', Enablement\IndividualDetailsController::class)->name('individual-details');
-                Route::post('invite-applicant', Enablement\InviteApplicantController::class)->name('invite-applicant');
                 Route::get('loan-details', Enablement\GetLoanDetailsController::class)->name('loan-details');
                 Route::patch('loan-details', Enablement\UpdateLoanDetailsController::class)->name('loan-details.update');
                 Route::post('loan-details/calculate', Enablement\CalculateLoanDetailsController::class)->name('loan-details.calculate');

@@ -6,7 +6,6 @@ use App\Events\Application\Adopted as ApplicationAdopted;
 use App\Events\Application\Cloned as ApplicationCloned;
 use App\Events\Application\Converted as ApplicationConvert;
 use App\Events\Application\Created as ApplicationCreated;
-use App\Events\Application\Invited as ApplicationInvitation;
 use App\Events\Application\Submitted as ApplicationSubmitted;
 use App\Events\Application\Template as ApplicationTemplate;
 use App\Events\Bid\GeneratedPdf as BidGeneratedPdf;
@@ -50,7 +49,6 @@ class EventLogEventSubscriber
         // Application
         $events->listen(ApplicationAdopted::class, $logFunction);
         $events->listen(ApplicationCreated::class, $logFunction);
-        $events->listen(ApplicationInvitation::class, $logFunction);
         $events->listen(ApplicationCloned::class, $logFunction);
         $events->listen(ApplicationSubmitted::class, $logFunction);
         $events->listen(ApplicationTemplate::class, $logFunction);

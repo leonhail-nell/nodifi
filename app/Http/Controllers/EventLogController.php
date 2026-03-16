@@ -37,7 +37,6 @@ class EventLogController extends Controller
                 break;
 
             case Application::EVENTS['created']:
-            case Application::EVENTS['invite']:
             case Application::EVENTS['clone']:
             case Application::EVENTS['template']:
             case Application::EVENTS['convert']:

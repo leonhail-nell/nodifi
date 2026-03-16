@@ -2,7 +2,6 @@
 
 namespace App\Listeners;
 
-use App\Events\Application\Invited;
 use Illuminate\Events\Dispatcher;
 
 class UserEventSubscriber
@@ -50,9 +49,5 @@ class UserEventSubscriber
     /**
      * Register the listeners for the subscriber.
      */
-    public function subscribe(Dispatcher $events)
-    {
-        $events->listen(Invited::class, [self::class, 'addDefaultRole']);
-        $events->listen(Invited::class, [self::class, 'addDefaultSetting']);
-    }
+    public function subscribe(Dispatcher $events) {}
 }

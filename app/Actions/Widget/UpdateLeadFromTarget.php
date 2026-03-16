@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Actions\Widget;
 
-use App\Actions\Applications\InviteApplicant;
 use App\Enums\Widget\Target;
 use App\Events\Lead\Created;
 use App\Mail\SendMail;
@@ -14,25 +13,14 @@ use Illuminate\Support\Facades\Mail;
 
 class UpdateLeadFromTarget
 {
-    public function __construct(
-        private InviteApplicant $inviteApplicantAction,
-    ) {}
-
     public function __invoke(Lead $lead, Target $target): void
     {
         match ($target) {
-            Target::Invite => $this->expandLead($lead)->inviteApplicant($lead)->sendNewLeadEmail($lead),
+            Target::Invite => $this->expandLead($lead)->sendNewLeadEmail($lead),
             Target::Draft => $this->expandLead($lead)->sendNewLeadEmail($lead),
-            Target::SubmitInvite => $this->expandLead($lead)->submitToReferralHub($lead)->inviteApplicant($lead)->sendNewLeadEmail($lead),
+            Target::SubmitInvite => $this->expandLead($lead)->submitToReferralHub($lead)->sendNewLeadEmail($lead),
             default => $this->submitToReferralHub($lead),
         };
-    }
-
-    private function inviteApplicant(Lead $lead): self
-    {
-        $this->inviteApplicantAction->__invoke($lead->application, $lead->person_1_email);
-
-        return $this;
     }
 
     private function expandLead(Lead $lead): self

@@ -60,7 +60,7 @@ class EventsTableSeeder extends Seeder
             ],
             [
                 'id' => 7,
-                'name' => Models\Application::EVENTS['invite'],
+                'name' => 'run.invite',
             ],
             [
                 'id' => 8,
