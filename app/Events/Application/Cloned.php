@@ -1,37 +1,30 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Events\Application;
 
+use App\Models\Application\Application;
 use App\User;
 use Illuminate\Foundation\Events\Dispatchable;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 
-class Cloned
+final readonly class Cloned
 {
-    use Dispatchable;
-
-    public $application;
-
-    public $clonedApp;
-
-    public ?string $eventName;
-
-    public ?User $user;
+    use Dispatchable, SerializesModels;
 
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct($sourceApp, $clonedApp)
-    {
-        $this->user = Auth::user();
-        $this->application = $sourceApp;
-        $this->clonedApp = $clonedApp;
-
-        $this->eventName = $sourceApp::EVENTS['clone'] ?? null;
-
+    public function __construct(
+        public Application $application,
+        public Application $clonedApp,
+        public User $user,
+        public string $eventName = Application::EVENTS['clone'],
+    ) {
         Log::info('EVENT: Application cloned.', [
             'requesting-user-id' => $this->user->id,
             'source-application-id' => $this->application->id,

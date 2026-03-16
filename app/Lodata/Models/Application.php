@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Lodata\Models;
 
+use App\Actions\Applications\CloneApplication;
 use App\Calculators\StructuredPayments\AmortisationReport;
 use App\Models\Application\Application as NodifiApplication;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
-use App\Nodifi\Services\AppCloneService;
+use App\User;
 use Flat3\Lodata\Attributes\LodataBoolean;
 use Flat3\Lodata\Attributes\LodataDate;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
@@ -22,6 +23,7 @@ use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Auth;
 
 #[
     LodataIdentifier('Applications'),
@@ -107,27 +109,32 @@ class Application extends NodifiApplication
         'businesses',
     ];
 
-    public static function boot()
+    public static function boot(): void
     {
         parent::boot();
 
-        self::created(function ($model) {
-            if (! is_null($model->source_application_id && $model->clone == 0)) {
-                AppCloneService::$routeName = 'clone';
-
-                tap(new AppCloneService([
-                    'data' => [
-                        'source-application-id' => $model->source_application_id,
-                        'destination-application-id' => $model->id,
-                    ],
-                ], false))->run();
-
-                // Any application cloned via NodifiCRM should end up in the lead status of New / New
-                $model->update([
-                    'status' => ApplicationStatus::new(),
-                    'stage' => ApplicationStage::new(),
-                ]);
+        self::created(function (self $model) {
+            if (is_null($model->source_application_id) || $model->clone != 0) {
+                return;
             }
+
+            /** @var NodifiApplication $sourceApplication */
+            $sourceApplication = NodifiApplication::with('owner')->findOrFail($model->source_application_id);
+
+            /** @var User $user */
+            $user = Auth::user() ?? $sourceApplication->owner;
+
+            $clone = app(CloneApplication::class)->__invoke(
+                sourceApplication: $sourceApplication,
+                user: $user,
+                destinationApplication: $model,
+            );
+
+            // Any application cloned via NodifiCRM should end up in the status of New / New
+            $clone->update([
+                'status' => ApplicationStatus::new(),
+                'stage' => ApplicationStage::new(),
+            ]);
         });
     }
 

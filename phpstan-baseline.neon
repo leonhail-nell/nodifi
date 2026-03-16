@@ -67,12 +67,6 @@ parameters:
 			path: app/Actions/Action.php
 
 		-
-			message: '#^Method App\\Actions\\Applications\\CloneApplication\:\:__invoke\(\) should return App\\Models\\Application\\Application but returns App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Actions/Applications/CloneApplication.php
-
-		-
 			message: '#^Parameter \$groupId of method App\\Actions\\Applications\\Templates\\CreateBusinessApplication\:\:__invoke\(\) expects string, int given\.$#'
 			identifier: argument.type
 			count: 1
@@ -7649,18 +7643,6 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Events/Application/Adopted.php
-
-		-
-			message: '#^Cannot access property \$id on App\\User\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Events/Application/Cloned.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Events/Application/Cloned.php
 
 		-
 			message: '#^Cannot access property \$id on App\\User\|null\.$#'
@@ -15517,12 +15499,6 @@ parameters:
 			path: app/Lodata/EloquentEntitySet.php
 
 		-
-			message: '#^Call to function is_null\(\) with bool will always evaluate to false\.$#'
-			identifier: function.impossibleType
-			count: 1
-			path: app/Lodata/Models/Application.php
-
-		-
 			message: '#^Cannot call method supportsStructuredPayments\(\) on string\.$#'
 			identifier: method.nonObject
 			count: 1
@@ -19709,60 +19685,6 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Nodifi/Serviceability/Enum/ResidentialStatus.php
-
-		-
-			message: '#^Cannot access property \$group_id on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/AppCloneService.php
-
-		-
-			message: '#^Cannot access property \$owner on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/AppCloneService.php
-
-		-
-			message: '#^Cannot access property \$owner_user_id on App\\Models\\Application\\Application\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/AppCloneService.php
-
-		-
-			message: '#^Cannot call method application\(\) on class\-string\|object\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/AppCloneService.php
-
-		-
-			message: '#^Cannot call method applicationType\(\) on App\\Models\\Application\\Application\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/AppCloneService.php
-
-		-
-			message: '#^Cannot call method save\(\) on class\-string\|object\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Services/AppCloneService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/AppCloneService.php
-
-		-
-			message: '#^Parameter \#1 \$application of method App\\Nodifi\\Services\\AppCloneService\:\:cloneInto\(\) expects App\\Models\\Application\\Application, App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/AppCloneService.php
-
-		-
-			message: '#^Property App\\Nodifi\\Services\\AppCloneService\:\:\$app \(App\\Models\\Application\\Application\|null\) does not accept App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\>\|null\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: app/Nodifi/Services/AppCloneService.php
 
 		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'

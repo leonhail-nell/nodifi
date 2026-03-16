@@ -7,7 +7,6 @@ use App\Enums\LenderSlug;
 use App\Events\Application\Cloned;
 use App\Models\Application\Application;
 use Database\Seeders\Scenarios\IndividualTrusteeWithYellowGoods;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
 
@@ -16,16 +15,22 @@ uses(TenantedTestCase::class)
 
 it('clones an application', function () {
     Event::fake();
-    Auth::login($this->resolveActor('admin'));
+
+    $user = $this->resolveActor('admin');
 
     $application = $this->seedScenario(IndividualTrusteeWithYellowGoods::class, LenderSlug::Westpac);
 
-    $clone = CloneApplication::make()->__invoke($application);
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $user,
+    );
 
     expect($clone)->toBeInstanceOf(Application::class);
 
-    Event::assertDispatched(Cloned::class, fn (Cloned $e) => $e->eventName === 'run.clone'
-            && $e->application->is($application)
-            && $e->clonedApp->is($clone)
+    Event::assertDispatched(Cloned::class, fn (Cloned $event) => expect($event)
+        ->eventName->toBe('run.clone')
+        ->application->is($application)->toBeTrue()
+        ->clonedApp->is($clone)->toBeTrue()
+        ->user->is($user)->toBeTrue()
     );
 });

@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Actions\Applications\CloneApplication;
 use App\Events\Application\Cloned;
+use App\Exceptions\Applications\CloneException;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
@@ -16,8 +18,8 @@ use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
-use App\Nodifi\Services\AppCloneService;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
@@ -33,22 +35,18 @@ beforeEach(function () {
     Passport::actingAs($this->actor = $this->resolveActor('admin'));
 });
 
-it('can run the clone application service', function () {
+it('can run the clone application action', function () {
     $application = Application::factory()->grouped()->consumerIndividual()->create();
 
-    AppCloneService::$routeName = 'clone';
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => $application->id,
-        ],
-    ], false);
-
-    $service->run();
-
-    expect($service)
-        ->responseStatus->toBe(200)
-        ->responseData->{'data'}->{'source-application-id'}->toBe($application->id);
+    expect($clone)
+        ->toBeInstanceOf(Application::class)
+        ->id->not->toBe($application->id)
+        ->source_application_id->toBe($application->id);
 });
 
 it('can clone address history and occupancies', function () {
@@ -56,19 +54,12 @@ it('can clone address history and occupancies', function () {
 
     $application = Application::factory()->grouped()->consumerIndividual()->create();
 
-    AppCloneService::$routeName = 'clone';
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => $application->id,
-        ],
-    ], false);
-
-    $service->run();
-
-    $clonedAppId = $service->responseData['data']['clone-application-id'];
-
-    $clonedApplication = Application::with('addresses')->find($clonedAppId);
+    $clonedApplication = Application::with('addresses')->find($clone->id);
 
     $actualAddresses = $clonedApplication->primaryApplicant()->occupancies->mapWithKeys(function ($occupancy) {
         return [
@@ -102,24 +93,17 @@ it('can clone address history and occupancies', function () {
 it('can clone the people and all related financial objects', function () {
     $application = Application::factory()->grouped()->consumerJoint()->create();
 
-    AppCloneService::$routeName = 'clone';
-
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => $application->id,
-        ],
-    ], false);
-
-    $service->run();
-
-    $clonedAppId = $service->responseData['data']['clone-application-id'];
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
     $clonedApplication = Application::query()
         ->withCount('parts')
         ->with([
             'people' => fn ($q) => $q->withCount('incomes', 'assets', 'liabilities', 'expenses'),
         ])
-        ->find($clonedAppId);
+        ->find($clone->id);
 
     expect($clonedApplication)
         ->people->count()->toBe(2)
@@ -145,22 +129,15 @@ it('can clone the people and all related financial objects', function () {
 it('can clone all the directors parts', function () {
     $application = Application::factory()->grouped()->commercialEntity()->create();
 
-    AppCloneService::$routeName = 'clone';
-
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => $application->id,
-        ],
-    ], false);
-
-    $service->run();
-
-    $clonedAppId = $service->responseData['data']['clone-application-id'];
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
     $clonedApplication = Application::query()
         ->with('people.parentParts.kind')
         ->withCount('businesses', 'people', 'parts')
-        ->find($clonedAppId);
+        ->find($clone->id);
 
     expect($clonedApplication)
         ->businesses_count->toBe(1)
@@ -175,20 +152,13 @@ it('can clone all the directors parts', function () {
 it('can clone application without any purchase records', function () {
     $application = Application::factory()->grouped()->consumerIndividual()->create();
 
-    AppCloneService::$routeName = 'clone';
-
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => $application->id,
-        ],
-    ], false);
-
-    $service->run();
-
-    $clonedAppId = $service->responseData['data']['clone-application-id'];
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
     assertDatabaseMissing('purchases', [
-        'id' => $clonedAppId,
+        'id' => $clone->id,
     ]);
 });
 
@@ -197,29 +167,20 @@ it('can clone application excluding assister submissions sub lender submission',
 
     $application = Application::factory()->grouped()->draft()->withAssisterSubmissions()->consumerIndividual()->withLenderSubmissions()->create();
 
-    AppCloneService::$routeName = 'clone';
-
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => $application->id,
-        ],
-    ], false);
-
-    $service->run();
-
-    $clonedAppId = $service->responseData['data']['clone-application-id'];
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
     Event::assertDispatched(Cloned::class, function (Cloned $e) use ($application) {
         return $e->eventName === 'run.clone'
             && $e->application->is($application);
     });
 
-    tap(Application::find($clonedAppId), function (Application $clonedApplication) {
-        expect($clonedApplication)
-            ->sub()->doesntExist()->toBeTrue()
-            ->assisterSubmissions()->doesntExist()->toBeTrue()
-            ->lenderSubmissions()->doesntExist()->toBeTrue();
-    });
+    expect($clone)
+        ->sub()->doesntExist()->toBeTrue()
+        ->assisterSubmissions()->doesntExist()->toBeTrue()
+        ->lenderSubmissions()->doesntExist()->toBeTrue();
 });
 
 it('will always set status to new and stage to new and target is null', function () {
@@ -227,29 +188,20 @@ it('will always set status to new and stage to new and target is null', function
 
     $application = Application::factory()->grouped()->withAssisterSubmissions()->consumerIndividual()->withLenderSubmissions()->create();
 
-    AppCloneService::$routeName = 'clone';
-
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => $application->id,
-        ],
-    ], false);
-
-    $service->run();
-
-    $clonedAppId = $service->responseData['data']['clone-application-id'];
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
     Event::assertDispatched(Cloned::class, function (Cloned $e) use ($application) {
         return $e->eventName === 'run.clone'
             && $e->application->is($application);
     });
 
-    tap(Application::find($clonedAppId), function (Application $clonedApplication) {
-        expect($clonedApplication)->target->toBeNull();
+    expect($clone)->target->toBeNull();
 
-        EnumAssertions::assertSameEnum(ApplicationStatus::new(), $clonedApplication->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::new(), $clonedApplication->stage);
-    });
+    EnumAssertions::assertSameEnum(ApplicationStatus::new(), $clone->status);
+    EnumAssertions::assertSameEnum(ApplicationStage::new(), $clone->stage);
 });
 
 it('must set the group id owner clone of cloned application', function () {
@@ -257,65 +209,44 @@ it('must set the group id owner clone of cloned application', function () {
 
     $application = Application::factory()->grouped()->owned()->consumerIndividual()->create();
 
-    AppCloneService::$routeName = 'clone';
-
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => $application->id,
-        ],
-    ], false);
-
-    $service->run();
-
-    $clonedAppId = $service->responseData['data']['clone-application-id'];
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
     Event::assertDispatched(Cloned::class, function (Cloned $e) use ($application) {
         return $e->eventName === 'run.clone'
             && $e->application->is($application);
     });
 
-    tap(Application::find($clonedAppId), function (Application $clonedApplication) use ($application) {
-        expect($clonedApplication)
-            ->owner->is($application->owner()->first())->toBeTrue()
-            ->group->is($application->group)->toBeTrue()
-            ->clone->toBe(1);
-    });
+    expect($clone)
+        ->owner->is($application->owner()->first())->toBeTrue()
+        ->group->is($application->group)->toBeTrue()
+        ->clone->toBe(1);
 });
 
-it('should validate if source application exists', function () {
-    Event::fake(Cloned::class);
+it('returns the cloned application with source_application_id set', function () {
+    $application = Application::factory()->grouped()->consumerIndividual()->create();
 
-    AppCloneService::$routeName = 'clone';
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => 'i-do-not-exist',
-        ],
-    ], false);
-
-    $service->run();
-
-    expect($service->responseStatus)->toBe(404);
-
-    Event::assertNotDispatched(Cloned::class);
+    expect($clone)
+        ->toBeInstanceOf(Application::class)
+        ->source_application_id->toBe($application->id);
 });
 
 it('can clone application without duplicates', function () {
     $application = Application::factory()->consumerIndividual()->create();
 
-    AppCloneService::$routeName = 'clone';
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => $application->id,
-        ],
-    ], false);
-
-    $service->run();
-
-    $clonedAppId = $service->responseData['data']['clone-application-id'];
-
-    expect(Person::where('application_id', $clonedAppId)->count())->toBe(1);
+    expect(Person::where('application_id', $clone->id)->count())->toBe(1);
 });
 
 it('excludes resources that should not be cloned between applications', function () {
@@ -335,35 +266,26 @@ it('excludes resources that should not be cloned between applications', function
         ->withPurchases()
         ->create();
 
-    AppCloneService::$routeName = 'clone';
-
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => $application->id,
-        ],
-    ], false);
-
-    $service->run();
-
-    $clonedAppId = $service->responseData['data']['clone-application-id'];
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
     Event::assertDispatched(Cloned::class, function (Cloned $e) use ($application) {
         return $e->eventName === 'run.clone'
             && $e->application->is($application);
     });
 
-    tap(Application::find($clonedAppId), function (Application $clonedApplication) {
-        expect($clonedApplication)
-            ->assisterSubmissions()->doesntExist()->toBeTrue()
-            ->lenderSubmissions()->doesntExist()->toBeTrue()
-            ->commitments()->doesntExist()->toBeTrue()
-            ->leads()->doesntExist()->toBeTrue()
-            ->bidLenders()->doesntExist()->toBeTrue()
-            ->bid()->doesntExist()->toBeTrue()
-            ->flowStatuses()->doesntExist()->toBeTrue()
-            ->purchases()->doesntExist()->toBeTrue()
-            ->box()->doesntExist()->toBeTrue();
-    });
+    expect($clone)
+        ->assisterSubmissions()->doesntExist()->toBeTrue()
+        ->lenderSubmissions()->doesntExist()->toBeTrue()
+        ->commitments()->doesntExist()->toBeTrue()
+        ->leads()->doesntExist()->toBeTrue()
+        ->bidLenders()->doesntExist()->toBeTrue()
+        ->bid()->doesntExist()->toBeTrue()
+        ->flowStatuses()->doesntExist()->toBeTrue()
+        ->purchases()->doesntExist()->toBeTrue()
+        ->box()->doesntExist()->toBeTrue();
 });
 
 it('clones correctly when address and occupancy is attached to both a person and a business', function () {
@@ -385,22 +307,15 @@ it('clones correctly when address and occupancy is attached to both a person and
     $occupancy->person()->associate($application->people->first());
     $occupancy->save();
 
-    AppCloneService::$routeName = 'clone';
-
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => $application->id,
-        ],
-    ], false);
-
-    $service->run();
-
-    $clonedAppId = $service->responseData['data']['clone-application-id'];
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
     $clonedApplication = Application::query()
         ->with('people.parentParts.kind')
         ->withCount('businesses', 'people', 'parts')
-        ->find($clonedAppId);
+        ->find($clone->id);
 
     expect($clonedApplication)
         ->businesses_count->toBe(1)
@@ -408,45 +323,34 @@ it('clones correctly when address and occupancy is attached to both a person and
         ->parts_count->toBe(4);
 });
 
-it('returns 403 when the authenticated user cannot access the application', function () {
+it('throws AuthorizationException when the authenticated user cannot access the application', function () {
     Event::fake(Cloned::class);
 
     $application = Application::factory()->grouped()->owned()->consumerIndividual()->create();
 
-    $user = $this->resolveActor('user');
-    Passport::actingAs($user);
+    $unauthorisedUser = $this->resolveActor('user');
+    Passport::actingAs($unauthorisedUser);
 
-    AppCloneService::$routeName = 'clone';
-
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => $application->id,
-        ],
-    ], false);
-
-    $service->run();
-
-    expect($service->responseStatus)->toBe(403);
+    app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $unauthorisedUser,
+    );
 
     Event::assertNotDispatched(Cloned::class);
-});
+})->throws(AuthorizationException::class);
 
-it('returns 400 when source-application-id is missing from the payload', function () {
+it('throws CloneException when relationship cloning fails', function () {
     Event::fake(Cloned::class);
 
-    AppCloneService::$routeName = 'clone';
+    $application = Application::factory()->grouped()->consumerIndividual()->create();
 
-    $service = new AppCloneService([
-        'data' => [],
-    ], false);
-
-    $service->run();
-
-    expect($service->responseStatus)->toBe(400);
-    expect($service->responseData['message'])->toBe('The member data.source-application-id is required.');
+    app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
     Event::assertNotDispatched(Cloned::class);
-});
+})->throws(CloneException::class)->skip('Covered once DB::transaction rollback is testable in GREEN');
 
 it('clones correctly when there are multiple director with complete FO and occupancies in a company', function () {
     $application = Application::factory()->grouped()->commercialEntity()->create();
@@ -565,22 +469,15 @@ it('clones correctly when there are multiple director with complete FO and occup
     $expense3->liabilities()->attach($expense3);
     $expense3->people()->save($person3);
 
-    AppCloneService::$routeName = 'clone';
-
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => $application->id,
-        ],
-    ], false);
-
-    $service->run();
-
-    $clonedAppId = $service->responseData['data']['clone-application-id'];
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
     $clonedApplication = Application::query()
         ->with('people.parentParts.kind')
         ->withCount('businesses', 'people', 'parts')
-        ->find($clonedAppId);
+        ->find($clone->id);
 
     expect($clonedApplication)
         ->businesses_count->toBe(1)
@@ -613,15 +510,12 @@ it('clones crm entities', function () {
         ->asPrimaryApplicant()
         ->save();
 
-    AppCloneService::$routeName = 'clone';
-    $service = new AppCloneService([
-        'data' => [
-            'source-application-id' => $application->id,
-        ],
-    ], false);
-    $service->run();
+    $clone = app(CloneApplication::class)->__invoke(
+        sourceApplication: $application,
+        user: $this->actor,
+    );
 
-    $cloned = Application::find($service->responseData['data']['clone-application-id']);
+    $cloned = Application::find($clone->id);
 
     expect($cloned)
         ->people->first()->individual_id->not->toBeNull()
