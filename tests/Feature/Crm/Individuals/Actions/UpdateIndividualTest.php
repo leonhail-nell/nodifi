@@ -6,19 +6,15 @@ use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Crm\Individuals\Actions\UpdateIndividual;
 use App\Data\FullAddress;
+use App\Jobs\Crm\SyncIndividualWithMyCrmJob;
 use App\Models\Application\Address;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
-use App\MyCRM\MyCrm;
-use App\MyCRM\Requests\Contacts\CreatePersonContactRequest;
-use App\MyCRM\Requests\Contacts\UpdatePersonContactRequest;
 use App\Nodifi\Enum\Values\State;
 use App\User;
 use App\Values\AustralianPhoneNumber;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Facades\Exceptions;
-use Saloon\Http\Faking\MockResponse;
-use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -500,10 +496,8 @@ it('updates existing address rather than creating new one', function () {
         ->and($updated->residentialAddress->street_name)->toBe('Updated');
 });
 
-it('updates individual with MyCRM sync when individual has mycrm_id and owner has mycrm_id', function () {
-    config(['services.mycrm.sync_enabled' => true]);
-
-    test()->withoutDefer();
+it('dispatches sync job when updating individual with mycrm_id and owner has mycrm_id', function () {
+    Bus::fake();
 
     $owner = User::factory()->create(['mycrm_id' => '12345']);
 
@@ -520,19 +514,6 @@ it('updates individual with MyCRM sync when individual has mycrm_id and owner ha
             'phone' => AustralianPhoneNumber::make('0445786315'),
         ]);
 
-    $mockedClient = test()->mycrmClient([
-        GetClientCredentialsTokenRequest::class => MockResponse::make([
-            'access_token' => 'test_access_token',
-        ], status: 200),
-        UpdatePersonContactRequest::class => MockResponse::make([
-            'personId' => 999,
-            'firstName' => 'Jane',
-            'lastName' => 'Doe',
-        ], status: 200),
-    ]);
-
-    app()->instance(MyCrm::class, $mockedClient);
-
     $updated = app(UpdateIndividual::class)->__invoke(
         individual: $individual,
         firstName: 'Jane',
@@ -542,22 +523,17 @@ it('updates individual with MyCRM sync when individual has mycrm_id and owner ha
         isSoleTrader: false,
     );
 
-    // Assert the MyCRM requests were sent
-    $mockedClient->getMockClient()->assertSent(GetClientCredentialsTokenRequest::class);
-    $mockedClient->getMockClient()->assertSent(UpdatePersonContactRequest::class);
-
     expect($updated)
         ->toBeInstanceOf(Individual::class)
-        ->mycrm_id->toBe(999)
         ->first_name->toBe('Jane')
         ->last_name->toBe('Doe')
         ->email->toBe('jane@example.test');
+
+    Bus::assertDispatched(SyncIndividualWithMyCrmJob::class, fn ($job) => $job->individual->is($updated));
 });
 
-it('creates person in MyCRM when updating individual without mycrm_id and owner has mycrm_id', function () {
-    config(['services.mycrm.sync_enabled' => true]);
-
-    test()->withoutDefer();
+it('dispatches sync job when updating individual without mycrm_id and owner has mycrm_id', function () {
+    Bus::fake();
 
     $owner = User::factory()->create(['mycrm_id' => '12345']);
 
@@ -573,19 +549,6 @@ it('creates person in MyCRM when updating individual without mycrm_id and owner 
             'phone' => AustralianPhoneNumber::make('0445786315'),
         ]);
 
-    $mockedClient = test()->mycrmClient([
-        GetClientCredentialsTokenRequest::class => MockResponse::make([
-            'access_token' => 'test_access_token',
-        ], status: 200),
-        CreatePersonContactRequest::class => MockResponse::make([
-            'personId' => 888,
-            'firstName' => 'Jane',
-            'lastName' => 'Doe',
-        ], status: 201),
-    ]);
-
-    app()->instance(MyCrm::class, $mockedClient);
-
     $updated = app(UpdateIndividual::class)->__invoke(
         individual: $individual,
         firstName: 'Jane',
@@ -593,17 +556,16 @@ it('creates person in MyCRM when updating individual without mycrm_id and owner 
         isSoleTrader: false,
     );
 
-    $mockedClient->getMockClient()->assertSent(CreatePersonContactRequest::class);
-
     expect($updated)
         ->toBeInstanceOf(Individual::class)
-        ->mycrm_id->toBe(888)
         ->first_name->toBe('Jane')
         ->last_name->toBe('Doe');
+
+    Bus::assertDispatched(SyncIndividualWithMyCrmJob::class, fn ($job) => $job->individual->is($updated));
 });
 
-it('updates individual without MyCRM sync when owner lacks mycrm_id', function () {
-    config(['services.mycrm.sync_enabled' => true]);
+it('does dispatches sync job when owner lacks mycrm_id but makes no changes', function () {
+    Bus::fake();
 
     $owner = User::factory()->create(['mycrm_id' => null]);
 
@@ -618,9 +580,6 @@ it('updates individual without MyCRM sync when owner lacks mycrm_id', function (
             'last_name' => 'Smith',
         ]);
 
-    // Mock MyCRM client to ensure no requests are sent
-    app()->instance(MyCrm::class, $mockedClient = test()->mycrmClient([]));
-
     $updated = app(UpdateIndividual::class)->__invoke(
         individual: $individual,
         firstName: 'Jane',
@@ -628,12 +587,10 @@ it('updates individual without MyCRM sync when owner lacks mycrm_id', function (
         isSoleTrader: false,
     );
 
-    // Assert no MyCRM requests were sent
-    $mockedClient->getMockClient()->assertNothingSent();
+    Bus::assertDispatched(SyncIndividualWithMyCrmJob::class);
 
     expect($updated)
         ->toBeInstanceOf(Individual::class)
-        ->mycrm_id->toBe(999)
         ->first_name->toBe('Jane')
         ->last_name->toBe('Doe');
 });
@@ -669,10 +626,8 @@ it('can change the owner of an individual', function () {
         ->last_name->toBe('Smith');
 });
 
-it('syncs to new owner mycrm when changing owner and individual has mycrm_id', function () {
-    config(['services.mycrm.sync_enabled' => true]);
-
-    test()->withoutDefer();
+it('dispatches sync job when changing owner and individual has mycrm_id', function () {
+    Bus::fake();
 
     $originalOwner = User::factory()->create(['mycrm_id' => '11111']);
     $newOwner = User::factory()->create(['mycrm_id' => '22222']);
@@ -690,19 +645,6 @@ it('syncs to new owner mycrm when changing owner and individual has mycrm_id', f
             'phone' => AustralianPhoneNumber::make('0445786315'),
         ]);
 
-    $mockedClient = test()->mycrmClient([
-        GetClientCredentialsTokenRequest::class => MockResponse::make([
-            'access_token' => 'test_access_token',
-        ], status: 200),
-        UpdatePersonContactRequest::class => MockResponse::make([
-            'personId' => 999,
-            'firstName' => 'John',
-            'lastName' => 'Smith',
-        ], status: 200),
-    ]);
-
-    app()->instance(MyCrm::class, $mockedClient);
-
     $updated = app(UpdateIndividual::class)->__invoke(
         individual: $individual,
         firstName: 'John',
@@ -711,18 +653,15 @@ it('syncs to new owner mycrm when changing owner and individual has mycrm_id', f
         ownedByUser: $newOwner,
     );
 
-    // Assert the MyCRM requests were sent with the NEW owner's mycrm_id
-    $mockedClient->getMockClient()->assertSent(GetClientCredentialsTokenRequest::class);
-    $mockedClient->getMockClient()->assertSent(UpdatePersonContactRequest::class);
-
     expect($updated)
         ->toBeInstanceOf(Individual::class)
-        ->owning_user_id->toBe($newOwner->id)
-        ->mycrm_id->toBe(999);
+        ->owning_user_id->toBe($newOwner->id);
+
+    Bus::assertDispatched(SyncIndividualWithMyCrmJob::class, fn ($job) => $job->individual->is($updated));
 });
 
-it('does not sync to mycrm when changing to owner without mycrm_id', function () {
-    config(['services.mycrm.sync_enabled' => true]);
+it('does dispatches sync job when changing to owner without mycrm_id but makes no changes', function () {
+    Bus::fake();
 
     $originalOwner = User::factory()->create(['mycrm_id' => '11111']);
     $newOwnerWithoutMyCrm = User::factory()->create(['mycrm_id' => null]);
@@ -738,9 +677,6 @@ it('does not sync to mycrm when changing to owner without mycrm_id', function ()
             'last_name' => 'Smith',
         ]);
 
-    // Mock MyCRM client to ensure no requests are sent
-    app()->instance(MyCrm::class, $mockedClient = test()->mycrmClient([]));
-
     $updated = app(UpdateIndividual::class)->__invoke(
         individual: $individual,
         firstName: 'John',
@@ -749,21 +685,15 @@ it('does not sync to mycrm when changing to owner without mycrm_id', function ()
         ownedByUser: $newOwnerWithoutMyCrm,
     );
 
-    // Assert no MyCRM requests were sent
-    $mockedClient->getMockClient()->assertNothingSent();
+    Bus::assertDispatched(SyncIndividualWithMyCrmJob::class);
 
     expect($updated)
         ->toBeInstanceOf(Individual::class)
-        ->owning_user_id->toBe($newOwnerWithoutMyCrm->id)
-        ->mycrm_id->toBe(999);
+        ->owning_user_id->toBe($newOwnerWithoutMyCrm->id);
 });
 
-it('continues local update when MyCRM update fails', function () {
-    config(['services.mycrm.sync_enabled' => true]);
-
-    test()->withoutDefer();
-
-    Exceptions::fake();
+it('dispatches sync job when updating and local update succeeds', function () {
+    Bus::fake();
 
     $owner = User::factory()->create(['mycrm_id' => '12345']);
 
@@ -779,17 +709,6 @@ it('continues local update when MyCRM update fails', function () {
             'phone' => AustralianPhoneNumber::make('0445786315'),
         ]);
 
-    $mockedClient = test()->mycrmClient([
-        GetClientCredentialsTokenRequest::class => MockResponse::make([
-            'access_token' => 'test_access_token',
-        ], status: 200),
-        UpdatePersonContactRequest::class => MockResponse::make([
-            'error' => 'Internal Server Error',
-        ], status: 500),
-    ]);
-
-    app()->instance(MyCrm::class, $mockedClient);
-
     $updated = app(UpdateIndividual::class)->__invoke(
         individual: $individual,
         firstName: 'Jane',
@@ -799,19 +718,14 @@ it('continues local update when MyCRM update fails', function () {
 
     expect($updated)
         ->toBeInstanceOf(Individual::class)
-        ->mycrm_id->toBe(999)
         ->first_name->toBe('Jane')
         ->last_name->toBe('Doe');
 
-    Exceptions::assertReportedCount(1);
+    Bus::assertDispatched(SyncIndividualWithMyCrmJob::class, fn ($job) => $job->individual->is($updated));
 });
 
-it('continues local update when MyCRM create fails for individual without mycrm_id', function () {
-    config(['services.mycrm.sync_enabled' => true]);
-
-    test()->withoutDefer();
-
-    Exceptions::fake();
+it('dispatches sync job when updating individual without mycrm_id', function () {
+    Bus::fake();
 
     $owner = User::factory()->create(['mycrm_id' => '12345']);
 
@@ -826,17 +740,6 @@ it('continues local update when MyCRM create fails for individual without mycrm_
             'last_name' => 'Smith',
         ]);
 
-    $mockedClient = test()->mycrmClient([
-        GetClientCredentialsTokenRequest::class => MockResponse::make([
-            'access_token' => 'test_access_token',
-        ], status: 200),
-        CreatePersonContactRequest::class => MockResponse::make([
-            'error' => 'Internal Server Error',
-        ], status: 500),
-    ]);
-
-    app()->instance(MyCrm::class, $mockedClient);
-
     $updated = app(UpdateIndividual::class)->__invoke(
         individual: $individual,
         firstName: 'Jane',
@@ -846,9 +749,8 @@ it('continues local update when MyCRM create fails for individual without mycrm_
 
     expect($updated)
         ->toBeInstanceOf(Individual::class)
-        ->mycrm_id->toBeNull()
         ->first_name->toBe('Jane')
         ->last_name->toBe('Doe');
 
-    Exceptions::assertReportedCount(1);
+    Bus::assertDispatched(SyncIndividualWithMyCrmJob::class, fn ($job) => $job->individual->is($updated));
 });

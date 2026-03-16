@@ -4,24 +4,20 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Actions;
 
-use App\Actions\MyCrm\SyncIndividualWithMyCrm;
 use App\Crm\Individuals\Exceptions\UnacknowledgedDuplicateIndividualException;
 use App\Data\FullAddress;
+use App\Jobs\Crm\SyncIndividualWithMyCrmJob;
 use App\Models\Application\Address;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
-use App\MyCRM\Data\Contacts\People\CreatePersonData;
 use App\User;
 use App\Values\AustralianPhoneNumber;
 use Carbon\CarbonInterface;
-
-use function Illuminate\Support\defer;
 
 final readonly class CreateIndividual
 {
     public function __construct(
         private CheckForDuplicates $checkForDuplicates,
-        private SyncIndividualWithMyCrm $syncIndividualWithMyCrm,
     ) {}
 
     public function __invoke(
@@ -91,31 +87,21 @@ final readonly class CreateIndividual
             )->save();
         }
 
-        $this->syncWithMyCrm($individual, $marketingConsent, $deferMyCrmSync);
+        $this->syncWithMyCrm($individual, $deferMyCrmSync);
 
         return $individual;
     }
 
-    /**
-     * Create the individual in MyCRM if the owner has a MyCRM account.
-     */
-    private function syncWithMyCrm(Individual $individual, bool $marketingConsent, bool $deferMyCrmSync): void
+    private function syncWithMyCrm(Individual $individual, bool $deferMyCrmSync): void
     {
-        if (blank($individual->owner?->mycrm_id)) {
+        if ($deferMyCrmSync) {
+            SyncIndividualWithMyCrmJob::dispatch($individual);
+
             return;
         }
 
-        $syncMyCrm = function () use ($individual, $marketingConsent): void {
-            $mycrmId = rescue(fn () => $this->syncIndividualWithMyCrm->createPerson(
-                adviserId: (int) $individual->owner->mycrm_id,
-                data: CreatePersonData::fromIndividual($individual, $marketingConsent)
-            ));
+        SyncIndividualWithMyCrmJob::dispatchSync($individual);
 
-            if (filled($mycrmId)) {
-                $individual->update(['mycrm_id' => $mycrmId]);
-            }
-        };
-
-        $deferMyCrmSync ? defer($syncMyCrm) : $syncMyCrm();
+        $individual->refresh();
     }
 }

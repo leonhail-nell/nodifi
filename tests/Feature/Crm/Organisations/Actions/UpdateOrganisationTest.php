@@ -4,17 +4,12 @@ declare(strict_types=1);
 
 use App\Crm\Organisations\Actions\UpdateOrganisation;
 use App\Enums\TrustType;
+use App\Jobs\Crm\SyncOrganisationWithMyCrmJob;
 use App\Models\Application\Group;
 use App\Models\Crm\Organisation;
-use App\MyCRM\MyCrm;
-use App\MyCRM\Requests\Contacts\CreateEntityContactRequest;
-use App\MyCRM\Requests\Contacts\UpdateEntityContactRequest;
 use App\Nodifi\Enum\Kinds;
 use App\User;
 use App\Values\AustralianPhoneNumber;
-use Illuminate\Support\Facades\Exceptions;
-use Saloon\Http\Faking\MockResponse;
-use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -377,19 +372,8 @@ describe(UpdateOrganisation::class, function () {
     });
 
     describe('MyCRM sync', function () {
-        it('updates MyCRM entity when organisation has mycrm_id and owner has mycrm_id', function () {
-            config(['services.mycrm.sync_enabled' => true]);
-
-            test()->withoutDefer();
-
-            $mockedClient = test()->mycrmClient([
-                GetClientCredentialsTokenRequest::class => MockResponse::make([
-                    'access_token' => 'test_access_token',
-                ], status: 200),
-                UpdateEntityContactRequest::class => MockResponse::make(status: 204),
-            ]);
-
-            app()->instance(MyCrm::class, $mockedClient);
+        it('dispatches sync job when organisation has mycrm_id and owner has mycrm_id', function () {
+            Bus::fake();
 
             $owner = User::factory()->create(['mycrm_id' => '98765']);
             $group = Group::factory()->create();
@@ -398,19 +382,17 @@ describe(UpdateOrganisation::class, function () {
                 ->ownedByBrokerGroup($group)
                 ->create(['mycrm_id' => 12345678]);
 
-            app(UpdateOrganisation::class)->__invoke(
+            $updated = app(UpdateOrganisation::class)->__invoke(
                 organisation: $organisation,
                 entityType: Kinds\Business::company(),
                 legalName: 'Updated Company Name',
             );
 
-            $mockedClient->getMockClient()->assertSent(UpdateEntityContactRequest::class);
+            Bus::assertDispatched(SyncOrganisationWithMyCrmJob::class, fn ($job) => $job->organisation->is($updated));
         });
 
-        it('creates entity in MyCRM when updating organisation without mycrm_id and owner has mycrm_id', function () {
-            config(['services.mycrm.sync_enabled' => true]);
-
-            test()->withoutDefer();
+        it('dispatches sync job when updating organisation without mycrm_id and owner has mycrm_id', function () {
+            Bus::fake();
 
             $owner = User::factory()->create(['mycrm_id' => '98765']);
             $group = Group::factory()->create();
@@ -419,31 +401,17 @@ describe(UpdateOrganisation::class, function () {
                 ->ownedByBrokerGroup($group)
                 ->create(['mycrm_id' => null]);
 
-            $mockedClient = test()->mycrmClient([
-                GetClientCredentialsTokenRequest::class => MockResponse::make([
-                    'access_token' => 'test_access_token',
-                ], status: 200),
-                CreateEntityContactRequest::class => MockResponse::make([
-                    'entityId' => 777,
-                ], status: 201),
-            ]);
-
-            app()->instance(MyCrm::class, $mockedClient);
-
             $updated = app(UpdateOrganisation::class)->__invoke(
                 organisation: $organisation,
                 entityType: Kinds\Business::company(),
                 legalName: 'Updated Company Name',
             );
 
-            $mockedClient->getMockClient()->assertSent(CreateEntityContactRequest::class);
-
-            expect($updated->mycrm_id)->toBe(777);
+            Bus::assertDispatched(SyncOrganisationWithMyCrmJob::class, fn ($job) => $job->organisation->is($updated));
         });
 
-        it('does not sync to MyCRM when owner lacks mycrm_id', function () {
-            // Mock MyCRM client to ensure no requests are sent
-            app()->instance(MyCrm::class, $mockedClient = test()->mycrmClient([]));
+        it('does dispatches sync job when owner lacks mycrm_id but makes no changes', function () {
+            Bus::fake();
 
             $owner = User::factory()->create(['mycrm_id' => null]);
             $group = Group::factory()->create();
@@ -458,16 +426,11 @@ describe(UpdateOrganisation::class, function () {
                 legalName: 'Updated Company Name',
             );
 
-            // Assert no MyCRM requests were sent
-            $mockedClient->getMockClient()->assertNothingSent();
+            Bus::assertDispatched(SyncOrganisationWithMyCrmJob::class);
         });
 
-        it('continues local update when MyCRM update fails', function () {
-            config(['services.mycrm.sync_enabled' => true]);
-
-            test()->withoutDefer();
-
-            Exceptions::fake();
+        it('dispatches sync job and local update succeeds even when MyCRM would fail', function () {
+            Bus::fake();
 
             $owner = User::factory()->create(['mycrm_id' => '98765']);
             $group = Group::factory()->create();
@@ -476,17 +439,6 @@ describe(UpdateOrganisation::class, function () {
                 ->ownedByBrokerGroup($group)
                 ->create(['mycrm_id' => 12345678, 'legal_name' => 'Original Name']);
 
-            $mockedClient = test()->mycrmClient([
-                GetClientCredentialsTokenRequest::class => MockResponse::make([
-                    'access_token' => 'test_access_token',
-                ], status: 200),
-                UpdateEntityContactRequest::class => MockResponse::make([
-                    'error' => 'Internal Server Error',
-                ], status: 500),
-            ]);
-
-            app()->instance(MyCrm::class, $mockedClient);
-
             $updated = app(UpdateOrganisation::class)->__invoke(
                 organisation: $organisation,
                 entityType: Kinds\Business::company(),
@@ -494,17 +446,12 @@ describe(UpdateOrganisation::class, function () {
             );
 
             expect($updated->legal_name)->toBe('Updated Company Name');
-            expect($updated->mycrm_id)->toBe(12345678);
 
-            Exceptions::assertReportedCount(1);
+            Bus::assertDispatched(SyncOrganisationWithMyCrmJob::class, fn ($job) => $job->organisation->is($updated));
         });
 
-        it('continues local update when MyCRM create fails for organisation without mycrm_id', function () {
-            config(['services.mycrm.sync_enabled' => true]);
-
-            test()->withoutDefer();
-
-            Exceptions::fake();
+        it('dispatches sync job for organisation without mycrm_id even when MyCRM would fail', function () {
+            Bus::fake();
 
             $owner = User::factory()->create(['mycrm_id' => '98765']);
             $group = Group::factory()->create();
@@ -513,17 +460,6 @@ describe(UpdateOrganisation::class, function () {
                 ->ownedByBrokerGroup($group)
                 ->create(['mycrm_id' => null, 'legal_name' => 'Original Name']);
 
-            $mockedClient = test()->mycrmClient([
-                GetClientCredentialsTokenRequest::class => MockResponse::make([
-                    'access_token' => 'test_access_token',
-                ], status: 200),
-                CreateEntityContactRequest::class => MockResponse::make([
-                    'error' => 'Internal Server Error',
-                ], status: 500),
-            ]);
-
-            app()->instance(MyCrm::class, $mockedClient);
-
             $updated = app(UpdateOrganisation::class)->__invoke(
                 organisation: $organisation,
                 entityType: Kinds\Business::company(),
@@ -531,9 +467,8 @@ describe(UpdateOrganisation::class, function () {
             );
 
             expect($updated->legal_name)->toBe('Updated Company Name');
-            expect($updated->mycrm_id)->toBeNull();
 
-            Exceptions::assertReportedCount(1);
+            Bus::assertDispatched(SyncOrganisationWithMyCrmJob::class, fn ($job) => $job->organisation->is($updated));
         });
     });
 });

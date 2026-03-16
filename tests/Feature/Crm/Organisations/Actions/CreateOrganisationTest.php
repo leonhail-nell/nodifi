@@ -5,16 +5,11 @@ declare(strict_types=1);
 use App\Crm\Organisations\Actions\CreateOrganisation;
 use App\Crm\Organisations\Exceptions\UnacknowledgedDuplicateOrganisationException;
 use App\Enums\TrustType;
+use App\Jobs\Crm\SyncOrganisationWithMyCrmJob;
 use App\Models\Application\Group;
 use App\Models\Crm\Organisation;
-use App\MyCRM\Enums\ContactType;
-use App\MyCRM\MyCrm;
-use App\MyCRM\Requests\Contacts\CreateEntityContactRequest;
 use App\Nodifi\Enum\Kinds;
 use App\User;
-use Illuminate\Support\Facades\Exceptions;
-use Saloon\Http\Faking\MockResponse;
-use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -224,22 +219,8 @@ describe(CreateOrganisation::class, function () {
     });
 
     describe('MyCRM sync', function () {
-        it('creates organisation with MyCRM sync when owner has mycrm_id', function () {
-            config(['services.mycrm.sync_enabled' => true]);
-
-            test()->withoutDefer();
-
-            $mockedClient = test()->mycrmClient([
-                GetClientCredentialsTokenRequest::class => MockResponse::make([
-                    'access_token' => 'test_access_token',
-                ], status: 200),
-                CreateEntityContactRequest::class => MockResponse::make([
-                    'entityId' => 12345678,
-                    'type' => ContactType::Entity->value,
-                ], status: 201),
-            ]);
-
-            app()->instance(MyCrm::class, $mockedClient);
+        it('dispatches sync job when owner has mycrm_id', function () {
+            Bus::fake();
 
             $owner = User::factory()->create(['mycrm_id' => '98765']);
             $group = Group::factory()->create();
@@ -256,16 +237,14 @@ describe(CreateOrganisation::class, function () {
             );
 
             expect($organisation)
-                ->mycrm_id->toBe(12345678)
                 ->owning_user_id->toBe($owner->id)
                 ->legal_name->toBe('Test Company Pty Ltd');
 
-            $mockedClient->getMockClient()->assertSent(CreateEntityContactRequest::class);
+            Bus::assertDispatched(SyncOrganisationWithMyCrmJob::class, fn ($job) => $job->organisation->is($organisation));
         });
 
-        it('creates organisation without MyCRM sync when owner lacks mycrm_id', function () {
-            // Mock MyCRM client to ensure no requests are sent
-            app()->instance(MyCrm::class, $mockedClient = test()->mycrmClient([]));
+        it('does dispatches sync job when owner lacks mycrm_id but makes no changes', function () {
+            Bus::fake();
 
             $owner = User::factory()->create(['mycrm_id' => null]);
             $group = Group::factory()->create();
@@ -277,35 +256,18 @@ describe(CreateOrganisation::class, function () {
                 legalName: 'Test Company Pty Ltd',
             );
 
-            // Assert no MyCRM requests were sent
-            $mockedClient->getMockClient()->assertNothingSent();
+            Bus::assertDispatched(SyncOrganisationWithMyCrmJob::class);
 
             expect($organisation)
-                ->mycrm_id->toBeNull()
                 ->owning_user_id->toBe($owner->id)
                 ->legal_name->toBe('Test Company Pty Ltd');
         });
 
-        it('creates local organisation even when MyCRM sync fails', function () {
-            config(['services.mycrm.sync_enabled' => true]);
-
-            test()->withoutDefer();
-
-            Exceptions::fake();
+        it('dispatches sync job even when organisation creation follows failure path', function () {
+            Bus::fake();
 
             $owner = User::factory()->create(['mycrm_id' => '98765']);
             $group = Group::factory()->create();
-
-            $mockedClient = test()->mycrmClient([
-                GetClientCredentialsTokenRequest::class => MockResponse::make([
-                    'access_token' => 'test_access_token',
-                ], status: 200),
-                CreateEntityContactRequest::class => MockResponse::make([
-                    'error' => 'Internal Server Error',
-                ], status: 500),
-            ]);
-
-            app()->instance(MyCrm::class, $mockedClient);
 
             $organisation = app(CreateOrganisation::class)->__invoke(
                 ownedByUser: $owner,
@@ -316,10 +278,9 @@ describe(CreateOrganisation::class, function () {
 
             expect($organisation)
                 ->toBeInstanceOf(Organisation::class)
-                ->mycrm_id->toBeNull()
                 ->legal_name->toBe('Test Company Pty Ltd');
 
-            Exceptions::assertReportedCount(1);
+            Bus::assertDispatched(SyncOrganisationWithMyCrmJob::class, fn ($job) => $job->organisation->is($organisation));
         });
     });
 });

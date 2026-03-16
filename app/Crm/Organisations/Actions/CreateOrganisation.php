@@ -4,24 +4,20 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Actions;
 
-use App\Actions\MyCrm\SyncOrganisationWithMyCrm;
 use App\Crm\Organisations\Exceptions\UnacknowledgedDuplicateOrganisationException;
 use App\Enums\TrustType;
+use App\Jobs\Crm\SyncOrganisationWithMyCrmJob;
 use App\Models\Application\Group;
 use App\Models\Crm\Organisation;
-use App\MyCRM\Data\Contacts\Entities\CreateEntityData;
 use App\Nodifi\Enum\Kinds;
 use App\User;
 use App\Values\AustralianPhoneNumber;
 use Carbon\CarbonInterface;
 
-use function Illuminate\Support\defer;
-
 final readonly class CreateOrganisation
 {
     public function __construct(
         private CheckForDuplicates $checkForDuplicates,
-        private SyncOrganisationWithMyCrm $syncOrganisationWithMyCrm,
     ) {}
 
     public function __invoke(
@@ -88,23 +84,14 @@ final readonly class CreateOrganisation
 
     private function syncWithMyCrm(Organisation $organisation, bool $deferMyCrmSync): void
     {
-        if (blank($organisation->owner?->mycrm_id)) {
+        if ($deferMyCrmSync) {
+            SyncOrganisationWithMyCrmJob::dispatch($organisation);
+
             return;
         }
 
-        $syncMyCrm = function () use ($organisation): void {
-            $mycrmId = rescue(
-                fn () => $this->syncOrganisationWithMyCrm->createEntity(
-                    adviserId: (int) $organisation->owner->mycrm_id,
-                    data: CreateEntityData::fromOrganisation($organisation),
-                ),
-            );
+        SyncOrganisationWithMyCrmJob::dispatchSync($organisation);
 
-            if (filled($mycrmId)) {
-                $organisation->update(['mycrm_id' => $mycrmId]);
-            }
-        };
-
-        $deferMyCrmSync ? defer($syncMyCrm) : $syncMyCrm();
+        $organisation->refresh();
     }
 }

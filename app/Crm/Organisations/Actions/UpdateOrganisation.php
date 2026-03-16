@@ -4,19 +4,15 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Actions;
 
-use App\Actions\MyCrm\SyncOrganisationWithMyCrm;
 use App\Enums\TrustType;
+use App\Jobs\Crm\SyncOrganisationWithMyCrmJob;
 use App\Models\Crm\Organisation;
-use App\MyCRM\Data\Contacts\Entities\CreateEntityData;
-use App\MyCRM\Data\Contacts\Entities\UpdateEntityData;
 use App\Nodifi\Enum\Kinds;
 use App\Values\AustralianPhoneNumber;
 
-use function Illuminate\Support\defer;
-
 final readonly class UpdateOrganisation
 {
-    public function __construct(private SyncOrganisationWithMyCrm $syncOrganisationWithMyCrm) {}
+    public function __construct() {}
 
     public function __invoke(
         Organisation $organisation,
@@ -41,43 +37,21 @@ final readonly class UpdateOrganisation
 
         $organisation->refresh();
 
-        $deferMyCrmSync
-            ? defer(fn () => $this->syncWithMyCrm($organisation))
-            : $this->syncWithMyCrm($organisation);
+        $this->syncWithMyCrm($organisation, $deferMyCrmSync);
 
         return $organisation;
     }
 
-    /**
-     * Sync the organisation with MyCRM — creating if no mycrm_id exists, updating otherwise.
-     */
-    private function syncWithMyCrm(Organisation $organisation): void
+    private function syncWithMyCrm(Organisation $organisation, bool $deferMyCrmSync): void
     {
-        if (blank($organisation->owner?->mycrm_id)) {
-            return;
-        }
-
-        if (blank($organisation->mycrm_id)) {
-            $mycrmId = rescue(
-                fn () => $this->syncOrganisationWithMyCrm->createEntity(
-                    adviserId: (int) $organisation->owner->mycrm_id,
-                    data: CreateEntityData::fromOrganisation($organisation),
-                ),
-            );
-
-            if (filled($mycrmId)) {
-                $organisation->update(['mycrm_id' => $mycrmId]);
-            }
+        if ($deferMyCrmSync) {
+            SyncOrganisationWithMyCrmJob::dispatch($organisation);
 
             return;
         }
 
-        rescue(
-            fn () => $this->syncOrganisationWithMyCrm->updateEntity(
-                mycrmId: $organisation->mycrm_id,
-                adviserId: (int) $organisation->owner->mycrm_id,
-                data: UpdateEntityData::fromOrganisation($organisation),
-            ),
-        );
+        SyncOrganisationWithMyCrmJob::dispatchSync($organisation);
+
+        $organisation->refresh();
     }
 }

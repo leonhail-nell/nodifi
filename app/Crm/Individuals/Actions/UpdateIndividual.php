@@ -4,26 +4,21 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Actions;
 
-use App\Actions\MyCrm\SyncIndividualWithMyCrm;
 use App\Crm\Actions\ConfigurePartnerPortal;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Data\FullAddress;
+use App\Jobs\Crm\SyncIndividualWithMyCrmJob;
 use App\Models\Application\Address;
 use App\Models\Crm\Individual;
-use App\MyCRM\Data\Contacts\People\CreatePersonData;
-use App\MyCRM\Data\Contacts\People\UpdatePersonData;
 use App\User;
 use App\Values\AustralianPhoneNumber;
 use Carbon\CarbonInterface;
-
-use function Illuminate\Support\defer;
 
 final readonly class UpdateIndividual
 {
     public function __construct(
         private ConfigurePartnerPortal $configurePartnerPortal,
-        private SyncIndividualWithMyCrm $syncIndividualWithMyCrm,
     ) {}
 
     public function __invoke(
@@ -126,41 +121,9 @@ final readonly class UpdateIndividual
 
         $individual->refresh();
 
-        $deferMyCrmSync
-            ? defer(fn () => $this->syncWithMyCrm($individual))
-            : $this->syncWithMyCrm($individual);
+        $this->syncWithMyCrm($individual, $deferMyCrmSync);
 
         return $individual;
-    }
-
-    private function syncWithMyCrm(Individual $individual): void
-    {
-        if (blank($individual->owner?->mycrm_id)) {
-            return;
-        }
-
-        if (blank($individual->mycrm_id)) {
-            $mycrmId = rescue(
-                fn () => $this->syncIndividualWithMyCrm->createPerson(
-                    adviserId: (int) $individual->owner->mycrm_id,
-                    data: CreatePersonData::fromIndividual($individual),
-                ),
-            );
-
-            if (filled($mycrmId)) {
-                $individual->update(['mycrm_id' => $mycrmId]);
-            }
-
-            return;
-        }
-
-        rescue(
-            fn () => $this->syncIndividualWithMyCrm->updatePerson(
-                mycrmId: $individual->mycrm_id,
-                adviserId: (int) $individual->owner->mycrm_id,
-                data: UpdatePersonData::fromIndividual($individual),
-            ),
-        );
     }
 
     /**
@@ -178,5 +141,18 @@ final readonly class UpdateIndividual
             'postcode' => $address->postcode,
             'country' => $address->country,
         ];
+    }
+
+    private function syncWithMyCrm(Individual $individual, bool $deferMyCrmSync): void
+    {
+        if ($deferMyCrmSync) {
+            SyncIndividualWithMyCrmJob::dispatch($individual);
+
+            return;
+        }
+
+        SyncIndividualWithMyCrmJob::dispatchSync($individual);
+
+        $individual->refresh();
     }
 }
