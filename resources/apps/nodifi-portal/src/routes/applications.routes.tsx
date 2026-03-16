@@ -292,11 +292,6 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
           ),
       },
       {
-        path: paths.applications.application.submitToLender.path,
-        lazy: async () =>
-          await import('@nodifi/pages/Applications/Application/SubmitToLender.page').then(convertModule()),
-      },
-      {
         path: paths.applications.application.submissionAcknowledgements.path,
         lazy: async () =>
           await import('@nodifi/pages/Applications/Application/SubmissionAcknowledgements.page').then(convertModule()),

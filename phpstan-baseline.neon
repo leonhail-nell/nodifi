@@ -19863,36 +19863,6 @@ parameters:
 		-
 			message: '#^Cannot access property \$actualLender on App\\Models\\Application\\Loan\|null\.$#'
 			identifier: property.nonObject
-			count: 2
-			path: app/Nodifi/Services/LenderFlowService.php
-
-		-
-			message: '#^Cannot access property \$id on App\\Models\\Application\\Lender\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/LenderFlowService.php
-
-		-
-			message: '#^Cannot access property \$slug on App\\Models\\Application\\Lender\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Nodifi/Services/LenderFlowService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Services/LenderFlowService.php
-
-		-
-			message: '#^Parameter \#1 \$feature of method Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Application\\ConnectorType\>\:\:supports\(\) expects BackedEnum\|int, App\\Enums\\ConnectorTypeFeature\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/Services/LenderFlowService.php
-
-		-
-			message: '#^Cannot access property \$actualLender on App\\Models\\Application\\Loan\|null\.$#'
-			identifier: property.nonObject
 			count: 1
 			path: app/Nodifi/Services/LenderSubmitService.php
 

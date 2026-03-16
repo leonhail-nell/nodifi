@@ -8,6 +8,9 @@ use App\AccountSettings\Integrations\CredentialsAdapters\DefaultCredentialsAdapt
 use App\Models\Application\ConnectorType;
 use App\User;
 use Exception;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 final class CredentialsException extends Exception
 {
@@ -87,5 +90,13 @@ final class CredentialsException extends Exception
             $user->id,
             $connectorType->slug,
         ));
+    }
+
+    public function render(Request $request): JsonResponse
+    {
+        return new JsonResponse(
+            ['message' => $this->getMessage()],
+            Response::HTTP_UNPROCESSABLE_ENTITY,
+        );
     }
 }

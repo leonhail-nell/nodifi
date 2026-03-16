@@ -612,8 +612,6 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::post('submit-to-lender', Enablement\SubmitToLenderController::class)->name('submit-to-lender');
                 Route::post('submit-copilot', Enablement\SubmitCoPilotController::class)->name('submit-copilot');
 
-                Route::get('lender-flow', Enablement\GetLenderFlowController::class)->name('lender-flow');
-
                 Route::get('submit-api-status', Enablement\GetSubmitApiStatusController::class)->name('submit-api-status');
                 Route::get('submission-acknowledgements', Enablement\GetSubmissionAcknowledgementsController::class)->name('submission-acknowledgements.index');
                 Route::post('submission-acknowledgements', Enablement\CreateSubmissionAcknowledgementsController::class)->name('submission-acknowledgements.store');

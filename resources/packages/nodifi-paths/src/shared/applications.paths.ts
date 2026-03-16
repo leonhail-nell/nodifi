@@ -209,10 +209,6 @@ export const applications = {
           },
         },
       },
-      submitToLender: {
-        path: 'submit-to-lender',
-        href: (application: string) => `/applications/${application}/submit-to-lender` as const,
-      },
       submissionAcknowledgements: {
         path: 'submission-acknowledgements',
         href: (application: string) => `/applications/${application}/submission-acknowledgements` as const,

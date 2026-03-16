@@ -70,7 +70,6 @@ export { useGetBrokerAcknowledgementRecipients } from './Applications/useGetBrok
 export { useGetCpddDetails } from './Applications/useGetCpddDetails';
 export { useGetIndividualBusinessDetails } from './Applications/useGetIndividualBusinessDetails';
 export { useGetIndividualPersonDetails } from './Applications/useGetIndividualPersonDetails';
-export { useGetLenderFlow } from './Applications/useGetLenderFlow';
 export { useGetLenderSubmission } from './Applications/useGetLenderSubmission';
 export { useGetLenderSubmissionNotes } from './Applications/useGetLenderSubmissionNotes';
 export { useGetLenderSubmissions } from './Applications/useGetLenderSubmissions';

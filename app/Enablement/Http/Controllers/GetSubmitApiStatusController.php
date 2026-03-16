@@ -26,15 +26,14 @@ final readonly class GetSubmitApiStatusController
 
         $feature = ConnectorTypeFeature::fromApplication($application);
 
-        $connectorTypes = $feature
-            ? ConnectorType::active()
+        $supportsSubmission = $feature
+            && ConnectorType::active()
                 ->supports($feature)
-                ->firstWhere('lender_id', $application->loan->actualLender->id)
-                ?->lender_submission_flow_slug
-            : null;
+                ->where('lender_id', $application->loan->actualLender->id)
+                ->exists();
 
         abort_if(
-            is_null($connectorTypes),
+            ! $supportsSubmission,
             Response::HTTP_BAD_REQUEST,
             ApiSubmissionException::notSupported($application->loan->actualLender->name)->getMessage()
         );
