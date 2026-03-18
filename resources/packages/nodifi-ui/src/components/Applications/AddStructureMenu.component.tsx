@@ -1,8 +1,7 @@
 import Add from '@mui/icons-material/Add';
 import { Button, Menu, MenuItem, Stack } from '@mui/material';
-import { useCallback } from 'react';
-import { Modal } from '../../constants';
-import { useCurrentUser, useMenu, useModal } from '../../hooks';
+import { useCallback, useState } from 'react';
+import { useCurrentUser, useMenu } from '../../hooks';
 import { EntityStructurePartKind } from '../../types';
 import { AddBusinessToEntityStructureDrawerContainer } from './AddBusinessToEntityStructureDrawerContainer.component';
 import { AddPersonToEntityStructureDrawerContainer } from './AddPersonToEntityStructureDrawerContainer.component';
@@ -17,22 +16,18 @@ type AddStructureMenuProps = {
 export const AddStructureMenu = ({ label, application, partKindId, disabled }: AddStructureMenuProps) => {
   const { isNewCrm } = useCurrentUser();
   const { anchorEl, handleClick, handleClose, open } = useMenu();
-  const [openIndividualDrawer, closeIndividualDrawer, isIndividualDrawerOpen] = useModal(
-    Modal.AddStructureIndividualDrawer
-  );
-  const [openOrganisationDrawer, closeOrganisationDrawer, isOrganisationDrawerOpen] = useModal(
-    Modal.AddStructureOrganisationDrawer
-  );
+  const [isIndividualDrawerOpen, setIndividualDrawerOpen] = useState(false);
+  const [isOrganisationDrawerOpen, setOrganisationDrawerOpen] = useState(false);
 
   const handleIndividualClick = useCallback(() => {
     handleClose();
-    openIndividualDrawer();
-  }, [handleClose, openIndividualDrawer]);
+    setIndividualDrawerOpen(true);
+  }, [handleClose]);
 
   const handleOrganisationClick = useCallback(() => {
     handleClose();
-    openOrganisationDrawer();
-  }, [handleClose, openOrganisationDrawer]);
+    setOrganisationDrawerOpen(true);
+  }, [handleClose]);
 
   return (
     <>
@@ -55,18 +50,18 @@ export const AddStructureMenu = ({ label, application, partKindId, disabled }: A
       <AddPersonToEntityStructureDrawerContainer
         partKindId={partKindId}
         open={isIndividualDrawerOpen}
-        onClose={closeIndividualDrawer}
+        onClose={() => setIndividualDrawerOpen(false)}
         application={application}
-        onSuccess={closeIndividualDrawer}
+        onSuccess={() => setIndividualDrawerOpen(false)}
         canAccessCrm={isNewCrm}
       />
 
       <AddBusinessToEntityStructureDrawerContainer
         partKindId={partKindId}
         open={isOrganisationDrawerOpen}
-        onClose={closeOrganisationDrawer}
+        onClose={() => setOrganisationDrawerOpen(false)}
         application={application}
-        onSuccess={closeOrganisationDrawer}
+        onSuccess={() => setOrganisationDrawerOpen(false)}
         canAccessCrm={isNewCrm}
       />
     </>
