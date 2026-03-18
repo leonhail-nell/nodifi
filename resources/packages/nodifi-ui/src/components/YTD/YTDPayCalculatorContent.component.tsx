@@ -3,7 +3,7 @@ import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow
 import { CalculatorsYearToDateWagesEnumsFrequency, CalculatorsYearToDateWagesEnumsType } from '@nodifi/types';
 import { format, subYears } from 'date-fns';
 import { useCallback, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { ytdPayCalculatorHeader } from '../../constants';
 import { useYTDPayCalculator } from '../../hooks';
 import { YTDPayCalculatorFormSchema, YTDPayCalculatorFormSchemaType } from '../../schemas';
@@ -31,10 +31,16 @@ export const YTDPayCalculatorContent = () => {
 
   const {
     handleSubmit,
+    control,
     formState: { isDirty },
     reset,
     getValues,
   } = methods;
+
+  const incomeType = useWatch({
+    control,
+    name: 'type',
+  });
 
   const onSubmit = useCallback(
     (data: YTDPayCalculatorFormSchemaType) => {
@@ -77,7 +83,7 @@ export const YTDPayCalculatorContent = () => {
               <TableHead sx={(theme) => ({ backgroundColor: theme.palette.grey['100'] })}>
                 <TableRow>
                   <TableCell align="right" colSpan={12}>
-                    <Typography variant="body2">Gross</Typography>
+                    <Typography variant="body2">{incomeType}</Typography>
                   </TableCell>
                 </TableRow>
               </TableHead>
