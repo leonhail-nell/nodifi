@@ -221,7 +221,7 @@ final readonly class GetApplications
             $this->applySorting($query, $sortField, (string) $sortOrder);
         } else {
             $query->orderByDesc(match ($view) {
-                DealListView::MyReview, DealListView::MySubmitted, DealListView::MyApproved, DealListView::MyCommitted, DealListView::MySettlements => 'applications.updated_at',
+                DealListView::MyNew, DealListView::MyReview, DealListView::MySubmitted, DealListView::MyApproved, DealListView::MyCommitted, DealListView::MySettlements => 'applications.updated_at',
                 default => 'applications.created_at',
             });
         }

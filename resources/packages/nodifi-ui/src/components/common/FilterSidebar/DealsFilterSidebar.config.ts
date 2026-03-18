@@ -60,6 +60,8 @@ const sortFieldMap: Record<string, string> = {
   numberOfAttempts: 'number_of_attempts',
   enquiryAmount_value: 'enquiry_amount',
   leadPurpose: 'lead_purpose',
+  totalCommissionExGst_value: 'total_commission_ex_gst',
+  settlementDate: 'settlement_date',
 };
 
 /**

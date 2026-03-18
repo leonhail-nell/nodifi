@@ -7,6 +7,7 @@ namespace App\Crm\Deals\Data\Responses;
 use App\Data\Data;
 use App\Models\Application\Note;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Str;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -23,7 +24,7 @@ final class NoteData extends Data
     {
         return new self(
             heading: $note->subject,
-            body: $note->html_content,
+            body: filled($note->html_content) ? Str::of($note->html_content)->stripHtml()->toString() : null,
             author: filled($note->updatedBy)
                 ? $note->updatedBy->name
                 : $note->createdBy->name,

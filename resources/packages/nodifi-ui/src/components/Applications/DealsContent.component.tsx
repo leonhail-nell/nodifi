@@ -185,6 +185,7 @@ export const DealsContent = ({
         header: 'Enquiry Amount',
         size: 120,
         enableSorting: true,
+        meta: { align: 'right' },
         cell: ({ row }) => {
           const value = row.original.enquiryAmount?.value;
           if (!value || value === '0') return '-';
@@ -201,16 +202,61 @@ export const DealsContent = ({
         header: 'Latest Note',
         minSize: 150,
         meta: { textOverflow: true, isGrow: true },
-        cell: ({ row }) => <Typography noWrap>{row.original.latestNote?.heading}</Typography>,
+        cell: ({ row }) => {
+          const note = row.original.latestNote;
+          if (!note?.heading) return null;
+
+          const heading = note.heading.endsWith('.') ? note.heading : `${note.heading}.`;
+          const displayText = note.body ? `${heading} ${note.body}` : heading;
+
+          return (
+            <Typography
+              sx={{
+                fontSize: '12px',
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'normal',
+                lineHeight: 1.3,
+              }}
+            >
+              {displayText}
+            </Typography>
+          );
+        },
       }),
       columnHelper.accessor('requiredLoanAmount.value', {
         header: 'Required Amount',
         size: 120,
+        meta: { align: 'right' },
         cell: ({ row }) => {
           const value = row.original.requiredLoanAmount?.value;
           if (!value || value === '0') return '-';
           return formatCurrency(value, 0);
         },
+      }),
+      columnHelper.accessor('totalCommissionExGst.value', {
+        header: 'Commission ex GST',
+        size: 140,
+        enableSorting: true,
+        meta: { align: 'right' },
+        cell: ({ row }) => {
+          const value = row.original.totalCommissionExGst?.value;
+          if (!value || value === '0') return '-';
+          return formatCurrency(value, 0);
+        },
+      }),
+      columnHelper.accessor('settlementDate', {
+        header: 'Settlement Date',
+        size: 130,
+        enableSorting: true,
+        cell: ({ row }) => (
+          <Typography variant="small" noWrap>
+            {row.original.settlementDate ? format(row.original.settlementDate, DateFormat.DAY_MONTH_YEAR) : '-'}
+          </Typography>
+        ),
       }),
       columnHelper.accessor('state', {
         header: 'State',
