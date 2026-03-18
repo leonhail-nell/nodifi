@@ -80,6 +80,7 @@ export const LoanRepaymentsSummary = ({ control, watch, calculations }: LoanRepa
                   error={error}
                   decimalScale={2}
                   disabled={!isRegularRepaymentAdjusted}
+                  allowNegative={true}
                   endAdornment={
                     productType !== EnumsApplicationsProductType.BusinessFunding && (
                       <Controller
@@ -187,6 +188,7 @@ export const LoanRepaymentsSummary = ({ control, watch, calculations }: LoanRepa
                   error={error}
                   decimalScale={2}
                   disabled={true}
+                  allowNegative={true}
                   placeholder={'0.00'}
                 />
               )}

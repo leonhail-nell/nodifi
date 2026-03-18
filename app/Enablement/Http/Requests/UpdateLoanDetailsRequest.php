@@ -125,7 +125,6 @@ class UpdateLoanDetailsRequest extends FormRequest
             'regularRepayment' => [
                 'nullable',
                 'numeric',
-                'min:0',
             ],
             'isRegularRepaymentAdjusted' => [
                 'required',

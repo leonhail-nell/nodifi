@@ -123,7 +123,7 @@ export const useCalculatedLoanFields = (
       setValue('loanRate', String(data.amortisationOutput?.effectiveRate ?? '0'));
     }
 
-    if (!data.isRegularRepaymentAdjusted && Number(data.regularRepayment.value) > 0) {
+    if (!data.isRegularRepaymentAdjusted) {
       setValue('regularRepayment', data.regularRepayment.value ?? '');
     }
 
