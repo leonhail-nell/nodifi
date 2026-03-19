@@ -337,6 +337,83 @@ bun --filter @nodifi/ui run build
 
 1. See Datadog Browser Tests
 
+### API Documentation
+
+Platform-specific public API documentation is served via [Scramble](https://scramble.dedoc.co/) at `/docs/api` on each platform domain:
+
+- **Nodifi** — `app.nodifi.cloud/docs/api`: Leads, LIXI applications, documents, individuals, organisations, partners, webhooks, and OAuth endpoints.
+- **AFX** — `portal.assetfinanceexchange.com.au/docs/api`: Referrals, webhooks, and OAuth endpoints.
+
+The documentation is generated at request time from route metadata and controller annotations. Platform context is determined by the request domain in `ScrambleServiceProvider`.
+
+#### Hidden / Experimental Endpoints
+
+Some API endpoints are hidden from public documentation by default. This is used for new or partner-specific endpoints that are not yet generally available. Hidden endpoints are still fully functional — they are simply excluded from the public-facing OpenAPI spec.
+
+##### Marking an endpoint as hidden
+
+Apply the `#[HiddenFromPublicDocs]` attribute to a controller class (hides all methods) or to individual controller methods. Use the Scramble `#[Group]` attribute alongside it to scope access key permissions:
+
+```php
+use App\Scramble\Attributes\HiddenFromPublicDocs;
+use Dedoc\Scramble\Attributes\Group;
+
+#[HiddenFromPublicDocs]
+#[Group('Partners')]
+final class CreatePartnerController
+{
+    // All methods on this controller are hidden from public docs
+}
+```
+
+```php
+// Or at method level for mixed controllers:
+final class IndividualsController
+{
+    public function index() { /* visible */ }
+
+    #[HiddenFromPublicDocs]
+    public function internalReport() { /* hidden */ }
+}
+```
+
+After filtering, the transformer automatically removes any OpenAPI tags and component schemas that are no longer referenced by a visible path, so the public spec does not leak information about hidden endpoint categories or their request/response shapes.
+
+##### Revealing hidden endpoints
+
+Hidden endpoints are revealed by appending a `?secret=` query parameter with a valid documentation access key:
+
+```
+https://app.nodifi.cloud/docs/api?secret=<access-key>
+```
+
+Access keys are scoped to specific Scramble groups (matching the `#[Group]` attribute name). A key with `allowed_groups: ["Partners"]` will only reveal endpoints tagged with the `Partners` group.
+
+##### Managing access keys
+
+Documentation access keys are managed through Nova at `/nova/resources/documentation-access-keys`. Each key has:
+
+| Field            | Description                                      |
+| ---------------- | ------------------------------------------------ |
+| `name`           | Human-readable label for the key                 |
+| `allowed_groups` | Array of Scramble group names the key can reveal |
+| `active`         | Whether the key is currently enabled             |
+| `expires_at`     | Optional expiry date (`null` = evergreen)        |
+
+All accesses are logged to the `documentation_access_logs` table (viewable in Nova under `/nova/resources/documentation-access-logs`), recording the IP address, user agent, and accessible groups for each visit. Duplicate log entries from the same IP within 5 seconds are suppressed to avoid double-counting the UI and JSON spec fetches that happen on a single page load.
+
+##### Architecture reference
+
+| Component                                | File                                                      | Purpose                                                                                                                              |
+| ---------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `ScrambleServiceProvider`                | `app/Providers/ScrambleServiceProvider.php`               | Platform routing, config, security schemes, and Scramble wiring                                                                      |
+| `HiddenFromPublicDocs`                   | `app/Scramble/Attributes/HiddenFromPublicDocs.php`        | PHP attribute to mark a controller or method as hidden                                                                               |
+| `HiddenFromPublicDocsOperationExtension` | `app/Scramble/HiddenFromPublicDocsOperationExtension.php` | Operation-level transformer; stamps `x-hidden-from-public-docs` and `x-hidden-group` onto matched operations                         |
+| `ExperimentalDocsDocumentTransformer`    | `app/Scramble/ExperimentalDocsDocumentTransformer.php`    | Document-level transformer; filters hidden paths, removes orphaned tags and component schemas, resolves access keys, and logs access |
+| `AddWebhooksToOpenApiResponse`           | `app/Http/Middleware/AddWebhooksToOpenApiResponse.php`    | Middleware that injects webhook definitions into the JSON spec response                                                              |
+| `DocumentationAccessKey`                 | `app/Models/Application/DocumentationAccessKey.php`       | Eloquent model for access keys with validity and group-scope checks                                                                  |
+| `DocumentationAccessLog`                 | `app/Models/Application/DocumentationAccessLog.php`       | Eloquent model for per-access audit log entries                                                                                      |
+
 ### External Services (Docker)
 
 We use some external services for certain functionality, for example PDF generation is performed via Gotenberg.
