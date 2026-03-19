@@ -81,6 +81,16 @@ export const individualsRoutes = ({ queryClient }: { queryClient: QueryClient })
             lazy: async () => await import('@nodifi/pages/Individuals/Notes.page').then(convertModule()),
           },
           {
+            handle: { showTabs: false },
+            path: paths.individuals.individual.applications.path,
+            lazy: async () => await import('@nodifi/pages/Individuals/Applications.page').then(convertModule()),
+          },
+          {
+            handle: { showTabs: false },
+            path: paths.individuals.individual.relatedApplications.path,
+            lazy: async () => await import('@nodifi/pages/Individuals/RelatedApplications.page').then(convertModule()),
+          },
+          {
             path: paths.individuals.individual.audit.path,
             lazy: async () => await import('@nodifi/pages/NewCRM/Individual/Audit.page').then(convertModule()),
           },

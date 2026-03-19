@@ -103,7 +103,6 @@ export const HomeContent = () => {
         dateOfBirth={individualData?.dateOfBirth}
         originalLeadSource={individualData?.originalLeadSource}
       />
-
       {individualData?.isSoleTrader && (
         <SoleTraderBusinessDetails
           abn={individualData.abn}
@@ -113,10 +112,17 @@ export const HomeContent = () => {
           businessAddress={individualData.businessAddress}
         />
       )}
-
-      <ApplicationsTable applications={individualData?.applications} />
+      <ApplicationsTable
+        applications={individualData?.applications}
+        totalCount={individualData?.applicationsCount}
+        onClickViewAll={() => navigate(paths.individuals.individual.applications.href(individual))}
+      />
       <LoansTable loans={individualData?.loans} />
-      <RelatedApplicationsTable applications={individualData?.relatedApplications} />
+      <RelatedApplicationsTable
+        applications={individualData?.relatedApplications}
+        totalCount={individualData?.relatedApplicationsCount}
+        onClickViewAll={() => navigate(paths.individuals.individual.relatedApplications.href(individual))}
+      />
     </>
   );
 };

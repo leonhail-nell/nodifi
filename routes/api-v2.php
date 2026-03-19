@@ -718,6 +718,9 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::get('/', Individuals\GetIndividualController::class)->name('show');
                 Route::patch('/', Individuals\UpdateIndividualController::class)->name('update');
                 Route::get('home', Individuals\GetHomeController::class)->name('home');
+                Route::get('applications', Individuals\GetIndividualApplicationsController::class)->name('applications');
+                Route::get('related-applications', Individuals\GetIndividualRelatedApplicationsController::class)->name('related-applications');
+
                 Route::post('archive', Individuals\ArchiveIndividualController::class)->name('archive');
                 Route::post('unarchive', Individuals\UnarchiveIndividualController::class)->name('unarchive');
                 Route::post('change-owner', Individuals\ChangeOwnerController::class)->name('change-owner');

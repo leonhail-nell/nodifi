@@ -10,6 +10,7 @@ export { FilterSidebar } from './FilterSidebar.component';
 export {
   parseAsFilterOption,
   parseAsOptionId,
+  parseAsSortField,
   parseAsSortOrder,
   parseAsSortOrderLiteral,
   type FilterOption,

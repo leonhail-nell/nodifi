@@ -300,6 +300,7 @@ it('can get individual data', function () {
                 ->where('currency', '$1,399.99')
             )
             ->where('activeLoans', 1)
+            ->where('applicationsCount', 2)
             ->has('applications.0', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->has('guid')
@@ -332,6 +333,7 @@ it('can get individual data', function () {
                 ->where('startDate', '2024-07-01')
                 ->where('maturityDate', '2029-07-01')
             )
+            ->where('relatedApplicationsCount', 2)
             ->has('relatedApplications.0', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->has('applicationGuid')
@@ -354,5 +356,30 @@ it('can get individual data', function () {
                 ->where('lender', 'Pepper')
                 ->has('lastUpdated')
             )
+        );
+});
+
+it('limits the applications to 5 items and returns the total count', function () {
+    // Create 4 more applications (total will be 6: app1, app3 + 4 new)
+    Application::factory()
+        ->count(4)
+        ->owned($this->broker)
+        ->withApplicantCreatedFromIndividual($this->individual)
+        ->create([
+            'status' => ApplicationStatus::submitted(),
+        ]);
+
+    actingAs($this->broker);
+
+    getJson(
+        uri: route('api.v2.individuals.home', [
+            'individual' => $this->individual->id,
+        ]),
+    )
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            ->has('applications', 5)
+            ->where('applicationsCount', 6)
+            ->etc()
         );
 });

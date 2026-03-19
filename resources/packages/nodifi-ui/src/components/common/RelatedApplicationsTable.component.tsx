@@ -1,4 +1,4 @@
-import { Chip, Stack, Typography } from '@mui/material';
+import { Button, Chip, Stack, Typography } from '@mui/material';
 import { applications as applicationPaths } from '@nodifi/paths/shared/applications.paths';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
@@ -8,22 +8,24 @@ import { DateFormat } from '../../constants';
 import { LenderLogo } from './LenderLogo.component';
 import { NodifiTable } from './NodifiTable/NodifiTable.component';
 
-type RelatedApplicationRowDataType = App.Crm.Data.Responses.RelatedApplicationRowData;
-
 export const RelatedApplicationsTable = ({
   applications = [],
+  totalCount = 0,
+  onClickViewAll,
 }: {
   applications?: App.Crm.Data.Responses.RelatedApplicationRowData[];
+  totalCount?: number;
+  onClickViewAll?: () => void;
 }) => {
   const navigate = useNavigate();
-  const columnHelper = createColumnHelper<RelatedApplicationRowDataType>();
+  const columnHelper = createColumnHelper<App.Crm.Data.Responses.RelatedApplicationRowData>();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const columns = useMemo<ColumnDef<RelatedApplicationRowDataType, any>[]>(
+  const columns = useMemo<ColumnDef<App.Crm.Data.Responses.RelatedApplicationRowData, any>[]>(
     () => [
       columnHelper.accessor('roles', {
         header: 'Role Type',
-        minSize: 200,
+        minSize: 180,
         cell: (context) => (
           <Stack direction={'row'} alignItems={'center'} spacing={1} useFlexGap flexWrap={'wrap'}>
             {context.getValue().map((value: string) => (
@@ -38,7 +40,7 @@ export const RelatedApplicationsTable = ({
       }),
       columnHelper.accessor('applicant', {
         header: 'Applicant',
-        minSize: 150,
+        minSize: 180,
       }),
       columnHelper.accessor('description', {
         header: 'Description',
@@ -46,11 +48,11 @@ export const RelatedApplicationsTable = ({
       }),
       columnHelper.accessor('status', {
         header: 'Status',
-        size: 150,
+        size: 100,
       }),
       columnHelper.accessor('lender', {
         header: 'Lender',
-        size: 150,
+        size: 90,
         cell: (context) => (
           <Stack direction={'row'} alignItems={'center'}>
             <LenderLogo
@@ -65,7 +67,7 @@ export const RelatedApplicationsTable = ({
       }),
       columnHelper.accessor('lastUpdated', {
         header: 'Last Updated',
-        size: 150,
+        size: 160,
         cell: (context) => (
           <Typography variant="small" noWrap>
             {context.row.original.lastUpdated
@@ -82,6 +84,11 @@ export const RelatedApplicationsTable = ({
     <Stack spacing={2}>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant={'h4'}>Related Applications</Typography>
+        {!!totalCount && (
+          <Button variant={'text'} color={'info'} onClick={onClickViewAll}>
+            View All ({totalCount})
+          </Button>
+        )}
       </Stack>
       <NodifiTable
         slotProps={{

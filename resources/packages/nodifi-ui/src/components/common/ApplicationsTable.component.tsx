@@ -1,4 +1,4 @@
-import { Stack, Typography } from '@mui/material';
+import { Button, Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { applications as applicationPaths } from '@nodifi/paths/shared/applications.paths';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
@@ -11,8 +11,12 @@ import { NodifiTable } from './NodifiTable/NodifiTable.component';
 
 export const ApplicationsTable = ({
   applications = [],
+  totalCount = 0,
+  onClickViewAll,
 }: {
   applications?: App.Crm.Data.Responses.ApplicationRowData[];
+  totalCount?: number;
+  onClickViewAll?: () => void;
 }) => {
   const navigate = useNavigate();
   const columnHelper = createColumnHelper<App.Crm.Data.Responses.ApplicationRowData>();
@@ -22,15 +26,15 @@ export const ApplicationsTable = ({
     () => [
       columnHelper.accessor('enquiryReference', {
         header: 'Enquiry #',
-        minSize: 120,
+        minSize: 100,
       }),
       columnHelper.accessor('description', {
         header: 'Description',
-        minSize: 180,
+        minSize: 280,
       }),
       columnHelper.accessor('assignedTo', {
         header: 'Assigned To',
-        minSize: 150,
+        minSize: 180,
       }),
       columnHelper.accessor('productType', {
         header: 'Product',
@@ -39,11 +43,11 @@ export const ApplicationsTable = ({
       }),
       columnHelper.accessor('status', {
         header: 'Status',
-        size: 150,
+        size: 100,
       }),
       columnHelper.accessor('lender', {
         header: 'Lender',
-        size: 150,
+        size: 90,
         cell: (context) => (
           <Stack direction={'row'} alignItems={'center'}>
             <LenderLogo
@@ -75,6 +79,11 @@ export const ApplicationsTable = ({
     <Stack spacing={2}>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant={'h4'}>Applications</Typography>
+        {!!totalCount && (
+          <Button variant={'text'} color={'info'} onClick={onClickViewAll}>
+            View All ({totalCount})
+          </Button>
+        )}
       </Stack>
       <NodifiTable
         slotProps={{

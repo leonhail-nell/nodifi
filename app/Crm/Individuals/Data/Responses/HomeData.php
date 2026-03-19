@@ -45,10 +45,12 @@ final class HomeData extends Data
         public readonly int $activeLoans,
         /** @var \App\Crm\Data\Responses\ApplicationRowData[] $applications */
         public readonly array $applications,
+        public readonly int $applicationsCount,
         /** @var \App\Crm\Individuals\Data\Responses\LoanRowData[] $loans */
         public readonly array $loans,
         /** @var \App\Crm\Data\Responses\RelatedApplicationRowData[] $relatedApplications */
         public readonly array $relatedApplications,
+        public readonly int $relatedApplicationsCount,
     ) {}
 
     public static function fromIndividual(Individual $individual): self
@@ -68,8 +70,9 @@ final class HomeData extends Data
                 ...$group->first()?->toArray() ?? [],
                 'roles' => $group->flatMap->roles->unique()->values()->all(),
                 'lastUpdated' => $group->max('lastUpdated'),
-            ]))->values()
-            ->all();
+            ]));
+
+        $notWonApplications = $individual->notWonApplicationsAsApplicant();
 
         return new self(
             id: $individual->id,
@@ -95,17 +98,19 @@ final class HomeData extends Data
             totalLending: $individual->totalLending(),
             totalCommission: $individual->totalCommission(),
             activeLoans: $individual->activeLoans(),
-            applications: $individual
-                ->notWonApplicationsAsApplicant()
+            applications: $notWonApplications
+                ->take(5)
                 ->map(ApplicationRowData::fromApplication(...))
                 ->values()
                 ->all(),
+            applicationsCount: $notWonApplications->count(),
             loans: $individual
                 ->wonLoansAsApplicant()
                 ->map(LoanRowData::fromLoan(...))
                 ->values()
                 ->all(),
-            relatedApplications: $relatedApplications,
+            relatedApplications: $relatedApplications->take(5)->values()->all(),
+            relatedApplicationsCount: $relatedApplications->count(),
         );
     }
 }

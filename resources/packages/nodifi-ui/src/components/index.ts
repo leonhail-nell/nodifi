@@ -911,6 +911,8 @@ export {
   organisationsFilterSerializer,
   organisationsQueryState,
   parseAsDealListView,
+  parseAsSortField,
+  parseAsSortOrder,
 } from './common/FilterSidebar';
 export type {
   DealsFilterErrors,

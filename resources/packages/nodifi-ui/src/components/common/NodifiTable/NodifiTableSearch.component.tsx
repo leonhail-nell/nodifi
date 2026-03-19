@@ -1,5 +1,5 @@
 import SearchOutlined from '@mui/icons-material/SearchOutlined';
-import { Autocomplete, Box, Stack, TextField } from '@mui/material';
+import { Autocomplete, Box, Stack, SxProps, TextField, Theme } from '@mui/material';
 import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import { ReactElement } from 'react';
 
@@ -16,6 +16,7 @@ interface NodifiTableSearchProps<TView extends string = string> {
   onViewChange?: (view: TView) => void;
   viewOptions?: ViewOption<TView>[];
   enableViews?: boolean;
+  sx?: SxProps<Theme>;
 }
 
 const defaultViewOptionLabels: Record<string, string> = {
@@ -41,9 +42,10 @@ export const NodifiTableSearch = <TView extends string = string>({
   onViewChange,
   viewOptions = defaultViewOptions as ViewOption<TView>[],
   enableViews = true,
+  sx,
 }: NodifiTableSearchProps<TView>): ReactElement => {
   return (
-    <Stack direction={'row'} spacing={2} mb={2} paddingX={2}>
+    <Stack mb={2} paddingX={2} sx={sx} direction={'row'} spacing={2}>
       {enableViews && (
         <Box width={300}>
           <Autocomplete
