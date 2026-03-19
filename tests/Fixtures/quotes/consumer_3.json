@@ -1,8 +1,8 @@
 {
   "asset_broker": "Yes",
   "loan_product": "Consumer Asset",
-  "asset_type": "Leisure Goods",
-  "sub_asset_type": "Motorbike - Road Registered",
+  "asset_type": "Motor Vehicle",
+  "sub_asset_type": "",
   "vendor_type": "Private Sale",
   "vehicle_condition": "Used",
   "vehicle_year": "2020",

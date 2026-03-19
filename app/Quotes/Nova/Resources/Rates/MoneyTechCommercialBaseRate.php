@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Quotes\Nova\Resources\Rates;
 
-use App\Nova\Filters\HasPropertyFilter;
+use App\Nova\Filters\BooleanColumnFilter;
 use App\Quotes\Models\Rates as Models;
 use App\Quotes\Nova\Resources\QuoteLenderResource;
 use Laravel\Nova\Http\Requests\NovaRequest;
@@ -19,7 +19,7 @@ class MoneyTechCommercialBaseRate extends QuoteLenderResource
     public function filters(NovaRequest $request): array
     {
         return [
-            new HasPropertyFilter(),
+            new BooleanColumnFilter('has_property', 'Has Property'),
         ];
     }
 

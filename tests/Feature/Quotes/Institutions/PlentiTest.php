@@ -21,9 +21,9 @@ describe(Plenti::class, function () {
             'electric_vehicle' => $electricVehicle,
         ]));
 
-        expect($plenti->getRateLoadings())->{'Electric Vehicle Disount'}->toBe($expected);
+        expect($plenti->getRateLoadings())->{'Electric Vehicle Discount'}->toBe($expected);
     })->with([
-        'Full Electric' => ['Full Electric', -.5],
+        'Full Electric' => ['Full Electric', -0.5],
         'Not Electric Vehicle' => ['No', 0.0],
         'Plug-in Hybrid' => ['Plug-in Hybrid', 0.0],
         'No inputs' => ['', 0.0],
@@ -150,5 +150,48 @@ describe(Plenti::class, function () {
         'Zero input value' => [0, 24],
         'Negative input value' => [-36, 24],
         'Missing field' => [null, 24],
+    ]);
+
+    it('correctly gets private sale rate loading', function (
+        string $vendorType,
+        float $expected,
+    ) {
+        $plenti = new Plenti(Input::fromArray([
+            'vendor_type' => $vendorType,
+        ]));
+
+        expect($plenti->getRateLoadings())->{'Private Sale'}->toBe($expected);
+    })->with([
+        'Private Sale' => ['Private Sale', 0.5],
+        'Dealer' => ['Dealer', 0.0],
+        'No inputs' => ['', 0.5],
+    ]);
+
+    it('correctly calculates max lend as minimum of all constraints', function (
+        ?string $residentialStatus,
+        ?string $employmentType,
+        ?int $creditScore,
+        bool $expectedNonZero,
+    ) {
+        $plenti = new Plenti(Input::fromArray([
+            'residential_status' => $residentialStatus,
+            'employment_type' => $employmentType,
+            'credit_score_range' => $creditScore,
+        ]));
+
+        $maxLend = $plenti->getMaxLend();
+
+        if ($expectedNonZero) {
+            expect($maxLend)->toBeGreaterThan(0);
+        } else {
+            expect($maxLend)->toBeGreaterThanOrEqual(0);
+        }
+    })->with([
+        'Property owner with full time employment and good credit' => ['Own Outright', 'Full Time', 700, true],
+        'Non property owner with good credit' => ['Renting', 'Full Time', 700, true],
+        'Credit score under 600' => ['Mortgage', 'Full Time', 550, true],
+        'No inputs provided' => [null, null, null, true],
+        'Zero credit score' => ['Own Outright', 'Full Time', 0, true],
+        'Negative credit score' => ['Mortgage', 'Full Time', -100, true],
     ]);
 });

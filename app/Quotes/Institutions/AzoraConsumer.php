@@ -29,7 +29,6 @@ class AzoraConsumer extends Institution implements Definitions
             }
 
             $customerRates = $calc->getCustomerRates();
-            $commissions = $calc->getCommissionIncGST();
             $repayments = $calc->getMonthlyPayment();
 
             $output['quotable'] = 'Yes';
@@ -38,7 +37,7 @@ class AzoraConsumer extends Institution implements Definitions
                 'Customer Rate' => $customerRates['actual'],
                 'Term in Months' => $actualTerm = $calc->getActualTerm(),
                 'Monthly Payment' => $repayments['actual'],
-                'Commission Inc GST' => $commissions['actual'],
+                'Commission Inc GST' => $calc->actualBrokerage(),
                 'Bank Fees' => self::LENDER_FEE,
                 'Broker Fee' => $actualBrokerFee = $calc->getActualBrokerFee(),
                 'NAF' => $naf = $calc->getNaf(),
@@ -52,7 +51,7 @@ class AzoraConsumer extends Institution implements Definitions
                 'Customer Rate' => $customerRates['base'],
                 'Term in Months' => $actualTerm,
                 'Monthly Payment' => $repayments['base'],
-                'Commission Inc GST' => $commissions['base'],
+                'Commission Inc GST' => $calc->commissionIncGstBase(),
                 'Bank Fees' => self::LENDER_FEE,
                 'Broker Fee' => $actualBrokerFee,
                 'NAF' => $naf,
@@ -64,7 +63,7 @@ class AzoraConsumer extends Institution implements Definitions
                 'Customer Rate' => $customerRates['max'],
                 'Term in Months' => $actualTerm,
                 'Monthly Payment' => $repayments['max'],
-                'Commission Inc GST' => $commissions['max'],
+                'Commission Inc GST' => $calc->commissionIncGstMax(),
                 'Bank Fees' => self::LENDER_FEE,
                 'Broker Fee' => $actualBrokerFee,
                 'NAF' => $naf,

@@ -2,11 +2,17 @@
 
 namespace App\Quotes\Institutions;
 
+use App\Enums\Quote\AssetType;
+use App\Enums\Quote\AssetTypeLeisure;
 use App\Enums\YesNo;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\Liberty\Definitions;
+use App\Quotes\Institutions\Liberty\Enums\AssetAge;
+use App\Quotes\Institutions\Liberty\Enums\AssetType as LibertyAssetType;
+use App\Quotes\Institutions\Liberty\Enums\Category;
+use App\Quotes\Models\Rates\LibertyBaseRate;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -71,11 +77,6 @@ class Liberty extends Institution implements Definitions
         return once(fn () => DB::connection('quotes')->table('liberty_commission_scaling')->get());
     }
 
-    public function getLibertyBaseRatesTable(): Collection
-    {
-        return once(fn () => DB::connection('quotes')->table('liberty_base_rates')->get());
-    }
-
     public function getOutput()
     {
         $output['name'] = $this->lender->name;
@@ -123,10 +124,10 @@ class Liberty extends Institution implements Definitions
         // Actual Payment
         $output['actual_payment'] = [
             'Base Rate' => $this->base_rate,
-            'Customer Rate' => $this->writing_rate,
+            'Customer Rate' => $this->getActualRate(),
             'Term in Months' => $this->actual_term,
-            'Monthly Payment' => $this->getMonthlyPayment($this->writing_rate),
-            'Commission Inc GST' => $this->getCommissionIncGst($this->writing_rate, 'actual'),
+            'Monthly Payment' => $this->getMonthlyPayment($this->getActualRate()),
+            'Commission Inc GST' => $this->getCommissionIncGst($this->getActualRate(), 'actual'),
             'Bank Fees' => $this->total_actual_fees,
             'Broker Fee' => $this->actual_broker_fee,
             'NAF' => $this->naf,
@@ -151,9 +152,9 @@ class Liberty extends Institution implements Definitions
         // Max Rate Payment
         $output['max_rate_payment'] = [
             'Base Rate' => $this->base_rate,
-            'Customer Rate' => $this->getMaxCustomerRate(),
+            'Customer Rate' => $this->getApplicableMaxRate(),
             'Term in Months' => $this->actual_term,
-            'Monthly Payment' => $this->getMonthlyPayment($this->getMaxCustomerRate()),
+            'Monthly Payment' => $this->getMonthlyPayment($this->getApplicableMaxRate()),
             'Commission Inc GST' => $this->getCommissionIncGst($this->maximum_rate, 'max'),
             'Bank Fees' => $this->total_actual_fees,
             'Broker Fee' => $this->actual_broker_fee,
@@ -216,6 +217,30 @@ class Liberty extends Institution implements Definitions
         return $this->getConsumerRiskTable()['risk_grade'];
     }
 
+    public function assetAge(): AssetAge
+    {
+        return match (true) {
+            $this->input->vehicleCondition?->isNew() => AssetAge::New,
+            $this->vehicle_age < 5 => AssetAge::RecentUsed,
+            $this->vehicle_age < 10 => AssetAge::MidAgeUsed,
+            default => AssetAge::OldUsed,
+        };
+    }
+
+    public function assetType(): ?LibertyAssetType
+    {
+        if (! $this->input->isAssetBroker()) {
+            return null;
+        }
+
+        return match (true) {
+            $this->input->assetType === AssetType::MotorVehicle->value => LibertyAssetType::MotorVehicle,
+            $this->input->subAssetType === AssetTypeLeisure::Caravan->value,
+            $this->input->subAssetType === AssetTypeLeisure::CamperTrailer->value => LibertyAssetType::CaravanCamperTrailer,
+            default => null,
+        };
+    }
+
     private function getMaxLoanSize()
     {
         if ($this->input['loan_product'] === 'Consumer Asset') {
@@ -276,17 +301,6 @@ class Liberty extends Institution implements Definitions
         }
 
         return $category;
-    }
-
-    private function getMaxCustomerRate()
-    {
-        if ($this->category == 'Commercial') {
-            return $this->maximum_rate;
-        } else {
-            return $this->input->isAssetBroker()
-                ? $this->getApplicableMaxRate()
-                : $this->getApplicableMaxRate() - 2;
-        }
     }
 
     private function setRiskGrade()
@@ -672,7 +686,15 @@ class Liberty extends Institution implements Definitions
 
     private function getAssetTypeKnockOutStatus()
     {
-        return ($this->input['asset_type'] == 'Motor Vehicle' || in_array($this->input['sub_asset_type'], ['Camper Trailer', 'Caravan'])) ? 'Pass' : 'Fail';
+        if ($this->input->isAssetBroker()) {
+            return $this->input->assetType === AssetType::MotorVehicle->value ||
+                in_array($this->input->subAssetType, [
+                    AssetTypeLeisure::Caravan->value,
+                    AssetTypeLeisure::CamperTrailer->value,
+                ]) ? 'Pass' : 'Fail';
+        }
+
+        return $this->input->assetType === AssetType::MotorVehicle->value ? 'Pass' : 'Fail';
     }
 
     private function getMinLoanSizeKnockOutStatus()
@@ -759,29 +781,9 @@ class Liberty extends Institution implements Definitions
 
     private function getBaseRate()
     {
-        if ($this->category === 'Commercial') {
-            // =IF(Inputs!C3="Commercial Asset",E67,(L91-2%))
-
-            if ($this->risk_grade === 'AAA' || $this->risk_grade === 'AA') {
-                if ($this->getCommercialProduct() === 'Star') {
-                    $row = 'Star, Start Up, & Replacement';
-                } else {
-                    $row = 'Nova';
-                }
-            } else {
-                $row = 'Star, Start Up, & Replacement';
-            }
-
-            $base_rate = $this->getLibertyBaseRatesTable()
-                ->where('category', $this->category)
-                ->where('row', $row)
-                ->where('risk_grade', $this->risk_grade)
-                ->value('rate') ?: 0;
-
-            return $base_rate + $this->rate_loadings;
-        } else {
-            return $this->getApplicableMaxRate() - 2.00;
-        }
+        return $this->input->isAssetBroker()
+            ? $this->getApplicableMaxRate() - 2.00
+            : $this->getApplicableMaxRate();
     }
 
     private function getWritingRate()
@@ -1085,36 +1087,6 @@ class Liberty extends Institution implements Definitions
         return $risk;
     }
 
-    private function getApplicableRowAge()
-    {
-        // =IF(Inputs!C14="New","a",IF(Inputs!F15<5,"b",IF(Inputs!F15<10,"c","d")))
-        if ($this->input['vehicle_condition'] == 'New') {
-            return 'New Vehicles';
-        } elseif ($this->vehicle_age < 5) {
-            return 'Used - 0-4 Years';
-        } elseif ($this->vehicle_age < 10) {
-            return 'Used - 5-9 Years';
-        } else {
-            return 'Used - 10+ Years';
-        }
-    }
-
-    private function getApplicableRowTerm($category)
-    {
-        // =IF(K42>=60,"a",IF(K42>=48,"b",IF(K42>=36,"c","d")))
-        if ($this->actual_term >= 60) {
-            $rate = ($category != 'Consumer Commission Scaling') ? 'New Vehicles' : '60+ months';
-        } elseif ($this->actual_term >= 48) {
-            $rate = ($category != 'Consumer Commission Scaling') ? 'Used - 0-4 Years' : '48 months';
-        } elseif ($this->actual_term >= 36) {
-            $rate = ($category != 'Consumer Commission Scaling') ? 'Used - 5-9 Years' : '36 months';
-        } else {
-            $rate = ($category != 'Consumer Commission Scaling') ? 'Used - 10+ Years' : '24 months';
-        }
-
-        return $rate;
-    }
-
     private function getElectricVehicleDiscount()
     {
         return (data_get($this->input, 'electric_vehicle') !== 'No') ? .25 : 0;
@@ -1122,71 +1094,61 @@ class Liberty extends Institution implements Definitions
 
     private function getApplicableMaxRate()
     {
-        $row = $this->getApplicableRowAge();
-        $risk_grade = $this->getApplicableColumn();
-        $category = ($this->input['asset_type'] == 'Motor Vehicle')
-                    ? 'Consumer'
-                    : (in_array($this->input['sub_asset_type'], ['Caravan', 'Camper Trailer']) ? 'Consumer Caravans' : null);
+        $rate = LibertyBaseRate::where([
+            'category' => Category::ConsumerRates,
+            'asset_broker' => $this->input->isAssetBroker(),
+            'asset_type' => $this->assetType(),
+            'row' => $this->assetAge(),
+            'risk_grade' => $this->getApplicableColumn(),
+        ])->value('rate') ?: 0;
 
-        $rate = $this->getLibertyBaseRatesTable()
-            ->where('category', $category)
-            ->where('row', $row)
-            ->where('risk_grade', $risk_grade)
-            ->first();
-
-        return ! empty($rate) ? $rate->rate - $this->getElectricVehicleDiscount() : 0;
+        return ! empty($rate) ? $rate - $this->getElectricVehicleDiscount() : 0;
     }
 
     private function getRequestedRate()
     {
-        return $this->getApplicableMaxRate() - $this->input['customer_discount_rate'];
+        return $this->input->isAssetBroker()
+            ? $this->getApplicableMaxRate() - $this->input->customerDiscountRate
+            : $this->getApplicableMaxRate();
     }
 
     private function getRateDiscountApplied()
     {
-        $max_rate = $this->getApplicableMaxRate();
-        $requested_writing_rate = $this->getRequestedRate();
+        $maxRate = $this->getApplicableMaxRate();
+        $requestedWritingRate = $this->getRequestedRate();
 
-        // =IF(L92>=L91,0%,IF(L92<=(L91-2%),2%,(L91-L92)))
-        if ($requested_writing_rate >= $max_rate) {
-            return 0;
-        } elseif ($requested_writing_rate <= ($max_rate - 2)) {
-            return 2;
-        } else {
-            return $max_rate - $requested_writing_rate;
+        if ($this->input->isAssetBroker()) {
+            return match (true) {
+                $requestedWritingRate >= $maxRate => 0,
+                $requestedWritingRate <= ($maxRate - 2) => 2,
+                default => $maxRate - $requestedWritingRate,
+            };
         }
+
+        return 0;
     }
 
     private function getActualRate()
     {
         return $this->input->isAssetBroker()
             ? $this->getApplicableMaxRate() - $this->getRateDiscountApplied()
-            : $this->getApplicableMaxRate() - 2;
+            : $this->getApplicableMaxRate();
     }
 
     private function getApplicableMaxCommissionRate()
     {
-        $category = ($this->input['asset_type'] == 'Motor Vehicle')
-                    ? 'Consumer Commission - Percentage of NAF'
-                    : (in_array($this->input['sub_asset_type'], ['Caravan', 'Camper Trailer']) ? 'Consumer Caravan Commission - Percentage of NAF' : null);
-
-        $row = $this->getApplicableRowAge();
-        $risk_grade = $this->getApplicableColumn();
-
-        $rate = $this->getLibertyBaseRatesTable()
-            ->where('category', $category)
-            ->where('row', $row)
-            ->where('risk_grade', $risk_grade)
-            ->first();
-
-        return ! empty($rate) ? $rate->rate : 0;
+        return LibertyBaseRate::where([
+            'category' => Category::ConsumerCommissionNaf,
+            'asset_broker' => $this->input->isAssetBroker(),
+            'asset_type' => $this->assetType(),
+            'row' => $this->assetAge(),
+            'risk_grade' => $this->getApplicableColumn(),
+        ])->value('rate') ?: 0;
     }
 
     private function getCommissionDiscountApplied()
     {
-        return $this->input->isAssetBroker()
-            ? ($this->getRateDiscountApplied() / 2) * 100
-            : 100;
+        return ($this->getRateDiscountApplied() / 2) * 100;
     }
 
     private function getPercentageCommissionAvailable()
@@ -1208,19 +1170,17 @@ class Liberty extends Institution implements Definitions
 
     private function getFairValueMultiplier()
     {
-        if ($this->input['asset_type'] != 'Motor Vehicle') {
+        if ($this->input->assetType != LibertyAssetType::MotorVehicle->value) {
             return 100.00;
         }
 
-        $category = 'Consumer Commission Scaling';
-        $row = $this->getApplicableRowTerm($category);
-        $risk_grade = $this->getApplicableColumn();
-
-        return $this->getLibertyBaseRatesTable()
-            ->where('category', $category)
-            ->where('row', $row)
-            ->where('risk_grade', $risk_grade)
-            ->value('rate') ?: 0;
+        return LibertyBaseRate::where([
+            'category' => Category::ConsumerCommissionScaling,
+            'asset_broker' => $this->input->isAssetBroker(),
+            'asset_type' => $this->assetType(),
+            'row' => $this->assetAge(),
+            'risk_grade' => $this->getApplicableColumn(),
+        ])->value('rate') ?: 0;
     }
 
     private function getApplicableMaxCommission()

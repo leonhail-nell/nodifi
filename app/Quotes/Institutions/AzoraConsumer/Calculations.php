@@ -121,15 +121,24 @@ class Calculations implements Definitions
         ];
     }
 
-    public function getCommissionIncGST(): array
+    public function commissionIncGstBase(): float
     {
-        $maxBrokerage = $this->getMaxBrokerage();
+        return match (true) {
+            $this->actualTerm >= 60 => $this->getMaxBrokerage() / 2,
+            $this->actualTerm === 48 => ($this->getMaxBrokerage() / 2) * 0.8,
+            $this->actualTerm < 48 => ($this->getMaxBrokerage() / 2) * 0.6,
+            default => 0.0,
+        };
+    }
 
-        return [
-            'actual' => $this->getBrokerageWithDiscount() * self::COMMISSION_INC_GST,
-            'base' => ($maxBrokerage / 2) * self::COMMISSION_INC_GST,
-            'max' => $maxBrokerage * self::COMMISSION_INC_GST,
-        ];
+    public function commissionIncGstMax(): float
+    {
+        return match (true) {
+            $this->actualTerm >= 60 => $this->getMaxBrokerage() / 2,
+            $this->actualTerm === 48 => $this->getMaxBrokerage() * 0.8,
+            $this->actualTerm < 48 => $this->getMaxBrokerage() * 0.6,
+            default => 0.0,
+        };
     }
 
     public function getMaxLend(): int
@@ -179,6 +188,19 @@ class Calculations implements Definitions
         };
     }
 
+    public function actualBrokerage(): float
+    {
+        if ($this->actualTerm >= 60) {
+            return $this->getMaxBrokerage() - $this->getDiscountBrokerageBy();
+        }
+
+        return match ($this->actualTerm) {
+            48 => $this->getBrokerageWithDiscount() * 0.8,
+            36 => $this->getBrokerageWithDiscount() * 0.6,
+            default => 0.0,
+        };
+    }
+
     private function getMaxTermAgeOfAsset(): int
     {
         $age = $this->input->securityAge();
@@ -214,6 +236,7 @@ class Calculations implements Definitions
     private function getDiscount(): int
     {
         return match (true) {
+            $this->input->isAssetBroker(),
             $this->input->customerDiscountRate > 1 => 2,
             $this->input->customerDiscountRate > 0 => 1,
             default => 0,

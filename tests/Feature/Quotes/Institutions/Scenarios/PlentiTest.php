@@ -38,10 +38,10 @@ describe('Plenti Auto commercial scenarios', function () {
     it('returns correct data for scenario 3', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_3'))['lenders'])
             ->has('nod-asset-plenti.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 11.24,
-                'customer-rate' => 14.5,
+                'base-rate' => 11.74,
+                'customer-rate' => 15.01,
                 'term-in-months' => 60,
-                'monthly-payment' => 1_741.37,
+                'monthly-payment' => 1_761.25,
                 'commission-inc-gst' => 5_600.0,
                 'bank-fees' => 599.0,
                 'broker-fee' => 3_000.0,

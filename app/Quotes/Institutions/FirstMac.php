@@ -25,7 +25,7 @@ class FirstMac extends Institution implements Definitions
         }
 
         $variables = new Calculations($this->input);
-        $knockouts = new KnockOuts();
+        $knockouts = new KnockOuts($variables);
 
         /*
          * Assess Knockouts
@@ -44,6 +44,7 @@ class FirstMac extends Institution implements Definitions
         $knockouts->assessCreditScore($this->input['credit_score_range']);
         $knockouts->assessNegativeEquity($variables->getNegativeEquity());
         $knockouts->assessBankrupt($this->input['previous_bankrupt']);
+        $knockouts->assesMinimumLoanAmount();
 
         if ($knockouts->proceed()) {
             $output['quotable'] = 'Yes';

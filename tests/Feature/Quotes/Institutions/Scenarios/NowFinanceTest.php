@@ -33,11 +33,11 @@ describe('Now Finance consumer scenarios', function () {
     it('returns correct data for scenario 2', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_2'))['lenders'])
             ->has('nod-asset-now-finance.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 9.59,
-                'customer-rate' => 9.59,
+                'base-rate' => 10.59,
+                'customer-rate' => 10.59,
                 'term-in-months' => 60,
-                'monthly-payment' => 2_977.68,
-                'commission-inc-gst' => 0.0,
+                'monthly-payment' => 3_047.38,
+                'commission-inc-gst' => 3_112.67,
                 'bank-fees' => 495.0,
                 'broker-fee' => 990.0,
             ])->etc());
@@ -45,12 +45,28 @@ describe('Now Finance consumer scenarios', function () {
 
     it('returns correct data for scenario 3', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_3'))['lenders'])
-            ->missing('nod-asset-now-finance');
+            ->has('nod-asset-now-finance.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 13.59,
+                'customer-rate' => 14.09,
+                'term-in-months' => 60,
+                'monthly-payment' => 979.11,
+                'commission-inc-gst' => 461.94,
+                'bank-fees' => 495.0,
+                'broker-fee' => 1_500.0,
+            ])->etc());
     });
 
     it('returns correct data for scenario 4', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_4'))['lenders'])
-            ->missing('nod-asset-now-finance');
+            ->has('nod-asset-now-finance.actual-payment', fn (AssertableJson $json) => $json->whereAll([
+                'base-rate' => 13.59,
+                'customer-rate' => 15.09,
+                'term-in-months' => 84,
+                'monthly-payment' => 1_009.83,
+                'commission-inc-gst' => 1_722.44,
+                'bank-fees' => 495.0,
+                'broker-fee' => 1_700.0,
+            ])->etc());
     });
 
     it('returns correct data for scenario 5', function () {
@@ -105,11 +121,11 @@ describe('Now Finance consumer scenarios', function () {
     it('returns correct data for scenario 10', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_10'))['lenders'])
             ->has('nod-asset-now-finance.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 13.59,
-                'customer-rate' => 15.09,
+                'base-rate' => 14.59,
+                'customer-rate' => 14.59,
                 'term-in-months' => 60,
-                'monthly-payment' => 524.30,
-                'commission-inc-gst' => 725.84,
+                'monthly-payment' => 518.54,
+                'commission-inc-gst' => 483.89,
                 'bank-fees' => 495.0,
                 'broker-fee' => 1_500.0,
             ])->etc());

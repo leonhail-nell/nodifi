@@ -1,8 +1,8 @@
 {
   "asset_broker": "Yes",
   "loan_product": "Consumer Asset",
-  "asset_type": "Leisure Goods",
-  "sub_asset_type": "Boat - Trailered",
+  "asset_type": "Motor Vehicle",
+  "sub_asset_type": "",
   "vendor_type": "Dealer",
   "vehicle_condition": "New",
   "vehicle_year": "2024",

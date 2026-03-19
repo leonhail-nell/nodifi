@@ -28,11 +28,15 @@ class KnockOuts
 
     protected $previous_bankrupt = false;
 
+    protected $minimum_loan_amount = false;
+
+    public function __construct(protected Calculations $calc) {}
+
     public function proceed()
     {
         if ($this->term && $this->credit_history && $this->employment && $this->ltv && $this->sale_buyback
             && $this->max_loan_size && $this->asset_knockout && $this->loan_type && $this->max_vehicle_age && $this->credit_score
-            && $this->negative_equity && $this->previous_bankrupt) {
+            && $this->negative_equity && $this->previous_bankrupt && $this->minimum_loan_amount) {
             return true;
         }
 
@@ -54,6 +58,7 @@ class KnockOuts
             'credit_score' => $this->credit_score ? 'Pass' : 'Fail',
             'negative_equity' => $this->negative_equity ? 'Pass' : 'Fail',
             'previous_bankrupt' => $this->previous_bankrupt ? 'Pass' : 'Fail',
+            'minimum_loan_amount' => $this->minimum_loan_amount ? 'Pass' : 'Fail',
         ];
     }
 
@@ -155,6 +160,11 @@ class KnockOuts
     public function assessBankrupt($previousBankrupt)
     {
         $this->previous_bankrupt = $previousBankrupt !== 'Yes';
+    }
+
+    public function assesMinimumLoanAmount(): void
+    {
+        $this->minimum_loan_amount = $this->calc->getNAF() >= 10_000;
     }
 
     private function fullPartTime($curr_term, $prev_term, $gap_bet_jobs)

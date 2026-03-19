@@ -57,9 +57,9 @@ describe('Branded commmercial scenarios', function () {
             ->has('nod-asset-branded-consumer.actual-payment', fn (AssertableJson $json) => $json->whereAll([
                 'base-rate' => 8.45,
                 'customer-rate' => 9.95,
-                'term-in-months' => 60,
-                'monthly-payment' => 1_114.67,
-                'commission-inc-gst' => 1_884.32,
+                'term-in-months' => 84,
+                'monthly-payment' => 872.34,
+                'commission-inc-gst' => 2_760.91,
                 'bank-fees' => 496.0,
                 'broker-fee' => 1_650.0,
             ])->etc());

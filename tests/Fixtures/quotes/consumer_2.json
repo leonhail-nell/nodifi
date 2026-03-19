@@ -1,8 +1,8 @@
 {
-  "asset_broker": "Yes",
+  "asset_broker": "No",
   "loan_product": "Consumer Asset",
-  "asset_type": "Leisure Goods",
-  "sub_asset_type": "Caravan",
+  "asset_type": "Motor Vehicle",
+  "sub_asset_type": "",
   "vendor_type": "Dealer",
   "vehicle_condition": "New",
   "vehicle_year": "2024",
