@@ -18,7 +18,7 @@ class BoxConnector extends Connector
     public function boot(PendingRequest $pendingRequest): void
     {
         $token = Cache::remember('box_token', Date::now()->addSeconds(30), function () {
-            return TokenRequest::make()->send()->json('access_token');
+            return retry(3, fn () => TokenRequest::make()->send()->throw()->json('access_token'));
         });
 
         $pendingRequest->withTokenAuth($token);
