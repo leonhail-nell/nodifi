@@ -8,6 +8,8 @@ use App\Data\Data;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use Carbon\CarbonInterface;
+use Spatie\LaravelData\Attributes\WithTransformer;
+use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -20,7 +22,9 @@ class OrganisationRowData extends Data
         public array $primaryContacts,
         public string $type,
         public bool $isArchived,
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
         public ?CarbonInterface $createdAt,
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
         public ?CarbonInterface $updatedAt,
         public string $legalEntityName = '',
         public string $abn = '',

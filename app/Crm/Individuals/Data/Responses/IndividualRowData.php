@@ -7,6 +7,8 @@ namespace App\Crm\Individuals\Data\Responses;
 use App\Data\Data;
 use App\Models\Crm\Individual;
 use Carbon\CarbonInterface;
+use Spatie\LaravelData\Attributes\WithTransformer;
+use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -17,7 +19,9 @@ final class IndividualRowData extends Data
         public readonly string $name,
         public readonly ?string $phone,
         public readonly ?string $email,
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
         public readonly ?CarbonInterface $createdAt,
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
         public readonly ?CarbonInterface $updatedAt,
         public readonly int $totalApplications,
         public readonly int $applicationsWon,

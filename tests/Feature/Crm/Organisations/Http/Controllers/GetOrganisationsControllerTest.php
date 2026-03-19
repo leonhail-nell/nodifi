@@ -60,8 +60,8 @@ it('returns organisations in the correct structure', function () {
             ->data->{0}->name->toBe('Bar Pty Ltd')
             ->data->{0}->type->toBe(TrustType::UnitTrust->value)
             ->data->{0}->isArchived->toBeFalse()
-            ->data->{0}->createdAt->toBe('2020-01-01')
-            ->data->{0}->updatedAt->toBe('2020-02-02')
+            ->data->{0}->createdAt->toBe('2020-01-01T00:00:00+00:00')
+            ->data->{0}->updatedAt->toBe('2020-02-02T00:00:00+00:00')
             // This is the second row as we oder by name descending.
             ->data->{1}->id->toBe($org1->id)
             ->data->{1}->name->toBe('Foo Pty Ltd')

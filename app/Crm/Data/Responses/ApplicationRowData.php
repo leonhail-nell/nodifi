@@ -9,6 +9,8 @@ use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Carbon\CarbonInterface;
+use Spatie\LaravelData\Attributes\WithTransformer;
+use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -22,6 +24,7 @@ final class ApplicationRowData extends Data
         public readonly ?string $assignedTo,
         public readonly ?ApplicationStatus $status,
         public readonly ?string $lender,
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
         public readonly ?CarbonInterface $lastUpdated,
         public readonly ?ProductType $productType,
     ) {}

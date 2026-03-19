@@ -8,6 +8,8 @@ use App\Data\Data;
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Loan;
 use Carbon\CarbonInterface;
+use Spatie\LaravelData\Attributes\WithTransformer;
+use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -19,7 +21,9 @@ final class LoanRowData extends Data
         public readonly ?string $assignedTo,
         public readonly ?ProductType $productType,
         public readonly ?string $lender,
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
         public readonly ?CarbonInterface $startDate,
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
         public readonly ?CarbonInterface $maturityDate,
     ) {}
 
