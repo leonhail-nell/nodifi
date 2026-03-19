@@ -367,3 +367,17 @@ it('will still throw if other failures occur', function () {
     expect(fn () => $box->createNestedFolder('one/two/three/four', 203635431518))
         ->toThrow(ClientException::class);
 });
+
+it('will retry on token failure', function () {
+    Saloon::fake([
+        MockResponse::make([], IlluminateResponse::HTTP_UNAUTHORIZED),
+        MockResponse::make([], IlluminateResponse::HTTP_UNAUTHORIZED),
+        MockResponse::fixture('box_token_request'),
+    ]);
+
+    $box = app(Box::class);
+
+    expect($box->token())->not->toBeNull();
+
+    Saloon::assertSentCount(3);
+});

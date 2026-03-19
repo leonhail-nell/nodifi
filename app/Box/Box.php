@@ -27,7 +27,7 @@ class Box
     public function token(): ?string
     {
         return rescue(
-            fn () => TokenRequest::make()->send()->dto(),
+            fn () => retry(3, fn () => TokenRequest::make()->send()->throw()->dto()),
             report: fn (Throwable $e) => Log::error('Unable to retrieve Box token - {exception}', [
                 'exception' => $e->getMessage(),
             ])
@@ -41,7 +41,7 @@ class Box
         }
 
         return rescue(
-            fn () => DownscopeTokenRequest::make($this->token(), $folderId, $scopes)->send()->dto(),
+            fn () => retry(3, fn () => DownscopeTokenRequest::make($this->token(), $folderId, $scopes)->send()->throw()->dto()),
             report: fn (Throwable $e) => Log::error('Unable to downscope token using folder id `{folder}` and scope `{scope}` - {exception}', [
                 'folder' => $folderId,
                 'scope' => collect($scopes)->map->value->implode(' '),
