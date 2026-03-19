@@ -18,6 +18,7 @@ import {
   useGetCrmDashboardConversionRates,
   useGetCrmDashboardDealOverview,
   useGetCrmDashboardFinancialYear,
+  useGetPipelineSettlementAggregates,
 } from '@nodifi/ui';
 import { MultipleAccessibleUsersField } from '@nodifi/ui/src/components/Forms/MultipleAccessibleUsersField.component';
 import { endOfDay, format, startOfMonth } from 'date-fns';
@@ -30,7 +31,6 @@ import {
   filterOptionToUser,
   userToFilterOption,
 } from './businessDashboard.config';
-import { pipelineProjected, pipelineSettlements } from './businessDashboard.mockData';
 
 const BusinessDashboard = () => {
   const navigate = useNavigate();
@@ -54,6 +54,12 @@ const BusinessDashboard = () => {
     from: startDate && !isNaN(startDate.getTime()) ? format(startDate, DateFormat.YEAR_MONTH_DAY) : null,
     to: endDate && !isNaN(endDate.getTime()) ? format(endDate, DateFormat.YEAR_MONTH_DAY) : null,
   });
+
+  const { data: pipelineSettlementAggregates, isFetching: isFetchingPipelineSettlementAggregates } =
+    useGetPipelineSettlementAggregates({
+      brokers: selectedBrokers,
+      lastMonth: filters.lastMonth ?? false,
+    });
 
   const { data: financialYear, isFetching: isFetchingFinancialYear } = useGetCrmDashboardFinancialYear({ userIds });
 
@@ -97,16 +103,17 @@ const BusinessDashboard = () => {
           />
 
           <PipelineSection
-            settlements={pipelineSettlements}
-            projected={pipelineProjected}
-            lastMonth={filters.lastMonth ?? false}
-            onLastMonthChange={(value) => setFilters({ lastMonth: value || null })}
+            settlements={pipelineSettlementAggregates}
+            isSettlementsLoading={isFetchingPipelineSettlementAggregates}
             onViewMoreSettlements={() =>
               navigate({
                 pathname: paths.dashboard.business.pipelineSettlements.href(),
                 search: businessDashboardSerializer(filters),
               })
             }
+            projected={[]}
+            lastMonth={filters.lastMonth ?? false}
+            onLastMonthChange={(value) => setFilters({ lastMonth: value || null })}
           />
 
           <FinancialYearSection isLoading={isFetchingFinancialYear} data={financialYear} />
