@@ -58,7 +58,7 @@ const BusinessDashboard = () => {
   const { data: financialYear, isFetching: isFetchingFinancialYear } = useGetCrmDashboardFinancialYear({ userIds });
 
   return (
-    <PageContainer size="xl" disableGutters={false} sx={{ paddingTop: 4 }}>
+    <PageContainer size="xl" disableGutters={false}>
       <PageHeader>
         <PageTitle title="Business Dashboard" />
       </PageHeader>
@@ -103,7 +103,7 @@ const BusinessDashboard = () => {
             onLastMonthChange={(value) => setFilters({ lastMonth: value || null })}
             onViewMoreSettlements={() =>
               navigate({
-                pathname: paths.businessDashboard.pipelineSettlements.href(),
+                pathname: paths.dashboard.business.pipelineSettlements.href(),
                 search: businessDashboardSerializer(filters),
               })
             }

@@ -52,7 +52,7 @@ const PipelineSettlementsPage = () => {
               buttonProps={{
                 onClick: () =>
                   navigate({
-                    pathname: paths.businessDashboard.href(),
+                    pathname: paths.dashboard.business.href(),
                     search: businessDashboardSerializer(filters),
                   }),
               }}

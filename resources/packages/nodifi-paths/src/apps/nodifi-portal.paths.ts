@@ -2,6 +2,7 @@ import { accountPaths } from '../shared/account.paths';
 import { applications } from '../shared/applications.paths';
 import { authPaths } from '../shared/auth.paths';
 import { brokerHub } from '../shared/brokerHub.paths';
+import { dashboard } from '../shared/dashboard.paths';
 import { groups } from '../shared/groups.paths';
 import { individuals } from '../shared/individuals.paths';
 import { marketplace } from '../shared/marketplace.paths';
@@ -100,14 +101,6 @@ export const nodifiPortalPaths = createPaths({
       href: (hashId: string) => `/bank-statements/${hashId}` as const,
     },
   },
-  businessDashboard: {
-    path: 'business-dashboard',
-    href: () => '/business-dashboard' as const,
-    pipelineSettlements: {
-      path: 'pipeline-settlements',
-      href: () => `/business-dashboard/pipeline-settlements` as const,
-    },
-  },
   interactions: {
     path: 'interactions/console',
     href: () => '/interactions/console' as const,
@@ -116,6 +109,7 @@ export const nodifiPortalPaths = createPaths({
     path: 'knowledge',
     href: () => '/knowledge' as const,
   },
+  ...dashboard,
   ...authPaths,
   ...accountPaths,
   ...applications,

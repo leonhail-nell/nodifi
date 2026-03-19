@@ -105,7 +105,7 @@ export type ApplicationFormNavigationButtonProps = {
 export interface DetailsTab {
   label: string;
   route: string;
-  icon: typeof SvgIcon;
+  icon?: typeof SvgIcon;
 }
 
 export type Order = 'asc' | 'desc';

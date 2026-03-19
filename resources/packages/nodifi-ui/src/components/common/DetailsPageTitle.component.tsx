@@ -107,7 +107,7 @@ export const DetailsPageTitle = () => {
     };
   }, [applicationData, roleTreeData, individualData, organisationData, groupData]);
 
-  if (!context) {
+  if (!context || !detailsPageTitleData[context]) {
     return null;
   }
 

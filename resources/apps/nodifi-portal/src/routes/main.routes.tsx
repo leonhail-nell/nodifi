@@ -14,7 +14,7 @@ import { applicationsRoutes } from './applications.routes';
 import { authenticationRoutes } from './authentication.routes';
 import { bankStatementsRoutes } from './bankStatements.routes';
 import { brokerHubRoutes } from './brokerHub.routes';
-import { businessDashboardRoutes } from './businessDashboard.routes';
+import { dashboardRoutes } from './dashboard.routes';
 import { documentCollectionRoutes } from './documentCollection.routes';
 import { equifaxRoutes } from './equifax.routes';
 import { groupsRoutes } from './groups.routes';
@@ -166,7 +166,7 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                 ],
               },
               ...equifaxRoutes(),
-              ...businessDashboardRoutes(),
+              ...dashboardRoutes(),
               ...newReferralRoutes({ queryClient }),
               ...systemManagementRoutes(),
               ...brokerHubRoutes({ queryClient }),

@@ -15,7 +15,7 @@ export const DetailsTabs = ({ items }: { items: DetailsTab[] }): ReactElement =>
           value={page.route}
           label={
             <Stack direction={'row'} alignItems={'center'} justifyContent={'between'} spacing={1}>
-              <Box component={page.icon} />
+              {page.icon && <Box component={page.icon} />}
               <Typography color={'inherit'} textTransform={'capitalize'} variant={'label'}>
                 {page.label}
               </Typography>

@@ -25,7 +25,7 @@ export const navigationItems = (user?: App.Data.UserData): NavigationItem[] => {
   const items: NavigationItem[] = [];
 
   if (isNewCRM) {
-    items.push({ route: paths.businessDashboard.path, label: 'Dashboard', icon: DashboardOutlined });
+    items.push({ route: paths.dashboard.href(), label: 'Dashboard', icon: DashboardOutlined });
   }
 
   items.push({ route: paths.applications.path, label: 'Deals', icon: FolderOutlinedIcon });

@@ -27,7 +27,7 @@ export const DealSummaryTabs = () => {
               value={page.route}
               label={
                 <Stack direction={'row'} alignItems={'center'} justifyContent={'between'} spacing={2}>
-                  <Box component={page.icon} />
+                  {page.icon && <Box component={page.icon} />}
                   <Typography color={'inherit'} textTransform={'capitalize'} variant={'label'}>
                     {page.label}
                   </Typography>
@@ -55,7 +55,7 @@ export const DealSummaryTabs = () => {
               spacing={1}
               paddingX={1.5}
             >
-              <Box component={sub.icon} color={sub.route === 'deal-summary' ? 'inherit' : 'gray'} />
+              {sub.icon && <Box component={sub.icon} color={sub.route === 'deal-summary' ? 'inherit' : 'gray'} />}
               <Typography textTransform={'capitalize'} variant={'label'}>
                 {sub.label}
               </Typography>
