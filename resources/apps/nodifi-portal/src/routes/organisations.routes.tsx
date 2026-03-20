@@ -68,6 +68,17 @@ export const organisationsRoutes = (): RouteObject[] => [
               },
             ],
           },
+          {
+            handle: { showTabs: false },
+            path: paths.organisations.organisation.applications.path,
+            lazy: async () => await import('@nodifi/pages/Organisations/Applications.page').then(convertModule()),
+          },
+          {
+            handle: { showTabs: false },
+            path: paths.organisations.organisation.relatedApplications.path,
+            lazy: async () =>
+              await import('@nodifi/pages/Organisations/RelatedApplications.page').then(convertModule()),
+          },
         ],
       },
     ],

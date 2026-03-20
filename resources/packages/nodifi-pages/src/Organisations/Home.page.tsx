@@ -232,9 +232,17 @@ const Home = () => {
               onSetPrimaryContact={handleSetPrimaryKeyContact}
             />
           )}
-          <ApplicationsTable applications={organisationData?.applications} />
+          <ApplicationsTable
+            applications={organisationData?.applications}
+            totalCount={organisationData?.applicationsCount}
+            onClickViewAll={() => navigate(paths.organisations.organisation.applications.href(organisation))}
+          />
           <LoansTable loans={organisationData?.loans} />
-          <RelatedApplicationsTable applications={organisationData?.relatedApplications} />
+          <RelatedApplicationsTable
+            applications={organisationData?.relatedApplications}
+            totalCount={organisationData?.relatedApplicationsCount}
+            onClickViewAll={() => navigate(paths.organisations.organisation.relatedApplications.href(organisation))}
+          />
           <DeleteDialog
             onDelete={handleRemoveContact}
             onClose={closeDeleteDialog}

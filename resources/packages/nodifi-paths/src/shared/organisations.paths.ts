@@ -17,6 +17,14 @@ export const organisations = {
         path: 'home',
         href: (organisation?: string) => `/organisations/${organisation}/home` as const,
       },
+      applications: {
+        path: 'applications',
+        href: (organisation?: string) => `/organisations/${organisation}/applications` as const,
+      },
+      relatedApplications: {
+        path: 'related-applications',
+        href: (organisation?: string) => `/organisations/${organisation}/related-applications` as const,
+      },
       duplicates: {
         path: 'duplicates',
         href: (organisation: string) => `/organisations/${organisation}/duplicates` as const,

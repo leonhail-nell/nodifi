@@ -312,6 +312,7 @@ it('can get organisation data', function () {
                 ->has('lastUpdated')
                 ->where('productType', ProductType::ChattelMortgageSSA->value)
             )
+            ->where('applicationsCount', 2)
             ->has('applications.1', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->has('guid')
@@ -333,7 +334,7 @@ it('can get organisation data', function () {
                 ->where('startDate', '2024-07-01T00:00:00+00:00')
                 ->where('maturityDate', '2029-07-01T00:00:00+00:00')
             )
-            ->has('relatedApplications', 2)
+            ->where('relatedApplicationsCount', 2)
             ->has('relatedApplications.0', fn (AssertableJson $json) => $json
                 ->has('id')
                 ->has('applicationGuid')

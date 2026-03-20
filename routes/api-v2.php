@@ -801,6 +801,9 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::post('{organisation}/home/add-key-contact', Organisations\AddKeyContactController::class)->name('home.add-key-contact');
             Route::post('{organisation}/home/remove-key-contact', Organisations\RemoveKeyContactController::class)->name('home.remove-key-contact');
             Route::post('{organisation}/home/make-key-contact-primary', Organisations\MakeKeyContactPrimaryController::class)->name('home.make-key-contact-primary');
+            Route::get('{organisation}/applications', Organisations\GetOrganisationApplicationsController::class)->name('applications');
+            Route::get('{organisation}/related-applications', Organisations\GetOrganisationRelatedApplicationsController::class)->name('related-applications');
+
             Route::get('{organisation}/entity-structure', Organisations\GetEntityStructureController::class)->name('entity-structure');
             Route::get('{organisation}/entity-structure/applicable-organisations', Organisations\GetApplicableOrganisationsController::class)->name('entity-structure.applicable-organisations');
             Route::get('{organisation}/entity-structure/applicable-individuals', Organisations\GetApplicableIndividualsController::class)->name('entity-structure.applicable-individuals');

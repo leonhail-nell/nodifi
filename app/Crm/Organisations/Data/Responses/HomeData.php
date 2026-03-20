@@ -33,12 +33,13 @@ class HomeData extends Data
 
         /** @var \App\Crm\Data\Responses\ApplicationRowData[] $applications */
         public array $applications,
-
+        public int $applicationsCount,
         /** @var \App\Crm\Organisations\Data\Responses\LoanRowData[] $loans */
         public array $loans,
 
         /** @var \App\Crm\Data\Responses\RelatedApplicationRowData[] $relatedApplications */
         public array $relatedApplications,
+        public int $relatedApplicationsCount,
     ) {}
 
     public static function fromOrganisation(Organisation $organisation): self
@@ -58,8 +59,9 @@ class HomeData extends Data
                 ...$group->first()?->toArray() ?? [],
                 'roles' => $group->flatMap->roles->unique()->values()->all(),
                 'lastUpdated' => $group->max('lastUpdated'),
-            ]))->values()
-            ->all();
+            ]));
+
+        $notWonApplications = $organisation->notWonApplicationsAsApplicant();
 
         return new self(
             numberOfEnquiries: $organisation
@@ -80,17 +82,19 @@ class HomeData extends Data
                 ->map(KeyContactRowData::fromPart(...))
                 ->values()
                 ->all(),
-            applications: $organisation
-                ->notWonApplicationsAsApplicant()
+            applications: $notWonApplications
+                ->take(5)
                 ->map(ApplicationRowData::fromApplication(...))
                 ->values()
                 ->all(),
+            applicationsCount: $notWonApplications->count(),
             loans: $organisation
                 ->wonApplicationsAsApplicant()
                 ->map(LoanRowData::fromApplication(...))
                 ->values()
                 ->all(),
-            relatedApplications: $relatedApplications,
+            relatedApplications: $relatedApplications->take(5)->values()->all(),
+            relatedApplicationsCount: $relatedApplications->count(),
         );
     }
 }
