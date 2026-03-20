@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Dashboard\Http\Controllers;
 
-use App\Crm\Dashboard\Actions\PipelineSettlementsAggregate;
+use App\Crm\Dashboard\Actions\GetPipelineSettlementsAggregate;
 use App\Crm\Dashboard\Data\Responses\PipelineAggregatedRowData;
 use App\Crm\Dashboard\Http\Requests\GetPipelineSettlementsRequest;
 
@@ -12,9 +12,9 @@ class GetPipelineSettlementAggregatesController
 {
     public function __invoke(
         GetPipelineSettlementsRequest $request,
-        PipelineSettlementsAggregate $pipelineSettlementsAggregate,
+        GetPipelineSettlementsAggregate $getPipelineSettlementsAggregate,
     ) {
-        return $pipelineSettlementsAggregate
+        return $getPipelineSettlementsAggregate
             ->__invoke(
                 inBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
                 forUsers: $request->users(),

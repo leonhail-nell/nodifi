@@ -4,17 +4,16 @@ declare(strict_types=1);
 
 namespace App\Crm\Dashboard\Actions;
 
+use App\Crm\Dashboard\Contracts\PipelineAggregateFilter;
 use App\Crm\Dashboard\Data\PipelineAggregateResult;
 use App\Models\Application\Group;
-use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Money\Money;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use stdClass;
 
-final readonly class PipelineSettlementsAggregate
+final readonly class GetPipelineAggregate
 {
     /**
      * @param  \Illuminate\Support\Collection<\App\User>  $forUsers
@@ -24,21 +23,19 @@ final readonly class PipelineSettlementsAggregate
         Group $inBrokerGroup,
         Collection $forUsers,
         bool $lastMonth = false,
+        ?PipelineAggregateFilter $filter = null,
     ): Collection {
-        $inMonth = $lastMonth ? Date::now()->subMonth() : Date::now();
-
         return DB::table('applications')
             ->where('applications.group_id', $inBrokerGroup->id)
-            ->where('applications.status', ApplicationStatus::closedWon())
             ->whereNull('applications.archived_at')
-            ->whereBetween('applications.settlement_date', [
-                $inMonth->startOfMonth()->startOfDay(),
-                $inMonth->endOfMonth()->endOfDay(),
-            ])
             ->when(
                 $forUsers->isNotEmpty(),
                 fn (Builder $query) => $query
                     ->whereIn('applications.owner_user_id', $forUsers->pluck('id'))
+            )
+            ->when(
+                filled($filter),
+                fn (Builder $query) => $filter?->apply($lastMonth, $query)
             )
             ->leftJoin('loans', 'loans.application_id', '=', 'applications.id')
             ->leftJoin('users', 'users.id', '=', 'applications.owner_user_id')

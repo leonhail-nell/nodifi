@@ -510,6 +510,7 @@ export { usePropertyDevelopmentFundingWorksheetForm } from './PropertyDevelopmen
 export { usePropertyDevelopmentFundingWorksheetFormExport } from './PropertyDevelopmentFundingWorksheet/usePropertyDevelopmentFundingWorksheetFormExport';
 
 // Reports
+export { useGetPipelineNotSettledAggregates } from './CrmDashboard/useGetPipelineNotSettledAggregates';
 export { useGetPipelineSettlementAggregates } from './CrmDashboard/useGetPipelineSettlementAggregates';
 export { usePipelineSettlementsExpanded } from './CrmDashboard/usePipelineSettlementsExpanded';
 

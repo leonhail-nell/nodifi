@@ -18,6 +18,7 @@ import {
   useGetCrmDashboardConversionRates,
   useGetCrmDashboardDealOverview,
   useGetCrmDashboardFinancialYear,
+  useGetPipelineNotSettledAggregates,
   useGetPipelineSettlementAggregates,
 } from '@nodifi/ui';
 import { MultipleAccessibleUsersField } from '@nodifi/ui/src/components/Forms/MultipleAccessibleUsersField.component';
@@ -57,6 +58,12 @@ const BusinessDashboard = () => {
 
   const { data: pipelineSettlementAggregates, isFetching: isFetchingPipelineSettlementAggregates } =
     useGetPipelineSettlementAggregates({
+      brokers: selectedBrokers,
+      lastMonth: filters.lastMonth ?? false,
+    });
+
+  const { data: pipelineNotSettledAggregates, isFetching: isFetchingPipelineNotSettledAggregates } =
+    useGetPipelineNotSettledAggregates({
       brokers: selectedBrokers,
       lastMonth: filters.lastMonth ?? false,
     });
@@ -111,7 +118,9 @@ const BusinessDashboard = () => {
                 search: businessDashboardSerializer(filters),
               })
             }
-            projected={[]}
+            projected={pipelineNotSettledAggregates}
+            isNotSettledLoading={isFetchingPipelineNotSettledAggregates}
+            onViewMoreNotSettled={() => console.log('navigate to full page')}
             lastMonth={filters.lastMonth ?? false}
             onLastMonthChange={(value) => setFilters({ lastMonth: value || null })}
           />

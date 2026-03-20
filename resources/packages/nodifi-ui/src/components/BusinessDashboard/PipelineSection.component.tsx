@@ -10,7 +10,9 @@ interface PipelineSectionProps {
   settlements?: App.Crm.Dashboard.Data.Responses.PipelineAggregatedRowData[];
   isSettlementsLoading: boolean;
   onViewMoreSettlements: () => void;
-  projected: App.Crm.Dashboard.Data.Responses.PipelineAggregatedRowData[];
+  projected?: App.Crm.Dashboard.Data.Responses.PipelineAggregatedRowData[];
+  isNotSettledLoading: boolean;
+  onViewMoreNotSettled: () => void;
   lastMonth?: boolean;
   onLastMonthChange?: (value: boolean) => void;
 }
@@ -20,6 +22,8 @@ export const PipelineSection = ({
   isSettlementsLoading,
   onViewMoreSettlements,
   projected,
+  isNotSettledLoading,
+  onViewMoreNotSettled,
   lastMonth = false,
   onLastMonthChange,
 }: PipelineSectionProps) => {
@@ -28,7 +32,7 @@ export const PipelineSection = ({
       <Stack direction="row" justifyContent="space-between" alignItems="center">
         <Typography variant="h3">
           Pipeline
-          {isSettlementsLoading && <CircularProgress sx={{ marginLeft: 1 }} size="12px" />}
+          {(isSettlementsLoading || isNotSettledLoading) && <CircularProgress sx={{ marginLeft: 1 }} size="12px" />}
         </Typography>
         <FormControlLabel
           control={<Switch checked={lastMonth} onChange={(_e, checked) => onLastMonthChange?.(checked)} />}
@@ -45,11 +49,13 @@ export const PipelineSection = ({
           onViewMore={onViewMoreSettlements}
           isLoading={isSettlementsLoading}
         />
+
         <PipelineTable
           title="Projected - Not Settled"
           subtitle="Count and Commission Ex GST"
-          rows={projected}
-          onViewMore={() => {}}
+          rows={projected ?? []}
+          onViewMore={onViewMoreNotSettled}
+          isLoading={isNotSettledLoading}
         />
       </LayoutGrid>
     </Stack>

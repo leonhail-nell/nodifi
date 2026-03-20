@@ -29,6 +29,7 @@ export const PipelineTable = ({ title, subtitle, rows, onViewMore, isLoading }: 
     columnHelper.accessor('brokerName', {
       header: 'Broker',
       minSize: 130,
+      cell: ({ getValue }) => <Typography variant={'body2'}>{getValue()}</Typography>,
     }),
     columnHelper.accessor('originationFee.currency', {
       header: () => <ExGSTHeader label="Origination Fee" />,

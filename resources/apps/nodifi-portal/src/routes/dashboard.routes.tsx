@@ -17,18 +17,16 @@ export const dashboardRoutes = (): RouteObject[] => [
           {
             path: paths.dashboard.business.path,
             lazy: async () => await import('@nodifi/pages/Dashboard/BusinessDashboard.page').then(convertModule()),
-            children: [
-              {
-                path: paths.dashboard.business.pipelineSettlements.path,
-                lazy: async () => await import('@nodifi/pages/Dashboard/PipelineSettlementsPage').then(convertModule()),
-              },
-            ],
           },
           {
             path: paths.dashboard.introducer.path,
             lazy: async () => await import('@nodifi/pages/Dashboard/IntroducerDashboard.page').then(convertModule()),
           },
         ],
+      },
+      {
+        path: `${paths.dashboard.business.path}/${paths.dashboard.business.pipelineSettlements.path}`,
+        lazy: async () => await import('@nodifi/pages/Dashboard/PipelineSettlementsPage').then(convertModule()),
       },
     ],
   },

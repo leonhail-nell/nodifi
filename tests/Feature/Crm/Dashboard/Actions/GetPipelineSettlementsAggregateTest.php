@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Crm\Dashboard\Actions\PipelineSettlementsAggregate;
+use App\Crm\Dashboard\Actions\GetPipelineSettlementsAggregate;
 use App\Crm\Dashboard\Data\PipelineAggregateResult;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
@@ -24,7 +24,7 @@ beforeEach(function () {
 
     $this->user->defaultGroup()->associate($this->brokerGroup)->save();
 
-    $this->action = app(PipelineSettlementsAggregate::class);
+    $this->action = app(GetPipelineSettlementsAggregate::class);
 });
 
 it('returns an aggregate result for each broker with settled applications this month', function () {
