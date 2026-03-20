@@ -275,7 +275,7 @@ export const OpportunitySummaryContent = ({ application, summary }: OpportunityS
             <Stack sx={{ width: '70%' }}>
               <Typography variant={'body2'}>{summary.latestNote.heading}</Typography>
               <Box
-                dangerouslySetInnerHTML={{ __html: marked.parse(summary.latestNote.body ?? '', { async: false }) }}
+                dangerouslySetInnerHTML={{ __html: marked.parse(summary.latestNote.htmlBody ?? '', { async: false }) }}
                 sx={{ whiteSpace: 'break-spaces', '& *': { m: 0, p: 0 } }}
               />
             </Stack>

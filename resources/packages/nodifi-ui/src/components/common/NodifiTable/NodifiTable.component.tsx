@@ -41,18 +41,25 @@ const SUB_ROW_EXPAND_COLUMN_WIDTH = 40;
 const StyledHeaderCell = styled(TableCell, {
   shouldForwardProp: (prop) =>
     prop !== 'noPadding' &&
+    prop !== 'reducedPadding' &&
     prop !== 'hasTextOverflow' &&
     prop !== 'cellWidth' &&
     prop !== 'cellAlign' &&
-    prop !== 'isSortable',
+    prop !== 'isSortable' &&
+    prop !== 'isSorted',
 })<{
   noPadding?: boolean;
+  reducedPadding?: boolean;
   hasTextOverflow?: boolean;
   cellWidth?: number;
   cellAlign?: 'left' | 'right' | 'center';
   isSortable?: boolean;
-}>(({ noPadding, hasTextOverflow, cellWidth, cellAlign, isSortable }) => ({
+  isSorted?: boolean;
+}>(({ noPadding, reducedPadding, hasTextOverflow, cellWidth, cellAlign, isSortable, isSorted }) => ({
   cursor: isSortable ? 'pointer' : 'auto',
+  ...(!isSorted && {
+    '& .MuiTableSortLabel-icon': { display: 'none' },
+  }),
   width: cellWidth,
   textAlign: cellAlign,
   ...(noPadding && {
@@ -60,6 +67,10 @@ const StyledHeaderCell = styled(TableCell, {
     paddingBottom: '0px !important',
     paddingLeft: '0px',
     paddingRight: '0px',
+  }),
+  ...(reducedPadding && {
+    paddingTop: '6px !important',
+    paddingBottom: '6px !important',
   }),
   ...(hasTextOverflow && {
     textWrap: 'nowrap',
@@ -84,6 +95,7 @@ const StyledBodyRow = styled(TableRow, {
 const StyledBodyCell = styled(TableCell, {
   shouldForwardProp: (prop) =>
     prop !== 'noPadding' &&
+    prop !== 'reducedPadding' &&
     prop !== 'hasTextOverflow' &&
     prop !== 'hasClickHandler' &&
     prop !== 'cellWidth' &&
@@ -91,12 +103,13 @@ const StyledBodyCell = styled(TableCell, {
     prop !== 'isLastRow',
 })<{
   noPadding?: boolean;
+  reducedPadding?: boolean;
   hasTextOverflow?: boolean;
   hasClickHandler?: boolean;
   cellWidth?: number;
   cellAlign?: 'left' | 'right' | 'center';
   isLastRow?: boolean;
-}>(({ noPadding, hasTextOverflow, hasClickHandler, cellWidth, cellAlign, isLastRow }) => ({
+}>(({ noPadding, reducedPadding, hasTextOverflow, hasClickHandler, cellWidth, cellAlign, isLastRow }) => ({
   width: cellWidth,
   textAlign: cellAlign,
   ...(!hasClickHandler && {
@@ -114,6 +127,10 @@ const StyledBodyCell = styled(TableCell, {
     paddingBottom: '0px !important',
     paddingLeft: '0px',
     paddingRight: '0px',
+  }),
+  ...(reducedPadding && {
+    paddingTop: '6px !important',
+    paddingBottom: '6px !important',
   }),
   ...(isLastRow && {
     borderBottom: 'none',
@@ -177,6 +194,7 @@ declare module '@tanstack/react-table' {
     isGrow?: boolean;
     widthPercentage?: number;
     noPadding?: boolean;
+    reducedPadding?: boolean;
   }
 }
 
@@ -386,10 +404,12 @@ export const NodifiTable = <TData,>({
                     header.column.columnDef.id === ACTIONS_COLUMN_ID ||
                     header.column.columnDef.id === ACTION_COLUMN_ID
                   }
+                  reducedPadding={header.column.columnDef.meta?.reducedPadding}
                   hasTextOverflow={header.column.columnDef.meta?.textOverflow}
                   cellWidth={header.column.getSize()}
                   cellAlign={header.column.columnDef.meta?.align}
                   isSortable={header.column.getCanSort()}
+                  isSorted={!!header.column.getIsSorted()}
                 >
                   {header.isPlaceholder ? null : header.column.getCanSort() ? (
                     <TableSortLabel
@@ -486,6 +506,7 @@ export const NodifiTable = <TData,>({
                         cell.column.columnDef.id === ACTION_COLUMN_ID ||
                         cell.column.columnDef.meta?.noPadding
                       }
+                      reducedPadding={cell.column.columnDef.meta?.reducedPadding}
                       hasTextOverflow={cell.column.columnDef.meta?.textOverflow}
                       hasClickHandler={!!rowConfig?.onClickRow}
                       cellWidth={cell.column.getSize()}

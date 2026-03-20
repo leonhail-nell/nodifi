@@ -192,6 +192,7 @@ it('returns an enquiry summary', function () {
             ->has('latestNote', fn (AssertableJson $json) => $json
                 ->where('heading', 'Test Note')
                 ->where('body', 'Test Note Body')
+                ->where('htmlBody', 'Test Note Body')
                 ->where('author', 'testing.user')
                 ->where('createdAt', '2025-12-18')
             )

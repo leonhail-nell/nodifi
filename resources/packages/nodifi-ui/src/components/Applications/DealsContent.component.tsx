@@ -28,6 +28,7 @@ import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 import { NodifiTableSearch, type ViewOption } from '../common/NodifiTable/NodifiTableSearch.component';
 import { TableActions } from '../common/TableActions.component';
 import { BulkEditApplicationsDialog } from './BulkEditApplicationsDialog.component';
+import { NotePreviewTooltip } from './NotePreviewTooltip.component';
 
 interface DealsContentProps {
   data: App.Data.Applications.ApplicationRowData[];
@@ -145,7 +146,7 @@ export const DealsContent = ({
         ),
       }),
       columnHelper.accessor('owner.name', {
-        header: 'Assigned To',
+        header: 'Owner',
         minSize: 128,
         meta: { textOverflow: true, isGrow: true },
       }),
@@ -153,9 +154,14 @@ export const DealsContent = ({
         header: 'Product',
         size: 160,
       }),
-      columnHelper.accessor('statusStage', {
-        header: 'Status & Stage',
-        size: 300,
+      columnHelper.accessor('status', {
+        header: 'Status',
+        size: 200,
+        enableSorting: true,
+      }),
+      columnHelper.accessor('stage', {
+        header: 'Stage',
+        size: 200,
         enableSorting: true,
       }),
       columnHelper.accessor('lender', {
@@ -183,7 +189,7 @@ export const DealsContent = ({
       }),
       columnHelper.accessor('enquiryAmount.value', {
         header: 'Enquiry Amount',
-        size: 120,
+        minSize: 180,
         enableSorting: true,
         meta: { align: 'right' },
         cell: ({ row }) => {
@@ -197,39 +203,9 @@ export const DealsContent = ({
         size: 140,
         enableSorting: true,
       }),
-      columnHelper.accessor('latestNote', {
-        id: 'latestNote',
-        header: 'Latest Note',
-        minSize: 150,
-        meta: { textOverflow: true, isGrow: true },
-        cell: ({ row }) => {
-          const note = row.original.latestNote;
-          if (!note?.heading) return null;
-
-          const heading = note.heading.endsWith('.') ? note.heading : `${note.heading}.`;
-          const displayText = note.body ? `${heading} ${note.body}` : heading;
-
-          return (
-            <Typography
-              sx={{
-                fontSize: '12px',
-                display: '-webkit-box',
-                WebkitLineClamp: 2,
-                WebkitBoxOrient: 'vertical',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'normal',
-                lineHeight: 1.3,
-              }}
-            >
-              {displayText}
-            </Typography>
-          );
-        },
-      }),
       columnHelper.accessor('requiredLoanAmount.value', {
         header: 'Required Amount',
-        size: 120,
+        minSize: 180,
         meta: { align: 'right' },
         cell: ({ row }) => {
           const value = row.original.requiredLoanAmount?.value;
@@ -237,9 +213,16 @@ export const DealsContent = ({
           return formatCurrency(value, 0);
         },
       }),
+      columnHelper.accessor('latestNote', {
+        id: 'latestNote',
+        header: 'Latest Note',
+        size: 480,
+        meta: { textOverflow: true, reducedPadding: true },
+        cell: ({ row }) => <NotePreviewTooltip note={row.original.latestNote} />,
+      }),
       columnHelper.accessor('totalCommissionExGst.value', {
         header: 'Commission ex GST',
-        size: 140,
+        size: 180,
         enableSorting: true,
         meta: { align: 'right' },
         cell: ({ row }) => {

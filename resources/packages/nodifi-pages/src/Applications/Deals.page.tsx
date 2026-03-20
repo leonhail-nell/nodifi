@@ -38,6 +38,7 @@ const dealsColumnVisibility: Record<TypeOfCrmDealsEnumDealListView, VisibilitySt
   [CrmDealsEnumDealListView.RecentlyViewed]: {
     owner_name: false,
     product: false,
+    stage: false,
     updatedAt: false,
     numberOfAttempts: false,
     enquiryAmount_value: false,
@@ -47,6 +48,7 @@ const dealsColumnVisibility: Record<TypeOfCrmDealsEnumDealListView, VisibilitySt
   },
   [CrmDealsEnumDealListView.All]: {
     product: false,
+    stage: false,
     createdAt: false,
     numberOfAttempts: false,
     enquiryAmount_value: false,
@@ -57,6 +59,7 @@ const dealsColumnVisibility: Record<TypeOfCrmDealsEnumDealListView, VisibilitySt
   [CrmDealsEnumDealListView.MyOpenDeals]: {
     owner_name: false,
     product: false,
+    stage: false,
     requiredLoanAmount_value: false,
     updatedAt: false,
     numberOfAttempts: false,
@@ -68,6 +71,8 @@ const dealsColumnVisibility: Record<TypeOfCrmDealsEnumDealListView, VisibilitySt
   [CrmDealsEnumDealListView.MyNew]: {
     owner_name: false,
     product: false,
+
+    status: false,
     lender: false,
     requiredLoanAmount_value: false,
     totalCommissionExGst_value: false,
@@ -76,6 +81,8 @@ const dealsColumnVisibility: Record<TypeOfCrmDealsEnumDealListView, VisibilitySt
   [CrmDealsEnumDealListView.MyReview]: {
     owner_name: false,
     product: false,
+
+    status: false,
     lender: false,
     numberOfAttempts: false,
     requiredLoanAmount_value: false,
@@ -86,6 +93,8 @@ const dealsColumnVisibility: Record<TypeOfCrmDealsEnumDealListView, VisibilitySt
   [CrmDealsEnumDealListView.MySubmitted]: {
     owner_name: false,
     product: false,
+
+    status: false,
     state: false,
     createdAt: false,
     numberOfAttempts: false,
@@ -97,6 +106,8 @@ const dealsColumnVisibility: Record<TypeOfCrmDealsEnumDealListView, VisibilitySt
   [CrmDealsEnumDealListView.MyApproved]: {
     owner_name: false,
     product: false,
+
+    status: false,
     numberOfAttempts: false,
     enquiryAmount_value: false,
     leadPurpose: false,
@@ -108,6 +119,8 @@ const dealsColumnVisibility: Record<TypeOfCrmDealsEnumDealListView, VisibilitySt
   [CrmDealsEnumDealListView.MyCommitted]: {
     owner_name: false,
     product: false,
+
+    status: false,
     numberOfAttempts: false,
     enquiryAmount_value: false,
     leadPurpose: false,
@@ -119,8 +132,12 @@ const dealsColumnVisibility: Record<TypeOfCrmDealsEnumDealListView, VisibilitySt
   [CrmDealsEnumDealListView.MySettlements]: {
     owner_name: false,
     product: false,
+
+    stage: false,
     numberOfAttempts: false,
     enquiryAmount_value: false,
+    requiredLoanAmount_value: false,
+    updatedAt: false,
     leadPurpose: false,
     state: false,
     createdAt: false,
