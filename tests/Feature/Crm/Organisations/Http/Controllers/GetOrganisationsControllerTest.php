@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Crm\Enums\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerCategory;
 use App\Crm\Enums\ListViewOption;
 use App\Enums\TrustType;
+use App\Models\Application\Address;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
@@ -62,7 +65,12 @@ it('returns organisations in the correct structure', function () {
             ->data->{0}->isArchived->toBeFalse()
             ->data->{0}->createdAt->toBe('2020-01-01T00:00:00+00:00')
             ->data->{0}->updatedAt->toBe('2020-02-02T00:00:00+00:00')
-            // This is the second row as we oder by name descending.
+            ->data->{0}->introducerAgreementType->not->toBeNull()
+            ->data->{0}->ownerName->toBeNull()
+            ->data->{0}->introducerCategory->toBeNull()
+            ->data->{0}->hasPortalAccess->toBeNull()
+            ->data->{0}->state->toBeNull()
+            // This is the second row as we order by name ascending.
             ->data->{1}->id->toBe($org1->id)
             ->data->{1}->name->toBe('Foo Pty Ltd')
         );
@@ -1149,5 +1157,162 @@ it('returns organisations that are introducers', function () {
         ->tap(fn ($response) => expect($response->json())
             ->data->toHaveCount(1)
             ->data->{0}->id->toBe($active->id)
+        );
+});
+
+it('returns introducer-specific fields for the AllIntroducers view', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $owner = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $address = Address::factory()->create(['state' => 'New South Wales']);
+
+    $introducerGroup = Group::factory()->create(['active' => 1]);
+
+    $org = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->ownedBy($owner)
+        ->introducesAsGroup($introducerGroup)
+        ->create([
+            'legal_name' => 'Introducer Org Pty Ltd',
+            'introducer_agreement_type' => IntroducerAgreementType::PrivatePaid,
+            'introducer_category' => IntroducerCategory::Accountant,
+            'primary_business_location_id' => $address->id,
+        ]);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', [
+        'view' => ListViewOption::AllIntroducers->value,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe($org->id)
+            ->data->{0}->introducerAgreementType->toBe(IntroducerAgreementType::PrivatePaid->value)
+            ->data->{0}->ownerName->toBe($owner->name)
+            ->data->{0}->introducerCategory->toBe(IntroducerCategory::Accountant->value)
+            ->data->{0}->hasPortalAccess->toBeTrue()
+            ->data->{0}->state->toBe('New South Wales')
+        );
+});
+
+it('returns null for introducer-specific fields on the All view', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $owner = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $introducerGroup = Group::factory()->create(['active' => 1]);
+
+    $org = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->ownedBy($owner)
+        ->introducesAsGroup($introducerGroup)
+        ->create([
+            'legal_name' => 'All View Org Pty Ltd',
+            'introducer_agreement_type' => IntroducerAgreementType::PrivatePaid,
+            'introducer_category' => IntroducerCategory::Accountant,
+        ]);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', [
+        'view' => ListViewOption::All->value,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe($org->id)
+            ->data->{0}->introducerAgreementType->not->toBeNull()
+            ->data->{0}->ownerName->toBe($owner->name)
+            ->data->{0}->introducerCategory->toBeNull()
+            ->data->{0}->hasPortalAccess->toBeNull()
+            ->data->{0}->state->toBeNull()
+        );
+});
+
+it('returns null for ownerName on the RecentlyViewed view', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $owner = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $org = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->ownedBy($owner)
+        ->create(['legal_name' => 'Recently Viewed Org']);
+
+    activity()
+        ->causedBy($user)
+        ->performedOn($org)
+        ->event('viewed')
+        ->log('viewed');
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', [
+        'view' => ListViewOption::RecentlyViewed->value,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe($org->id)
+            ->data->{0}->introducerAgreementType->not->toBeNull()
+            ->data->{0}->ownerName->toBeNull()
+            ->data->{0}->introducerCategory->toBeNull()
+            ->data->{0}->hasPortalAccess->toBeNull()
+            ->data->{0}->state->toBeNull()
+        );
+});
+
+it('returns hasPortalAccess as false when introducer group is inactive on AllIntroducers view', function () {
+    $user = User::factory()
+        ->active()
+        ->newcrm()
+        ->create();
+
+    $activeGroup = Group::factory()->create(['active' => 1]);
+    $inactiveGroup = Group::factory()->create(['active' => 1]);
+
+    $activeOrg = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->introducesAsGroup($activeGroup)
+        ->create(['legal_name' => 'Active Introducer']);
+
+    $inactiveOrg = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->introducesAsGroup($inactiveGroup)
+        ->create(['legal_name' => 'Inactive Introducer']);
+
+    // Deactivate after creation so it was initially valid for the AllIntroducers filter
+    $inactiveGroup->update(['active' => 0]);
+
+    actingAs($user);
+
+    getJson(route('api.v2.organisations.index', [
+        'view' => ListViewOption::AllIntroducers->value,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->data->toHaveCount(1)
+            ->data->{0}->id->toBe($activeOrg->id)
+            ->data->{0}->hasPortalAccess->toBeTrue()
         );
 });

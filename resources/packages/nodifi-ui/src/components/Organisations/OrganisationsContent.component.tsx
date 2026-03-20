@@ -1,20 +1,21 @@
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
-import { Box, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Chip, Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { organisations as paths } from '@nodifi/paths/shared/organisations.paths';
-import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
+import { CrmEnumsIntroducerAgreementType, CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import {
   createColumnHelper,
   type ColumnDef,
   type OnChangeFn,
   type RowSelectionState,
   type SortingState,
+  type VisibilityState,
 } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router-dom';
-import { DateFormat, Modal } from '../../constants';
+import { AssetFinanceExchangeLogo, DateFormat, Modal } from '../../constants';
 import { useBulkArchiveOrganisations, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
@@ -40,6 +41,7 @@ interface OrganisationsContentProps {
   onSortingChange?: OnChangeFn<SortingState>;
   view?: TypeOfCrmEnumsListViewOption;
   onViewChange?: (view: TypeOfCrmEnumsListViewOption) => void;
+  columnVisibility?: VisibilityState;
 }
 
 export const OrganisationsContent = ({
@@ -55,6 +57,7 @@ export const OrganisationsContent = ({
   onSortingChange,
   view,
   onViewChange,
+  columnVisibility,
 }: OrganisationsContentProps) => {
   const navigate = useNavigate();
   const notifications = useNotifications();
@@ -133,12 +136,56 @@ export const OrganisationsContent = ({
         enableSorting: true,
         meta: {
           textOverflow: true,
+          isGrow: true,
         },
       }),
       columnHelper.accessor('primaryContacts', {
         header: 'Primary Contact',
         size: 200,
+        meta: {
+          isGrow: true,
+        },
         cell: ({ row }) => <Typography noWrap>{formatPrimaryContacts(row.original.primaryContacts)}</Typography>,
+      }),
+      columnHelper.accessor('introducerAgreementType', {
+        header: 'Introducer',
+        size: 180,
+        cell: ({ row }) => {
+          const type = row.original.introducerAgreementType;
+
+          if (!type || type === CrmEnumsIntroducerAgreementType.None) {
+            return null;
+          }
+
+          if (type === CrmEnumsIntroducerAgreementType.AFX) {
+            return <Box component="img" src={AssetFinanceExchangeLogo} alt="AFX" sx={{ height: 24 }} />;
+          }
+
+          return <Chip label={type} size="small" variant="light" color="info" />;
+        },
+      }),
+      columnHelper.accessor('introducerCategory', {
+        header: 'Introducer Category',
+        size: 200,
+        cell: ({ row }) => <Typography noWrap>{row.original.introducerCategory}</Typography>,
+      }),
+      columnHelper.accessor('hasPortalAccess', {
+        header: 'Portal Access',
+        size: 140,
+        cell: ({ row }) => <Typography noWrap>{row.original.hasPortalAccess ? 'Yes' : 'No'}</Typography>,
+      }),
+      columnHelper.accessor('state', {
+        header: 'State',
+        size: 120,
+        cell: ({ row }) => <Typography noWrap>{row.original.state}</Typography>,
+      }),
+      columnHelper.accessor('ownerName', {
+        header: 'Owner',
+        size: 180,
+        meta: {
+          isGrow: true,
+        },
+        cell: ({ row }) => <Typography noWrap>{row.original.ownerName}</Typography>,
       }),
       columnHelper.accessor('type', {
         id: 'type',
@@ -151,7 +198,7 @@ export const OrganisationsContent = ({
         enableSorting: true,
         cell: ({ row }) => (
           <Typography variant="small" noWrap>
-            {row.original.createdAt ? format(row.original.createdAt, DateFormat.DAY_MONTH_YEAR_TIME) : '-'}
+            {row.original.createdAt ? format(row.original.createdAt, DateFormat.DAY_MONTH_YEAR_TIME) : ''}
           </Typography>
         ),
       }),
@@ -162,7 +209,7 @@ export const OrganisationsContent = ({
         cell: ({ row }) => (
           <Stack direction={'row'} spacing={2} alignItems={'center'} justifyContent={'space-between'}>
             <Typography variant="small" noWrap>
-              {row.original.updatedAt ? format(row.original.updatedAt, DateFormat.DAY_MONTH_YEAR_TIME) : '-'}
+              {row.original.updatedAt ? format(row.original.updatedAt, DateFormat.DAY_MONTH_YEAR_TIME) : ''}
             </Typography>
             {row.original.isArchived ? (
               <Tooltip title={'Archived'} placement={'top'}>
@@ -218,6 +265,7 @@ export const OrganisationsContent = ({
         onChangeSelectedRows={setSelectedOrganisations}
         onScrollEnd={inViewRef}
         scrollResetKey={view}
+        columnVisibility={columnVisibility}
         rowConfig={{
           onClickRow: (row: App.Crm.Organisations.Data.Responses.OrganisationRowData) =>
             navigate(paths.organisations.organisation.href(row.id)),

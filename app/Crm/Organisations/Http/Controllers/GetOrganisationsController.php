@@ -127,13 +127,25 @@ class GetOrganisationsController
                     },
                     fn (Builder $query) => $query->orderByRaw('COALESCE(legal_name, business_name) ASC')
                 )
+                ->when(
+                    $view->isAll() || $view->isAllIntroducers(),
+                    fn (Builder $query) => $query->with(['owner'])
+                )
+                ->when(
+                    $view->isAllIntroducers(),
+                    fn (Builder $query) => $query->with([
+                        'introducerGroup',
+                        'primaryBusinessLocation',
+                    ])
+                )
                 ->with([
                     'childParts.child',
                 ])
                 ->paginate(
                     perPage: $request->rowsPerPage(),
                     page: $request->page(),
-                ),
+                )
+                ->through(fn (Organisation $organisation) => OrganisationRowData::fromOrganisation($organisation, $view)),
             PaginatedDataCollection::class
         );
     }

@@ -1,6 +1,6 @@
 import FilterListOutlined from '@mui/icons-material/FilterListOutlined';
 import { IconButton, Stack, Tooltip } from '@mui/material';
-import { CrmEnumsListViewOption } from '@nodifi/types';
+import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import {
   OrganisationsContent,
   organisationsFilterSerializer,
@@ -17,8 +17,35 @@ import {
   useSortingState,
   type OrganisationsFilterErrors,
 } from '@nodifi/ui';
+import { type VisibilityState } from '@tanstack/react-table';
 import { useQueryState, useQueryStates } from 'nuqs';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+
+const organisationsColumnVisibility: Partial<Record<TypeOfCrmEnumsListViewOption, VisibilityState>> = {
+  [CrmEnumsListViewOption.RecentlyViewed]: {
+    ownerName: false,
+    introducerCategory: false,
+    hasPortalAccess: false,
+    state: false,
+    type: false,
+    createdAt: false,
+    updatedAt: false,
+  },
+  [CrmEnumsListViewOption.All]: {
+    introducerCategory: false,
+    hasPortalAccess: false,
+    state: false,
+    type: false,
+    createdAt: false,
+    updatedAt: false,
+  },
+  [CrmEnumsListViewOption.AllIntroducers]: {
+    primaryContacts: false,
+    type: false,
+    createdAt: false,
+    updatedAt: false,
+  },
+};
 
 const Organisations = () => {
   const [isFilterSidebarOpen, setIsFilterSidebarOpen] = useState(false);
@@ -37,6 +64,18 @@ const Organisations = () => {
   const filterErrors = useApiValidationErrors<OrganisationsFilterErrors>(error);
 
   const { sorting, onSortingChange } = useSortingState(filters.sort, filters.order, setFilters);
+
+  const handleViewChange = useCallback(
+    (newView: TypeOfCrmEnumsListViewOption) => {
+      setView(newView);
+
+      if (newView === CrmEnumsListViewOption.AllIntroducers) {
+        setIsFilterSidebarOpen(false);
+        setFilters({ createdFrom: null, createdTo: null, showArchived: null });
+      }
+    },
+    [setView, setIsFilterSidebarOpen, setFilters]
+  );
 
   return (
     <PageContainer size={false}>
@@ -98,7 +137,8 @@ const Organisations = () => {
               sorting={sorting}
               onSortingChange={onSortingChange}
               view={view}
-              onViewChange={setView}
+              onViewChange={handleViewChange}
+              columnVisibility={organisationsColumnVisibility[view]}
             />
           </PageContent>
         </Stack>
