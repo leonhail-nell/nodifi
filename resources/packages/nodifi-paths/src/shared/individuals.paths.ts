@@ -38,6 +38,12 @@ export const individuals = {
           href: (individual?: string, introducer?: string) =>
             `/individuals/${individual}/introducer/${introducer}` as const,
 
+          applications: {
+            path: 'applications',
+            href: (individual?: string, introducer?: string) =>
+              `/individuals/${individual}/introducer/${introducer}/applications` as const,
+          },
+
           edit: {
             path: 'edit',
             href: (individual: string, introducer: string) =>

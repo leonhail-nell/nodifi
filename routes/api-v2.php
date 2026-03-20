@@ -742,6 +742,9 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::post('introducers/{introducerUser}/enable-account', Individuals\EnableIndividualIntroducerAccountController::class)
                     ->name('introducers.enable-account')
                     ->scopeBindings();
+                Route::get('introducers/{introducerUser}/applications', Individuals\GetIntroducerApplicationsController::class)
+                    ->name('introducers.applications')
+                    ->scopeBindings();
                 Route::get('introducers/applicable-organisations', Individuals\GetIntroducerApplicableOrganisationsController::class)
                     ->name('introducers.applicable-organisations');
 

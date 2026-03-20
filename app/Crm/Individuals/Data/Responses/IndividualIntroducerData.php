@@ -37,6 +37,7 @@ class IndividualIntroducerData extends Data
         public string $introducerPhone,
         /** @var \App\Crm\Data\Responses\ApplicationRowData[] */
         public array $applications,
+        public int $applicationsCount,
         /** @var \App\Crm\Individuals\Data\Responses\LoanRowData[] */
         public array $loans,
         public CarbonInterface $createdAt,
@@ -47,6 +48,7 @@ class IndividualIntroducerData extends Data
         $group = $introducerUser->defaultGroupOrFail();
 
         $applications = $introducerUser->referredApplications;
+        $notWonApplications = $applications->filter(fn (Application $application) => ! ($application->status?->isClosedWon() ?: false));
 
         return new self(
             id: $introducerUser->id,
@@ -84,12 +86,13 @@ class IndividualIntroducerData extends Data
                 ?->display_name ?: '',
             introducerEmail: $introducerUser->userSetting?->introducer_email ?: '',
             introducerPhone: $introducerUser->userSetting?->introducer_phone ?: '',
-            applications: $applications
-                ->filter(fn (Application $application) => ! ($application->status?->isClosedWon() ?: false))
+            applications: $notWonApplications
                 ->sortByDesc->created_at
+                ->take(5)
                 ->values()
                 ->map(ApplicationRowData::fromApplication(...))
                 ->all(),
+            applicationsCount: $notWonApplications->count(),
             loans: $applications
                 ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false)
                 ->sortByDesc->created_at

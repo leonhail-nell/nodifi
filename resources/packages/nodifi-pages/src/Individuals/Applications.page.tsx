@@ -15,6 +15,7 @@ import {
   PageTitle,
   useDebounce,
   useGetIndividualApplicationsInfinite,
+  useGetIntroducerApplicationsInfinite,
   useSortingState,
   useValidatedParams,
 } from '@nodifi/ui';
@@ -23,18 +24,32 @@ import { format } from 'date-fns';
 import { useQueryStates } from 'nuqs';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useInView } from 'react-intersection-observer';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { applicationsFilterSerializer, applicationsQueryState } from './ApplicationsFilter.config';
 
 const columnHelper = createColumnHelper<App.Crm.Data.Responses.ApplicationRowData>();
 
 const Applications = () => {
   const { individual } = useValidatedParams(['individual']);
+  const { introducer } = useParams();
   const [filters, setFilters] = useQueryStates(applicationsQueryState);
   const debouncedFilters = useDebounce(filters, 500);
   const navigate = useNavigate();
   const { ref: inViewRef, inView } = useInView();
   const { sorting, onSortingChange } = useSortingState(filters.sort, filters.order, setFilters);
+
+  const individualApplications = useGetIndividualApplicationsInfinite({
+    individual,
+    filters: applicationsFilterSerializer(debouncedFilters),
+    enabled: !introducer,
+  });
+
+  const introducerApplications = useGetIntroducerApplicationsInfinite({
+    individual,
+    introducer: introducer!,
+    filters: applicationsFilterSerializer(debouncedFilters),
+    enabled: !!introducer,
+  });
 
   const {
     items: applications,
@@ -42,10 +57,7 @@ const Applications = () => {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useGetIndividualApplicationsInfinite({
-    individual,
-    filters: applicationsFilterSerializer(debouncedFilters),
-  });
+  } = introducer ? introducerApplications : individualApplications;
 
   const handleSearch = useCallback((term?: string) => setFilters({ filter: term }), [setFilters]);
 
@@ -121,7 +133,14 @@ const Applications = () => {
         <PageTitle
           variant={'flexible'}
           startAdornment={
-            <NavigationBack title={'Back'} to={individualsPaths.individuals.individual.home.href(individual)} />
+            <NavigationBack
+              title={'Back'}
+              to={
+                introducer
+                  ? individualsPaths.individuals.individual.introducer.introducer.href(individual, introducer)
+                  : individualsPaths.individuals.individual.home.href(individual)
+              }
+            />
           }
           title={'Applications'}
         />

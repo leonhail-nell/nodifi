@@ -130,7 +130,13 @@ export const IndividualIntroducerContent = ({
           />
         </Stack>
       </Stack>
-      <ApplicationsTable applications={introducer.applications} />
+      <ApplicationsTable
+        applications={introducer.applications}
+        totalCount={introducer?.applicationsCount}
+        onClickViewAll={() =>
+          navigate(paths.individuals.individual.introducer.introducer.applications.href(individual, introducer.id))
+        }
+      />
       <LoansTable loans={introducer.loans} />
     </Stack>
   );

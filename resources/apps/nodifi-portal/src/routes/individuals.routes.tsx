@@ -59,6 +59,11 @@ export const individualsRoutes = ({ queryClient }: { queryClient: QueryClient })
                     lazy: async () => await import('@nodifi/pages/Individuals/Introducer.page').then(convertModule()),
                   },
                   {
+                    handle: { showTabs: false },
+                    path: paths.individuals.individual.introducer.introducer.applications.path,
+                    lazy: async () => await import('@nodifi/pages/Individuals/Applications.page').then(convertModule()),
+                  },
+                  {
                     path: `${paths.individuals.individual.introducer.introducer.edit.path}`,
                     handle: { showTabs: false, showSubTabs: false },
                     lazy: async () =>

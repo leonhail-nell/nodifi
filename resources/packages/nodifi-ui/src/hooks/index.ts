@@ -477,6 +477,7 @@ export { useGetIndividualRelationships } from './useGetIndividualRelationships';
 export { useGetIndividuals } from './useGetIndividuals';
 export { useGetIntroducerApplicableIndividualsInfinite } from './useGetIntroducerApplicableIndividualsInfinite';
 export { useGetIntroducerApplicableOrganisationsInfinite } from './useGetIntroducerApplicableOrganisationsInfinite';
+export { useGetIntroducerApplicationsInfinite } from './useGetIntroducerApplicationsInfinite';
 export { useGetOrganisation } from './useGetOrganisation';
 export { useGetOrganisationApplicationsInfinite } from './useGetOrganisationApplicationsInfinite';
 export { useGetOrganisationDocuments } from './useGetOrganisationDocuments';
