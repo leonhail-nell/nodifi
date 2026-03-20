@@ -31,7 +31,6 @@ class UpdateLoanDetailsRequest extends FormRequest
             'requiredLoanAmount' => [
                 'nullable',
                 'numeric',
-                'min:0',
                 Rule::excludeIf(! $isUnsecured),
             ],
             'lender' => [
@@ -78,17 +77,14 @@ class UpdateLoanDetailsRequest extends FormRequest
                 'present_if:brokerage.method,'.BrokerageMethod::IncGstDollar->value,
                 'nullable',
                 'numeric',
-                'min:0',
             ],
             'brokerage.amountExGst' => [
                 'present_if:brokerage.method,'.BrokerageMethod::ExGstDollar->value,
                 'numeric',
-                'min:0',
             ],
             'brokerage.percentageExGst' => [
                 'present_if:brokerage.method,'.BrokerageMethod::ExGstPercentage->value,
                 'numeric',
-                'min:0',
             ],
             'itcApplies' => [
                 'nullable',
@@ -97,7 +93,6 @@ class UpdateLoanDetailsRequest extends FormRequest
             'loanRate' => [
                 'nullable',
                 'numeric',
-                'min:0',
             ],
             'baseRate' => [
                 'nullable',

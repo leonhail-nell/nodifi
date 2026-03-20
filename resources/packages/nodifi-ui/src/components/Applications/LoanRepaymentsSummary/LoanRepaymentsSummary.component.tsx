@@ -135,6 +135,7 @@ export const LoanRepaymentsSummary = ({ control, watch, calculations }: LoanRepa
                     control={control}
                     name={'loanRate'}
                     fixedDecimalScale={true}
+                    allowNegative={true}
                     error={error}
                     disabled={!isEffectiveRateAdjusted}
                     slotProps={{

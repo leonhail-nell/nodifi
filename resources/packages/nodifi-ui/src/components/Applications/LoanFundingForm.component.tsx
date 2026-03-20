@@ -68,7 +68,7 @@ export const LoanFundingForm = ({ control, watch, setValue }: LoanFundingFormPro
         productType === EnumsApplicationsProductType.ConsumerLoan ||
         productType === EnumsApplicationsProductType.LeaseNovatedLease ||
         productType === EnumsApplicationsProductType.RentalOperatingLease) &&
-      Number(requiredLoanAmount) === 0,
+      Number(requiredLoanAmount) <= 0,
     [productType, requiredLoanAmount]
   );
 
@@ -92,7 +92,7 @@ export const LoanFundingForm = ({ control, watch, setValue }: LoanFundingFormPro
     <Stack spacing={2}>
       {showMissingPurchaseWarning && (
         <Alert severity={'info'}>
-          The current required amount is $0.00. Please add a purchase so to calculate the loan details.
+          The current required amount is {requiredLoanAmount}. Please add a purchase to calculate the loan details.
         </Alert>
       )}
 
@@ -107,6 +107,7 @@ export const LoanFundingForm = ({ control, watch, setValue }: LoanFundingFormPro
               disabled={!isRequiredAmountEnabled(productType)}
               decimalScale={2}
               maxValue={799_999_999}
+              allowNegative={true}
             />
           )}
         />

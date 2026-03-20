@@ -329,17 +329,14 @@ describe(UpdateLoanDetailsController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertUnprocessable()
             ->assertValidationFields(
-                'brokerage.amountIncGst',
-                'brokerage.amountExGst',
-                'brokerage.percentageExGst',
-                'loanRate',
-                'monthlyAccountFees',
                 'feeRequirements.establishmentFee',
                 'feeRequirements.lenderRebate',
                 'feeRequirements.originationFee',
                 'feeRequirements.otherBankFees',
                 'feeRequirements.ppsrFee',
                 'feeRequirements.riskFee',
+                'loanRate',
+                'monthlyAccountFees',
             );
     });
 
