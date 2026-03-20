@@ -771,6 +771,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
                 Route::prefix('sms')->name('sms.')->group(function () {
                     Route::get('/', Sms\Individual\GetIndividualSmsMessagesController::class)->name('index');
+                    Route::get('/available-recipients', Sms\Individual\GetIndividualAvailableRecipientsController::class)->name('available-recipients');
                     Route::get('/templates', Sms\Individual\GetIndividualTemplatesController::class)->name('templates');
                     Route::post('/send', Sms\Individual\SendIndividualSmsMessageController::class)->name('send');
                 });

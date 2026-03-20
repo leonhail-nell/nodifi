@@ -561,6 +561,7 @@ export { useSimpleKYCSearch } from './SimpleKYC/useSimpleKYCSearch';
 
 // SMS Widget
 export { useGetAvailableRecipients } from './SmsWidget/useGetAvailableRecipients';
+export { useGetIndividualAvailableRecipients } from './SmsWidget/useGetIndividualAvailableRecipients';
 export { useGetIndividualSmsTemplates } from './SmsWidget/useGetIndividualSmsTemplates';
 export { useGetSmsTemplates } from './SmsWidget/useGetSmsTemplates';
 export { usePaginatedIndividualSmsList } from './SmsWidget/usePaginatedIndividualSmsList';

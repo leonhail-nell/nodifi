@@ -9,9 +9,9 @@ export const useSendIndividualSms = (rowsPerPage: number, individualId?: string)
   return useMutation({
     mutationKey: ['useSendIndividualSms', individualId],
     mutationFn: (data: SmsOptimisticPayload) =>
-      clientApi.post<App.SMS.Data.Responses.SmsMessageData, { message: string }>(
+      clientApi.post<App.SMS.Data.Responses.SmsMessageData, { message: string; mobileNumber?: string }>(
         `individuals/${individualId}/sms/send`,
-        { message: data.message }
+        { message: data.message, ...(data.mobileNumber ? { mobileNumber: data.mobileNumber } : {}) }
       ),
     onMutate: async (newSms: SmsOptimisticPayload) => {
       await queryClient.cancelQueries({ queryKey: ['individuals', individualId, 'sms', 'messages', rowsPerPage] });

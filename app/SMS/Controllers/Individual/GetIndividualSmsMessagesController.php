@@ -21,6 +21,7 @@ final class GetIndividualSmsMessagesController
             $individual,
             $this->groupPaginatedSmsMessages(
                 $individual->smsMessages()
+                    ->with('individual')
                     ->orderByDesc('created_at')
                     ->paginate(
                         page: $request->page(),
@@ -44,7 +45,7 @@ final class GetIndividualSmsMessagesController
                     || (filled($chunk->last()->recipient_id) && $chunk->last()->recipient_id === $sms->recipient_id)
                     || (is_null($chunk->last()->recipient_id) && $chunk->last()->mobile_number === $sms->mobile_number);
             })
-            ->map(SmsData::fromSmsMessages(...));
+            ->map(SmsData::fromIndividualSmsMessages(...));
 
         $smsMessages->setCollection($groupConsecutive);
 

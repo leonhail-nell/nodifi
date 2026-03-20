@@ -41,6 +41,7 @@ class SendAndSaveSmsMessage
             return $this->forIndividual(
                 individual: $individual,
                 message: $message,
+                mobileNumber: $mobileNumber,
             );
         }
 
@@ -84,16 +85,18 @@ class SendAndSaveSmsMessage
     private function forIndividual(
         Individual $individual,
         string $message,
+        ?string $mobileNumber = null,
     ): SmsMessage {
         throw_if(
-            is_null($individual->phone),
+            is_null($mobileNumber),
             new RuntimeException('Individual does not have a phone number.')
         );
 
         return $this->sendAndSave(
             owner: $individual,
             message: $message,
-            recipient: $individual,
+            recipient: null,
+            mobileNumber: $mobileNumber,
         );
     }
 

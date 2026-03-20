@@ -12,14 +12,15 @@ use App\SMS\Requests\CreateIndividualSmsMessageRequest;
 final class SendIndividualSmsMessageController
 {
     public function __invoke(
-        CreateIndividualSmsMessageRequest $request,
         Individual $individual,
+        CreateIndividualSmsMessageRequest $request,
         SendAndSaveSmsMessage $sendSmsMessage,
     ) {
         return SmsMessageData::fromSmsMessage(
             $sendSmsMessage->__invoke(
                 individual: $individual,
                 message: $request->input('message'),
+                mobileNumber: $request->input('mobileNumber'),
             )
         );
     }

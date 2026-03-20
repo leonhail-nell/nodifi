@@ -1,10 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Typography } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { Modal } from '../../../constants';
 import {
-  useGetIndividual,
+  useGetIndividualAvailableRecipients,
   useGetIndividualSmsTemplates,
   useModal,
   usePaginatedIndividualSmsList,
@@ -22,40 +22,51 @@ export const IndividualSmsContainer = () => {
   const [rowsPerPage, setRowsPerPage] = useState(40);
   const [currentTemplateName, setCurrentTemplateName] = useState('');
 
-  const { data: individualData } = useGetIndividual(individual, true);
+  const { data: recipients, isLoading: isRecipientsLoading } = useGetIndividualAvailableRecipients(individual);
 
   const {
     data: sms,
     hasNextPage,
     isLoading: isMessagesLoading,
   } = usePaginatedIndividualSmsList(individual, rowsPerPage, 1);
-  const { mutateAsync: sendSms, isPending: isSending } = useSendIndividualSms(rowsPerPage, individual);
+  const { mutate: sendSms, isPending: isSending } = useSendIndividualSms(rowsPerPage, individual);
   const { data: templateCategories } = useGetIndividualSmsTemplates(individual);
-
-  const recipients = useMemo<App.SMS.Data.Responses.RecipientData[]>(() => {
-    if (!individualData) return [];
-
-    return [{ id: individual ?? null, name: individualData.fullname, mobilePhone: individualData.phone ?? '' }];
-  }, [individual, individualData]);
 
   const methods = useForm<CreateSmsSchemaType>({
     resolver: zodResolver(createSmsSchema),
-    defaultValues: { recipientId: individual ?? '', mobileNumber: '', message: '' },
+    defaultValues: { recipientId: '', mobileNumber: '', message: '' },
+    ...(recipients?.length
+      ? {
+          values: {
+            recipientId: recipients[0].id ?? '',
+            mobileNumber: recipients[0]?.mobilePhone ?? '',
+            message: '',
+          },
+        }
+      : {}),
   });
-  const { setValue, handleSubmit } = methods;
+
+  const { setValue, handleSubmit, control } = methods;
+
+  const recipientId = useWatch({ control, name: 'recipientId' });
+
+  const selectedRecipient = useMemo(
+    () => recipients?.find((recipient) => recipient.id === recipientId),
+    [recipients, recipientId]
+  );
 
   const handleSendSms = useCallback(
     (data: CreateSmsSchemaType) => {
       if (isSending) return;
-
       sendSms({
-        message: data.message,
-        recipientName: individualData?.fullname ?? null,
+        ...data,
+        mobileNumber: selectedRecipient?.mobilePhone,
+        recipientName: selectedRecipient?.name ?? null,
         smsSender: sms?.smsSender ?? 'Nodifi',
       });
       setValue('message', '');
     },
-    [isSending, sendSms, sms?.smsSender, setValue, individualData?.fullname]
+    [isSending, selectedRecipient, sendSms, sms?.smsSender, setValue]
   );
 
   const onSubmit = handleSubmit(handleSendSms, (errors) => console.error('Form errors: ', errors));
@@ -82,7 +93,7 @@ export const IndividualSmsContainer = () => {
     setValue('message', updatedTemplate?.text || '');
   }, [currentTemplateName, templateCategories, setValue]);
 
-  if (isMessagesLoading) {
+  if (isMessagesLoading || isRecipientsLoading) {
     return (
       <Stack alignItems="center" justifyContent="center" flexGrow={1}>
         <Typography color="text.secondary">Loading messages...</Typography>
@@ -101,13 +112,12 @@ export const IndividualSmsContainer = () => {
       />
 
       <CreateSms
-        recipients={recipients}
+        recipients={recipients ?? []}
         senderId={sms?.smsSender}
         onClickSend={onSubmit}
         onClickTemplate={open}
-        disableRecipientSelection
-        disableSend={!individualData?.phone}
         sx={{ flexShrink: 0 }}
+        disableSend={isSending || !selectedRecipient}
       />
 
       <SmsTemplateDrawer

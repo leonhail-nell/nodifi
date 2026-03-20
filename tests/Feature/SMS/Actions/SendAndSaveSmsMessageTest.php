@@ -164,6 +164,7 @@ describe(SendAndSaveSmsMessage::class, function () {
         $persistedSms = $this->action->__invoke(
             message: 'Hello from the CRM.',
             individual: $individual,
+            mobileNumber: $individual->phone->value(),
         );
 
         expect($individual->refresh()->smsMessages)
@@ -186,6 +187,7 @@ describe(SendAndSaveSmsMessage::class, function () {
         $this->action->__invoke(
             message: 'Hello from the CRM.',
             individual: $individual,
+            mobileNumber: null,
         );
     })->throws(RuntimeException::class, 'Individual does not have a phone number.');
 
@@ -229,6 +231,7 @@ describe(SendAndSaveSmsMessage::class, function () {
         $persistedSms = $this->action->__invoke(
             message: 'Hello from the CRM.',
             individual: $individual,
+            mobileNumber: $individual->phone->value(),
         );
 
         // AustralianPhoneNumber::value() normalises +61 prefix to 0
