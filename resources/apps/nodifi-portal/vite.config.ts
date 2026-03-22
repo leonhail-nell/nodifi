@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       target: 'esnext',
-      sourcemap: env.NODE_ENV === 'development' ? true : 'hidden',
+      sourcemap: env.VITE_SOURCEMAP === 'true' ? 'hidden' : false,
       outDir: '../../../public/nodifi-portal',
       rollupOptions: {
         input: resolve(__dirname, 'src/main.tsx'),

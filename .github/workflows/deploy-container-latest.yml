@@ -126,8 +126,8 @@ jobs:
           VITE_WIDGET_NAME: ${{ vars.WIDGET_NAME }}
           VITE_WIDGET_DATA_URL: ${{ vars.WIDGET_DATA_URL }}
           VITE_DATADOG_PROXY_URL: ${{ vars.DATADOG_PROXY_URL }}
+          VITE_SOURCEMAP: "true"
           NODE_OPTIONS: "--max-old-space-size=6096"
-          NODE_ENV: "development"
       - run: |
           npx @datadog/datadog-ci sourcemaps upload ./public/nodifi-portal --service=nodifi --release-version=${{ needs.generate-release-name.outputs.release }} --minified-path-prefix=/nodifi-portal/
         env:
