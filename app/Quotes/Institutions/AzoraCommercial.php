@@ -24,7 +24,7 @@ class AzoraCommercial extends Institution implements Definitions
         $knockouts->assessCreditScore($this->input->creditScoreRange, $calc->getMinCreditScore());
         $knockouts->assessAbn($this->input->abnRegisteredTerm);
         $knockouts->assessMaxLoanAmount($calc->getNaf(), $calc->getMaxLoanAmount());
-        $knockouts->assessLtv($calc->getLtvOffRetail(), static::MAX_ALLOWABLE_LTV);
+        $knockouts->assessLtv($calc->getLtvOffRetail(), self::MAX_ALLOWABLE_LTV);
         $knockouts->assessDeposit(
             $calc->getProductType(),
             $calc->getNaf(),
@@ -66,9 +66,9 @@ class AzoraCommercial extends Institution implements Definitions
             'Broker Fee' => $calc->getActualBrokerFee(),
             'NAF' => $calc->getNaf(),
             'Balloon' => $calc->getActualResidualAmount(),
-            'Account Fee' => $calc->getMonthlyAccountFee(),
-            'Risk Fee' => static::RISK_FEE,
-            'PPSR Fee' => static::PPSR_FEE,
+            'Account Fee' => self::ACCELERATE_MONTHLY_FEE,
+            'Risk Fee' => self::RISK_FEE,
+            'PPSR Fee' => self::PPSR_FEE,
         ];
         $output['base_rate_payment'] = [
             'Base Rate' => $rates['base']['base_rate'],
@@ -80,7 +80,7 @@ class AzoraCommercial extends Institution implements Definitions
             'Broker Fee' => $calc->getActualBrokerFee(),
             'NAF' => $calc->getNaf(),
             'Balloon' => $calc->getActualResidualAmount(),
-            'Account Fee' => $calc->getMonthlyAccountFee(),
+            'Account Fee' => self::ACCELERATE_MONTHLY_FEE,
         ];
         $output['max_rate_payment'] = [
             'Base Rate' => $rates['max']['base_rate'],
@@ -92,13 +92,13 @@ class AzoraCommercial extends Institution implements Definitions
             'Broker Fee' => $calc->getActualBrokerFee(),
             'NAF' => $calc->getNaf(),
             'Balloon' => $calc->getActualResidualAmount(),
-            'Account Fee' => $calc->getMonthlyAccountFee(),
+            'Account Fee' => self::ACCELERATE_MONTHLY_FEE,
         ];
 
         $output['variables'] = [
-            'ppsr' => static::PPSR_FEE,
-            'monthly_account_fee' => $calc->getMonthlyAccountFee(),
-            'setup_risk_fee' => static::RISK_FEE,
+            'ppsr' => self::PPSR_FEE,
+            'monthly_account_fee' => self::ACCELERATE_MONTHLY_FEE,
+            'setup_risk_fee' => self::RISK_FEE,
         ];
 
         return $output;

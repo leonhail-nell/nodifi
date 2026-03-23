@@ -55,13 +55,6 @@ class Calculations implements Definitions
         return $this->getChattelMortgageLenderFee() + static::PPSR_FEE;
     }
 
-    public function getMonthlyAccountFee(): int
-    {
-        return $this->getProductType() === ProductType::Streamline
-            ? static::STREAMLINE_MONTHLY_FEE
-            : static::ACCELERATE_MONTHLY_FEE;
-    }
-
     public function getMaxTerm(): int
     {
         if ($this->getProductType() !== ProductType::Streamline) {
@@ -403,21 +396,21 @@ class Calculations implements Definitions
                     $residualAmount,
                     $paymentTerms
                 )
-                : $asPercentageB['payment']) + $this->getMonthlyAccountFee(),
+                : $asPercentageB['payment']) + self::ACCELERATE_MONTHLY_FEE,
             'base' => CommonHelper::pmt(
                 $rates['base']['base_rate'] / 12,
                 $actualTerm,
                 $this->input->amountRequired,
                 $residualAmount,
                 $paymentTerms
-            ) + $this->getMonthlyAccountFee(),
+            ) + self::ACCELERATE_MONTHLY_FEE,
             'max' => CommonHelper::pmt(
                 $rates['max']['base_rate'] / 12,
                 $actualTerm,
                 $naf + $commissions['max'],
                 $residualAmount,
                 $paymentTerms
-            ) + $this->getMonthlyAccountFee(),
+            ) + self::ACCELERATE_MONTHLY_FEE,
         ];
     }
 
