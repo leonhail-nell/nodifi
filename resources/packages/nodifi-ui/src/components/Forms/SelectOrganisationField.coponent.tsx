@@ -1,6 +1,6 @@
 import { Autocomplete, AutocompleteProps } from '@mui/material';
 import { CrmEnumsListViewOption } from '@nodifi/types';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDebounce, useGetCrmOrganisations } from '../../hooks';
 
 const CREATE_NEW_OPTION = { id: '__CREATE_NEW__', name: '+ Create New' } as const;
@@ -12,7 +12,7 @@ interface SelectOrganisationFieldProps extends Omit<
 > {
   displayCreateNew: boolean;
   onChange?: (value: OrganisationOption) => void;
-  onCreateNew?: () => void;
+  onCreateNew?: (inputValue?: string) => void;
   onClear?: () => void;
   groupId?: string;
 }
@@ -25,6 +25,7 @@ export const SelectOrganisationField = ({
   onClear,
   ...props
 }: SelectOrganisationFieldProps) => {
+  const lastSearchText = useRef('');
   const [inputValue, setInputValue] = useState('');
   const debouncedFilter = useDebounce(inputValue, 400);
 
@@ -59,14 +60,24 @@ export const SelectOrganisationField = ({
       isOptionEqualToValue={(option, value) => option.id === value.id}
       getOptionKey={(option) => option.id}
       getOptionLabel={(option) => option.name || 'Unknown Organisation'}
-      onInputChange={(_, newInputValue) => setInputValue(newInputValue)}
+      onInputChange={(_, newInputValue, reason) => {
+        if (newInputValue === '' && reason === 'clear') {
+          onClear?.();
+        }
+
+        if (reason === 'input') {
+          lastSearchText.current = newInputValue;
+        }
+
+        setInputValue(newInputValue);
+      }}
       options={organisationOptions || []}
       value={selectedOrganisation || null}
       onChange={(_, newValue) => {
         setSelectedOrganisation(newValue);
         setInputValue('');
         if (newValue?.id === CREATE_NEW_OPTION.id) {
-          onCreateNew?.();
+          onCreateNew?.(lastSearchText.current);
         } else if (newValue) {
           onChange?.(newValue);
         } else {

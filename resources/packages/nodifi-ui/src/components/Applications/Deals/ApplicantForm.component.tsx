@@ -2,8 +2,8 @@ import { Stack, TextField, Typography } from '@mui/material';
 import { CrmEnumsEntityType, EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { SelectIndividualField } from '@nodifi/ui/src/components/Forms/SelectIndividualField.component';
 import { SelectOrganisationField } from '@nodifi/ui/src/components/Forms/SelectOrganisationField.coponent';
-import { formatAbnAcn, formatPhoneWithPattern } from '@nodifi/utils';
-import { useEffect, useMemo } from 'react';
+import { formatAbnAcn, formatPhoneWithPattern, parseFullName } from '@nodifi/utils';
+import { useCallback, useEffect, useMemo } from 'react';
 import { Control, Controller, FieldErrors, UseFormRegister, UseFormSetValue, useWatch } from 'react-hook-form';
 import {
   useDebounce,
@@ -117,6 +117,42 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
     !!(applicantId && applicantType === CrmEnumsEntityType.Organisation)
   );
 
+  const handleCreateNewIndividual = useCallback(
+    (inputValue?: string) => {
+      const { firstName, middleName, lastName } = parseFullName(inputValue);
+
+      setValue('applicant.id', '');
+      setValue('applicant.isCreatingNew', true);
+      setValue('applicant.duplicatesChecked', false);
+      setValue('applicant.newIndividual', {
+        firstName,
+        middleName,
+        lastName,
+        phone: null,
+        email: null,
+        isSoleTrader,
+      });
+    },
+    [setValue, isSoleTrader]
+  );
+
+  const handleCreateNewOrganisation = useCallback(
+    (inputValue?: string) => {
+      setValue('applicant.id', '');
+      setValue('applicant.isCreatingNew', true);
+      setValue('applicant.duplicatesChecked', false);
+      setValue('applicant.newOrganisation', {
+        entityType: null,
+        trustType: null,
+        abn: '',
+        acn: '',
+        legalName: '',
+        businessName: inputValue ?? '',
+      });
+    },
+    [setValue]
+  );
+
   useEffect(() => {
     setValue(
       'applicant.hasDuplicates',
@@ -160,19 +196,7 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
                           setValue('applicant.newIndividual', undefined);
                           setValue('applicant.duplicatesChecked', false);
                         }}
-                        onCreateNew={() => {
-                          setValue('applicant.id', '');
-                          setValue('applicant.isCreatingNew', true);
-                          setValue('applicant.duplicatesChecked', false);
-                          setValue('applicant.newIndividual', {
-                            firstName: '',
-                            middleName: null,
-                            lastName: '',
-                            phone: null,
-                            email: null,
-                            isSoleTrader,
-                          });
-                        }}
+                        onCreateNew={handleCreateNewIndividual}
                         onClear={() => {
                           setValue('applicant.id', '');
                           setValue('applicant.isCreatingNew', undefined);
@@ -239,18 +263,7 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
                           setValue('applicant.isCreatingNew', false);
                           setValue('applicant.newOrganisation', undefined);
                         }}
-                        onCreateNew={() => {
-                          setValue('applicant.id', '');
-                          setValue('applicant.isCreatingNew', true);
-                          setValue('applicant.newOrganisation', {
-                            entityType: null,
-                            trustType: null,
-                            abn: '',
-                            acn: '',
-                            legalName: '',
-                            businessName: '',
-                          });
-                        }}
+                        onCreateNew={handleCreateNewOrganisation}
                         onClear={() => {
                           setValue('applicant.id', '');
                           setValue('applicant.isCreatingNew', undefined);

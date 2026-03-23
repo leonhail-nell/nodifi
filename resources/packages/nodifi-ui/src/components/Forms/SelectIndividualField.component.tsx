@@ -1,6 +1,6 @@
 import { Autocomplete, AutocompleteProps } from '@mui/material';
 import { CrmEnumsListViewOption } from '@nodifi/types';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDebounce, useGetIndividuals } from '../../hooks';
 
 const CREATE_NEW_OPTION = { id: '__CREATE_NEW__', name: '+ Create New' } as const;
@@ -13,7 +13,7 @@ interface SelectIndividualFieldProps extends Omit<
   displayCreateNew?: boolean;
   soleTraders?: boolean;
   onChange?: (value: IndividualOption) => void;
-  onCreateNew?: () => void;
+  onCreateNew?: (inputValue?: string) => void;
   onClear?: () => void;
   groupId?: string;
 }
@@ -27,6 +27,7 @@ export const SelectIndividualField = ({
   onClear,
   ...props
 }: SelectIndividualFieldProps) => {
+  const lastSearchText = useRef('');
   const [inputValue, setInputValue] = useState('');
   const debouncedFilter = useDebounce(inputValue, 400);
 
@@ -62,14 +63,24 @@ export const SelectIndividualField = ({
       isOptionEqualToValue={(option, value) => option.id === value.id}
       getOptionKey={(option) => option.id}
       getOptionLabel={(option) => option.name || 'Unknown Individual'}
-      onInputChange={(_, newInputValue) => setInputValue(newInputValue)}
+      onInputChange={(_, newInputValue, reason) => {
+        if (newInputValue === '' && reason === 'clear') {
+          onClear?.();
+        }
+
+        if (reason === 'input') {
+          lastSearchText.current = newInputValue;
+        }
+
+        setInputValue(newInputValue);
+      }}
       options={individualOptions || []}
       value={selectedIndividual || null}
       onChange={(_, newValue) => {
         setSelectedIndividual(newValue);
         setInputValue('');
         if (newValue?.id === CREATE_NEW_OPTION.id) {
-          onCreateNew?.();
+          onCreateNew?.(lastSearchText.current);
         } else if (newValue) {
           onChange?.(newValue);
         } else {

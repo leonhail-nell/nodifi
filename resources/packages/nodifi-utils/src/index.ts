@@ -83,6 +83,7 @@ export { isValidVIN } from './isValidVIN';
 export { itemDoesNotExist, itemExists } from './itemExistsDoesNotExist';
 export { getPersonPrimaryLabel, getPersonSecondaryLabel, handlePersonOption } from './labelHandling';
 export { parseAbrResults, type ParsedAbrResult } from './parseAbrResults';
+export { parseFullName } from './parseFullName';
 export { parseLenders } from './parseLenders';
 export { pascalToSentence } from './pascalToSentence';
 export { queryKeys } from './queryKeys';
