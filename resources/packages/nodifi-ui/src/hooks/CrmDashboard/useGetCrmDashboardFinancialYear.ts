@@ -3,9 +3,13 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 interface UseGetCrmDashboardFinancialYearProps {
   userIds?: string[];
+  enabled?: boolean;
 }
 
-export const useGetCrmDashboardFinancialYear = ({ userIds }: UseGetCrmDashboardFinancialYearProps = {}) => {
+export const useGetCrmDashboardFinancialYear = ({
+  userIds,
+  enabled = true,
+}: UseGetCrmDashboardFinancialYearProps = {}) => {
   return useQuery<App.Crm.Dashboard.Data.Responses.FinancialYearReportData>({
     queryKey: ['crm-dashboard', 'business', 'financial-year', userIds],
     queryFn: () =>
@@ -13,5 +17,6 @@ export const useGetCrmDashboardFinancialYear = ({ userIds }: UseGetCrmDashboardF
         userIds,
       }),
     placeholderData: keepPreviousData,
+    enabled,
   });
 };

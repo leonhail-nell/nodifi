@@ -1,7 +1,6 @@
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
-import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import {
   MultipleAccessibleUsersField,
   NavigationBack,
@@ -11,30 +10,40 @@ import {
   PageLoader,
   PageTitle,
   PipelineExpandedTable,
-  useGetPipelineSettlementsExpanded,
 } from '@nodifi/ui';
+import type { UseQueryResult } from '@tanstack/react-query';
 import { useQueryStates } from 'nuqs';
 import { useNavigate } from 'react-router';
-import {
-  businessDashboardConfig,
-  businessDashboardSerializer,
-  filterOptionToUser,
-  userToFilterOption,
-} from './businessDashboard.config';
+import { dashboardConfig, dashboardSerializer, filterOptionToUser, userToFilterOption } from './dashboardConfig';
 
-const SHOULD_GROUP_BY_BROKER = true;
+interface PipelineExpandedProps {
+  title: string;
+  shouldGroupByBroker: boolean;
+  useData: (params: {
+    lastMonth?: boolean;
+    brokers?: App.Data.UserListData[];
+  }) => UseQueryResult<App.Crm.Dashboard.Data.Responses.PipelineExpandedData>;
+  hasEstimatedSettlementDate?: boolean;
+  backRoute: string;
+}
 
-const PipelineSettlementsPage = () => {
+const PipelineExpanded = ({
+  title,
+  shouldGroupByBroker,
+  useData,
+  hasEstimatedSettlementDate,
+  backRoute,
+}: PipelineExpandedProps) => {
   const navigate = useNavigate();
 
-  const [filters, setFilters] = useQueryStates(businessDashboardConfig);
+  const [filters, setFilters] = useQueryStates(dashboardConfig);
 
   const selectedBrokers = (filters.brokers ?? []).map(filterOptionToUser);
   const lastMonth = filters.lastMonth ?? false;
 
-  const { data, isLoading } = useGetPipelineSettlementsExpanded({
+  const { data, isLoading } = useData({
     lastMonth,
-    brokers: SHOULD_GROUP_BY_BROKER ? selectedBrokers : undefined,
+    brokers: shouldGroupByBroker ? selectedBrokers : undefined,
   });
 
   if (isLoading || !data) {
@@ -45,15 +54,15 @@ const PipelineSettlementsPage = () => {
     <PageContainer size={false} disableGutters={false}>
       <PageHeader>
         <PageTitle
-          title="Pipeline | Settlements"
+          title={title}
           startAdornment={
             <NavigationBack
               label="Back"
               buttonProps={{
                 onClick: () =>
                   navigate({
-                    pathname: paths.dashboard.business.href(),
-                    search: businessDashboardSerializer(filters),
+                    pathname: backRoute,
+                    search: dashboardSerializer(filters),
                   }),
               }}
             />
@@ -70,7 +79,7 @@ const PipelineSettlementsPage = () => {
       </PageHeader>
 
       <PageContent gap={2} isLoading={isLoading}>
-        {SHOULD_GROUP_BY_BROKER && (
+        {shouldGroupByBroker && (
           <MultipleAccessibleUsersField
             defaultSelectedUsers={selectedBrokers}
             onChange={(_, users) => setFilters({ brokers: users.map(userToFilterOption) })}
@@ -79,10 +88,14 @@ const PipelineSettlementsPage = () => {
           />
         )}
 
-        <PipelineExpandedTable data={data} shouldGroupByBroker={SHOULD_GROUP_BY_BROKER} />
+        <PipelineExpandedTable
+          data={data}
+          shouldGroupByBroker={shouldGroupByBroker}
+          hasEstimatedSettlementDate={hasEstimatedSettlementDate}
+        />
       </PageContent>
     </PageContainer>
   );
 };
 
-export default PipelineSettlementsPage;
+export default PipelineExpanded;

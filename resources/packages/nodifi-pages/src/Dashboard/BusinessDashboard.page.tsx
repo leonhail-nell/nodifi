@@ -26,16 +26,11 @@ import { endOfDay, format, startOfMonth } from 'date-fns';
 import { useQueryStates } from 'nuqs';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import {
-  businessDashboardConfig,
-  businessDashboardSerializer,
-  filterOptionToUser,
-  userToFilterOption,
-} from './businessDashboard.config';
+import { dashboardConfig, dashboardSerializer, filterOptionToUser, userToFilterOption } from './dashboardConfig';
 
 const BusinessDashboard = () => {
   const navigate = useNavigate();
-  const [filters, setFilters] = useQueryStates(businessDashboardConfig);
+  const [filters, setFilters] = useQueryStates(dashboardConfig);
   const { data: currentUser, isFetching: isFetchingUser } = useCurrentUser();
 
   const selectedBrokers = (filters.brokers ?? []).map(filterOptionToUser);
@@ -109,13 +104,15 @@ const BusinessDashboard = () => {
             onEndDateChange={setEndDate}
           />
 
+          <Divider sx={{ mx: 1, my: 2 }} />
+
           <PipelineSection
             settlements={pipelineSettlementAggregates}
             isSettlementsLoading={isFetchingPipelineSettlementAggregates}
             onViewMoreSettlements={() =>
               navigate({
                 pathname: paths.dashboard.business.pipelineSettlements.href(),
-                search: businessDashboardSerializer(filters),
+                search: dashboardSerializer(filters),
               })
             }
             projected={pipelineNotSettledAggregates}
@@ -123,7 +120,7 @@ const BusinessDashboard = () => {
             onViewMoreNotSettled={() =>
               navigate({
                 pathname: paths.dashboard.business.pipelineNotSettled.href(),
-                search: businessDashboardSerializer(filters),
+                search: dashboardSerializer(filters),
               })
             }
             lastMonth={filters.lastMonth ?? false}

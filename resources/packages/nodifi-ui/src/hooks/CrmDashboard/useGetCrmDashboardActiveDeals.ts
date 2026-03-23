@@ -5,12 +5,14 @@ interface UseGetCrmDashboardActiveDealsProps {
   userIds?: string[];
   introducerGroupIds?: string[];
   groupByIntroducer?: boolean;
+  enabled?: boolean;
 }
 
 export const useGetCrmDashboardActiveDeals = ({
   userIds,
   introducerGroupIds,
   groupByIntroducer,
+  enabled = true,
 }: UseGetCrmDashboardActiveDealsProps = {}) => {
   return useQuery<App.Data.Charts.CategoricalData>({
     queryKey: ['crm-dashboard', 'business', 'active-deals', userIds, introducerGroupIds, groupByIntroducer],
@@ -21,5 +23,6 @@ export const useGetCrmDashboardActiveDeals = ({
         groupByIntroducer: groupByIntroducer ? 1 : 0,
       }),
     placeholderData: keepPreviousData,
+    enabled,
   });
 };

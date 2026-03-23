@@ -4,9 +4,11 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 export const useGetPipelineNotSettledAggregates = ({
   lastMonth,
   brokers,
+  enabled = true,
 }: {
   lastMonth?: boolean;
   brokers?: App.Data.UserListData[];
+  enabled?: boolean;
 }) => {
   const brokerIds = brokers?.map((broker) => broker.id);
 
@@ -18,5 +20,6 @@ export const useGetPipelineNotSettledAggregates = ({
         userIds: brokerIds,
       }),
     placeholderData: keepPreviousData,
+    enabled,
   });
 };

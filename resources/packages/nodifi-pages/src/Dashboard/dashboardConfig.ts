@@ -1,12 +1,12 @@
 import { FilterOption, parseAsFilterOption } from '@nodifi/ui/src/components/common/FilterSidebar';
 import { createSerializer, parseAsArrayOf, parseAsBoolean } from 'nuqs';
 
-export const businessDashboardConfig = {
+export const dashboardConfig = {
   brokers: parseAsArrayOf(parseAsFilterOption),
   lastMonth: parseAsBoolean,
 };
 
-export const businessDashboardSerializer = createSerializer(businessDashboardConfig);
+export const dashboardSerializer = createSerializer(dashboardConfig);
 
 export const userToFilterOption = (user: App.Data.UserListData): FilterOption => ({
   id: user.id,

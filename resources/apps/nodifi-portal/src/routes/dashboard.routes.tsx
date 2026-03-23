@@ -19,6 +19,10 @@ export const dashboardRoutes = (): RouteObject[] => [
             lazy: async () => await import('@nodifi/pages/Dashboard/BusinessDashboard.page').then(convertModule()),
           },
           {
+            path: paths.dashboard.broker.path,
+            lazy: async () => await import('@nodifi/pages/Dashboard/BrokerDashboard.page').then(convertModule()),
+          },
+          {
             path: paths.dashboard.introducer.path,
             lazy: async () => await import('@nodifi/pages/Dashboard/IntroducerDashboard.page').then(convertModule()),
           },
@@ -26,11 +30,20 @@ export const dashboardRoutes = (): RouteObject[] => [
       },
       {
         path: `${paths.dashboard.business.path}/${paths.dashboard.business.pipelineSettlements.path}`,
-        lazy: async () => await import('@nodifi/pages/Dashboard/PipelineSettlementsPage').then(convertModule()),
+        lazy: async () =>
+          await import('@nodifi/pages/Dashboard/PipelineBusinessSettlements.page').then(convertModule()),
       },
       {
         path: `${paths.dashboard.business.path}/${paths.dashboard.business.pipelineNotSettled.path}`,
-        lazy: async () => await import('@nodifi/pages/Dashboard/PipelineNotSettledPage').then(convertModule()),
+        lazy: async () => await import('@nodifi/pages/Dashboard/PipelineBusinessNotSettled.page').then(convertModule()),
+      },
+      {
+        path: `${paths.dashboard.broker.path}/${paths.dashboard.broker.pipelineSettlements.path}`,
+        lazy: async () => await import('@nodifi/pages/Dashboard/PipelineBrokerSettlements.page').then(convertModule()),
+      },
+      {
+        path: `${paths.dashboard.broker.path}/${paths.dashboard.broker.pipelineNotSettled.path}`,
+        lazy: async () => await import('@nodifi/pages/Dashboard/PipelineBrokerNotSettled.page').then(convertModule()),
       },
     ],
   },

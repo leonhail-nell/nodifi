@@ -18,6 +18,21 @@ export const dashboard = {
       },
     },
 
+    broker: {
+      path: 'broker',
+      href: () => `/dashboard/broker` as const,
+
+      pipelineSettlements: {
+        path: 'pipeline-settlements',
+        href: () => `/dashboard/broker/pipeline-settlements` as const,
+      },
+
+      pipelineNotSettled: {
+        path: 'pipeline-not-settled',
+        href: () => `/dashboard/broker/pipeline-not-settled` as const,
+      },
+    },
+
     introducer: {
       path: 'introducer',
       href: () => `/dashboard/introducer` as const,

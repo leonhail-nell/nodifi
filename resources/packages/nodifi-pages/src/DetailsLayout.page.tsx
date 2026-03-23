@@ -60,8 +60,8 @@ const DetailsLayout = (): ReactElement => {
           route: dashboard.dashboard.business.path,
         },
         {
-          label: 'Introducer',
-          route: dashboard.dashboard.introducer.path,
+          label: 'Broker',
+          route: dashboard.dashboard.broker.path,
         },
       ],
     }),

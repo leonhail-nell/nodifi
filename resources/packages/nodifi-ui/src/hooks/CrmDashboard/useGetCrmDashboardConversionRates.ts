@@ -3,9 +3,13 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 interface UseGetCrmDashboardConversionRatesProps {
   userIds?: string[];
+  enabled?: boolean;
 }
 
-export const useGetCrmDashboardConversionRates = ({ userIds }: UseGetCrmDashboardConversionRatesProps = {}) => {
+export const useGetCrmDashboardConversionRates = ({
+  userIds,
+  enabled = true,
+}: UseGetCrmDashboardConversionRatesProps = {}) => {
   return useQuery<App.Data.Charts.CategoricalData>({
     queryKey: ['crm-dashboard', 'business', 'conversion-rates', userIds],
     queryFn: () =>
@@ -13,5 +17,6 @@ export const useGetCrmDashboardConversionRates = ({ userIds }: UseGetCrmDashboar
         userIds,
       }),
     placeholderData: keepPreviousData,
+    enabled,
   });
 };
