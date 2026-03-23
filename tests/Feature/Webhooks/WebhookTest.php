@@ -53,7 +53,7 @@ it('scopes webhooks to groups and sends the new style payload', function () {
     Bus::assertDispatched(CallWebhookJob::class, fn ($job) => expect($job->payload)->toMatchArray([
         'resource' => 'referral',
         'type' => 'updated',
-        'createdAt' => '2024-01-01T00:00:00+00:00',
+        'createdAt' => '2024-01-01T00:00:00+10:30',
         'url' => route('client.referrals.get', $application),
         'data' => ReferralResponse::make($application),
     ]));

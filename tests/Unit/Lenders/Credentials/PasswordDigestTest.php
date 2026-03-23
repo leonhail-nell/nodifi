@@ -10,7 +10,7 @@ uses(TestCase::class);
 beforeEach(fn () => test()->freezeTime());
 
 it('generates digest timestamp', function () {
-    test()->travelTo('2023-06-28 14:45:00.123456');
+    test()->travelTo('2023-06-28 14:45:00.123456 UTC');
 
     $digest = new PasswordDigest('username', 'password');
 
@@ -18,7 +18,7 @@ it('generates digest timestamp', function () {
 });
 
 it('generates packed values', function () {
-    test()->travelTo('2023-06-28 14:45:00.123456');
+    test()->travelTo('2023-06-28 14:45:00.123456 UTC');
 
     $digest = new PasswordDigest('username', 'password', fn () => 'A1B2C3D4E5F6');
 
@@ -35,7 +35,7 @@ it('can specify the nonce generator', function () {
 });
 
 it('generates password digest', function () {
-    test()->travelTo('2023-06-28 14:45:00.123456');
+    test()->travelTo('2023-06-28 14:45:00.123456 UTC');
 
     $digest = new PasswordDigest('username', 'password', fn () => 'A1B2C3D4E5F6');
 

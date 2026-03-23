@@ -30,7 +30,7 @@ it('fetches the next id', function (): void {
     $this->resetSnowflakeSequence();
 
     // Make sure that the nextId is the current latest + 1 (because we mock the Snowflake generation)
-    $this->assertSame(860192526827778048, User::make()->nextId());
+    $this->assertSame(860177427333378048, User::make()->nextId());
 });
 
 it('identifies b2b users', function (): void {

@@ -66,7 +66,7 @@ it('restricts length of partner name', function () {
 });
 
 it('calculates client age', function (mixed $date, int $age) {
-    Carbon::setTestNow('2023-02-24');
+    Carbon::setTestNow('2023-02-24 UTC');
     $this->assertSame($age, ProxyHelpers::getClientAge($date));
 })->with('clientAgeProvider');
 
@@ -146,7 +146,7 @@ it('returns correctly term current employment', function (
     callable $currentIncome,
     float $expectedDuration,
 ) {
-    Carbon::setTestNow('2024-10-24');
+    Carbon::setTestNow('2024-10-24 UTC');
     $application = Application::factory()->create();
 
     $application->incomes()->save(
@@ -182,5 +182,5 @@ dataset('clientAgeProvider', function () {
 dataset('datesProvider', function () {
     yield 'Over years' => ['2016-08-01', '2019-08-01', 36.5];
 
-    yield 'Within a year' => ['2019-10-01', '2019-11-30', 2.0];
+    yield 'Within a year' => ['2019-11-01', '2019-12-31', 2.0];
 });

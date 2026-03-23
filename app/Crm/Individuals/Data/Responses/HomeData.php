@@ -99,7 +99,7 @@ final class HomeData extends Data
             totalCommission: $individual->totalCommission(),
             activeLoans: $individual->activeLoans(),
             applications: $notWonApplications
-                ->sortByDesc('updated_at')
+                ->sortBy([['updated_at', 'desc'], ['id', 'asc']])
                 ->take(5)
                 ->map(ApplicationRowData::fromApplication(...))
                 ->values()

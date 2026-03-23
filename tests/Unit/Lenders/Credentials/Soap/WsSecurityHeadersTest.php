@@ -10,7 +10,7 @@ use Tests\TestCase;
 uses(TestCase::class);
 
 beforeEach(function () {
-    $this->travelTo('2023-06-28 15:27:00.123456');
+    $this->travelTo('2023-06-28 15:27:00.123456 UTC');
 });
 
 it('generates ws security headers', function () {

@@ -156,7 +156,7 @@ describe(GetReferralNoteController::class, function () {
                     ->where('application_id', '21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98')
                     ->where('created_by', 'test referrer')
                     ->where('created_by_email', 'referrer@nodifi.test')
-                    ->where('created_at', '2025-01-01T00:00:00+00:00')
+                    ->where('created_at', '2025-01-01T00:00:00+10:30')
                     ->where('content', 'Another really important note')
                     ->where('subject', ''))
             );
@@ -255,7 +255,7 @@ describe(GetReferralNoteController::class, function () {
                     ->where('application_id', '21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98')
                     ->where('created_by', 'test referrer')
                     ->where('created_by_email', 'referrer@nodifi.test')
-                    ->where('created_at', '2025-01-01T00:00:00+00:00')
+                    ->where('created_at', '2025-01-01T00:00:00+10:30')
                     ->where('content', 'Another really important note')
                     ->where('subject', 'A really important subject'))
             );

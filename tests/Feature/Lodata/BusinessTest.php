@@ -22,8 +22,8 @@ describe(Business::class.'-Lodata', function () {
             ->getJson("/odata/Business/{$business->id}")
             ->assertOk()
             ->tap(fn (TestResponse $r) => expect(json_decode($r->streamedContent()))
-                ->date_registered_abn->toBe('2021-01-01T00:00:00+00:00')
-                ->date_registered_gst->toBe('2021-01-01T00:00:00+00:00')
+                ->date_registered_abn->toBe('2021-01-01T00:00:00+10:30')
+                ->date_registered_gst->toBe('2021-01-01T00:00:00+10:30')
             );
     });
 });

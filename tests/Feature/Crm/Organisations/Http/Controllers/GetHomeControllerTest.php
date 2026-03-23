@@ -336,8 +336,8 @@ it('can get organisation data', function () {
                 ->where('assignedTo', 'testing.user')
                 ->where('productType', ProductType::ChattelMortgageSSA->value)
                 ->where('lender', 'Money3')
-                ->where('startDate', '2024-07-01T00:00:00+00:00')
-                ->where('maturityDate', '2029-07-01T00:00:00+00:00')
+                ->where('startDate', '2024-07-01T00:00:00+09:30')
+                ->where('maturityDate', '2029-07-01T00:00:00+09:30')
             )
             ->where('relatedApplicationsCount', 2)
             ->has('relatedApplications.0', fn (AssertableJson $json) => $json

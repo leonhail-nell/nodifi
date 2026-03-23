@@ -20581,18 +20581,6 @@ parameters:
 			path: app/Observers/Application/LeadObserver.php
 
 		-
-			message: '#^Cannot call method setRelation\(\) on App\\Models\\Application\\Application\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Observers/Application/LeadObserver.php
-
-		-
-			message: '#^Parameter \#1 \$application of static method App\\Nodifi\\CalculationEngine\:\:calculateValuesInApplication\(\) expects App\\Models\\Application\\Application, App\\Models\\Application\\Application\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Observers/Application/LeadObserver.php
-
-		-
 			message: '#^Property App\\Models\\Application\\Lead\:\:\$person_1_part \(string\|null\) does not accept int\|string\|null\.$#'
 			identifier: assign.propertyType
 			count: 1

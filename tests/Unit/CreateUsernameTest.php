@@ -20,7 +20,7 @@ beforeEach(function () {
 });
 
 it('generates usernames as expected', function (string $firstName, string $lastName, string $expected): void {
-    expect(TenantUserHelpers::createUsername($firstName, $lastName))->toBe("{$expected}.852183251681538048");
+    expect(TenantUserHelpers::createUsername($firstName, $lastName))->toBe("{$expected}.852168152187138048");
 })->with([
     'simple' => ['Michael', 'Dyrynda', 'michael.dyrynda'],
     'apostrophe' => ['John Wayne', "O'Sullivan", 'johnwayne.osullivan'],

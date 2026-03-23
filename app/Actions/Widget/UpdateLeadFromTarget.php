@@ -4,15 +4,19 @@ declare(strict_types=1);
 
 namespace App\Actions\Widget;
 
+use App\Actions\Applications\ExpandLead;
 use App\Enums\Widget\Target;
 use App\Events\Lead\Created;
 use App\Mail\SendMail;
 use App\Models\Application\Lead;
-use App\Nodifi\Services\LeadExpandService;
 use Illuminate\Support\Facades\Mail;
 
 class UpdateLeadFromTarget
 {
+    public function __construct(
+        private ExpandLead $expandLeadAction,
+    ) {}
+
     public function __invoke(Lead $lead, Target $target): void
     {
         match ($target) {
@@ -25,10 +29,7 @@ class UpdateLeadFromTarget
 
     private function expandLead(Lead $lead): self
     {
-        (new LeadExpandService(
-            data: $lead->application,
-            isQueryService: false,
-        ))->expandTo($lead);
+        $this->expandLeadAction->__invoke($lead);
 
         return $this;
     }

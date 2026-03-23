@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Observers\Application;
 
+use App\Actions\Applications\ExpandLead;
 use App\Models\Application\Lead;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Enum\Kinds\Part;
-use App\Nodifi\Services\LeadExpandService;
 use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
 use App\PositiveSalaryPackaging\Jobs\PushLeadToPSP;
 
@@ -39,14 +39,11 @@ class LeadObserver
         }
 
         if ($lead->isDirty('should_expand') && $lead->should_expand === true && $lead->expanded !== 1) {
-            (new LeadExpandService(
-                data: $lead->application,
-                isQueryService: false,
-            ))->expandTo($lead);
+            $application = app(ExpandLead::class)->__invoke($lead);
 
-            $lead->application->setRelation(
+            $application->setRelation(
                 'calculation',
-                CalculationEngine::calculateValuesInApplication($lead->application),
+                CalculationEngine::calculateValuesInApplication($application),
             );
         }
     }

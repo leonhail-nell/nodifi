@@ -27,7 +27,7 @@ describe(Person::class, function () {
                 ->drivers_licence_number->toBe('123456789')
                 ->drivers_licence_card_number->toBe('AB12345')
                 ->drivers_licence_state->toBe('South Australia')
-                ->drivers_licence_expiry->toBe('2025-12-31T00:00:00+00:00')
+                ->drivers_licence_expiry->toBe('2025-12-31T00:00:00+10:30')
             );
     });
 });

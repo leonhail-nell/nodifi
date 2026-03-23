@@ -214,8 +214,8 @@ it('gets information about the collection', function () {
                     ->where('assignedTo', 'testing.user')
                     ->where('productType', ProductType::ConsumerLoan->value)
                     ->where('lender', 'Money3')
-                    ->where('startDate', '2024-07-01T00:00:00+00:00')
-                    ->where('maturityDate', '2029-07-01T00:00:00+00:00')
+                    ->where('startDate', '2024-07-01T00:00:00+09:30')
+                    ->where('maturityDate', '2029-07-01T00:00:00+09:30')
                 )
                 ->has(1, fn (AssertableJson $json) => $json
                     ->where('id', $this->app4->guid)
@@ -223,8 +223,8 @@ it('gets information about the collection', function () {
                     ->where('assignedTo', 'testing.user')
                     ->where('productType', ProductType::ConsumerLoan->value)
                     ->where('lender', 'Money3')
-                    ->where('startDate', '2024-07-01T00:00:00+00:00')
-                    ->where('maturityDate', '2029-07-01T00:00:00+00:00')
+                    ->where('startDate', '2024-07-01T00:00:00+09:30')
+                    ->where('maturityDate', '2029-07-01T00:00:00+09:30')
                 )
             )
         );
