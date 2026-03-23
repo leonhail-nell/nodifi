@@ -161,7 +161,7 @@ export const DealsContent = ({
       }),
       columnHelper.accessor('stage', {
         header: 'Stage',
-        size: 200,
+        size: 270,
         enableSorting: true,
       }),
       columnHelper.accessor('lender', {
@@ -233,7 +233,7 @@ export const DealsContent = ({
       }),
       columnHelper.accessor('settlementDate', {
         header: 'Settlement Date',
-        size: 130,
+        size: 145,
         enableSorting: true,
         cell: ({ row }) => (
           <Typography variant="small" noWrap>

@@ -112,6 +112,8 @@ const StyledBodyCell = styled(TableCell, {
 }>(({ noPadding, reducedPadding, hasTextOverflow, hasClickHandler, cellWidth, cellAlign, isLastRow }) => ({
   width: cellWidth,
   textAlign: cellAlign,
+  paddingLeft: '12px',
+  paddingRight: '12px',
   ...(!hasClickHandler && {
     '&:hover': {
       background: 'none',
