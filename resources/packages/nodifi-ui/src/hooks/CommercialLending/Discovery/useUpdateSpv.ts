@@ -1,16 +1,11 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 type UpdateSpecialPurposeVehicleParams = { application?: string; spv?: string; purpose: string };
 
 export const useUpdateSpv = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({ application, spv, purpose }: UpdateSpecialPurposeVehicleParams) =>
       clientApi.patch(`applications/${application}/forms/role-tree/spv/${spv}`, { purpose }),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application] });
-    },
   });
 };

@@ -7,7 +7,6 @@ import {
   TypeOfNodifiBrokerBibleEnumsApplicationType,
 } from '@nodifi/types';
 import { useIsFirstRender } from '@nodifi/ui';
-import { useQueryClient } from '@tanstack/react-query';
 import { DefaultChatTransport, UIMessage } from 'ai';
 import { FormEvent, KeyboardEvent, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { ChatStatus } from '../../constants/insights';
@@ -58,7 +57,6 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
   const { mutate: createInteractionMessageFeedback } = useCreateInteractionMessageFeedback();
   const { mutate: updateInteractionMessageFeedback, isPending } = useUpdateInteractionMessageFeedback();
   const { mutate: deleteInteractionMessageFeedback } = useDeleteInteractionMessageFeedback();
-  const queryClient = useQueryClient();
 
   const { messages, sendMessage, status, setMessages, regenerate, stop } = useChat({
     messages: messageHistory,
@@ -66,8 +64,6 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
       if (message.metadata?.interactionId !== interactionIdRef.current && !isAbort) {
         interactionIdRef.current = message.metadata?.interactionId;
       }
-
-      queryClient.invalidateQueries({ queryKey: ['insights', 'interactions'] });
     },
     onError: (error) => {
       console.error('Error in AI chat:', error);

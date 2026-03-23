@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { TypeOfEnumsLenderSlug } from '@nodifi/types';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 type SaveLoanDetailsRequest = {
   application: string;
@@ -10,16 +10,11 @@ type SaveLoanDetailsRequest = {
 };
 
 export const useSaveLoanDetails = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({ application, applicationQuote, lender, otherLenderName = '' }: SaveLoanDetailsRequest) =>
       clientApi.post(`applications/${application}/enablement/quotes/${applicationQuote}/loan-details`, {
         lender,
         otherLenderName,
       }),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application] });
-    },
   });
 };

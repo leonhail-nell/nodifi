@@ -11,6 +11,7 @@ export const useToggleTodo = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
+    meta: { skipGlobalInvalidation: true },
     mutationFn: ({ application, todoId, completed }: UseToggleTodoParams) =>
       clientApi.patch<App.Crm.Todos.Data.Responses.TodoData, { completed: boolean }>(
         `applications/${application}/todos/${todoId}`,

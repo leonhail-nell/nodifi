@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { toIsoDate } from '@nodifi/utils';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { EditLoanSpecificDetailsSchemaType } from '../../schemas';
 
 type useUpdateLoanSpecificDetailsRequest = {
@@ -9,8 +9,6 @@ type useUpdateLoanSpecificDetailsRequest = {
 };
 
 export const useUpdateLoanSpecificDetails = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({ application, data }: useUpdateLoanSpecificDetailsRequest) =>
       clientApi.patch(`applications/${application}/enablement/loan-details`, {
@@ -25,11 +23,5 @@ export const useUpdateLoanSpecificDetails = () => {
           plusRegularPayment: o.plusRegularPayment,
         })),
       }),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application] });
-      queryClient.invalidateQueries({ queryKey: ['calculators', application] });
-      queryClient.invalidateQueries({ queryKey: ['deals', application, 'deal-summary'] });
-      queryClient.invalidateQueries({ queryKey: ['deals', application, 'opportunity-summary'] });
-    },
   });
 };

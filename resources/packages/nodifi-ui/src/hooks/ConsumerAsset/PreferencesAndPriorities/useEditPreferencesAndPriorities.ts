@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 interface IEditPreferencesAndPrioritiesRequest {
   application: string;
@@ -27,8 +27,6 @@ interface IUseEditPreferencesAndPriorities {
 }
 
 export const useEditPreferencesAndPriorities = ({ onSuccess, onError }: IUseEditPreferencesAndPriorities = {}) => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationKey: ['useEditPreferencesAndPriorities'],
     mutationFn: ({ application, preferences, priorities }: IEditPreferencesAndPrioritiesRequest) =>
@@ -36,9 +34,8 @@ export const useEditPreferencesAndPriorities = ({ onSuccess, onError }: IUseEdit
         preferences,
         priorities,
       }),
-    onSuccess: (_, { application }) => {
+    onSuccess: () => {
       onSuccess?.();
-      queryClient.invalidateQueries({ queryKey: ['applications', application] });
     },
     onError: () => onError?.(),
   });

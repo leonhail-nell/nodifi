@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { BankStatementRequestRowSchemaType, SubjectsDocumentRequestFormSchema } from '../../schemas';
 import { ValidationErrorResponse } from '../../types';
@@ -15,8 +15,6 @@ export type UseSendOrUpdateClientPortalConfigurationType = {
 };
 
 export const useSendClientPortalInvite = () => {
-  const queryClient = useQueryClient();
-
   return useMutation<
     App.ClientPortal.Data.Responses.ClientPortalConfigurationData,
     AxiosError<ValidationErrorResponse>,
@@ -39,19 +37,5 @@ export const useSendClientPortalInvite = () => {
         entities,
         bankStatementRequests,
       }),
-    onSuccess: (_, { application, person }) => {
-      queryClient.invalidateQueries({
-        queryKey: ['applications', application, 'details'],
-      });
-      queryClient.invalidateQueries({
-        queryKey: ['applications', application, 'enablement', 'document-collection'],
-      });
-      queryClient.invalidateQueries({
-        queryKey: ['applications', application, 'enablement', 'client-portal', 'people'],
-      });
-      queryClient.invalidateQueries({
-        queryKey: ['applications', application, 'enablement', 'client-portal', 'configuration', person],
-      });
-    },
   });
 };

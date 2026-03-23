@@ -12,6 +12,7 @@ export const useDeleteTodo = () => {
   return useMutation({
     mutationFn: ({ application, todoId }: UseDeleteTodoParams) =>
       clientApi.delete(`applications/${application}/todos/${todoId}`),
+    meta: { skipGlobalInvalidation: true },
     onMutate: async ({ application, todoId }) => {
       await queryClient.cancelQueries({ queryKey: ['applications', application, 'todos'] });
 

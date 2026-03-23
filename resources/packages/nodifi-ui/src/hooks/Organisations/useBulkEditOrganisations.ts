@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 interface BulkEditRequest {
   organisations: string[];
@@ -12,8 +12,6 @@ interface BulkEditResponse {
 }
 
 export const useBulkEditOrganisations = () => {
-  const queryClient = useQueryClient();
-
   return useMutation<BulkEditResponse, Error, BulkEditRequest>({
     mutationFn: ({ organisations, addRoles, removeRoles }: BulkEditRequest) =>
       clientApi.post('organisations/bulk/edit', {
@@ -21,9 +19,5 @@ export const useBulkEditOrganisations = () => {
         addRoles,
         removeRoles,
       }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['organisations'] });
-      queryClient.invalidateQueries({ queryKey: ['organisations-infinite'] });
-    },
   });
 };

@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { TypeOfEnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 type useUpdateCpddDetailsRequest = {
   application?: string;
@@ -17,13 +17,8 @@ type useUpdateCpddDetailsRequest = {
 };
 
 export const useUpdateCpddDetails = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({ application, data }: useUpdateCpddDetailsRequest) =>
       clientApi.patch(`applications/${application}/enablement/cpdd`, data),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application] });
-    },
   });
 };

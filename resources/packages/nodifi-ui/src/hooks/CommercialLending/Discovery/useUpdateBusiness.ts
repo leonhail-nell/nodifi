@@ -1,6 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { queryKeys } from '@nodifi/utils';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { CommercialEntitySchemaType } from '../../../schemas';
 
 type UseUpdateBusiness = {
@@ -9,8 +8,6 @@ type UseUpdateBusiness = {
 };
 
 export const useUpdateBusiness = ({ onSuccess, onError }: UseUpdateBusiness = {}) => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({
       application,
@@ -25,14 +22,7 @@ export const useUpdateBusiness = ({ onSuccess, onError }: UseUpdateBusiness = {}
         `applications/${application}/forms/businesses/${business}`,
         data
       ),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'businesses'] });
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'role-tree'] });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.enablement.bankStatements(application) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.enablement.documentCollection(application) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.roleTree.businesses(application) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.details(application) });
-      queryClient.invalidateQueries({ queryKey: ['deals', application, 'enquiry-summary'] });
+    onSuccess: () => {
       onSuccess?.();
     },
     onError: () => onError?.(),

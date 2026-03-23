@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { EnquiryFormSchemaType } from '../../../schemas';
 
 type useUpdateEnquiryProps = {
@@ -8,8 +8,6 @@ type useUpdateEnquiryProps = {
 };
 
 export const useUpdateEnquiry = ({ onSuccess, onError }: useUpdateEnquiryProps = {}) => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationKey: ['updateEnquiry'],
     mutationFn: ({ application, data }: { application?: string; data: Partial<EnquiryFormSchemaType> }) =>
@@ -17,8 +15,7 @@ export const useUpdateEnquiry = ({ onSuccess, onError }: useUpdateEnquiryProps =
         `applications/${application}/forms/enquiry`,
         data
       ),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'enquiry'] });
+    onSuccess: () => {
       onSuccess?.();
     },
     onError: () => onError?.(),

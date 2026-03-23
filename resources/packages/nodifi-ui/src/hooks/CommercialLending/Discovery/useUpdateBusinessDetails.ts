@@ -1,11 +1,8 @@
 import { clientApi } from '@nodifi/client-api';
-import { queryKeys } from '@nodifi/utils';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { IndividualBusinessDetailsSchemaType } from '../../../schemas';
 
 export const useUpdateBusinessDetails = ({ onSuccess, onError }: { onSuccess?: () => void; onError?: () => void }) => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({
       application,
@@ -21,15 +18,7 @@ export const useUpdateBusinessDetails = ({ onSuccess, onError }: { onSuccess?: (
         data
       );
     },
-    onSuccess: (_, { application, person }) => {
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.applications.forms.people.businessDetails(application, person),
-      });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.people.show(application, person) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.people.all(application) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.details(application) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.roleTree.people(application) });
-
+    onSuccess: () => {
       onSuccess?.();
     },
     onError: () => onError?.(),

@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 interface BulkUpdateStatusRequest {
   applications: string[];
@@ -12,8 +12,6 @@ interface BulkUpdateStatusResponse {
 }
 
 export const useBulkUpdateApplicationStatus = () => {
-  const queryClient = useQueryClient();
-
   return useMutation<BulkUpdateStatusResponse, Error, BulkUpdateStatusRequest>({
     mutationFn: ({ applications, status, stage }: BulkUpdateStatusRequest) =>
       clientApi.post('applications/bulk/update-status', {
@@ -21,9 +19,5 @@ export const useBulkUpdateApplicationStatus = () => {
         status,
         stage,
       }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['applications'] });
-      queryClient.invalidateQueries({ queryKey: ['applications-infinite'] });
-    },
   });
 };

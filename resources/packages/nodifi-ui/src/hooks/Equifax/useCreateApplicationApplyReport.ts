@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { TypeOfEquifaxEnumsFormRequestPermissionType, TypeOfNodifiEnumValuesGender } from '@nodifi/types';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { EquifaxEnableIntegrationErrorType } from '../../types';
 
 interface CreateApplicationApplyReportRequest {
@@ -19,8 +19,6 @@ interface CreateApplicationApplyReportRequest {
 }
 
 export const useCreateApplicationApplyReport = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationKey: ['useCreateApplicationApplyReport'],
     mutationFn: ({ application, ...data }: CreateApplicationApplyReportRequest) => {
@@ -28,9 +26,6 @@ export const useCreateApplicationApplyReport = () => {
         `equifax/${application}/reports/apply`,
         data
       );
-    },
-    onSuccess: (response, request) => {
-      queryClient.invalidateQueries({ queryKey: ['equifax', request.application, 'reports'] });
     },
     onError: (error: EquifaxEnableIntegrationErrorType) => error,
   });

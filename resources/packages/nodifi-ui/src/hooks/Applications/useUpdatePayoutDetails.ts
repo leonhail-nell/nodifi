@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { EditLoanPayoutSchemaType } from '../../schemas';
 
 type useUpdatePayoutDetailsRequest = {
@@ -8,13 +8,8 @@ type useUpdatePayoutDetailsRequest = {
 };
 
 export const useUpdatePayoutDetails = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({ application, data }: useUpdatePayoutDetailsRequest) =>
       clientApi.patch(`applications/${application}/enablement/payout-details`, data),
-    onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
-    },
   });
 };

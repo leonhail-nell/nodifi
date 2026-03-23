@@ -32,7 +32,5 @@ export const useHideApplicationInsights = () => {
 
       queryClient.setQueryData(['applications', application, 'insights'], updatedInsights);
     },
-    onSuccess: (_, { application }) =>
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'insights'] }),
   });
 };

@@ -1,10 +1,8 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { FinancialScorecardCalculatorSchemaType } from '../../schemas';
 
 export const useEditFinancialScorecardCalculator = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({
       application,
@@ -19,8 +17,5 @@ export const useEditFinancialScorecardCalculator = () => {
         ...data,
         parties: data?.input?.selectedBusiness ? [data.input.selectedBusiness] : [],
       }),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application] });
-    },
   });
 };

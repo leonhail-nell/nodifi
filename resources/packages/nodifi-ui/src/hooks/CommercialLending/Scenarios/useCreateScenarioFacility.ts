@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { EnumsCommercialLendingProduct, EnumsCommercialLendingRepaymentType } from '@nodifi/types';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { SaveScenarioFacilitySchemaType } from '../../../schemas';
 
 const transformRequest = (form: SaveScenarioFacilitySchemaType): CreateScenarioFacilityParams['data'] => ({
@@ -46,8 +46,6 @@ export interface CreateScenarioFacilityParams {
 }
 
 export const useCreateScenarioFacility = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationKey: ['useCreateScenarioFacility'],
     mutationFn: ({ application, scenario, scenarioEntity, data }: CreateScenarioFacilityParams) =>
@@ -55,10 +53,5 @@ export const useCreateScenarioFacility = () => {
         `applications/${application}/forms/commercial-scenarios/${scenario}/commercial-scenario-entities/${scenarioEntity}/facilities`,
         transformRequest(data)
       ),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({
-        queryKey: ['applications', application, 'forms', 'commercial-scenarios'],
-      });
-    },
   });
 };

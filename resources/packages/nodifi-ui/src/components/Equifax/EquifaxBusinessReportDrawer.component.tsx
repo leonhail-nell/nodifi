@@ -1,8 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Tab, Tabs, Typography } from '@mui/material';
 import { EquifaxEnumsOrganisationSearchMethod } from '@nodifi/types';
-import { useQueryClient } from '@tanstack/react-query';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import {
   BaseDrawer,
@@ -38,11 +37,10 @@ export const EquifaxBusinessReportDrawer = ({
   const [searchFormData, setSearchFormData] = useState<EquifaxBusinessReportSearchSchemaType>();
   const [productType, setProductType] = useState<App.Equifax.Data.ProductData | null>();
   const [, close, isOpen] = useModal(Modal.EquifaxBusinessReportDrawer);
-  const queryClient = useQueryClient();
   const { addNotification } = useNotifications();
   const { mutate: runBusinessReport } = useCreateApplicationBusinessReport();
   const { data: businessReport } = useGetApplicationBusinessReport(application, reportId);
-  const { data: reportData, isSuccess } = useGetApplicationEquifaxReports(application, true, {
+  const { data: reportData } = useGetApplicationEquifaxReports(application, true, {
     businessId: businessData.id,
   });
   const { data: organisationData, isFetching: isSearching } = useGetOrganisations(
@@ -151,12 +149,6 @@ export const EquifaxBusinessReportDrawer = ({
     }),
     [tab]
   );
-
-  useEffect(() => {
-    if (isSuccess && reportData) {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'insights'] });
-    }
-  }, [queryClient, application, businessData.id, isSuccess, reportData]);
 
   return (
     <BaseDrawer

@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { EquifaxEnableIntegrationErrorType } from '../../types';
 
 interface CreateApplicationPpsrReportRequest {
@@ -11,8 +11,6 @@ interface CreateApplicationPpsrReportRequest {
 }
 
 export const useCreateApplicationPpsrReport = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationKey: ['useEquifaxRunPPSRSearch'],
     mutationFn: ({ application, ...data }: CreateApplicationPpsrReportRequest) => {
@@ -20,9 +18,6 @@ export const useCreateApplicationPpsrReport = () => {
         `equifax/${application}/reports/ppsr`,
         data
       );
-    },
-    onSuccess: (_, request) => {
-      queryClient.invalidateQueries({ queryKey: ['equifax', request.application, 'reports'] });
     },
     onError: (error: EquifaxEnableIntegrationErrorType) => error,
   });

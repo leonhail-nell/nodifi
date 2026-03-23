@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { MonthlyLivingExpensesOldFormSchemaType } from '../../../schemas';
 
 type EditMonthlyLivingExpensesOldRequest = {
@@ -13,8 +13,6 @@ type UseEditMonthlyLivingExpensesOld = {
 };
 
 export const useEditMonthlyLivingExpensesOld = ({ onSuccess, onError }: UseEditMonthlyLivingExpensesOld = {}) => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationKey: ['useEditMonthlyLivingExpensesOld'],
     mutationFn: ({ application, data }: EditMonthlyLivingExpensesOldRequest) => {
@@ -35,9 +33,8 @@ export const useEditMonthlyLivingExpensesOld = ({ onSuccess, onError }: UseEditM
 
       return clientApi.patch(`applications/${application}/forms/expenses/living`, payload);
     },
-    onSuccess: (_, { application }) => {
+    onSuccess: () => {
       onSuccess?.();
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'expenses'] });
     },
     onError: () => onError?.(),
   });

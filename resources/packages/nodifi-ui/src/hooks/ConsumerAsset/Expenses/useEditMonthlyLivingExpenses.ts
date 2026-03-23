@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { ExpensesSchemaType } from '../../../schemas';
 
 type EditPreferencesAndPrioritiesRequest = {
@@ -13,8 +13,6 @@ type UseEditMonthlyLivingExpenses = {
 };
 
 export const useEditMonthlyLivingExpenses = ({ onSuccess, onError }: UseEditMonthlyLivingExpenses = {}) => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationKey: ['useEditMonthlyLivingExpenses'],
     mutationFn: ({ application, data }: EditPreferencesAndPrioritiesRequest) =>
@@ -26,9 +24,8 @@ export const useEditMonthlyLivingExpenses = ({ onSuccess, onError }: UseEditMont
         ...data.vehicleRunningCosts,
         ...data.otherGeneralLiving,
       }),
-    onSuccess: (_, { application }) => {
+    onSuccess: () => {
       onSuccess?.();
-      queryClient.invalidateQueries({ queryKey: ['applications', application] });
     },
     onError: () => onError?.(),
   });

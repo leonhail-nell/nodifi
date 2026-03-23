@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 interface CreateScenarioSecurityParams {
   application?: string;
@@ -13,8 +13,6 @@ interface CreateScenarioSecurityParams {
 }
 
 export const useCreateScenarioSecurity = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationKey: ['useCreateScenarioSecurity'],
     mutationFn: ({ application, scenario, data }: CreateScenarioSecurityParams) =>
@@ -22,10 +20,5 @@ export const useCreateScenarioSecurity = () => {
         `applications/${application}/forms/commercial-scenarios/${scenario}/securities`,
         data
       ),
-    onSuccess: (_, { application, scenario }) => {
-      queryClient.invalidateQueries({
-        queryKey: ['applications', application, 'forms', 'commercial-scenarios', scenario],
-      });
-    },
   });
 };

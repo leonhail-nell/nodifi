@@ -1,6 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { queryKeys } from '@nodifi/utils';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { EditPersonDetailsSchemaType } from '../../../schemas';
 
 interface IUseUpdatePerson {
@@ -9,8 +8,6 @@ interface IUseUpdatePerson {
 }
 
 export const useUpdatePerson = ({ onSuccess, onError }: IUseUpdatePerson = {}) => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationKey: ['useUpdatePerson'],
     mutationFn: ({
@@ -26,29 +23,7 @@ export const useUpdatePerson = ({ onSuccess, onError }: IUseUpdatePerson = {}) =
         `applications/${application}/forms/people/${person}`,
         data
       ),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.people.all(application) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.details(application) });
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.applications.enablement.privacyPolicyRecipients(application),
-      });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.enablement.bankStatements(application) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.enablement.individualDetails(application) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.enablement.clientPortal(application) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.enablement.documentCollection(application) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.roleTree.people(application) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.applications.forms.expenses.living(application) });
-
-      queryClient.invalidateQueries({
-        queryKey: ['applications', application, 'enablement', 'client-portal', 'people'],
-      });
-
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.applications.forms.roleTree.all(application),
-      });
-
-      queryClient.invalidateQueries({ queryKey: ['deals', application, 'enquiry-summary'] });
-
+    onSuccess: () => {
       onSuccess?.();
     },
     onError: () => onError?.(),

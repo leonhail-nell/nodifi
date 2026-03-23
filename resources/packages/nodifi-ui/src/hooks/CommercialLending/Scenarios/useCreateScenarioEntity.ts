@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 
 interface CreateScenarioEntityParams {
@@ -10,8 +10,6 @@ interface CreateScenarioEntityParams {
 }
 
 export const useCreateScenarioEntity = () => {
-  const queryClient = useQueryClient();
-
   return useMutation<
     App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioEntityData,
     AxiosError,
@@ -26,8 +24,5 @@ export const useCreateScenarioEntity = () => {
           personId,
         }
       ),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'commercial-scenarios'] });
-    },
   });
 };

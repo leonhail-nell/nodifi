@@ -1,11 +1,9 @@
 import { clientApi } from '@nodifi/client-api';
 import { CrmEnumsEntityType } from '@nodifi/types';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { CreateDealSchemaType } from '../../schemas/CreateDeal.schema';
 
 export const useCreateDeal = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: async (data: CreateDealSchemaType) => {
       const { applicant, ...rest } = data;
@@ -52,12 +50,6 @@ export const useCreateDeal = () => {
         ...rest,
         ...(individualApplicantId ? { individualApplicantId } : { organisationApplicantId }),
       });
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['deals'] });
-      queryClient.invalidateQueries({ queryKey: ['applications'] });
-      queryClient.invalidateQueries({ queryKey: ['individuals'] });
-      queryClient.invalidateQueries({ queryKey: ['organisations'] });
     },
   });
 };

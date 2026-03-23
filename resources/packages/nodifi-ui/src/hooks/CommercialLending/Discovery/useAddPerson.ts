@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { AddPersonSchemaType } from '../../../schemas';
 
 type AddPersonParams = {
@@ -25,15 +25,10 @@ export type AddPersonRequest = AddPersonParams &
   );
 
 export const useAddPerson = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({ application, node, data }: AddPersonRequest) =>
       clientApi.post(`applications/${application}/forms/role-tree/${node}/add-person`, {
         ...data,
       }),
-    onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
-    },
   });
 };

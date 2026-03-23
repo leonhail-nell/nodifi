@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { TypeOfEquifaxEnumsProduct } from '@nodifi/types';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 interface CreateApplicationBusinessReportRequest {
   application?: string;
@@ -12,8 +12,6 @@ interface CreateApplicationBusinessReportRequest {
 }
 
 export const useCreateApplicationBusinessReport = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationKey: ['useCreateApplicationBusinessReport'],
     mutationFn: ({ application, ...data }: CreateApplicationBusinessReportRequest) => {
@@ -21,9 +19,6 @@ export const useCreateApplicationBusinessReport = () => {
         `equifax/${application}/reports/business`,
         data
       );
-    },
-    onSuccess: (response, request) => {
-      queryClient.invalidateQueries({ queryKey: ['equifax', request.application, 'reports'] });
     },
   });
 };

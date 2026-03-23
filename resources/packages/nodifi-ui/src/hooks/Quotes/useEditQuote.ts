@@ -14,8 +14,5 @@ export const useEditQuote = () => {
       queryClient.setQueryData(['quotes', data.id], data);
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'enablement', 'quotes'] });
     },
-    onSettled: (data) => {
-      queryClient.invalidateQueries({ queryKey: ['quotes', data?.id] });
-    },
   });
 };

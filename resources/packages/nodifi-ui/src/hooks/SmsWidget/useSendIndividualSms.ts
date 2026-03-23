@@ -30,10 +30,5 @@ export const useSendIndividualSms = (rowsPerPage: number, individualId?: string)
         previousSmsList
       );
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ['individuals', individualId, 'sms', 'messages'],
-      });
-    },
   });
 };

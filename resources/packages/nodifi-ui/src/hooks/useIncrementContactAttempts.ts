@@ -32,8 +32,5 @@ export const useIncrementContactAttempts = () => {
         queryClient.setQueryData(['deals', application, 'enquiry-summary'], context.previous);
       }
     },
-    onSettled: (_, __, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['deals', application, 'enquiry-summary'] });
-    },
   });
 };

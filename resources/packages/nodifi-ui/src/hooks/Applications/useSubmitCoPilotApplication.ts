@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { ValidationErrorResponse } from '../../types';
 
@@ -8,8 +8,6 @@ type UseSubmitCoPilotApplicationRequest = {
 };
 
 export const useSubmitCoPilotApplication = () => {
-  const queryClient = useQueryClient();
-
   return useMutation<
     App.Data.Applications.ApplicationData,
     AxiosError<ValidationErrorResponse>,
@@ -17,8 +15,5 @@ export const useSubmitCoPilotApplication = () => {
   >({
     mutationFn: ({ application }: UseSubmitCoPilotApplicationRequest) =>
       clientApi.post(`applications/${application}/enablement/submit-copilot`),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application] });
-    },
   });
 };

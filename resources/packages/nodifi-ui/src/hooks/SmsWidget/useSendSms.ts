@@ -41,10 +41,5 @@ export const useSendSms = (rowsPerPage: number, application?: string) => {
         previousSmsList
       );
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ['applications', application, 'sms', 'messages'],
-      });
-    },
   });
 };

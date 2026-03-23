@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { EnumsApplicationsRoleType } from '@nodifi/types';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { DocumentCollectionRequestsFormSchemaType } from '../../schemas';
 import { ValidationErrorResponse } from '../../types';
@@ -25,16 +25,8 @@ const transformRequest = (data: DocumentCollectionRequestsFormSchemaType) => {
 };
 
 export const useCreateDocumentCollectionRequests = () => {
-  const queryClient = useQueryClient();
   return useMutation<unknown, AxiosError<ValidationErrorResponse>, CreateDocumentCollectionRequests>({
     mutationFn: ({ application, data }: CreateDocumentCollectionRequests) =>
       clientApi.post(`applications/${application}/enablement/document-collection`, transformRequest(data)),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'enablement', 'document-collection'] });
-
-      queryClient.invalidateQueries({
-        queryKey: ['applications', application, 'enablement', 'client-portal', 'configuration'],
-      });
-    },
   });
 };

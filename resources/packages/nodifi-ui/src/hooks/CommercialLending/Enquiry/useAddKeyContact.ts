@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { AddPersonSchemaType } from '../../../schemas';
 
 type AddKeyContactParams = {
@@ -24,8 +24,6 @@ type AddKeyContactRequest = AddKeyContactParams &
   );
 
 export const useAddKeyContact = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationKey: ['useAddKeyContact'],
     mutationFn: (request: AddKeyContactRequest) =>
@@ -33,8 +31,5 @@ export const useAddKeyContact = () => {
         `applications/${request.application}/forms/enquiry/key-contacts/`,
         request.data
       ),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'enquiry'] });
-    },
   });
 };

@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { TypeOfEnumsLenderSlug } from '@nodifi/types';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { BidPreferenceSchemaType } from '../../schemas';
 
 type SaveBidPreferenceRequest = {
@@ -13,13 +13,8 @@ type SaveBidPreferenceRequest = {
 };
 
 export const useSaveBidPreference = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({ application, applicationQuote, data }: SaveBidPreferenceRequest) =>
       clientApi.post(`applications/${application}/enablement/quotes/${applicationQuote}/bid-preference`, data),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application] });
-    },
   });
 };

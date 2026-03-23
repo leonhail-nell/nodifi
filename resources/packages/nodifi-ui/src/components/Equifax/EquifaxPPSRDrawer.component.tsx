@@ -6,8 +6,7 @@ import {
   TypeOfEquifaxEnumsCollateralClass,
   TypeOfEquifaxEnumsSerialNumberType,
 } from '@nodifi/types';
-import { useQueryClient } from '@tanstack/react-query';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { EquifaxTabs, Modal } from '../../constants';
 import {
@@ -43,9 +42,8 @@ export const EquifaxPPSRDrawer = ({
   const [, close, isOpen] = useModal(Modal.EquifaxPPSRDrawer);
   const [reportId, setReportId] = useState<string>();
 
-  const queryClient = useQueryClient();
   const { data: ppsrReport } = useGetApplicationPpsrReport(application, reportId);
-  const { data: reportData, isSuccess } = useGetApplicationEquifaxReports(application, true, { purchaseId: purchase });
+  const { data: reportData } = useGetApplicationEquifaxReports(application, true, { purchaseId: purchase });
   const { addNotification } = useNotifications();
 
   const methods = useForm<EquifaxPPSRSearchSchemaType>({
@@ -104,12 +102,6 @@ export const EquifaxPPSRDrawer = ({
     () => (reportData && reportData.length > 0 ? `Previous Reports (${reportData.length})` : 'Previous Reports'),
     [reportData]
   );
-
-  useEffect(() => {
-    if (isSuccess && reportData) {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'insights'] });
-    }
-  }, [queryClient, application, isSuccess, reportData]);
 
   return (
     <BaseDrawer

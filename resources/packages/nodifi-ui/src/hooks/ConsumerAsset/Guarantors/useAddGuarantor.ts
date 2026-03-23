@@ -1,6 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { queryKeys } from '@nodifi/utils';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { CommercialEntitySchemaType } from '../../../schemas';
 
 type AddGuarantorParams = {
@@ -28,8 +27,6 @@ type AddGuarantorRequest = AddGuarantorParams &
   );
 
 export const useAddGuarantor = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({ application, data }: AddGuarantorRequest) =>
       clientApi.post<App.ApplicationForms.RoleTree.Data.Responses.NodeData, unknown>(
@@ -38,9 +35,5 @@ export const useAddGuarantor = () => {
           ...data,
         }
       ),
-    onSuccess: (_, { application }) =>
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.applications.forms.roleTree.guarantors.all(application ?? ''),
-      }),
   });
 };

@@ -1,6 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import { TypeOfEnumsFinancialMethod } from '@nodifi/types';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 export interface CreateQuoteRequest {
   id?: string;
@@ -46,15 +46,9 @@ export interface CreateQuoteRequest {
 }
 
 export const useCreateQuote = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationKey: ['createQuote'],
     mutationFn: async (data: CreateQuoteRequest) =>
       clientApi.post<App.Data.Quotes.QuoteSettingData, CreateQuoteRequest>(`quotes`, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['quotes'] });
-      queryClient.invalidateQueries({ queryKey: ['quotes-infinite'] });
-    },
   });
 };

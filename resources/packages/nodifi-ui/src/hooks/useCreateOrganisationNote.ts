@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { CreateOrEditNoteSchemaType } from '../schemas';
 
 type useCreateOrganisationNoteParams = {
@@ -8,13 +8,8 @@ type useCreateOrganisationNoteParams = {
 };
 
 export const useCreateOrganisationNote = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({ organisation, data }: useCreateOrganisationNoteParams) =>
       clientApi.post(`organisations/${organisation}/notes`, { ...data }),
-    onSuccess: (_, { organisation }) => {
-      queryClient.invalidateQueries({ queryKey: ['organisations', organisation, 'notes'] });
-    },
   });
 };

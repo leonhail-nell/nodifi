@@ -15,7 +15,6 @@ import {
   Typography,
 } from '@mui/material';
 import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
-import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
 import { useOnInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router-dom';
@@ -34,7 +33,6 @@ export const AddIntroducerDrawer = () => {
   const [, close, isOpen] = useModal(Modal.AddIntroducerDrawer);
   const [filters, setFilters] = useState('');
   const debouncedFilter = useDebounce(filters, 500);
-  const queryClient = useQueryClient();
   const navigate = useNavigate();
 
   const {
@@ -53,14 +51,13 @@ export const AddIntroducerDrawer = () => {
         { individual: individualId, data: { organisationId: organisation } },
         {
           onSuccess: ({ id }) => {
-            queryClient.invalidateQueries({ queryKey: ['organisations', organisation, 'introducers'] });
             close();
             navigate(paths.individuals.individual.introducer.introducer.edit.href(individualId, id));
           },
         }
       );
     },
-    [addIntroducer, close, organisation, queryClient, navigate]
+    [addIntroducer, close, organisation, navigate]
   );
 
   const fetchNextPageCallback = useCallback(() => {

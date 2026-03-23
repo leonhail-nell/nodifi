@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType } from '../../../schemas';
 
 type UpdateAssetWithLiabilityRequest = {
@@ -9,13 +9,8 @@ type UpdateAssetWithLiabilityRequest = {
 };
 
 export const useUpdateAssetWithLiability = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({ application, asset, data }: UpdateAssetWithLiabilityRequest) =>
       clientApi.patch(`applications/${application}/forms/assets-liabilities/assets/${asset}`, data),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'assets-liabilities'] });
-    },
   });
 };

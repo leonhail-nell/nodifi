@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { Rates } from '../../types';
 
 interface UpdateReferralSetttingsParam {
@@ -10,12 +10,9 @@ interface UpdateReferralSetttingsParam {
 }
 
 export const useUpdateReferralSettings = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationKey: ['useUpdateReferralSettings'],
     mutationFn: (request: UpdateReferralSetttingsParam) =>
       clientApi.patch(`referral-hubs/owned/settings`, request.data),
-    onSuccess: () => queryClient.resetQueries({ queryKey: ['referral-hubs'] }),
   });
 };

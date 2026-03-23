@@ -5,6 +5,7 @@ import { isAxiosError } from 'axios';
 import debounce from 'lodash/debounce';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 import { useConvertScratchpadToNote, useGetScratchpad, useNotifications, useUpdateScratchpad } from '../../..';
 import { TextEditorField } from '../../Forms/TextEditorField/TextEditorField.component';
 
@@ -19,9 +20,10 @@ interface ScratchContentProps {
 
 export const ScratchContent = ({ entityId, entityType }: ScratchContentProps) => {
   const { addNotification } = useNotifications();
+  const { application } = useParams();
 
   const { mutate: updateScratchpad } = useUpdateScratchpad();
-  const { mutate: convertToNote, isPending: isConverting } = useConvertScratchpadToNote();
+  const { mutate: convertToNote, isPending: isConverting } = useConvertScratchpadToNote(application);
   const { data: scratchPadData, isLoading } = useGetScratchpad({
     entityType,
     entityId,

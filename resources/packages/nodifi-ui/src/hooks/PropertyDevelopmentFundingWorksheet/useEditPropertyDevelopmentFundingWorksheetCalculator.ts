@@ -1,11 +1,9 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { mapWithIndexAndFilterInvalidRows } from './usePropertyDevelopmentFundingWorksheet';
 import { PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType } from './usePropertyDevelopmentFundingWorksheetForm';
 
 export const useEditPropertyDevelopmentFundingWorksheetCalculator = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({
       application,
@@ -24,8 +22,5 @@ export const useEditPropertyDevelopmentFundingWorksheetCalculator = () => {
           properties: [...mapWithIndexAndFilterInvalidRows(data?.input?.properties)],
         },
       }),
-    onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
-    },
   });
 };

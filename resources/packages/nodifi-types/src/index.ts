@@ -1,4 +1,5 @@
 import "./generated.d.ts";
+import "./react-query.d.ts";
 
 declare global {
   interface Window {

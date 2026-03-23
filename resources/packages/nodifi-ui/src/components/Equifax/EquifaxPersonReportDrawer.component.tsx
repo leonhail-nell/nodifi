@@ -1,8 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Tab, Tabs, Typography } from '@mui/material';
 import { EquifaxEnumsFormRequestPermissionType, EquifaxEnumsProduct, EquifaxEnumsReportType } from '@nodifi/types';
-import { queryKeys } from '@nodifi/utils';
-import { useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -66,9 +64,8 @@ export const EquifaxPersonReportDrawer = ({
     }
   }, [productType]);
 
-  const queryClient = useQueryClient();
   const { data: applyReport } = useGetApplicationApplyReport(application, reportId, reportType !== null);
-  const { data: reportData, isSuccess } = useGetApplicationEquifaxReports(application, true, {
+  const { data: reportData } = useGetApplicationEquifaxReports(application, true, {
     personId: personData.id,
   });
   const { mutate: runApplyReport, isPending: isApplyReportRunning } = useCreateApplicationApplyReport();
@@ -183,15 +180,6 @@ export const EquifaxPersonReportDrawer = ({
 
     isOpenPrevRef.current = isOpen;
   }, [isOpen, onOpen]);
-
-  useEffect(() => {
-    if (isSuccess) {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'insights'] });
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.applications.forms.people.show(application ?? '', personData.id ?? ''),
-      });
-    }
-  }, [queryClient, application, personData.id, isSuccess]);
 
   return (
     <BaseDrawer

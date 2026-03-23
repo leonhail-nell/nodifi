@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 type AddBusinessSpvToEntityStructureRequest = {
   application: string;
@@ -20,16 +20,11 @@ type AddBusinessSpvToEntityStructureRequest = {
 };
 
 export const useAddBusinessSpvToEntityStructure = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({ application, data }: AddBusinessSpvToEntityStructureRequest) =>
       clientApi.post<App.ApplicationForms.RoleTree.Data.Responses.NodeData, unknown>(
         `applications/${application}/forms/entity-structure/add-business-spv`,
         data
       ),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application] });
-    },
   });
 };

@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { CreateOrEditNoteSchemaType } from '../schemas';
 
 type useUpdateDealNoteRequest = {
@@ -9,13 +9,8 @@ type useUpdateDealNoteRequest = {
 };
 
 export const useUpdateDealNote = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({ deal, note, data }: useUpdateDealNoteRequest) =>
       clientApi.patch(`deals/${deal}/notes/${note}`, data),
-    onSuccess: (_, { deal }) => {
-      queryClient.invalidateQueries({ queryKey: ['deals', deal, 'notes'] });
-    },
   });
 };

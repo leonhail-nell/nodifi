@@ -14,7 +14,7 @@ import {
   NotificationsProvider,
   PlatformProvider,
 } from '@nodifi/ui';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MutationCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { useState } from 'react';
 
@@ -33,6 +33,13 @@ export const App = () => {
             networkMode: 'always',
           },
         },
+        mutationCache: new MutationCache({
+          onSuccess: (_data, _variables, _context, mutation) => {
+            if (mutation.meta?.skipGlobalInvalidation) return;
+
+            queryClient.invalidateQueries();
+          },
+        }),
       })
   );
 

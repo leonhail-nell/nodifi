@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { CreditPaperContentSchemaType } from '../../../schemas';
 
 const transformRequest = (data: CreditPaperContentSchemaType) => ({
@@ -15,8 +15,6 @@ const transformRequest = (data: CreditPaperContentSchemaType) => ({
 });
 
 export const useUpdateCreditPaper = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({
       application,
@@ -27,11 +25,5 @@ export const useUpdateCreditPaper = () => {
       creditPaper?: string;
       data: CreditPaperContentSchemaType;
     }) => clientApi.patch(`/applications/${application}/forms/credit-papers/${creditPaper}`, transformRequest(data)),
-    onSuccess: (_, { application }) => {
-      // Using `resetQueries` here due to issues with the `export` endpoint being hit based on old configuration.
-      // After the PATCH above completes, this will invalidate the existing credit paper blob
-      // and then fetch it again which will be based on the new configuration.
-      queryClient.resetQueries({ queryKey: ['applications', application, 'forms', 'credit-papers'] });
-    },
   });
 };

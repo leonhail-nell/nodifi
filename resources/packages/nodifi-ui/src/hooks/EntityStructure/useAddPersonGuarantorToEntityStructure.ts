@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 type AddPersonGuarantorToEntityStructureRequest = {
   application: string;
@@ -19,16 +19,11 @@ type AddPersonGuarantorToEntityStructureRequest = {
 };
 
 export const useAddPersonGuarantorToEntityStructure = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({ application, data }: AddPersonGuarantorToEntityStructureRequest) =>
       clientApi.post<App.ApplicationForms.RoleTree.Data.Responses.NodeData, unknown>(
         `applications/${application}/forms/entity-structure/add-person-guarantor`,
         data
       ),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application] });
-    },
   });
 };

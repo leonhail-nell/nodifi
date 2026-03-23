@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 type UpdateIncomeRequest = {
   application: string;
@@ -9,14 +9,9 @@ type UpdateIncomeRequest = {
 };
 
 export const useUpdateIncome = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationKey: ['useCreateIncome'],
     mutationFn: ({ application, person, income, data }: UpdateIncomeRequest) =>
       clientApi.patch(`applications/${application}/forms/incomes/people/${person}/incomes/${income}`, data),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'incomes'] });
-    },
   });
 };

@@ -1,9 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 export const useUploadLogo = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: (file: File) => {
       return clientApi.post(
@@ -16,6 +14,5 @@ export const useUploadLogo = () => {
         }
       );
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['users', 'current-user'] }),
   });
 };

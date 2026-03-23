@@ -15,6 +15,7 @@ export const useCreateTodo = () => {
         `applications/${application}/todos`,
         data
       ),
+    meta: { skipGlobalInvalidation: true },
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'todos'] });
     },
