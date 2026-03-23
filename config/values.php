@@ -680,6 +680,7 @@ return [
         'Zapier',
         'Lead',
         'Loan Options',
+        'LeadBridge',
     ],
     'loan_products' => [
         'Consumer Asset',

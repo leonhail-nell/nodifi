@@ -32,6 +32,7 @@ use InvalidArgumentException;
  * @method static self zapier()
  * @method static self lead()
  * @method static self loanOptions()
+ * @method static self leadBridge()
  * @method static bool isIntroducerPortalTickFlick(int|string $value = null)
  * @method static bool isAfxTickFlick(int|string $value = null)
  * @method static bool isAfxCoPilot(int|string $value = null)
@@ -56,6 +57,7 @@ use InvalidArgumentException;
  * @method static bool isZapier(int|string $value = null)
  * @method static bool isLead(int|string $value = null)
  * @method static bool isLoanOptions(int|string $value = null)
+ * @method static bool isLeadBridge(int|string $value = null)
  */
 class Form extends Value
 {
@@ -91,6 +93,7 @@ class Form extends Value
             self::brokerWebsite() => Source::WebformContact,
             self::introducerPortalTickFlick() => Source::ReferralPrivateIntroducer,
             self::loanOptions() => Source::WebformNodifiCX,
+            self::leadBridge() => Source::PaidLmgaf,
             default => Source::Other,
         };
     }

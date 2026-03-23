@@ -63,6 +63,7 @@ class CreateLead
             'purchase_1_variant' => $leadData->purchase->variant,
             'business_1_name' => $leadData->business?->name,
             'business_1_abn' => $leadData->business?->abn,
+            'source' => $leadData->form->toLeadSource(),
             'form' => $leadData->form,
             'notes' => $leadData->notes,
             'finance_for_business_purposes' => (YesNo::fromBooleanValue($leadData->forBusinessUse) ?: YesNo::No)->value,

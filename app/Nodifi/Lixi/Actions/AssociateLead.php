@@ -55,6 +55,7 @@ class AssociateLead extends LixiAction
         tap($this->traveler->getApplication()->leads()->create([
             'application_type' => $this->leadApplicationType(),
             'loan_type' => $this->getLoanType($loanType)->value,
+            'source' => $this->getReferralType()->toLeadSource(),
             'form' => (string) $this->getReferralType(),
             'form_version' => 1,
             'expanded' => 1,

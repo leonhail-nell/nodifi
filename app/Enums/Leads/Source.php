@@ -28,6 +28,8 @@ enum Source: string
 
     case PaidNodifiCX = 'Paid - NodifiCX';
 
+    case PaidLmgaf = 'Paid - LMGAF';
+
     case PaidOther = 'Paid - Other';
 
     case Purchased = 'Purchased';

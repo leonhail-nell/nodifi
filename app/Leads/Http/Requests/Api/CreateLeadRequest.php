@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Leads\Http\Requests\Api;
 
+use App\Enums\Leads\Source;
 use App\ExternalApi\Http\Requests\ClientTokenRequest;
 use App\Leads\Data\LeadData;
 use App\Leads\Enum\LeadSource;
@@ -299,6 +300,7 @@ class CreateLeadRequest extends ClientTokenRequest
             'embr' => Form::embr(),
             'leadify' => Form::leadify(),
             'loanoptions' => Form::loanOptions(),
+            'leadbridge' => Form::leadBridge(),
             default => Form::lead()
         };
     }

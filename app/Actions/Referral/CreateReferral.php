@@ -39,6 +39,7 @@ final readonly class CreateReferral
             'application_id' => $application->id,
             'application_type' => $referralData->applicationType,
             'loan_type' => $referralData->loanType,
+            'source' => $referralData->formType->toLeadSource(),
             'form' => $referralData->formType,
             'form_version' => 1,
             'finance_for_business_purposes' => YesNo::fromBooleanValue($referralData->isForBusinessPurposes)->value,
