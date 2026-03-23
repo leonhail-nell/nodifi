@@ -96,6 +96,8 @@ beforeEach(function () {
         ->withPrimaryIndividualApplicant()
         ->create();
 
+    $this->travel(1)->second();
+
     // Another application in Draft where the organisation is an applicant -
     // $69,651.77 - not included because this is in Draft
     $this->app3 = tap(Application::factory()
@@ -175,6 +177,8 @@ beforeEach(function () {
             ]);
         });
 
+    $this->travel(1)->second();
+
     // Another Organisation as applicant - $35,060.45 - should be included in total
     $this->app5 = tap(Application::factory()
         ->owned($this->broker)
@@ -241,6 +245,7 @@ beforeEach(function () {
         ->as(Kinds\Part::keyContact())
         ->save();
 
+    $this->travel(1)->second();
     // Application where organisation is a related contact
     $this->app6 = tap(Application::factory()
         ->owned($this->broker)
@@ -305,10 +310,10 @@ it('can get organisation data', function () {
                 ->has('id')
                 ->has('guid')
                 ->has('enquiryReference')
-                ->where('description', '$38,000 2023 Nissan Leaf 2')
+                ->where('description', '$68,538.77 2025 Ford Ranger Raptor')
                 ->where('assignedTo', 'testing.user')
-                ->where('status', ApplicationStatus::submitted()->value)
-                ->where('lender', 'Westpac')
+                ->where('status', ApplicationStatus::draft()->value)
+                ->where('lender', 'Pepper')
                 ->has('lastUpdated')
                 ->where('productType', ProductType::ChattelMortgageSSA->value)
             )
@@ -317,10 +322,10 @@ it('can get organisation data', function () {
                 ->has('id')
                 ->has('guid')
                 ->has('enquiryReference')
-                ->where('description', '$68,538.77 2025 Ford Ranger Raptor')
+                ->where('description', '$38,000 2023 Nissan Leaf 2')
                 ->where('assignedTo', 'testing.user')
-                ->where('status', ApplicationStatus::draft()->value)
-                ->where('lender', 'Pepper')
+                ->where('status', ApplicationStatus::submitted()->value)
+                ->where('lender', 'Westpac')
                 ->has('lastUpdated')
                 ->where('productType', ProductType::ChattelMortgageSSA->value)
             )
@@ -339,17 +344,6 @@ it('can get organisation data', function () {
                 ->has('id')
                 ->has('applicationGuid')
                 ->has('enquiryReference')
-                ->where('roles', ['Beneficial Owner', 'Accountant'])
-                ->where('applicant', 'Some Other Business')
-                ->where('description', 'Tesla purchase for fleet')
-                ->where('status', ApplicationStatus::closedWon()->value)
-                ->where('lender', 'Capital')
-                ->has('lastUpdated')
-            )
-            ->has('relatedApplications.1', fn (AssertableJson $json) => $json
-                ->has('id')
-                ->has('applicationGuid')
-                ->has('enquiryReference')
                 ->where('roles', [DealRole::Accountant->value])
                 ->where('applicant', $this->app6->name)
                 ->where('description', 'Related contact deal')
@@ -357,5 +351,80 @@ it('can get organisation data', function () {
                 ->where('lender', $this->app6->loan->lender_name)
                 ->has('lastUpdated')
             )
+            ->has('relatedApplications.1', fn (AssertableJson $json) => $json
+                ->has('id')
+                ->has('applicationGuid')
+                ->has('enquiryReference')
+                ->where('roles', ['Beneficial Owner', 'Accountant'])
+                ->where('applicant', 'Some Other Business')
+                ->where('description', 'Tesla purchase for fleet')
+                ->where('status', ApplicationStatus::closedWon()->value)
+                ->where('lender', 'Capital')
+                ->has('lastUpdated')
+            )
+        );
+});
+
+it('returns related applications in the correct order', function () {
+    $this->travel(1)->second();
+
+    $this->app6->update([
+        'notes' => 'update app6 to be the most recent',
+    ]);
+
+    actingAs($this->broker);
+
+    getJson(
+        uri: route('api.v2.organisations.home', [
+            'organisation' => $this->organisation->id,
+        ]),
+    )
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            // Related applications sorted by lastUpdated (updated_at) DESC
+            ->where('relatedApplications.0.description', 'Related contact deal')
+            ->where('relatedApplications.1.description', 'Tesla purchase for fleet')
+            ->etc()
+        );
+});
+
+it('returns applications and loans in the correct order', function () {
+    // Add another loan to test loan sorting (maturity date ascending)
+    $app7 = tap(Application::factory()
+        ->owned($this->broker)
+        ->withApplicantCreatedFromOrganisation($this->organisation)
+        ->create(), function (Application $app) {
+            $app->loan->update([
+                'actual_lender_id' => Lender::where('slug', LenderSlug::Plenti->value)->value('id'),
+            ]);
+            $app->update([
+                'status' => ApplicationStatus::closedWon(),
+                'settlement_date' => Date::create(2025, 01, 01),
+            ]);
+        });
+
+    $this->travel(1)->second();
+
+    $this->app3->update([
+        'notes' => 'update app3 to be the most recent',
+    ]);
+
+    actingAs($this->broker);
+
+    getJson(
+        uri: route('api.v2.organisations.home', [
+            'organisation' => $this->organisation->id,
+        ]),
+    )
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            // Applications sorted by updated_at DESC
+            ->where('applications.0.description', '$68,538.77 2025 Ford Ranger Raptor')
+            ->where('applications.1.description', '$38,000 2023 Nissan Leaf 2')
+
+            // Loans sorted by maturity_date ASC
+            ->where('loans.0.applicationGuid', $this->app5->guid)
+            ->where('loans.1.applicationGuid', $app7->guid)
+            ->etc()
         );
 });

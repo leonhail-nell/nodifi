@@ -66,7 +66,7 @@ export const ApplicationsTable = ({
         cell: (context) => (
           <Typography variant="small" noWrap>
             {context.row.original.lastUpdated
-              ? format(context.row.original.lastUpdated, DateFormat.DAY_MONTH_YEAR_TIME)
+              ? format(new Date(context.row.original.lastUpdated), DateFormat.DAY_MONTH_YEAR_TIME)
               : '-'}
           </Typography>
         ),

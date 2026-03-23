@@ -59,7 +59,8 @@ class HomeData extends Data
                 ...$group->first()?->toArray() ?? [],
                 'roles' => $group->flatMap->roles->unique()->values()->all(),
                 'lastUpdated' => $group->max('lastUpdated'),
-            ]));
+            ]))
+            ->sortByDesc('lastUpdated');
 
         $notWonApplications = $organisation->notWonApplicationsAsApplicant();
 
@@ -84,12 +85,14 @@ class HomeData extends Data
                 ->all(),
             applications: $notWonApplications
                 ->take(5)
+                ->sortByDesc('updated_at')
                 ->map(ApplicationRowData::fromApplication(...))
                 ->values()
                 ->all(),
             applicationsCount: $notWonApplications->count(),
             loans: $organisation
                 ->wonApplicationsAsApplicant()
+                ->sortBy('maturity_date')
                 ->map(LoanRowData::fromApplication(...))
                 ->values()
                 ->all(),

@@ -31,7 +31,7 @@ export const LoansTable = ({
               cell: (context) => (
                 <Typography variant="small" noWrap>
                   {context.row.original.startDate
-                    ? format(context.row.original.startDate, DateFormat.DAY_MONTH_YEAR_TIME)
+                    ? format(context.row.original.startDate, DateFormat.DAY_MONTH_YEAR)
                     : '-'}
                 </Typography>
               ),
@@ -50,7 +50,7 @@ export const LoansTable = ({
               cell: (context) => (
                 <Typography variant="small" noWrap>
                   {context.row.original.maturityDate
-                    ? format(context.row.original.maturityDate, DateFormat.DAY_MONTH_YEAR_TIME)
+                    ? format(context.row.original.maturityDate, DateFormat.DAY_MONTH_YEAR)
                     : '-'}
                 </Typography>
               ),

@@ -70,7 +70,7 @@ final class HomeData extends Data
                 ...$group->first()?->toArray() ?? [],
                 'roles' => $group->flatMap->roles->unique()->values()->all(),
                 'lastUpdated' => $group->max('lastUpdated'),
-            ]));
+            ]))->sortByDesc('lastUpdated');
 
         $notWonApplications = $individual->notWonApplicationsAsApplicant();
 
@@ -99,6 +99,7 @@ final class HomeData extends Data
             totalCommission: $individual->totalCommission(),
             activeLoans: $individual->activeLoans(),
             applications: $notWonApplications
+                ->sortByDesc('updated_at')
                 ->take(5)
                 ->map(ApplicationRowData::fromApplication(...))
                 ->values()
@@ -106,10 +107,12 @@ final class HomeData extends Data
             applicationsCount: $notWonApplications->count(),
             loans: $individual
                 ->wonLoansAsApplicant()
+                ->sortBy('maturity_date')
                 ->map(LoanRowData::fromLoan(...))
                 ->values()
                 ->all(),
-            relatedApplications: $relatedApplications->take(5)->values()->all(),
+            relatedApplications: $relatedApplications->take(5)->values()
+                ->all(),
             relatedApplicationsCount: $relatedApplications->count(),
         );
     }

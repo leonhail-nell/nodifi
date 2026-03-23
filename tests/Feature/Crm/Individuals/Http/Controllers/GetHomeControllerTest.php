@@ -207,6 +207,8 @@ beforeEach(function () {
             ]);
         });
 
+    $this->travel(1)->second();
+
     // A commercial application where the individual is a related contact (Accountant)
     $this->app6 = tap(Application::factory()
         ->owned($this->broker)
@@ -338,17 +340,6 @@ it('can get individual data', function () {
                 ->has('id')
                 ->has('applicationGuid')
                 ->has('enquiryReference')
-                ->where('roles', ['Director'])
-                ->where('applicant', 'Some Business')
-                ->where('description', 'Tesla purchase for fleet')
-                ->where('status', ApplicationStatus::closedWon()->value)
-                ->where('lender', 'Capital')
-                ->has('lastUpdated')
-            )
-            ->has('relatedApplications.1', fn (AssertableJson $json) => $json
-                ->has('id')
-                ->has('applicationGuid')
-                ->has('enquiryReference')
                 ->where('roles', [DealRole::Accountant->value])
                 ->where('applicant', 'Another Business')
                 ->where('description', 'Related contact deal')
@@ -356,6 +347,40 @@ it('can get individual data', function () {
                 ->where('lender', 'Pepper')
                 ->has('lastUpdated')
             )
+            ->has('relatedApplications.1', fn (AssertableJson $json) => $json
+                ->has('id')
+                ->has('applicationGuid')
+                ->has('enquiryReference')
+                ->where('roles', ['Director'])
+                ->where('applicant', 'Some Business')
+                ->where('description', 'Tesla purchase for fleet')
+                ->where('status', ApplicationStatus::closedWon()->value)
+                ->where('lender', 'Capital')
+                ->has('lastUpdated')
+            )
+        );
+});
+
+it('returns related applications in the correct order', function () {
+    $this->travel(1)->second();
+
+    $this->app6->update([
+        'notes' => 'update app6 to be the most recent',
+    ]);
+
+    actingAs($this->broker);
+
+    getJson(
+        uri: route('api.v2.individuals.home', [
+            'individual' => $this->individual->id,
+        ]),
+    )
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            // Related applications sorted by lastUpdated (updated_at) DESC
+            ->where('relatedApplications.0.description', 'Related contact deal')
+            ->where('relatedApplications.1.description', 'Tesla purchase for fleet')
+            ->etc()
         );
 });
 
@@ -380,6 +405,47 @@ it('limits the applications to 5 items and returns the total count', function ()
         ->assertJson(fn (AssertableJson $json) => $json
             ->has('applications', 5)
             ->where('applicationsCount', 6)
+            ->etc()
+        );
+});
+
+it('returns applications and loans in the correct order', function () {
+    // Add another loan to test loan sorting (maturity date ascending)
+    $app7 = tap(Application::factory()
+        ->owned($this->broker)
+        ->withApplicantCreatedFromIndividual($this->individual)
+        ->create(), function (Application $app) {
+            $app->loan->update([
+                'actual_lender_id' => Lender::where('slug', LenderSlug::Plenti->value)->value('id'),
+            ]);
+            $app->update([
+                'status' => ApplicationStatus::closedWon(),
+                'settlement_date' => Date::create(2023, 01, 01),
+            ]);
+        });
+
+    $this->travel(1)->second();
+
+    $this->app3->update([
+        'notes' => 'update app3 to be the most recent',
+    ]);
+
+    actingAs($this->broker);
+
+    getJson(
+        uri: route('api.v2.individuals.home', [
+            'individual' => $this->individual->id,
+        ]),
+    )
+        ->assertOk()
+        ->assertJson(fn (AssertableJson $json) => $json
+            // Applications sorted by updated_at DESC
+            ->where('applications.0.description', '$68,538.77 2025 Ford Ranger Raptor')
+            ->where('applications.1.description', '$38,000 2023 Nissan Leaf 2')
+
+            // Loans sorted by maturity_date ASC
+            ->where('loans.0.applicationGuid', $app7->guid)
+            ->where('loans.1.applicationGuid', $this->app5->guid)
             ->etc()
         );
 });
