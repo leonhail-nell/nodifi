@@ -26,7 +26,8 @@
     },
     "build": {
       "env": [
-        "VITE_S3_URL"
+        "VITE_S3_URL",
+        "VITE_SOURCEMAP"
       ],
       "dependsOn": [
         "^build"
