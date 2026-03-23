@@ -10,8 +10,8 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-  PipelineSettlements,
-  usePipelineSettlementsExpanded,
+  PipelineExpandedTable,
+  useGetPipelineSettlementsExpanded,
 } from '@nodifi/ui';
 import { useQueryStates } from 'nuqs';
 import { useNavigate } from 'react-router';
@@ -32,7 +32,7 @@ const PipelineSettlementsPage = () => {
   const selectedBrokers = (filters.brokers ?? []).map(filterOptionToUser);
   const lastMonth = filters.lastMonth ?? false;
 
-  const { data, isLoading } = usePipelineSettlementsExpanded({
+  const { data, isLoading } = useGetPipelineSettlementsExpanded({
     lastMonth,
     brokers: SHOULD_GROUP_BY_BROKER ? selectedBrokers : undefined,
   });
@@ -79,7 +79,7 @@ const PipelineSettlementsPage = () => {
           />
         )}
 
-        <PipelineSettlements data={data} shouldGroupByBroker={SHOULD_GROUP_BY_BROKER} />
+        <PipelineExpandedTable data={data} shouldGroupByBroker={SHOULD_GROUP_BY_BROKER} />
       </PageContent>
     </PageContainer>
   );

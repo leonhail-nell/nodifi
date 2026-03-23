@@ -13,7 +13,7 @@ use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-final class PipelineSettlementsExpandedDealData extends Data
+final class PipelineExpandedDealData extends Data
 {
     public function __construct(
         public readonly string $id,
@@ -45,7 +45,9 @@ final class PipelineSettlementsExpandedDealData extends Data
             brokerName: $application->owner?->name,
             enquiryNumber: $application->enquiry_reference ?: '',
             applicantName: $application->primaryApplicant()?->name,
-            settlementDate: $application->settlement_date,
+            settlementDate: $application->status?->isClosedWon()
+                ? $application->settlement_date
+                : $loan->estimated_settlement,
             dealName: $application->display_name,
             lender: $loan->actualLender ? LenderData::fromLender($loan->actualLender) : null,
             lenderReference: $loan->actual_lender_reference,

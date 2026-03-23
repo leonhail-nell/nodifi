@@ -27,7 +27,6 @@ final readonly class GetPipelineAggregate
     ): Collection {
         return DB::table('applications')
             ->where('applications.group_id', $inBrokerGroup->id)
-            ->whereNull('applications.archived_at')
             ->when(
                 $forUsers->isNotEmpty(),
                 fn (Builder $query) => $query

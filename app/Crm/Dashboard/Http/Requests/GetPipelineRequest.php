@@ -10,7 +10,7 @@ use App\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
 
-final class GetPipelineSettlementsRequest extends FormRequest
+final class GetPipelineRequest extends FormRequest
 {
     public function __construct(private UserAccessible $userAccessible) {}
 

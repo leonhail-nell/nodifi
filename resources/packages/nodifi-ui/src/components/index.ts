@@ -749,7 +749,7 @@ export { PropertiesTable } from './PropertyDevelopmentFundingWorksheet/Propertie
 export { PropertyDevelopmentFundingWorksheetForm } from './PropertyDevelopmentFundingWorksheet/PropertyDevelopmentFundingWorksheetForm.component';
 
 // Reports components
-export { PipelineSettlements } from './BusinessDashboard/PipelineSettlements.component';
+export { PipelineExpandedTable } from './BusinessDashboard/PipelineExpandedTable.component';
 
 // Quotes components
 export { AddQuoteSelector } from './Quotes/AddQuoteSelector.component';

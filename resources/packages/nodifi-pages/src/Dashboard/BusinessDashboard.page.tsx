@@ -120,7 +120,12 @@ const BusinessDashboard = () => {
             }
             projected={pipelineNotSettledAggregates}
             isNotSettledLoading={isFetchingPipelineNotSettledAggregates}
-            onViewMoreNotSettled={() => console.log('navigate to full page')}
+            onViewMoreNotSettled={() =>
+              navigate({
+                pathname: paths.dashboard.business.pipelineNotSettled.href(),
+                search: businessDashboardSerializer(filters),
+              })
+            }
             lastMonth={filters.lastMonth ?? false}
             onLastMonthChange={(value) => setFilters({ lastMonth: value || null })}
           />

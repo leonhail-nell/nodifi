@@ -9,7 +9,7 @@ use App\Nodifi\Money\Money;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-final class PipelineSettlementsExpandedBrokerData extends Data
+final class PipelineExpandedBrokerData extends Data
 {
     public function __construct(
         public readonly ?string $brokerId,
@@ -20,7 +20,7 @@ final class PipelineSettlementsExpandedBrokerData extends Data
         public readonly Money $totalBrokerage,
         public readonly Money $totalCommission,
         public readonly Money $totalNaf,
-        /** @var array<\App\Crm\Dashboard\Data\Responses\PipelineSettlementsExpandedDealData> */
+        /** @var array<\App\Crm\Dashboard\Data\Responses\PipelineExpandedDealData> */
         public readonly array $deals,
     ) {}
 }

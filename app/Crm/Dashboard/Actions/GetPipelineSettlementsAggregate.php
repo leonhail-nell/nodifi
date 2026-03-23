@@ -41,8 +41,8 @@ final readonly class GetPipelineSettlementsAggregate implements PipelineAggregat
         return $query
             ->where('applications.status', ApplicationStatus::closedWon())
             ->whereBetween('applications.settlement_date', [
-                $inMonth->startOfMonth()->startOfDay(),
-                $inMonth->endOfMonth()->endOfDay(),
+                $inMonth->startOfMonth(),
+                $inMonth->endOfMonth(),
             ]);
     }
 }

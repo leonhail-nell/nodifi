@@ -6,12 +6,12 @@ namespace App\Crm\Dashboard\Http\Controllers;
 
 use App\Crm\Dashboard\Actions\GetPipelineNotSettledAggregate;
 use App\Crm\Dashboard\Data\Responses\PipelineAggregatedRowData;
-use App\Crm\Dashboard\Http\Requests\GetPipelineSettlementsRequest;
+use App\Crm\Dashboard\Http\Requests\GetPipelineRequest;
 
 class GetPipelineNotSettledAggregatesController
 {
     public function __invoke(
-        GetPipelineSettlementsRequest $request,
+        GetPipelineRequest $request,
         GetPipelineNotSettledAggregate $getPipelineNotSettledAggregate,
     ): array {
         return $getPipelineNotSettledAggregate

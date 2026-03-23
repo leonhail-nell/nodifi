@@ -514,8 +514,9 @@ export { usePropertyDevelopmentFundingWorksheetFormExport } from './PropertyDeve
 
 // Reports
 export { useGetPipelineNotSettledAggregates } from './CrmDashboard/useGetPipelineNotSettledAggregates';
+export { useGetPipelineNotSettledExpanded } from './CrmDashboard/useGetPipelineNotSettledExpanded';
 export { useGetPipelineSettlementAggregates } from './CrmDashboard/useGetPipelineSettlementAggregates';
-export { usePipelineSettlementsExpanded } from './CrmDashboard/usePipelineSettlementsExpanded';
+export { useGetPipelineSettlementsExpanded } from './CrmDashboard/useGetPipelineSettlementsExpanded';
 
 // Quotes
 export { useCreateLoanCalculator } from './Quotes/useCreateLoanCalculator';

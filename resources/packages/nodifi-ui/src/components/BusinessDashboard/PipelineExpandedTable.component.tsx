@@ -8,13 +8,12 @@ import { KeyValue } from '../common/KeyValue.component';
 import { LenderLogo } from '../common/LenderLogo.component';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 
-type SettlementsTableRow =
-  | App.Crm.Dashboard.Data.Responses.PipelineSettlementsExpandedBrokerData
-  | App.Crm.Dashboard.Data.Responses.PipelineSettlementsExpandedDealData;
+type TableRow =
+  | App.Crm.Dashboard.Data.Responses.PipelineExpandedBrokerData
+  | App.Crm.Dashboard.Data.Responses.PipelineExpandedDealData;
 
-const isBrokerRow = (
-  row: SettlementsTableRow
-): row is App.Crm.Dashboard.Data.Responses.PipelineSettlementsExpandedBrokerData => 'deals' in row;
+const isBrokerRow = (row: TableRow): row is App.Crm.Dashboard.Data.Responses.PipelineExpandedBrokerData =>
+  'deals' in row;
 
 const ExGSTHeader = ({ label }: { label: string }) => (
   <Stack>
@@ -25,17 +24,19 @@ const ExGSTHeader = ({ label }: { label: string }) => (
   </Stack>
 );
 
-export const PipelineSettlements = ({
+export const PipelineExpandedTable = ({
   data,
   shouldGroupByBroker = false,
+  hasEstimatedSettlementDate = false,
 }: {
-  data: App.Crm.Dashboard.Data.Responses.PipelineSettlementsExpandedData;
+  data: App.Crm.Dashboard.Data.Responses.PipelineExpandedData;
   shouldGroupByBroker: boolean;
+  hasEstimatedSettlementDate?: boolean;
 }) => {
-  const columnHelper = createColumnHelper<SettlementsTableRow>();
+  const columnHelper = createColumnHelper<TableRow>();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const columns: ColumnDef<SettlementsTableRow, any>[] = [
+  const columns: ColumnDef<TableRow, any>[] = [
     columnHelper.accessor('enquiryNumber', {
       header: 'Enquiry Number',
       minSize: 200,
@@ -54,8 +55,8 @@ export const PipelineSettlements = ({
       meta: { textOverflow: true },
     }),
     columnHelper.accessor('settlementDate', {
-      header: 'Settlement Date',
-      size: 140,
+      header: hasEstimatedSettlementDate ? 'Estimated Settlement Date' : 'Settlement Date',
+      size: hasEstimatedSettlementDate ? 190 : 140,
       cell: ({ row }) => {
         if (isBrokerRow(row.original)) return null;
         const value = row.original.settlementDate;
@@ -145,7 +146,7 @@ export const PipelineSettlements = ({
       meta: { textOverflow: true },
     }),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  ] as ColumnDef<SettlementsTableRow, any>[];
+  ] as ColumnDef<TableRow, any>[];
 
   return (
     <Stack spacing={2}>
@@ -161,14 +162,14 @@ export const PipelineSettlements = ({
       <NodifiTable
         data={
           shouldGroupByBroker
-            ? (data.brokers as SettlementsTableRow[])
-            : (data.brokers.flatMap((broker) => broker.deals) as SettlementsTableRow[])
+            ? (data.brokers as TableRow[])
+            : (data.brokers.flatMap((broker) => broker.deals) as TableRow[])
         }
         columns={columns}
         subRowConfig={
           shouldGroupByBroker
             ? {
-                getSubRows: (row) => (isBrokerRow(row) ? (row.deals as SettlementsTableRow[]) : undefined),
+                getSubRows: (row) => (isBrokerRow(row) ? (row.deals as TableRow[]) : undefined),
                 initiallyExpanded: true,
               }
             : undefined

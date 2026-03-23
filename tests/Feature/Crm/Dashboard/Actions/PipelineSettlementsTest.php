@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Crm\Dashboard\Actions\PipelineSettlements;
+use App\Crm\Dashboard\Actions\GetPipelineSettlements;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\User;
@@ -16,7 +16,7 @@ beforeEach(function () {
         ->newcrm()
         ->create();
 
-    $this->action = app(PipelineSettlements::class);
+    $this->action = app(GetPipelineSettlements::class);
 });
 
 it('returns settled applications with a settlement date within the current month', function () {
@@ -27,7 +27,7 @@ it('returns settled applications with a settlement date within the current month
             'owner_user_id' => $this->user->id,
         ]);
 
-    $results = $this->action->__invoke(collect([$this->user]));
+    $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect([$this->user]));
 
     expect($results->pluck('id'))->toContain($application->id);
 });
@@ -44,7 +44,7 @@ it('includes applications settled on the first day of the current month', functi
         'settlement_date' => Date::now()->startOfMonth(),
     ]);
 
-    $results = $this->action->__invoke(collect([$this->user]));
+    $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect([$this->user]));
 
     expect($results->pluck('id'))->toContain($application->id);
 });
@@ -61,7 +61,7 @@ it('includes applications settled on the last day of the current month', functio
         'settlement_date' => Date::now()->endOfMonth(),
     ]);
 
-    $results = $this->action->__invoke(collect([$this->user]));
+    $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect([$this->user]));
 
     expect($results->pluck('id'))->toContain($application->id);
 });
@@ -78,7 +78,7 @@ it('excludes applications from other groups', function () {
             'owner_user_id' => $otherUser->id,
         ]);
 
-    $results = $this->action->__invoke(collect([$this->user]));
+    $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect([$this->user]));
 
     expect($results->pluck('id'))->not->toContain($application->id);
 });
@@ -102,7 +102,7 @@ it('excludes applications that are not closed won', function () {
         ]);
     });
 
-    $results = $this->action->__invoke(collect([$this->user]));
+    $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect([$this->user]));
 
     expect($results)->toBeEmpty();
 });
@@ -117,7 +117,7 @@ it('excludes applications settled in the previous month', function () {
 
     $application->update(['settlement_date' => Date::now()->subMonth()->endOfMonth()]);
 
-    $results = $this->action->__invoke(collect([$this->user]));
+    $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect([$this->user]));
 
     expect($results->pluck('id'))->not->toContain($application->id);
 });
@@ -134,7 +134,7 @@ it('excludes applications settled in the next month', function () {
         'settlement_date' => Date::now()->addMonth()->startOfMonth(),
     ]);
 
-    $results = $this->action->__invoke(collect([$this->user]));
+    $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect([$this->user]));
 
     expect($results->pluck('id'))->not->toContain($application->id);
 });
@@ -162,7 +162,7 @@ it('returns multiple settled applications within the current month', function ()
         'settlement_date' => Date::now()->endOfMonth(),
     ]);
 
-    $results = $this->action->__invoke(collect([$this->user]));
+    $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect([$this->user]));
 
     expect($results->pluck('id'))
         ->toContain($app1->id)
@@ -181,7 +181,7 @@ it('returns last months applications when lastMonth is true', function () {
         'settlement_date' => Date::now()->subMonth()->startOfMonth(),
     ]);
 
-    $results = $this->action->__invoke(collect([$this->user]), lastMonth: true);
+    $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect([$this->user]), lastMonth: true);
 
     expect($results->pluck('id'))->toContain($application->id);
 });
@@ -194,7 +194,7 @@ it('excludes current month applications when lastMonth is true', function () {
             'owner_user_id' => $this->user->id,
         ]);
 
-    $results = $this->action->__invoke(collect([$this->user]), lastMonth: true);
+    $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect([$this->user]), lastMonth: true);
 
     expect($results)->toBeEmpty();
 });
@@ -218,7 +218,7 @@ it('returns applications for multiple users from the same group', function () {
             'owner_user_id' => $anotherUser->id,
         ]);
 
-    $results = $this->action->__invoke(collect([$this->user, $anotherUser]));
+    $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect([$this->user, $anotherUser]));
 
     expect($results->pluck('id'))
         ->toContain($app1->id)
@@ -237,16 +237,33 @@ it('excludes applications owned by users not in the collection', function () {
             'owner_user_id' => $anotherUser->id,
         ]);
 
-    $results = $this->action->__invoke(collect([$this->user]));
+    $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect([$this->user]));
 
     expect($results->pluck('id'))->not->toContain($application->id);
 });
 
-it('throws when users belong to different default groups', function () {
-    $otherUser = User::factory()
-        ->newcrm()
-        ->create();
+it('returns all group applications when no users are specified', function () {
+    $anotherUser = User::factory()->create([
+        'default_group_id' => $this->user->default_group_id,
+    ]);
 
-    expect(fn () => $this->action->__invoke(collect([$this->user, $otherUser])))
-        ->toThrow(InvalidArgumentException::class, 'All users must have the same default group.');
+    $app1 = Application::factory()
+        ->won()
+        ->create([
+            'group_id' => $this->user->default_group_id,
+            'owner_user_id' => $this->user->id,
+        ]);
+
+    $app2 = Application::factory()
+        ->won()
+        ->create([
+            'group_id' => $anotherUser->default_group_id,
+            'owner_user_id' => $anotherUser->id,
+        ]);
+
+    $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect());
+
+    expect($results->pluck('id'))
+        ->toContain($app1->id)
+        ->toContain($app2->id);
 });

@@ -1,7 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
-export const usePipelineSettlementsExpanded = ({
+export const useGetPipelineSettlementsExpanded = ({
   lastMonth,
   brokers,
 }: {
@@ -10,10 +10,10 @@ export const usePipelineSettlementsExpanded = ({
 }) => {
   const brokerIds = brokers?.map((broker) => broker.id);
 
-  return useQuery<App.Crm.Dashboard.Data.Responses.PipelineSettlementsExpandedData>({
-    queryKey: ['crm-dashboard', 'broker', 'pipeline', 'settlements', 'expanded', { lastMonth, brokerIds }],
+  return useQuery<App.Crm.Dashboard.Data.Responses.PipelineExpandedData>({
+    queryKey: ['crm-dashboard', 'business', 'pipeline', 'settlements', 'expanded', { lastMonth, brokerIds }],
     queryFn: () =>
-      clientApi.get('crm-dashboard/broker/pipeline/settlements/expanded', {
+      clientApi.get('crm-dashboard/business/pipeline/settlements/expanded', {
         ...(lastMonth ? { lastMonth: lastMonth ? 1 : 0 } : {}),
         userIds: brokerIds,
       }),

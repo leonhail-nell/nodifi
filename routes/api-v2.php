@@ -913,12 +913,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::get('settlements/expanded', Dashboard\GetPipelineSettlementsExpandedController::class)->name('settlements.expanded');
 
                 Route::get('not-settled', Dashboard\GetPipelineNotSettledAggregatesController::class)->name('not-settled');
-            });
-        });
-
-        Route::prefix('broker')->name('broker.')->group(function () {
-            Route::prefix('pipeline')->name('pipeline.')->group(function () {
-                Route::get('settlements/expanded', Dashboard\GetPipelineSettlementsExpandedController::class)->name('settlements.expanded');
+                Route::get('not-settled/expanded', Dashboard\GetPipelineNotSettledExpandedController::class)->name('not-settled.expanded');
             });
         });
     });

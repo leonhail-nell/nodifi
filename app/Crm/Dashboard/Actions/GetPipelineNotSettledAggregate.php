@@ -44,8 +44,8 @@ final readonly class GetPipelineNotSettledAggregate implements PipelineAggregate
                 ApplicationStatus::closedLost(),
             ])
             ->whereBetween('loans.estimated_settlement', [
-                $inMonth->startOfMonth()->startOfDay(),
-                $inMonth->endOfMonth()->endOfDay(),
+                $inMonth->startOfMonth(),
+                $inMonth->endOfMonth(),
             ]);
     }
 }

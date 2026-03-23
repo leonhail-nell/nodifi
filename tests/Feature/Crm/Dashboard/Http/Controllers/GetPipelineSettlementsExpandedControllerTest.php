@@ -40,7 +40,7 @@ it('returns settled applications owned by the authenticated user', function () {
             'owner_user_id' => $this->broker->id,
         ]);
 
-    getJson(route('api.v2.crm-dashboard.broker.pipeline.settlements.expanded'))
+    getJson(route('api.v2.crm-dashboard.business.pipeline.settlements.expanded'))
         ->assertOk()
         ->assertJson(fn (AssertableJson $json) => $json
             ->where('totalRecords', 1)
@@ -80,7 +80,7 @@ it('returns the expected row data structure and values for each settlement', fun
         'brokerage_method' => FinancialMethod::Dollar->value,
     ])->save();
 
-    getJson(route('api.v2.crm-dashboard.broker.pipeline.settlements.expanded'))
+    getJson(route('api.v2.crm-dashboard.business.pipeline.settlements.expanded'))
         ->assertOk()
         ->assertJson(fn (AssertableJson $json) => $json
             ->where('totalRecords', 1)
@@ -176,7 +176,7 @@ it('excludes applications owned by other users', function () {
             'owner_user_id' => $otherUser->id,
         ]);
 
-    getJson(route('api.v2.crm-dashboard.broker.pipeline.settlements.expanded'))
+    getJson(route('api.v2.crm-dashboard.business.pipeline.settlements.expanded'))
         ->assertOk()
         ->assertJson(fn (AssertableJson $json) => $json
             ->where('totalRecords', 0)
@@ -201,7 +201,7 @@ it('returns settlements for the specified broker when specific brokers are provi
             'owner_user_id' => $otherUser->id,
         ]);
 
-    getJson(route('api.v2.crm-dashboard.broker.pipeline.settlements.expanded', [
+    getJson(route('api.v2.crm-dashboard.business.pipeline.settlements.expanded', [
         'userIds' => [$otherUser->id],
     ]))
         ->assertOk()
@@ -225,7 +225,7 @@ it('rejects specific brokers that are not accessible to the authenticated user',
         ->newcrm()
         ->create();
 
-    getJson(route('api.v2.crm-dashboard.broker.pipeline.settlements.expanded', [
+    getJson(route('api.v2.crm-dashboard.business.pipeline.settlements.expanded', [
         'userIds' => [$inaccessibleBroker->id],
     ]))
         ->assertUnprocessable()
