@@ -220,7 +220,7 @@ it('returns the introducer contacts when they exist', function () {
             ->introducerContacts->{0}->id->toBe($introducerUser->id)
             ->introducerContacts->{0}->individualId->toBe($individual->id)
             ->introducerContacts->{0}->email->toBe('introducer@example.com')
-            ->introducerContacts->{0}->phone->toBe('0400000000')
+            ->introducerContacts->{0}->phone->toBe('0400 000 000')
             ->introducerContacts->{0}->roles->toContain('Introducer')
             ->introducerContacts->{0}->roles->toContain('Support')
         );

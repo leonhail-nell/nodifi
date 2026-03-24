@@ -62,7 +62,7 @@ it('creates a partner portal for an individual sole trader with no introducer gr
         ->users->get(0)->password->toBeNull()
         ->users->get(0)->active->toBe(0)
         ->users->get(0)->userSetting->introducer_email->toBe($individual->email)
-        ->users->get(0)->userSetting->introducer_phone->toBe($individual->phone->value())
+        ->users->get(0)->userSetting->introducer_phone->value()->toBe($individual->phone->value())
         ->users->get(0)->userSetting->introducer->toBeOne()
         ->users->get(0)->individuals->get(0)->id->toBe($individual->id);
 });
@@ -99,7 +99,7 @@ it('creates a partner portal for an individual sole trader with no introducer gr
         ->users->get(0)->password->toBeNull()
         ->users->get(0)->active->toBe(0)
         ->users->get(0)->userSetting->introducer_email->toBe($individual->email)
-        ->users->get(0)->userSetting->introducer_phone->toBe($individual->phone->value())
+        ->users->get(0)->userSetting->introducer_phone->value()->toBe($individual->phone->value())
         ->users->get(0)->individuals->get(0)->id->toBe($individual->id);
 });
 
@@ -135,7 +135,7 @@ it('creates a partner portal for an individual sole trader with no email address
         ->users->get(0)->password->toBeNull()
         ->users->get(0)->active->toBe(0)
         ->users->get(0)->userSetting->introducer_email->toBe($individual->email)
-        ->users->get(0)->userSetting->introducer_phone->toBe($individual->phone->value())
+        ->users->get(0)->userSetting->introducer_phone->value()->toBe($individual->phone->value())
         ->users->get(0)->individuals->get(0)->id->toBe($individual->id);
 });
 

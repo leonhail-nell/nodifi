@@ -37,7 +37,7 @@ class ReferrerData extends Data
             id: $user->id,
             name: $individual?->display_name ?: $user->name ?: '',
             email: $user->userSetting?->introducer_email ?: '',
-            phone: $user->userSetting?->introducer_phone ?: '',
+            phone: $user->userSetting?->introducer_phone?->formatted() ?: '',
         );
     }
 }

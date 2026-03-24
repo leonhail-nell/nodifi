@@ -30,7 +30,7 @@ final class GetIndividualAvailableRecipientsController
                 ->map(fn (User $user) => new RecipientData(
                     id: $user->id,
                     name: $user->defaultGroup?->introducerOrganisations->first()?->display_name ?: '',
-                    mobilePhone: $user->userSetting->introducer_phone ?? '',
+                    mobilePhone: $user->userSetting?->introducer_phone?->value() ?? '',
                 ));
 
             $recipients = $recipients->merge($introducerRecipients);

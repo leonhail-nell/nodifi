@@ -52,7 +52,7 @@ class SmsData extends Data
             $individual !== null && $mobileNumber !== '' => $individual
                 ->loadMissing('introducerUsers.userSetting', 'introducerUsers.defaultGroup.introducerOrganisations')
                 ->introducerUsers
-                ->first(fn ($user) => $user->userSetting?->introducer_phone === $mobileNumber)
+                ->first(fn ($user) => $user->userSetting?->introducer_phone?->value() === $mobileNumber)
                 ?->defaultGroupOrFail()
                 ?->introducerOrganisations
                 ?->first()

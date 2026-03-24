@@ -28,12 +28,12 @@ final readonly class GetIndividualsController
                 ->individuals()
                 ->when(
                     $view->isAllIntroducers(),
-                    fn (Builder $query) => $query->whereHas('introducerUsers', fn (Builder $query) => $query
-                        ->where('users.active', true)
-                        ->whereHas('defaultGroup', fn (Builder $query) => $query
-                            ->where('groups.active', true)
-                        )
-                    )
+                    fn (Builder $query) => $query
+                        ->select('individuals.*', 'individual_user.user_id as introducer_user_id')
+                        ->join('individual_user', 'individuals.id', '=', 'individual_user.individual_id')
+                        ->join('users', 'individual_user.user_id', '=', 'users.id')
+                        ->join('groups as introducer_groups', 'users.default_group_id', '=', 'introducer_groups.id')
+                        ->where('introducer_groups.active', true)
                 )
                 ->when(
                     $view->isUpcomingBirthdays(),
@@ -106,25 +106,47 @@ final readonly class GetIndividualsController
                             ->lower();
 
                         return $query->where(fn ($query) => $query
-                            ->orWhereRaw('LOWER(first_name) LIKE ?', '%'.$normalizedFilter.'%')
-                            ->orWhereRaw('LOWER(last_name) LIKE ?', '%'.$normalizedFilter.'%')
-                            ->orWhereRaw('CONCAT(LOWER(first_name), " ", LOWER(last_name)) LIKE ?', '%'.$normalizedFilter.'%')
-                            ->orWhereRaw('CONCAT(LOWER(first_name), " ", LOWER(middle_name), " ", LOWER(last_name)) LIKE ?', '%'.$normalizedFilter.'%')
-                            ->orWhereLike('phone', '%'.$normalizedFilter.'%')
-                            ->orWhereRaw('LOWER(email) LIKE ?', '%'.$normalizedFilter.'%')
-                            ->orWhereRaw('LOWER(introducer_primary_email) LIKE ?', '%'.$normalizedFilter.'%')
-                            ->orWhereRaw('LOWER(introducer_secondary_email) LIKE ?', '%'.$normalizedFilter.'%')
+                            ->orWhereRaw('LOWER(individuals.first_name) LIKE ?', '%'.$normalizedFilter.'%')
+                            ->orWhereRaw('LOWER(individuals.last_name) LIKE ?', '%'.$normalizedFilter.'%')
+                            ->orWhereRaw('CONCAT(LOWER(individuals.first_name), " ", LOWER(individuals.last_name)) LIKE ?', '%'.$normalizedFilter.'%')
+                            ->orWhereRaw('CONCAT(LOWER(individuals.first_name), " ", LOWER(individuals.middle_name), " ", LOWER(individuals.last_name)) LIKE ?', '%'.$normalizedFilter.'%')
+                            ->orWhereLike('individuals.phone', '%'.$normalizedFilter.'%')
+                            ->orWhereRaw('LOWER(individuals.email) LIKE ?', '%'.$normalizedFilter.'%')
+                            ->orWhereRaw('LOWER(individuals.introducer_primary_email) LIKE ?', '%'.$normalizedFilter.'%')
+                            ->orWhereRaw('LOWER(individuals.introducer_secondary_email) LIKE ?', '%'.$normalizedFilter.'%')
+                            ->orWhereHas('introducerUsers', fn (Builder $q) => $q
+                                ->where(fn (Builder $q) => $q
+                                    ->orWhereRaw('LOWER(users.first_name) LIKE ?', '%'.$normalizedFilter.'%')
+                                    ->orWhereRaw('LOWER(users.last_name) LIKE ?', '%'.$normalizedFilter.'%')
+                                    ->orWhereRaw('CONCAT(LOWER(users.first_name), " ", LOWER(users.last_name)) LIKE ?', '%'.$normalizedFilter.'%')
+                                )
+                            )
+                            ->orWhereHas('introducerUsers.defaultGroup.introducerOrganisations', fn (Builder $q) => $q
+                                ->where(fn (Builder $q) => $q
+                                    ->orWhereRaw('LOWER(organisations.legal_name) LIKE ?', '%'.$normalizedFilter.'%')
+                                    ->orWhereRaw('LOWER(organisations.business_name) LIKE ?', '%'.$normalizedFilter.'%')
+                                )
+                            )
                         );
                     }
                 )
                 ->with([
                     'people.parentParts',
                     'people.application',
+                    'introducerUsers.userSetting',
+                    'introducerUsers.defaultGroup.introducerOrganisations',
+                    'owner',
                 ])
                 ->paginate(
                     perPage: $request->rowsPerPage(),
                     page: $request->page(),
-                ),
+                )
+                ->through(fn (Individual $individual) => IndividualRowData::fromIndividual(
+                    individual: $individual,
+                    introducerUser: $view->isAllIntroducers()
+                        ? $individual->introducerUsers->firstWhere('id', $individual->getAttribute('introducer_user_id'))
+                        : $individual->introducerUsers->first(),
+                )),
             PaginatedDataCollection::class
         );
     }

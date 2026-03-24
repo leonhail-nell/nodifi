@@ -34,19 +34,23 @@ final readonly class AustralianPhoneNumber implements Castable
         {
             public function get(Model $model, string $key, mixed $value, array $attributes): ?AustralianPhoneNumber
             {
-                return filled($attributes['phone'])
-                    ? AustralianPhoneNumber::make($attributes['phone'])
+                return filled($attributes[$key])
+                    ? AustralianPhoneNumber::make($attributes[$key])
                     : null;
             }
 
             public function set(Model $model, string $key, mixed $value, array $attributes): array
             {
                 if (is_null($value)) {
-                    return ['phone' => null];
+                    return [$key => null];
                 }
 
+                $phoneValue = $value instanceof AustralianPhoneNumber
+                    ? $value->value()
+                    : (string) $value;
+
                 Validator::make(
-                    ['value' => $value->value()],
+                    ['value' => $phoneValue],
                     [
                         'value' => [
                             'required',
@@ -55,7 +59,7 @@ final readonly class AustralianPhoneNumber implements Castable
                     ]
                 )->validate();
 
-                return ['phone' => $value->value()];
+                return [$key => $phoneValue];
             }
         };
     }

@@ -28,7 +28,7 @@ final class IntroducerData extends Data
         return new self(
             type: IntroducerType::Introducer,
             name: $introducer->name ?: '',
-            phone: $introducer->userSetting?->introducer_phone ?: $introducer->phone ?: '',
+            phone: $introducer->userSetting?->introducer_phone?->formatted() ?: $introducer->phone ?: '',
             email: $introducer->userSetting?->introducer_email ?: $introducer->email ?: '',
             crmId: $introducer->individuals()
                 ->where('owning_broker_group_id', $owningBrokerGroup->id)
@@ -42,7 +42,7 @@ final class IntroducerData extends Data
         return new self(
             type: IntroducerType::IntroducerSupport,
             name: $introducerSupport->name ?: '',
-            phone: $introducerSupport->userSetting?->introducer_phone ?: $introducerSupport->phone ?: '',
+            phone: $introducerSupport->userSetting?->introducer_phone?->formatted() ?: $introducerSupport->phone ?: '',
             email: $introducerSupport->userSetting?->introducer_email ?: $introducerSupport->email ?: '',
             crmId: $introducerSupport->individuals()
                 ->where('owning_broker_group_id', $owningBrokerGroup->id)

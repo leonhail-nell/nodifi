@@ -1,6 +1,6 @@
 import FilterListOutlined from '@mui/icons-material/FilterListOutlined';
-import { IconButton, Stack, Tooltip } from '@mui/material';
-import { CrmEnumsListViewOption } from '@nodifi/types';
+import { Box, IconButton, Stack, Tooltip } from '@mui/material';
+import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import {
   individualsFilterSerializer,
   IndividualsFilterSidebar,
@@ -17,8 +17,30 @@ import {
   useSortingState,
   type IndividualsFilterErrors,
 } from '@nodifi/ui';
+import { type VisibilityState } from '@tanstack/react-table';
 import { useQueryState, useQueryStates } from 'nuqs';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+
+const individualsColumnVisibility: Partial<Record<TypeOfCrmEnumsListViewOption, VisibilityState>> = {
+  [CrmEnumsListViewOption.RecentlyViewed]: {
+    introducerPhone: false,
+    introducerEmail: false,
+    organisationName: false,
+    hasPortalAccess: false,
+  },
+  [CrmEnumsListViewOption.All]: {
+    introducerPhone: false,
+    introducerEmail: false,
+    organisationName: false,
+    hasPortalAccess: false,
+  },
+  [CrmEnumsListViewOption.AllIntroducers]: {
+    phone: false,
+    email: false,
+    chips: false,
+    isArchived: false,
+  },
+};
 
 const Individuals = () => {
   const [isFilterSidebarOpen, setIsFilterSidebarOpen] = useState(false);
@@ -37,6 +59,24 @@ const Individuals = () => {
 
   const { sorting, onSortingChange } = useSortingState(filters.sort, filters.order, setFilters);
 
+  const isAllIntroducersView = view === CrmEnumsListViewOption.AllIntroducers;
+  const columnVisibility = individualsColumnVisibility[view] ?? {};
+
+  const handleViewChange = useCallback(
+    (newView: TypeOfCrmEnumsListViewOption) => {
+      setView(newView);
+      if (newView === CrmEnumsListViewOption.AllIntroducers) {
+        setIsFilterSidebarOpen(false);
+        setFilters({
+          createdFrom: null,
+          createdTo: null,
+          showArchived: null,
+        });
+      }
+    },
+    [setView, setFilters]
+  );
+
   return (
     <PageContainer size={false}>
       <Stack direction={'row'} sx={{ height: '100%', width: '100%' }}>
@@ -46,38 +86,42 @@ const Individuals = () => {
               title={'Individuals'}
               variant={'flexible'}
               endAdornment={
-                <Stack direction={'row'} spacing={1}>
-                  {/* TODO: Implement export feature */}
-                  {/* <Tooltip title={'Export'} placement={'top'}>
-                    <IconButton color={'success'}>
-                      <IosShareOutlined />
-                    </IconButton>
-                  </Tooltip> */}
-                  {/* TODO: Implements column filtering */}
-                  {/* <Tooltip title={'Columns'} placement={'top'}>
-                    <IconButton color={'success'}>
-                      <ViewColumnOutlined />
-                    </IconButton>
-                  </Tooltip> */}
-                  <Tooltip title={isFilterSidebarOpen ? 'Hide Filters' : 'Show Filters'} placement={'top'}>
-                    <IconButton
-                      color={'success'}
-                      onClick={() => setIsFilterSidebarOpen(!isFilterSidebarOpen)}
-                      sx={
-                        isFilterSidebarOpen
-                          ? (theme) => ({
-                              backgroundColor: theme.palette.success.lighter,
-                              '.MuiSvgIcon-root': {
-                                fill: theme.palette.success.main,
-                              },
-                            })
-                          : undefined
-                      }
-                    >
-                      <FilterListOutlined />
-                    </IconButton>
-                  </Tooltip>
-                </Stack>
+                !isAllIntroducersView ? (
+                  <Stack direction={'row'} spacing={1}>
+                    {/* TODO: Implement export feature */}
+                    {/* <Tooltip title={'Export'} placement={'top'}>
+                      <IconButton color={'success'}>
+                        <IosShareOutlined />
+                      </IconButton>
+                    </Tooltip> */}
+                    {/* TODO: Implements column filtering */}
+                    {/* <Tooltip title={'Columns'} placement={'top'}>
+                      <IconButton color={'success'}>
+                        <ViewColumnOutlined />
+                      </IconButton>
+                    </Tooltip> */}
+                    <Tooltip title={isFilterSidebarOpen ? 'Hide Filters' : 'Show Filters'} placement={'top'}>
+                      <IconButton
+                        color={'success'}
+                        onClick={() => setIsFilterSidebarOpen(!isFilterSidebarOpen)}
+                        sx={
+                          isFilterSidebarOpen
+                            ? (theme) => ({
+                                backgroundColor: theme.palette.success.lighter,
+                                '.MuiSvgIcon-root': {
+                                  fill: theme.palette.success.main,
+                                },
+                              })
+                            : undefined
+                        }
+                      >
+                        <FilterListOutlined />
+                      </IconButton>
+                    </Tooltip>
+                  </Stack>
+                ) : (
+                  <Box sx={{ height: 40 }} />
+                )
               }
             />
           </PageHeader>
@@ -95,16 +139,19 @@ const Individuals = () => {
               sorting={sorting}
               onSortingChange={onSortingChange}
               view={view}
-              onViewChange={setView}
+              onViewChange={handleViewChange}
+              columnVisibility={columnVisibility}
             />
           </PageContent>
         </Stack>
 
-        <IndividualsFilterSidebar
-          isOpen={isFilterSidebarOpen}
-          onOpenChange={setIsFilterSidebarOpen}
-          errors={filterErrors}
-        />
+        {!isAllIntroducersView && (
+          <IndividualsFilterSidebar
+            isOpen={isFilterSidebarOpen}
+            onOpenChange={setIsFilterSidebarOpen}
+            errors={filterErrors}
+          />
+        )}
       </Stack>
     </PageContainer>
   );

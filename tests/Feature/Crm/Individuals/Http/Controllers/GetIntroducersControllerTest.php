@@ -120,7 +120,7 @@ it('returns individual introducer data for an individual sole trader', function 
             ->soleTraderIntroducerGroup->introducerContacts->toHaveCount(1)
             ->soleTraderIntroducerGroup->introducerContacts->{0}->id->toBe($introducerUser->id)
             ->soleTraderIntroducerGroup->introducerContacts->{0}->email->toBe('introducer@example.com')
-            ->soleTraderIntroducerGroup->introducerContacts->{0}->phone->toBe('0400000000')
+            ->soleTraderIntroducerGroup->introducerContacts->{0}->phone->toBe('0400 000 000')
             ->soleTraderIntroducerGroup->introducerContacts->{0}->roles->toContain('Introducer')
             ->soleTraderIntroducerGroup->applications->toBe([])
             ->soleTraderIntroducerGroup->loans->toBe([])
@@ -185,7 +185,7 @@ it('returns individual introducer data for an individual that is not a sole trad
             ->introducerUsers->{0}->totalCommissions->currency->toBe('$0.00')
             ->introducerUsers->{0}->organisationName->toBe($organisation->display_name)
             ->introducerUsers->{0}->introducerEmail->toBe('introducer@example.com')
-            ->introducerUsers->{0}->introducerPhone->toBe('0412345678')
+            ->introducerUsers->{0}->introducerPhone->toBe('0412 345 678')
             ->introducerUsers->{0}->applications->toBe([])
             ->introducerUsers->{0}->loans->toBe([])
         );
@@ -282,7 +282,7 @@ it('returns individual introducer data for an individual that is a sole trader, 
             ->introducerUsers->{0}->roles->toContain('Support')
             ->introducerUsers->{0}->organisationName->toBe($organisation->display_name)
             ->introducerUsers->{0}->introducerEmail->toBe('org-user@example.com')
-            ->introducerUsers->{0}->introducerPhone->toBe('0400333444')
+            ->introducerUsers->{0}->introducerPhone->toBe('0400 333 444')
         );
 });
 

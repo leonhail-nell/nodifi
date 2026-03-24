@@ -140,6 +140,7 @@ export const DashboardDefaultFilter: DashboardFiltersType = {
 export const LMGAssetFinance = 'LMG Asset Finance';
 
 export const AssetFinanceExchangeLogo = `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-dark.svg`;
+export const AssetFinanceExchangeLogoSmall = `${import.meta.env.VITE_S3_URL}/img/afx-logo-small.svg`;
 
 export const MAX_LOAN_AMOUNT = 99_999_999;
 

@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Models\Model;
 use App\Observers\UserSettingObserver;
 use App\User;
+use App\Values\AustralianPhoneNumber;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -121,7 +122,7 @@ class UserSetting extends Model
         'restrict_to_lightning_lenders' => 'array',
         'api_rate_limit' => 'integer',
         'introducer_email' => 'string',
-        'introducer_phone' => 'string',
+        'introducer_phone' => AustralianPhoneNumber::class,
     ];
 
     public static function foreignKeyName()

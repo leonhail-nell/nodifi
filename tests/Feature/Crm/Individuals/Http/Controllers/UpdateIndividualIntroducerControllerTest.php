@@ -57,7 +57,7 @@ it('updates introducer settings when user setting exists', function () {
         ->introducer->toBe(1)
         ->introducer_support->toBe(1)
         ->introducer_email->toBe('new@example.com')
-        ->introducer_phone->toBe('0411111111');
+        ->introducer_phone->value()->toBe('0411111111');
 });
 
 it('fails if user setting does not exist', function () {
@@ -588,7 +588,7 @@ it('denies updating settings for asset finance exchange introducers', function (
         ->introducer->toBe(0)
         ->introducer_support->toBe(0)
         ->introducer_email->toBe('old@example.com')
-        ->introducer_phone->toBe('0400000000');
+        ->introducer_phone->value()->toBe('0400000000');
 });
 
 it('validates an incorrect email', function () {

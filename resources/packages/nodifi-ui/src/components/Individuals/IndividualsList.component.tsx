@@ -1,6 +1,7 @@
+import AccountCircleOutlined from '@mui/icons-material/AccountCircleOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
-import { Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Chip, Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
 import {
@@ -8,13 +9,13 @@ import {
   type OnChangeFn,
   type RowSelectionState,
   type SortingState,
+  type VisibilityState,
   createColumnHelper,
 } from '@tanstack/react-table';
-import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router-dom';
-import { DateFormat, Modal } from '../../constants';
+import { AssetFinanceExchangeLogoSmall, Modal } from '../../constants';
 import { useBulkArchiveIndividuals, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
@@ -42,6 +43,7 @@ interface IndividualsListProps {
   sorting?: SortingState;
   onSortingChange?: OnChangeFn<SortingState>;
   onBulkEditSuccess?: () => void;
+  columnVisibility?: VisibilityState;
 }
 
 export const IndividualsList = ({
@@ -60,6 +62,15 @@ export const IndividualsList = ({
   sorting = [],
   onSortingChange,
   onBulkEditSuccess,
+  columnVisibility = {
+    introducerPhone: false,
+    introducerEmail: false,
+    isArchived: false,
+    ownerName: false,
+    introducerOrganisationName: false,
+    hasPortalAccess: false,
+    chips: false,
+  },
 }: IndividualsListProps) => {
   const navigate = useNavigate();
   const notifications = useNotifications();
@@ -133,12 +144,15 @@ export const IndividualsList = ({
       ...selectionColumn,
       columnHelper.accessor('name', {
         header: 'Name',
-        minSize: 250,
+        minSize: 200,
         enableSorting: true,
+        meta: {
+          isGrow: true,
+        },
       }),
       columnHelper.accessor('phone', {
         header: 'Phone',
-        size: 200,
+        size: 250,
         enableSorting: true,
       }),
       columnHelper.accessor('email', {
@@ -146,29 +160,79 @@ export const IndividualsList = ({
         size: 250,
         enableSorting: true,
       }),
-      columnHelper.accessor('createdAt', {
-        header: 'Created',
-        size: 180,
-        enableSorting: true,
-        cell: (context) => (
-          <Typography variant="small" noWrap>
-            {context.row.original.createdAt
-              ? format(context.row.original.createdAt, DateFormat.DAY_MONTH_YEAR_TIME)
-              : '-'}
-          </Typography>
-        ),
+      columnHelper.accessor('introducerPhone', {
+        header: 'Phone',
+        size: 200,
+        enableSorting: false,
       }),
-      columnHelper.accessor('updatedAt', {
-        header: 'Updated',
-        size: 180,
-        enableSorting: true,
-        cell: (context) => (
-          <Typography variant="small" noWrap>
-            {context.row.original.updatedAt
-              ? format(context.row.original.updatedAt, DateFormat.DAY_MONTH_YEAR_TIME)
-              : '-'}
-          </Typography>
-        ),
+      columnHelper.accessor('introducerEmail', {
+        header: 'Email',
+        size: 250,
+        enableSorting: false,
+      }),
+      columnHelper.accessor('introducerOrganisationName', {
+        header: 'Organisation',
+        size: 250,
+        enableSorting: false,
+        cell: (context) => {
+          return (
+            <Stack direction={'row'} spacing={1}>
+              {context.row.original.isAfxIntroducer && (
+                <Stack justifyContent={'center'}>
+                  <Box component="img" src={AssetFinanceExchangeLogoSmall} alt="AFX" sx={{ height: 14 }} />
+                </Stack>
+              )}
+              <Typography noWrap>{context.row.original.introducerOrganisationName}</Typography>
+            </Stack>
+          );
+        },
+      }),
+      columnHelper.display({
+        id: 'chips',
+        minSize: 225,
+        enableSorting: false,
+        cell: (context) => {
+          return (
+            <Stack direction={'row'} spacing={1}>
+              {context.row.original.isSoleTrader && (
+                <Chip label={'Sole Trader'} size="small" variant="light" color="info" />
+              )}
+              {context.row.original.isIntroducer && (
+                <Chip label={'Introducer'} size="small" variant="light" color="info" />
+              )}
+            </Stack>
+          );
+        },
+      }),
+      columnHelper.accessor('ownerName', {
+        header: 'Owner',
+        size: 250,
+        enableSorting: false,
+      }),
+      columnHelper.display({
+        id: 'hasPortalAccess',
+        size: 40,
+        meta: {
+          align: 'center',
+          noPadding: true,
+        },
+        cell: (context) =>
+          context.row.original.hasPortalAccess && (
+            <Tooltip title={'Portal access enabled'} placement={'top'}>
+              <Chip
+                icon={<AccountCircleOutlined />}
+                size="small"
+                variant="light"
+                color="success"
+                sx={{
+                  '& .MuiChip-label': { display: 'none' },
+                  '& .MuiChip-icon': { mx: 0 },
+                  width: 26,
+                  height: 26,
+                }}
+              />
+            </Tooltip>
+          ),
       }),
       columnHelper.accessor('isArchived', {
         header: '',
@@ -195,7 +259,7 @@ export const IndividualsList = ({
         ],
       }),
     ],
-    [columnHelper, handleClickIndividual, handleClickArchive, selectionColumn]
+    [selectionColumn, columnHelper, handleClickIndividual, handleClickArchive]
   );
 
   const handleSearch = useCallback(
@@ -240,7 +304,8 @@ export const IndividualsList = ({
         }}
         data={individuals}
         columns={columns}
-        getRowId={(row) => row.id}
+        columnVisibility={columnVisibility}
+        getRowId={(row) => (row.introducerUserId ? `${row.id}-${row.introducerUserId}` : row.id)}
         rowSelectionState={rowSelection}
         onRowSelectionStateChange={setRowSelection}
         onChangeSelectedRows={setSelectedIndividuals}
@@ -285,7 +350,6 @@ export const IndividualsList = ({
           itemsSelected={selectedIndividuals.length}
         />
       )}
-
       <ArchiveIndividualDialog individual={selectedIndividual} />
       <BulkEditIndividualsDialog individuals={selectedIndividuals} onSuccess={handleBulkEditSuccess} />
     </>

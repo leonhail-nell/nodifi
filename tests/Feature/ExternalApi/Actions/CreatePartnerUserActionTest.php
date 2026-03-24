@@ -96,7 +96,7 @@ describe(CreatePartnerUserAction::class, function () {
             ->not->toBeNull()
             ->b2b->toBe(1)
             ->introducer_email->toBe('john.doe@example.com')
-            ->introducer_phone->toBe('0498765432')
+            ->introducer_phone->value()->toBe('0498765432')
             ->introducer->toBeOne();
 
         // Verify password reset token was created
@@ -157,7 +157,7 @@ describe(CreatePartnerUserAction::class, function () {
             ->not->toBeNull()
             ->b2b->toBe(1)
             ->introducer_email->toBe('john.doe@example.com')
-            ->introducer_phone->toBe('0498765432')
+            ->introducer_phone->value()->toBe('0498765432')
             ->introducer->toBeOne();
     })->with([
         [

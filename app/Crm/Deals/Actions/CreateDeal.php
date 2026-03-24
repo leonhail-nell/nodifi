@@ -214,7 +214,7 @@ final readonly class CreateDeal
                 $leadData['introducer_first_name'] = $individual?->first_name ?: $introducerUser->first_name;
                 $leadData['introducer_last_name'] = $individual?->last_name ?: $introducerUser->last_name;
                 $leadData['introducer_email'] = $introducerUser->userSetting?->introducer_email ?: $introducerUser->email;
-                $leadData['introducer_phone'] = $introducerUser->userSetting?->introducer_phone ?: $introducerUser->phone;
+                $leadData['introducer_phone'] = $introducerUser->userSetting?->introducer_phone?->value() ?: $introducerUser->phone;
             }
         }
 

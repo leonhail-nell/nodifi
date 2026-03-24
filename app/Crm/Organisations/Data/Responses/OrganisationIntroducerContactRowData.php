@@ -41,7 +41,7 @@ class OrganisationIntroducerContactRowData extends Data
                 $user->userSetting?->introducer ? 'Introducer' : '',
                 $user->userSetting?->introducer_support ? 'Support' : '',
             ])->filter()->values()->all(),
-            phone: $user->userSetting?->introducer_phone ?: '',
+            phone: $user->userSetting?->introducer_phone?->formatted() ?: '',
             email: $user->userSetting?->introducer_email ?: '',
             numberOfReferrals: $user
                 ->referredApplications()

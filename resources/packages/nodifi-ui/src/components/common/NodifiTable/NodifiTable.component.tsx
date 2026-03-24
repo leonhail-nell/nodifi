@@ -62,6 +62,8 @@ const StyledHeaderCell = styled(TableCell, {
   }),
   width: cellWidth,
   textAlign: cellAlign,
+  paddingLeft: '12px',
+  paddingRight: '12px',
   ...(noPadding && {
     paddingTop: '0px !important',
     paddingBottom: '0px !important',

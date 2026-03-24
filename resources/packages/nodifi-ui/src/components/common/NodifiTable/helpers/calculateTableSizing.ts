@@ -1,5 +1,8 @@
 import { Header } from '@tanstack/react-table';
 
+// Minimum rendered width for cells with standard padding (16px left + 16px right)
+const CELL_HORIZONTAL_PADDING = 32;
+
 function getSize(size = 10, max = Number.MAX_SAFE_INTEGER, min = 10) {
   return Math.max(Math.min(size, max), min);
 }
@@ -47,7 +50,9 @@ export const calculateTableSizing = <DataType>(
     if (column.meta?.isGrow) {
       totalIsGrow += 1;
     } else {
-      totalAvailableWidth -= getSize(column.size, column.maxSize, column.minSize);
+      const size = getSize(column.size, column.maxSize, column.minSize);
+      const effectiveSize = column.meta?.noPadding ? size : Math.max(size, CELL_HORIZONTAL_PADDING);
+      totalAvailableWidth -= effectiveSize;
     }
   });
 
@@ -56,14 +61,15 @@ export const calculateTableSizing = <DataType>(
   columns.forEach((header) => {
     const column = header.column.columnDef;
     if (column.meta?.isGrow) {
-      let calculatedSize = 100;
-      calculatedSize = Math.floor(totalAvailableWidth / totalIsGrow);
+      const calculatedSize = Math.floor(totalAvailableWidth / totalIsGrow);
       const size = getSize(calculatedSize, column.maxSize, column.minSize);
 
       column.size = size;
+      sizing[`${header.column.id}`] = size;
+    } else {
+      const size = Number(column.size);
+      sizing[`${header.column.id}`] = column.meta?.noPadding ? size : Math.max(size, CELL_HORIZONTAL_PADDING);
     }
-
-    sizing[`${header.column.id}`] = Number(column.size);
   });
 
   return sizing;
