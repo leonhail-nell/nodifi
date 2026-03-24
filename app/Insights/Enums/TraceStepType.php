@@ -18,6 +18,8 @@ enum TraceStepType: string
 
     case FinalOutput = 'FinalOutput';
 
+    case LaravelAgent = 'LaravelAgent';
+
     public function morphMapKey(string $suffix): string
     {
         return Str::of($this->value)

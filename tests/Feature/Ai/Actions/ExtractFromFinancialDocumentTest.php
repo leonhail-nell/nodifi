@@ -5,8 +5,11 @@ declare(strict_types=1);
 use App\Ai\Actions\ExtractFromFinancialDocument;
 use App\Ai\Agents\FinancialDocumentReader;
 use App\Ai\Agents\ScorecardCategoriesMapper;
+use App\Insights\Enums\TraceStepType;
+use App\Models\Evaluations\TraceRun;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
+use Laravel\Ai\Providers\GeminiProvider;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -49,4 +52,56 @@ it('runs the extraction', function () {
         ]);
 
     Str::createUuidsNormally();
+});
+
+it('traces the agent calls in the database', function () {
+    FinancialDocumentReader::fake([
+        test()->fixture('ai/financial-document-reader-example-b'),
+    ]);
+
+    ScorecardCategoriesMapper::fake([
+        test()->fixture('ai/scorecard-categories-mapper-example-b'),
+    ]);
+
+    app(ExtractFromFinancialDocument::class)->__invoke(UploadedFile::fake()->create('Foo.pdf'));
+
+    expect(TraceRun::all())
+        ->toHaveCount(2)
+
+        ->get(0)->step_type->toBe(TraceStepType::LaravelAgent)
+        ->get(0)->input_data->agent->toBe(FinancialDocumentReader::class)
+        ->get(0)->input_data->prompt->toBe('')
+        ->get(0)->input_data->attachments->toEqual([
+            'Foo.pdf',
+        ])
+        ->get(0)->input_data->provider->toBe(GeminiProvider::class)
+        ->get(0)->input_data->model->not->toBeNull()
+        ->get(0)->input_data->timeout->toBe(60)
+        ->get(0)->output_data->invokationId->not->toBeNull()
+        ->get(0)->output_data->response->toBe(json_encode(test()->fixture('ai/financial-document-reader-example-b')))
+        ->get(0)->output_data->promptTokens->toBe(0)
+        ->get(0)->output_data->completionTokens->toBe(0)
+        ->get(0)->output_data->reasoningTokens->toBe(0)
+        ->get(0)->output_data->cacheWriteInputTokens->toBe(0)
+        ->get(0)->output_data->cacheReadInputTokens->toBe(0)
+        ->get(0)->started_at->not->toBeNull()
+        ->get(0)->finished_at->not->toBeNull()
+
+        ->get(1)->step_type->toBe(TraceStepType::LaravelAgent)
+        ->get(1)->input_data->agent->toBe(ScorecardCategoriesMapper::class)
+        ->get(1)->input_data->prompt->not->toBe('')
+        ->get(1)->input_data->prompt->not->toBeNull()
+        ->get(1)->input_data->attachments->toEqual([])
+        ->get(1)->input_data->provider->toBe(GeminiProvider::class)
+        ->get(1)->input_data->model->not->toBeNull()
+        ->get(1)->input_data->timeout->toBe(60)
+        ->get(1)->output_data->invokationId->not->toBeNull()
+        ->get(1)->output_data->response->toBe(json_encode(test()->fixture('ai/scorecard-categories-mapper-example-b')))
+        ->get(1)->output_data->promptTokens->toBe(0)
+        ->get(1)->output_data->completionTokens->toBe(0)
+        ->get(1)->output_data->reasoningTokens->toBe(0)
+        ->get(1)->output_data->cacheWriteInputTokens->toBe(0)
+        ->get(1)->output_data->cacheReadInputTokens->toBe(0)
+        ->get(1)->started_at->not->toBeNull()
+        ->get(1)->finished_at->not->toBeNull();
 });

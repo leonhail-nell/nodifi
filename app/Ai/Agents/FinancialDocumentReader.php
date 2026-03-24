@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Ai\Agents;
 
+use App\Ai\Concerns\DefaultMiddleware;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Ai\Attributes\MaxSteps;
 use Laravel\Ai\Attributes\Provider;
 use Laravel\Ai\Attributes\Temperature;
 use Laravel\Ai\Attributes\UseCheapestModel;
 use Laravel\Ai\Contracts\Agent;
+use Laravel\Ai\Contracts\HasMiddleware;
 use Laravel\Ai\Contracts\HasStructuredOutput;
 use Laravel\Ai\Enums\Lab;
 use Laravel\Ai\Promptable;
@@ -21,8 +23,9 @@ use Stringable;
 #[MaxSteps(1)]
 // https://ai.google.dev/gemini-api/docs/gemini-3#temperature
 #[Temperature(1)]
-class FinancialDocumentReader implements Agent, HasStructuredOutput
+class FinancialDocumentReader implements Agent, HasMiddleware, HasStructuredOutput
 {
+    use DefaultMiddleware;
     use Promptable;
 
     public function instructions(): Stringable|string

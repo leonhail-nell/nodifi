@@ -18,11 +18,13 @@ use App\Insights\Data\DriversLicenceInsight;
 use App\Insights\Data\EmploymentInsight;
 use App\Insights\Data\TraceInputs\ConverseWithBedrockInputData;
 use App\Insights\Data\TraceInputs\DecomposeQueryInputData;
+use App\Insights\Data\TraceInputs\LaravelAgentInputData;
 use App\Insights\Data\TraceInputs\RetrieveQueriesInputData;
 use App\Insights\Data\TraceInputs\UserQueryInputData;
 use App\Insights\Data\TraceOutputs\ConverseWithBedrockOutputData;
 use App\Insights\Data\TraceOutputs\DecomposeQueryOutputData;
 use App\Insights\Data\TraceOutputs\FailedStepOutputData;
+use App\Insights\Data\TraceOutputs\LaravelAgentOutputData;
 use App\Insights\Data\TraceOutputs\RetrieveQueriesOutputData;
 use App\Insights\Enums\InsightType;
 use App\Insights\Enums\TraceStepType;
@@ -52,6 +54,8 @@ class LaravelDataProvider extends ServiceProvider
             TraceStepType::Retrieval->morphMapKey('output') => RetrieveQueriesOutputData::class,
             TraceStepType::LlmGeneration->morphMapKey('input') => ConverseWithBedrockInputData::class,
             TraceStepType::LlmGeneration->morphMapKey('output') => ConverseWithBedrockOutputData::class,
+            TraceStepType::LaravelAgent->morphMapKey('input') => LaravelAgentInputData::class,
+            TraceStepType::LaravelAgent->morphMapKey('output') => LaravelAgentOutputData::class,
             'failed_step_output_data' => FailedStepOutputData::class,
         ]);
     }
