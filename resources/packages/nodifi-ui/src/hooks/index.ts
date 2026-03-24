@@ -513,9 +513,11 @@ export { usePropertyDevelopmentFundingWorksheetForm } from './PropertyDevelopmen
 export { usePropertyDevelopmentFundingWorksheetFormExport } from './PropertyDevelopmentFundingWorksheet/usePropertyDevelopmentFundingWorksheetFormExport';
 
 // Reports
+export { useGetPipelineNotSettled } from './CrmDashboard/useGetPipelineNotSettled';
 export { useGetPipelineNotSettledAggregates } from './CrmDashboard/useGetPipelineNotSettledAggregates';
 export { useGetPipelineNotSettledExpanded } from './CrmDashboard/useGetPipelineNotSettledExpanded';
 export { useGetPipelineSettlementAggregates } from './CrmDashboard/useGetPipelineSettlementAggregates';
+export { useGetPipelineSettlements } from './CrmDashboard/useGetPipelineSettlements';
 export { useGetPipelineSettlementsExpanded } from './CrmDashboard/useGetPipelineSettlementsExpanded';
 
 // Quotes

@@ -1,6 +1,7 @@
 import { Divider, Stack, Typography } from '@mui/material';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import {
+  BrokerPipelineSection,
   ConversionRatesSection,
   DateFormat,
   DealOverviewSection,
@@ -10,15 +11,14 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  PipelineSection,
   StatCard,
   useCurrentUser,
   useGetCrmDashboardActiveDeals,
   useGetCrmDashboardConversionRates,
   useGetCrmDashboardDealOverview,
   useGetCrmDashboardFinancialYear,
-  useGetPipelineNotSettledAggregates,
-  useGetPipelineSettlementAggregates,
+  useGetPipelineNotSettled,
+  useGetPipelineSettlements,
 } from '@nodifi/ui';
 import { endOfDay, format, startOfMonth } from 'date-fns';
 import { useQueryStates } from 'nuqs';
@@ -55,19 +55,15 @@ const BrokerDashboard = () => {
     enabled,
   });
 
-  const { data: pipelineSettlementAggregates, isFetching: isFetchingPipelineSettlementAggregates } =
-    useGetPipelineSettlementAggregates({
-      brokers: currentUser ? [currentUser.user] : [],
-      lastMonth: filters.lastMonth ?? false,
-      enabled,
-    });
+  const { data: pipelineSettlements, isFetching: isFetchingPipelineSettlements } = useGetPipelineSettlements({
+    lastMonth: filters.lastMonth ?? false,
+    enabled,
+  });
 
-  const { data: pipelineNotSettledAggregates, isFetching: isFetchingPipelineNotSettledAggregates } =
-    useGetPipelineNotSettledAggregates({
-      brokers: currentUser ? [currentUser.user] : [],
-      lastMonth: filters.lastMonth ?? false,
-      enabled,
-    });
+  const { data: pipelineNotSettled, isFetching: isFetchingPipelineNotSettled } = useGetPipelineNotSettled({
+    lastMonth: filters.lastMonth ?? false,
+    enabled,
+  });
 
   const { data: financialYear, isFetching: isFetchingFinancialYear } = useGetCrmDashboardFinancialYear({
     userIds,
@@ -114,17 +110,17 @@ const BrokerDashboard = () => {
 
           <Divider sx={{ mx: 1, my: 2 }} />
 
-          <PipelineSection
-            settlements={pipelineSettlementAggregates}
-            isSettlementsLoading={isFetchingPipelineSettlementAggregates}
+          <BrokerPipelineSection
+            settlements={pipelineSettlements}
+            isSettlementsLoading={isFetchingPipelineSettlements}
             onViewMoreSettlements={() =>
               navigate({
                 pathname: paths.dashboard.broker.pipelineSettlements.href(),
                 search: dashboardSerializer(filters),
               })
             }
-            projected={pipelineNotSettledAggregates}
-            isNotSettledLoading={isFetchingPipelineNotSettledAggregates}
+            projected={pipelineNotSettled}
+            isNotSettledLoading={isFetchingPipelineNotSettled}
             onViewMoreNotSettled={() =>
               navigate({
                 pathname: paths.dashboard.broker.pipelineNotSettled.href(),
