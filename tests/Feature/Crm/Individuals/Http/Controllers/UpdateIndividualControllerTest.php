@@ -266,6 +266,112 @@ it('can update an individual', function () {
         ->introducer_bank_account_number->toBe('0987654321');
 });
 
+it('clears address fields when null values are passed', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = $this->resolveActor('user');
+
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup);
+
+    $individual = Individual::factory()
+        ->ownedBy($broker)
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create([
+            'first_name' => 'John',
+            'last_name' => 'Smith',
+            'is_sole_trader' => false,
+            'introducer_agreement_type' => IntroducerAgreementType::None,
+            'residential_address_id' => Address::factory()->create([
+                'street_number' => '123',
+                'street_name' => 'Test',
+                'street_type' => 'Street',
+                'suburb' => 'Adelaide',
+                'state' => 'South Australia',
+                'postcode' => '5000',
+            ])->id,
+        ]);
+
+    actingAs($broker);
+
+    patchJson(
+        uri: route('api.v2.individuals.update', [
+            'individual' => $individual->id,
+        ]),
+        data: [
+            'firstName' => 'John',
+            'lastName' => 'Smith',
+            'isSoleTrader' => false,
+            'introducerAgreementType' => IntroducerAgreementType::None->value,
+            'residentialAddress' => [
+                'streetNumber' => null,
+                'streetName' => null,
+                'streetType' => null,
+                'suburb' => null,
+                'postcode' => null,
+                'state' => null,
+            ],
+        ],
+    )->assertOk();
+
+    $individual->refresh();
+
+    expect($individual->residentialAddress)
+        ->street_number->toBeNull()
+        ->street_name->toBeNull()
+        ->street_type->toBeNull()
+        ->suburb->toBeNull()
+        ->state->toBeNull()
+        ->postcode->toBeNull();
+});
+
+it('does not create empty addresses when address is not provided', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = $this->resolveActor('user');
+
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup);
+
+    $individual = Individual::factory()
+        ->ownedBy($broker)
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create([
+            'first_name' => 'John',
+            'last_name' => 'Smith',
+            'is_sole_trader' => false,
+            'introducer_agreement_type' => IntroducerAgreementType::None,
+            'residential_address_id' => null,
+        ]);
+
+    expect($individual->residential_address_id)->toBeNull();
+
+    $addressCountBefore = Address::count();
+
+    actingAs($broker);
+
+    patchJson(
+        uri: route('api.v2.individuals.update', [
+            'individual' => $individual->id,
+        ]),
+        data: [
+            'firstName' => 'John',
+            'lastName' => 'Smith',
+            'isSoleTrader' => false,
+            'introducerAgreementType' => IntroducerAgreementType::None->value,
+        ],
+    )->assertOk();
+
+    $individual->refresh();
+
+    expect($individual->residential_address_id)->toBeNull()
+        ->and(Address::count())->toBe($addressCountBefore);
+});
+
 it('configures a partner portal if required', function () {
     $brokerGroup = Group::factory()
         ->newcrm()

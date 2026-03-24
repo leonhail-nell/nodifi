@@ -32,12 +32,18 @@ final readonly class UpdateIndividualController
             email: $request->input('email'),
             dateOfBirth: $request->date('dateOfBirth'),
             isSoleTrader: $request->boolean('isSoleTrader'),
-            residentialAddress: FullAddress::fromArray($request->array('residentialAddress')),
-            postalAddress: FullAddress::fromArray($request->array('postalAddress')),
+            residentialAddress: filled($request->array('residentialAddress'))
+                ? FullAddress::fromArray($request->array('residentialAddress'))
+                : null,
+            postalAddress: filled($request->array('postalAddress'))
+                ? FullAddress::fromArray($request->array('postalAddress'))
+                : null,
             abn: $request->input('abn'),
             legalEntityName: $request->input('legalEntityName'),
             businessName: $request->input('businessName'),
-            primaryBusinessLocation: FullAddress::fromArray($request->array('primaryBusinessLocation')),
+            primaryBusinessLocation: filled($request->array('primaryBusinessLocation'))
+                ? FullAddress::fromArray($request->array('primaryBusinessLocation'))
+                : null,
             website: $request->input('website'),
             abnRegistrationDate: $request->date('abnRegistrationDate'),
             gstRegistrationDate: $request->date('gstRegistrationDate'),
