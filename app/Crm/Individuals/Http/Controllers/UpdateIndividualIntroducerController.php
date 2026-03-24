@@ -9,6 +9,7 @@ use App\Models\Crm\Individual;
 use App\User;
 use App\Values\AustralianPhoneNumber;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\ValidationException;
 
 final readonly class UpdateIndividualIntroducerController
 {
@@ -20,6 +21,20 @@ final readonly class UpdateIndividualIntroducerController
         Gate::denyIf(
             condition: $introducerUser->defaultGroupOrFail()->usesAfx(),
             message: 'Cannot modify Asset Finance Exchange introducers.'
+        );
+
+        throw_if(
+            condition: $request->filled('email') && User::query()
+                ->where('email', $request->input('email'))
+                ->where('id', '!=', $introducerUser->id)
+                ->whereHas('defaultGroup', fn ($q) => $q->where(
+                    'destination_group_id',
+                    $introducerUser->defaultGroupOrFail()->destination_group_id,
+                ))
+                ->exists(),
+            exception: ValidationException::withMessages([
+                'email' => 'Unable to create user as another already exists with the same email address.',
+            ]),
         );
 
         // Disable the user's login if they are not an introducer or

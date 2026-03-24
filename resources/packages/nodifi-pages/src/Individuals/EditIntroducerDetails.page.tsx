@@ -131,9 +131,9 @@ const EditIntroducerDetails = () => {
             });
             navigate(paths.individuals.individual.introducer.introducer.href(individual, introducer));
           },
-          onError: () => {
+          onError: (error) => {
             addNotification({
-              description: 'Failed to update introducer details.',
+              description: getServerError(error),
               severity: 'error',
             });
           },
@@ -172,9 +172,9 @@ const EditIntroducerDetails = () => {
               }
             );
           },
-          onError: () => {
+          onError: (error) => {
             addNotification({
-              description: 'Failed to update introducer details.',
+              description: getServerError(error),
               severity: 'error',
             });
           },

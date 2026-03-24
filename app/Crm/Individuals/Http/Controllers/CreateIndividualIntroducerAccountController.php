@@ -34,6 +34,20 @@ final readonly class CreateIndividualIntroducerAccountController
             ]),
         );
 
+        throw_if(
+            condition: User::query()
+                ->where('email', $introducerUser->userSetting->introducer_email)
+                ->where('id', '!=', $introducerUser->id)
+                ->whereHas('defaultGroup', fn ($q) => $q->where(
+                    'destination_group_id',
+                    $introducerUser->defaultGroupOrFail()->destination_group_id,
+                ))
+                ->exists(),
+            exception: ValidationException::withMessages([
+                'introducerUser' => 'Unable to create user as another already exists with the same email address.',
+            ]),
+        );
+
         // The introducer user is already created at this point, we simply
         // need to provision it by setting it to `active`, and send the
         // account creation email.

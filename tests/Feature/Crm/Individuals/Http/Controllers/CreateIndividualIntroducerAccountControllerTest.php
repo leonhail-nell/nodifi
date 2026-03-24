@@ -402,6 +402,155 @@ it('sets the account email address when provisioning', function () {
         ->active->toBe(1);
 });
 
+it('rejects provisioning when another user in the same broker scope has the same email', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $introducerGroup = Group::factory()->newcrm()->create([
+        'destination_group_id' => $brokerGroup->id,
+    ]);
+
+    $existingUser = User::factory()->create([
+        'email' => 'duplicate@example.com',
+        'default_group_id' => $introducerGroup->id,
+    ]);
+
+    $introducerUser = User::factory()->create([
+        'password' => null,
+        'active' => false,
+        'default_group_id' => $introducerGroup->id,
+    ]);
+    $introducerUser->individuals()->attach($individual);
+
+    $introducerUser->userSetting->update([
+        'introducer_email' => 'duplicate@example.com',
+    ]);
+
+    actingAs($broker)
+        ->postJson(
+            uri: route('api.v2.individuals.introducers.create-account', [
+                'individual' => $individual->id,
+                'introducerUser' => $introducerUser->id,
+            ]),
+        )
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['introducerUser']);
+
+    expect($introducerUser->fresh())
+        ->active->toBe(0);
+
+    expect($introducerUser->individuals()->first())
+        ->pivot->provisioned_at->toBeNull();
+});
+
+it('allows provisioning when another user is in a different broker scope', function () {
+    $brokerGroupA = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $brokerGroupB = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroupA);
+    $broker->defaultGroup()->associate($brokerGroupA)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroupA)
+        ->create();
+
+    $introducerGroupA = Group::factory()->newcrm()->create([
+        'destination_group_id' => $brokerGroupA->id,
+    ]);
+
+    $introducerGroupB = Group::factory()->newcrm()->create([
+        'destination_group_id' => $brokerGroupB->id,
+    ]);
+
+    User::factory()->create([
+        'email' => 'shared@example.com',
+        'default_group_id' => $introducerGroupB->id,
+    ]);
+
+    $introducerUser = User::factory()->create([
+        'password' => null,
+        'active' => false,
+        'default_group_id' => $introducerGroupA->id,
+    ]);
+    $introducerUser->individuals()->attach($individual);
+
+    $introducerUser->userSetting->update([
+        'introducer_email' => 'shared@example.com',
+    ]);
+
+    actingAs($broker)
+        ->postJson(
+            uri: route('api.v2.individuals.introducers.create-account', [
+                'individual' => $individual->id,
+                'introducerUser' => $introducerUser->id,
+            ]),
+        )
+        ->assertNoContent();
+
+    expect($introducerUser->fresh())
+        ->active->toBe(1);
+});
+
+it('blocks provisioning even when the existing duplicate user is inactive', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $introducerGroup = Group::factory()->newcrm()->create([
+        'destination_group_id' => $brokerGroup->id,
+    ]);
+
+    User::factory()->create([
+        'email' => 'duplicate@example.com',
+        'active' => false,
+        'default_group_id' => $introducerGroup->id,
+    ]);
+
+    $introducerUser = User::factory()->create([
+        'password' => null,
+        'active' => false,
+        'default_group_id' => $introducerGroup->id,
+    ]);
+    $introducerUser->individuals()->attach($individual);
+
+    $introducerUser->userSetting->update([
+        'introducer_email' => 'duplicate@example.com',
+    ]);
+
+    actingAs($broker)
+        ->postJson(
+            uri: route('api.v2.individuals.introducers.create-account', [
+                'individual' => $individual->id,
+                'introducerUser' => $introducerUser->id,
+            ]),
+        )
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['introducerUser']);
+});
+
 it('fails if there is no email address', function () {
     $brokerGroup = Group::factory()
         ->newcrm()

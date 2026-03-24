@@ -591,6 +591,154 @@ it('denies updating settings for asset finance exchange introducers', function (
         ->introducer_phone->value()->toBe('0400000000');
 });
 
+it('rejects update when another user in the same broker scope has the same email', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $introducerGroup = Group::factory()->newcrm()->create([
+        'destination_group_id' => $brokerGroup->id,
+    ]);
+
+    User::factory()->create([
+        'email' => 'duplicate@example.com',
+        'default_group_id' => $introducerGroup->id,
+    ]);
+
+    $user = User::factory()->create([
+        'default_group_id' => $introducerGroup->id,
+    ]);
+    $user->individuals()->attach($individual);
+
+    $user->userSetting->update([
+        'introducer_email' => 'old@example.com',
+    ]);
+
+    actingAs($broker)
+        ->patchJson(
+            uri: route('api.v2.individuals.introducers.update', [
+                'individual' => $individual->id,
+                'introducerUser' => $user->id,
+            ]),
+            data: [
+                'introducer' => true,
+                'introducerSupport' => true,
+                'email' => 'duplicate@example.com',
+                'phone' => '0400000000',
+            ],
+        )
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['email']);
+
+    expect($user->userSetting->fresh())
+        ->introducer_email->toBe('old@example.com');
+});
+
+it('allows update when email matches a user in a different broker scope', function () {
+    $brokerGroupA = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $brokerGroupB = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroupA);
+    $broker->defaultGroup()->associate($brokerGroupA)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroupA)
+        ->create();
+
+    $introducerGroupA = Group::factory()->newcrm()->create([
+        'destination_group_id' => $brokerGroupA->id,
+    ]);
+
+    $introducerGroupB = Group::factory()->newcrm()->create([
+        'destination_group_id' => $brokerGroupB->id,
+    ]);
+
+    User::factory()->create([
+        'email' => 'shared@example.com',
+        'default_group_id' => $introducerGroupB->id,
+    ]);
+
+    $user = User::factory()->create([
+        'default_group_id' => $introducerGroupA->id,
+    ]);
+    $user->individuals()->attach($individual);
+
+    actingAs($broker)
+        ->patchJson(
+            uri: route('api.v2.individuals.introducers.update', [
+                'individual' => $individual->id,
+                'introducerUser' => $user->id,
+            ]),
+            data: [
+                'introducer' => true,
+                'introducerSupport' => true,
+                'email' => 'shared@example.com',
+                'phone' => '0400000000',
+            ],
+        )
+        ->assertNoContent();
+
+    expect($user->userSetting->fresh())
+        ->introducer_email->toBe('shared@example.com');
+});
+
+it('allows update when email is null', function () {
+    $brokerGroup = Group::factory()
+        ->newcrm()
+        ->create();
+
+    $broker = User::factory()->create();
+    $broker->groups()->attach($brokerGroup);
+    $broker->defaultGroup()->associate($brokerGroup)->save();
+
+    $individual = Individual::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create();
+
+    $introducerGroup = Group::factory()->newcrm()->create([
+        'destination_group_id' => $brokerGroup->id,
+    ]);
+
+    User::factory()->create([
+        'email' => 'existing@example.com',
+        'default_group_id' => $introducerGroup->id,
+    ]);
+
+    $user = User::factory()->create([
+        'default_group_id' => $introducerGroup->id,
+    ]);
+    $user->individuals()->attach($individual);
+
+    actingAs($broker)
+        ->patchJson(
+            uri: route('api.v2.individuals.introducers.update', [
+                'individual' => $individual->id,
+                'introducerUser' => $user->id,
+            ]),
+            data: [
+                'introducer' => true,
+                'introducerSupport' => true,
+                'email' => null,
+                'phone' => '0400000000',
+            ],
+        )
+        ->assertNoContent();
+});
+
 it('validates an incorrect email', function () {
     $brokerGroup = Group::factory()
         ->newcrm()
