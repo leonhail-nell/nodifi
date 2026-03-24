@@ -32,6 +32,7 @@
     "guzzlehttp/guzzle": "^7.9.2",
     "kaiserkiwi/nova-queue-management": "^1.4.0",
     "konnco/pdf-merge": "^2.2.3",
+    "laravel/ai": "^0.3.2",
     "laravel/fortify": "^1.25",
     "laravel/framework": "^12.53",
     "laravel/horizon": "^5.30.2",
