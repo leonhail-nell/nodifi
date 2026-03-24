@@ -18,7 +18,10 @@ final class SyncOrganisationWithMyCrmJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public function __construct(public readonly Organisation $organisation) {}
+    public function __construct(public readonly Organisation $organisation)
+    {
+        $this->afterCommit();
+    }
 
     public function handle(SyncOrganisationWithMyCrm $service): void
     {

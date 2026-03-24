@@ -587,7 +587,11 @@ it('does dispatches sync job when owner lacks mycrm_id but makes no changes', fu
         isSoleTrader: false,
     );
 
-    Bus::assertDispatched(SyncIndividualWithMyCrmJob::class);
+    Bus::assertDispatched(function (SyncIndividualWithMyCrmJob $job) use ($updated) {
+        expect($job->individual->is($updated))->toBeTrue();
+
+        return true;
+    });
 
     expect($updated)
         ->toBeInstanceOf(Individual::class)
@@ -685,7 +689,11 @@ it('does dispatches sync job when changing to owner without mycrm_id but makes n
         ownedByUser: $newOwnerWithoutMyCrm,
     );
 
-    Bus::assertDispatched(SyncIndividualWithMyCrmJob::class);
+    Bus::assertDispatched(function (SyncIndividualWithMyCrmJob $job) use ($updated) {
+        expect($job->individual->is($updated))->toBeTrue();
+
+        return true;
+    });
 
     expect($updated)
         ->toBeInstanceOf(Individual::class)

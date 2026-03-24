@@ -18,7 +18,10 @@ final class SyncIndividualWithMyCrmJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public function __construct(public readonly Individual $individual) {}
+    public function __construct(public readonly Individual $individual)
+    {
+        $this->afterCommit();
+    }
 
     public function handle(SyncIndividualWithMyCrm $service): void
     {

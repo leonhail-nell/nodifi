@@ -449,7 +449,11 @@ it('does dispatches sync job when owner lacks mycrm_id but makes no changes', fu
         email: 'jane@example.test',
     );
 
-    Bus::assertDispatched(SyncIndividualWithMyCrmJob::class);
+    Bus::assertDispatched(function (SyncIndividualWithMyCrmJob $job) use ($individual) {
+        expect($job->individual->is($individual))->toBeTrue();
+
+        return true;
+    });
 
     expect($individual)
         ->toBeInstanceOf(Individual::class)

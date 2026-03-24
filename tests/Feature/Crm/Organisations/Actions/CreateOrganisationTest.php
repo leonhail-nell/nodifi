@@ -256,7 +256,11 @@ describe(CreateOrganisation::class, function () {
                 legalName: 'Test Company Pty Ltd',
             );
 
-            Bus::assertDispatched(SyncOrganisationWithMyCrmJob::class);
+            Bus::assertDispatched(function (SyncOrganisationWithMyCrmJob $job) use ($organisation) {
+                expect($job->organisation->is($organisation))->toBeTrue();
+
+                return true;
+            });
 
             expect($organisation)
                 ->owning_user_id->toBe($owner->id)
