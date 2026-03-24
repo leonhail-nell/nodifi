@@ -7678,12 +7678,6 @@ parameters:
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
-			path: app/Events/Application/Template.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
 			path: app/Events/Application/Updated.php
 
 		-
@@ -18343,12 +18337,6 @@ parameters:
 			path: app/Nodifi/Initialisers/ApplicationInitialiser.php
 
 		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 1
-			path: app/Nodifi/Initialisers/ApplicationInitialiser.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
@@ -19691,6 +19679,48 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Nodifi/Services/AppTemplateService.php
+
+		-
+			message: '#^Cannot access property \$calculation on App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\>\|null\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: app/Nodifi/Services/CalculateService.php
+
+		-
+			message: '#^Cannot access property \$id on App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\>\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Nodifi/Services/CalculateService.php
+
+		-
+			message: '#^Cannot access property \$id on App\\Models\\Application\\Calculation\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Nodifi/Services/CalculateService.php
+
+		-
+			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
+			identifier: ergebnis.declareStrictTypes
+			count: 1
+			path: app/Nodifi/Services/CalculateService.php
+
+		-
+			message: '#^Parameter \#1 \$application of static method App\\Nodifi\\CalculationEngine\:\:calculateValuesInApplication\(\) expects App\\Models\\Application\\Application, App\\Models\\Application\\Application\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Application\\Application\>\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Nodifi/Services/CalculateService.php
+
+		-
+			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
+			identifier: ergebnis.declareStrictTypes
+			count: 1
+			path: app/Nodifi/Services/EvaluateStepStatesService.php
+
+		-
+			message: '#^Offset ''flow'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: app/Nodifi/Services/EvaluateStepStatesService.php
 
 		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'

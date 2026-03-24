@@ -1,31 +1,21 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Events\Application;
 
+use App\Models\Application\Application;
 use App\User;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Foundation\Events\Dispatchable;
 
-class Template
+final readonly class Template
 {
-    public $application;
+    use Dispatchable;
 
-    public ?string $eventName;
-
-    public $template;
-
-    public ?User $user;
-
-    /**
-     * Create a new event instance.
-     *
-     * @return void
-     */
-    public function __construct($sourceApp, $template)
-    {
-        $this->user = Auth::user();
-        $this->application = $sourceApp;
-        $this->template = $template;
-
-        $this->eventName = $sourceApp::EVENTS['template'] ?? null;
-    }
+    public function __construct(
+        public Application $application,
+        public string $template,
+        public ?User $user = null,
+        public string $eventName = Application::EVENTS['template'],
+    ) {}
 }

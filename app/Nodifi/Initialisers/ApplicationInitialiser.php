@@ -2,19 +2,17 @@
 
 namespace App\Nodifi\Initialisers;
 
+use App\Actions\Applications\ApplyTemplate;
 use App\Actions\Applications\CalculateApplication;
 use App\Events\Application\Created;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\Group;
 use App\Models\Application\Occupancy;
-use App\Nodifi\Services\AppTemplateService;
 use Illuminate\Support\Facades\Event;
 
 abstract class ApplicationInitialiser
 {
-    protected Application $application;
-
     /** @var array<string, mixed> */
     protected array $applicants = [];
 
@@ -29,14 +27,16 @@ abstract class ApplicationInitialiser
     /** @var array<string, mixed> */
     protected array $assisterSub = [];
 
-    public function __construct(Application $application)
-    {
-        $this->application = $application;
-    }
+    public function __construct(
+        protected Application $application,
+        protected readonly ApplyTemplate $applyTemplate,
+    ) {}
 
     public static function make(Application $application): self
     {
-        return new static($application);
+        return app(static::class, [
+            'application' => $application,
+        ]);
     }
 
     abstract protected function associateApplicants(): void;
@@ -122,7 +122,7 @@ abstract class ApplicationInitialiser
      */
     protected function initialise(): void
     {
-        AppTemplateService::makeTemplate($this->application, $this->template());
+        $this->applyTemplate->__invoke($this->application, $this->template());
     }
 
     /**

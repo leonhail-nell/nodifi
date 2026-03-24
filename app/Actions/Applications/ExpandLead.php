@@ -14,7 +14,6 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Form;
-use App\Nodifi\Services\AppTemplateService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -73,7 +72,7 @@ final readonly class ExpandLead
         $application = $this->resolveApplication($lead);
 
         return DB::transaction(function () use ($lead, $application, $applicationType): Application {
-            AppTemplateService::makeTemplate($application, $applicationType);
+            app(ApplyTemplate::class)->__invoke($application, $applicationType);
 
             $this->mapLeadDataToApplication($lead, $application, $applicationType);
 
