@@ -624,7 +624,7 @@ it('falls back to introducer phone from user settings when user phone is empty',
         ->assertOk()
         ->tap(
             fn (TestResponse $response) => expect($response->json('introducerDetails.introducer.phone'))
-                ->toBe('0499 999 999')
+                ->toBe('0499999999')
         );
 });
 

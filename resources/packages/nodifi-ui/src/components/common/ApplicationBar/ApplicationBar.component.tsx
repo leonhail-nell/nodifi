@@ -95,10 +95,8 @@ export const ApplicationBar = () => {
       [paths.applications.path]: [
         ...(applicationData?.applicationFormType === 'individual' ? [applicationBarTabs.contacts] : []),
         applicationBarTabs.actions,
-        ...(isNewCrm
-          ? [...(applicationData?.introducerDetails ? [applicationBarTabs.introducer] : []), applicationBarTabs.todo]
-          : []),
-
+        applicationBarTabs.introducer,
+        ...(isNewCrm ? [applicationBarTabs.todo] : []),
         ...(isNewCrm || isStandalone ? [applicationBarTabs.scratch, applicationBarTabs.sms] : []),
       ],
       [paths.individuals.path]: [
@@ -110,7 +108,7 @@ export const ApplicationBar = () => {
       [paths.organisations.path]: [applicationBarTabs.actions, applicationBarTabs.scratch],
       [paths.groups.path]: [applicationBarTabs.scratch],
     }),
-    [applicationData?.applicationFormType, applicationData?.introducerDetails, isNewCrm, isStandalone]
+    [applicationData?.applicationFormType, isNewCrm, isStandalone]
   );
 
   const entityType = useMemo(() => {
@@ -133,7 +131,7 @@ export const ApplicationBar = () => {
       case applicationBarTabs.actions.id:
         return <ActionsContent />;
       case applicationBarTabs.introducer.id:
-        return <IntroducerContent introducerData={applicationData?.introducerDetails} />;
+        return <IntroducerContent application={application} introducerData={applicationData?.introducerDetails} />;
       case applicationBarTabs.marketing.id:
         return <MarketingContent />;
       case applicationBarTabs.todo.id:

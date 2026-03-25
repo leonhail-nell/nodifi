@@ -3,13 +3,16 @@ import EmailOutlined from '@mui/icons-material/EmailOutlined';
 import OpenInNewOutlined from '@mui/icons-material/OpenInNewOutlined';
 import PhoneOutlined from '@mui/icons-material/PhoneOutlined';
 import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
-import { Box, IconButton, Stack, SvgIcon, Typography } from '@mui/material';
+import { Box, Button, IconButton, Stack, SvgIcon, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
 import { EnumsApplicationsIntroducerType, TypeOfEnumsApplicationsIntroducerType } from '@nodifi/types';
 import { formatCurrency, formatPhoneWithPattern } from '@nodifi/utils';
-import { memo, useCallback } from 'react';
+import { memo, useCallback, useMemo } from 'react';
+import { Modal } from '../../../constants';
+import { useModal } from '../../../hooks';
+import { SetIntroducerDrawer } from './SetIntroducerDrawer.component';
 
 const DetailRow = memo(
   ({
@@ -138,20 +141,45 @@ const IntroducerItem = memo(({ introducer }: IntroducerItemProps) => {
   );
 });
 
-export const IntroducerContent = ({
-  introducerData,
-}: {
+interface IntroducerContentProps {
+  application?: string;
   introducerData?: App.Data.Applications.IntroducerDetailsData | null;
-}) => {
-  return (
-    <Stack spacing={1} sx={{ pb: 2 }}>
-      <Typography variant={'h6'}>Introducer Details</Typography>
+}
 
-      <Stack spacing={2}>
-        {introducerData?.introducer && <IntroducerItem introducer={introducerData.introducer} />}
-        {introducerData?.introducerSupport && <IntroducerItem introducer={introducerData.introducerSupport} />}
-        {introducerData?.organisation && <IntroducerItem introducer={introducerData.organisation} />}
+export const IntroducerContent = ({ application, introducerData }: IntroducerContentProps) => {
+  const [openSetIntroducerDrawer] = useModal(Modal.SetIntroducerDrawer);
+
+  const hasIntroducerDetails = useMemo(
+    () => introducerData?.introducer || introducerData?.introducerSupport || introducerData?.organisation,
+    [introducerData]
+  );
+
+  return (
+    <Stack spacing={2}>
+      <Stack spacing={1}>
+        <Typography variant={'h6'}>Introducer Details</Typography>
+        {hasIntroducerDetails ? (
+          <Stack spacing={2}>
+            {introducerData?.introducer && <IntroducerItem introducer={introducerData.introducer} />}
+            {introducerData?.introducerSupport && <IntroducerItem introducer={introducerData.introducerSupport} />}
+            {introducerData?.organisation && <IntroducerItem introducer={introducerData.organisation} />}
+          </Stack>
+        ) : (
+          <Typography color={'text.secondary'}>No Introducer Set.</Typography>
+        )}
       </Stack>
+
+      <Box>
+        <Button
+          variant={'text'}
+          color={'info'}
+          disabled={introducerData?.isClosedWon || introducerData?.isFromAfx}
+          onClick={openSetIntroducerDrawer}
+        >
+          Set Introducer
+        </Button>
+      </Box>
+      <SetIntroducerDrawer application={application} introducerData={introducerData} />
     </Stack>
   );
 };

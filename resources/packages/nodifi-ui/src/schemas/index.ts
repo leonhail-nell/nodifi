@@ -139,6 +139,7 @@ export * from './SecuritiesEditForm.schema';
 export * from './SecurityDetails.schema';
 export * from './SendBankStatementRequest.schema';
 export * from './ServiceabilityCalculator.schema';
+export * from './SetIntroducer.schema';
 export * from './SetPeople.schema';
 export * from './StatementOfPosition.schema';
 export * from './StatementOfPositionForm.schema';

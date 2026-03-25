@@ -678,5 +678,6 @@ export { useEnquirySummary } from './useEnquirySummary';
 export { useIncrementContactAttempts } from './useIncrementContactAttempts';
 export { useOpportunitySummary } from './useOpportunitySummary';
 export { useThrottle } from './useThrottle';
+export { useUpdateDealIntroducer } from './useUpdateDealIntroducer';
 export { useUpdateEnquirySummary } from './useUpdateEnquirySummary';
 export { useUpdateOpportunitySummary } from './useUpdateOpportunitySummary';

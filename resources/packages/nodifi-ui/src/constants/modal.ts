@@ -112,4 +112,5 @@ export const Modal = {
   AddStructureOrganisationDrawer: 'add-structure-organisation-drawer',
   AddNodeIndividualDrawer: 'add-node-individual-drawer',
   AddNodeBusinessDrawer: 'add-node-business-drawer',
+  SetIntroducerDrawer: 'set-introducer-drawer',
 } as const;
