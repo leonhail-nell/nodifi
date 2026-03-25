@@ -25,7 +25,6 @@ const organisationsColumnVisibility: Partial<Record<TypeOfCrmEnumsListViewOption
   [CrmEnumsListViewOption.RecentlyViewed]: {
     ownerName: false,
     introducerCategory: false,
-    hasPortalAccess: false,
     state: false,
     type: false,
     createdAt: false,
@@ -33,7 +32,6 @@ const organisationsColumnVisibility: Partial<Record<TypeOfCrmEnumsListViewOption
   },
   [CrmEnumsListViewOption.All]: {
     introducerCategory: false,
-    hasPortalAccess: false,
     state: false,
     type: false,
     createdAt: false,
@@ -69,9 +67,13 @@ const Organisations = () => {
     (newView: TypeOfCrmEnumsListViewOption) => {
       setView(newView);
 
+      if (newView === CrmEnumsListViewOption.All) {
+        setFilters({ sort: 'name', order: 'asc' });
+      }
+
       if (newView === CrmEnumsListViewOption.AllIntroducers) {
         setIsFilterSidebarOpen(false);
-        setFilters({ createdFrom: null, createdTo: null, showArchived: null });
+        setFilters({ createdFrom: null, createdTo: null, showArchived: null, sort: 'name', order: 'asc' });
       }
     },
     [setView, setIsFilterSidebarOpen, setFilters]

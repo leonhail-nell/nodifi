@@ -15,7 +15,7 @@ import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { useNavigate } from 'react-router-dom';
-import { AssetFinanceExchangeLogo, DateFormat, Modal } from '../../constants';
+import { AssetFinanceExchangeLogoSmall, DateFormat, Modal } from '../../constants';
 import { useBulkArchiveOrganisations, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
@@ -132,7 +132,7 @@ export const OrganisationsContent = ({
       createSelectionColumn(),
       columnHelper.accessor('name', {
         header: 'Name',
-        size: 200,
+        size: 150,
         enableSorting: true,
         meta: {
           textOverflow: true,
@@ -147,8 +147,8 @@ export const OrganisationsContent = ({
         },
         cell: ({ row }) => <Typography noWrap>{formatPrimaryContacts(row.original.primaryContacts)}</Typography>,
       }),
-      columnHelper.accessor('introducerAgreementType', {
-        header: 'Introducer',
+      {
+        id: 'introducerAgreementType',
         size: 180,
         cell: ({ row }) => {
           const type = row.original.introducerAgreementType;
@@ -158,21 +158,16 @@ export const OrganisationsContent = ({
           }
 
           if (type === CrmEnumsIntroducerAgreementType.AFX) {
-            return <Box component="img" src={AssetFinanceExchangeLogo} alt="AFX" sx={{ height: 24 }} />;
+            return <Box component="img" src={AssetFinanceExchangeLogoSmall} alt="AFX" sx={{ height: 13 }} />;
           }
 
           return <Chip label={type} size="small" variant="light" color="info" />;
         },
-      }),
+      },
       columnHelper.accessor('introducerCategory', {
         header: 'Introducer Category',
         size: 200,
         cell: ({ row }) => <Typography noWrap>{row.original.introducerCategory}</Typography>,
-      }),
-      columnHelper.accessor('hasPortalAccess', {
-        header: 'Portal Access',
-        size: 140,
-        cell: ({ row }) => <Typography noWrap>{row.original.hasPortalAccess ? 'Yes' : 'No'}</Typography>,
       }),
       columnHelper.accessor('state', {
         header: 'State',
@@ -198,29 +193,32 @@ export const OrganisationsContent = ({
         enableSorting: true,
         cell: ({ row }) => (
           <Typography variant="small" noWrap>
-            {row.original.createdAt ? format(row.original.createdAt, DateFormat.DAY_MONTH_YEAR_TIME) : ''}
+            {row.original.createdAt ? format(new Date(row.original.createdAt), DateFormat.DAY_MONTH_YEAR_TIME) : ''}
           </Typography>
         ),
       }),
       columnHelper.accessor('updatedAt', {
         header: 'Updated',
-        size: 200,
+        size: 150,
         enableSorting: true,
         cell: ({ row }) => (
-          <Stack direction={'row'} spacing={2} alignItems={'center'} justifyContent={'space-between'}>
-            <Typography variant="small" noWrap>
-              {row.original.updatedAt ? format(row.original.updatedAt, DateFormat.DAY_MONTH_YEAR_TIME) : ''}
-            </Typography>
-            {row.original.isArchived ? (
+          <Typography variant="small" noWrap>
+            {row.original.updatedAt ? format(new Date(row.original.updatedAt), DateFormat.DAY_MONTH_YEAR_TIME) : ''}
+          </Typography>
+        ),
+      }),
+      {
+        id: 'isArchived',
+        size: 10,
+        cell: ({ row }) =>
+          row.original.isArchived && (
+            <Stack>
               <Tooltip title={'Archived'} placement={'top'}>
                 <Inventory2Outlined color={'warning'} fontSize={'small'} />
               </Tooltip>
-            ) : (
-              <Box />
-            )}
-          </Stack>
-        ),
-      }),
+            </Stack>
+          ),
+      },
       createActionsDisplayColumn({
         getMenuItems: (org) => [
           {

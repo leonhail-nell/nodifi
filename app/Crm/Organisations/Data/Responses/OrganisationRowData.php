@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Crm\Organisations\Data\Responses;
 
 use App\Crm\Enums\IntroducerAgreementType;
-use App\Crm\Enums\ListViewOption;
 use App\Data\Data;
+use App\Enums\AuState;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use Carbon\CarbonInterface;
@@ -35,10 +35,10 @@ class OrganisationRowData extends Data
         public readonly ?string $ownerName = null,
         public readonly ?string $introducerCategory = null,
         public readonly ?bool $hasPortalAccess = null,
-        public readonly ?string $state = null,
+        public readonly ?AuState $state = null,
     ) {}
 
-    public static function fromOrganisation(Organisation $organisation, ?ListViewOption $view = null): self
+    public static function fromOrganisation(Organisation $organisation): self
     {
         return new self(
             id: $organisation->id,
@@ -56,10 +56,10 @@ class OrganisationRowData extends Data
             abn: $organisation->abn ?: '',
             acn: $organisation->acn ?: '',
             introducerAgreementType: $organisation->introducer_agreement_type,
-            ownerName: $view?->isAll() || $view?->isAllIntroducers() ? $organisation->owner?->name : null,
-            introducerCategory: $view?->isAllIntroducers() ? $organisation->introducer_category?->value : null,
-            hasPortalAccess: $view?->isAllIntroducers() && filled($organisation->introducerGroup) ? (bool) $organisation->introducerGroup->active : null,
-            state: $view?->isAllIntroducers() ? $organisation->primaryBusinessLocation?->state : null,
+            ownerName: $organisation->owner?->name,
+            introducerCategory: $organisation->introducer_category?->value,
+            hasPortalAccess: $organisation->introducerGroup?->active,
+            state: AuState::fromName($organisation->primaryBusinessLocation?->state),
         );
     }
 }

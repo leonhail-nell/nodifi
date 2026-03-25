@@ -145,7 +145,7 @@ class GetOrganisationsController
                     perPage: $request->rowsPerPage(),
                     page: $request->page(),
                 )
-                ->through(fn (Organisation $organisation) => OrganisationRowData::fromOrganisation($organisation, $view)),
+                ->through(fn (Organisation $organisation) => OrganisationRowData::fromOrganisation($organisation)),
             PaginatedDataCollection::class
         );
     }
