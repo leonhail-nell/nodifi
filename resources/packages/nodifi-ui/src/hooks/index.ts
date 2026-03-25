@@ -449,6 +449,7 @@ export { useDeleteIndividualNote } from './useDeleteIndividualNote';
 export { useDeleteOrganisationKeyContact } from './useDeleteOrganisationKeyContact';
 export { useDeleteOrganisationNote } from './useDeleteOrganisationNote';
 export { useDeleteRelatedContact } from './useDeleteRelatedContact';
+export { useDisableIndividualIntroducer } from './useDisableIndividualIntroducer';
 export { useDisableIndividualIntroducerAccount } from './useDisableIndividualIntroducerAccount';
 export { useEnableIndividualIntroducerAccount } from './useEnableIndividualIntroducerAccount';
 export { useEntityStructureRemoveRelationship } from './useEntityStructureRemoveRelationship';

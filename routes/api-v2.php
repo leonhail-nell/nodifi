@@ -739,6 +739,9 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::post('introducers/{introducerUser}/disable-account', Individuals\DisableIndividualIntroducerAccountController::class)
                     ->name('introducers.disable-account')
                     ->scopeBindings();
+                Route::post('introducers/{introducerUser}/disable-introducer', Individuals\DisableIndividualIntroducerController::class)
+                    ->name('introducers.disable-introducer')
+                    ->scopeBindings();
                 Route::post('introducers/{introducerUser}/enable-account', Individuals\EnableIndividualIntroducerAccountController::class)
                     ->name('introducers.enable-account')
                     ->scopeBindings();

@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import BlockOutlinedIcon from '@mui/icons-material/BlockOutlined';
 import BusinessOutlinedIcon from '@mui/icons-material/BusinessOutlined';
 import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
@@ -24,6 +25,7 @@ import {
   PageLoader,
   PageTitle,
   useCreateIndividualIntroducerAccount,
+  useDisableIndividualIntroducer,
   useDisableIndividualIntroducerAccount,
   useEnableIndividualIntroducerAccount,
   useGetIndividualIntroducers,
@@ -80,6 +82,7 @@ const EditIntroducerDetails = () => {
   const { mutate: disableAccount, isPending: isDisablingAccount } = useDisableIndividualIntroducerAccount();
   const { mutate: resendInvite, isPending: isResendingInvite } = useResendIndividualIntroducerInvite();
   const { mutate: enableAccount, isPending: isEnablingAccount } = useEnableIndividualIntroducerAccount();
+  const { mutate: disableIntroducer, isPending: isDisablingIntroducer } = useDisableIndividualIntroducer();
 
   const showCreateAccountButton = useMemo(
     () => introducerData?.portalAccountStatus === CrmEnumsPortalAccountStatus.Unprovisioned,
@@ -105,6 +108,11 @@ const EditIntroducerDetails = () => {
 
   const disableAccountMutation = useMemo(
     () => !introducerData?.roles.includes('Introducer') && !introducerData?.roles.includes('Support'),
+    [introducerData]
+  );
+
+  const showDisableIntroducerButton = useMemo(
+    () => introducerData?.roles.includes('Introducer') || introducerData?.roles.includes('Support'),
     [introducerData]
   );
 
@@ -245,6 +253,29 @@ const EditIntroducerDetails = () => {
         }
       );
   }, [enableAccount, individual, introducer, addNotification]);
+
+  const handleDisableIntroducer = useCallback(() => {
+    if (individual && introducer) {
+      disableIntroducer(
+        { individual, introducer },
+        {
+          onSuccess: () => {
+            addNotification({
+              description: 'Successfully disabled introducer.',
+              severity: 'success',
+            });
+            navigate(paths.individuals.individual.introducer.introducer.href(individual, introducer));
+          },
+          onError: (error) => {
+            addNotification({
+              description: getServerError(error),
+              severity: 'error',
+            });
+          },
+        }
+      );
+    }
+  }, [disableIntroducer, individual, introducer, addNotification, navigate]);
 
   if (isGetLoading || !isSuccess) {
     return <PageLoader isLoading />;
@@ -409,6 +440,17 @@ const EditIntroducerDetails = () => {
           text: 'Cancel',
           onClick: () => navigate(paths.individuals.individual.introducer.introducer.href(individual, introducer)),
         }}
+        {...(showDisableIntroducerButton && {
+          tertiaryAction: {
+            icon: BlockOutlinedIcon,
+            text: 'Disable Introducer',
+            onClick: handleDisableIntroducer,
+            buttonProps: {
+              color: 'error',
+              loading: isDisablingIntroducer,
+            },
+          },
+        })}
       />
     </PageContainer>
   );
