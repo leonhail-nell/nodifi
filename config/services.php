@@ -327,4 +327,11 @@ return [
             'deactivation_channel' => env('SLACK_BOT_USER_DEACTIVATION_CHANNEL') ?? env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+
+    'datadog' => [
+        'env' => env('DD_ENV', ''),
+        'api_key' => env('DD_API_KEY', ''),
+        'site' => env('DD_SITE', 'datadoghq.com'),
+        'llmobs_ml_app' => env('DD_LLMOBS_ML_APP', 'nodifi'),
+    ],
 ];

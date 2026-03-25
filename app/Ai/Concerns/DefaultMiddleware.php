@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Ai\Concerns;
 
 use App\Ai\Middleware\TraceInDatabase;
+use App\Ai\Middleware\TraceInDatadog;
 
 trait DefaultMiddleware
 {
@@ -12,6 +13,7 @@ trait DefaultMiddleware
     {
         return [
             new TraceInDatabase(),
+            new TraceInDatadog(),
         ];
     }
 }
