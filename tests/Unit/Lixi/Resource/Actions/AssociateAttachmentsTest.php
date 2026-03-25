@@ -41,7 +41,7 @@ describe(AssociateAttachments::class, function () {
         ]);
 
         Saloon::fake([
-            TokenRequest::class => MockResponse::make(['access_token' => 'the_box_token']),
+            TokenRequest::class => MockResponse::make(['access_token' => 'the_box_token', 'expires_in' => 3912]),
             UploadFile::class => MockResponse::make(['entries' => [['id' => '1', 'name' => 'signature.png']]]),
             UploadFile::class => MockResponse::make(['entries' => [['id' => '2', 'name' => 'creditGuide.pdf']]]),
             UploadFile::class => MockResponse::make(['entries' => [['id' => '3', 'name' => 'brokerPrivacyDisclosure.pdf']]]),
@@ -96,7 +96,7 @@ describe(AssociateAttachments::class, function () {
         ]);
 
         Saloon::fake([
-            TokenRequest::class => MockResponse::make(['access_token' => 'the_box_token']),
+            TokenRequest::class => MockResponse::make(['access_token' => 'the_box_token', 'expires_in' => 3912]),
             UploadFile::class => MockResponse::make([
                 'entries' => [
                     [

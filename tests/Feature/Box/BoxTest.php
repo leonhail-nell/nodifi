@@ -17,6 +17,7 @@ use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Models\Application\Application;
 use App\User;
 use Illuminate\Http\Response as IlluminateResponse;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -366,6 +367,22 @@ it('will still throw if other failures occur', function () {
 
     expect(fn () => $box->createNestedFolder('one/two/three/four', 203635431518))
         ->toThrow(ClientException::class);
+});
+
+it('caches the token after the first authentication', function () {
+    Saloon::fake([
+        TokenRequest::class => MockResponse::fixture('box_token_request'),
+    ]);
+
+    $box = app(Box::class);
+
+    $firstToken = $box->token();
+    $secondToken = $box->token();
+
+    expect($firstToken)->toBe($secondToken)
+        ->and(Cache::get('box_token'))->toBe($firstToken);
+
+    Saloon::assertSent(TokenRequest::class, 1);
 });
 
 it('will retry on token failure', function () {

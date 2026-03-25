@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Box;
 
+use App\Box\Connector\BoxConnector;
 use App\Box\DataTransferObjects\File;
 use App\Box\DataTransferObjects\Folder;
 use App\Box\DataTransferObjects\SignRequest;
@@ -12,7 +13,6 @@ use App\Box\Requests\CreateSignRequest;
 use App\Box\Requests\DownscopeTokenRequest;
 use App\Box\Requests\ListItemsInFolderRequest;
 use App\Box\Requests\ResendSignRequest;
-use App\Box\Requests\TokenRequest;
 use App\Box\Requests\UploadFile;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use Illuminate\Support\Collection;
@@ -27,7 +27,7 @@ class Box
     public function token(): ?string
     {
         return rescue(
-            fn () => retry(3, fn () => TokenRequest::make()->send()->throw()->dto()),
+            fn () => BoxConnector::resolveToken(),
             report: fn (Throwable $e) => Log::error('Unable to retrieve Box token - {exception}', [
                 'exception' => $e->getMessage(),
             ])
