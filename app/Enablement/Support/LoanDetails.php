@@ -315,9 +315,11 @@ final class LoanDetails
             method: $this->brokerageMethod,
             amount: $this->brokerageAmountIncGst->removeGst(),
             ofAmount: $this->amountRequired(),
-            percentage: $this->brokeragePercentageIncGst
-                ->dividedBy(11, Constants::DEFAULT_SCALE, RoundingMode::HALF_UP)
-                ->multipliedBy(10),
+            percentage: BigDecimal::of(
+                $this->brokeragePercentageIncGst
+                    ->dividedBy(11, Constants::DEFAULT_SCALE, RoundingMode::HALF_UP)
+                    ->multipliedBy(10)
+            )->toScale(2, RoundingMode::HALF_UP)
         );
     }
 

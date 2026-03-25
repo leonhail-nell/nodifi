@@ -257,6 +257,16 @@ it('calculated brokerage', function (
         'expectedBrokerageAmountIncGst' => 11_000,
         'expectedBrokeragePercentageIncGst' => 11,
     ],
+    '% Ex GST less than 1%' => [
+        'brokerageAmountIncGst' => 1_111.92,
+        'brokeragePercentageIncGst' => 0.26,
+        'brokerageMethod' => FinancialMethod::Percentage,
+        'loanAmount' => 421_180,
+        'expectedBrokerageAmountExGst' => 1_010.83,
+        'expectedBrokeragePercentageExGst' => 0.24,
+        'expectedBrokerageAmountIncGst' => 1_095.07,
+        'expectedBrokeragePercentageIncGst' => 0.26,
+    ],
     'Zeroes $ Inc Gst' => [
         'brokerageAmountIncGst' => 0,
         'brokeragePercentageIncGst' => 0,
