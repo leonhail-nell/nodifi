@@ -61,6 +61,7 @@ class Note extends Model
         'public',
         'is_scratchpad',
         'updated_by_id',
+        'external_id',
     ];
 
     /**
