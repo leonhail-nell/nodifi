@@ -5,10 +5,18 @@
     "invoiceToAbn": "",
     "invoiceDate": "15\/06\/2017",
     "referenceNumber": "#NULL-FOO",
-    "lineItemDescription": "Beep Boop",
-    "totalExGst": "$112.23",
-    "totalGst": "$11.22",
-    "total": "$123.45",
+    "invoiceItems": [
+        {
+            "type": "Brokerage",
+            "description": "Brokerage Fee - Customer Invoice",
+            "totalExGst": "$11.22"
+        }
+    ],
+    "invoiceTotals": {
+        "total": "$12.34",
+        "totalExGst": "$11.22",
+        "totalGst": "$1.12"
+    },
     "accountName": "TRUST OF THE TESTY TEST",
     "accountBsb": "123 456",
     "accountNumber": "1234 5678",

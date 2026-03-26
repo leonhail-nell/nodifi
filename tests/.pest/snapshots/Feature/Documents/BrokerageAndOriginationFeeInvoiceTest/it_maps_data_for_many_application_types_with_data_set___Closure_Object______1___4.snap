@@ -5,10 +5,18 @@
     "invoiceToAbn": "",
     "invoiceDate": "15\/06\/2017",
     "referenceNumber": "#LEN-123",
-    "lineItemDescription": "Origination Fee - Lender Invoice",
-    "totalExGst": "$100.00",
-    "totalGst": "$10.00",
-    "total": "$110.00",
+    "invoiceItems": [
+        {
+            "type": "Origination",
+            "description": "Origination Fee - Lender Invoice",
+            "totalExGst": "$11.22"
+        }
+    ],
+    "invoiceTotals": {
+        "total": "$12.34",
+        "totalExGst": "$11.22",
+        "totalGst": "$1.12"
+    },
     "accountName": "TRUST OF THE TESTY TEST",
     "accountBsb": "123 456",
     "accountNumber": "1234 5678",

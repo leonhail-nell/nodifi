@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests\Documents\BrokerageAndOriginationFeeInvoice;
 
 use App\Documents\BrokerageAndOriginationFeeInvoice;
+use App\Documents\DataTransferObjects\BrokerageAndOriginationFeeInvoice\InvoiceItem;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceTarget;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceType;
 use App\Enums\LenderSlug;
@@ -29,6 +30,10 @@ class DownloadDocumentRequest extends FormRequest
             ],
             'invoiceType' => [
                 'required',
+                'array',
+            ],
+            'invoiceType.*' => [
+                'required',
                 new Enum(BrokerageAndOriginationInvoiceType::class),
             ],
             'lenderSlug' => [
@@ -49,12 +54,19 @@ class DownloadDocumentRequest extends FormRequest
                 'string',
                 'max:256',
             ],
-            'lineItemDescription' => [
+            'lineItems' => [
+                'required',
+                'array',
+            ],
+            'lineItems.*.type' => [
+                'required',
+                new Enum(BrokerageAndOriginationInvoiceType::class),
+            ],
+            'lineItems.*.description' => [
                 'required',
                 'string',
-                'max:256',
             ],
-            'priceIncGst' => [
+            'lineItems.*.priceIncGst' => [
                 'required',
                 'numeric',
                 'min:0',
@@ -81,13 +93,15 @@ class DownloadDocumentRequest extends FormRequest
     {
         return new BrokerageAndOriginationFeeInvoice(
             application: $application ?: Application::firstWhere('guid', $this->applicationGuid),
-            invoiceType: BrokerageAndOriginationInvoiceType::from($this->invoiceType),
             lenderSlug: LenderSlug::from($this->lenderSlug),
             invoiceTo: BrokerageAndOriginationInvoiceTarget::from($this->invoiceTo),
             invoiceDate: Date::parse($this->invoiceDate),
             invoiceReference: $this->invoiceReference,
-            lineItemDescription: $this->lineItemDescription,
-            priceIncGst: Money::make($this->priceIncGst),
+            invoiceItems: collect($this->lineItems)->map(fn (array $item) => new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::from($item['type']),
+                description: $item['description'],
+                priceIncGst: Money::make($item['priceIncGst'])
+            )),
             accountName: $this->accountName,
             accountBsb: $this->accountBsb,
             accountNumber: $this->accountNumber,

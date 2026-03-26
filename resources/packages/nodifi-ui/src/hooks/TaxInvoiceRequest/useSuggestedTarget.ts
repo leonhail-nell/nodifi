@@ -2,15 +2,10 @@ import { clientApi } from '@nodifi/client-api';
 import {
   EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
   TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget,
-  TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType,
 } from '@nodifi/types';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
-export const useSuggestedTarget = (
-  invoiceType: TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType | null,
-  lenderSlug: string | null,
-  applicationGuid?: string
-) => {
+export const useSuggestedTarget = (invoiceType: string[], lenderSlug: string | null, applicationGuid?: string) => {
   return useQuery<TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget>({
     queryKey: [
       'documents',

@@ -22,12 +22,18 @@ it('can download pdf with valid BSB number', function (string $bsbNumber) {
 
     getJson(route('api.v2.documents.brokerage-and-origination-invoice.download', [
         'applicationGuid' => $app->guid,
-        'invoiceType' => 'Brokerage',
+        'invoiceType' => ['Brokerage'],
         'lenderSlug' => 'first-mac',
         'invoiceTo' => 'Customer',
         'invoiceDate' => '2025-03-18',
         'invoiceReference' => 'ref123',
-        'lineItemDescription' => 'Brokerage Fee - Test Document',
+        'lineItems' => [
+            [
+                'type' => 'Brokerage',
+                'description' => 'Brokerage Fee - Test Document',
+                'priceIncGst' => '1325.46',
+            ],
+        ],
         'priceIncGst' => '1325.46',
         'accountName' => 'Viancs Bank',
         'accountBsb' => $bsbNumber,

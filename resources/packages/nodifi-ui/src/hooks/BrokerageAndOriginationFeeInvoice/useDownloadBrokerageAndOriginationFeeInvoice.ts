@@ -4,15 +4,20 @@ import { format } from 'date-fns';
 import { DateFormat } from '../../constants';
 import { useDownload } from '../useDownload';
 
+type LineItem = {
+  type: string;
+  description: string;
+  priceIncGst: string;
+};
+
 type DownloadBrokerageAndOriginationFeeInvoiceRequest = {
   applicationGuid?: string;
-  invoiceType: string | null;
+  invoiceType: string[];
   lenderSlug: string;
   invoiceTo: string;
   invoiceDate: Date | null;
   invoiceReference: string;
-  lineItemDescription: string;
-  priceIncGst: string;
+  lineItems: LineItem[];
 };
 
 export const useDownloadBrokerageAndOriginationFeeInvoice = () => {

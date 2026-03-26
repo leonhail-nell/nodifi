@@ -19,12 +19,14 @@ class SuggestedTargetController extends Controller
 
         $this->authorize('view', $application);
 
-        return [
-            'target' => $suggestTarget(
-                BrokerageAndOriginationInvoiceType::from($request->invoiceType),
+        return collect($request->invoiceType)
+            ->map(fn ($invoiceType) => $suggestTarget(
+                BrokerageAndOriginationInvoiceType::from($invoiceType),
                 LenderSlug::from($request->lenderSlug),
-                $application,
-            )->value,
-        ];
+                $application
+            )->value)
+            ->pipe(fn ($targets) => [
+                'target' => $targets->contains('Lender') ? 'Lender' : $targets->first(),
+            ]);
     }
 }

@@ -22,7 +22,7 @@ class SuggestedTargetRequest extends FormRequest
                 'uuid',
                 Rule::exists(Application::class, 'guid'),
             ],
-            'invoiceType' => [
+            'invoiceType.*' => [
                 'required',
                 new Enum(BrokerageAndOriginationInvoiceType::class),
             ],

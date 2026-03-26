@@ -47,7 +47,6 @@ class SuggestedTargetControllerTest extends TenantedTestCase
             [],
             [
                 'applicationGuid',
-                'invoiceType',
                 'lenderSlug',
             ]
         );
@@ -68,7 +67,7 @@ class SuggestedTargetControllerTest extends TenantedTestCase
             'get',
             route('api.v2.documents.brokerage-and-origination-invoice.suggested-target', [
                 'applicationGuid' => $application->guid,
-                'invoiceType' => BrokerageAndOriginationInvoiceType::Brokerage->value,
+                'invoiceType' => [BrokerageAndOriginationInvoiceType::Brokerage->value],
                 'lenderSlug' => LenderSlug::Plenti->value,
             ]),
             $this->resolveActor('user')

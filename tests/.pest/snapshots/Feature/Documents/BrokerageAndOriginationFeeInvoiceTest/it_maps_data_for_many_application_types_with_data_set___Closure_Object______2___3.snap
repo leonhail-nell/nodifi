@@ -5,10 +5,18 @@
     "invoiceToAbn": "",
     "invoiceDate": "15\/06\/2017",
     "referenceNumber": "#CUS-123",
-    "lineItemDescription": "Origination Fee - Customer Invoice",
-    "totalExGst": "$20.20",
-    "totalGst": "$2.02",
-    "total": "$22.22",
+    "invoiceItems": [
+        {
+            "type": "Origination",
+            "description": "Origination Fee - Lender Invoice",
+            "totalExGst": "$11.22"
+        }
+    ],
+    "invoiceTotals": {
+        "total": "$12.34",
+        "totalExGst": "$11.22",
+        "totalGst": "$1.12"
+    },
     "accountName": "TRUST OF THE TESTY TEST",
     "accountBsb": "123 456",
     "accountNumber": "1234 5678",

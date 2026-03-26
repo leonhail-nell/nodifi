@@ -5,10 +5,18 @@
     "invoiceToAbn": "",
     "invoiceDate": "15\/06\/2017",
     "referenceNumber": "#WES-123",
-    "lineItemDescription": "Brokerage Fee - Lender Invoice",
-    "totalExGst": "$11.72",
-    "totalGst": "$1.17",
-    "total": "$12.89",
+    "invoiceItems": [
+        {
+            "type": "Brokerage",
+            "description": "Brokerage Fee - Lender Invoice",
+            "totalExGst": "$11.22"
+        }
+    ],
+    "invoiceTotals": {
+        "total": "$12.34",
+        "totalExGst": "$11.22",
+        "totalGst": "$1.12"
+    },
     "accountName": "TRUST OF THE TESTY TEST",
     "accountBsb": "123 456",
     "accountNumber": "1234 5678",

@@ -81,13 +81,15 @@
                 <td class="text-right" style="padding: 6px">Unit Price</td>
                 <td class="text-right" style="padding: 6px">Amount</td>
             </tr>
-
-            <tr class="color-gray" style="border-bottom: 1px solid #CCCCCC;">
-                <td colspan="3" style="padding: 6px">{{ $lineItemDescription }}</td>
-                <td class="text-right" style="padding: 6px">1</td>
-                <td class="text-right" style="padding: 6px">{{ $totalExGst }}</td>
-                <td class="text-right" style="padding: 6px">{{ $totalExGst }}</td>
-            </tr>
+            
+            @foreach($invoiceItems as $invoice)
+                <tr class="color-gray" style="border-bottom: 1px solid #CCCCCC;">
+                    <td colspan="3" style="padding: 6px">{{ $invoice['description'] }}</td>
+                    <td class="text-right" style="padding: 6px">1</td>
+                    <td class="text-right" style="padding: 6px">{{ $invoice['totalExGst'] }}</td>
+                    <td class="text-right" style="padding: 6px">{{ $invoice['totalExGst'] }}</td>
+                </tr>
+            @endforeach
             <tr class="color-gray">
                 <td colspan="3"></td>
                 <td class="text-right" colspan="2" style="border-right: 1px solid #CCCCCC; padding-right: 12px;">
@@ -96,9 +98,9 @@
                   <div class="text-md color-gray" style="padding: 4px">TOTAL</div>
                 </td>
                 <td class="text-right">
-                  <div class="text-md color-gray" style="padding: 4px">{{ $totalExGst }}</div>
-                  <div class="text-md color-gray" style="padding: 4px">{{ $totalGst }}</div>
-                  <div class="text-md color-gray" style="padding: 4px">{{ $total }}</div>
+                  <div class="text-md color-gray" style="padding: 4px">{{ $invoiceTotals['totalExGst'] }}</div>
+                  <div class="text-md color-gray" style="padding: 4px">{{ $invoiceTotals['totalGst'] }}</div>
+                  <div class="text-md color-gray" style="padding: 4px">{{ $invoiceTotals['total'] }}</div>
                 </td>
             </tr>
         </table>

@@ -29,13 +29,18 @@ describe(DownloadDocumentController::class, function () {
 
         getJson(route('api.v2.documents.brokerage-and-origination-invoice.download', [
             'applicationGuid' => 'invalid guid',
-            'invoiceType' => BrokerageAndOriginationInvoiceType::Brokerage,
+            'invoiceType' => [BrokerageAndOriginationInvoiceType::Brokerage],
             'lenderSlug' => LenderSlug::Westpac,
             'invoiceTo' => BrokerageAndOriginationInvoiceTarget::Customer,
             'invoiceDate' => '02-02-2001',
             'invoiceReference' => '#NULL-FOO',
-            'lineItemDescription' => 'Beep Boop',
-            'priceIncGst' => 20000,
+            'lineItems' => [
+                [
+                    'type' => 'Brokerage',
+                    'description' => 'Beep Boop',
+                    'priceIncGst' => 20000,
+                ],
+            ],
             'accountName' => 'Test',
             'accountBsb' => '1235',
             'accountNumber' => '2323223',
@@ -58,8 +63,13 @@ describe(DownloadDocumentController::class, function () {
             'invoiceTo' => 'invalid data',
             'invoiceDate' => '02-02-2001',
             'invoiceReference' => '#NULL-FOO',
-            'lineItemDescription' => 'Beep Boop',
-            'priceIncGst' => 20000,
+            'lineItems' => [
+                [
+                    'type' => 'invalid data',
+                    'description' => 'Beep Boop',
+                    'priceIncGst' => 20000,
+                ],
+            ],
             'accountName' => 'Test',
             'accountBsb' => '1235',
             'accountNumber' => '2323223',
@@ -69,6 +79,7 @@ describe(DownloadDocumentController::class, function () {
                 'invoiceType',
                 'lenderSlug',
                 'invoiceTo',
+                'lineItems.0.type',
             );
     });
 
@@ -79,12 +90,18 @@ describe(DownloadDocumentController::class, function () {
 
         getJson(route('api.v2.documents.brokerage-and-origination-invoice.download', [
             'applicationGuid' => $application->guid,
-            'invoiceType' => BrokerageAndOriginationInvoiceType::Brokerage,
+            'invoiceType' => [BrokerageAndOriginationInvoiceType::Brokerage],
             'lenderSlug' => LenderSlug::Westpac,
             'invoiceTo' => BrokerageAndOriginationInvoiceTarget::Customer,
             'invoiceDate' => '02-02-2001',
             'invoiceReference' => '#NULL-FOO',
-            'lineItemDescription' => 'Beep Boop',
+            'lineItems' => [
+                [
+                    'type' => BrokerageAndOriginationInvoiceType::Brokerage,
+                    'description' => 'Beep Boop',
+                    'priceIncGst' => 20000,
+                ],
+            ],
             'priceIncGst' => 20000,
             'accountName' => 'Test',
             'accountBsb' => '1235',

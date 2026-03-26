@@ -7,6 +7,7 @@ namespace App\Documents;
 use App\Documents\Concerns\RendersImages;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
+use App\Documents\DataTransferObjects\BrokerageAndOriginationFeeInvoice\InvoiceItem;
 use App\Documents\Enums\PdfGenerator;
 use App\Enums\Applications\ProductType;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceTarget;
@@ -22,6 +23,7 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\Nodifi\Money\Money;
 use DateTimeInterface;
+use Illuminate\Support\Collection;
 
 class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
 {
@@ -33,13 +35,12 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
 
     public function __construct(
         private Application $application,
-        private BrokerageAndOriginationInvoiceType $invoiceType,
         private LenderSlug $lenderSlug,
         private BrokerageAndOriginationInvoiceTarget $invoiceTo,
         private DateTimeInterface $invoiceDate,
         private string $invoiceReference,
-        private string $lineItemDescription,
-        private Money $priceIncGst,
+        /** @var \Illuminate\Support\Collection<array-key, \App\Documents\DataTransferObjects\BrokerageAndOriginationFeeInvoice\InvoiceItem> */
+        private Collection $invoiceItems,
         private string $accountName,
         private string $accountBsb,
         private string $accountNumber,
@@ -59,7 +60,7 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
 
     public function name(): string
     {
-        return "{$this->invoiceType->value} Fee Invoice for Application {$this->application->applicationName()}";
+        return "Brokerage And Origination Invoice Fee Invoice for Application {$this->application->applicationName()}";
     }
 
     public function data(): array
@@ -72,10 +73,8 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
             'invoiceToAbn' => $this->invoiceToAbn(),
             'invoiceDate' => $this->invoiceDate->format('d/m/Y'),
             'referenceNumber' => $this->invoiceReference,
-            'lineItemDescription' => $this->lineItemDescription,
-            'totalExGst' => $this->totalExGst()->toDollars(),
-            'totalGst' => $this->totalGst()->toDollars(),
-            'total' => $this->priceIncGst->toDollars(),
+            'invoiceItems' => $this->invoiceItems(),
+            'invoiceTotals' => $this->invoiceTotals(),
             'accountName' => $this->application->group->account_name ?? $this->accountName,
             'accountBsb' => $this->application->group->bsb_number ?? $this->accountBsb,
             'accountNumber' => $this->application->group->account_number ?? $this->accountNumber,
@@ -156,19 +155,46 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
         return $this->primaryApplicant?->fullname() ?: '';
     }
 
-    private function totalExGst(): Money
+    private function invoiceItems(): array
+    {
+        return $this->invoiceItems->map(fn (InvoiceItem $item) => [
+            'type' => $item->type->value,
+            'description' => $item->description,
+            'totalExGst' => $this->totalExGst($item)->toDollars(),
+        ])->toArray();
+    }
+
+    private function invoiceTotals(): array
+    {
+        return [
+            'total' => $this->invoiceItems->reduce(
+                fn (Money $carry, InvoiceItem $item) => $carry->add($item->priceIncGst),
+                Money::make(0)
+            )->toDollars(),
+            'totalExGst' => $this->invoiceItems->reduce(
+                fn (Money $carry, InvoiceItem $item) => $carry->add($this->totalExGst($item)),
+                Money::make(0)
+            )->toDollars(),
+            'totalGst' => $this->invoiceItems->reduce(
+                fn (Money $carry, InvoiceItem $item) => $carry->add($this->totalGst($item)),
+                Money::make(0)
+            )->toDollars(),
+        ];
+    }
+
+    private function totalExGst(InvoiceItem $invoice): Money
     {
         // In some situations, the total excluding GST will be calculated with a 1 cent different to the loan due
         // to rounding with a lack of precision when calculating brokerage from a percentage. For this reason,
         // when the invoice amount is derived from the loan, we use the loan's calculated "Ex GST" value.
-        return $this->invoiceType === BrokerageAndOriginationInvoiceType::Brokerage &&
-            $this->application->loan?->brokerage_inc_gst->amount->isEqualTo($this->priceIncGst)
+        return $invoice->type === BrokerageAndOriginationInvoiceType::Brokerage &&
+            $this->application->loan?->brokerage_inc_gst->amount->isEqualTo($invoice->priceIncGst)
             ? $this->application->loan->brokerage_ex_gst->amount
-            : $this->priceIncGst->removeGst();
+            : $invoice->priceIncGst->removeGst();
     }
 
-    private function totalGst(): Money
+    private function totalGst(InvoiceItem $invoice): Money
     {
-        return $this->priceIncGst->minus($this->totalExGst());
+        return $invoice->priceIncGst->minus($this->totalExGst($invoice));
     }
 }

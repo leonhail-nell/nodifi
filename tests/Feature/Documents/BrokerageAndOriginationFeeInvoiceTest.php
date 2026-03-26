@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Documents;
 
 use App\Documents\BrokerageAndOriginationFeeInvoice;
+use App\Documents\DataTransferObjects\BrokerageAndOriginationFeeInvoice\InvoiceItem;
 use App\Enums\Applications\ProductType;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceTarget;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceType;
@@ -41,13 +42,17 @@ it('maps data for many application types', function (
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#REF-123',
-        lineItemDescription: 'Brokerage Fee - Customer Invoice',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
@@ -55,13 +60,17 @@ it('maps data for many application types', function (
 
     $brokerageForLenderDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Lender,
         invoiceDate: Date::now(),
         invoiceReference: '#WES-123',
-        lineItemDescription: 'Brokerage Fee - Lender Invoice',
-        priceIncGst: Money::make(12.89),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Lender Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
@@ -69,13 +78,17 @@ it('maps data for many application types', function (
 
     $originationForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Origination,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#CUS-123',
-        lineItemDescription: 'Origination Fee - Customer Invoice',
-        priceIncGst: Money::make(22.22),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Origination,
+                description: 'Origination Fee - Lender Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
@@ -83,13 +96,17 @@ it('maps data for many application types', function (
 
     $originationForLenderDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Origination,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Lender,
         invoiceDate: Date::now(),
         invoiceReference: '#LEN-123',
-        lineItemDescription: 'Origination Fee - Lender Invoice',
-        priceIncGst: Money::make(110.00),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Origination,
+                description: 'Origination Fee - Lender Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
@@ -115,13 +132,17 @@ it('handles null applicant', function () {
 
     $document = new BrokerageAndOriginationFeeInvoice(
         application: $application->refresh(),
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#NULL-FOO',
-        lineItemDescription: 'Beep Boop',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
@@ -138,13 +159,17 @@ it('handles null lender address', function () {
 
     $document = new BrokerageAndOriginationFeeInvoice(
         application: $application->refresh(),
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Lender,
         invoiceDate: Date::now(),
         invoiceReference: '#NULL-FOO',
-        lineItemDescription: 'Beep Boop',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
@@ -160,13 +185,17 @@ it('handles null customer address', function () {
 
     $document = new BrokerageAndOriginationFeeInvoice(
         application: $application->refresh(),
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#NULL-FOO',
-        lineItemDescription: 'Beep Boop',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
@@ -182,13 +211,17 @@ it('creates drafts', function () {
 
     $document = new BrokerageAndOriginationFeeInvoice(
         application: $application->refresh(),
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '',
-        lineItemDescription: '',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         isDraft: true,
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
@@ -207,13 +240,17 @@ it('maps broker group details', function (): void {
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#REF-123',
-        lineItemDescription: 'Brokerage Fee - Customer Invoice',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
@@ -247,13 +284,17 @@ it('correctly sets client name', function (
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#REF-123',
-        lineItemDescription: 'Brokerage Fee - Customer Invoice',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
@@ -279,13 +320,17 @@ it('correctly sets client address', function (
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#REF-123',
-        lineItemDescription: 'Brokerage Fee - Customer Invoice',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
@@ -311,13 +356,17 @@ it('maps loan details', function (): void {
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#REF-123',
-        lineItemDescription: 'Brokerage Fee - Customer Invoice',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
@@ -346,13 +395,17 @@ it('correctly maps finance type', function (): void {
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#REF-123',
-        lineItemDescription: 'Brokerage Fee - Customer Invoice',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
@@ -374,13 +427,17 @@ it('maps group bank details', function (): void {
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#REF-123',
-        lineItemDescription: 'Brokerage Fee - Customer Invoice',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
@@ -400,13 +457,17 @@ it('sets user input bank details when its not available in group', function (): 
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#REF-123',
-        lineItemDescription: 'Brokerage Fee - Customer Invoice',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'USER INPUT OF THE TESTY TEST',
         accountBsb: '032999',
         accountNumber: '999994'
@@ -431,13 +492,17 @@ it('sets the business client name correctly', function (
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#REF-123',
-        lineItemDescription: 'Brokerage Fee - Customer Invoice',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
@@ -459,13 +524,17 @@ it('sets dark logo path when its available in group settings', function (): void
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#REF-123',
-        lineItemDescription: 'Brokerage Fee - Customer Invoice',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make(12.34),
+            ),
+        ]),
         accountName: 'USER INPUT OF THE TESTY TEST',
         accountBsb: '032999',
         accountNumber: '999994'
@@ -483,13 +552,17 @@ it('sets to default when logo theme its not available in group settings', functi
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#REF-123',
-        lineItemDescription: 'Brokerage Fee - Customer Invoice',
-        priceIncGst: Money::make(123.45),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: $application->loan->brokerage_inc_gst->amount,
+            ),
+        ]),
         accountName: 'USER INPUT OF THE TESTY TEST',
         accountBsb: '032999',
         accountNumber: '999994'
@@ -513,22 +586,26 @@ it('correctly computes total ex GST', function (
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: $invoiceType,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#REF-123',
-        lineItemDescription: 'Brokerage Fee - Customer Invoice',
-        priceIncGst: Money::make($priceIncGst),
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: $invoiceType,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: Money::make($priceIncGst),
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
     );
 
     expect(removeEnvironmentData($brokerageForCustomerDocument->data()))
-        ->totalExGst->toBe($expectedTotalExGst)
-        ->totalGst->toBe($expectedTotalGst)
-        ->total->toBe($expectedTotal);
+        ->invoiceTotals->totalExGst->toBe($expectedTotalExGst)
+        ->invoiceTotals->totalGst->toBe($expectedTotalGst)
+        ->invoiceTotals->total->toBe($expectedTotal);
 })->with([
     'With decimal values 896.88' => [BrokerageAndOriginationInvoiceType::Brokerage, 896.88, '$815.35', '$81.53', '$896.88'],
     'Origination fee' => [BrokerageAndOriginationInvoiceType::Origination, 896.88, '$815.35', '$81.53', '$896.88'],
@@ -554,22 +631,26 @@ it("calculates the loan brokerage excluding gst from the loan if the price equal
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
-        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
         lenderSlug: LenderSlug::Westpac,
         invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
         invoiceDate: Date::now(),
         invoiceReference: '#REF-123',
-        lineItemDescription: 'Brokerage Fee - Customer Invoice',
-        priceIncGst: $application->loan->brokerage_inc_gst->amount,
+        invoiceItems: collect([
+            new InvoiceItem(
+                type: BrokerageAndOriginationInvoiceType::Brokerage,
+                description: 'Brokerage Fee - Customer Invoice',
+                priceIncGst: $application->loan->brokerage_inc_gst->amount,
+            ),
+        ]),
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
     );
 
     expect(removeEnvironmentData($brokerageForCustomerDocument->data()))
-        ->totalExGst->toBe(new Money(725.08)->toDollars())
-        ->totalGst->toBe(new Money(72.5)->toDollars())
-        ->total->toBe(new Money(797.58)->toDollars());
+        ->invoiceTotals->totalExGst->toBe(new Money(725.08)->toDollars())
+        ->invoiceTotals->totalGst->toBe(new Money(72.5)->toDollars())
+        ->invoiceTotals->total->toBe(new Money(797.58)->toDollars());
 });
 
 function removeEnvironmentData(array $data)

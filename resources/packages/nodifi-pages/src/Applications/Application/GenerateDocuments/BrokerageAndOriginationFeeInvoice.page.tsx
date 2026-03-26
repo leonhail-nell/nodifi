@@ -1,9 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Typography } from '@mui/material';
-import {
-  EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
-  EnumsDocumentsBrokerageAndOriginationInvoiceType,
-} from '@nodifi/types';
+import { EnumsDocumentsBrokerageAndOriginationInvoiceTarget } from '@nodifi/types';
 import {
   BrokerageAndOriginationFeeInvoiceForm,
   BrokerageAndOriginationInvoiceSchemaType,
@@ -15,6 +12,7 @@ import {
   PageTitle,
   PayeeDetailsForm,
   brokerageAndOriginationInvoiceSchema,
+  lineItemSchemaType,
   useCurrentUser,
   useDownloadBrokerageAndOriginationFeeInvoice,
   useNotifications,
@@ -35,13 +33,12 @@ const BrokerageAndOriginationFeeInvoice = () => {
     resolver: zodResolver(brokerageAndOriginationInvoiceSchema),
     defaultValues: {
       brokerageAndOriginationFeeInvoiceForm: {
-        invoiceType: null,
+        invoiceType: [],
         lenderSlug: '',
         invoiceTo: EnumsDocumentsBrokerageAndOriginationInvoiceTarget.Customer,
         invoiceDate: null,
         invoiceReference: '',
-        lineItemDescription: '',
-        priceIncGst: '',
+        lineItems: [],
       },
       payeeDetailsForm: {
         accountName: '',
@@ -53,13 +50,12 @@ const BrokerageAndOriginationFeeInvoice = () => {
     ...(isSuccess && {
       values: {
         brokerageAndOriginationFeeInvoiceForm: {
-          invoiceType: null,
+          invoiceType: [],
           lenderSlug: '',
           invoiceTo: EnumsDocumentsBrokerageAndOriginationInvoiceTarget.Customer,
           invoiceDate: null,
           invoiceReference: '',
-          lineItemDescription: '',
-          priceIncGst: '',
+          lineItems: [],
         },
         payeeDetailsForm: {
           accountName: currentUser.user.defaultGroup?.accountName ?? '',
@@ -94,23 +90,28 @@ const BrokerageAndOriginationFeeInvoice = () => {
       (data) => {
         const params: Record<string, string> = {
           applicationGuid: application ?? '',
-          invoiceType:
-            data.brokerageAndOriginationFeeInvoiceForm.invoiceType ??
-            EnumsDocumentsBrokerageAndOriginationInvoiceType.Brokerage,
           lenderSlug: data.brokerageAndOriginationFeeInvoiceForm.lenderSlug,
           invoiceTo: data.brokerageAndOriginationFeeInvoiceForm.invoiceTo,
           invoiceDate: data.brokerageAndOriginationFeeInvoiceForm?.invoiceDate
             ? format(data.brokerageAndOriginationFeeInvoiceForm?.invoiceDate, 'yyyy-MM-dd')
             : '',
           invoiceReference: data.brokerageAndOriginationFeeInvoiceForm.invoiceReference,
-          lineItemDescription: data.brokerageAndOriginationFeeInvoiceForm.lineItemDescription,
-          priceIncGst: data.brokerageAndOriginationFeeInvoiceForm.priceIncGst,
           ...data.payeeDetailsForm,
         };
 
-        const queryString = new URLSearchParams(params).toString();
+        const searchParams = new URLSearchParams(params);
 
-        window.open(`/brokerage-and-origination-invoice/preview?${queryString}`, '_blank');
+        data.brokerageAndOriginationFeeInvoiceForm.invoiceType.forEach((type: string) => {
+          searchParams.append('invoiceType[]', type);
+        });
+
+        data.brokerageAndOriginationFeeInvoiceForm.lineItems.forEach((item: lineItemSchemaType, index: number) => {
+          searchParams.append(`lineItems[${index}][type]`, item.type);
+          searchParams.append(`lineItems[${index}][description]`, item.description);
+          searchParams.append(`lineItems[${index}][priceIncGst]`, item.priceIncGst);
+        });
+
+        window.open(`/brokerage-and-origination-invoice/preview?${searchParams.toString()}`, '_blank');
       },
       (errors) => console.error('Form errors:', errors)
     )();
@@ -122,11 +123,13 @@ const BrokerageAndOriginationFeeInvoice = () => {
         <PageTitle
           startAdornment={<NavigationBack label={'Documents'} to={'..'} />}
           title={'Brokerage and Origination Fee Invoice'}
+          subtitle={
+            <Typography color={'textSecondary'}>
+              Complete the fields below to generate a tax invoice document which can be used for brokerage or
+              origination fees.
+            </Typography>
+          }
         />
-        <Typography>
-          Complete the fields below to generate a tax invoice document which can be used for brokerage or origination
-          fees.
-        </Typography>
       </PageHeader>
 
       <PageContent>
