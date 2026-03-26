@@ -148,6 +148,7 @@ it('returns individual introducer data for an individual that is not a sole trad
         ->ownedByBrokerGroup($user->defaultGroup)
         ->create([
             'introducer_group_id' => $introducerGroup->id,
+            'introducer_agreement_type' => IntroducerAgreementType::PrivatePaid,
         ]);
 
     $introducerUser = User::factory()->active()->create([
