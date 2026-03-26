@@ -22,6 +22,8 @@ class ServicingExerciseData extends Data
 
     const INTEREST = 'Interest';
 
+    const TOTAL_INCOME_EXPENSE_ADJUSTMENTS = 'Total Income/Expense Adjustments';
+
     const OWNERS_SALARY_ADJUSTMENTS = 'Owner\'s Salary Adjustment';
 
     public function __construct(

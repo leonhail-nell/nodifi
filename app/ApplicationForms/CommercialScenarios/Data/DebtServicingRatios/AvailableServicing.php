@@ -18,6 +18,7 @@ class AvailableServicing extends Data
         public Money $amortisation,
         public Money $depreciation,
         public Money $interest,
+        public Money $totalIncomeExpenseAdjustments,
         public Money $ownersSalaryAdjustments,
     ) {}
 
@@ -33,6 +34,7 @@ class AvailableServicing extends Data
             amortisation: $period->amortisationAmount,
             depreciation: $period->depreciationAmount,
             interest: $period->interestPaid,
+            totalIncomeExpenseAdjustments: $period->totalIncomeExpenseAdjustments,
             ownersSalaryAdjustments: $period->ownersSalaryAdjustments,
         );
     }

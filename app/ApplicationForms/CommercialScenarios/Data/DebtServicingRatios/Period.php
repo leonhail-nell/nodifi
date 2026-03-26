@@ -32,6 +32,7 @@ class Period extends Data
                 $availableServicing->amortisation,
                 $availableServicing->depreciation,
                 $availableServicing->interest,
+                $availableServicing->totalIncomeExpenseAdjustments,
                 $availableServicing->ownersSalaryAdjustments,
             ),
             Money::make(0)

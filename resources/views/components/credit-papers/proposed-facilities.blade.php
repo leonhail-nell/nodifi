@@ -177,6 +177,13 @@
                     @endforeach
                 </tr>
                 <tr>
+                    <td>Total Income/Expense Adjustments</td>
+
+                    @foreach ($availableServicing as $year)
+                        <td class="text-right" style="width: 100px">{{ ($year['data'])->totalIncomeExpenseAdjustments->toDollars() }}</td>
+                    @endforeach
+                </tr>
+                <tr>
                     <td>Owner's Salary Adjustment</td>
 
                     @foreach ($availableServicing as $year)

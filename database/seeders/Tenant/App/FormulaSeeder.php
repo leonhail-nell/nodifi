@@ -221,7 +221,7 @@ class FormulaSeeder extends Seeder
                 'id' => 26,
                 'title' => 'Total Available For Servicing',
                 'subtitle' => null,
-                'formula' => 'Net Profit Before Tax + Depreciation + Interest + Owners Salary Adjustment',
+                'formula' => 'Net Profit Before Tax + Depreciation + Interest + Total Income/Expense Adjustments + Owners Salary Adjustment',
                 'created_at' => $now,
                 'updated_at' => $now,
             ],

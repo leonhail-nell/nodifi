@@ -60,6 +60,11 @@ class ServicingExercise extends Data
                     ServicingExerciseData::INTEREST
                 ),
                 ServicingExerciseData::from(
+                    $availableServicings->map->totalIncomeExpenseAdjustments,
+                    $years,
+                    ServicingExerciseData::TOTAL_INCOME_EXPENSE_ADJUSTMENTS
+                ),
+                ServicingExerciseData::from(
                     $availableServicings->map->ownersSalaryAdjustments,
                     $years,
                     ServicingExerciseData::OWNERS_SALARY_ADJUSTMENTS
