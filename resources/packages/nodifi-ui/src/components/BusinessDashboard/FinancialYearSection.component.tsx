@@ -1,6 +1,6 @@
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { formatCurrencyCompact } from '@nodifi/utils';
+import { formatCurrency, formatCurrencyCompact } from '@nodifi/utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { FinancialYearChart } from './FinancialYearChart.component';
 
@@ -22,11 +22,13 @@ export const FinancialYearSection = ({ data, isLoading }: FinancialYearSectionPr
           isLoading={isLoading}
           data={data?.amountFinanced}
           yAxisFormatter={formatCurrencyCompact}
+          yTooltipFormatter={(val) => formatCurrency(val, 0)}
         />
         <FinancialYearChart
           title="Commission Ex GST"
           data={data?.commission}
           yAxisFormatter={formatCurrencyCompact}
+          yTooltipFormatter={(val) => formatCurrency(val, 0)}
           isLoading={isLoading}
         />
       </LayoutGrid>

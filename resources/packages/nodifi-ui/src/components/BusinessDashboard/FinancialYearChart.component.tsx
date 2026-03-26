@@ -1,6 +1,5 @@
 import { Box, CircularProgress, Stack } from '@mui/material';
 import Typography from '@mui/material/Typography';
-import { formatCurrency } from '@nodifi/utils';
 import { useMemo } from 'react';
 import ReactApexChart from 'react-apexcharts';
 import { ContentLoader } from '../../components';
@@ -11,11 +10,18 @@ interface FinancialYearChartProps {
   data?: App.Data.Charts.CategoricalData;
   isLoading: boolean;
   yAxisFormatter?: (val: number) => string;
+  yTooltipFormatter?: (val: number) => string;
 }
 
 const PREV_FY_SERIES = 'Last Financial Year';
 
-export const FinancialYearChart = ({ title, data, yAxisFormatter, isLoading }: FinancialYearChartProps) => {
+export const FinancialYearChart = ({
+  title,
+  data,
+  yAxisFormatter,
+  isLoading,
+  yTooltipFormatter,
+}: FinancialYearChartProps) => {
   const series: ApexAxisChartSeries = useMemo(
     () =>
       data?.series.map((s) =>
@@ -83,7 +89,7 @@ export const FinancialYearChart = ({ title, data, yAxisFormatter, isLoading }: F
           fontFamily: 'Inter',
         },
         y: {
-          formatter: (val: number) => formatCurrency(val, 0),
+          formatter: yTooltipFormatter ?? ((val: number) => String(val)),
         },
       },
       fill: {
@@ -93,7 +99,7 @@ export const FinancialYearChart = ({ title, data, yAxisFormatter, isLoading }: F
         borderColor: '#f0f0f0',
       },
     };
-  }, [data, yAxisFormatter]);
+  }, [data?.categories, data?.series, yAxisFormatter, yTooltipFormatter]);
 
   return (
     <Box p={2} bgcolor={'grey.50'} position={'relative'} justifyContent="center" alignItems="center" height={350}>
