@@ -1,5 +1,6 @@
 import { Box, CircularProgress, Stack } from '@mui/material';
 import Typography from '@mui/material/Typography';
+import { formatCurrency } from '@nodifi/utils';
 import { useMemo } from 'react';
 import ReactApexChart from 'react-apexcharts';
 import { ContentLoader } from '../../components';
@@ -67,6 +68,7 @@ export const FinancialYearChart = ({ title, data, yAxisFormatter, isLoading }: F
       colors: [...ColourSequence],
       legend: {
         position: 'bottom',
+        showForSingleSeries: true,
         horizontalAlign: 'left',
         customLegendItems: ['Last Financial Year'],
         markers: {
@@ -81,7 +83,7 @@ export const FinancialYearChart = ({ title, data, yAxisFormatter, isLoading }: F
           fontFamily: 'Inter',
         },
         y: {
-          formatter: yAxisFormatter ?? ((val: number) => String(val)),
+          formatter: (val: number) => formatCurrency(val, 0),
         },
       },
       fill: {

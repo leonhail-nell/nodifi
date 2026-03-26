@@ -48,8 +48,8 @@ it('returns the expected aggregate data structure and values', function () {
         ]);
 
     $application->loan->forceFill([
-        'actual_broker_fee' => 1_000.00,
-        'actual_lender_rebate' => 500.00,
+        'actual_broker_fee' => 1_100.00,
+        'actual_lender_rebate' => 550.00,
         'actual_broker_commission_inc_gst' => 1_100.00,
     ])->save();
 
@@ -70,12 +70,12 @@ it('returns the expected aggregate data structure and values', function () {
                     ->where('currency', '$500.00')
                 )
                 ->has('brokerage', fn (AssertableJson $json) => $json
-                    ->where('value', '1100.00')
-                    ->where('currency', '$1,100.00')
+                    ->where('value', '1000.00')
+                    ->where('currency', '$1,000.00')
                 )
                 ->has('totalCommission', fn (AssertableJson $json) => $json
-                    ->where('value', '2600.00')
-                    ->where('currency', '$2,600.00')
+                    ->where('value', '2500.00')
+                    ->where('currency', '$2,500.00')
                 )
             )
         );

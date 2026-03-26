@@ -23,7 +23,7 @@ class NewDealsReport
     ) {
         $result = DB::table('applications')
             ->where('group_id', $brokerGroup->id)
-            ->whereBetween('applications.created_at', [$from, $to])
+            ->whereBetween('applications.created_at', [$from->startOfDay(), $to->endOfDay()])
             ->when(filled($brokers), fn ($q) => $q->whereIn('owner_user_id', $brokers?->pluck('id')))
             ->leftJoin('leads', 'leads.application_id', '=', 'applications.id')
             ->select(DB::raw('count(*) as application_count, leads.source as source'))

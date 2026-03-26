@@ -73,9 +73,9 @@ it('returns the expected row data structure and values for each settlement', fun
         ]);
 
     $application->loan->forceFill([
-        'actual_broker_fee' => 1_000.00,
-        'actual_lender_rebate' => 500.00,
-        'actual_broker_commission_inc_gst' => 1_100.00,
+        'actual_broker_fee' => 1_100.00,
+        'actual_lender_rebate' => 550.00,
+        'actual_broker_commission_inc_gst' => 1_210.00,
         'actual_lender_reference' => 'REF123',
         'brokerage_method' => FinancialMethod::Dollar->value,
     ])->save();
@@ -101,8 +101,8 @@ it('returns the expected row data structure and values for each settlement', fun
                 ->where('currency', '$2,600.00')
             )
             ->has('totalNaf', fn (AssertableJson $json) => $json
-                ->where('value', '1000.00')
-                ->where('currency', '$1,000.00')
+                ->where('value', '1100.00')
+                ->where('currency', '$1,100.00')
             )
             ->has('brokers', 1, fn (AssertableJson $json) => $json
                 ->where('brokerId', $this->broker->id)
@@ -125,8 +125,8 @@ it('returns the expected row data structure and values for each settlement', fun
                     ->where('currency', '$2,600.00')
                 )
                 ->has('totalNaf', fn (AssertableJson $json) => $json
-                    ->where('value', '1000.00')
-                    ->where('currency', '$1,000.00')
+                    ->where('value', '1100.00')
+                    ->where('currency', '$1,100.00')
                 )
                 ->has('deals', 1, fn (AssertableJson $json) => $json
                     ->where('id', $application->id)
@@ -155,8 +155,8 @@ it('returns the expected row data structure and values for each settlement', fun
                         ->where('currency', '$2,600.00')
                     )
                     ->has('naf', fn (AssertableJson $json) => $json
-                        ->where('value', '1000.00')
-                        ->where('currency', '$1,000.00')
+                        ->where('value', '1100.00')
+                        ->where('currency', '$1,100.00')
                     )
                     ->where('introducer', null)
                     ->where('introducerContact', null)

@@ -27,10 +27,10 @@ final class PipelineAggregatedRowData extends Data
         return new self(
             brokerId: $result->brokerId,
             brokerName: $result->brokerName,
-            originationFee: $result->originationFee,
-            lenderRebate: $result->lenderRebate,
-            brokerage: $result->brokerage,
-            totalCommission: $result->totalCommission,
+            originationFee: $result->originationFee->removeGst(),
+            lenderRebate: $result->lenderRebate->removeGst(),
+            brokerage: $result->brokerage->removeGst(),
+            totalCommission: $result->totalCommission->removeGst(),
             records: $result->records,
         );
     }

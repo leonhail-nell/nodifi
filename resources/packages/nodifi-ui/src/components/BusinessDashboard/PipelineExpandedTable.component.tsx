@@ -150,7 +150,7 @@ export const PipelineExpandedTable = ({
 
   return (
     <Stack spacing={2}>
-      <Stack direction="row" spacing={4} flexWrap="wrap">
+      <Stack direction="row" spacing={4} mx={2} flexWrap="wrap">
         <KeyValue keyText="Total Records" valueText={data.totalRecords} />
         <KeyValue keyText="Total Origination Fee (exGST)" valueText={data.totalOriginationFee.currency} />
         <KeyValue keyText="Total Lender Rebate (exGST)" valueText={data.totalLenderRebate.currency} />

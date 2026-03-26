@@ -125,7 +125,7 @@ export const StatCard = ({ title, value, format, subtitle, data, isLoading }: St
                 }}
               />
 
-              <Box sx={{ position: 'relative', mt: 0, height: 16, mx: 1 }}>
+              <Box sx={{ position: 'relative', mt: 0.25, height: 16, mx: 1 }}>
                 {[0, 25, 50, 75, 100].map((marker) => (
                   <Typography
                     key={marker}
@@ -152,7 +152,7 @@ export const StatCard = ({ title, value, format, subtitle, data, isLoading }: St
           )}
 
           <Stack direction="row" spacing={2} flexWrap="wrap">
-            <Typography variant="h1" fontWeight="bold">
+            <Typography variant="h1" fontWeight={600} fontSize={'29px'}>
               {formattedValue}
             </Typography>
           </Stack>

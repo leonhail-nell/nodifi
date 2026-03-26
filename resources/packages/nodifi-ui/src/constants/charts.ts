@@ -1,1 +1,1 @@
-export const ColourSequence = ['#4FC3F7', '#FFB74D', '#CE93D8', '#81C784', '#4DB6AC'] as const;
+export const ColourSequence = ['#3296ED', '#77B9F2', '#9D53F2', '#C398F5', '#26ABA4', '#4ED4CD', '#F7A452'] as const;

@@ -51,8 +51,8 @@ const PipelineExpanded = ({
   }
 
   return (
-    <PageContainer size={false} disableGutters={false}>
-      <PageHeader>
+    <PageContainer size={false}>
+      <PageHeader paddingX={{ xs: 1, sm: 2 }}>
         <PageTitle
           title={title}
           startAdornment={
@@ -78,13 +78,17 @@ const PipelineExpanded = ({
         />
       </PageHeader>
 
-      <PageContent gap={2} isLoading={isLoading}>
+      <PageContent minHeight={0} overflow={'hidden'} isLoading={isLoading} paddingBottom={0}>
         {shouldGroupByBroker && (
           <MultipleAccessibleUsersField
             defaultSelectedUsers={selectedBrokers}
             onChange={(_, users) => setFilters({ brokers: users.map(userToFilterOption) })}
             canOwnApplications
             renderInput={(params) => <TextField placeholder="Filter by broker..." {...params} />}
+            sx={{
+              mx: 2,
+              mb: 2,
+            }}
           />
         )}
 
