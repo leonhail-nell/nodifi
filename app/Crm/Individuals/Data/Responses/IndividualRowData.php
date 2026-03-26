@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Data\Responses;
 
+use App\Crm\Enums\IntroducerAgreementType;
 use App\Data\Data;
 use App\Models\Crm\Individual;
 use App\User;
@@ -54,7 +55,7 @@ final class IndividualRowData extends Data
             isArchived: $individual->is_archived,
             isSoleTrader: $individual->is_sole_trader,
             isIntroducer: $individual->isIntroducer(),
-            isAfxIntroducer: $introducerUser?->defaultGroup?->usesAfx() ?? false,
+            isAfxIntroducer: $introducerUser?->defaultGroup?->introducerOrganisationForBrokerGroup($individual->owningBrokerGroup)?->introducer_agreement_type === IntroducerAgreementType::AFX,
             introducerPhone: $introducerUser?->userSetting?->introducer_phone?->formatted(),
             introducerEmail: $introducerUser?->userSetting?->introducer_email,
             introducerOrganisationName: $introducerUser?->defaultGroup?->introducerOrganisations?->first()?->display_name,

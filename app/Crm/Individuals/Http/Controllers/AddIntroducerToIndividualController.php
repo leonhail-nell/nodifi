@@ -63,6 +63,6 @@ class AddIntroducerToIndividualController
             'introducer' => 1,
         ]);
 
-        return IndividualIntroducerData::fromUser($user, $individual->owningBrokerGroup);
+        return IndividualIntroducerData::fromUser($user, $individual);
     }
 }

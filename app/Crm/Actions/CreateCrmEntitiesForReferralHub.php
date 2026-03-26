@@ -19,14 +19,12 @@ final readonly class CreateCrmEntitiesForReferralHub
     public function __invoke(
         User $referrer,
         ReferralHub $referralHub,
+        ?User $owner = null,
     ): void {
         $introducerGroup = $referrer->defaultGroupOrFail();
         $brokerGroup = $referralHub->group;
 
-        // This action only creates CRM entities for broker groups that use
-        // the internal CRM, and have been referred to via the AFX
-        // referral hub.
-        if (! $brokerGroup->can_access_new_crm || ! $introducerGroup->usesAfx()) {
+        if (! $brokerGroup->can_access_new_crm) {
             return;
         }
 
@@ -34,12 +32,14 @@ final readonly class CreateCrmEntitiesForReferralHub
             introducer: $referrer,
             introducerGroup: $introducerGroup,
             brokerGroup: $brokerGroup,
+            owner: $owner,
         );
 
         if (filled($organisation)) {
             $this->createIndividual(
                 introducer: $referrer,
                 organisation: $organisation,
+                owner: $owner,
             );
         }
     }
@@ -48,6 +48,7 @@ final readonly class CreateCrmEntitiesForReferralHub
         User $introducer,
         Group $introducerGroup,
         Group $brokerGroup,
+        ?User $owner = null,
     ): ?Organisation {
         // If an organisation already exists for this introducer group we
         // do nothing.
@@ -83,6 +84,7 @@ final readonly class CreateCrmEntitiesForReferralHub
                 'introducer_agreement_type' => IntroducerAgreementType::AFX,
             ])
             : Organisation::create([
+                'owning_user_id' => $owner?->id,
                 'owning_broker_group_id' => $brokerGroup->id,
                 'introducer_group_id' => $introducerGroup->id,
                 'introducer_agreement_type' => IntroducerAgreementType::AFX,
@@ -105,6 +107,7 @@ final readonly class CreateCrmEntitiesForReferralHub
     private function createIndividual(
         User $introducer,
         Organisation $organisation,
+        ?User $owner = null,
     ): void {
         // Don't create an individual if one already exists in this
         // broker group.
@@ -116,6 +119,7 @@ final readonly class CreateCrmEntitiesForReferralHub
         }
 
         $introducer->individuals()->attach(Individual::create([
+            'owning_user_id' => $owner?->id,
             'owning_broker_group_id' => $organisation->owning_broker_group_id,
             'first_name' => $introducer->first_name,
             'last_name' => $introducer->last_name,

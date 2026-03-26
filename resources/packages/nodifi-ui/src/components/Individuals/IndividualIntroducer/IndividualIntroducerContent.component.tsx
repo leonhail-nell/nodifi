@@ -108,7 +108,7 @@ export const IndividualIntroducerContent = ({
               />
               <KeyValue keyText={'Email'} valueText={introducer.introducerEmail || '-'} />
             </Stack>
-            {introducer.isGroupActive && (
+            {introducer.isGroupActive && !introducer.isAfx && (
               <IconButton onClick={handleEditIntroducer}>
                 <EditOutlinedIcon color="info" />
               </IconButton>
@@ -122,12 +122,14 @@ export const IndividualIntroducerContent = ({
           {introducer.isPrincipalAgreementHolder && (
             <Chip variant="light" label={'Principal Agreement Holder'} color="info" size="small" />
           )}
-          <Chip
-            variant="light"
-            label={`Portal Access: ${introducer.portalAccountStatus}`}
-            color="success"
-            size="small"
-          />
+          {!introducer.isAfx && (
+            <Chip
+              variant="light"
+              label={`Portal Access: ${introducer.portalAccountStatus}`}
+              color="success"
+              size="small"
+            />
+          )}
         </Stack>
       </Stack>
       <ApplicationsTable

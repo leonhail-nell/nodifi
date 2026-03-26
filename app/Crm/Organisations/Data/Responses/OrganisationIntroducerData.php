@@ -68,7 +68,7 @@ class OrganisationIntroducerData extends Data
             organisationId: $organisation->id,
             name: $organisation->display_name,
             isActive: $introducerGroup?->active ?: false,
-            isAfx: $introducerGroup?->usesAfx() ?: false,
+            isAfx: $organisation->introducer_agreement_type === IntroducerAgreementType::AFX,
             numberOfReferrals: $applications->count() ?: 0,
             totalLending: $applications
                 ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false)

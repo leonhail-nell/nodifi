@@ -102,33 +102,6 @@ it('does not create organisation or individual when broker group does not use ne
     expect(Individual::count())->toBe(0);
 });
 
-it('does not create organisation or individual when introducer group does not use AFX', function () {
-    $brokerGroup = Group::factory()->newcrm()->withBrokerDetails()->create();
-    $introducerGroup = Group::factory()->withBrokerDetails()->create([
-        'platform' => null,
-    ]);
-
-    $introducerUser = User::factory()
-        ->grouped($introducerGroup)
-        ->create([
-            'default_group_id' => $introducerGroup->id,
-            'phone' => '0411111111',
-        ]);
-
-    $referralHub = ReferralHub::factory()
-        ->create([
-            'group_id' => $brokerGroup->id,
-        ]);
-
-    $this->action->__invoke(
-        referrer: $introducerUser,
-        referralHub: $referralHub,
-    );
-
-    expect(Organisation::count())->toBe(0);
-    expect(Individual::count())->toBe(0);
-});
-
 it('does not create a new organisation when one already exists for the introducer group', function () {
     $brokerGroup = Group::factory()->newcrm()->withBrokerDetails()->create();
     $introducerGroup = Group::factory()->afx()->withBrokerDetails()->create();
@@ -464,4 +437,79 @@ it('creates separate organisations for multiple broker groups', function () {
 
     expect($introducerUser->refresh()->individuals)
         ->toHaveCount(2);
+});
+
+it('sets owning user on created organisation and individual when owner is provided', function () {
+    $brokerGroup = Group::factory()->newcrm()->withBrokerDetails()->create();
+    $introducerGroup = Group::factory()->afx()->withBrokerDetails()->create([
+        'phone' => '0400000000',
+    ]);
+
+    $introducerUser = User::factory()
+        ->grouped($introducerGroup)
+        ->create([
+            'default_group_id' => $introducerGroup->id,
+            'phone' => '0400000001',
+        ]);
+
+    $owner = User::factory()
+        ->grouped($brokerGroup)
+        ->create([
+            'default_group_id' => $brokerGroup->id,
+        ]);
+
+    $referralHub = ReferralHub::factory()
+        ->create([
+            'group_id' => $brokerGroup->id,
+        ]);
+
+    $this->action->__invoke(
+        referrer: $introducerUser,
+        referralHub: $referralHub,
+        owner: $owner,
+    );
+
+    expect(Organisation::count())->toBeOne();
+    expect(Organisation::first())
+        ->owning_user_id->toBe($owner->id)
+        ->owning_broker_group_id->toBe($brokerGroup->id);
+
+    expect(Individual::count())->toBeOne();
+    expect(Individual::first())
+        ->owning_user_id->toBe($owner->id)
+        ->owning_broker_group_id->toBe($brokerGroup->id);
+});
+
+it('does not set owning user on created entities when owner is not provided', function () {
+    $brokerGroup = Group::factory()->newcrm()->withBrokerDetails()->create();
+    $introducerGroup = Group::factory()->afx()->withBrokerDetails()->create([
+        'phone' => '0400000000',
+    ]);
+
+    $introducerUser = User::factory()
+        ->grouped($introducerGroup)
+        ->create([
+            'default_group_id' => $introducerGroup->id,
+            'phone' => '0400000001',
+        ]);
+
+    $referralHub = ReferralHub::factory()
+        ->create([
+            'group_id' => $brokerGroup->id,
+        ]);
+
+    $this->action->__invoke(
+        referrer: $introducerUser,
+        referralHub: $referralHub,
+    );
+
+    expect(Organisation::count())->toBeOne();
+    expect(Organisation::first())
+        ->owning_user_id->toBeNull()
+        ->owning_broker_group_id->toBe($brokerGroup->id);
+
+    expect(Individual::count())->toBeOne();
+    expect(Individual::first())
+        ->owning_user_id->toBeNull()
+        ->owning_broker_group_id->toBe($brokerGroup->id);
 });

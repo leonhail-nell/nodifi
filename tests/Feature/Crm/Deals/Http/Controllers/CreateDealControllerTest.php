@@ -10,6 +10,7 @@ use App\Enums\Leads\Source;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
+use App\Models\Application\ReferralHub;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Values\LoanType;
@@ -732,5 +733,132 @@ describe(CreateDealController::class, function () {
             'individualApplicantId' => $this->individual->id,
         ])
             ->assertCreated();
+    });
+
+    it('validates introducerGroupId is required when source is AFX', function () {
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+            'lead' => [
+                'source' => Source::ReferralAssetFinanceExchange->value,
+            ],
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['lead.introducerGroupId']);
+    });
+
+    it('validates introducerUserId is required when source is AFX', function () {
+        $introducerGroup = Group::factory()->afx()->create();
+
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+            'lead' => [
+                'source' => Source::ReferralAssetFinanceExchange->value,
+                'introducerGroupId' => $introducerGroup->id,
+            ],
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['lead.introducerUserId']);
+    });
+
+    it('creates a deal with AFX introducer referral', function () {
+        $introducerGroup = Group::factory()->afx()->create();
+        $referralHub = ReferralHub::factory()->for($this->brokerGroup)->create();
+
+        $introducerOrganisation = Organisation::factory()
+            ->ownedByBrokerGroup($this->brokerGroup)
+            ->create([
+                'introducer_group_id' => $introducerGroup->id,
+            ]);
+
+        $introducerUser = User::factory()
+            ->active()
+            ->create();
+        $introducerUser->groups()->attach($introducerGroup);
+        $introducerUser->defaultGroup()->associate($introducerGroup);
+        $introducerUser->save();
+
+        $introducerIndividual = Individual::factory()
+            ->ownedByBrokerGroup($this->brokerGroup)
+            ->create();
+        $introducerIndividual->introducerUsers()->attach($introducerUser);
+
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+            'lead' => [
+                'source' => Source::ReferralAssetFinanceExchange->value,
+                'introducerGroupId' => $introducerGroup->id,
+                'introducerUserId' => $introducerUser->id,
+            ],
+        ])
+            ->assertCreated();
+
+        $application = Application::first()->refresh();
+
+        expect($application)
+            ->referred_by_id->toBe($introducerUser->id);
+
+        $lead = $application->leads()->first();
+        expect($lead)
+            ->source->toBe(Source::ReferralAssetFinanceExchange)
+            ->introducer_business_name->toBe($introducerOrganisation->display_name)
+            ->introducer_business_abn->toBe($introducerOrganisation->abn)
+            ->introducer_first_name->toBe($introducerIndividual->first_name)
+            ->introducer_last_name->toBe($introducerIndividual->last_name);
+    });
+
+    it('creates a deal with AFX introducer referral and auto-creates CRM entities', function () {
+        $introducerGroup = Group::factory()->afx()->create();
+        $referralHub = ReferralHub::factory()->for($this->brokerGroup)->create();
+
+        $introducerUser = User::factory()
+            ->active()
+            ->create();
+        $introducerUser->groups()->attach($introducerGroup);
+        $introducerUser->defaultGroup()->associate($introducerGroup);
+        $introducerUser->save();
+
+        postJson(route('api.v2.deals.store'), [
+            'assignTo' => $this->user->id,
+            'applicationType' => ApplicationFormType::Individual->value,
+            'isForBusiness' => false,
+            'productType' => ProductType::ConsumerLoan->value,
+            'individualApplicantId' => $this->individual->id,
+            'lead' => [
+                'source' => Source::ReferralAssetFinanceExchange->value,
+                'introducerGroupId' => $introducerGroup->id,
+                'introducerUserId' => $introducerUser->id,
+            ],
+        ])
+            ->assertCreated();
+
+        // Organisation and Individual should have been auto-created.
+        $organisation = $introducerGroup->refresh()->introducerOrganisationForBrokerGroup($this->brokerGroup);
+        $individual = $introducerUser->refresh()->introducerIndividualForBrokerGroup($this->brokerGroup);
+
+        expect($organisation)->not->toBeNull();
+        expect($individual)->not->toBeNull();
+
+        $application = Application::first()->refresh();
+        $lead = $application->leads()->first();
+
+        expect($lead)
+            ->source->toBe(Source::ReferralAssetFinanceExchange)
+            ->introducer_business_name->toBe($organisation->display_name)
+            ->introducer_business_abn->toBe($organisation->abn)
+            ->introducer_first_name->toBe($individual->first_name)
+            ->introducer_last_name->toBe($individual->last_name)
+            ->introducer_email->toBe($introducerUser->email);
     });
 });

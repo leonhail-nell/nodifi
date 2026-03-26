@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\Crm\Individuals\Data\Responses;
 
 use App\Crm\Data\Responses\ApplicationRowData;
+use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\PortalAccountStatus;
 use App\Data\Data;
 use App\Enablement\Support\LoanDetails;
 use App\Models\Application\Application;
-use App\Models\Application\Group;
 use App\Models\Application\ReferralHubAgreement;
+use App\Models\Crm\Individual;
 use App\Nodifi\Money\Money;
 use App\User;
 use Carbon\CarbonInterface;
@@ -43,7 +44,7 @@ class IndividualIntroducerData extends Data
         public CarbonInterface $createdAt,
     ) {}
 
-    public static function fromUser(User $introducerUser, Group $brokerGroup): self
+    public static function fromUser(User $introducerUser, Individual $individual): self
     {
         $group = $introducerUser->defaultGroupOrFail();
 
@@ -58,13 +59,13 @@ class IndividualIntroducerData extends Data
                 ?->id ?: '',
             isActive: $introducerUser->isActiveIntroducer(),
             isGroupActive: $introducerUser->defaultGroupOrFail()->active,
-            isAfx: $group->usesAfx(),
+            isAfx: $introducerUser->defaultGroup?->introducerOrganisationForBrokerGroup($individual->owningBrokerGroup)?->introducer_agreement_type === IntroducerAgreementType::AFX,
             isPrincipalAgreementHolder: $group
                 ->destinationGroup
                 ?->referralHub
                 ?->agreements
                 ->contains(fn (ReferralHubAgreement $agreement) => $agreement->executed_by_id === $introducerUser->id) ?: false,
-            portalAccountStatus: PortalAccountStatus::fromUser($introducerUser, $brokerGroup),
+            portalAccountStatus: PortalAccountStatus::fromUser($introducerUser, $individual->owningBrokerGroup),
             roles: collect([
                 $introducerUser->userSetting?->introducer ? 'Introducer' : '',
                 $introducerUser->userSetting?->introducer_support ? 'Support' : '',

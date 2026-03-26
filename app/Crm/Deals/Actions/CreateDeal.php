@@ -6,6 +6,7 @@ namespace App\Crm\Deals\Actions;
 
 use App\Actions\Applications\CreateApplication;
 use App\Calculators\FinancialScorecards\Actions\CreateEntityScorecard;
+use App\Crm\Actions\CreateCrmEntitiesForReferralHub;
 use App\Crm\Actions\SaveBusinessFromOrganisation;
 use App\Crm\Actions\SavePersonFromIndividual;
 use App\Enums\Applications\ApplicationFormType;
@@ -37,6 +38,7 @@ final readonly class CreateDeal
         private SaveBusinessFromOrganisation $saveBusiness,
         private SavePersonFromIndividual $savePerson,
         protected CreateEntityScorecard $createScorecard,
+        private CreateCrmEntitiesForReferralHub $createCrmEntitiesForReferralHub,
     ) {}
 
     public function __invoke(
@@ -81,6 +83,7 @@ final readonly class CreateDeal
             introducerGroup: $introducerGroup,
             introducerUser: $introducerUser,
             notes: $leadNotes,
+            assignTo: $assignTo
         );
 
         // Save lead notes as a broker note on the deal
@@ -186,6 +189,7 @@ final readonly class CreateDeal
         ?Group $introducerGroup,
         ?User $introducerUser,
         ?string $notes,
+        ?User $assignTo,
     ): void {
         $leadData = [
             'source' => $source,
@@ -198,10 +202,24 @@ final readonly class CreateDeal
                 : null,
         ];
 
-        // Add referral information to the lead for private introducers.
-        if ($source === Source::ReferralPrivateIntroducer && filled($introducerGroup)) {
-            $organisation = $introducerGroup->introducerOrganisationForBrokerGroup($application->groupOrFail());
-            $individual = $introducerUser?->introducerIndividualForBrokerGroup($application->groupOrFail());
+        $isIntroducerReferral = in_array($source, [Source::ReferralPrivateIntroducer, Source::ReferralAssetFinanceExchange]);
+
+        if ($isIntroducerReferral && filled($introducerGroup)) {
+            $brokerGroup = $application->groupOrFail();
+
+            if ($source === Source::ReferralAssetFinanceExchange && filled($introducerUser) && filled($brokerGroup->referralHub)) {
+                $this->createCrmEntitiesForReferralHub->__invoke(
+                    referrer: $introducerUser,
+                    referralHub: $brokerGroup->referralHub,
+                    owner: $assignTo
+                );
+
+                $introducerGroup->refresh();
+                $introducerUser->refresh();
+            }
+
+            $organisation = $introducerGroup->introducerOrganisationForBrokerGroup($brokerGroup);
+            $individual = $introducerUser?->introducerIndividualForBrokerGroup($brokerGroup);
 
             $leadData['introducer_business_name'] = $organisation?->display_name
                 ?: $individual?->display_name

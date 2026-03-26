@@ -7,8 +7,10 @@ use App\Crm\Notifications\ApplicationAssigned;
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\ProductType;
 use App\Enums\Leads\Purpose;
+use App\Enums\Leads\Source;
 use App\Models\Application\Calculator;
 use App\Models\Application\Group;
+use App\Models\Application\ReferralHub;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Values\LoanType;
@@ -164,4 +166,139 @@ it('sets loan type to asset finance when purpose is not unsecured', function () 
 
     expect($application->leads()->first())
         ->loan_type->toBe(LoanType::assetFinance()->value);
+});
+
+it('creates organisation and individual for AFX referral when none exist', function () {
+    $introducerGroup = Group::factory()->afx()->create();
+    $referralHub = ReferralHub::factory()->for($this->brokerGroup)->create();
+
+    $introducerUser = User::factory()
+        ->active()
+        ->create();
+    $introducerUser->groups()->attach($introducerGroup);
+    $introducerUser->defaultGroup()->associate($introducerGroup);
+    $introducerUser->save();
+
+    $applicant = Individual::factory()
+        ->ownedBy($this->user)
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    expect(Organisation::query()->where('introducer_group_id', $introducerGroup->id)->exists())->toBeFalse();
+
+    $application = $this->action->__invoke(
+        assignTo: $this->user,
+        applicationType: ApplicationFormType::Individual,
+        productType: ProductType::ConsumerLoan,
+        applicant: $applicant,
+        leadSource: Source::ReferralAssetFinanceExchange,
+        introducerGroup: $introducerGroup,
+        introducerUser: $introducerUser,
+    );
+
+    // Organisation and Individual should have been auto-created.
+    $organisation = $introducerGroup->refresh()->introducerOrganisationForBrokerGroup($this->brokerGroup);
+    $individual = $introducerUser->refresh()->introducerIndividualForBrokerGroup($this->brokerGroup);
+
+    expect($organisation)->not->toBeNull();
+    expect($individual)->not->toBeNull();
+
+    $lead = $application->leads()->first();
+    expect($lead)
+        ->source->toBe(Source::ReferralAssetFinanceExchange)
+        ->introducer_business_name->toBe($organisation->display_name)
+        ->introducer_business_abn->toBe($organisation->abn)
+        ->introducer_first_name->toBe($individual->first_name)
+        ->introducer_last_name->toBe($individual->last_name);
+});
+
+it('does not create duplicate entities for AFX referral when they already exist', function () {
+    $introducerGroup = Group::factory()->afx()->create();
+    $referralHub = ReferralHub::factory()->for($this->brokerGroup)->create();
+
+    $introducerUser = User::factory()
+        ->active()
+        ->create();
+    $introducerUser->groups()->attach($introducerGroup);
+    $introducerUser->defaultGroup()->associate($introducerGroup);
+    $introducerUser->save();
+
+    // Pre-create the Organisation and Individual.
+    $existingOrganisation = Organisation::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create([
+            'introducer_group_id' => $introducerGroup->id,
+        ]);
+
+    $existingIndividual = Individual::factory()
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+    $existingIndividual->introducerUsers()->attach($introducerUser);
+
+    $applicant = Individual::factory()
+        ->ownedBy($this->user)
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    $organisationCountBefore = Organisation::query()->where('owning_broker_group_id', $this->brokerGroup->id)->count();
+    $individualCountBefore = Individual::query()->where('owning_broker_group_id', $this->brokerGroup->id)->count();
+
+    $application = $this->action->__invoke(
+        assignTo: $this->user,
+        applicationType: ApplicationFormType::Individual,
+        productType: ProductType::ConsumerLoan,
+        applicant: $applicant,
+        leadSource: Source::ReferralAssetFinanceExchange,
+        introducerGroup: $introducerGroup,
+        introducerUser: $introducerUser,
+    );
+
+    // No new entities should have been created.
+    expect(Organisation::query()->where('owning_broker_group_id', $this->brokerGroup->id)->count())->toBe($organisationCountBefore);
+    expect(Individual::query()->where('owning_broker_group_id', $this->brokerGroup->id)->count())->toBe($individualCountBefore);
+
+    $lead = $application->leads()->first();
+    expect($lead)
+        ->source->toBe(Source::ReferralAssetFinanceExchange)
+        ->introducer_business_name->toBe($existingOrganisation->display_name)
+        ->introducer_business_abn->toBe($existingOrganisation->abn)
+        ->introducer_first_name->toBe($existingIndividual->first_name)
+        ->introducer_last_name->toBe($existingIndividual->last_name);
+});
+
+it('denormalises introducer data on lead for AFX referral', function () {
+    $introducerGroup = Group::factory()->afx()->create(['abn' => '12345678901']);
+    $referralHub = ReferralHub::factory()->for($this->brokerGroup)->create();
+
+    $introducerUser = User::factory()
+        ->active()
+        ->create();
+    $introducerUser->groups()->attach($introducerGroup);
+    $introducerUser->defaultGroup()->associate($introducerGroup);
+    $introducerUser->save();
+
+    $applicant = Individual::factory()
+        ->ownedBy($this->user)
+        ->ownedByBrokerGroup($this->brokerGroup)
+        ->create();
+
+    $application = $this->action->__invoke(
+        assignTo: $this->user,
+        applicationType: ApplicationFormType::Individual,
+        productType: ProductType::ConsumerLoan,
+        applicant: $applicant,
+        leadSource: Source::ReferralAssetFinanceExchange,
+        introducerGroup: $introducerGroup,
+        introducerUser: $introducerUser,
+    );
+
+    $lead = $application->leads()->first();
+
+    expect($lead)
+        ->source->toBe(Source::ReferralAssetFinanceExchange)
+        ->introducer_business_name->not->toBeNull()
+        ->introducer_business_abn->not->toBeNull()
+        ->introducer_first_name->not->toBeNull()
+        ->introducer_last_name->not->toBeNull()
+        ->introducer_email->toBe($introducerUser->email);
 });

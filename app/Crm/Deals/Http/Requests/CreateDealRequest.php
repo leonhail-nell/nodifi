@@ -83,13 +83,19 @@ final class CreateDealRequest extends FormRequest
             ],
             'lead.introducerGroupId' => [
                 'nullable',
-                'required_if:lead.source,'.Source::ReferralPrivateIntroducer->value,
+                Rule::requiredIf(in_array($this->input('lead.source'), [
+                    Source::ReferralPrivateIntroducer->value,
+                    Source::ReferralAssetFinanceExchange->value,
+                ])),
                 'string',
                 Rule::exists(Group::class, 'id'),
             ],
             'lead.introducerUserId' => [
                 'nullable',
-                'required_if:lead.source,'.Source::ReferralPrivateIntroducer->value,
+                Rule::requiredIf(in_array($this->input('lead.source'), [
+                    Source::ReferralPrivateIntroducer->value,
+                    Source::ReferralAssetFinanceExchange->value,
+                ])),
                 'string',
                 Rule::exists(User::class, 'id'),
             ],
