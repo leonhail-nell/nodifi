@@ -1,11 +1,9 @@
 import react from '@vitejs/plugin-react-swc';
 import laravel from 'laravel-vite-plugin';
 import { resolve } from 'path';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '');
-
+export default defineConfig(() => {
   return {
     envDir: '../../../',
     plugins: [
@@ -26,7 +24,7 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       target: 'esnext',
-      sourcemap: env.VITE_SOURCEMAP === 'true' ? 'hidden' : false,
+      sourcemap: 'hidden' as const,
       outDir: '../../../public/nodifi-portal',
       rollupOptions: {
         input: resolve(__dirname, 'src/main.tsx'),

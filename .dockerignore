@@ -7,7 +7,6 @@ resources/packages/nodifi-ui/node_modules
 tests/
 vendor/
 phpstan-temp/
-public/assets/css/
 resources/packages/nodifi-ui/build
 resources/packages/nodifi-ui/modules
 resources/packages/nodifi-react/storybook-static

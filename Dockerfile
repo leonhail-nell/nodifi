@@ -1,63 +1,5 @@
 FROM composer:2 AS composer
 
-# This stage installs everything necessary to run the TypeScript transformer files
-FROM php:8.4-cli-trixie AS php_types_build
-
-ARG COMPOSER_ALLOW_SUPERUSER=1
-
-WORKDIR /var/www/html
-
-SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-
-RUN apt-get update && \
-    apt-get install git unzip libzip-dev libxml2-dev libxslt1-dev --yes --no-install-recommends && \
-    docker-php-ext-install zip soap xsl
-
-COPY --from=composer /usr/bin/composer /usr/bin/composer
-COPY composer.json composer.lock /var/www/html/
-
-RUN --mount=type=secret,id=NOVA_USERNAME,env=NOVA_USERNAME,required=true \
-    --mount=type=secret,id=NOVA_LICENSE_KEY,env=NOVA_LICENSE_KEY,required=true \
-    composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_KEY} && \
-    composer install --no-dev --no-progress --prefer-dist --ignore-platform-reqs --no-autoloader
-
-COPY . /var/www/html
-
-RUN composer dump-autoload --optimize && php -d memory_limit=256M artisan app:generate-typescript
-
-# This stage installs and builds all the Javascript code after
-# copying the previously generated type files.
-FROM oven/bun:1.3.0 AS bun_build
-
-ARG VITE_S3_URL
-ARG VITE_APP_VERSION
-ARG VITE_WIDGET_NAME
-ARG VITE_WIDGET_DATA_URL
-ARG VITE_DATADOG_ENV=prod
-ARG VITE_DATADOG_PROXY_URL
-ARG VITE_BUNDLE
-ARG VITE_SOURCEMAP=false
-
-ENV NODE_OPTIONS="--max-old-space-size=6096"
-
-COPY package.json bun.lock /app/
-COPY resources/apps /app/resources/apps
-COPY resources/packages /app/resources/packages
-RUN find /app/resources/apps /app/resources/packages -type f ! -name "package.json" -delete
-
-COPY --from=php_types_build /var/www/html/resources/packages/nodifi-types/src/generated.d.ts /var/www/html/resources/packages/nodifi-types/src/enums.ts /app/resources/packages/nodifi-types/src/
-
-WORKDIR /app
-
-RUN bun install --linker=hoisted
-
-COPY . /app
-
-RUN bun run pdf && \
-    bun run build
-
-# This stage installs everything to run nodifi-data in production
-# including PHP extensions.
 FROM php:8.4-apache-trixie AS production
 
 ARG APP_ENV=production
@@ -102,8 +44,9 @@ RUN --mount=type=secret,id=NOVA_USERNAME,env=NOVA_USERNAME,required=true \
 COPY --chown=www-data:www-data . /var/www/html
 RUN composer dump-autoload --optimize
 
-COPY --chown=www-data:www-data --from=bun_build /app/public/assets/css /var/www/html/public/assets/css
-COPY --chown=www-data:www-data --from=bun_build /app/public/asset-finance-exchange /var/www/html/public/asset-finance-exchange
-COPY --chown=www-data:www-data --from=bun_build /app/public/nodifi-portal /var/www/html/public/nodifi-portal
-COPY --chown=www-data:www-data --from=bun_build /app/public/introducer-portal /var/www/html/public/introducer-portal
-COPY --chown=www-data:www-data --from=bun_build /app/public/customer-portal /var/www/html/public/customer-portal
+# Pre-built frontend assets (from CI artifact)
+COPY --chown=www-data:www-data public/assets/css /var/www/html/public/assets/css
+COPY --chown=www-data:www-data public/asset-finance-exchange /var/www/html/public/asset-finance-exchange
+COPY --chown=www-data:www-data public/nodifi-portal /var/www/html/public/nodifi-portal
+COPY --chown=www-data:www-data public/introducer-portal /var/www/html/public/introducer-portal
+COPY --chown=www-data:www-data public/customer-portal /var/www/html/public/customer-portal
