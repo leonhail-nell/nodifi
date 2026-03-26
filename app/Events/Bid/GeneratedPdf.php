@@ -1,24 +1,25 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Events\Bid;
 
-class GeneratedPdf
+use App\Models\Application\Application;
+use App\Models\Application\Bid;
+use Illuminate\Foundation\Events\Dispatchable;
+
+final readonly class GeneratedPdf
 {
-    public $application;
-
-    public $bid;
-
-    public $eventName;
+    use Dispatchable;
 
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct($bid, $application, $eventName)
-    {
-        $this->bid = $bid;
-        $this->application = $application;
-        $this->eventName = $eventName;
-    }
+    public function __construct(
+        public Bid $bid,
+        public Application $application,
+        public string $eventName,
+    ) {}
 }

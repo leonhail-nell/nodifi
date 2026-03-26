@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enablement\Http\Controllers\Bid;
 
+use App\Actions\Applications\GenerateBidPdf;
 use App\ApplicationForms\Data\Models\UpdateBidData;
 use App\ApplicationForms\Data\Models\UpdateBidLenderData;
 use App\Data\FileDownloadData;
@@ -12,7 +13,6 @@ use App\Enablement\Actions\ValidateBidDocument;
 use App\Enablement\Http\Requests\Bid\UpdateBidDetailsRequest;
 use App\Models\Application\Application;
 use App\Models\Application\BidLender;
-use App\Nodifi\Services\GenerateBidPdfService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -20,8 +20,6 @@ class SendBidController
 {
     public function __invoke(Application $application, UpdateBidDetailsRequest $request, ValidateBidDocument $validateBidDocument)
     {
-        GenerateBidPdfService::$routeName = 'bid';
-
         throw_unless(
             condition: $application->bid,
             exception: ValidationException::withMessages([
@@ -51,7 +49,7 @@ class SendBidController
                 ]),
             );
 
-            (new GenerateBidPdfService($application->refresh(), false))->run();
+            app(GenerateBidPdf::class)->__invoke($application->refresh());
 
             SendBidDocumentToSign::dispatch($application);
         });

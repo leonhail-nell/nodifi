@@ -7684,12 +7684,6 @@ parameters:
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
-			path: app/Events/Bid/GeneratedPdf.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
 			path: app/Events/CRUD.php
 
 		-
@@ -10073,12 +10067,6 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Lender/Submit.php
-
-		-
-			message: '#^Cannot access property \$actualLender on App\\Models\\Application\\Loan\|null\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: app/Lenders/BaseApi.php
 
 		-
 			message: '#^Cannot access property \$external_identifier on App\\Models\\Application\\LenderSubmission\|null\.$#'
