@@ -14,6 +14,7 @@ use App\Insights\Data\TraceOutputs\ConverseWithBedrockOutputData;
 use App\Insights\Data\TraceOutputs\DecomposeQueryOutputData;
 use App\Insights\Data\TraceOutputs\RetrieveQueriesOutputData;
 use App\Insights\Enums\TraceStepType;
+use App\Models\Concerns\StoresFiles;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Contracts\Database\Eloquent\Builder;
@@ -28,6 +29,7 @@ class TraceRun extends Model
 {
     use HasFactory;
     use HasSnowflakes;
+    use StoresFiles;
 
     protected $table = 'insights_trace_runs';
 

@@ -39,6 +39,29 @@ trait StoresFiles
         return Storage::putFileAs($this->storageDirectory(), $file, $uniqueName);
     }
 
+    public function storeContent(
+        string $content,
+        string $name,
+    ): string|false {
+        Storage::makeDirectory($this->storageDirectory());
+
+        $storageName = Str::trim(Str::remove(['/', '\\'], $name));
+        $uniqueName = $this->resolveUniqueFilename($storageName);
+        $path = "{$this->storageDirectory()}/{$uniqueName}";
+
+        Log::info('Saving file to disk for eloquent model.', [
+            'model' => static::class,
+            'name' => $name,
+            'storedName' => $uniqueName,
+            'path' => $path,
+            'filesize' => strlen($content),
+        ]);
+
+        $result = Storage::put($path, $content);
+
+        return $result ? $path : false;
+    }
+
     /**
      * @return \Illuminate\Support\Collection<array-key, string>
      */

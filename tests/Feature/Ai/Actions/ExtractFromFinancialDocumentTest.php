@@ -8,11 +8,19 @@ use App\Ai\Agents\ScorecardCategoriesMapper;
 use App\Insights\Enums\TraceStepType;
 use App\Models\Evaluations\TraceRun;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Ai\Providers\GeminiProvider;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\withoutDefer;
+
 uses(TenantedTestCase::class);
+
+beforeEach(function () {
+    withoutDefer();
+    Storage::fake();
+});
 
 it('runs the extraction', function () {
     FinancialDocumentReader::fake([
@@ -42,13 +50,13 @@ it('runs the extraction', function () {
     // the first three categories should be mapped:
     expect($data)
         ->years->first()->categories->get(0)->categories->get(0)->values->get(0)->scorecardCategories->all()->toEqual([
-            'Total Current Liabilities',
-        ])
-        ->years->first()->categories->get(0)->categories->get(0)->values->get(1)->scorecardCategories->all()->toEqual([
             'Net Profit Before Tax',
         ])
-        ->years->first()->categories->get(0)->categories->get(0)->values->get(2)->scorecardCategories->all()->toEqual([
+        ->years->first()->categories->get(0)->categories->get(0)->values->get(1)->scorecardCategories->all()->toEqual([
             'Depreciation & Amortisation',
+        ])
+        ->years->first()->categories->get(0)->categories->get(0)->values->get(2)->scorecardCategories->all()->toEqual([
+            'Total Current Liabilities',
         ]);
 
     Str::createUuidsNormally();
@@ -77,7 +85,7 @@ it('traces the agent calls in the database', function () {
         ->get(0)->input_data->provider->toBe(GeminiProvider::class)
         ->get(0)->input_data->model->not->toBeNull()
         ->get(0)->input_data->timeout->toBe(60)
-        ->get(0)->output_data->invokationId->not->toBeNull()
+        ->get(0)->output_data->invocationId->not->toBeNull()
         ->get(0)->output_data->response->toBe(json_encode(test()->fixture('ai/financial-document-reader-example-b')))
         ->get(0)->output_data->promptTokens->toBe(0)
         ->get(0)->output_data->completionTokens->toBe(0)
@@ -86,6 +94,7 @@ it('traces the agent calls in the database', function () {
         ->get(0)->output_data->cacheReadInputTokens->toBe(0)
         ->get(0)->started_at->not->toBeNull()
         ->get(0)->finished_at->not->toBeNull()
+        ->get(0)->getFiles()->toHaveCount(1)
 
         ->get(1)->step_type->toBe(TraceStepType::LaravelAgent)
         ->get(1)->input_data->agent->toBe(ScorecardCategoriesMapper::class)
@@ -95,7 +104,7 @@ it('traces the agent calls in the database', function () {
         ->get(1)->input_data->provider->toBe(GeminiProvider::class)
         ->get(1)->input_data->model->not->toBeNull()
         ->get(1)->input_data->timeout->toBe(60)
-        ->get(1)->output_data->invokationId->not->toBeNull()
+        ->get(1)->output_data->invocationId->not->toBeNull()
         ->get(1)->output_data->response->toBe(json_encode(test()->fixture('ai/scorecard-categories-mapper-example-b')))
         ->get(1)->output_data->promptTokens->toBe(0)
         ->get(1)->output_data->completionTokens->toBe(0)
@@ -104,4 +113,40 @@ it('traces the agent calls in the database', function () {
         ->get(1)->output_data->cacheReadInputTokens->toBe(0)
         ->get(1)->started_at->not->toBeNull()
         ->get(1)->finished_at->not->toBeNull();
+});
+
+it('stores an image', function () {
+    FinancialDocumentReader::fake([
+        test()->fixture('ai/financial-document-reader-example-b'),
+    ]);
+
+    ScorecardCategoriesMapper::fake([
+        test()->fixture('ai/scorecard-categories-mapper-example-b'),
+    ]);
+
+    app(ExtractFromFinancialDocument::class)->__invoke(UploadedFile::fake()->image('Foo.png'));
+
+    $trace = TraceRun::first();
+
+    expect($trace)
+        ->getFiles()->toHaveCount(1)
+        ->getFile()->toBe("trace-runs/{$trace->id}/Foo.png");
+});
+
+it('stores a file with no name', function () {
+    FinancialDocumentReader::fake([
+        test()->fixture('ai/financial-document-reader-example-b'),
+    ]);
+
+    ScorecardCategoriesMapper::fake([
+        test()->fixture('ai/scorecard-categories-mapper-example-b'),
+    ]);
+
+    app(ExtractFromFinancialDocument::class)->__invoke(UploadedFile::fake()->image(''));
+
+    $trace = TraceRun::first();
+
+    expect($trace)
+        ->getFiles()->toHaveCount(1)
+        ->getFile()->toBe("trace-runs/{$trace->id}/Unknown");
 });

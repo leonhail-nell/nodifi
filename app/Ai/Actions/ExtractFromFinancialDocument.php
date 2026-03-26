@@ -30,10 +30,18 @@ class ExtractFromFinancialDocument
     private function extractData(
         UploadedFile $file,
     ): FinancialDocumentReaderResponseData {
+        $isImage = in_array($file->getMimeType(), [
+            'image/jpeg',
+            'image/jpg',
+            'image/png',
+        ]);
+
         $result = (new FinancialDocumentReader())->prompt(
             prompt: '',
             attachments: [
-                Files\Document::fromUpload($file),
+                $isImage
+                    ? Files\Image::fromUpload($file, $file->getMimeType())
+                    : Files\Document::fromUpload($file, $file->getMimeType()),
             ]
         );
 
