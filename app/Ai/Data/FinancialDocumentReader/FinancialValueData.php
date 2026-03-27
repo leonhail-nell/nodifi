@@ -29,6 +29,16 @@ final readonly class FinancialValueData
         );
     }
 
+    public static function fromFinancialDocumentToScorecardCategoriesMapperResponse(array $data): self
+    {
+        return new self(
+            id: (string) Str::uuid(),
+            title: $data['title'],
+            value: $data['value'],
+            scorecardCategories: collect($data['scorecardCategories']),
+        );
+    }
+
     public function withScorecardCategories(MappedScorecardYearData $data): self
     {
         return new self(

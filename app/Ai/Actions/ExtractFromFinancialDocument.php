@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace App\Ai\Actions;
 
-use App\Ai\Agents\FinancialDocumentReader;
-use App\Ai\Agents\ScorecardCategoriesMapper;
+use App\Ai\Agents\FinancialDocumentToScorecardCategoriesMapper;
 use App\Ai\Data\FinancialDocumentReader\FinancialDocumentReaderResponseData;
-use App\Ai\Data\ScorecardCategoriesMapper\MappedScorecardCategoriesResponseData;
 use Illuminate\Http\UploadedFile;
 use Laravel\Ai\Files;
 
@@ -20,23 +18,13 @@ class ExtractFromFinancialDocument
     public function __invoke(
         UploadedFile $file,
     ): FinancialDocumentReaderResponseData {
-        $extracted = $this->extractData($file);
-
-        $categorised = $this->categoriseData($extracted);
-
-        return $extracted->withScoreardCategories($categorised);
-    }
-
-    private function extractData(
-        UploadedFile $file,
-    ): FinancialDocumentReaderResponseData {
         $isImage = in_array($file->getMimeType(), [
             'image/jpeg',
             'image/jpg',
             'image/png',
         ]);
 
-        $result = (new FinancialDocumentReader())->prompt(
+        $result = (new FinancialDocumentToScorecardCategoriesMapper())->prompt(
             prompt: '',
             attachments: [
                 $isImage
@@ -45,23 +33,6 @@ class ExtractFromFinancialDocument
             ]
         );
 
-        return FinancialDocumentReaderResponseData::fromFinancialDocumentReaderResponse($result);
-    }
-
-    private function categoriseData(
-        FinancialDocumentReaderResponseData $extracted,
-    ): MappedScorecardCategoriesResponseData {
-        $prompt = json_encode($extracted->toScorecardCategoriesMapperInput());
-
-        throw_if(
-            condition: $prompt === false,
-            expection: 'Unable to decode JSON',
-        );
-
-        $result = (new ScorecardCategoriesMapper())->prompt(
-            prompt: $prompt,
-        );
-
-        return MappedScorecardCategoriesResponseData::fromScorecardCategoriesMapperResponse($result);
+        return FinancialDocumentReaderResponseData::fromFinancialDocumentToScorecardCategoriesMapperResponse($result);
     }
 }

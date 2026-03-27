@@ -30,6 +30,16 @@ final readonly class FinancialDocumentReaderResponseData
         );
     }
 
+    public static function fromFinancialDocumentToScorecardCategoriesMapperResponse(AgentResponse $response): self
+    {
+        $data = self::structuredResponse($response);
+
+        return new self(
+            years: collect($data['years'])
+                ->map(FinancialYearData::fromFinancialDocumentToScorecardCategoriesMapperResponse(...)),
+        );
+    }
+
     public function withScoreardCategories(MappedScorecardCategoriesResponseData $data): self
     {
         return new self(

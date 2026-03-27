@@ -32,6 +32,17 @@ final readonly class FinancialCategoryData
         );
     }
 
+    public static function fromFinancialDocumentToScorecardCategoriesMapperResponse(array $data): self
+    {
+        return new self(
+            title: $data['title'],
+            categories: collect($data['categories'] ?? null)
+                ->map(self::fromFinancialDocumentToScorecardCategoriesMapperResponse(...)),
+            values: collect($data['values'])
+                ->map(FinancialValueData::fromFinancialDocumentToScorecardCategoriesMapperResponse(...)),
+        );
+    }
+
     public function withScorecardCategories(MappedScorecardYearData $data): self
     {
         return new self(

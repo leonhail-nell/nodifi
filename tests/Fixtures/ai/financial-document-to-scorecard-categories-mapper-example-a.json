@@ -1,0 +1,420 @@
+{
+  "years": [
+    {
+      "year": "2024",
+      "categories": [
+        {
+          "title": "Trading Account",
+          "categories": [],
+          "values": [
+            {
+              "title": "Sales",
+              "value": 2339587,
+              "scorecardCategories": [
+                "Operating Revenue"
+              ]
+            },
+            {
+              "title": "Total Trading Income",
+              "value": 2339587,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Opening Stock",
+              "value": 180950,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Purchases",
+              "value": 1435566,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Closing raw materials",
+              "value": 229112,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Cost of Sales",
+              "value": 1387404,
+              "scorecardCategories": [
+                "Cost of Goods Sold"
+              ]
+            },
+            {
+              "title": "Gross Profit from Trading",
+              "value": 952183,
+              "scorecardCategories": []
+            }
+          ]
+        },
+        {
+          "title": "Detailed Profit and Loss Statement",
+          "categories": [],
+          "values": [
+            {
+              "title": "Trading profit",
+              "value": 952183,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Total income",
+              "value": 952183,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Accountancy",
+              "value": 10576,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Advertising & promotion",
+              "value": 370,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Bank fees & charges",
+              "value": 1525,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Merchant Fees",
+              "value": 5010,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Cleaning & rubbish removal",
+              "value": 1007,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Consultants fees",
+              "value": 3034,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Depreciation - Other",
+              "value": 84040,
+              "scorecardCategories": [
+                "Depreciation & Amortisation"
+              ]
+            },
+            {
+              "title": "Electricity",
+              "value": 4173,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Filing fees",
+              "value": 310,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Insurance",
+              "value": 10640,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Interest - Australia",
+              "value": 59966,
+              "scorecardCategories": [
+                "Interest Paid"
+              ]
+            },
+            {
+              "title": "Legal fees",
+              "value": 3323,
+              "scorecardCategories": []
+            },
+            {
+              "title": "M/V car - Fuel & oil",
+              "value": 3266,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Computer & Software",
+              "value": 3001,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Postage",
+              "value": 640,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Printing & stationery",
+              "value": 2358,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Rent on land & buildings",
+              "value": 47000,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Repairs & maintenance",
+              "value": 2506,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Security",
+              "value": 1154,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Staff amenities",
+              "value": 529,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Subscriptions / Franchise Fees",
+              "value": 16418,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Superannuation",
+              "value": 54750,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Telephone",
+              "value": 2272,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Travel, accommodation & conference",
+              "value": 9265,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Wages",
+              "value": 520790,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Total expenses",
+              "value": 847923,
+              "scorecardCategories": []
+            },
+            {
+              "title": "Profit from Ordinary Activities before income tax",
+              "value": 104260,
+              "scorecardCategories": [
+                "Net Profit Before Tax"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Detailed Balance Sheet",
+          "categories": [
+            {
+              "title": "Current Assets",
+              "categories": [],
+              "values": [
+                {
+                  "title": "Cash at bank",
+                  "value": 6560,
+                  "scorecardCategories": [
+                    "Cash"
+                  ]
+                },
+                {
+                  "title": "Trade debtors",
+                  "value": 19419,
+                  "scorecardCategories": [
+                    "Accounts Receivable"
+                  ]
+                },
+                {
+                  "title": "Raw materials",
+                  "value": 229112,
+                  "scorecardCategories": [
+                    "Inventory"
+                  ]
+                },
+                {
+                  "title": "GST payable control account",
+                  "value": -892,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Input tax credit control account",
+                  "value": 16504,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Other Current Asset",
+                  "value": 145000,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Total Current Assets",
+                  "value": 415703,
+                  "scorecardCategories": [
+                    "Total Current Assets"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Non-Current Assets",
+              "categories": [],
+              "values": [
+                {
+                  "title": "Fixtures & fittings",
+                  "value": 399424,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Accumulated depreciation (Fixtures & fittings)",
+                  "value": -286924,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Floor coverings",
+                  "value": 19557,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Accumulated depreciation (Floor coverings)",
+                  "value": -19557,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Lease improvements (cost)",
+                  "value": 28978,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Accumulated depreciation (Lease improvements)",
+                  "value": -28978,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Office equipment",
+                  "value": 20100,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Accumulated amortisation (Office equipment)",
+                  "value": -20100,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Motor vehicles (cost)",
+                  "value": 76208,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Accumulated depreciation (Motor vehicles)",
+                  "value": -76208,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Goodwill",
+                  "value": 639000,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Total Non-Current Assets",
+                  "value": 751500,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Total Assets",
+                  "value": 1167203,
+                  "scorecardCategories": [
+                    "Total Assets"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Current Liabilities",
+              "categories": [],
+              "values": [
+                {
+                  "title": "Trade creditors",
+                  "value": 182888,
+                  "scorecardCategories": [
+                    "Accounts Payable"
+                  ]
+                },
+                {
+                  "title": "Amounts withheld from salary & wages",
+                  "value": 32294,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Superannuation Clearing",
+                  "value": 14374,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Total Current Liabilities",
+                  "value": 229556,
+                  "scorecardCategories": [
+                    "Total Current Liabilities"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Non-Current Liabilities",
+              "categories": [],
+              "values": [
+                {
+                  "title": "Bank loans",
+                  "value": 863546,
+                  "scorecardCategories": [
+                    "Loans - Non Current"
+                  ]
+                },
+                {
+                  "title": "Total Non-Current Liabilities",
+                  "value": 863546,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Total Liabilities",
+                  "value": 1093102,
+                  "scorecardCategories": [
+                    "Total Liabilities"
+                  ]
+                },
+                {
+                  "title": "Net Assets",
+                  "value": 74101,
+                  "scorecardCategories": []
+                }
+              ]
+            },
+            {
+              "title": "Equity",
+              "categories": [],
+              "values": [
+                {
+                  "title": "Issued & paid up capital",
+                  "value": 2,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Retained profits / (accumulated losses)",
+                  "value": 74099,
+                  "scorecardCategories": []
+                },
+                {
+                  "title": "Total Equity",
+                  "value": 74101,
+                  "scorecardCategories": []
+                }
+              ]
+            }
+          ],
+          "values": []
+        }
+      ]
+    }
+  ]
+}
