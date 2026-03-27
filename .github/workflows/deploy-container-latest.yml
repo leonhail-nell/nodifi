@@ -98,11 +98,22 @@ jobs:
     needs:
       - generate-release-name
       - build-frontend
+    strategy:
+      matrix:
+        include:
+          - app: nodifi-portal
+            service: nodifi
+          - app: customer-portal
+            service: customer-portal
+          - app: introducer-portal
+            service: introducer-portal
+          - app: asset-finance-exchange
+            service: asset-finance-exchange
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: frontend-build
           path: public/
-      - run: npx @datadog/datadog-ci sourcemaps upload ./public/nodifi-portal --service=nodifi --release-version=${{ needs.generate-release-name.outputs.release }} --minified-path-prefix=/nodifi-portal/
+      - run: npx @datadog/datadog-ci sourcemaps upload ./public/${{ matrix.app }} --service=${{ matrix.service }} --release-version=${{ needs.generate-release-name.outputs.release }} --minified-path-prefix=/${{ matrix.app }}/
         env:
           DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
