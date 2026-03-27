@@ -14,7 +14,7 @@
     }
   },
   "require": {
-    "php": "^8.4",
+    "php": "^8.5",
     "ext-zip": "^1.15",
     "archtechx/enums": "^0.3.2",
     "aws/aws-sdk-php": "^3.337",
@@ -108,7 +108,7 @@
   "config": {
     "optimize-autoloader": true,
     "platform": {
-      "php": "8.4.2"
+      "php": "8.5.4"
     },
     "preferred-install": "dist",
     "sort-packages": true,

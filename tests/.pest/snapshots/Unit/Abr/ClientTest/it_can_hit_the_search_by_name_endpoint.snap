@@ -11,9 +11,9 @@
             "legalName": [],
             "mainName": [
                 {
-                    "organisationName": "NODIFI PTY LTD",
                     "score": 100,
-                    "isCurrentIndicator": "Yes"
+                    "isCurrentIndicator": "Yes",
+                    "organisationName": "NODIFI PTY LTD"
                 }
             ],
             "mainTradingName": [],
@@ -45,9 +45,9 @@
             "AWEFName": [],
             "businessName": [
                 {
-                    "organisationName": "Nodifi",
                     "score": 100,
-                    "isCurrentIndicator": "No"
+                    "isCurrentIndicator": "No",
+                    "organisationName": "Nodifi"
                 }
             ],
             "dgrFundName": [],
@@ -69,9 +69,9 @@
             "legalName": [],
             "mainName": [
                 {
-                    "organisationName": "NODEIFY PTY LTD",
                     "score": 71,
-                    "isCurrentIndicator": "Yes"
+                    "isCurrentIndicator": "Yes",
+                    "organisationName": "NODEIFY PTY LTD"
                 }
             ],
             "mainTradingName": [],

@@ -1,6 +1,6 @@
 # Nodifi Data Platform
 
-Finance broker platform connecting brokers, customers, and 20+ lending institutions. **Backend**: PHP 8.4, Laravel 11, MySQL (multi-database), Redis. **Frontend**: React 18, TypeScript 5.8, Material-UI 7, Vite 7, Bun 1.3.0.
+Finance broker platform connecting brokers, customers, and 20+ lending institutions. **Backend**: PHP 8.5, Laravel 12, MySQL (multi-database), Redis. **Frontend**: React 18, TypeScript 5.8, Material-UI 7, Vite 7, Bun 1.3.0.
 
 ## Development Commands
 

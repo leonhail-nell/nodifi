@@ -1,6 +1,6 @@
 FROM composer:2 AS composer
 
-FROM php:8.4-apache-trixie AS production
+FROM php:8.5-apache-trixie AS production
 
 ARG APP_ENV=production
 ARG APACHE_DOCUMENT_ROOT=/var/www/html/public
@@ -18,8 +18,8 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN apt-get update && \
     apt-get install git unzip bc libzip-dev libpng-dev libxml2-dev libxslt1-dev nodejs mariadb-client libicu-dev --yes --no-install-recommends && \
     a2enmod rewrite headers && \
-    docker-php-ext-install bcmath opcache pdo_mysql zip pcntl gd soap intl xsl && \
-    curl -LO https://github.com/DataDog/dd-trace-php/releases/download/1.10.0/datadog-setup.php && \
+    docker-php-ext-install bcmath pdo_mysql zip pcntl gd soap intl xsl && \
+    curl -LO https://github.com/DataDog/dd-trace-php/releases/download/1.17.0/datadog-setup.php && \
     php datadog-setup.php --php-bin=all && \
     rm datadog-setup.php && \
     apt-get purge -y $PHPIZE_DEPS && \

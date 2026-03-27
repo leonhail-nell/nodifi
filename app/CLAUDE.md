@@ -1,6 +1,6 @@
 # Backend Architecture
 
-PHP 8.4 / Laravel 11 backend conventions for the Nodifi Data Platform.
+PHP 8.5 / Laravel 12 backend conventions for the Nodifi Data Platform.
 
 ## Domain-Driven Organisation
 
