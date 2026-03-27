@@ -95,10 +95,11 @@ beforeEach(function () {
                 'actual_bank_fees' => 0,
             ]);
 
-            $app->update([
+            $app->forceFill([
                 'status' => ApplicationStatus::submitted(),
                 'settlement_date' => Date::create(2000),
-            ]);
+                'updated_at' => now()->addYear(),
+            ])->save();
         });
 
     // Unrelated application - not included as not related to this individual
@@ -426,9 +427,10 @@ it('returns applications and loans in the correct order', function () {
 
     $this->travel(1)->second();
 
-    $this->app3->update([
+    $this->app3->forceFill([
         'notes' => 'update app3 to be the most recent',
-    ]);
+        'updated_at' => now()->addYears(2),
+    ])->save();
 
     actingAs($this->broker);
 
