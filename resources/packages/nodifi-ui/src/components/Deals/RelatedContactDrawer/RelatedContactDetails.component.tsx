@@ -7,8 +7,10 @@ import { Avatar, Box, Checkbox, Divider, IconButton, Stack, styled, Typography }
 import { individuals as individualsPaths } from '@nodifi/paths/shared/individuals.paths';
 import { organisations as organisationsPaths } from '@nodifi/paths/shared/organisations.paths';
 import { CrmDealsEnumDealRole, TypeOfCrmDealsEnumDealRole } from '@nodifi/types';
-import { formatAbn, formatAcn } from '@nodifi/utils';
+import { formatAbn, formatAcn, formatPhoneWithPattern } from '@nodifi/utils';
 import { BusinessTypes } from '../../../constants';
+import { ContactLink } from '../../common/ContactLink.component';
+import { KeyValue } from '../../common/KeyValue.component';
 
 interface ContactDetailsProps {
   contact: App.Crm.Deals.Data.Responses.IndividualData | App.Crm.Deals.Data.Responses.OrganisationData;
@@ -33,7 +35,7 @@ export const RelatedContactDetails = ({
 }: ContactDetailsProps) => {
   return (
     <Stack spacing={2} sx={{ px: 3, py: 2 }}>
-      <Stack spacing={0.5}>
+      <Stack spacing={0.8}>
         <Stack direction="row" spacing={1} alignItems="center">
           <Typography variant="body2" flexGrow={1}>
             {contact.name}
@@ -50,26 +52,18 @@ export const RelatedContactDetails = ({
           </IconButton>
         </Stack>
         {'phone' in contact && contact.phone && (
-          <Stack direction="row" spacing={1} alignItems="center">
-            <StyledAvatar>
-              <PhoneOutlined fontSize="inherit" color="action" />
-            </StyledAvatar>
-            <Stack>
-              <Typography variant="small">Phone</Typography>
-              <Typography>{contact.phone}</Typography>
-            </Stack>
-          </Stack>
+          <KeyValue
+            keyText={'Phone'}
+            icon={PhoneOutlined}
+            valueText={<ContactLink href={`tel:${contact.phone}`} value={formatPhoneWithPattern(contact.phone)} />}
+          />
         )}
         {'email' in contact && contact.email && (
-          <Stack direction="row" spacing={1} alignItems="center">
-            <StyledAvatar>
-              <EmailOutlined fontSize="inherit" color="action" />
-            </StyledAvatar>
-            <Stack>
-              <Typography variant="small">Email</Typography>
-              <Typography>{contact.email}</Typography>
-            </Stack>
-          </Stack>
+          <KeyValue
+            keyText={'Email'}
+            icon={EmailOutlined}
+            valueText={<ContactLink href={`mailto:${contact.email}`} value={contact.email} />}
+          />
         )}
         {'abn' in contact && contact.abn && (
           <Stack direction="row" spacing={1} alignItems="center">

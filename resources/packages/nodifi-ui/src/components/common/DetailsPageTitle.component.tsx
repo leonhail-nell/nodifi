@@ -7,7 +7,7 @@ import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
 import { NodifiEnumKindsBusiness } from '@nodifi/types';
 import { formatAbnAcn, formatPhoneWithPattern, getKindById } from '@nodifi/utils';
-import { useMemo } from 'react';
+import { ReactNode, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { Modal } from '../../constants/modal';
 import {
@@ -20,6 +20,7 @@ import {
   useRoleTree,
   useRouteHandle,
 } from '../../hooks';
+import { ContactLink } from './ContactLink.component';
 import { DetailsPageSubtitle } from './DetailsPageSubtitle.component';
 import { EditApplicationDescriptionDialog } from './EditApplicationDescriptionDialog.component';
 import { CoPilotIcon } from './Icons/CoPilotIcon.component';
@@ -47,7 +48,7 @@ export const DetailsPageTitle = () => {
   const detailsPageTitleData: {
     [key: string]: {
       title: string;
-      subtitle?: string | null;
+      subtitle?: ReactNode;
       description?: string | null;
       roles?: string[];
       showCoPilot?: boolean;
@@ -61,13 +62,39 @@ export const DetailsPageTitle = () => {
     return {
       [individuals.individuals.path]: {
         title: individualData?.fullname || '',
-        subtitle: [
-          formatPhoneWithPattern(individualData?.phone),
-          individualData?.email,
-          individualData?.residentialAddress?.state,
-        ]
-          .filter(Boolean)
-          .join(' • '),
+        subtitle: (
+          <Stack spacing={0.8} direction={'row'} alignItems={'center'} flexWrap={'wrap'}>
+            {[
+              individualData?.phone && {
+                type: 'phone',
+                component: (
+                  <ContactLink
+                    variant="h6"
+                    href={`tel:${individualData.phone}`}
+                    value={formatPhoneWithPattern(individualData.phone)}
+                  />
+                ),
+              },
+              individualData?.email && {
+                type: 'email',
+                component: (
+                  <ContactLink variant="h6" href={`mailto:${individualData.email}`} value={individualData.email} />
+                ),
+              },
+              individualData?.postalAddress?.state && {
+                type: 'state',
+                component: <Typography variant="h6">{individualData.postalAddress.state}</Typography>,
+              },
+            ]
+              .filter(Boolean)
+              .map((item, index, items) => (
+                <Stack spacing={0.8} direction={'row'} alignItems={'center'} key={item.type}>
+                  {item.component}
+                  {index < items.length - 1 && <Typography variant="h6"> • </Typography>}
+                </Stack>
+              ))}
+          </Stack>
+        ),
       },
       [organisations.organisations.path]: {
         title: organisationData?.displayName || '',

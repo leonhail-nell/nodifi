@@ -3,7 +3,7 @@ import EmailOutlined from '@mui/icons-material/EmailOutlined';
 import OpenInNewOutlined from '@mui/icons-material/OpenInNewOutlined';
 import PhoneOutlined from '@mui/icons-material/PhoneOutlined';
 import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
-import { Box, Button, IconButton, Stack, SvgIcon, Typography } from '@mui/material';
+import { Box, Button, IconButton, Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { individuals } from '@nodifi/paths/shared/individuals.paths';
 import { organisations } from '@nodifi/paths/shared/organisations.paths';
@@ -12,63 +12,9 @@ import { formatCurrency, formatPhoneWithPattern } from '@nodifi/utils';
 import { memo, useCallback, useMemo } from 'react';
 import { Modal } from '../../../constants';
 import { useModal } from '../../../hooks';
+import { ContactLink } from '../ContactLink.component';
+import { KeyValue } from '../KeyValue.component';
 import { SetIntroducerDrawer } from './SetIntroducerDrawer.component';
-
-const DetailRow = memo(
-  ({
-    icon: Icon,
-    label,
-    value,
-    href,
-  }: {
-    icon: typeof SvgIcon;
-    label: string;
-    value: string | null;
-    href?: string;
-  }) => {
-    if (!value) return null;
-
-    const content = (
-      <Stack direction={'column'} sx={{ flex: 1 }}>
-        <Typography variant={'small'} color={'text.secondary'} lineHeight={1.2}>
-          {label}
-        </Typography>
-        <Typography
-          component={href ? 'a' : 'span'}
-          href={href}
-          color={'text.primary'}
-          lineHeight={1.2}
-          sx={{
-            textDecoration: 'none',
-          }}
-        >
-          {value}
-        </Typography>
-      </Stack>
-    );
-
-    return (
-      <Stack direction={'row'} spacing={1} display={'flex'} alignItems={'flex-start'} alignSelf={'stretch'}>
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            justifyContent: 'center',
-            width: 32,
-            height: 32,
-            bgcolor: 'blueGrey.50',
-            padding: 1,
-            borderRadius: 2,
-            flexShrink: 0,
-          }}
-        >
-          <Icon sx={{ fontSize: 16, color: 'text.primary' }} />
-        </Box>
-        {content}
-      </Stack>
-    );
-  }
-);
 
 const NameRow = memo(
   ({
@@ -121,21 +67,27 @@ const IntroducerItem = memo(({ introducer }: IntroducerItemProps) => {
   return (
     <Stack spacing={1}>
       <NameRow type={introducer.type} name={introducer.name} onClick={handleClick} showCrmLink={!!introducer.crmId} />
-      <DetailRow
+      <KeyValue
         icon={PhoneOutlined}
-        label={'Phone'}
-        value={introducer.phone ? formatPhoneWithPattern(introducer.phone) : null}
-        href={introducer.phone ? `tel:${introducer.phone}` : undefined}
+        keyText={'Phone'}
+        valueText={
+          introducer.phone && (
+            <ContactLink href={`tel:${introducer.phone}`} value={formatPhoneWithPattern(introducer.phone)} />
+          )
+        }
       />
-      <DetailRow
+      <KeyValue
         icon={EmailOutlined}
-        label={'Email'}
-        value={introducer.email}
-        href={introducer.email ? `mailto:${introducer.email}` : undefined}
+        keyText={'Email'}
+        valueText={introducer.email && <ContactLink href={`mailto:${introducer.email}`} value={introducer.email} />}
       />
-      {introducer.address && <DetailRow icon={PlaceOutlined} label={'Address'} value={introducer.address} />}
+      {introducer.address && <KeyValue icon={PlaceOutlined} keyText={'Address'} valueText={introducer.address} />}
       {!!introducer.partnerSplit && (
-        <DetailRow icon={CallSplitOutlined} label={'Partner Split'} value={formatCurrency(introducer.partnerSplit)} />
+        <KeyValue
+          icon={CallSplitOutlined}
+          keyText={'Partner Split'}
+          valueText={formatCurrency(introducer.partnerSplit)}
+        />
       )}
     </Stack>
   );

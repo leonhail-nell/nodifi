@@ -2,11 +2,13 @@ import Add from '@mui/icons-material/Add';
 import PersonOutlineOutlined from '@mui/icons-material/PersonOutlineOutlined';
 import { Button, Chip, Stack, Typography } from '@mui/material';
 import { AddIntroducerDrawer } from '@nodifi/ui/src/components/Organisations/AddIntroducerDrawer.component';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
 import { DateFormat, Modal } from '../../constants';
 import { useModal } from '../../hooks';
+import { ContactLink } from '../common/ContactLink.component';
 import { IconTile } from '../common/IconTile.component';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
 
@@ -61,10 +63,32 @@ export const IntroducerContactsTable = ({
       columnHelper.accessor('phone', {
         header: 'Phone',
         size: 100,
+        cell: (context) =>
+          !context.getValue() ? (
+            <Typography>—</Typography>
+          ) : (
+            <ContactLink
+              noWrap
+              href={`tel:${context.getValue()}`}
+              onClick={(e) => e.stopPropagation()}
+              value={formatPhoneWithPattern(context.getValue())}
+            />
+          ),
       }),
       columnHelper.accessor('email', {
         header: 'Email',
         size: 260,
+        cell: (context) =>
+          !context.getValue() ? (
+            <Typography>—</Typography>
+          ) : (
+            <ContactLink
+              noWrap
+              href={`mailto:${context.getValue()}`}
+              onClick={(e) => e.stopPropagation()}
+              value={context.getValue()}
+            />
+          ),
       }),
       columnHelper.accessor('numberOfReferrals', {
         header: 'Referrals',

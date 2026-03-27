@@ -893,6 +893,7 @@ export { ApplicationBar } from './common/ApplicationBar/ApplicationBar.component
 export { ApplicationErrorBoundary } from './common/ApplicationErrorBoundary.component';
 export { BankStatementErrorBoundary } from './common/BankStatementErrorBoundary.component';
 export { CalculatorTableContainer } from './common/CalculatorTableContainer.component';
+export { ContactLink } from './common/ContactLink.component';
 export { ContentLoader } from './common/ContentLoader.component';
 export { DeleteDialog } from './common/DeleteDialog.component';
 export { ErrorBoundary } from './common/ErrorBoundary.component';

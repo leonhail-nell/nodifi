@@ -8,10 +8,11 @@ import { CrmDealsEnumKeyPartyRole, NodifiEnumApplicantType } from '@nodifi/types
 import { formatPhoneWithPattern } from '@nodifi/utils';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useCallback, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Modal } from '../../../constants';
 import { useDeleteRelatedContact, useModal, useValidatedParams } from '../../../hooks';
 import { useNotifications } from '../../../providers';
+import { ContactLink } from '../../common/ContactLink.component';
 import { createActionsDisplayColumn } from '../../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { NodifiTable } from '../../common/NodifiTable/NodifiTable.component';
 import { AddRelatedContactDrawer } from '../../Deals/RelatedContactDrawer/AddRelatedContactDrawer.component';
@@ -151,15 +152,16 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
           textOverflow: true,
         },
         cell: ({ row }) =>
-          row.original.phone ? (
-            <Link
-              to={`tel:${row.original.phone}`}
+          !row.original.phone ? (
+            <Typography>—</Typography>
+          ) : (
+            <ContactLink
+              noWrap
+              href={`tel:${row.original.phone}`}
               onClick={(e) => e.stopPropagation()}
-              style={{ display: 'block', overflow: 'hidden' }}
-            >
-              <Typography noWrap>{formatPhoneWithPattern(row.original.phone)}</Typography>
-            </Link>
-          ) : null,
+              value={formatPhoneWithPattern(row.original.phone)}
+            />
+          ),
       }),
       columnHelper.accessor('email', {
         header: 'Email',
@@ -168,15 +170,16 @@ export const SummaryContactsTable = ({ involvedParties, relatedContacts }: Summa
           textOverflow: true,
         },
         cell: ({ row }) =>
-          row.original.email ? (
-            <Link
-              to={`mailto:${row.original.email}`}
+          !row.original.email ? (
+            <Typography>—</Typography>
+          ) : (
+            <ContactLink
+              noWrap
+              href={`mailto:${row.original.email}`}
               onClick={(e) => e.stopPropagation()}
-              style={{ display: 'block', overflow: 'hidden' }}
-            >
-              <Typography noWrap>{row.original.email}</Typography>
-            </Link>
-          ) : null,
+              value={row.original.email}
+            />
+          ),
       }),
       columnHelper.accessor('category', {
         header: 'Category',

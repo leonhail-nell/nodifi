@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router';
 import { AssetFinanceExchangeLogo } from '../../constants';
 import { NewCrmInsightItem } from '../../types';
 import { ApplicationsTable } from '../common/ApplicationsTable.component';
-import { IconTile } from '../common/IconTile.component';
+import { ContactLink } from '../common/ContactLink.component';
 import { InsightsSection } from '../common/InsightsSection.component';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
@@ -66,57 +66,42 @@ export const OrganisationIntroducerContent = ({
       <InsightsSection insights={insightsData} />
       <Typography variant={'h4'}>Introducer Details</Typography>
       <LayoutGrid breakPoints={{ xs: 12, sm: 3 }}>
-        <Stack spacing={1} direction={'row'} alignItems={'center'}>
-          <IconTile
-            icon={LocationOnOutlined}
-            bgColour={'grey.200'}
-            iconColour={'primary'}
-            width={'32px'}
-            height={'32px'}
-            iconSize="small"
-          />
-          <KeyValue keyText={'Agreement Type'} valueText={introducerData.agreementType ?? '-'} />
-        </Stack>
-        <Stack spacing={1} direction={'row'} alignItems={'center'}>
-          <IconTile
-            icon={LocalPhoneOutlined}
-            bgColour={'grey.200'}
-            iconColour={'primary'}
-            width={'32px'}
-            height={'32px'}
-            iconSize="small"
-          />
-          <KeyValue keyText={'Introducer Category'} valueText={introducerCategoryText ?? '-'} />
-        </Stack>
-        <Stack spacing={1} direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-          <Stack spacing={1} direction={'row'} alignItems={'center'}>
-            <IconTile
-              icon={LoginIcon}
-              bgColour={'grey.200'}
-              iconColour={'primary'}
-              width={'32px'}
-              height={'32px'}
-              iconSize="small"
-            />
-            <KeyValue
-              keyText={'Referral Portal'}
-              valueText={introducerData.isReferralPortalActive ? 'Active' : 'Inactive'}
-            />
-          </Stack>
-        </Stack>
+        <KeyValue icon={LocationOnOutlined} keyText={'Agreement Type'} valueText={introducerData.agreementType} />
+        <KeyValue icon={LocalPhoneOutlined} keyText={'Introducer Category'} valueText={introducerCategoryText} />
+        <KeyValue
+          icon={LoginIcon}
+          keyText={'Referral Portal'}
+          valueText={introducerData.isReferralPortalActive ? 'Active' : 'Inactive'}
+        />
       </LayoutGrid>
       <Stack>
         <Typography variant={'body2'} color={'textSecondary'}>
           Accounts Payable
         </Typography>
-        <LayoutGrid container breakPoints={{ xs: 12, sm: 3, md: 3 }}>
-          <KeyValue keyText={'Account Name'} valueText={introducerData.introducerBankAccountName || '-'} />
+        <LayoutGrid container breakPoints={{ xs: 12, sm: 3, md: 3 }} spacing={3}>
+          <KeyValue keyText={'Account Name'} valueText={introducerData.introducerBankAccountName} />
           <Stack direction={'row'} spacing={3}>
-            <KeyValue keyText={'BSB'} valueText={introducerData.introducerBankAccountBsb || '-'} />
-            <KeyValue keyText={'Account Number'} valueText={introducerData.introducerBankAccountNumber || '-'} />
+            <KeyValue keyText={'BSB'} valueText={introducerData.introducerBankAccountBsb} />
+            <KeyValue keyText={'Account Number'} valueText={introducerData.introducerBankAccountNumber} />
           </Stack>
-          <KeyValue keyText={'Primary Accounts Email'} valueText={introducerData.introducerPrimaryEmail || '-'} />
-          <KeyValue keyText={'Secondary Accounts Email'} valueText={introducerData.introducerSecondaryEmail || '-'} />
+          <KeyValue
+            keyText={'Primary Accounts Email'}
+            valueText={
+              <ContactLink
+                href={`mailto:${introducerData.introducerPrimaryEmail}`}
+                value={introducerData.introducerPrimaryEmail}
+              />
+            }
+          />
+          <KeyValue
+            keyText={'Secondary Accounts Email'}
+            valueText={
+              <ContactLink
+                href={`mailto:${introducerData.introducerSecondaryEmail}`}
+                value={introducerData.introducerSecondaryEmail || '-'}
+              />
+            }
+          />
         </LayoutGrid>
       </Stack>
 

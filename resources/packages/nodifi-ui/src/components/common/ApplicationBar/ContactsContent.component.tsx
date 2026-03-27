@@ -4,12 +4,14 @@ import PrivacyTipOutlined from '@mui/icons-material/PrivacyTipOutlined';
 import RequestQuoteOutlined from '@mui/icons-material/RequestQuoteOutlined';
 import TaskOutllined from '@mui/icons-material/TaskOutlined';
 import { Box, Chip, Divider, Stack, SvgIcon, Typography } from '@mui/material';
+import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
 import { NodifiEnumApplicantType, TypeOfEnablementEnumsIndividualDetailsStatus } from '@nodifi/types';
 import { formatPhoneWithPattern } from '@nodifi/utils';
 import { memo, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 import { IndividualDetailsStatusVariant } from '../../../constants';
 import { useApplication, useIndividualDetails } from '../../../hooks';
+import { ContactLink } from '../ContactLink.component';
 
 const DocumentStatus = memo(
   ({
@@ -51,7 +53,15 @@ const Applicant = memo(({ applicant }: { applicant: App.Enablement.Data.Individu
   return (
     <Stack spacing={1}>
       <Box>
-        <Typography variant={'body2'}>{applicant.name}</Typography>
+        <ContactLink
+          variant={'body2'}
+          href={applicant.individualId ? paths.individuals.individual.home.href(applicant.individualId) : undefined}
+          sx={{
+            display: 'block',
+            color: 'inherit',
+          }}
+          value={applicant.name}
+        />
         <Typography variant={'small'} color={'text.secondary'}>
           {applicant.role}
         </Typography>
@@ -61,19 +71,28 @@ const Applicant = memo(({ applicant }: { applicant: App.Enablement.Data.Individu
         {applicant.mobileNumber && (
           <Stack direction="row" spacing={1} alignItems="center">
             <PhoneOutlined sx={{ fontSize: 14 }} />
-            <Typography variant={'small'}>{formatPhoneWithPattern(applicant.mobileNumber)}</Typography>
+            <ContactLink
+              variant={'small'}
+              href={`tel:${applicant.mobileNumber}`}
+              value={formatPhoneWithPattern(applicant.mobileNumber)}
+            />
           </Stack>
         )}
 
         {applicant.email && (
           <Stack direction="row" spacing={1} alignItems="center">
             <MailOutlined sx={{ fontSize: 14 }} />
-            <Typography
+            <ContactLink
               variant={'small'}
-              sx={{ width: '220px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
-            >
-              {applicant.email}
-            </Typography>
+              href={`mailto:${applicant.email}`}
+              sx={{
+                width: '220px',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+              }}
+              value={applicant.email}
+            />
           </Stack>
         )}
       </Box>

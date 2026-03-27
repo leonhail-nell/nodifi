@@ -7,10 +7,10 @@ import { organisations as paths } from '@nodifi/paths/shared/organisations.paths
 import {
   AddKeyContactDrawer,
   ApplicationsTable,
+  ContactLink,
   DateFormat,
   DeleteDialog,
   ExpandableContent,
-  IconTile,
   InsightsSection,
   KeyContactsTable,
   KeyValue,
@@ -34,6 +34,7 @@ import {
   useNotifications,
   useValidatedParams,
 } from '@nodifi/ui';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -159,41 +160,20 @@ const Home = () => {
           <InsightsSection insights={getInsightsData} />
           <Typography variant={'h4'}>Business Details</Typography>
           <LayoutGrid breakPoints={{ xs: 12, sm: 4 }}>
-            <Stack spacing={1} direction={'row'} alignItems={'center'}>
-              <IconTile
-                icon={LocationOnOutlined}
-                bgColour={'grey.200'}
-                iconColour={'primary'}
-                width={'32px'}
-                height={'32px'}
-                iconSize="small"
-              />
-              <KeyValue keyText={'Address'} valueText={organisationData?.address} />
-            </Stack>
-            <Stack spacing={1} direction={'row'} alignItems={'center'}>
-              <IconTile
-                icon={LocalPhoneOutlined}
-                bgColour={'grey.200'}
-                iconColour={'primary'}
-                width={'32px'}
-                height={'32px'}
-                iconSize="small"
-              />
-              <KeyValue keyText={'Phone'} valueText={organisationData?.phone} />
-            </Stack>
-            <Stack spacing={1} direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-              <Stack spacing={1} direction={'row'} alignItems={'center'}>
-                <IconTile
-                  icon={CampaignOutlinedIcon}
-                  bgColour={'grey.200'}
-                  iconColour={'primary'}
-                  width={'32px'}
-                  height={'32px'}
-                  iconSize="small"
-                />
-                <KeyValue keyText={'Original Lead Source'} valueText={'-'} />
-              </Stack>
-            </Stack>
+            <KeyValue icon={LocationOnOutlined} keyText={'Address'} valueText={organisationData?.address} />
+            <KeyValue
+              icon={LocalPhoneOutlined}
+              keyText={'Phone'}
+              valueText={
+                organisationData?.phone && (
+                  <ContactLink
+                    href={`tel:${organisationData.phone}`}
+                    value={formatPhoneWithPattern(organisationData.phone)}
+                  />
+                )
+              }
+            />
+            <KeyValue icon={CampaignOutlinedIcon} keyText={'Original Lead Source'} valueText={'—'} />
           </LayoutGrid>
           <Stack>
             <Typography variant={'body2'} color={'textSecondary'}>
@@ -203,17 +183,15 @@ const Home = () => {
               <KeyValue
                 keyText={'ABN Registered Date'}
                 valueText={
-                  organisationData?.abnRegistrationDate
-                    ? format(organisationData?.abnRegistrationDate, DateFormat.DAY_MONTH_YEAR)
-                    : '-'
+                  organisationData?.abnRegistrationDate &&
+                  format(organisationData.abnRegistrationDate, DateFormat.DAY_MONTH_YEAR)
                 }
               />
               <KeyValue
                 keyText={'GST Registered Date'}
                 valueText={
-                  organisationData?.gstRegistrationDate
-                    ? format(organisationData?.gstRegistrationDate, DateFormat.DAY_MONTH_YEAR)
-                    : '-'
+                  organisationData?.gstRegistrationDate &&
+                  format(organisationData.gstRegistrationDate, DateFormat.DAY_MONTH_YEAR)
                 }
               />
             </LayoutGrid>

@@ -4,11 +4,13 @@ import PersonOutlineOutlined from '@mui/icons-material/PersonOutlineOutlined';
 import RemoveCircleOutlineOutlinedIcon from '@mui/icons-material/RemoveCircleOutlineOutlined';
 import StarOutlinedIcon from '@mui/icons-material/StarOutlined';
 import { Button, Chip, Stack, Typography } from '@mui/material';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useMemo } from 'react';
 import { IconTile } from '../common/IconTile.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
+import { ContactLink } from './ContactLink.component';
 
 interface KeyContactsTableProps {
   contacts: App.Crm.Organisations.Data.Responses.KeyContactRowData[];
@@ -53,12 +55,32 @@ export const KeyContactsTable = ({
       columnHelper.accessor('phone', {
         header: 'Phone',
         size: 120,
-        cell: (context) => <Typography whiteSpace={'nowrap'}>{context.getValue()}</Typography>,
+        cell: (context) =>
+          !context.getValue() ? (
+            <Typography>—</Typography>
+          ) : (
+            <ContactLink
+              noWrap
+              href={`tel:${context.getValue()}`}
+              onClick={(e) => e.stopPropagation()}
+              value={formatPhoneWithPattern(context.getValue())}
+            />
+          ),
       }),
       columnHelper.accessor('email', {
         header: 'Email',
         size: 300,
-        cell: (context) => <Typography>{context.getValue()}</Typography>,
+        cell: (context) =>
+          !context.getValue() ? (
+            <Typography>—</Typography>
+          ) : (
+            <ContactLink
+              noWrap
+              href={`mailto:${context.getValue()}`}
+              onClick={(e) => e.stopPropagation()}
+              value={context.getValue()}
+            />
+          ),
       }),
       createActionsDisplayColumn({
         getMenuItems: (contact) => [

@@ -16,6 +16,7 @@ class IndividualDetailsData extends Data
 {
     public function __construct(
         public string $id,
+        public string $individualId,
         public string $name,
         public string $email,
         public string $mobileNumber,
@@ -32,6 +33,7 @@ class IndividualDetailsData extends Data
     {
         return new self(
             id: $person->id,
+            individualId: $person->individual_id ?: '',
             name: $person->display_name,
             email: $person->email ?: '',
             mobileNumber: $person->mobile_phone ?: '',

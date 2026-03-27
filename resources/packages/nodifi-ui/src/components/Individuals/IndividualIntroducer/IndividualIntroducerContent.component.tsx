@@ -4,14 +4,14 @@ import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import LocalPhoneOutlinedIcon from '@mui/icons-material/LocalPhoneOutlined';
 import { Alert, Box, Chip, IconButton, Stack, Typography } from '@mui/material';
 import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
-import { organisations as orgPaths } from '@nodifi/paths/shared/organisations.paths';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AssetFinanceExchangeLogo } from '../../../constants';
 import { useValidatedParams } from '../../../hooks';
 import { NewCrmInsightItem } from '../../../types';
 import { ApplicationsTable } from '../../common/ApplicationsTable.component';
-import { IconTile } from '../../common/IconTile.component';
+import { ContactLink } from '../../common/ContactLink.component';
 import { InsightsSection } from '../../common/InsightsSection.component';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
@@ -68,46 +68,29 @@ export const IndividualIntroducerContent = ({
       <Stack spacing={2}>
         <Typography variant={'h4'}>Introducer Details</Typography>
         <LayoutGrid breakPoints={{ xs: 12, sm: 4 }}>
-          <Stack
-            spacing={1}
-            direction={'row'}
-            alignItems={'center'}
-            sx={{ cursor: 'pointer' }}
-            onClick={() => navigate(orgPaths.organisations.organisation.href(introducer.organisationId))}
-          >
-            <IconTile
-              icon={BusinessOutlinedIcon}
-              bgColour={'grey.200'}
-              iconColour={'primary'}
-              width={'32px'}
-              height={'32px'}
-              iconSize="small"
-            />
-            <KeyValue keyText={'Organisation'} valueText={introducer.organisationName} />
-          </Stack>
-          <Stack spacing={1} direction={'row'} alignItems={'center'}>
-            <IconTile
-              icon={LocalPhoneOutlinedIcon}
-              bgColour={'grey.200'}
-              iconColour={'primary'}
-              width={'32px'}
-              height={'32px'}
-              iconSize="small"
-            />
-            <KeyValue keyText={'Phone'} valueText={introducer.introducerPhone || '-'} />
-          </Stack>
+          <KeyValue icon={BusinessOutlinedIcon} keyText={'Organisation'} valueText={introducer.organisationName} />
+          <KeyValue
+            icon={LocalPhoneOutlinedIcon}
+            keyText={'Phone'}
+            valueText={
+              introducer.introducerPhone ? (
+                <ContactLink
+                  href={`tel:${introducer.introducerPhone}`}
+                  value={formatPhoneWithPattern(introducer.introducerPhone)}
+                />
+              ) : (
+                '-'
+              )
+            }
+          />
           <Stack spacing={1} direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-            <Stack spacing={1} direction={'row'} alignItems={'center'}>
-              <IconTile
-                icon={EmailOutlinedIcon}
-                bgColour={'grey.200'}
-                iconColour={'primary'}
-                width={'32px'}
-                height={'32px'}
-                iconSize="small"
-              />
-              <KeyValue keyText={'Email'} valueText={introducer.introducerEmail || '-'} />
-            </Stack>
+            <KeyValue
+              icon={EmailOutlinedIcon}
+              keyText={'Email'}
+              valueText={
+                <ContactLink href={`mailto:${introducer.introducerEmail}`} value={introducer.introducerEmail || '-'} />
+              }
+            />
             {introducer.isGroupActive && !introducer.isAfx && (
               <IconButton onClick={handleEditIntroducer}>
                 <EditOutlinedIcon color="info" />

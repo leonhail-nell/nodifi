@@ -4,6 +4,7 @@ import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import { Box, Chip, Stack, Tooltip, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { CrmEnumsListViewOption, TypeOfCrmEnumsListViewOption } from '@nodifi/types';
+import { formatPhoneWithPattern } from '@nodifi/utils';
 import {
   type ColumnDef,
   type OnChangeFn,
@@ -18,10 +19,11 @@ import { useNavigate } from 'react-router-dom';
 import { AssetFinanceExchangeLogoSmall, Modal } from '../../constants';
 import { useBulkArchiveIndividuals, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
-import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
-import { NodifiTableSearch } from '../common/NodifiTable/NodifiTableSearch.component';
+import { ContactLink } from '../common/ContactLink.component';
 import { createActionsDisplayColumn } from '../common/NodifiTable/helpers/createActionsDisplayColumn';
 import { createSelectionColumn } from '../common/NodifiTable/helpers/createSelectionColumn';
+import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
+import { NodifiTableSearch } from '../common/NodifiTable/NodifiTableSearch.component';
 import { TableActions } from '../common/TableActions.component';
 import { ArchiveIndividualDialog } from './ArchiveIndividualDialog.component';
 import { BulkEditIndividualsDialog } from './BulkEditIndividualsDialog.component';
@@ -149,16 +151,43 @@ export const IndividualsList = ({
         meta: {
           isGrow: true,
         },
+        cell: (context) => (
+          <Typography variant="body2" noWrap>
+            {context.getValue()}
+          </Typography>
+        ),
       }),
       columnHelper.accessor('phone', {
         header: 'Phone',
         size: 250,
         enableSorting: true,
+        cell: (context) =>
+          !context.getValue() ? (
+            <Typography>—</Typography>
+          ) : (
+            <ContactLink
+              noWrap
+              href={`tel:${context.getValue()}`}
+              onClick={(e) => e.stopPropagation()}
+              value={formatPhoneWithPattern(context.getValue())}
+            />
+          ),
       }),
       columnHelper.accessor('email', {
         header: 'Email',
         size: 250,
         enableSorting: true,
+        cell: (context) =>
+          !context.getValue() ? (
+            <Typography noWrap>—</Typography>
+          ) : (
+            <ContactLink
+              noWrap
+              href={`mailto:${context.getValue()}`}
+              onClick={(e) => e.stopPropagation()}
+              value={context.getValue()}
+            />
+          ),
       }),
       columnHelper.accessor('introducerPhone', {
         header: 'Phone',
