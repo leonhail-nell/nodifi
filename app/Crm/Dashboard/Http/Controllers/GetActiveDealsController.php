@@ -7,7 +7,6 @@ namespace App\Crm\Dashboard\Http\Controllers;
 use App\Crm\Actions\Reports\ActiveDealsReport;
 use App\Crm\Dashboard\Http\Requests\GetActiveDealsRequest;
 use App\Data\Charts\CategoricalData;
-use App\Models\Application\Group;
 use App\User;
 
 final readonly class GetActiveDealsController
@@ -16,26 +15,17 @@ final readonly class GetActiveDealsController
         GetActiveDealsRequest $request,
         ActiveDealsReport $activeDealsReport,
     ) {
-        $user = $request->authenticatedUser();
-
         $brokers = $request->filled('userIds')
             ? User::query()
-                ->accessible($user)
+                ->accessible($request->authenticatedUser())
                 ->whereIn('id', $request->input('userIds'))
                 ->get()
             : null;
 
-        $introducerGroups = $request->filled('introducerGroupIds')
-            ? Group::query()
-                ->accessible($user)
-                ->whereIn('id', $request->input('introducerGroupIds'))
-                ->get()
-            : null;
-
         return CategoricalData::fromTuples($activeDealsReport->__invoke(
-            brokerGroup: $user->defaultGroupOrFail(),
+            brokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
             brokers: $brokers,
-            introducerGroups: $introducerGroups,
+            introducerGroups: $request->introducerGroups(),
             groupByIntroducer: $request->boolean('groupByIntroducer'),
         ));
     }

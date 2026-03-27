@@ -2,7 +2,13 @@
 
 declare(strict_types=1);
 
+use App\Crm\Dashboard\Enums\IntroducerType;
+use App\Enums\Platform;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
+use App\Models\Application\ReferralHub;
+use App\Models\Application\ReferralHubAgreement;
+use App\Models\Crm\Organisation;
 use App\User;
 use Tests\TenantedTestCase;
 
@@ -87,4 +93,195 @@ it('rejects userIds when it is not an array', function () {
         ]))
         ->assertUnprocessable()
         ->assertJsonValidationErrors(['userIds']);
+});
+
+it('defaults to partner groups when introducer type is private introducer and no introducer group ids are set', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create();
+
+    $brokerGroup = $user->defaultGroup;
+
+    $partnerGroup = Group::factory()->create([
+        'name' => 'Partner Group',
+        'destination_group_id' => $brokerGroup->id,
+        'platform' => Platform::IntroducerPortal,
+    ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create([
+            'introducer_group_id' => $partnerGroup->id,
+        ]);
+
+    $partnerUser = User::factory()
+        ->create(['default_group_id' => $partnerGroup->id]);
+
+    // These 3 applications are referred via the partner group and should appear.
+    Application::factory()
+        ->consumerIndividual()
+        ->submitted()
+        ->times(3)
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $partnerUser->id,
+        ]);
+
+    // These direct applications have no introducer and should be excluded.
+    Application::factory()
+        ->consumerIndividual()
+        ->submitted()
+        ->times(2)
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $user->id,
+        ]);
+
+    actingAs($user)
+        ->getJson(route('api.v2.crm-dashboard.business.active-deals', [
+            'introducerType' => IntroducerType::PrivateIntroducer->value,
+            'groupByIntroducer' => true,
+        ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->categories->toContain('Partner Group')
+            ->series->{0}->total->toBe(3)
+        );
+});
+
+it('defaults to afx groups when introducer type is afx and no introducer group ids are set', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create();
+
+    $brokerGroup = $user->defaultGroup;
+
+    $afxGroup = Group::factory()
+        ->afx()
+        ->create(['name' => 'AFX Group']);
+
+    $referralHub = ReferralHub::factory()
+        ->open()
+        ->create(['group_id' => $brokerGroup->id]);
+
+    ReferralHubAgreement::factory()->create([
+        'referral_hub_id' => $referralHub->id,
+        'group_id' => $afxGroup->id,
+    ]);
+
+    $afxUser = User::factory()
+        ->create(['default_group_id' => $afxGroup->id]);
+
+    // These 2 applications are referred via the AFX group and should appear.
+    Application::factory()
+        ->consumerIndividual()
+        ->submitted()
+        ->times(2)
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $afxUser->id,
+        ]);
+
+    // These partner-referred applications should be excluded from the AFX filter.
+    $partnerGroup = Group::factory()->create([
+        'destination_group_id' => $brokerGroup->id,
+        'platform' => Platform::IntroducerPortal,
+    ]);
+
+    $partnerUser = User::factory()
+        ->create(['default_group_id' => $partnerGroup->id]);
+
+    Application::factory()
+        ->consumerIndividual()
+        ->submitted()
+        ->times(3)
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $partnerUser->id,
+        ]);
+
+    actingAs($user)
+        ->getJson(route('api.v2.crm-dashboard.business.active-deals', [
+            'introducerType' => IntroducerType::Afx->value,
+            'groupByIntroducer' => true,
+        ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->categories->toContain('AFX Group')
+            ->series->{0}->total->toBe(2)
+        );
+});
+
+it('defaults to both afx and partner groups when no introducer type and no introducer group ids are set', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create();
+
+    $brokerGroup = $user->defaultGroup;
+
+    // Set up an AFX group via a referral hub agreement.
+    $afxGroup = Group::factory()
+        ->afx()
+        ->create(['name' => 'AFX Group']);
+
+    $referralHub = ReferralHub::factory()
+        ->open()
+        ->create(['group_id' => $brokerGroup->id]);
+
+    ReferralHubAgreement::factory()->create([
+        'referral_hub_id' => $referralHub->id,
+        'group_id' => $afxGroup->id,
+    ]);
+
+    $afxUser = User::factory()
+        ->create(['default_group_id' => $afxGroup->id]);
+
+    // Set up a partner group.
+    $partnerGroup = Group::factory()->create([
+        'name' => 'Partner Group',
+        'destination_group_id' => $brokerGroup->id,
+        'platform' => Platform::IntroducerPortal,
+    ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create(['introducer_group_id' => $partnerGroup->id]);
+
+    $partnerUser = User::factory()
+        ->create(['default_group_id' => $partnerGroup->id]);
+
+    // 2 applications referred via AFX, 3 via partner group.
+    Application::factory()
+        ->consumerIndividual()
+        ->submitted()
+        ->times(2)
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $afxUser->id,
+        ]);
+
+    Application::factory()
+        ->consumerIndividual()
+        ->submitted()
+        ->times(3)
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $partnerUser->id,
+        ]);
+
+    actingAs($user)
+        ->getJson(route('api.v2.crm-dashboard.business.active-deals', [
+            'groupByIntroducer' => true,
+        ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->categories->toContain('AFX Group')
+            ->categories->toContain('Partner Group')
+            ->series->{0}->total->toBe(5)
+        );
 });

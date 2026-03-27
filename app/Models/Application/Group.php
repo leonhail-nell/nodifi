@@ -560,6 +560,35 @@ class Group extends Model implements LodataReadonly
             ->values();
     }
 
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Group>
+     */
+    public function afxGroups(): Collection
+    {
+        return match (true) {
+            $this->referralHub?->available => $this->referralHub
+                ->agreements
+                ->filter->isActive()
+                ->values()
+                ->map(fn (ReferralHubAgreement $agreement) => $agreement->group),
+            default => collect(),
+        };
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Group>
+     */
+    public function partnerGroups(): Collection
+    {
+        return $this
+            ->partners
+            // A partner exists in this CRM if it has organisations or
+            // individuals attached to it.
+            ->filter(fn ($introducerGroup) => $introducerGroup->introducerOrganisationForBrokerGroup($this)?->isNotArchived()
+                || $introducerGroup->introducerIndividualsForBrokerGroup($this)->filter->isNotArchived()->isNotEmpty())
+            ->values();
+    }
+
     protected function fullAddress(): Attribute
     {
         return Attribute::get(

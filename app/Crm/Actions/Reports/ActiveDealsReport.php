@@ -28,7 +28,7 @@ class ActiveDealsReport
             ->leftJoin('users', 'users.id', 'applications.referred_by_id')
             ->leftJoin('groups as introducers', 'introducers.id', 'users.default_group_id')
             ->leftJoin('leads', 'leads.application_id', '=', 'applications.id')
-            ->when(filled($introducerGroups), fn ($q) => $q
+            ->when(! is_null($introducerGroups), fn ($q) => $q
                 ->whereIn('introducers.id', $introducerGroups?->pluck('id'))
             )
             ->whereNotIn('status', [ApplicationStatus::closedLost(), ApplicationStatus::closedWon()])

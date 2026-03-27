@@ -1,4 +1,5 @@
 import { Autocomplete, Chip, Stack, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { CrmDashboardEnumsIntroducerType, TypeOfCrmDashboardEnumsIntroducerType } from '@nodifi/types';
 import {
   LayoutGrid,
   LayoutGridItem,
@@ -12,16 +13,23 @@ import {
 } from '@nodifi/ui';
 import { useMemo, useState } from 'react';
 
-type IntroducerType = 'afx' | 'private';
-
 const IntroducerDashboard = () => {
-  const [introducerType, setIntroducerType] = useState<IntroducerType>('afx');
+  const [introducerType, setIntroducerType] = useState<TypeOfCrmDashboardEnumsIntroducerType | undefined>(undefined);
   const [selectedGroups, setSelectedGroups] = useState<App.Crm.Deals.Data.Responses.IntroducerGroupData[]>([]);
 
   const { data: introducerGroups } = useIntroducerGroups();
 
   const filteredGroups = useMemo(
-    () => introducerGroups?.filter((g) => (introducerType === 'afx' ? g.isAfx : !g.isAfx)) ?? [],
+    () =>
+      introducerGroups?.filter((g) => {
+        if (introducerType === CrmDashboardEnumsIntroducerType.PrivateIntroducer) {
+          return !g.isAfx;
+        } else if (introducerType === CrmDashboardEnumsIntroducerType.Afx) {
+          return g.isAfx;
+        }
+
+        return false;
+      }) ?? [],
     [introducerGroups, introducerType]
   );
 
@@ -31,15 +39,17 @@ const IntroducerDashboard = () => {
   );
 
   const { data: activeDeals, isFetching } = useGetCrmDashboardActiveDeals({
+    introducerType,
     introducerGroupIds,
     groupByIntroducer: true,
   });
 
-  const handleIntroducerTypeChange = (_: React.MouseEvent<HTMLElement>, newValue: IntroducerType | null) => {
-    if (newValue !== null) {
-      setIntroducerType(newValue);
-      setSelectedGroups([]);
-    }
+  const handleIntroducerTypeChange = (
+    _: React.MouseEvent<HTMLElement>,
+    newValue: TypeOfCrmDashboardEnumsIntroducerType | null
+  ) => {
+    setIntroducerType(newValue !== null ? newValue : undefined);
+    setSelectedGroups([]);
   };
 
   return (
@@ -52,12 +62,13 @@ const IntroducerDashboard = () => {
         <Stack spacing={3}>
           <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
             <ToggleButtonGroup fullWidth exclusive value={introducerType} onChange={handleIntroducerTypeChange}>
-              <ToggleButton value="afx">AFX</ToggleButton>
-              <ToggleButton value="private">Private Introducer</ToggleButton>
+              <ToggleButton value={CrmDashboardEnumsIntroducerType.Afx}>AFX</ToggleButton>
+              <ToggleButton value={CrmDashboardEnumsIntroducerType.PrivateIntroducer}>Private Introducer</ToggleButton>
             </ToggleButtonGroup>
 
             <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 9 }}>
               <Autocomplete
+                disabled={introducerType === undefined}
                 multiple
                 fullWidth
                 sx={{ flexGrow: 1 }}
