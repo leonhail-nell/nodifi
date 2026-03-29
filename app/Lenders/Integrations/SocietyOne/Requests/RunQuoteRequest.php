@@ -65,14 +65,14 @@ class RunQuoteRequest extends LenderQuoteRequest implements HasBody, ShouldTrace
         return [
             'loan' => [
                 'amount' => $this->application->loan->requested_required_loan_amount,
-                'purpose' => Purpose::fromNodifi($this->application->loan->personal_loan_reason)->label ?? null,
-                'term' => (int) (Term::fromNodifi($this->application->loan->requested_term_months)->label ?? null),
+                'purpose' => Purpose::fromNodifi($this->application->loan->personal_loan_reason)->label,
+                'term' => (int) Term::fromNodifi($this->application->loan->requested_term_months)->label,
                 'repaymentFrequency' => 'Monthly',
                 'brokerServiceFee' => $this->originationFee($this->application->loan->requested_broker_fee),
             ],
             'applicant' => [
                 'creditScore' => $applicant->comprehensive_credit_score,
-                'relationshipStatus' => MaritalStatus::fromNodifi($applicant->marital_status)->label ?? null,
+                'relationshipStatus' => MaritalStatus::fromNodifi($applicant->marital_status)->label,
             ],
             'residential' => [
                 'residenceType' => ResidenceType::fromNodifi($occupancy->residential_situation)->label ?? null,

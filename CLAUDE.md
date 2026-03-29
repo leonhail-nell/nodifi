@@ -54,6 +54,10 @@ bun run build # Build all applications
 - Tests: `tests/`
 - OpenAPI schemas: `schemas/`
 
+## Code Style
+
+**CRITICAL**: Only run `composer fix-style` (or `vendor/bin/pint`) **after all changes to a file are complete**. Running Pint mid-edit will remove any `use` imports that are not yet referenced in the file, silently discarding them.
+
 ## Language and Locale Standards
 
 **CRITICAL**: Use **Australian English** everywhere (code, comments, UI text, tests). E.g. authorised, organisation, colour, behaviour, centre - never the American spelling.

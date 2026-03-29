@@ -27,7 +27,7 @@ final readonly class GetAvailableContactsController
             phone: $request->input('phone'),
             email: $request->input('email'),
             parentPart: $request->filled('parentPartId')
-                ? Part::findOrFail($request->string('parentPartId'))
+                ? Part::findOrFail($request->string('parentPartId')->value())
                 : null,
             partKindId: $request->input('partKindId'),
         )

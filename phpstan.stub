@@ -3,3 +3,17 @@
 namespace App {
     class User extends \Illuminate\Database\Eloquent\Model {}
 }
+
+// PHPStan 2.x enforces @psalm-readonly on Spatie\Enum\Enum::$value and $label,
+// preventing assignment in child-class constructors. Override the PHPDoc to lift
+// the readonly constraint so our custom Enum base class can initialise them.
+namespace Spatie\Enum {
+    abstract class Enum
+    {
+        /** @var string|int */
+        protected $value;
+
+        /** @var string */
+        protected string $label;
+    }
+}

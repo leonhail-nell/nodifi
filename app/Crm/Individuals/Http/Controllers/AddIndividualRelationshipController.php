@@ -22,9 +22,9 @@ class AddIndividualRelationshipController
         SaveIndividualRelationship $saveIndividualRelationship,
         SaveOrganisationRelationship $saveOrganisationRelationship,
     ) {
-        $relatedEntity = Individual::findOrFail($request->string('individualId'));
+        $relatedEntity = Individual::findOrFail($request->string('individualId')->value());
 
-        $throughOrganisation = Organisation::find($request->string('throughOrganisationId'));
+        $throughOrganisation = Organisation::find($request->string('throughOrganisationId')->value());
 
         $relationship = RelationshipType::from($request->input('relationshipType'));
 

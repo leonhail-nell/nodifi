@@ -59,7 +59,7 @@ final readonly class ReferralData
         // the private introducer portal, or has manually given a group
         // that uses the private introducer portal.
         $isPrivateIntroducer = isIntroducerPortal()
-            || Group::find($request->string('groupId'))?->usesPartnerPortal();
+            || Group::find($request->string('groupId')->value())?->usesPartnerPortal();
 
         return new self(
             groupId: $referredToGroup->id,

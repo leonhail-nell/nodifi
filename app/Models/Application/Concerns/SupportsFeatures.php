@@ -80,6 +80,6 @@ trait SupportsFeatures
      */
     private function calculateFeatureMask(array $features): int
     {
-        return array_reduce($features, fn ($carry, $feature) => $carry | $feature->value, 0);
+        return array_reduce($features, fn ($carry, $feature) => $carry | (int) $feature->value, 0);
     }
 }

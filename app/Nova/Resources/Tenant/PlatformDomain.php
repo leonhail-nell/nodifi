@@ -120,9 +120,9 @@ class PlatformDomain extends Resource
                     function ($_, $value, Closure $fail) {
                         $slug = Str::slug($value);
 
-                        $domain = $slug.'.'.Models\Platform::findOrFail(request()->string('platform'))->domain_root;
+                        $domain = $slug.'.'.Models\Platform::findOrFail(request()->string('platform')->value())->domain_root;
 
-                        $group = Group::findOrFail(request()->string('group'));
+                        $group = Group::findOrFail(request()->string('group')->value());
 
                         if (filled($otherGroup = Group::where('slug', $slug)->whereNot('id', $group->id)->first())) {
                             $fail("Platform sub-domain already in use as group slug for `{$otherGroup->name}`.");

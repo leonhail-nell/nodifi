@@ -16,7 +16,7 @@ class RemoveKeyContactController
         Organisation $organisation,
         RemoveKeyContactRequest $request,
     ) {
-        $individual = Individual::findOrFail($request->string('individualId'));
+        $individual = Individual::findOrFail($request->string('individualId')->value());
 
         Part::where('parent_partable_type', $organisation->getMorphClass())
             ->where('parent_partable_id', $organisation->id)

@@ -65,7 +65,7 @@ class RunQuoteRequest extends LenderQuoteRequest implements HasBody, ShouldTrace
             ],
             'loan' => [
                 'amount' => $this->application->loan->requested_required_loan_amount,
-                'purpose' => Purpose::fromNodifi($this->application->loan->personal_loan_reason)->label ?? null,
+                'purpose' => Purpose::fromNodifi($this->application->loan->personal_loan_reason)->label,
                 'securedLoan' => false,
             ],
             'employment' => [

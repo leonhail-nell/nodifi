@@ -111,6 +111,10 @@ class AcceptedEnum implements ValidationRule
             );
         }
 
+        if (is_null($this->value)) {
+            return false;
+        }
+
         try {
             call_user_func_array([$this->enum, 'from'], [$this->value]);
 

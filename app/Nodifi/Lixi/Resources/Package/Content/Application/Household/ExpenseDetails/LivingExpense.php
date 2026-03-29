@@ -62,7 +62,7 @@ class LivingExpense extends LixiDataTransferObject implements IdentifiesOwnershi
     public function toNodifi(): array
     {
         return [
-            $this->category->toNodifi() => $this->toMonthly(),
+            ($this->category->toNodifi() ?? '') => $this->toMonthly(),
         ];
     }
 }

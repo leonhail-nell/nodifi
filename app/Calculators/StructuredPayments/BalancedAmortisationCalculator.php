@@ -11,6 +11,7 @@ use App\Nodifi\Money\Money;
 use Illuminate\Support\Collection;
 use MathPHP\Finance;
 use MathPHP\NumericalAnalysis\RootFinding\NewtonsMethod;
+use RuntimeException;
 
 class BalancedAmortisationCalculator extends AmortisationCalculator
 {
@@ -115,7 +116,9 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
         $principal = $this->input->financedAmountExBrokerage->minus($principalPaid);
         $interest = $this->balancedPayment->minus($principal);
 
-        return $this->schedule->replace([$this->schedule->keys()->last() => new ScheduledPayment(
+        $lastKey = $this->schedule->keys()->last() ?? throw new RuntimeException('Payment schedule is empty.');
+
+        return $this->schedule->replace([$lastKey => new ScheduledPayment(
             period: $finalPayment->period,
             date: $finalPayment->date,
             remainingPrincipal: Money::make(0),
@@ -134,7 +137,9 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
     {
         $delta = $this->principalPaid()->minus($this->input->financedAmountExBrokerage);
 
-        return $this->schedule->replace([$this->schedule->keys()->last() => new ScheduledPayment(
+        $lastKey = $this->schedule->keys()->last() ?? throw new RuntimeException('Payment schedule is empty.');
+
+        return $this->schedule->replace([$lastKey => new ScheduledPayment(
             period: $finalPayment->period,
             date: $finalPayment->date,
             remainingPrincipal: Money::make(0),
@@ -155,7 +160,9 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
         $principal = $this->input->financedAmountExBrokerage->minus($principalPaid);
         $interest = $this->input->balloon->amount->minus($principal);
 
-        return $this->schedule->replace([$this->schedule->keys()->last() => new ScheduledPayment(
+        $lastKey = $this->schedule->keys()->last() ?? throw new RuntimeException('Payment schedule is empty.');
+
+        return $this->schedule->replace([$lastKey => new ScheduledPayment(
             period: $finalPayment->period,
             date: $finalPayment->date,
             remainingPrincipal: Money::make(0),

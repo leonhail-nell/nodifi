@@ -19,7 +19,7 @@ class AddIntroducerToIndividualController
         AddIntroducerToIndividualRequest $request,
         Individual $individual,
     ) {
-        $introducerGroup = Organisation::findOrFail($request->string('organisationId'))
+        $introducerGroup = Organisation::findOrFail($request->string('organisationId')->value())
             ->introducerGroup ?: throw new RuntimeException('Missing introducer group.');
 
         throw_if(

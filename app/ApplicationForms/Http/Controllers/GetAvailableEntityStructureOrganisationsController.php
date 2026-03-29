@@ -24,7 +24,7 @@ final readonly class GetAvailableEntityStructureOrganisationsController
             brokerGroup: $application->groupOrFail(),
             isNodifiUser: $request->authenticatedUser()->isNodifiUser(),
             parentPart: $request->filled('parentPartId')
-                ? Part::findOrFail($request->string('parentPartId'))
+                ? Part::findOrFail($request->string('parentPartId')->value())
                 : null,
             partKindId: $request->input('partKindId'),
             excludeRootBusinesses: $request->boolean('excludeRootBusinesses'),

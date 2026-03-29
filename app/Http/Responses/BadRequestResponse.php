@@ -12,7 +12,7 @@ use Throwable;
 class BadRequestResponse extends InvalidArgumentException implements Responsable
 {
     public function __construct(
-        protected $message,
+        string $message,
         int $code = Response::HTTP_BAD_REQUEST,
         ?Throwable $previous = null,
     ) {

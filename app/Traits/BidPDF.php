@@ -517,7 +517,7 @@ trait BidPDF
                     : Helpers::getDateFormat($income->start_date).' - '.Helpers::getDateFormat($income->end_date);
 
                 return [
-                    $income->income_situation => [
+                    ($income->income_situation ?? '') => [
                         'record_type' => Helpers::getKindNames($income),
                         'job_title' => $income->job_title,
                         'employer_name' => $income->entityName(),

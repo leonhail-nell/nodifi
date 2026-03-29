@@ -74,10 +74,10 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      */
     public static function defaultFor(LenderSlug|string $lender, bool $secured = true): self
     {
-        $lender = rescue(
-            fn () => $lender instanceof LenderSlug ? $lender : LenderSlug::from($lender),
-            fn () => throw CredentialsException::noDefaults($lender?->name ?? $lender)
-        );
+        if (! $lender instanceof LenderSlug) {
+            $lender = LenderSlug::tryFrom($lender)
+                ?? throw CredentialsException::noDefaults($lender);
+        }
 
         $class = match ($lender) {
             LenderSlug::NowFinance => NowFinance::class,

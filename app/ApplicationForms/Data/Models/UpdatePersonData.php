@@ -17,7 +17,6 @@ use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Enums\YesNo;
 use DateTimeInterface;
-use RuntimeException;
 use Spatie\LaravelData\Optional;
 
 class UpdatePersonData extends Data
@@ -167,10 +166,9 @@ class UpdatePersonData extends Data
                 ? match (true) {
                     is_null($bankruptcyClaimed) || $bankruptcyClaimed === BankruptcyClaimed::Never => null,
                     $bankruptcyClaimed === BankruptcyClaimed::Discharged && $part9 => BankruptcyStatus::DischargedPart9,
-                    $bankruptcyClaimed === BankruptcyClaimed::Discharged && ! $part9 => BankruptcyStatus::DischargedBankrupt,
-                    $bankruptcyClaimed === BankruptcyClaimed::Current && $part9 => BankruptcyStatus::CurrentlyPart9,
-                    $bankruptcyClaimed === BankruptcyClaimed::Current && ! $part9 => BankruptcyStatus::CurrentlyBankrupt,
-                    default => throw new RuntimeException('Unknown bankruptcy status: '.$bankruptcyClaimed)
+                    $bankruptcyClaimed === BankruptcyClaimed::Discharged => BankruptcyStatus::DischargedBankrupt,
+                    $part9 => BankruptcyStatus::CurrentlyPart9,
+                    default => BankruptcyStatus::CurrentlyBankrupt,
                 }
             : Optional::create(),
             commercial_role: Optional::create(),

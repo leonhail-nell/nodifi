@@ -20,11 +20,13 @@ class CreateFoldersForApplication implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
+    protected int $parentFolderId;
+
     public function __construct(
         #[WithoutRelations] protected Application $application,
-        protected ?int $parentFolderId = null,
+        ?int $parentFolderId = null,
     ) {
-        $this->parentFolderId ??= (int) config('boxapi.folder_id');
+        $this->parentFolderId = $parentFolderId ?? (int) config('boxapi.folder_id');
     }
 
     public function handle(Box $box)

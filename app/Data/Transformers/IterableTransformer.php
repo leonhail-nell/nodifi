@@ -20,7 +20,7 @@ class IterableTransformer implements Transformer
 
         return collect($value)
             ->map(function ($item) use ($transformers, $property, $context) {
-                $transformer = $transformers->first(fn ($_, $class) => $item instanceof $class);
+                $transformer = $transformers->first(fn ($_, $class) => is_string($class) && is_a($item, $class));
 
                 return filled($transformer)
                     ? app($transformer)->transform($property, $item, $context)

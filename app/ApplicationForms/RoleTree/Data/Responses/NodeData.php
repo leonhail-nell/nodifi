@@ -42,7 +42,10 @@ class NodeData extends Data
             id: (string) $part->id,
             kind: KindData::from($part->kind),
             entity: $entity,
-            children: NodeData::collect($part->child->childParts, DataCollection::class),
+            children: NodeData::collect(
+                $part->child instanceof Business ? $part->child->childParts : [],
+                DataCollection::class,
+            ),
             meta: MetaData::fromPart($part),
         );
     }

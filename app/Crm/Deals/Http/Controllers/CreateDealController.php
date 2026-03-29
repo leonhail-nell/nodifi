@@ -45,9 +45,9 @@ final readonly class CreateDealController
                 leadSource: $request->enum('lead.source', Source::class),
                 leadAmount: Money::makeWhen($request->input('lead.amount')),
                 leadPurpose: $request->enum('lead.purpose', Purpose::class),
-                introducerGroup: Group::find($request->string('lead.introducerGroupId')),
-                introducerUser: User::find($request->string('lead.introducerUserId')),
-                introducerSupportUser: User::find($request->string('lead.introducerSupportUserId')),
+                introducerGroup: Group::find($request->string('lead.introducerGroupId')->value()),
+                introducerUser: User::find($request->string('lead.introducerUserId')->value()),
+                introducerSupportUser: User::find($request->string('lead.introducerSupportUserId')->value()),
                 leadNotes: $request->input('lead.notes'),
             )
         );

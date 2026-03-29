@@ -61,14 +61,14 @@ class LixiTransactionServiceController
     protected function prepareForProcessing(LixiTransactionRequest $request): void
     {
         $this->package = new LixiPackage($request->json('lixi'));
-        $this->group = Group::findOrFail($request->string('groups.id'));
+        $this->group = Group::findOrFail($request->string('groups.id')->value());
 
         if ($request->has('referralTypeId')) {
             $this->referralType = $request->enum('referralTypeId', ReferralType::class)?->toForm();
         }
 
         if (filled($request->json('referralHubId'))) {
-            $this->referralHub = ReferralHub::findOrFail($request->string('referralHubId'));
+            $this->referralHub = ReferralHub::findOrFail($request->string('referralHubId')->value());
         }
     }
 }

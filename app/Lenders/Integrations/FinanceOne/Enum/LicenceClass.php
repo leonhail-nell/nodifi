@@ -19,7 +19,7 @@ class LicenceClass extends Enum
      */
     protected static function labels(): array
     {
-        return static::values();
+        return array_map('strval', static::values());
     }
 
     protected static function values(): array

@@ -26,7 +26,7 @@ trait HasOwners
             '@x_Party' => 'Application',
             '@Percent' => 100,
         ])])->mapWithKeys(fn (Owner $owner) => [
-            $owner->x_Party => (float) $owner->percent,
+            ($owner->x_Party ?? '') => (float) $owner->percent,
         ]);
     }
 }

@@ -17,9 +17,12 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class RelationshipStatus extends Enum
 {
+    /**
+     * @return array<string, string>
+     */
     protected static function labels(): array
     {
-        return static::values();
+        return array_map('strval', static::values());
     }
 
     protected static function values(): array

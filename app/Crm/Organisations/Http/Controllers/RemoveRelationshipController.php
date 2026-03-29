@@ -16,7 +16,7 @@ class RemoveRelationshipController
         Organisation $organisation,
         RemoveRelationshipRequest $request,
     ): Response {
-        $part = Part::findOrFail($request->string('partId'));
+        $part = Part::findOrFail($request->string('partId')->value());
 
         throw_if(
             condition: $part->isKeyContact() && $part->priority === 1,

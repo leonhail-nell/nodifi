@@ -63,7 +63,7 @@ class CommitToTerm
         Application $application,
         User $committer,
         Person|Business|User $committed,
-        term $term,
+        Term $term,
     ) {
         $commitment = Commitment::create([
             'committer_user_id' => $committer->id,

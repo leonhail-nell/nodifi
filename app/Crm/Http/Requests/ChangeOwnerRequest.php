@@ -23,6 +23,6 @@ final class ChangeOwnerRequest extends FormRequest
 
     public function newOwner(): User
     {
-        return User::findOrFail($this->string('ownerId'));
+        return User::findOrFail($this->string('ownerId')->value());
     }
 }

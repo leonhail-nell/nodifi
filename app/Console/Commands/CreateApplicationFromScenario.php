@@ -36,7 +36,7 @@ class CreateApplicationFromScenario extends Command
 
         $this->lender = LenderSlug::tryFrom(select(
             label: 'Which lender should be used?',
-            options: array_merge([null => 'None'], LenderSlug::options())
+            options: array_merge(['' => 'None'], LenderSlug::options())
         ));
 
         $owner = search(

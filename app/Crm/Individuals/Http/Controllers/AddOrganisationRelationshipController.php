@@ -19,9 +19,9 @@ class AddOrganisationRelationshipController
         AddOrganisationRelationshipRequest $request,
         SaveOrganisationRelationship $saveOrganisationRelationship,
     ) {
-        $relatedEntity = Organisation::findOrFail($request->string('organisationId'));
+        $relatedEntity = Organisation::findOrFail($request->string('organisationId')->value());
 
-        $keyIndividuals = Individual::find($request->collect('keyIndividualIds'));
+        $keyIndividuals = Individual::findMany($request->collect('keyIndividualIds')->all());
 
         $relationship = RelationshipType::from($request->input('relationshipType'));
 

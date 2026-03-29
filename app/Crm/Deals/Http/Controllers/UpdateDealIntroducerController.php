@@ -35,9 +35,9 @@ final readonly class UpdateDealIntroducerController
         $updateDealIntroducer(
             application: $application,
             source: $source,
-            introducerGroup: Group::find($request->string('introducerGroupId')),
-            introducerUser: User::find($request->string('introducerUserId')),
-            introducerSupportUser: User::find($request->string('introducerSupportUserId')),
+            introducerGroup: Group::find($request->string('introducerGroupId')->value()),
+            introducerUser: User::find($request->string('introducerUserId')->value()),
+            introducerSupportUser: User::find($request->string('introducerSupportUserId')->value()),
         );
 
         return response()->noContent();

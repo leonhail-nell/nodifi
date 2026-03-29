@@ -37,8 +37,8 @@ class AddEntityStructureRelationshipController
         );
 
         $child = $request->filled('organisationId')
-            ? Organisation::findOrFail($request->string('organisationId'))
-            : Individual::findOrFail($request->string('individualId'));
+            ? Organisation::findOrFail($request->string('organisationId')->value())
+            : Individual::findOrFail($request->string('individualId')->value());
 
         $kind = Kinds\Part::from($request->input('kind'));
 
