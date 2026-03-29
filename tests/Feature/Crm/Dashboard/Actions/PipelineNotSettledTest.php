@@ -123,7 +123,7 @@ it('excludes applications without a loan', function () {
 
 it('excludes applications with estimated settlement in the previous month', function () {
     $application = Application::factory()
-        ->withLoan(['estimated_settlement' => Date::now()->subMonth()->endOfMonth()])
+        ->withLoan(['estimated_settlement' => Date::now()->subMonthNoOverflow()->endOfMonth()])
         ->create([
             'group_id' => $this->user->default_group_id,
             'owner_user_id' => $this->user->id,
@@ -149,7 +149,7 @@ it('excludes applications with estimated settlement in the next month', function
 
 it('returns last months applications when lastMonth is true', function () {
     $application = Application::factory()
-        ->withLoan(['estimated_settlement' => Date::now()->subMonth()->startOfMonth()])
+        ->withLoan(['estimated_settlement' => Date::now()->subMonthNoOverflow()->startOfMonth()])
         ->create([
             'group_id' => $this->user->default_group_id,
             'owner_user_id' => $this->user->id,

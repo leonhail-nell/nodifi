@@ -115,7 +115,7 @@ it('excludes applications settled in the previous month', function () {
             'owner_user_id' => $this->user->id,
         ]);
 
-    $application->update(['settlement_date' => Date::now()->subMonth()->endOfMonth()]);
+    $application->update(['settlement_date' => Date::now()->subMonthNoOverflow()->endOfMonth()]);
 
     $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect([$this->user]));
 
@@ -178,7 +178,7 @@ it('returns last months applications when lastMonth is true', function () {
         ]);
 
     $application->update([
-        'settlement_date' => Date::now()->subMonth()->startOfMonth(),
+        'settlement_date' => Date::now()->subMonthNoOverflow()->startOfMonth(),
     ]);
 
     $results = $this->action->__invoke($this->user->defaultGroupOrFail(), collect([$this->user]), lastMonth: true);

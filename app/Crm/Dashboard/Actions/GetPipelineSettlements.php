@@ -20,7 +20,7 @@ final readonly class GetPipelineSettlements
         Collection $forUsers,
         bool $lastMonth = false,
     ): Collection {
-        $inMonth = $lastMonth ? Date::now()->subMonth() : Date::now();
+        $inMonth = $lastMonth ? Date::now()->subMonthNoOverflow() : Date::now();
 
         return $inBrokerGroup
             ->applications()

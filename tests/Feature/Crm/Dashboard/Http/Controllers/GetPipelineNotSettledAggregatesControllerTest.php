@@ -146,7 +146,7 @@ it('returns not-settled applications for specified brokers when userIds are prov
 it('returns last month not-settled applications when lastMonth is true', function () {
     Application::factory()
         ->committed()
-        ->withLoan(['estimated_settlement' => Date::now()->subMonth()->startOfMonth()])
+        ->withLoan(['estimated_settlement' => Date::now()->subMonthNoOverflow()->startOfMonth()])
         ->create([
             'group_id' => $this->brokerGroup->id,
             'owner_user_id' => $this->broker->id,

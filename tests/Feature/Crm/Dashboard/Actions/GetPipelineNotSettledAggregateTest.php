@@ -75,7 +75,7 @@ it('excludes applications with closed won or closed lost status', function () {
 it('excludes applications whose estimated settlement falls outside the current month', function () {
     Application::factory()
         ->committed()
-        ->withLoan(['estimated_settlement' => Date::now()->subMonth()])
+        ->withLoan(['estimated_settlement' => Date::now()->subMonthNoOverflow()])
         ->create([
             'group_id' => $this->brokerGroup->id,
             'owner_user_id' => $this->user->id,
@@ -92,7 +92,7 @@ it('excludes applications whose estimated settlement falls outside the current m
 it('returns last month not-settled applications when lastMonth is true', function () {
     Application::factory()
         ->committed()
-        ->withLoan(['estimated_settlement' => Date::now()->subMonth()->startOfMonth()])
+        ->withLoan(['estimated_settlement' => Date::now()->subMonthNoOverflow()->startOfMonth()])
         ->create([
             'group_id' => $this->brokerGroup->id,
             'owner_user_id' => $this->user->id,
