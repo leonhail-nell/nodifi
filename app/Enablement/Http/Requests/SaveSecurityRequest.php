@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Http\Requests;
 
 use App\ApplicationForms\Rules\Ruleset;
+use App\Enums\Purchases\ValuationMethod;
 use App\Enums\Purchases\VendorType;
 use App\Models\Application\Kind;
 use App\Nodifi\Enum\BodyType;
@@ -119,6 +120,16 @@ class SaveSecurityRequest extends FormRequest
                 'string',
                 'max:50',
             ],
+            'priceDetails.stampDuty' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'priceDetails.gst' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
             'additionalDetails' => [
                 'nullable',
                 'array',
@@ -190,6 +201,25 @@ class SaveSecurityRequest extends FormRequest
                 'string',
                 'max:50',
             ],
+            'valuation.valuerName' => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            'valuation.valuationMethod' => [
+                'nullable',
+                Rule::enum(ValuationMethod::class),
+            ],
+            'valuation.valuationDate' => [
+                'nullable',
+                'date',
+            ],
+            'valuation.valuationAmount' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            ...Ruleset::address('propertyAddress.'),
         ];
     }
 }

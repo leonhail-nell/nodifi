@@ -14,12 +14,14 @@ class SaveSecurity
 {
     public function __construct(
         private SaveSecurityVendorAddress $saveSecurityVendorAddress,
+        private SaveSecurityPropertyAddress $saveSecurityPropertyAddress,
     ) {}
 
     public function __invoke(
         Application $application,
         UpdateSecurityData $securityData,
         ?UpdateAddressData $addressData = null,
+        ?UpdateAddressData $propertyAddressData = null,
         ?Purchase $purchase = null,
     ): Purchase {
         is_null($purchase)
@@ -30,6 +32,10 @@ class SaveSecurity
 
         if (filled($addressData)) {
             $this->saveSecurityVendorAddress->__invoke($purchase, $addressData);
+        }
+
+        if (filled($propertyAddressData)) {
+            $this->saveSecurityPropertyAddress->__invoke($purchase, $propertyAddressData);
         }
 
         return $purchase->refresh();

@@ -149,6 +149,7 @@ export * from './TemplateDetailsForm.schema';
 export * from './TickFlickCustomerDetailsForm.schema';
 export * from './TopSixLenders.schema';
 export * from './TwoFactorSetupQR.schema';
+export * from './Valuation.schema';
 export * from './VendorDetails.schema';
 export * from './WeightedAverageLeaseExpiry.schema';
 export * from './WeightedAverageLeaseExpiryForm.schema';

@@ -40,7 +40,7 @@ class UpdateAddressData extends Data
         |SaveSecurityRequest
         |SaveInvestmentPropertyRequest $request,
     ): self {
-        return new static(
+        return new self(
             street_number: $request->optional('address.streetNumber'),
             street_name: $request->optional('address.streetName'),
             street_type: $request->optional('address.streetType'),
@@ -51,12 +51,25 @@ class UpdateAddressData extends Data
         );
     }
 
+    public static function fromPropertyAddressRequest(SaveSecurityRequest $request): self
+    {
+        return new self(
+            street_number: $request->optional('propertyAddress.streetNumber'),
+            street_name: $request->optional('propertyAddress.streetName'),
+            street_type: $request->optional('propertyAddress.streetType'),
+            suburb: $request->optional('propertyAddress.suburb'),
+            postcode: $request->optional('propertyAddress.postcode'),
+            state: $request->optional('propertyAddress.state'),
+            country: $request->optional('propertyAddress.country')
+        );
+    }
+
     public static function fromPersonalDetailsRequest(
         AddPersonToRoleTreeRequest
         |AddIndividualEntityToRoleTreeRequest
         |UpdateKeyContactRequest $request,
     ): self {
-        return new static(
+        return new self(
             street_number: $request->optional('personalDetails.address.streetNumber'),
             street_name: $request->optional('personalDetails.address.streetName'),
             street_type: $request->optional('personalDetails.address.streetType'),

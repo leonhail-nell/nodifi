@@ -25,6 +25,7 @@ class UpdateSecurityController
             securityData: UpdateSecurityData::fromSaveSecurityRequest($request),
             addressData: UpdateAddressData::fromUpdateAddressRequest($request->merge($request->input('vendorDetails') ?? [])),
             purchase: $purchase,
+            propertyAddressData: UpdateAddressData::fromPropertyAddressRequest($request),
         );
 
         return SecurityFormData::fromPurchase($updatedPurchase);

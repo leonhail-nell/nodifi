@@ -1,4 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
+import { toIsoDate } from '@nodifi/utils';
 import { useMutation } from '@tanstack/react-query';
 import { SecuritiesEditFormSchemaType } from '../../schemas';
 
@@ -34,6 +35,8 @@ const transformRequest = (data: SecuritiesEditFormSchemaType) => {
       tradeInDescription: data.purchasePrice.tradeInDescription,
       payoutAmount: data.purchasePrice.payoutAmount,
       payoutTo: data.purchasePrice.payoutTo,
+      gst: data.purchasePrice.gst,
+      stampDuty: data.purchasePrice.stampDuty,
     },
     additionalDetails: {
       vin: data.additionalInformation.vin,
@@ -43,8 +46,8 @@ const transformRequest = (data: SecuritiesEditFormSchemaType) => {
       engineNumber: data.additionalInformation.engineNumber,
       registrationNumber: data.additionalInformation.registrationNumber,
       registrationState: data.additionalInformation.registrationState,
-      buildDate: data.additionalInformation.buildDate,
-      complianceDate: data.additionalInformation.complianceDate,
+      buildDate: toIsoDate(data.additionalInformation.buildDate ?? null),
+      complianceDate: toIsoDate(data.additionalInformation.complianceDate ?? null),
       colour: data.additionalInformation.colour,
       bodyType: data.additionalInformation.bodyType,
       transmission: data.additionalInformation.transmission,
@@ -52,6 +55,13 @@ const transformRequest = (data: SecuritiesEditFormSchemaType) => {
       hours: data.additionalInformation.hours,
       fuelType: data.additionalInformation.fuelType,
     },
+    valuation: {
+      valuerName: data.valuation.valuerName,
+      valuationMethod: data.valuation.valuationMethod,
+      valuationAmount: data.valuation.valuationAmount,
+      valuationDate: toIsoDate(data.valuation.valuationDate ?? null),
+    },
+    propertyAddress: data.propertyAddress,
   };
 };
 

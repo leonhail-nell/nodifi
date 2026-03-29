@@ -19,6 +19,8 @@ final class SecurityFormPriceData extends Data
         public string $tradeInDescription,
         public ?Money $payoutAmount,
         public string $payoutTo,
+        public ?Money $stampDuty,
+        public ?Money $gst,
     ) {}
 
     public static function fromPurchase(Purchase $purchase): static
@@ -30,6 +32,8 @@ final class SecurityFormPriceData extends Data
             tradeInDescription: $purchase->trade_in_description ?: '',
             payoutAmount: Money::makeWhen($purchase->payout_amount),
             payoutTo: $purchase->payout_to ?: '',
+            stampDuty: Money::makeWhen($purchase->stamp_duty),
+            gst: Money::makeWhen($purchase->gst_on_property),
         );
     }
 }

@@ -248,6 +248,14 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
       ],
     },
+    {
+      id: NodifiEnumKindsPurchase.RealEstateEstablished,
+      label: 'Real Estate - Commercial',
+      value: {
+        kind: NodifiEnumKindsPurchase.CommercialInvestment,
+        parentKind: NodifiEnumKindsPurchase.RealEstateEstablished,
+      },
+    },
   ] as AccordionSelectorItem<TypeSelectorValue>[];
 
   return <AccordionSelector items={securityTypes} onClick={onSelected} collapsed />;

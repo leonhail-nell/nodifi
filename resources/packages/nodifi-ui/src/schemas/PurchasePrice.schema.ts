@@ -7,6 +7,8 @@ export const purchasePriceSchema = z.object({
   tradeInDescription: z.string(),
   payoutAmount: z.string(),
   payoutTo: z.string(),
+  gst: z.string(),
+  stampDuty: z.string(),
 });
 
 export type PurchasePriceSchemaType = z.infer<typeof purchasePriceSchema>;

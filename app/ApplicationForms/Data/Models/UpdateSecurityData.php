@@ -8,6 +8,7 @@ use App\Data\Data;
 use App\Enablement\Http\Requests\SavePolicyRequest;
 use App\Enablement\Http\Requests\SaveSecurityRequest;
 use App\Enums\AuState;
+use App\Enums\Purchases\ValuationMethod;
 use App\Enums\Purchases\VendorType;
 use App\Nodifi\Enum\BodyType;
 use App\Nodifi\Enum\FuelType;
@@ -58,6 +59,12 @@ class UpdateSecurityData extends Data
         public Optional|string|null $hours,
         public Optional|FuelType|null $fuel_type,
         public Optional|bool $is_financed,
+        public Optional|float|null $stamp_duty,
+        public Optional|float|null $gst_on_property,
+        public Optional|string|null $valuer_name,
+        public Optional|string|null $valuation_method,
+        public Optional|DateTimeInterface|null $valuation_date,
+        public Optional|float|null $valuation_amount,
         public Optional|string|null $description,
     ) {}
 
@@ -97,6 +104,12 @@ class UpdateSecurityData extends Data
             'odometer' => $request->input('additionalDetails.odometer'),
             'hours' => $request->input('additionalDetails.hours'),
             'fuel_type' => FuelType::tryFromNull($request->input('additionalDetails.fuelType')),
+            'stamp_duty' => Money::makeWhen($request->input('priceDetails.stampDuty'))?->toFloat(),
+            'gst_on_property' => Money::makeWhen($request->input('priceDetails.gst'))?->toFloat(),
+            'valuer_name' => $request->input('valuation.valuerName'),
+            'valuation_method' => ValuationMethod::tryFromNull($request->input('valuation.valuationMethod'))?->value,
+            'valuation_date' => $request->date('valuation.valuationDate') ? Date::parse($request->date('valuation.valuationDate')) : null,
+            'valuation_amount' => Money::makeWhen($request->input('valuation.valuationAmount'))?->toFloat(),
         ]);
     }
 

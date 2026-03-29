@@ -13,6 +13,7 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\Condition;
+use App\Nodifi\Money\Money;
 use App\Observers\Application\PurchaseObserver;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -28,6 +29,7 @@ use Illuminate\Support\Str;
  * @property \App\DataTransferObjects\Lender\Purchase $lender
  * @property-read string $formatted_description
  * @property-read float|null $recalculated_required_loan_amount
+ * @property-read float|null $lvr
  * @property bool $is_financed
  */
 #[ObservedBy(PurchaseObserver::class)]
@@ -441,8 +443,34 @@ class Purchase extends Model implements CanHaveInsights, FamResource
     protected function recalculatedRequiredLoanAmount(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => ($this->purchase_price + $this->payout_amount) - ($this->cash_deposit + $this->trade_in_amount)
+            get: fn ($value) => $this->purchase_kind?->isRealEstate()
+                ? ($this->purchase_price + $this->gst_on_property + $this->stamp_duty) - $this->cash_deposit
+                : ($this->purchase_price + $this->payout_amount) - ($this->cash_deposit + $this->trade_in_amount)
         );
+    }
+
+    /**
+     * Loan to Valuation Ratio: required loan amount as a percentage of the valuation amount for real estate purchase kinds.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<float|null, never>
+     */
+    protected function lvr(): Attribute
+    {
+        return Attribute::get(function (): ?float {
+            if (! ($this->purchase_kind?->isRealEstate() ?? false)) {
+                return null;
+            }
+
+            $valuation = Money::make($this->valuation_amount);
+
+            if ($valuation->isZero()) {
+                return null;
+            }
+
+            return Money::make($this->recalculated_required_loan_amount)
+                ->percentageOf($valuation)
+                ->toFloat();
+        });
     }
 
     protected function lender(): Attribute

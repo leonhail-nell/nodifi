@@ -76,6 +76,8 @@ beforeEach(function () {
             'tradeInDescription' => 'Test trade in',
             'payoutAmount' => Money::make(2000),
             'payoutTo' => 'Nissan Inc',
+            'stampDuty' => Money::make(1500),
+            'gst' => Money::make(3500),
         ],
         'additionalDetails' => [
             'vin' => 'ZFAEFA261RX123456',
@@ -93,6 +95,12 @@ beforeEach(function () {
             'odometer' => '20',
             'hours' => '24',
             'fuelType' => FuelType::Diesel->value,
+        ],
+        'valuation' => [
+            'valuerName' => 'John Valuer',
+            'valuationMethod' => null,
+            'valuationDate' => '2026-01-15',
+            'valuationAmount' => Money::make(32000),
         ],
     ]);
 
@@ -211,7 +219,9 @@ describe(SaveSecurity::class, function () {
             ->tradeInAmount->toDecimal()->toBe('500.00')
             ->tradeInDescription->toBe('Test trade in')
             ->payoutAmount->toDecimal()->toBe('2000.00')
-            ->payoutTo->toBe('Nissan Inc');
+            ->payoutTo->toBe('Nissan Inc')
+            ->stampDuty->toDecimal()->toBe('1500.00')
+            ->gst->toDecimal()->toBe('3500.00');
     });
 
     it('updates additional details of security record', function () {
@@ -238,6 +248,9 @@ describe(SaveSecurity::class, function () {
             ->transmission->toBe(Transmission::Automatic)
             ->odometer->toBe('20')
             ->hours->toBe('24')
-            ->fuelType->toBe(FuelType::Diesel);
+            ->fuelType->toBe(FuelType::Diesel)
+            ->valuerName->toBe('John Valuer')
+            ->valuationDate->toDateString()->toBe('2026-01-15')
+            ->valuationAmount->toDecimal()->toBe('32000.00');
     });
 });

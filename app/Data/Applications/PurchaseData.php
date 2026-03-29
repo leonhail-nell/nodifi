@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Data\Applications;
 
 use App\Data\KindData;
-use App\Data\MoneyData;
+use App\Enums\Purchases\ValuationMethod;
 use App\Enums\Purchases\VendorType;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\BodyType;
@@ -13,6 +13,7 @@ use App\Nodifi\Enum\FuelType;
 use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\State;
+use App\Nodifi\Money\Money;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -38,13 +39,13 @@ class PurchaseData extends Data
         public string $make,
         public string $model,
         public string $variant,
-        public ?MoneyData $purchasePrice,
-        public ?MoneyData $cashDeposit,
-        public ?MoneyData $tradeInAmount,
+        public ?Money $purchasePrice,
+        public ?Money $cashDeposit,
+        public ?Money $tradeInAmount,
         public string $tradeInDescription,
-        public ?MoneyData $payoutAmount,
+        public ?Money $payoutAmount,
         public string $payoutTo,
-        public ?MoneyData $requiredLoanAmount,
+        public ?Money $requiredLoanAmount,
         public string $vin,
         public string $engineNumber,
         public string $registrationNumber,
@@ -59,6 +60,13 @@ class PurchaseData extends Data
         public ?FuelType $fuelType,
         public ?Transmission $transmission,
         public string $serialNumber,
+        public ?Money $stampDuty,
+        public ?Money $gst,
+        public string $valuerName,
+        public ?ValuationMethod $valuationMethod,
+        public ?DateTimeImmutable $valuationDate,
+        public ?Money $valuationAmount,
+        public string $propertyAddress,
     ) {}
 
     public static function fromPurchase(Purchase $purchase): PurchaseData
@@ -81,13 +89,13 @@ class PurchaseData extends Data
             $purchase->make ?: '',
             $purchase->model ?: '',
             $purchase->variant ?: '',
-            MoneyData::from($purchase->purchase_price),
-            MoneyData::from($purchase->cash_deposit),
-            MoneyData::from($purchase->trade_in_amount),
+            Money::makeWhen($purchase->purchase_price),
+            Money::makeWhen($purchase->cash_deposit),
+            Money::makeWhen($purchase->trade_in_amount),
             $purchase->trade_in_description ?: '',
-            MoneyData::from($purchase->payout_amount),
+            Money::makeWhen($purchase->payout_amount),
             $purchase->payout_to ?: '',
-            MoneyData::from($purchase->required_loan_amount),
+            Money::makeWhen($purchase->required_loan_amount),
             $purchase->vin ?: '',
             $purchase->engine_number ?: '',
             $purchase->registration_number ?: '',
@@ -102,6 +110,13 @@ class PurchaseData extends Data
             FuelType::tryFrom($purchase->fuelType ?: ''),
             Transmission::tryFrom($purchase->transmission ?: ''),
             $purchase->serialNumber ?: '',
+            Money::makeWhen($purchase->stamp_duty),
+            Money::makeWhen($purchase->gst_on_property),
+            $purchase->valuer_name ?: '',
+            $purchase->valuation_method,
+            $purchase->valuation_date,
+            Money::makeWhen($purchase->valuation_amount),
+            $purchase->propertyAddress?->fullAddress() ?: '',
         );
     }
 }

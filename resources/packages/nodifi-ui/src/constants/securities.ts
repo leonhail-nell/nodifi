@@ -124,6 +124,8 @@ export const SecurityFormDefaults = {
     tradeInDescription: '',
     payoutAmount: '',
     payoutTo: '',
+    gst: '',
+    stampDuty: '',
   },
   additionalInformation: {
     nvic: '',
@@ -141,6 +143,22 @@ export const SecurityFormDefaults = {
     odometer: '',
     hours: '',
     fuelType: null,
+  },
+  propertyAddress: {
+    placeId: '',
+    streetNumber: '',
+    streetName: '',
+    streetType: '',
+    suburb: '',
+    state: '',
+    postcode: '',
+    fullAddress: '',
+  },
+  valuation: {
+    valuerName: '',
+    valuationMethod: null,
+    valuationAmount: '',
+    valuationDate: undefined,
   },
 };
 

@@ -7,6 +7,7 @@ namespace App\Enablement\Data\Responses;
 use App\Data\Data;
 use App\Data\KindData;
 use App\Enums\AuState;
+use App\Enums\Purchases\ValuationMethod;
 use App\Enums\Purchases\VendorType;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\BodyType;
@@ -61,6 +62,13 @@ final class SecurityIndexData extends Data
         public string $model,
         public string $variant,
         public string $serialNumber,
+        public ?Money $stampDuty,
+        public ?Money $gstOnProperty,
+        public string $valuerName,
+        public ?ValuationMethod $valuationMethod,
+        public ?CarbonInterface $valuationDate,
+        public ?Money $valuationAmount,
+        public string $propertyAddress,
     ) {}
 
     public static function fromPurchase(Purchase $purchase): static
@@ -105,6 +113,13 @@ final class SecurityIndexData extends Data
             model: $purchase->model ?: '',
             variant: $purchase->variant ?: '',
             serialNumber: $purchase->serial_number ?: '',
+            stampDuty: Money::makeWhen($purchase->stamp_duty),
+            gstOnProperty: Money::makeWhen($purchase->gst_on_property),
+            valuerName: $purchase->valuer_name ?: '',
+            valuationMethod: $purchase->valuation_method,
+            valuationDate: $purchase->valuation_date,
+            valuationAmount: Money::makeWhen($purchase->valuation_amount),
+            propertyAddress: $purchase->propertyAddress?->fullAddress() ?: '',
         );
     }
 }

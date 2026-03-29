@@ -3,11 +3,14 @@
 declare(strict_types=1);
 
 use App\Enablement\Http\Controllers\UpdateSecurityController;
+use App\Enums\Purchases\ValuationMethod;
 use App\Enums\Purchases\VendorType;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\BodyType;
 use App\Nodifi\Enum\FuelType;
+use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\State;
@@ -282,6 +285,8 @@ describe(UpdateSecurityController::class, function () {
                             'tradeInDescription' => '',
                             'payoutAmount' => null,
                             'payoutTo' => '',
+                            'stampDuty' => null,
+                            'gst' => null,
                         ],
                         'additionalDetails' => [
                             'vin' => '',
@@ -299,6 +304,11 @@ describe(UpdateSecurityController::class, function () {
                             'hours' => '',
                             'fuelType' => '',
                             'nvic' => '',
+                            'valuerName' => '',
+                            'valuationMethod' => null,
+                            'valuationDate' => null,
+                            'valuationAmount' => null,
+                            'propertyAddress' => null,
                         ],
                     ]);
             });
@@ -333,5 +343,97 @@ describe(UpdateSecurityController::class, function () {
                 'additionalDetails.registrationNumber',
                 'additionalDetails.colour',
             ]);
+    });
+
+    it('updates real estate fields on a commercial investment purchase', function () {
+        $this->purchase->update([
+            'kind_id' => PurchaseKind::commercialInvestment()->value,
+            'purchase_price' => 500000,
+            'stamp_duty' => 20000,
+            'gst' => 45454.55,
+        ]);
+
+        patchJson(
+            uri: route(
+                name: 'api.v2.applications.enablement.securities.update',
+                parameters: [
+                    'application' => $this->application->guid,
+                    'purchase' => $this->purchase->id,
+                ]
+            ),
+            data: [
+                'kindId' => PurchaseKind::commercialInvestment()->value,
+                'priceDetails' => [
+                    'stampDuty' => '25000',
+                    'gst' => '50000',
+                ],
+                'valuation' => [
+                    'valuerName' => 'Updated Valuers',
+                    'valuationMethod' => ValuationMethod::ContractOfSale->value,
+                    'valuationDate' => '2025-08-20',
+                    'valuationAmount' => '510000',
+                ],
+            ],
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )
+            ->assertOk();
+
+        expect($this->purchase->fresh())
+            ->stamp_duty->toBe('25000.00')
+            ->gst_on_property->toBe('50000.00')
+            ->valuer_name->toBe('Updated Valuers')
+            ->valuation_method->toBe(ValuationMethod::ContractOfSale)
+            ->valuation_date->toDateString()->toBe('2025-08-20')
+            ->valuation_amount->toBe('510000.00');
+    });
+
+    it('updates the property address on an existing purchase', function () {
+        $this->purchase->update([
+            'kind_id' => PurchaseKind::commercialInvestment()->value,
+        ]);
+
+        $address = Address::factory()->create([
+            'street_number' => '1',
+            'street_name' => 'Old',
+            'street_type' => 'Street',
+            'suburb' => 'Brisbane',
+            'state' => 'QLD',
+            'postcode' => '4000',
+            'country' => 'Australia',
+        ]);
+
+        $this->purchase->propertyAddress()->associate($address)->save();
+
+        $addressCount = Address::count();
+
+        patchJson(
+            uri: route(
+                name: 'api.v2.applications.enablement.securities.update',
+                parameters: [
+                    'application' => $this->application->guid,
+                    'purchase' => $this->purchase->id,
+                ]
+            ),
+            data: [
+                'kindId' => PurchaseKind::commercialInvestment()->value,
+                'propertyAddress' => [
+                    'streetNumber' => '99',
+                    'streetName' => 'New',
+                    'streetType' => 'Avenue',
+                    'suburb' => 'Perth',
+                    'state' => 'Western Australia',
+                    'postcode' => '6000',
+                    'country' => 'Australia',
+                ],
+            ],
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )
+            ->assertOk();
+
+        expect(Address::count())->toBe($addressCount);
+
+        expect($this->purchase->fresh()->propertyAddress)
+            ->street_number->toBe('99')
+            ->suburb->toBe('Perth');
     });
 });

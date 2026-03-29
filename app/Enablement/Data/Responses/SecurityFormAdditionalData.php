@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Enablement\Data\Responses;
 
+use App\ApplicationForms\Data\Responses\AddressData;
 use App\Data\Data;
 use App\Enums\AuState;
+use App\Enums\Purchases\ValuationMethod;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\BodyType;
 use App\Nodifi\Enum\FuelType;
 use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\State;
+use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -33,6 +36,11 @@ final class SecurityFormAdditionalData extends Data
         public string $odometer,
         public string $hours,
         public ?FuelType $fuelType,
+        public string $valuerName,
+        public ?ValuationMethod $valuationMethod,
+        public ?CarbonInterface $valuationDate,
+        public ?Money $valuationAmount,
+        public ?AddressData $propertyAddress,
     ) {}
 
     public static function fromPurchase(Purchase $purchase): static
@@ -53,6 +61,13 @@ final class SecurityFormAdditionalData extends Data
             odometer: (string) $purchase->odometer ?: '',
             hours: (string) $purchase->hours ?: '',
             fuelType: FuelType::tryFromNull($purchase->fuel_type),
+            valuerName: $purchase->valuer_name ?: '',
+            valuationMethod: $purchase->valuation_method,
+            valuationDate: $purchase->valuation_date,
+            valuationAmount: Money::makeWhen($purchase->valuation_amount),
+            propertyAddress: filled($purchase->propertyAddress)
+                ? AddressData::fromAddress($purchase->propertyAddress)
+                : null,
         );
     }
 }

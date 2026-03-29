@@ -6,6 +6,7 @@ namespace App\View\Components\Applications;
 
 use App\Enums\YesNo;
 use App\Models\Application\Purchase;
+use App\Nodifi\Money\Money;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -22,6 +23,7 @@ class Security extends Component
         return view('components.applications.security', [
             'purchase' => $this->purchase,
             'title' => trim($this->identifier.' '.$this->purchase->formatted_description),
+            'isRealEstate' => $this->purchase->purchase_kind?->isRealEstate() ?? false,
 
             'vendorFound' => YesNo::tryFromNull($this->purchase->vendor_known)?->toBoolean() ?? false,
             'dealershipName' => $this->purchase->vendor_business ?? '-',
@@ -29,6 +31,14 @@ class Security extends Component
             'number' => $this->purchase->vendor_phone ?? '-',
             'email' => $this->purchase->vendor_email ?? '-',
             'address' => $this->purchase->address?->fullAddress() ?: '-',
+
+            'gst' => Money::makeWhen($this->purchase->gst_on_property)?->toDollars() ?? '-',
+            'stampDuty' => Money::makeWhen($this->purchase->stamp_duty)?->toDollars() ?? '-',
+            'valuerName' => $this->purchase->valuer_name ?? '-',
+            'valuationMethod' => $this->purchase->valuation_method->value ?? '-',
+            'valuationAmount' => Money::makeWhen($this->purchase->valuation_amount)?->toDollars() ?? '-',
+            'valuationDate' => $this->purchase->valuation_date?->format('d/m/Y') ?? '-',
+            'lvr' => is_null($this->purchase->lvr) ? '-' : $this->purchase->lvr.'%',
 
             'vin' => $this->purchase->vin ?? '-',
             'hin' => $this->purchase->hin ?? '-',

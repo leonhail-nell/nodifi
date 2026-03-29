@@ -408,3 +408,160 @@ it('falls back to kind label when real estate purchase has no property address',
 
     expect($purchase->formatted_description)->toBe('Commercial Investment');
 });
+
+it('calculates required loan amount for real estate using gst and stamp duty', function () {
+    $purchase = Purchase::factory()
+        ->commercialInvestment()
+        ->withApplication()
+        ->create([
+            'purchase_price' => 500_000,
+            'cash_deposit' => 50_000,
+            'gst_on_property' => 50_000,
+            'stamp_duty' => 20_000,
+            'trade_in_amount' => 0,
+            'payout_amount' => 0,
+        ]);
+
+    // Real estate formula: purchasePrice + gst + stampDuty - cashDeposit
+    expect($purchase->required_loan_amount)->toBe(520_000.00);
+});
+
+it('excludes trade in and payout from real estate required loan amount', function () {
+    $purchase = Purchase::factory()
+        ->commercialInvestment()
+        ->withApplication()
+        ->create([
+            'purchase_price' => 500_000,
+            'cash_deposit' => 50_000,
+            'gst_on_property' => 50_000,
+            'stamp_duty' => 20_000,
+            'trade_in_amount' => 10_000,
+            'payout_amount' => 5_000,
+        ]);
+
+    // Trade in and payout should not affect real estate calculation
+    expect($purchase->required_loan_amount)->toBe(520_000.00);
+});
+
+it('uses standard formula for non real estate purchases', function () {
+    $purchase = Purchase::factory()
+        ->motorVehicle()
+        ->withApplication()
+        ->create([
+            'purchase_price' => 80_000,
+            'cash_deposit' => 10_000,
+            'trade_in_amount' => 15_000,
+            'payout_amount' => 2_000,
+        ]);
+
+    // Standard formula: (purchasePrice + payoutAmount) - (cashDeposit + tradeInAmount)
+    expect($purchase->required_loan_amount)->toBe(57_000.00);
+});
+
+it('recalculates real estate required loan amount when gst is updated', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    $purchase = Purchase::factory()
+        ->commercialInvestment()
+        ->withApplication($application)
+        ->create([
+            'purchase_price' => 500_000,
+            'cash_deposit' => 50_000,
+            'gst_on_property' => 50_000,
+            'stamp_duty' => 20_000,
+        ]);
+
+    expect($purchase->required_loan_amount)->toBe(520_000.00);
+
+    $purchase->update(['gst_on_property' => 75_000]);
+
+    expect($purchase->refresh()->required_loan_amount)->toBe(545_000.00);
+    expect($application->loan->refresh()->actual_required_loan_amount)->toBe(545_000.00);
+});
+
+it('recalculates real estate required loan amount when stamp duty is updated', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    $purchase = Purchase::factory()
+        ->commercialInvestment()
+        ->withApplication($application)
+        ->create([
+            'purchase_price' => 500_000,
+            'cash_deposit' => 50_000,
+            'gst_on_property' => 50_000,
+            'stamp_duty' => 20_000,
+        ]);
+
+    expect($purchase->required_loan_amount)->toBe(520_000.00);
+
+    $purchase->update(['stamp_duty' => 35_000]);
+
+    expect($purchase->refresh()->required_loan_amount)->toBe(535_000.00);
+    expect($application->loan->refresh()->actual_required_loan_amount)->toBe(535_000.00);
+});
+
+it('calculates lvr for real estate purchases', function (int $purchasePrice, int $cashDeposit, int $gst, int $stampDuty, int $valuation, float $expectedLvr) {
+    $purchase = Purchase::factory()
+        ->commercialInvestment()
+        ->withApplication()
+        ->create([
+            'purchase_price' => $purchasePrice,
+            'cash_deposit' => $cashDeposit,
+            'gst_on_property' => $gst,
+            'stamp_duty' => $stampDuty,
+            'valuation_amount' => $valuation,
+        ]);
+
+    expect($purchase->lvr)->toBe($expectedLvr);
+})->with([
+    'standard case' => [500_000, 50_000, 50_000, 20_000, 650_000, 80.0],
+    'no GST' => [500_000, 50_000, 0, 20_000, 600_000, 78.33],
+    'no stamp duty' => [500_000, 50_000, 50_000, 0, 600_000, 83.33],
+    'no GST or stamp duty' => [500_000, 100_000, 0, 0, 500_000, 80.0],
+    'high LVR' => [1_000_000, 50_000, 100_000, 40_000, 1_000_000, 109.0],
+    'low LVR' => [300_000, 200_000, 10_000, 5_000, 500_000, 23.0],
+    'valuation below purchase price' => [600_000, 100_000, 30_000, 15_000, 400_000, 136.25],
+    'large deposit covers extras' => [500_000, 500_000, 50_000, 20_000, 700_000, 10.0],
+]);
+
+it('returns null lvr when valuation amount is zero', function () {
+    $purchase = Purchase::factory()
+        ->commercialInvestment()
+        ->withApplication()
+        ->create([
+            'purchase_price' => 500_000,
+            'cash_deposit' => 50_000,
+            'gst_on_property' => 50_000,
+            'stamp_duty' => 20_000,
+            'valuation_amount' => 0,
+        ]);
+
+    expect($purchase->lvr)->toBeNull();
+});
+
+it('returns null lvr when valuation amount is not set', function () {
+    $purchase = Purchase::factory()
+        ->commercialInvestment()
+        ->withApplication()
+        ->create([
+            'purchase_price' => 500_000,
+            'cash_deposit' => 50_000,
+            'gst_on_property' => 50_000,
+            'stamp_duty' => 20_000,
+            'valuation_amount' => null,
+        ]);
+
+    expect($purchase->lvr)->toBeNull();
+});
+
+it('returns null lvr for non real estate purchases', function () {
+    $purchase = Purchase::factory()
+        ->motorVehicle()
+        ->withApplication()
+        ->create([
+            'purchase_price' => 80_000,
+            'valuation_amount' => 75_000,
+        ]);
+
+    expect($purchase->lvr)->toBeNull();
+});

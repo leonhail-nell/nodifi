@@ -3,11 +3,13 @@
 declare(strict_types=1);
 
 use App\Enablement\Http\Controllers\CreateSecurityController;
+use App\Enums\Purchases\ValuationMethod;
 use App\Enums\Purchases\VendorType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\BodyType;
 use App\Nodifi\Enum\FuelType;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\State;
@@ -227,6 +229,8 @@ describe(CreateSecurityController::class, function () {
                             'tradeInDescription' => '',
                             'payoutAmount' => null,
                             'payoutTo' => '',
+                            'stampDuty' => null,
+                            'gst' => null,
                         ],
                         'additionalDetails' => [
                             'vin' => '',
@@ -234,18 +238,135 @@ describe(CreateSecurityController::class, function () {
                             'hin' => '',
                             'engineNumber' => '',
                             'registrationNumber' => '',
-                            'registrationState' => '',
+                            'registrationState' => null,
                             'buildDate' => null,
                             'complianceDate' => null,
                             'colour' => '',
-                            'bodyType' => '',
-                            'transmission' => '',
+                            'bodyType' => null,
+                            'transmission' => null,
                             'odometer' => '',
                             'hours' => '',
-                            'fuelType' => '',
+                            'fuelType' => null,
                             'nvic' => '',
+                            'valuerName' => '',
+                            'valuationMethod' => null,
+                            'valuationDate' => null,
+                            'valuationAmount' => null,
+                            'propertyAddress' => null,
                         ],
                     ]);
             });
+    });
+
+    it('creates a commercial investment purchase with real estate fields', function () {
+        postJson(
+            uri: route(
+                name: 'api.v2.applications.enablement.securities.store',
+                parameters: [
+                    'application' => $this->application->guid,
+                ]
+            ),
+            data: [
+                'kindId' => PurchaseKind::commercialInvestment()->value,
+                'vendorDetails' => [
+                    'isVendorFound' => true,
+                    'type' => VendorType::Private->value,
+                    'name' => 'John Smith',
+                    'phone' => '0400000000',
+                    'email' => 'john@example.com',
+                ],
+                'priceDetails' => [
+                    'purchasePrice' => '750000',
+                    'cashDeposit' => '150000',
+                    'stampDuty' => '30000',
+                    'gst' => '68181.82',
+                ],
+                'valuation' => [
+                    'valuerName' => 'Jones Valuers Pty Ltd',
+                    'valuationMethod' => ValuationMethod::LicensedValuation->value,
+                    'valuationDate' => '2025-06-15',
+                    'valuationAmount' => '720000',
+                ],
+                'propertyAddress' => [
+                    'streetNumber' => '42',
+                    'streetName' => 'Commercial',
+                    'streetType' => 'Road',
+                    'suburb' => 'Melbourne',
+                    'state' => 'Victoria',
+                    'postcode' => '3000',
+                    'country' => 'Australia',
+                ],
+            ],
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )
+            ->assertCreated()
+            ->assertJson([
+                'kind' => PurchaseKind::commercialInvestment()->value,
+                'priceDetails' => [
+                    'stampDuty' => ['value' => '30000.00'],
+                    'gst' => ['value' => '68181.82'],
+                ],
+                'additionalDetails' => [
+                    'valuerName' => 'Jones Valuers Pty Ltd',
+                    'valuationMethod' => ValuationMethod::LicensedValuation->value,
+                    'valuationDate' => '2025-06-15',
+                    'valuationAmount' => ['value' => '720000.00'],
+                    'propertyAddress' => [
+                        'streetNumber' => '42',
+                        'streetName' => 'Commercial',
+                        'streetType' => 'Road',
+                        'suburb' => 'Melbourne',
+                        'postcode' => '3000',
+                    ],
+                ],
+            ]);
+
+        $purchase = $this->application->purchases()->first();
+
+        expect($purchase)
+            ->kind_id->toBe(PurchaseKind::commercialInvestment()->value)
+            ->stamp_duty->toBe('30000.00')
+            ->gst_on_property->toBe('68181.82')
+            ->valuer_name->toBe('Jones Valuers Pty Ltd')
+            ->valuation_method->toBe(ValuationMethod::LicensedValuation)
+            ->valuation_date->toDateString()->toBe('2025-06-15')
+            ->valuation_amount->toBe('720000.00')
+            ->and($purchase->propertyAddress)
+            ->not->toBeNull()
+            ->street_number->toBe('42')
+            ->suburb->toBe('Melbourne');
+    });
+
+    it('stores real estate fields as null for non-real-estate kinds', function () {
+        postJson(
+            uri: route(
+                name: 'api.v2.applications.enablement.securities.store',
+                parameters: [
+                    'application' => $this->application->guid,
+                ]
+            ),
+            data: [
+                'kindId' => PurchaseKind::motorVehicle()->value,
+                'securityDetails' => [
+                    'condition' => 'new',
+                    'yearOfManufacture' => '2025',
+                    'make' => 'Toyota',
+                    'model' => 'Hilux',
+                ],
+                'priceDetails' => [
+                    'purchasePrice' => '55000',
+                ],
+            ],
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )
+            ->assertCreated();
+
+        $purchase = $this->application->purchases()->first();
+
+        expect($purchase)
+            ->stamp_duty->toBeNull()
+            ->gst_on_property->toBeNull()
+            ->valuation_method->toBeNull()
+            ->property_address_id->toBeNull();
     });
 });

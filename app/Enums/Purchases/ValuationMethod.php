@@ -19,5 +19,7 @@ enum ValuationMethod: string
 
     case LicensedValuation = 'Licensed Valuation';
 
-    case ContractOfSale = 'Contract Of Sale';
+    case DesktopValuation = 'Desktop Valuation';
+
+    case ContractOfSale = 'Contract of Sale';
 }

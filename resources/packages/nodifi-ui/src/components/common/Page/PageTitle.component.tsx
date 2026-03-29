@@ -1,6 +1,6 @@
 import ViewSidebarOutlined from '@mui/icons-material/ViewSidebarOutlined';
 import { Button, Stack, StackProps, SvgIcon, Typography, useMediaQuery, useTheme } from '@mui/material';
-import { isValidElement, ReactElement, ReactNode, useMemo } from 'react';
+import { ReactElement, ReactNode, useMemo } from 'react';
 import { useRouteHandle } from '../../../hooks';
 import { useLayoutProvider } from '../../../providers';
 import { PageVariants } from '../../../types';
@@ -14,8 +14,8 @@ export interface PageTitleProps extends StackProps {
   variant?: PageVariants;
   control?: () => void;
   icon?: typeof SvgIcon;
-  startAdornment?: string | ReactNode;
-  endAdornment?: string | ReactNode;
+  startAdornment?: ReactNode;
+  endAdornment?: ReactNode;
 }
 
 export const PageTitle = ({
@@ -52,9 +52,7 @@ export const PageTitle = ({
       </PageTitleMeta>
 
       <PageWrapper variant={variant} {...rest}>
-        {startAdornment && isValidElement(startAdornment) && (
-          <Stack sx={{ width: '100%', marginBottom: 2 }}>{startAdornment}</Stack>
-        )}
+        {startAdornment && <Stack sx={{ width: '100%', marginBottom: 2 }}>{startAdornment}</Stack>}
 
         {Icon && (
           <Stack sx={{ marginRight: 2 }}>
@@ -63,9 +61,9 @@ export const PageTitle = ({
         )}
 
         {(title || subtitle) && (
-          <Stack flexGrow={1}>
+          <Stack flexGrow={1} spacing={1}>
             {title && <Typography variant={titleFontSize}>{title}</Typography>}
-            {subtitle && isValidElement(subtitle) && (
+            {subtitle && (
               <Typography variant={subtitleFontSize} color={'text.secondary'} sx={{ lineHeight: 1 }}>
                 {subtitle}
               </Typography>
@@ -73,7 +71,7 @@ export const PageTitle = ({
           </Stack>
         )}
 
-        {endAdornment && isValidElement(endAdornment) && <Stack>{endAdornment}</Stack>}
+        {endAdornment && <Stack>{endAdornment}</Stack>}
 
         {showApplicationBar && isMobileOnly && variant !== 'flexible' && (
           <Button

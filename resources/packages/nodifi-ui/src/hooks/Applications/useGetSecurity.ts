@@ -1,5 +1,6 @@
 import { clientApi } from '@nodifi/client-api';
 import {
+  TypeOfEnumsPurchasesValuationMethod,
   TypeOfNodifiEnumBodyType,
   TypeOfNodifiEnumFuelType,
   TypeOfNodifiEnumTransmission,
@@ -37,6 +38,8 @@ const transformResponse = (data: App.Enablement.Data.Responses.SecurityFormData)
       tradeInDescription: priceDetails.tradeInDescription ?? '',
       payoutAmount: priceDetails.payoutAmount?.value ?? '',
       payoutTo: priceDetails.payoutTo,
+      gst: priceDetails.gst?.value ?? '',
+      stampDuty: priceDetails.stampDuty?.value ?? '',
     },
     additionalInformation: {
       nvic: additionalDetails.nvic,
@@ -54,6 +57,22 @@ const transformResponse = (data: App.Enablement.Data.Responses.SecurityFormData)
       odometer: additionalDetails.odometer,
       hours: additionalDetails.hours,
       fuelType: additionalDetails.fuelType as TypeOfNodifiEnumFuelType,
+    },
+    propertyAddress: {
+      placeId: '',
+      streetNumber: additionalDetails.propertyAddress?.streetNumber ?? '',
+      streetName: additionalDetails.propertyAddress?.streetName ?? '',
+      streetType: additionalDetails.propertyAddress?.streetType ?? '',
+      suburb: additionalDetails.propertyAddress?.suburb ?? '',
+      state: (additionalDetails.propertyAddress?.state as string) ?? '',
+      postcode: additionalDetails.propertyAddress?.postcode ?? '',
+      fullAddress: additionalDetails.propertyAddress?.fullAddress ?? '',
+    },
+    valuation: {
+      valuerName: additionalDetails.valuerName ?? '',
+      valuationMethod: (additionalDetails.valuationMethod as TypeOfEnumsPurchasesValuationMethod) ?? null,
+      valuationAmount: additionalDetails.valuationAmount?.value ?? '',
+      valuationDate: additionalDetails.valuationDate ? new Date(additionalDetails.valuationDate) : null,
     },
   };
 };

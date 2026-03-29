@@ -230,6 +230,9 @@ export default {
     [NodifiEnumKindsPurchase.OtherNotListed]: "Other (Not Listed)",
     [NodifiEnumKindsPurchase.Insurance]: "Insurance",
     [NodifiEnumKindsPurchase.Warranty]: "Warranty",
+    [NodifiEnumKindsPurchase.RealEstateEstablished]: "Real Estate",
+    [NodifiEnumKindsPurchase.CommercialInvestment]:
+      "Real Estate - Commercial Investment",
   },
   fields: {
     date: {
