@@ -54,6 +54,7 @@ export const ChangeApplicationStatusDialog = () => {
       submittedDate: null,
       approvedDate: null,
       settlementDate: null,
+      closedDate: null,
       closedReason: null,
     },
     mode: 'onChange',
@@ -65,6 +66,7 @@ export const ChangeApplicationStatusDialog = () => {
             submittedDate: data.submittedToLenderAt ? fromIsoDate(data.submittedToLenderAt) : null,
             approvedDate: data.approvedAt ? fromIsoDate(data.approvedAt) : null,
             settlementDate: data.settledAt ? fromIsoDate(data.settledAt) : null,
+            closedDate: data.closedAt ? fromIsoDate(data.closedAt) : null,
             closedReason: data.closedReason ?? null,
           },
         }
@@ -77,6 +79,7 @@ export const ChangeApplicationStatusDialog = () => {
     formState: { errors },
     control,
     setValue,
+    getValues,
   } = methods;
 
   const [, close, isOpen] = useModal(Modal.ChangeApplicationStatusDialog);
@@ -104,34 +107,33 @@ export const ChangeApplicationStatusDialog = () => {
   const handleStatusStageChange = useCallback(
     (_: SyntheticEvent, newValue: StatusStageOption | null) => {
       if (!newValue) return;
-      const newStatus = newValue.status;
-      const newStage = newValue.stage;
+      const { status: newStatus, stage: newStage } = newValue;
       setValue('status', newStatus);
       setValue('stage', newStage);
+
+      // Set the date for the new status (only the one being changed)
       if (newStatus === NodifiEnumValuesApplicationStatus.Submitted) {
         setValue('submittedDate', new Date());
-        setValue('approvedDate', null);
-        setValue('settlementDate', null);
-        setValue('closedReason', null);
       } else if (newStatus === NodifiEnumValuesApplicationStatus.Approved) {
         setValue('approvedDate', new Date());
-        setValue('settlementDate', null);
-        setValue('closedReason', null);
       } else if (newStatus === NodifiEnumValuesApplicationStatus.ClosedWon) {
         setValue('settlementDate', new Date());
-        setValue('closedReason', null);
+        setValue('closedDate', new Date());
       } else if (newStatus === NodifiEnumValuesApplicationStatus.ClosedLost) {
-        setValue('submittedDate', null);
-        setValue('approvedDate', null);
-        setValue('settlementDate', null);
-      } else {
-        setValue('submittedDate', null);
-        setValue('approvedDate', null);
-        setValue('settlementDate', null);
-        setValue('closedReason', null);
+        setValue('closedDate', new Date());
+        setValue('closedReason', data?.closedReason ?? null);
       }
+
+      // Get updated values and enforce ordering
+      const submitted = getValues('submittedDate');
+      const approved = getValues('approvedDate');
+      const settled = getValues('settlementDate');
+
+      if (approved && !submitted) setValue('submittedDate', approved);
+      if (settled && !approved) setValue('approvedDate', settled);
+      if (settled && !submitted) setValue('submittedDate', settled);
     },
-    [setValue]
+    [setValue, getValues, data]
   );
 
   const handleSubmitApplicationStatus = useCallback(() => {

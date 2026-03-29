@@ -39,6 +39,11 @@ class SaveStageAndStatusRequest extends FormRequest
                 'date',
                 'before_or_equal:tomorrow',
             ],
+            'closedDate' => [
+                'nullable',
+                'date',
+                'before_or_equal:tomorrow',
+            ],
             'closedReason' => [
                 'nullable',
                 Rule::enum(ClosedReason::class),

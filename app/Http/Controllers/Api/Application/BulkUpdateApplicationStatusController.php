@@ -36,6 +36,7 @@ final readonly class BulkUpdateApplicationStatusController
                 settlementDate: null,
                 submittedDate: null,
                 approvedDate: null,
+                closedDate: null,
                 closedReason: null,
             );
             $affected++;

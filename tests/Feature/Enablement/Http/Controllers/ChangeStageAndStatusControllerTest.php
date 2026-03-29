@@ -239,6 +239,80 @@ it('changes the application approval date when status is Approved', function () 
     assertEquals(new CarbonImmutable('12-06-2025'), $application->approval_date);
 });
 
+it('changes the application closed date when status is Closed Won', function () {
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::closedWon(),
+            'stage' => (string) ApplicationStage::closedWon(),
+            'closedDate' => '12-06-2025',
+        ]
+    )
+        ->assertNoContent();
+
+    assertEquals((string) ApplicationStatus::closedWon(), $application->refresh()->status);
+    assertEquals((string) ApplicationStage::closedWon(), $application->stage);
+    assertEquals(new CarbonImmutable('12-06-2025'), $application->closed_date);
+});
+
+it('changes the application closed date when status is Closed Lost', function () {
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::closedLost(),
+            'stage' => (string) ApplicationStage::closedLost(),
+            'closedDate' => '12-06-2025',
+        ]
+    )
+        ->assertNoContent();
+
+    assertEquals((string) ApplicationStatus::closedLost(), $application->refresh()->status);
+    assertEquals((string) ApplicationStage::closedLost(), $application->stage);
+    assertEquals(new CarbonImmutable('12-06-2025'), $application->closed_date);
+});
+
+it('validates closedDate is not in the future', function () {
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::closedWon(),
+            'stage' => (string) ApplicationStage::closedWon(),
+            'closedDate' => '20-06-2025',
+        ]
+    )
+        ->assertJsonFragment([
+            'closedDate' => ['The closed date field must be a date before or equal to tomorrow.'],
+        ])
+        ->assertUnprocessable()
+        ->assertValidationFields(
+            'closedDate'
+        );
+});
+
 it('validates submittedDate is not in the future', function () {
     $application = Application::factory()->targetNone()->create([
         'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
@@ -408,4 +482,28 @@ it('sets closed_reason to null when status changes away from Closed Lost', funct
     assertEquals((string) ApplicationStatus::draft(), $application->refresh()->status);
     assertEquals((string) ApplicationStage::active(), $application->stage);
     expect($application->closed_reason)->toBeNull();
+});
+
+it('sets closed_date to null when status changes away from Closed Lost', function () {
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+        'closed_date' => new CarbonImmutable('15-06-2025'),
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::draft(),
+            'stage' => (string) ApplicationStage::active(),
+        ]
+    )
+        ->assertNoContent();
+
+    assertEquals((string) ApplicationStatus::draft(), $application->refresh()->status);
+    assertEquals((string) ApplicationStage::active(), $application->stage);
+    expect($application->closed_date)->toBeNull();
 });

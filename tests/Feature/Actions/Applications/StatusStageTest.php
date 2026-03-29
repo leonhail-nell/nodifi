@@ -22,6 +22,7 @@ it('updates a status, stage and settlement date', function () {
         null,
         null,
         null,
+        null,
     );
 
     $application->refresh();
@@ -45,6 +46,7 @@ it('updates submitted and approved dates', function () {
         new CarbonImmutable('01-06-2025'),
         new CarbonImmutable('05-06-2025'),
         null,
+        null,
     );
 
     $application->refresh();
@@ -67,6 +69,7 @@ it('updates closed reason when status is closed lost', function () {
         null,
         null,
         null,
+        new CarbonImmutable('05-06-2025'),
         ClosedReason::NoResponseFromClient,
     );
 
@@ -74,5 +77,6 @@ it('updates closed reason when status is closed lost', function () {
 
     expect($application->status)->toEqual(ApplicationStatus::closedLost());
     expect($application->stage)->toEqual(ApplicationStage::closedLost());
+    expect($application->closed_date)->toEqual(new CarbonImmutable('05-06-2025'));
     expect($application->closed_reason)->toEqual(ClosedReason::NoResponseFromClient);
 });

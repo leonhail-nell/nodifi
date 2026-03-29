@@ -22,6 +22,7 @@ class StatusStage
         ?CarbonInterface $settlementDate,
         ?CarbonInterface $submittedDate,
         ?CarbonInterface $approvedDate,
+        ?CarbonInterface $closedDate,
         ?ClosedReason $closedReason,
     ) {
         $application->update([
@@ -30,6 +31,7 @@ class StatusStage
             'settlement_date' => $settlementDate,
             'submitted_to_lender_date' => $submittedDate,
             'approval_date' => $approvedDate,
+            'closed_date' => $closedDate,
             'closed_reason' => $closedReason,
         ]);
     }

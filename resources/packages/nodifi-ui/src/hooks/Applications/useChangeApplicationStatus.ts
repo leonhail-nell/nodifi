@@ -16,6 +16,7 @@ export const useChangeApplicationStatus = () => {
         submittedDate: toIsoDate(data.submittedDate),
         approvedDate: toIsoDate(data.approvedDate),
         settlementDate: toIsoDate(data.settlementDate),
+        closedDate: toIsoDate(data.closedDate),
         closedReason: data.closedReason,
       }),
   });

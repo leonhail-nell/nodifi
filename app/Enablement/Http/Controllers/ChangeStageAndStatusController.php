@@ -27,6 +27,7 @@ class ChangeStageAndStatusController extends Controller
             $request->settlementDate ? new CarbonImmutable($request->settlementDate) : null,
             $request->submittedDate ? new CarbonImmutable($request->submittedDate) : null,
             $request->approvedDate ? new CarbonImmutable($request->approvedDate) : null,
+            $request->closedDate ? new CarbonImmutable($request->closedDate) : null,
             $request->closedReason ? ClosedReason::from($request->closedReason) : null,
         );
 
