@@ -114,13 +114,12 @@ class ReferralHub extends Model
         $query->where('open_for_new_agreements', true);
     }
 
-    public function scopeOpenForNewAgreementsOrHasActiveAgreement(Builder $query, Group $group): void
+    public function scopeInOperatingStates(Builder $query, Group $group): void
     {
         $query->where(function (Builder $query) use ($group) {
-            $query->where('open_for_new_agreements', true)
-                ->orWhereHas('agreements', function (Builder $query) use ($group) {
-                    $query->where('group_id', $group->id)->active(); // @phpstan-ignore method.notFound
-                });
+            $group->operatingStates()->each(
+                fn (AuState $state) => $query->orWhereJsonContains('states', $state)
+            );
         });
     }
 

@@ -448,6 +448,24 @@ describe(GetReferralHubs::class, function () {
             ->id->toBe($coPilot->id);
     });
 
+    it('will not show unavailable hubs in co-pilot results', function () {
+        ReferralHub::factory()
+            ->closed()
+            ->supportsCoPilots()
+            ->create();
+
+        $available = ReferralHub::factory()
+            ->open()
+            ->supportsCoPilots()
+            ->create();
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user, supportsCoPilot: true))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(1)
+            ->first()
+            ->id->toBe($available->id);
+    });
+
     it('will exclude the hubs who support co-pilot leads', function () {
         ReferralHub::factory()
             ->open()
@@ -728,6 +746,265 @@ describe(GetReferralHubs::class, function () {
             ->toHaveCount(1)
             ->first()
             ->id->toBe($hub->id);
+    });
+
+    it('will show a hub outside the group operating states when it has an active agreement', function () {
+        $hub = ReferralHub::factory()
+            ->open()
+            ->create([
+                'name' => 'OnBrand',
+                'states' => [AuState::NSW, AuState::ACT],
+            ]);
+
+        $group = $this->user->defaultGroup;
+
+        // Set the group and user to QLD only
+        $group->update(['state' => AuState::QLD]);
+        $this->user->update(['state' => AuState::QLD]);
+
+        $groupAppManager = User::factory()
+            ->hasAttached($group)
+            ->groupAppManager()->active()
+            ->referralAgreementExecutor()
+            ->create([
+                'default_group_id' => $group->id,
+                'state' => AuState::QLD,
+            ]);
+
+        ReferralHubAgreement::factory()
+            ->create([
+                'referral_hub_id' => $hub->id,
+                'group_id' => $group->id,
+                'executed_at' => now(),
+                'executed_by_id' => $groupAppManager->id,
+                'created_by_id' => $this->user->id,
+            ]);
+
+        // The hub serves NSW/ACT and the group operates in QLD — agreement trumps state filtering
+        expect(app(GetReferralHubs::class)->__invoke($this->user, hasAgreement: true))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(1)
+            ->first()
+            ->id->toBe($hub->id);
+    });
+
+    it('will show a hub outside the group operating states in default view when it has an active agreement', function () {
+        // Hub only serves NSW/ACT
+        $hub = ReferralHub::factory()
+            ->open()
+            ->create([
+                'name' => 'OnBrand',
+                'states' => [AuState::NSW, AuState::ACT],
+            ]);
+
+        // Hub that matches the group's operating state
+        $qldHub = ReferralHub::factory()
+            ->open()
+            ->create(['states' => [AuState::QLD]]);
+
+        $group = $this->user->defaultGroup;
+
+        // Set the group and user to QLD only
+        $group->update(['state' => AuState::QLD]);
+        $this->user->update(['state' => AuState::QLD]);
+
+        $groupAppManager = User::factory()
+            ->hasAttached($group)
+            ->groupAppManager()->active()
+            ->referralAgreementExecutor()
+            ->create([
+                'default_group_id' => $group->id,
+                'state' => AuState::QLD,
+            ]);
+
+        ReferralHubAgreement::factory()
+            ->create([
+                'referral_hub_id' => $hub->id,
+                'group_id' => $group->id,
+                'executed_at' => now(),
+                'executed_by_id' => $groupAppManager->id,
+                'created_by_id' => $this->user->id,
+            ]);
+
+        // Default marketplace view: shows QLD hub (state match) + OnBrand (active agreement, despite state mismatch)
+        $results = app(GetReferralHubs::class)->__invoke($this->user);
+
+        expect($results)
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(2)
+            ->and(collect($results->items())->pluck('id')->toArray())
+            ->toContain($hub->id, $qldHub->id);
+    });
+
+    it('will not show an active agreement hub when explicit state filter excludes it', function () {
+        $hub = ReferralHub::factory()
+            ->open()
+            ->create([
+                'states' => [AuState::NSW, AuState::ACT],
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create(['states' => [AuState::QLD]]);
+
+        $group = $this->user->defaultGroup;
+
+        $groupAppManager = User::factory()
+            ->hasAttached($group)
+            ->groupAppManager()->active()
+            ->referralAgreementExecutor()
+            ->create([
+                'default_group_id' => $group->id,
+            ]);
+
+        ReferralHubAgreement::factory()
+            ->create([
+                'referral_hub_id' => $hub->id,
+                'group_id' => $group->id,
+                'executed_at' => now(),
+                'executed_by_id' => $groupAppManager->id,
+                'created_by_id' => $this->user->id,
+            ]);
+
+        // Explicit state filter applies universally — agreement hub in NSW/ACT excluded when filtering by QLD
+        expect(app(GetReferralHubs::class)->__invoke($this->user, state: AuState::QLD))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(1)
+            ->first()
+            ->states->toContain(AuState::QLD);
+    });
+
+    it('will not show a hub outside operating states in default view when agreement is terminated', function () {
+        $hub = ReferralHub::factory()
+            ->open()
+            ->create([
+                'states' => [AuState::NSW, AuState::ACT],
+            ]);
+
+        // Hub that matches the group's operating state
+        ReferralHub::factory()
+            ->open()
+            ->create(['states' => [AuState::QLD]]);
+
+        $group = $this->user->defaultGroup;
+
+        $group->update(['state' => AuState::QLD]);
+        $this->user->update(['state' => AuState::QLD]);
+
+        $groupAppManager = User::factory()
+            ->hasAttached($group)
+            ->groupAppManager()->active()
+            ->referralAgreementExecutor()
+            ->create([
+                'default_group_id' => $group->id,
+                'state' => AuState::QLD,
+            ]);
+
+        ReferralHubAgreement::factory()
+            ->terminated($groupAppManager)
+            ->create([
+                'referral_hub_id' => $hub->id,
+                'group_id' => $group->id,
+                'executed_at' => now(),
+                'executed_by_id' => $groupAppManager->id,
+                'created_by_id' => $this->user->id,
+            ]);
+
+        // Terminated agreement does not bypass state filtering — only the QLD hub should show
+        expect(app(GetReferralHubs::class)->__invoke($this->user))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(1)
+            ->first()
+            ->states->toContain(AuState::QLD);
+    });
+
+    it('will show a closed-for-new-agreements hub outside operating states when it has an active agreement in default view', function () {
+        $hub = ReferralHub::factory()
+            ->open()
+            ->closedForNewAgreements()
+            ->create([
+                'states' => [AuState::NSW, AuState::ACT],
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create(['states' => [AuState::QLD]]);
+
+        $group = $this->user->defaultGroup;
+
+        $group->update(['state' => AuState::QLD]);
+        $this->user->update(['state' => AuState::QLD]);
+
+        $groupAppManager = User::factory()
+            ->hasAttached($group)
+            ->groupAppManager()->active()
+            ->referralAgreementExecutor()
+            ->create([
+                'default_group_id' => $group->id,
+                'state' => AuState::QLD,
+            ]);
+
+        ReferralHubAgreement::factory()
+            ->create([
+                'referral_hub_id' => $hub->id,
+                'group_id' => $group->id,
+                'executed_at' => now(),
+                'executed_by_id' => $groupAppManager->id,
+                'created_by_id' => $this->user->id,
+            ]);
+
+        // Active agreement bypasses both state and open_for_new_agreements in default view
+        $results = app(GetReferralHubs::class)->__invoke($this->user);
+
+        expect($results)
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(2)
+            ->and(collect($results->items())->pluck('id')->toArray())
+            ->toContain($hub->id);
+    });
+
+    it('will not show a closed-for-new-agreements hub outside operating states when agreement is terminated in default view', function () {
+        ReferralHub::factory()
+            ->open()
+            ->closedForNewAgreements()
+            ->create([
+                'states' => [AuState::NSW, AuState::ACT],
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create(['states' => [AuState::QLD]]);
+
+        $group = $this->user->defaultGroup;
+
+        $group->update(['state' => AuState::QLD]);
+        $this->user->update(['state' => AuState::QLD]);
+
+        $groupAppManager = User::factory()
+            ->hasAttached($group)
+            ->groupAppManager()->active()
+            ->referralAgreementExecutor()
+            ->create([
+                'default_group_id' => $group->id,
+                'state' => AuState::QLD,
+            ]);
+
+        ReferralHubAgreement::factory()
+            ->terminated($groupAppManager)
+            ->create([
+                'referral_hub_id' => ReferralHub::query()->where('states', 'like', '%NSW%')->first()->id,
+                'group_id' => $group->id,
+                'executed_at' => now(),
+                'executed_by_id' => $groupAppManager->id,
+                'created_by_id' => $this->user->id,
+            ]);
+
+        // Terminated agreement + closed for new agreements + wrong state = hidden
+        expect(app(GetReferralHubs::class)->__invoke($this->user))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(1)
+            ->first()
+            ->states->toContain(AuState::QLD);
     });
 
     it('orders hubs by priority order then name', function () {
