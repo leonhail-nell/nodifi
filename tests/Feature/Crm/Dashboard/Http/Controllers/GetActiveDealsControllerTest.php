@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Crm\Dashboard\Enums\IntroducerType;
+use App\Crm\Dashboard\Enums\IntroducerFilterType;
 use App\Enums\Platform;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
@@ -140,7 +140,7 @@ it('defaults to partner groups when introducer type is private introducer and no
 
     actingAs($user)
         ->getJson(route('api.v2.crm-dashboard.business.active-deals', [
-            'introducerType' => IntroducerType::PrivateIntroducer->value,
+            'introducerType' => IntroducerFilterType::PrivateIntroducer->value,
             'groupByIntroducer' => true,
         ]))
         ->assertOk()
@@ -205,7 +205,7 @@ it('defaults to afx groups when introducer type is afx and no introducer group i
 
     actingAs($user)
         ->getJson(route('api.v2.crm-dashboard.business.active-deals', [
-            'introducerType' => IntroducerType::Afx->value,
+            'introducerType' => IntroducerFilterType::Afx->value,
             'groupByIntroducer' => true,
         ]))
         ->assertOk()

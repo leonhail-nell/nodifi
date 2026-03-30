@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Rules;
 
-use App\Crm\Dashboard\Enums\IntroducerType;
+use App\Crm\Dashboard\Enums\IntroducerFilterType;
 use App\Models\Application\Group;
 use App\User;
 use Illuminate\Validation\Rule;
@@ -46,7 +46,7 @@ class Ruleset
         return [
             $prefix.'introducerType' => [
                 'sometimes',
-                Rule::enum(IntroducerType::class),
+                Rule::enum(IntroducerFilterType::class),
             ],
             $prefix.'introducerGroupIds' => [
                 'sometimes',

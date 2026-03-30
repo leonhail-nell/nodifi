@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Crm\Actions\Reports\ConversionRatesReport;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\User;
 use Tests\TenantedTestCase;
@@ -420,6 +421,59 @@ it('excludes applications from other groups', function () {
         brokerGroup: $user1->defaultGroup,
     ))
         // Only group1's deals: 1 settled of 2 total - 50%.
+        ->{0}->toBe(['New to Settled', 0.5]);
+});
+
+it('filters results by introducer group', function () {
+    $brokerUser = User::factory()
+        ->newcrm()
+        ->create();
+
+    $brokerGroup = $brokerUser->defaultGroup;
+
+    $introducerGroup = Group::factory()->create();
+    $introducerUser = User::factory()->create(['default_group_id' => $introducerGroup->id]);
+
+    $otherIntroducerGroup = Group::factory()->create();
+    $otherIntroducerUser = User::factory()->create(['default_group_id' => $otherIntroducerGroup->id]);
+
+    // From the target introducer group: 1 settled, 1 lost — 50%.
+    $settled = Application::factory()
+        ->consumerIndividual()
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $brokerUser->id,
+            'referred_by_id' => $introducerUser->id,
+        ]);
+
+    $settled->update(['status' => ApplicationStatus::closedWon()]);
+
+    $lost = Application::factory()
+        ->consumerIndividual()
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $brokerUser->id,
+            'referred_by_id' => $introducerUser->id,
+        ]);
+
+    $lost->update(['status' => ApplicationStatus::closedLost()]);
+
+    // From a different introducer group — should be excluded.
+    $excludedSettled = Application::factory()
+        ->consumerIndividual()
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $brokerUser->id,
+            'referred_by_id' => $otherIntroducerUser->id,
+        ]);
+
+    $excludedSettled->update(['status' => ApplicationStatus::closedWon()]);
+
+    expect(app(ConversionRatesReport::class)->__invoke(
+        brokerGroup: $brokerGroup,
+        introducerGroups: collect([$introducerGroup]),
+    ))
+        // 1 settled of 2 from the target introducer group — 50%.
         ->{0}->toBe(['New to Settled', 0.5]);
 });
 

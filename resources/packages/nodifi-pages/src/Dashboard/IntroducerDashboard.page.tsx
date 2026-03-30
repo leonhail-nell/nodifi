@@ -1,6 +1,7 @@
 import { Autocomplete, Chip, Stack, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
-import { CrmDashboardEnumsIntroducerType, TypeOfCrmDashboardEnumsIntroducerType } from '@nodifi/types';
+import { CrmDashboardEnumsIntroducerFilterType, TypeOfCrmDashboardEnumsIntroducerFilterType } from '@nodifi/types';
 import {
+  ConversionRatesSection,
   LayoutGrid,
   LayoutGridItem,
   PageContainer,
@@ -9,12 +10,15 @@ import {
   PageTitle,
   StatCard,
   useGetCrmDashboardActiveDeals,
+  useGetCrmDashboardConversionRates,
   useIntroducerGroups,
 } from '@nodifi/ui';
 import { useMemo, useState } from 'react';
 
 const IntroducerDashboard = () => {
-  const [introducerType, setIntroducerType] = useState<TypeOfCrmDashboardEnumsIntroducerType | undefined>(undefined);
+  const [introducerType, setIntroducerType] = useState<TypeOfCrmDashboardEnumsIntroducerFilterType | undefined>(
+    CrmDashboardEnumsIntroducerFilterType.Both
+  );
   const [selectedGroups, setSelectedGroups] = useState<App.Crm.Deals.Data.Responses.IntroducerGroupData[]>([]);
 
   const { data: introducerGroups } = useIntroducerGroups();
@@ -22,9 +26,9 @@ const IntroducerDashboard = () => {
   const filteredGroups = useMemo(
     () =>
       introducerGroups?.filter((g) => {
-        if (introducerType === CrmDashboardEnumsIntroducerType.PrivateIntroducer) {
+        if (introducerType === CrmDashboardEnumsIntroducerFilterType.PrivateIntroducer) {
           return !g.isAfx;
-        } else if (introducerType === CrmDashboardEnumsIntroducerType.Afx) {
+        } else if (introducerType === CrmDashboardEnumsIntroducerFilterType.Afx) {
           return g.isAfx;
         }
 
@@ -38,19 +42,24 @@ const IntroducerDashboard = () => {
     [selectedGroups, filteredGroups]
   );
 
+  const handleIntroducerTypeChange = (
+    _: React.MouseEvent<HTMLElement>,
+    newValue: TypeOfCrmDashboardEnumsIntroducerFilterType | null
+  ) => {
+    setIntroducerType(newValue !== null ? newValue : CrmDashboardEnumsIntroducerFilterType.Both);
+    setSelectedGroups([]);
+  };
+
   const { data: activeDeals, isFetching } = useGetCrmDashboardActiveDeals({
     introducerType,
     introducerGroupIds,
     groupByIntroducer: true,
   });
 
-  const handleIntroducerTypeChange = (
-    _: React.MouseEvent<HTMLElement>,
-    newValue: TypeOfCrmDashboardEnumsIntroducerType | null
-  ) => {
-    setIntroducerType(newValue !== null ? newValue : undefined);
-    setSelectedGroups([]);
-  };
+  const { data: conversionRates, isFetching: isFetchingConversionRates } = useGetCrmDashboardConversionRates({
+    introducerType,
+    introducerGroupIds,
+  });
 
   return (
     <PageContainer size="xl" disableGutters={false}>
@@ -62,13 +71,15 @@ const IntroducerDashboard = () => {
         <Stack spacing={3}>
           <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
             <ToggleButtonGroup fullWidth exclusive value={introducerType} onChange={handleIntroducerTypeChange}>
-              <ToggleButton value={CrmDashboardEnumsIntroducerType.Afx}>AFX</ToggleButton>
-              <ToggleButton value={CrmDashboardEnumsIntroducerType.PrivateIntroducer}>Private Introducer</ToggleButton>
+              <ToggleButton value={CrmDashboardEnumsIntroducerFilterType.Afx}>AFX</ToggleButton>
+              <ToggleButton value={CrmDashboardEnumsIntroducerFilterType.PrivateIntroducer}>
+                Private Introducer
+              </ToggleButton>
             </ToggleButtonGroup>
 
             <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 9 }}>
               <Autocomplete
-                disabled={introducerType === undefined}
+                disabled={introducerType === CrmDashboardEnumsIntroducerFilterType.Both}
                 multiple
                 fullWidth
                 sx={{ flexGrow: 1 }}
@@ -96,6 +107,8 @@ const IntroducerDashboard = () => {
               value={activeDeals?.series[0]?.total}
             />
           </LayoutGrid>
+
+          <ConversionRatesSection isLoading={isFetchingConversionRates} data={conversionRates} />
         </Stack>
       </PageContent>
     </PageContainer>

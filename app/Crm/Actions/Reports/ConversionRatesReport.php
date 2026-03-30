@@ -13,17 +13,21 @@ use Illuminate\Support\Facades\DB;
 class ConversionRatesReport
 {
     /**
+     * @param  \Illuminate\Support\Collection<array-key, \App\User>  $brokers
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Group>  $introducerGroups
      * @return array<array{0: string, 1: float}>
      */
     public function __invoke(
         Group $brokerGroup,
         ?Collection $brokers = null,
+        ?Collection $introducerGroups = null,
     ): array {
         $allDeals = $this->applicationsThatHaveBeenInStatuses(
             areCurrentlyInStatuses: [ApplicationStatus::closedWon(), ApplicationStatus::closedLost()],
             haveMovedThroughStatuses: [ApplicationStatus::closedWon(), ApplicationStatus::closedLost()],
             brokerGroup: $brokerGroup,
             brokers: $brokers,
+            introducerGroups: $introducerGroups,
         );
 
         $allWonDeals = $this->applicationsThatHaveBeenInStatuses(
@@ -31,6 +35,7 @@ class ConversionRatesReport
             haveMovedThroughStatuses: [ApplicationStatus::closedWon()],
             brokerGroup: $brokerGroup,
             brokers: $brokers,
+            introducerGroups: $introducerGroups,
         );
 
         $allReviewedDeals = $this->applicationsThatHaveBeenInStatuses(
@@ -45,6 +50,7 @@ class ConversionRatesReport
             ],
             brokerGroup: $brokerGroup,
             brokers: $brokers,
+            introducerGroups: $introducerGroups,
         );
 
         $allSubmittedDeals = $this->applicationsThatHaveBeenInStatuses(
@@ -58,6 +64,7 @@ class ConversionRatesReport
             ],
             brokerGroup: $brokerGroup,
             brokers: $brokers,
+            introducerGroups: $introducerGroups,
         );
 
         $allApprovedDeals = $this->applicationsThatHaveBeenInStatuses(
@@ -70,6 +77,7 @@ class ConversionRatesReport
             ],
             brokerGroup: $brokerGroup,
             brokers: $brokers,
+            introducerGroups: $introducerGroups,
         );
 
         return [
@@ -85,6 +93,7 @@ class ConversionRatesReport
         array $haveMovedThroughStatuses,
         Group $brokerGroup,
         ?Collection $brokers,
+        ?Collection $introducerGroups,
     ): int {
         return DB::query()->fromSub(
             query: DB::table('applications')
@@ -92,6 +101,11 @@ class ConversionRatesReport
                 ->where('group_id', $brokerGroup->id)
                 ->whereIn('status', $areCurrentlyInStatuses)
                 ->when(filled($brokers), fn ($q) => $q->whereIn('owner_user_id', $brokers?->pluck('id')))
+                ->when(! is_null($introducerGroups), fn (Builder $q) => $q
+                    ->leftJoin('users as introducer_users', 'introducer_users.id', '=', 'applications.referred_by_id')
+                    ->leftJoin('groups as introducer_groups', 'introducer_groups.id', '=', 'introducer_users.default_group_id')
+                    ->whereIn('introducer_groups.id', $introducerGroups?->pluck('id'))
+                )
 
                 // Moved into their current status in the last 90 days.
                 ->join('activity_log', 'activity_log.subject_id', '=', 'applications.id')

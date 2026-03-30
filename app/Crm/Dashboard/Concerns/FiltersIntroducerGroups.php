@@ -4,33 +4,32 @@ declare(strict_types=1);
 
 namespace App\Crm\Dashboard\Concerns;
 
-use App\Crm\Dashboard\Enums\IntroducerType;
+use App\Crm\Dashboard\Enums\IntroducerFilterType;
 use App\Models\Application\Group;
+use App\User;
 use Illuminate\Support\Collection;
 
 trait FiltersIntroducerGroups
 {
-    public function introducerType(): ?IntroducerType
+    public function introducerGroups(User $user, ?IntroducerFilterType $introducerType, ?Collection $introducerGroupIds): ?Collection
     {
-        return $this->enum('introducerType', IntroducerType::class);
-    }
+        if (is_null($introducerType)) {
+            return null;
+        }
 
-    public function introducerGroups(): Collection
-    {
-        $user = $this->authenticatedUser();
         $brokerGroup = $user->defaultGroupOrFail();
 
-        $introducerGroupIds = $this->filled('introducerGroupIds')
+        $introducerGroupIds = filled($introducerGroupIds)
             ? Group::query()
                 ->accessible($user)
-                ->whereIn('id', $this->input('introducerGroupIds'))
+                ->whereIn('id', $introducerGroupIds)
                 ->get()
             : null;
 
-        $defaultIntroducerGroupIds = match ($this->introducerType()) {
-            IntroducerType::Afx => $brokerGroup->afxGroups(),
-            IntroducerType::PrivateIntroducer => $brokerGroup->partnerGroups(),
-            default => $brokerGroup->afxGroups()->concat($brokerGroup->partnerGroups()),
+        $defaultIntroducerGroupIds = match ($introducerType) {
+            IntroducerFilterType::Afx => $brokerGroup->afxGroups(),
+            IntroducerFilterType::PrivateIntroducer => $brokerGroup->partnerGroups(),
+            IntroducerFilterType::Both => $brokerGroup->afxGroups()->concat($brokerGroup->partnerGroups()),
         };
 
         return $introducerGroupIds ?: $defaultIntroducerGroupIds;

@@ -1,10 +1,10 @@
 import { clientApi } from '@nodifi/client-api';
-import { TypeOfCrmDashboardEnumsIntroducerType } from '@nodifi/types';
+import { TypeOfCrmDashboardEnumsIntroducerFilterType } from '@nodifi/types';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 interface UseGetCrmDashboardActiveDealsProps {
   userIds?: string[];
-  introducerType?: TypeOfCrmDashboardEnumsIntroducerType;
+  introducerType?: TypeOfCrmDashboardEnumsIntroducerFilterType;
   introducerGroupIds?: string[];
   groupByIntroducer?: boolean;
   enabled?: boolean;
