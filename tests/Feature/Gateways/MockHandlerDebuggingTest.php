@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Gateways\MockGatewayServiceProvider;
 use App\Gateways\Salesforce\Fake\SalesforceMockHandler;
-use myoutdeskllc\SalesforcePhp\Connectors\SalesforceApiConnector;
+use App\Salesforce\SalesforceConnector;
 use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
 use Saloon\Config;
 use Saloon\Http\PendingRequest;
@@ -23,7 +23,7 @@ afterEach(function () {
 it('mock handler can handle auth request', function () {
     $handler = $this->app->make(SalesforceMockHandler::class);
 
-    $connector = new SalesforceApiConnector();
+    $connector = new SalesforceConnector();
     $request = new LoginApiUser();
     $request->body()->set([
         'grant_type' => 'password',

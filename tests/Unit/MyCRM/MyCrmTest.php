@@ -45,6 +45,52 @@ describe(MyCrm::class, function () {
         });
     });
 
+    describe('access token caching', function () {
+        beforeEach(fn () => cache()->forget('mycrm:access_token'));
+
+        it('stores the access token in cache as a plain array rather than a serialised object', function () {
+            $connector = test()->mycrmClient([
+                GetClientCredentialsTokenRequest::class => MockResponse::make([
+                    'access_token' => 'test_access_token',
+                    'expires_in' => 3600,
+                ], status: 200),
+                AuthenticatedPingRequest::class => MockResponse::make(status: 200),
+            ])->onBehalfOfUser(1);
+
+            $connector->send(new AuthenticatedPingRequest());
+
+            expect(cache('mycrm:access_token'))
+                ->toBeArray()
+                ->toHaveKeys([
+                    'access_token',
+                    'refresh_token',
+                    'expires_at',
+                ])
+                ->{'access_token'}->toBe('test_access_token');
+        });
+
+        it('reconstructs the authenticator from cached scalars without deserialising an object', function () {
+            cache()->put('mycrm:access_token', [
+                'access_token' => 'cached_access_token',
+                'refresh_token' => null,
+                'expires_at' => now()->addHour()->toAtomString(),
+            ]);
+
+            $connector = test()->mycrmClient([
+                AuthenticatedPingRequest::class => MockResponse::make(status: 200),
+            ])->onBehalfOfUser(1);
+
+            $connector->send(new AuthenticatedPingRequest());
+
+            tap($connector->getMockClient(), function (MockClient $client) {
+                $client->assertNotSent(GetClientCredentialsTokenRequest::class);
+                $client->assertSent(function (AuthenticatedPingRequest $request, $response) {
+                    return $response->getPendingRequest()->headers()->get('Authorization') === 'Bearer cached_access_token';
+                });
+            });
+        });
+    });
+
     it('presents standardised errors from mycrm', function () {
         /** @var \App\MyCRM\MyCrm */
         $client = test()->mycrmClient([

@@ -20,8 +20,8 @@ use App\NodifiCRM\Jobs\SyncUserStatusToNodifiCRM;
 use App\PositiveSalaryPackaging\Jobs\PushLeadToPSP;
 use App\PositiveSalaryPackaging\Jobs\SyncIntroducer as PspSyncIntroducer;
 use App\Salesforce\InstanceManager;
+use App\Salesforce\SalesforceApi;
 use Illuminate\Support\ServiceProvider;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 
 class SalesforceServiceProvider extends ServiceProvider
 {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Gateways\Salesforce\Requests;
 
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
+use App\Salesforce\SalesforceApi;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 

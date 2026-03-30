@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Gateways\MockGatewayServiceProvider;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
+use App\Salesforce\SalesforceApi;
 use Saloon\Config;
 use Tests\TestCase;
 

@@ -6,9 +6,9 @@ namespace App\NodifiCRM\Jobs;
 
 use App\Models\Application\Application;
 use App\NodifiCRM\Data\ReferredByData;
+use App\Salesforce\SalesforceApi;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 
 final class SyncReferredByApplication extends NodifiCrmJob implements ShouldQueue
 {

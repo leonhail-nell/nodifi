@@ -311,7 +311,6 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
             LoginApiUser::class,
             ExecuteQuery::class,
             GetClientCredentialsTokenRequest::class,
-            GetClientCredentialsTokenRequest::class, // This is called twice, but cached token used second time
             function (CreatePersonContactRequest $request) {
                 expect($request)->toHaveHeader(RequestHeader::MyCrmOnBehalfOfUser, 12093487);
 
@@ -495,7 +494,6 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
             LoginApiUser::class,
             ExecuteQuery::class,
             GetClientCredentialsTokenRequest::class,
-            GetClientCredentialsTokenRequest::class,
             CreatePersonContactRequest::class,
             function (UpdatePersonSegmentationRequest $request) {
                 AssertableJson::fromArray($request->body()->all())
@@ -576,7 +574,6 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
         Saloon::mockClient()->assertSentInOrder([
             LoginApiUser::class,
             ExecuteQuery::class,
-            GetClientCredentialsTokenRequest::class,
             GetClientCredentialsTokenRequest::class,
             function (UpdatePersonContactRequest $request) {
                 expect($request)->toHaveHeader(RequestHeader::MyCrmOnBehalfOfUser, 12093487);
@@ -675,7 +672,6 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
             LoginApiUser::class,
             ExecuteQuery::class,
             GetClientCredentialsTokenRequest::class,
-            GetClientCredentialsTokenRequest::class,
             UpdatePersonContactRequest::class,
             function (UpdatePersonSegmentationRequest $request) {
                 AssertableJson::fromArray($request->body()->all())
@@ -734,7 +730,6 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
         Saloon::mockClient()->assertSentInOrder([
             LoginApiUser::class,
             GetRecord::class,
-            GetClientCredentialsTokenRequest::class,
             GetClientCredentialsTokenRequest::class,
             function (CreateEntityContactRequest $request) {
                 expect($request)->toHaveHeader(RequestHeader::MyCrmOnBehalfOfUser, 12093487);
@@ -806,7 +801,6 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
         Saloon::mockClient()->assertSentInOrder([
             LoginApiUser::class,
             GetRecord::class,
-            GetClientCredentialsTokenRequest::class,
             GetClientCredentialsTokenRequest::class,
             function (UpdateEntityContactRequest $request) {
                 expect($request)->toHaveHeader(RequestHeader::MyCrmOnBehalfOfUser, 12093487);

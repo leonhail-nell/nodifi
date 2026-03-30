@@ -6,9 +6,9 @@ namespace App\NodifiCRM\Jobs;
 
 use App\Models\Application\Application;
 use App\Models\Application\Note;
+use App\Salesforce\SalesforceApi;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 final class SyncNoteToNodifiCrm extends NodifiCrmJob implements ShouldQueue

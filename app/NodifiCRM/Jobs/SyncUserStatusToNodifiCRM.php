@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\NodifiCRM\Jobs;
 
+use App\Salesforce\SalesforceApi;
 use App\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use Saloon\Exceptions\Request\RequestException;
 
 class SyncUserStatusToNodifiCRM extends NodifiCrmJob implements ShouldQueue

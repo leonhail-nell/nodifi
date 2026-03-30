@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 use App\Gateways\Salesforce\Fake\SalesforceMockHandler;
 use App\Gateways\Salesforce\Fake\SalesforceResponseRegistry;
+use App\Salesforce\SalesforceConnector;
 use Faker\Factory;
 use myoutdeskllc\SalesforcePhp\Connectors\SalesforceApiConnector;
-use myoutdeskllc\SalesforcePhp\Connectors\SalesforceOAuthLoginConnector;
 use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
 use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
 use Saloon\Config;
@@ -173,7 +173,7 @@ it('auth success pattern works', function () {
     ]);
 
     $pendingRequest = new PendingRequest(
-        connector: new SalesforceOAuthLoginConnector(),
+        connector: new SalesforceConnector(),
         request: $request
     );
 

@@ -6,8 +6,8 @@ namespace App\Salesforce\Actions;
 
 use App\Salesforce\Enums\SalesforceObject;
 use App\Salesforce\Exceptions\UnexpectedRecordsException;
+use App\Salesforce\SalesforceApi;
 use InvalidArgumentException;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 abstract class SalesforceAction

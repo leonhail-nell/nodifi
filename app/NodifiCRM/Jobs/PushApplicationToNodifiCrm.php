@@ -13,10 +13,10 @@ use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Assister as AssisterEnum;
 use App\NodifiCRM\Data\AttributionData;
 use App\NodifiCRM\Data\CoPilot;
+use App\Salesforce\SalesforceApi;
 use Exception;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue

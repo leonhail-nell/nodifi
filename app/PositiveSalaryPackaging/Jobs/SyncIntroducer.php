@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\PositiveSalaryPackaging\Jobs;
 
+use App\Salesforce\SalesforceApi;
 use App\User;
 use Illuminate\Container\Attributes\Config;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 class SyncIntroducer extends PspJob implements ShouldQueue

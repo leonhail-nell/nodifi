@@ -11,11 +11,11 @@ use App\Models\Application\Lead;
 use App\Models\Application\Note;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\Salesforce\SalesforceApi;
 use App\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 
 use function Laravel\Prompts\progress;
 

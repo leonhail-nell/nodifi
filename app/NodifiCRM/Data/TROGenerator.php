@@ -10,10 +10,10 @@ use App\Enablement\Support\LoanDetails;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\SaleType;
+use App\Salesforce\SalesforceApi;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 use Throwable;
 

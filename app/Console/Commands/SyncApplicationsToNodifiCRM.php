@@ -7,9 +7,9 @@ namespace App\Console\Commands;
 use App\Models\Application\Application;
 use App\NodifiCRM\Data\OpportunityData;
 use App\NodifiCRM\Data\TROGenerator;
+use App\Salesforce\SalesforceApi;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 
 class SyncApplicationsToNodifiCRM extends Command
 {

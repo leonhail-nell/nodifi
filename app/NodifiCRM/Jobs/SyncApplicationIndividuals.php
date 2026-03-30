@@ -8,9 +8,9 @@ use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\NodifiCRM\Data\Contact;
 use App\NodifiCRM\Data\OpportunityContactRoleData;
+use App\Salesforce\SalesforceApi;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 class SyncApplicationIndividuals extends NodifiCrmJob implements ShouldQueue

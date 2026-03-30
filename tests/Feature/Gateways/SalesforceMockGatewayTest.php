@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Gateways\Salesforce\Fake\SalesforceMockHandler;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
+use App\Salesforce\SalesforceApi;
 use Saloon\Config;
 use Saloon\Enums\PipeOrder;
 use Tests\TestCase;

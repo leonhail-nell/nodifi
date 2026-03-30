@@ -6,9 +6,12 @@ namespace App\MyCRM;
 
 use App\Enums\RequestHeader;
 use App\MyCRM\Exceptions\MyCrmRequestException;
+use DateTimeImmutable;
+use DateTimeInterface;
 use Illuminate\Container\Attributes\Config;
 use RuntimeException;
 use Saloon\Helpers\OAuth2\OAuthConfig;
+use Saloon\Http\Auth\AccessTokenAuthenticator;
 use Saloon\Http\Auth\NullAuthenticator;
 use Saloon\Http\Connector;
 use Saloon\Http\Faking\MockClient;
@@ -60,7 +63,14 @@ class MyCrm extends Connector
         }
 
         if (cache()->has('mycrm:access_token')) {
-            $pendingRequest->authenticate(unserialize(cache('mycrm:access_token')));
+            /** @var array{access_token: string, refresh_token: string|null, expires_at: string|null} */
+            $cached = cache('mycrm:access_token');
+
+            $pendingRequest->authenticate(new AccessTokenAuthenticator(
+                accessToken: $cached['access_token'],
+                refreshToken: $cached['refresh_token'],
+                expiresAt: isset($cached['expires_at']) ? new DateTimeImmutable($cached['expires_at']) : null,
+            ));
 
             return;
         }
@@ -68,11 +78,13 @@ class MyCrm extends Connector
         /** @var \Saloon\Http\Auth\AccessTokenAuthenticator */
         $token = $this->getAccessToken();
 
-        cache()->remember('mycrm:access_token', $token->expiresAt, fn () => serialize($token));
+        cache()->remember('mycrm:access_token', $token->expiresAt, fn () => [
+            'access_token' => $token->accessToken,
+            'refresh_token' => $token->refreshToken,
+            'expires_at' => $token->expiresAt?->format(DateTimeInterface::ATOM),
+        ]);
 
-        $pendingRequest->authenticate(
-            $this->getAccessToken() // @phpstan-ignore-line
-        );
+        $pendingRequest->authenticate($token);
     }
 
     public function brokers(): Resources\BrokerResource
@@ -146,6 +158,7 @@ class MyCrm extends Connector
             ->setClientId($this->clientId)
             ->setClientSecret($this->clientSecret)
             ->setDefaultScopes($this->scopes)
-            ->setTokenEndpoint($this->tokenEndpoint);
+            ->setTokenEndpoint($this->tokenEndpoint)
+            ->setAllowBaseUrlOverride();
     }
 }

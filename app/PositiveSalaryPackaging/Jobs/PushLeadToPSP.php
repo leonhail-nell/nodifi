@@ -6,11 +6,11 @@ namespace App\PositiveSalaryPackaging\Jobs;
 
 use App\Enums\Leads\Source;
 use App\Models\Application\Lead;
+use App\Salesforce\SalesforceApi;
 use Exception;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 class PushLeadToPSP extends PspJob implements ShouldQueue

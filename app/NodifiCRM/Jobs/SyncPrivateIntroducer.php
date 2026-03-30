@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\NodifiCRM\Jobs;
 
 use App\Leads\Data\IntroducerData;
+use App\Salesforce\SalesforceApi;
 use App\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 class SyncPrivateIntroducer extends NodifiCrmJob implements ShouldQueue

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Gateways\MockGatewayServiceProvider;
-use myoutdeskllc\SalesforcePhp\Connectors\SalesforceApiConnector;
+use App\Salesforce\SalesforceConnector;
 use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
 use Saloon\Config;
 use Tests\TestCase;
@@ -27,7 +27,7 @@ it('service provider registers middleware', function () {
     $provider->boot();
 
     // Create a connector and request
-    $connector = new SalesforceApiConnector();
+    $connector = new SalesforceConnector();
     $request = new LoginApiUser();
     $request->body()->set([
         'grant_type' => 'password',

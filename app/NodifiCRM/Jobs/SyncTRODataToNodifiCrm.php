@@ -6,10 +6,10 @@ namespace App\NodifiCRM\Jobs;
 
 use App\Models\Application\Application;
 use App\NodifiCRM\Data\TROGenerator;
+use App\Salesforce\SalesforceApi;
 use Exception;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 
 class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {

@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\NodifiCRM\Jobs;
 
 use App\NodifiCRM\Data\AttributionData;
+use App\Salesforce\SalesforceApi;
 use Exception;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use Saloon\Exceptions\Request\RequestException;
 
 class PushAttributionToNodifiCRM extends NodifiCrmJob implements ShouldQueue

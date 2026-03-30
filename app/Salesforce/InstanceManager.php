@@ -10,13 +10,11 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Date;
 use InvalidArgumentException;
-use myoutdeskllc\SalesforcePhp\Connectors\SalesforceApiConnector;
-use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use RuntimeException;
 
 class InstanceManager
 {
-    /** @var array<string, \myoutdeskllc\SalesforcePhp\SalesforceApi> */
+    /** @var array<string, \App\Salesforce\SalesforceApi> */
     private array $instances = [];
 
     public function __construct(
@@ -49,7 +47,7 @@ class InstanceManager
         if ($credentials = $this->app['cache']->get($config['cache_key'])) {
             ['token' => $token, 'instance_url' => $instanceUrl] = Crypt::decrypt($credentials);
 
-            $salesforce->setConnector(new SalesforceApiConnector());
+            $salesforce->setConnector(new SalesforceConnector());
             $salesforce->restoreAccessToken($token);
             $salesforce->setInstanceUrl($instanceUrl);
         } else {
