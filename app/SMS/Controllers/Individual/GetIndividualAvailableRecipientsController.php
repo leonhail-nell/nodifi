@@ -17,7 +17,7 @@ final class GetIndividualAvailableRecipientsController
         if (filled($individual->phone)) {
             $recipients->push(new RecipientData(
                 id: $individual->id,
-                name: $individual->display_name,
+                name: $individual->phone->formatted(),
                 mobilePhone: $individual->phone->value(),
             ));
         }
@@ -26,12 +26,19 @@ final class GetIndividualAvailableRecipientsController
             $introducerRecipients = $individual
                 ->loadMissing('introducerUsers.userSetting', 'introducerUsers.defaultGroup.introducerOrganisations')
                 ->introducerUsers
-                ->filter(fn (User $user) => filled($user->userSetting?->introducer_phone))
-                ->map(fn (User $user) => new RecipientData(
-                    id: $user->id,
-                    name: $user->defaultGroup?->introducerOrganisations->first()?->display_name ?: '',
-                    mobilePhone: $user->userSetting?->introducer_phone?->value() ?? '',
-                ));
+                ->filter(fn (User $user) => filled($user->userSetting?->introducer_phone) && $user->userSetting->introducer_phone->value() !== $individual->phone?->value())
+                ->map(function (User $user) {
+                    $introducerPhone = $user->userSetting?->introducer_phone;
+                    $organisationName = $user->defaultGroup?->introducerOrganisations->first()?->display_name;
+
+                    return new RecipientData(
+                        id: $user->id,
+                        name: filled($organisationName)
+                            ? "{$introducerPhone->formatted()} ({$organisationName})"
+                            : $introducerPhone->formatted(),
+                        mobilePhone: $introducerPhone->value(),
+                    );
+                });
 
             $recipients = $recipients->merge($introducerRecipients);
         }

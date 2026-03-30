@@ -62,7 +62,7 @@ it('includes the individual as a recipient when they have a phone number', funct
                 ->toHaveCount(2)
                 ->and($recipients[0])
                 ->id->toBe($this->individual->id)
-                ->name->toBe($this->individual->display_name)
+                ->name->toBe($this->individual->phone->formatted())
                 ->mobilePhone->toBe('0400000000');
         });
 });
@@ -77,6 +77,7 @@ it('includes introducer users with an introducer_phone as recipients', function 
                 ->toHaveCount(2)
                 ->and($recipients[1])
                 ->id->toBe($this->introducerUser->id)
+                ->name->toBe("0412 345 678 ({$this->organisation->display_name})")
                 ->mobilePhone->toBe('0412345678');
         });
 });
@@ -161,5 +162,23 @@ it('can have multiple introducer recipients', function () {
 
             // Individual + 2 introducers.
             expect($recipients)->toHaveCount(3);
+        });
+});
+
+it('excludes introducer users that have the same phone number as the individual', function () {
+    $this->introducerUser->userSetting()->update([
+        'introducer_phone' => $this->individual->phone->value(),
+    ]);
+
+    getJson(route('api.v2.individuals.sms.available-recipients', $this->individual))
+        ->assertOk()
+        ->tap(function ($response) {
+            $recipients = $response->json();
+
+            // Only the individual should be returned, the introducer is filtered out.
+            expect($recipients)
+                ->toHaveCount(1)
+                ->and($recipients[0])
+                ->id->toBe($this->individual->id);
         });
 });
