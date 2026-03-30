@@ -17,6 +17,12 @@ final class GetDealOverviewRequest extends FormRequest
         return [
             ...Ruleset::accessibleUsers($this->userAccessible),
             ...Ruleset::dateRange(),
+            ...Ruleset::introducerGroups(),
+            'groupByIntroducer' => [
+                'sometimes',
+                'nullable',
+                'boolean',
+            ],
         ];
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Crm\Actions\Reports\DealOverviewReport;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\User;
 use Carbon\Carbon;
@@ -212,4 +213,48 @@ it('filters settled applications by broker', function () {
 
     expect($report)
         ->{0}->toBe(['Settled', 2.0]);
+});
+
+it('filters settled applications by introducer group', function () {
+    $user = User::factory()->newcrm()->create();
+
+    $introducerGroup = Group::factory()->create();
+    $introducerUser = User::factory()->create(['default_group_id' => $introducerGroup->id]);
+
+    $otherIntroducerGroup = Group::factory()->create();
+    $otherIntroducerUser = User::factory()->create(['default_group_id' => $otherIntroducerGroup->id]);
+
+    $from = Date::parse('2024-08-01');
+    $to = Date::parse('2024-08-31');
+
+    // Applications from the target introducer group.
+    Application::factory()
+        ->times(3)
+        ->settled()
+        ->create([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $introducerUser->id,
+            'settlement_date' => '2024-08-15',
+        ]);
+
+    // Applications from a different introducer group — should be excluded.
+    Application::factory()
+        ->times(5)
+        ->settled()
+        ->create([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $otherIntroducerUser->id,
+            'settlement_date' => '2024-08-15',
+        ]);
+
+    $report = app(DealOverviewReport::class)->__invoke(
+        $user->defaultGroup, $from, $to,
+        brokers: null,
+        introducerGroups: collect([$introducerGroup]),
+    );
+
+    expect($report)
+        ->{0}->toBe(['Settled', 3.0]);
 });

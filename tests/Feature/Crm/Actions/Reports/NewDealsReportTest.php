@@ -5,9 +5,11 @@ declare(strict_types=1);
 use App\Crm\Actions\Reports\NewDealsReport;
 use App\Enums\Leads\Source;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\User;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -195,6 +197,53 @@ it('excludes applications from other broker groups', function () {
 
     expect($report)->toEqualCanonicalizing([
         ['Paid - Google', 2],
+    ]);
+});
+
+it('groups new deals by introducer', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create();
+
+    $introducerGroupA = Group::factory()->create(['name' => 'Introducer A']);
+    $introducerUserA = User::factory()->create(['default_group_id' => $introducerGroupA->id]);
+
+    $introducerGroupB = Group::factory()->create(['name' => 'Introducer B']);
+    $introducerUserB = User::factory()->create(['default_group_id' => $introducerGroupB->id]);
+
+    $from = Date::parse('2024-01-01');
+    $to = Date::parse('2024-01-31');
+
+    Application::factory()
+        ->consumerIndividual()
+        ->times(4)
+        ->create([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $introducerUserA->id,
+            'created_at' => Date::parse('2024-01-15'),
+        ]);
+
+    Application::factory()
+        ->consumerIndividual()
+        ->times(2)
+        ->create([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $introducerUserB->id,
+            'created_at' => Date::parse('2024-01-15'),
+        ]);
+
+    $report = app(NewDealsReport::class)->__invoke(
+        $user->defaultGroup, $from, $to,
+        brokers: null,
+        introducerGroups: collect([$introducerGroupA, $introducerGroupB]),
+        groupByIntroducer: true,
+    );
+
+    expect($report)->toEqualCanonicalizing([
+        ['Introducer A', 4],
+        ['Introducer B', 2],
     ]);
 });
 

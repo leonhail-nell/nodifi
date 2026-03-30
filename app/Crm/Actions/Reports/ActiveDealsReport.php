@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Actions\Reports;
 
+use App\Crm\Dashboard\Concerns\GroupsResults;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Collection;
@@ -11,6 +12,8 @@ use Illuminate\Support\Facades\DB;
 
 class ActiveDealsReport
 {
+    use GroupsResults;
+
     /**
      * @param  \Illuminate\Support\Collection<array-key, \App\User>  $brokers
      * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Group>  $introducerGroups
@@ -43,29 +46,5 @@ class ActiveDealsReport
         return $groupByIntroducer
             ? $this->resultsByIntroducer($result)
             : $this->resultsByLeadSource($result);
-    }
-
-    private function resultsByIntroducer(Collection $result)
-    {
-        $introducers = Group::find($result->pluck('category'));
-
-        return $result
-            ->map(fn ($row) => [
-                $introducers->firstWhere('id', $row->category)?->name ?: 'Unknown Introducer',
-                $row->application_count,
-            ])
-            ->values()
-            ->all();
-    }
-
-    private function resultsByLeadSource(Collection $result)
-    {
-        return $result
-            ->map(fn ($row) => [
-                $row->category ?: 'No Lead Source',
-                $row->application_count,
-            ])
-            ->values()
-            ->all();
     }
 }

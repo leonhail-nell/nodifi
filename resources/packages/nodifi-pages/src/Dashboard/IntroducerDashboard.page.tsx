@@ -1,7 +1,9 @@
-import { Autocomplete, Chip, Stack, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { Autocomplete, Chip, Divider, Stack, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { CrmDashboardEnumsIntroducerFilterType, TypeOfCrmDashboardEnumsIntroducerFilterType } from '@nodifi/types';
 import {
   ConversionRatesSection,
+  DateFormat,
+  DealOverviewSection,
   LayoutGrid,
   LayoutGridItem,
   PageContainer,
@@ -11,8 +13,10 @@ import {
   StatCard,
   useGetCrmDashboardActiveDeals,
   useGetCrmDashboardConversionRates,
+  useGetCrmDashboardDealOverview,
   useIntroducerGroups,
 } from '@nodifi/ui';
+import { endOfDay, format, startOfMonth } from 'date-fns';
 import { useMemo, useState } from 'react';
 
 const IntroducerDashboard = () => {
@@ -20,6 +24,8 @@ const IntroducerDashboard = () => {
     CrmDashboardEnumsIntroducerFilterType.Both
   );
   const [selectedGroups, setSelectedGroups] = useState<App.Crm.Deals.Data.Responses.IntroducerGroupData[]>([]);
+  const [startDate, setStartDate] = useState<Date | null>(startOfMonth(new Date()));
+  const [endDate, setEndDate] = useState<Date | null>(endOfDay(new Date()));
 
   const { data: introducerGroups } = useIntroducerGroups();
 
@@ -59,6 +65,14 @@ const IntroducerDashboard = () => {
   const { data: conversionRates, isFetching: isFetchingConversionRates } = useGetCrmDashboardConversionRates({
     introducerType,
     introducerGroupIds,
+  });
+
+  const { data: dealOverview, isFetching: isFetchingDealOverview } = useGetCrmDashboardDealOverview({
+    introducerType,
+    introducerGroupIds,
+    groupByIntroducer: true,
+    from: startDate && !isNaN(startDate.getTime()) ? format(startDate, DateFormat.YEAR_MONTH_DAY) : null,
+    to: endDate && !isNaN(endDate.getTime()) ? format(endDate, DateFormat.YEAR_MONTH_DAY) : null,
   });
 
   return (
@@ -109,6 +123,17 @@ const IntroducerDashboard = () => {
           </LayoutGrid>
 
           <ConversionRatesSection isLoading={isFetchingConversionRates} data={conversionRates} />
+
+          <Divider sx={{ mx: 1, my: 2 }} />
+
+          <DealOverviewSection
+            isLoading={isFetchingDealOverview}
+            data={dealOverview}
+            startDate={startDate}
+            endDate={endDate}
+            onStartDateChange={setStartDate}
+            onEndDateChange={setEndDate}
+          />
         </Stack>
       </PageContent>
     </PageContainer>
