@@ -6,7 +6,6 @@ namespace App\Actions\Applications;
 
 use App\Models\Application\Application;
 use App\Nodifi\Concerns\Makeable;
-use App\Nodifi\Services\MakeFileService;
 
 class ConvertToFile
 {
@@ -14,18 +13,8 @@ class ConvertToFile
 
     public function __invoke(Application $application, bool $returnUrl = false): string
     {
-        MakeFileService::$routeName = 'make-file';
-        $serviceObject = tap(new MakeFileService([
-            'data' => [
-                'application-id' => $application->id,
-                'file' => 'application-pdf',
-            ],
-        ], false))->run();
+        $result = app(GenerateApplicationPdf::class)->__invoke($application);
 
-        return data_get(
-            target: $serviceObject,
-            key: ($returnUrl) ? 'responseData.file-url' : 'responseData.file-path',
-            default: ''
-        );
+        return $returnUrl ? ($result->fileUrl ?? '') : $result->filePath;
     }
 }
