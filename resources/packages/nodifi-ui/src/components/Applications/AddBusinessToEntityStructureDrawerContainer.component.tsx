@@ -1,6 +1,7 @@
 import { t } from '@nodifi/i18n';
 import { organisations as organisationPaths } from '@nodifi/paths/shared/organisations.paths';
 import { CrmEnumsEntityType, NodifiEnumKindsPart } from '@nodifi/types';
+import { isAxiosError } from 'axios';
 import { useCallback, useMemo, useState } from 'react';
 import {
   useAddBusinessApplicantToEntityStructure,
@@ -11,8 +12,9 @@ import {
   useGetAvailableOrganisations,
   useGetDuplicateOrganisations,
 } from '../../hooks';
+import { useNotifications } from '../../providers';
 import { GetApplicableEntitySchemaType } from '../../schemas/GetApplicableEntity.schema';
-import { EntityStructurePartKind } from '../../types';
+import { EntityStructurePartKind, ValidationErrorResponse } from '../../types';
 import { AddEntityDrawer } from '../Organisations/AddEntityDrawer.component';
 
 type AddBusinessToEntityStructureDrawerContainerProps = {
@@ -34,6 +36,7 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
   partKindId,
   canAccessCrm = false,
 }: AddBusinessToEntityStructureDrawerContainerProps) => {
+  const { addNotification } = useNotifications();
   const [filters, setFilters] = useState<GetApplicableEntitySchemaType>({});
   const debouncedFilters = useDebounce(filters, 400);
 
@@ -58,6 +61,17 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
   const { mutate: addBusinessSpv, isPending: addBusinessSpvPending } = useAddBusinessSpvToEntityStructure();
   const { mutate: addBusinessGuarantor, isPending: addBusinessGuarantorPending } =
     useAddBusinessGuarantorToEntityStructure();
+
+  const onError = useCallback(
+    (error: unknown) => {
+      if (isAxiosError<ValidationErrorResponse>(error) && error.response?.data?.message) {
+        addNotification({ severity: 'error', title: error.response.data.message });
+        return;
+      }
+      addNotification({ severity: 'error', title: 'Failed to add business to entity structure.' });
+    },
+    [addNotification]
+  );
 
   const isMutating = useMemo(
     () =>
@@ -126,22 +140,22 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
       };
 
       if (parentPartId) {
-        addBusinessToEntity({ application, partId: parentPartId, data }, { onSuccess });
+        addBusinessToEntity({ application, partId: parentPartId, data }, { onSuccess, onError });
         return;
       }
 
       if (partKindId === NodifiEnumKindsPart.Applicant) {
-        addBusinessApplicant({ application, data }, { onSuccess });
+        addBusinessApplicant({ application, data }, { onSuccess, onError });
         return;
       }
 
       if (partKindId === NodifiEnumKindsPart.SpecialPurposeVehicle) {
-        addBusinessSpv({ application, data }, { onSuccess });
+        addBusinessSpv({ application, data }, { onSuccess, onError });
         return;
       }
 
       if (partKindId === NodifiEnumKindsPart.Guarantor) {
-        addBusinessGuarantor({ application, data }, { onSuccess });
+        addBusinessGuarantor({ application, data }, { onSuccess, onError });
         return;
       }
 
@@ -157,6 +171,7 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
       parentPartId,
       partKindId,
       onSuccess,
+      onError,
       filters.purpose,
     ]
   );
@@ -173,22 +188,22 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
     };
 
     if (parentPartId) {
-      addBusinessToEntity({ application, partId: parentPartId, data }, { onSuccess });
+      addBusinessToEntity({ application, partId: parentPartId, data }, { onSuccess, onError });
       return;
     }
 
     if (partKindId === NodifiEnumKindsPart.Applicant) {
-      addBusinessApplicant({ application, data }, { onSuccess });
+      addBusinessApplicant({ application, data }, { onSuccess, onError });
       return;
     }
 
     if (partKindId === NodifiEnumKindsPart.SpecialPurposeVehicle) {
-      addBusinessSpv({ application, data }, { onSuccess });
+      addBusinessSpv({ application, data }, { onSuccess, onError });
       return;
     }
 
     if (partKindId === NodifiEnumKindsPart.Guarantor) {
-      addBusinessGuarantor({ application, data }, { onSuccess });
+      addBusinessGuarantor({ application, data }, { onSuccess, onError });
       return;
     }
 
@@ -208,6 +223,7 @@ export const AddBusinessToEntityStructureDrawerContainer = ({
     parentPartId,
     partKindId,
     onSuccess,
+    onError,
   ]);
 
   return (

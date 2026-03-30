@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Calculators\Enums\CalculatorType;
 use App\Enums\ApplicableEntityType;
+use App\Enums\Platform;
 use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -206,8 +207,42 @@ it('creates business and linked organisation on CRM groups', function () {
         ->acn->toBe('999888777');
 });
 
-it('rejects duplicate ABN on the same broker group', function () {
+it('allows duplicate ABN on non-CRM broker groups', function () {
     $group = Group::factory()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create();
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
+    ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create(['abn' => '12345678901']);
+
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-business-applicant', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'entityName' => 'Different Name',
+            'abn' => '12345678901',
+            'entityType' => Kinds\Business::company()->value,
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
+});
+
+it('rejects duplicate ABN for CRM users on the same broker group', function () {
+    $group = Group::factory()->newcrm()->create();
 
     $this->actor = User::factory()
         ->active()
@@ -239,6 +274,42 @@ it('rejects duplicate ABN on the same broker group', function () {
     )
         ->assertUnprocessable()
         ->assertValidationFields('abn');
+});
+
+it('allows duplicate ABN for customer portal users on CRM broker groups', function () {
+    $group = Group::factory()->newcrm()->create();
+
+    $this->actor = User::factory()
+        ->active()
+        ->for($group, 'defaultGroup')
+        ->hasAttached($group)
+        ->create([
+            'platform' => Platform::CustomerPortal,
+        ]);
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+        'group_id' => $group->id,
+    ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($group)
+        ->create(['abn' => '12345678901']);
+
+    postJson(
+        uri: route('api.v2.applications.forms.entity-structure.add-business-applicant', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'entityName' => 'Different Name',
+            'abn' => '12345678901',
+            'entityType' => Kinds\Business::company()->value,
+        ],
+        headers: $this->authenticateAsActor()
+    )
+        ->assertCreated();
 });
 
 it('allows duplicate entity name without matching ABN or ACN', function () {

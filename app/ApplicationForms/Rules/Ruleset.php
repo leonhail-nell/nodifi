@@ -220,15 +220,27 @@ class Ruleset
                 'nullable',
                 'string',
                 'size:11',
-                Rule::unique(Organisation::class, 'abn')
-                    ->where('owning_broker_group_id', $brokerGroup->id),
+                Rule::when(
+                    ! $authenticatedUser->isCustomerPortalUser()
+                        && $brokerGroup->can_access_new_crm,
+                    [
+                        Rule::unique(Organisation::class, 'abn')
+                            ->where('owning_broker_group_id', $brokerGroup->id),
+                    ],
+                ),
             ],
             'acn' => [
                 'nullable',
                 'string',
                 'size:9',
-                Rule::unique(Organisation::class, 'acn')
-                    ->where('owning_broker_group_id', $brokerGroup->id),
+                Rule::when(
+                    ! $authenticatedUser->isCustomerPortalUser()
+                        && $brokerGroup->can_access_new_crm,
+                    [
+                        Rule::unique(Organisation::class, 'acn')
+                            ->where('owning_broker_group_id', $brokerGroup->id),
+                    ],
+                ),
             ],
             'entityType' => [
                 'required_without:entityId',

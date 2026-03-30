@@ -1,6 +1,7 @@
 import { t } from '@nodifi/i18n';
 import { individuals as individualPaths } from '@nodifi/paths/shared/individuals.paths';
 import { CrmEnumsEntityType, NodifiEnumKindsPart } from '@nodifi/types';
+import { isAxiosError } from 'axios';
 import { useCallback, useMemo, useState } from 'react';
 import {
   useAddPersonApplicantToEntityStructure,
@@ -11,8 +12,9 @@ import {
   useGetAvailableContacts,
   useGetDuplicateIndividuals,
 } from '../../hooks';
+import { useNotifications } from '../../providers';
 import { GetApplicableEntitySchemaType } from '../../schemas/GetApplicableEntity.schema';
-import { EntityStructurePartKind } from '../../types';
+import { EntityStructurePartKind, ValidationErrorResponse } from '../../types';
 import { AddEntityDrawer } from '../Organisations/AddEntityDrawer.component';
 
 type AddPersonToEntityStructureDrawerContainerProps = {
@@ -34,6 +36,7 @@ export const AddPersonToEntityStructureDrawerContainer = ({
   partKindId,
   canAccessCrm = false,
 }: AddPersonToEntityStructureDrawerContainerProps) => {
+  const { addNotification } = useNotifications();
   const [filters, setFilters] = useState<GetApplicableEntitySchemaType>({});
   const debouncedFilters = useDebounce(filters, 400);
 
@@ -56,6 +59,17 @@ export const AddPersonToEntityStructureDrawerContainer = ({
   const { mutate: addPersonApplicant, isPending: addPersonApplicantPending } = useAddPersonApplicantToEntityStructure();
   const { mutate: addPersonSpv, isPending: addPersonSpvPending } = useAddPersonSpvToEntityStructure();
   const { mutate: addPersonGuarantor, isPending: addPersonGuarantorPending } = useAddPersonGuarantorToEntityStructure();
+
+  const onError = useCallback(
+    (error: unknown) => {
+      if (isAxiosError<ValidationErrorResponse>(error) && error.response?.data?.message) {
+        addNotification({ severity: 'error', title: error.response.data.message });
+        return;
+      }
+      addNotification({ severity: 'error', title: 'Failed to add person to entity structure.' });
+    },
+    [addNotification]
+  );
 
   const isMutating = useMemo(
     () => addPersonToEntityPending || addPersonApplicantPending || addPersonSpvPending || addPersonGuarantorPending,
@@ -113,22 +127,22 @@ export const AddPersonToEntityStructureDrawerContainer = ({
       };
 
       if (parentPartId) {
-        addPersonToEntity({ application, partId: parentPartId, data }, { onSuccess });
+        addPersonToEntity({ application, partId: parentPartId, data }, { onSuccess, onError });
         return;
       }
 
       if (partKindId === NodifiEnumKindsPart.Applicant) {
-        addPersonApplicant({ application, data }, { onSuccess });
+        addPersonApplicant({ application, data }, { onSuccess, onError });
         return;
       }
 
       if (partKindId === NodifiEnumKindsPart.SpecialPurposeVehicle) {
-        addPersonSpv({ application, data }, { onSuccess });
+        addPersonSpv({ application, data }, { onSuccess, onError });
         return;
       }
 
       if (partKindId === NodifiEnumKindsPart.Guarantor) {
-        addPersonGuarantor({ application, data }, { onSuccess });
+        addPersonGuarantor({ application, data }, { onSuccess, onError });
         return;
       }
 
@@ -143,6 +157,7 @@ export const AddPersonToEntityStructureDrawerContainer = ({
       addPersonGuarantor,
       application,
       onSuccess,
+      onError,
       addPersonToEntity,
       addPersonSpv,
     ]
@@ -159,22 +174,22 @@ export const AddPersonToEntityStructureDrawerContainer = ({
     };
 
     if (parentPartId) {
-      addPersonToEntity({ application, partId: parentPartId, data }, { onSuccess });
+      addPersonToEntity({ application, partId: parentPartId, data }, { onSuccess, onError });
       return;
     }
 
     if (partKindId === NodifiEnumKindsPart.Applicant) {
-      addPersonApplicant({ application, data }, { onSuccess });
+      addPersonApplicant({ application, data }, { onSuccess, onError });
       return;
     }
 
     if (partKindId === NodifiEnumKindsPart.SpecialPurposeVehicle) {
-      addPersonSpv({ application, data }, { onSuccess });
+      addPersonSpv({ application, data }, { onSuccess, onError });
       return;
     }
 
     if (partKindId === NodifiEnumKindsPart.Guarantor) {
-      addPersonGuarantor({ application, data }, { onSuccess });
+      addPersonGuarantor({ application, data }, { onSuccess, onError });
       return;
     }
 
@@ -191,6 +206,7 @@ export const AddPersonToEntityStructureDrawerContainer = ({
     addPersonGuarantor,
     application,
     onSuccess,
+    onError,
     addPersonToEntity,
     addPersonSpv,
   ]);
