@@ -789,5 +789,26 @@ class LendersBaseData
             'active' => true,
             'on_panel' => true,
         ],
+        [
+            'name' => 'Maple Asset Finance',
+            'slug' => Enums\LenderSlug::MapleCommercialFinance->value,
+            'logo' => 'lender-logo-maple-commercial-finance',
+            'business_name' => 'Maple Asset Finance Pty Ltd',
+            'website_url' => 'https://maplecommercial.com.au',
+            'address' => [
+                'street_number' => 'GPO BOX 3808',
+                'street_name' => 'Dalrymple',
+                'street_type' => 'Road',
+                'suburb' => 'Sydney',
+                'state' => 'New South Wales',
+                'postcode' => '2001',
+                'country' => 'Australia',
+            ],
+            'features' => [
+                Enums\LenderFeature::CommercialSecured,
+            ],
+            'active' => true,
+            'on_panel' => true,
+        ],
     ];
 }
