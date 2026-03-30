@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Actions\Applications\CloneApplication;
+use App\Enums\Leads\Source;
 use App\Enums\LenderSlug;
 use App\Events\Application\Cloned;
 use App\Models\Application\Application;
@@ -26,6 +27,10 @@ it('clones an application', function () {
     );
 
     expect($clone)->toBeInstanceOf(Application::class);
+
+    expect($clone->lead)
+        ->not->toBeNull()
+        ->source->toBe(Source::ClonedDeal);
 
     Event::assertDispatched(Cloned::class, fn (Cloned $event) => expect($event)
         ->eventName->toBe('run.clone')

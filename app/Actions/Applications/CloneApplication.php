@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications;
 
+use App\Enums\Leads\Source;
 use App\Events\Application\Cloned;
 use App\Exceptions\Applications\CloneException;
 use App\Models\Application\Application;
@@ -60,6 +61,11 @@ final class CloneApplication
             ])->save();
 
             $clone->users()->attach($sourceApplication->owner_user_id);
+
+            $clone->leads()->create([
+                'source' => Source::ClonedDeal,
+                'expanded' => 1,
+            ]);
 
             $relationships = $this->getRelationships($sourceApplication);
 

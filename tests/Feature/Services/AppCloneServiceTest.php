@@ -280,7 +280,6 @@ it('excludes resources that should not be cloned between applications', function
         ->assisterSubmissions()->doesntExist()->toBeTrue()
         ->lenderSubmissions()->doesntExist()->toBeTrue()
         ->commitments()->doesntExist()->toBeTrue()
-        ->leads()->doesntExist()->toBeTrue()
         ->bidLenders()->doesntExist()->toBeTrue()
         ->bid()->doesntExist()->toBeTrue()
         ->flowStatuses()->doesntExist()->toBeTrue()
