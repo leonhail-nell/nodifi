@@ -85,7 +85,8 @@ describe(AnnualiseFinancialPeriodController::class, function () {
                 ->dividends->value->toEqual(5_000)
                 ->ebitda->value->toEqual(110_100)
                 ->netProfitAfterTax->value->toEqual(65_000)
-                ->grossMargin->value->toEqual(130_000)
+                ->grossProfit->value->toEqual(130_000)
+                ->grossMargin->toEqual(65.0)
             );
     });
 

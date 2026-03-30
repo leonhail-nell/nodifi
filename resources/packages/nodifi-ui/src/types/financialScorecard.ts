@@ -45,7 +45,8 @@ export interface PeriodData {
   totalExistingLending: App.Data.MoneyData;
   ownersSalaryAdjustments: string;
   dividends: string;
-  grossMargin: App.Data.MoneyData;
+  grossProfit: App.Data.MoneyData;
+  grossMargin: number;
   netProfitBeforeTax: App.Data.MoneyData;
   netProfitAfterTax: App.Data.MoneyData;
   balanceSheet: BalanceSheetData;

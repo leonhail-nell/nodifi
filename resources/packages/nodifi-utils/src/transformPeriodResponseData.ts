@@ -1,7 +1,8 @@
 export const transformPeriodResponseData = (period: App.Calculators.FinancialScorecards.Data.Period) => {
   return {
     ...period,
-    grossMargin: period.grossMargin.value,
+    grossProfit: period.grossProfit.value,
+    grossMargin: period.grossMargin,
     netProfitAfterTax: period.netProfitAfterTax.value,
     ebitda: period.ebitda.value,
     operatingExpenses: period.operatingExpenses.value,
@@ -65,7 +66,8 @@ export const transformPeriodResponseData = (period: App.Calculators.FinancialSco
       ...period,
       year: period.year,
       dataType: period.dataType,
-      grossMargin: period.grossMargin.value,
+      grossProfit: period.grossProfit.value,
+      grossMargin: period.grossMargin,
       netProfitAfterTax: period.netProfitAfterTax.value,
       ebitda: period.ebitda.value,
       operatingExpenses: period.operatingExpenses.value,

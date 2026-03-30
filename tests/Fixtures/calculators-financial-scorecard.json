@@ -37,7 +37,7 @@
           "value": "75000.00",
           "currency": "$75,000.00"
         },
-        "grossMargin": {
+        "grossProfit": {
           "value": "6763728.00",
           "currency": "$6,763,728.00"
         },
@@ -159,7 +159,7 @@
           "value": "615000.00",
           "currency": "$615,000.00"
         },
-        "grossMargin": {
+        "grossProfit": {
           "value": "18962999.00",
           "currency": "$18,962,999.00"
         },
@@ -281,7 +281,7 @@
           "value": "730000.00",
           "currency": "$730,000.00"
         },
-        "grossMargin": {
+        "grossProfit": {
           "value": "17245756.00",
           "currency": "$17,245,756.00"
         },
@@ -403,7 +403,7 @@
           "value": "2050000.00",
           "currency": "$2,050,000.00"
         },
-        "grossMargin": {
+        "grossProfit": {
           "value": "27376090.00",
           "currency": "$27,376,090.00"
         },

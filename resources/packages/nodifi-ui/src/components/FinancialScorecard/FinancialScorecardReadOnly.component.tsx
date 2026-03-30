@@ -73,10 +73,12 @@ export const FinancialScorecardReadOnly = ({ scorecardData }: FinancialScorecard
         </TableRow>
 
         <TableRow>
-          <TableCell>Gross Margin</TableCell>
+          <TableCell>Gross Profit (Margin)</TableCell>
           {periods.map((period, index) => (
-            <TableCell key={`gross-margin-${index}`} width={DEFAULT_COLUMN_WIDTH}>
-              <Typography align="right">{period.grossMargin.currency}</Typography>
+            <TableCell key={`gross-profit-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">
+                {period.grossProfit.currency} ({period.grossMargin}%)
+              </Typography>
             </TableCell>
           ))}
         </TableRow>

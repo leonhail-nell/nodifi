@@ -18,7 +18,10 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class Period extends Data
 {
     #[WithoutValidation]
-    public readonly Money $grossMargin;
+    public readonly Money $grossProfit;
+
+    #[WithoutValidation]
+    public readonly float $grossMargin;
 
     #[WithoutValidation]
     public readonly Money $netProfitAfterTax;
@@ -59,6 +62,7 @@ class Period extends Data
     ) {
         $this->totalIncomeExpenseAdjustments = $this->sumAdjustments($incomeExpenseAdjustments ?? new DataCollection(IncomeExpenseAdjustment::class, []));
         $this->amortisationAmount = $amortisationAmount ?? Money::make(0);
+        $this->grossProfit = $this->grossProfit();
         $this->grossMargin = $this->grossMargin();
         $this->netProfitAfterTax = $this->netProfitAfterTax();
         $this->ebitda = $this->ebitda();
@@ -179,7 +183,7 @@ class Period extends Data
 
     public function operatingExpenses(): Money
     {
-        return $this->grossMargin->minus($this->ebitda);
+        return $this->grossProfit->minus($this->ebitda);
     }
 
     public function isAnnualised(): bool
@@ -209,9 +213,22 @@ class Period extends Data
         return $this->netProfitBeforeTax->minus($this->taxPaid);
     }
 
-    private function grossMargin(): Money
+    private function grossProfit(): Money
     {
         return $this->operatingRevenue->minus($this->costOfGoodsSold);
+    }
+
+    private function grossMargin(): float
+    {
+        if ($this->operatingRevenue->isZero()) {
+            return 0;
+        }
+
+        return $this->grossProfit->toRational()
+            ->dividedBy($this->operatingRevenue)
+            ->multipliedBy(100)
+            ->toMoney()
+            ->toFloat();
     }
 
     private function toAnnual(Money $value): Money

@@ -8,7 +8,8 @@ export const DEFAULT_START_YEAR = 2000 as const;
 export const NumberOfPeriodsOptions = ['1', '2', '3', '4'] as const;
 
 export const defaultFinancialScorecardItem: FinancialScorecardFormSchemaType['periods'][0] = {
-  grossMargin: '',
+  grossProfit: '',
+  grossMargin: 0,
   netProfitAfterTax: '',
   ebitda: '',
   numberOfDays: 0,
@@ -75,7 +76,8 @@ export const defaultFinancialScorecardItem: FinancialScorecardFormSchemaType['pe
   annualised: {
     year: '',
     dataType: CalculatorsFinancialScorecardsEnumsDataType.Interim,
-    grossMargin: '',
+    grossProfit: '',
+    grossMargin: 0,
     netProfitAfterTax: '',
     ebitda: '',
     numberOfDays: 0,

@@ -47,10 +47,10 @@
             @endforeach
         </tr>
         <tr>
-            <td>Gross Margin</td>
+            <td>Gross Profit (Margin)</td>
 
             @foreach($periods as $period)
-                <td class="text-right">{{ $period->grossMargin->toDollars(allowWholeNumber: true) }}</td>
+                <td class="text-right">{{ $period->grossProfit->toDollars(allowWholeNumber: true) }} ({{ $period->grossMargin }}%)</td>
             @endforeach
         </tr>
         <tr class="table-space-after">

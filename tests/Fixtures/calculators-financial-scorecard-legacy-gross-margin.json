@@ -1,0 +1,135 @@
+{
+  "data": {
+    "toYear": "2023",
+    "periods": [
+      {
+        "year": "2023",
+        "ebitda": {
+          "value": "10376324.00",
+          "currency": "$10,376,324.00"
+        },
+        "lending": {
+          "currentLoans": {
+            "value": "53214.00",
+            "currency": "$53,214.00"
+          },
+          "nonCurrentLoans": {
+            "value": "1219924.00",
+            "currency": "$1,219,924.00"
+          },
+          "totalExistingLending": {
+            "value": "1273138.00",
+            "currency": "$1,273,138.00"
+          }
+        },
+        "taxPaid": {
+          "value": "273530.00",
+          "currency": "$273,530.00"
+        },
+        "dataType": "Draft",
+        "cashRatio": {
+          "payablesDays": 87.65,
+          "inventoryDays": 0,
+          "receivableDays": 52.48,
+          "workingCapitalDays": -35.17000000000001
+        },
+        "dividends": {
+          "value": "2050000.00",
+          "currency": "$2,050,000.00"
+        },
+        "grossMargin": {
+          "value": "27376090.00",
+          "currency": "$27,376,090.00"
+        },
+        "balanceSheet": {
+          "cash": {
+            "value": "7539.00",
+            "currency": "$7,539.00"
+          },
+          "inventory": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "fixedAssets": {
+            "value": "13787242.00",
+            "currency": "$13,787,242.00"
+          },
+          "netPosition": {
+            "value": "12826833.00",
+            "currency": "$12,826,833.00"
+          },
+          "totalAssets": {
+            "value": "30398420.00",
+            "currency": "$30,398,420.00"
+          },
+          "numberOfMonths": "12",
+          "accountsPayable": {
+            "value": "7540949.00",
+            "currency": "$7,540,949.00"
+          },
+          "totalLiabilities": {
+            "value": "17571587.00",
+            "currency": "$17,571,587.00"
+          },
+          "accountsReceivable": {
+            "value": "8451471.00",
+            "currency": "$8,451,471.00"
+          },
+          "totalCurrentAssets": {
+            "value": "13887353.00",
+            "currency": "$13,887,353.00"
+          },
+          "totalCurrentLiabilities": {
+            "value": "12239297.00",
+            "currency": "$12,239,297.00"
+          }
+        },
+        "interestPaid": {
+          "value": "394491.00",
+          "currency": "$394,491.00"
+        },
+        "numberOfDays": 365,
+        "numberOfMonths": "12",
+        "costOfGoodsSold": {
+          "value": "31402005.00",
+          "currency": "$31,402,005.00"
+        },
+        "operatingRevenue": {
+          "value": "58778095.00",
+          "currency": "$58,778,095.00"
+        },
+        "netProfitAfterTax": {
+          "value": "8249370.00",
+          "currency": "$8,249,370.00"
+        },
+        "operatingExpenses": {
+          "value": "16999766.00",
+          "currency": "$16,999,766.00"
+        },
+        "depreciationAmount": {
+          "value": "1458933.00",
+          "currency": "$1,458,933.00"
+        },
+        "netProfitBeforeTax": {
+          "value": "8522900.00",
+          "currency": "$8,522,900.00"
+        },
+        "annualisationCommentary": null,
+        "ownersSalaryAdjustments": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "totalIncomeExpenseAdjustments": {
+          "value": "0.00",
+          "currency": "$0.00"
+        }
+      }
+    ],
+    "businessId": "",
+    "periodType": "Financial Year",
+    "description": "",
+    "businessName": "",
+    "numberOfPeriods": "1"
+  },
+  "type": "Financial Scorecard"
+}

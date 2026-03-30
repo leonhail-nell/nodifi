@@ -350,14 +350,17 @@ export const AnnualiseDataDrawer = ({
                 </TableCell>
               </TableRow>
               <TableRow>
-                <TableCell>Gross Margin</TableCell>
+                <TableCell>Gross Profit (Margin)</TableCell>
                 <TableCell width={150}>
                   <Typography align="right">
-                    {scorecardData?.periods?.[currentPeriodIndex]?.grossMargin.currency || formatCurrency(0)}
+                    {scorecardData?.periods?.[currentPeriodIndex]?.grossProfit.currency || formatCurrency(0)} (
+                    {scorecardData?.periods?.[currentPeriodIndex]?.grossMargin ?? 0}%)
                   </Typography>
                 </TableCell>
                 <TableCell width={150}>
-                  <Typography align="right">{data?.grossMargin.currency || formatCurrency(0)}</Typography>
+                  <Typography align="right">
+                    {data?.grossProfit.currency || formatCurrency(0)} ({data?.grossMargin ?? 0}%)
+                  </Typography>
                 </TableCell>
                 <TableCell width={40}></TableCell>
               </TableRow>

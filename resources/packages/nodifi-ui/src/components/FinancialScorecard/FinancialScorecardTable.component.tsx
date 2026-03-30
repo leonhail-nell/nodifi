@@ -375,11 +375,12 @@ export const FinancialScorecardTable = ({
             ))}
           </TableRow>
           <TableRow>
-            <TableCell>Gross Margin</TableCell>
+            <TableCell>Gross Profit (Margin)</TableCell>
             {periods.map((_, index) => (
-              <TableCell key={`gross-margin-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <TableCell key={`gross-profit-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <Typography align="right">
-                  {formatCurrency(scorecardData?.periods?.[index]?.grossMargin.value, 0) || formatCurrency(0, 0)}
+                  {formatCurrency(scorecardData?.periods?.[index]?.grossProfit.value, 0) || formatCurrency(0, 0)} (
+                  {scorecardData?.periods?.[index]?.grossMargin ?? 0}%)
                 </Typography>
               </TableCell>
             ))}

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Calculators\BusinessActivityStatements\BusinessActivityStatement;
 use App\Calculators\BusinessActivityStatements\Data\BasCalculatorOutput;
 use App\Calculators\Enums\CalculatorType;
+use App\Calculators\FinancialScorecards\Data\Period;
 use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Calculators\FinancialScorecards\FinancialScorecard;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Output as PropertyDevelopmentFundingWorksheetOutput;
@@ -16,6 +17,7 @@ use App\Calculators\StructuredPayments\Data\Output as AmortisationCalculatorOutp
 use App\Calculators\WALE\Data\Output as WaleOutput;
 use App\Calculators\WALE\WaleCalculator;
 use App\Models\Application\Calculator;
+use App\Nodifi\Money\Money;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -58,6 +60,12 @@ describe('the serialisation process of calculator inputs.', function () {
                 'input' => 'calculators-financial-scorecard-with-income-adjustments',
                 'output' => Scorecard::class,
             ],
+            'Financial Scorecard (Legacy grossMargin as MoneyData)' => [
+                'class' => FinancialScorecard::class,
+                'type' => CalculatorType::FinancialScorecard,
+                'input' => 'calculators-financial-scorecard-legacy-gross-margin',
+                'output' => Scorecard::class,
+            ],
             'WALE (Initial Data Structure)' => [
                 'class' => WaleCalculator::class,
                 'type' => CalculatorType::WeightedAverageLeaseExpiry,
@@ -83,4 +91,23 @@ describe('the serialisation process of calculator inputs.', function () {
                 'output' => AmortisationCalculatorOutput::class,
             ],
         ]);
+
+    it('recomputes grossProfit and grossMargin from legacy JSON with grossMargin as MoneyData', function () {
+        $calculator = Calculator::factory()->create();
+
+        $calculator->setRawAttributes([
+            'type' => CalculatorType::FinancialScorecard->value,
+            'input' => json_encode($this->fixture('calculators-financial-scorecard-legacy-gross-margin')),
+        ]);
+
+        $calculator->save();
+
+        $scorecard = $calculator->input;
+        $period = $scorecard->periods->first();
+
+        expect($period)
+            ->toBeInstanceOf(Period::class)
+            ->grossProfit->toEqual(Money::make(27_376_090))
+            ->grossMargin->toEqual(46.58);
+    });
 });

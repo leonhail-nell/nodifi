@@ -51,15 +51,7 @@ class Profitability extends Data
 
     public function grossProfitMarginPercentage(): float
     {
-        if ($this->period2->operatingRevenue->isZero()) {
-            return 100.0;
-        }
-
-        return $this->period2->grossMargin->toRational()
-            ->dividedBy($this->period2->operatingRevenue)
-            ->multipliedBy(100)
-            ->toMoney()
-            ->toFloat();
+        return $this->period2->grossMargin;
     }
 
     private function netProfitMarginPercentage(): float
