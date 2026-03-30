@@ -9,6 +9,7 @@ use App\Events\Services\TriggeredService;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\ReferralHub;
+use App\Models\Application\ReferralHubAgreement;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -37,6 +38,11 @@ describe(SubmitCoPilotController::class, function () {
             ->create([
                 'default_group_id' => $this->referralHub->group_id,
             ]);
+
+        ReferralHubAgreement::factory()->create([
+            'group_id' => $this->resolveActor('user')->defaultGroup->id,
+            'referral_hub_id' => $this->referralHub->id,
+        ]);
     });
 
     it('prevents access for an unauthenticated user', function () {
@@ -68,6 +74,36 @@ describe(SubmitCoPilotController::class, function () {
         postJson(route('api.v2.applications.enablement.submit-copilot', [
             'application' => $application->guid,
         ]))->assertForbidden();
+    });
+
+    it('will throw an error if default group has no active agreement', function () {
+        $application = Application::factory()
+            ->for($this->referralHub, 'referredTo')
+            ->for($user = $this->resolveActor('user'), 'referredBy')
+            ->for($this->referralHub->group)
+            ->for($this->referralHubOwner, 'owner')
+            ->create([
+                'owner_user_id' => $user->id,
+            ]);
+
+        $user->defaultGroup->settings->canSubmitCoPilot = true;
+        $user->defaultGroup->save();
+        Passport::actingAs($user);
+
+        expect($application->referredBy->canCreateDirectReferral())->toBeTrue();
+
+        $this->referralHub->agreements()->update([
+            'terminated_at' => now(),
+            'terminated_by_id' => $user->id,
+        ]);
+
+        expect($application->fresh()->referredBy->canCreateDirectReferral())->toBeFalse();
+
+        postJson(route('api.v2.applications.enablement.submit-copilot', [
+            'application' => $application->guid,
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['application' => 'Referring partner has no active agreement.']);
     });
 
     it('will reject the submission for an Existing Tick n Flick Referral', function () {

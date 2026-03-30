@@ -28,6 +28,13 @@ final readonly class SubmitCoPilot
             ])
         );
 
+        throw_unless(
+            $referrer->canCreateDirectReferral(),
+            ValidationException::withMessages([
+                'application' => 'Referring partner has no active agreement.',
+            ])
+        );
+
         $this->checkApplicationMeetsMinimumRequirements($application);
 
         $this->updateReferralDetails($application, $referrer);
