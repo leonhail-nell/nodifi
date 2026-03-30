@@ -96,7 +96,11 @@ class AssociatePersonApplicants extends LixiAction
 
         return match (true) {
             $key === 0 => PartKind::applicant(),
-            $key === 1 => PartKind::nonBorrowingSpouse(),
+            // Only applicants are supported on commercial individual applications
+            // For consumer ones we default to NBS but user can update in nodifi if required
+            $key === 1 => $this->getApplication()->loan?->isCommercial()
+                ? PartKind::applicant()
+                : PartKind::nonBorrowingSpouse(),
             default => null
         };
     }

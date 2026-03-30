@@ -174,6 +174,46 @@ describe(AssociatePersonApplicants::class, function () {
         ]))->doesntExist())->toBeTrue();
     });
 
+    it('assigns second person applicant as applicant on commercial application', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = Application::factory()->withLoan(['finance_for_business_purposes' => 'Yes'])->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/multiple-person-applicants')));
+
+        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
+
+        expect($application->people()->where([
+            'first_name' => 'Elliot',
+            'last_name' => 'Bloem',
+        ])->whereHas('parentParts', fn ($q) => $q->where([
+            'kind_id' => '3-2',
+            'priority' => 1,
+        ]))->exists())->toBeTrue();
+
+        expect($application->people()->where([
+            'first_name' => 'Anjelica',
+            'last_name' => 'Bloem',
+        ])->whereHas('parentParts', fn ($q) => $q->where([
+            'kind_id' => '3-2',
+            'priority' => 2,
+        ]))->exists())->toBeTrue();
+    });
+
+    it('assigns second person applicant as non-borrowing spouse on consumer application', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = Application::factory()->withLoan(['finance_for_business_purposes' => 'No'])->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/multiple-person-applicants')));
+
+        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
+
+        expect($application->people()->where([
+            'first_name' => 'Anjelica',
+            'last_name' => 'Bloem',
+        ])->whereHas('parentParts', fn ($q) => $q->where([
+            'kind_id' => '3-6',
+            'priority' => 2,
+        ]))->exists())->toBeTrue();
+    });
+
     it('creates financial scorecard for all person roots with a SPV + Applicant part kind', function () {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->withLoan()->create()
