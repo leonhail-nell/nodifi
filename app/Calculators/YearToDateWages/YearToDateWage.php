@@ -56,13 +56,13 @@ class YearToDateWage
     private function monthly(): int
     {
         $monthlyCycle = $this->wage->paidToDate->month > 6
-            ? $this->wage->paidToDate->subMonths(6)->month
-            : $this->wage->paidToDate->addMonths(6)->month;
+            ? $this->wage->paidToDate->subMonthsNoOverflow(6)->month
+            : $this->wage->paidToDate->addMonthsNoOverflow(6)->month;
 
         if ($this->wage->midYearStartDate) {
             $midYearMonthlyCycle = $this->wage->midYearStartDate->month < 7
-                ? $this->wage->midYearStartDate->addMonths(6)->month
-                : $this->wage->midYearStartDate->subMonths(7)->month % 12;
+                ? $this->wage->midYearStartDate->addMonthsNoOverflow(6)->month
+                : $this->wage->midYearStartDate->subMonthsNoOverflow(7)->month % 12;
 
             return $monthlyCycle - $midYearMonthlyCycle;
         }
