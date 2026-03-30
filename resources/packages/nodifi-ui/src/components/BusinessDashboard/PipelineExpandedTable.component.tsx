@@ -149,7 +149,7 @@ export const PipelineExpandedTable = ({
   ] as ColumnDef<TableRow, any>[];
 
   return (
-    <Stack spacing={2}>
+    <Stack spacing={2} flex={1} minHeight={0} overflow="hidden">
       <Stack direction="row" spacing={4} mx={2} flexWrap="wrap">
         <KeyValue keyText="Total Records" valueText={data.totalRecords} />
         <KeyValue keyText="Total Origination Fee (exGST)" valueText={data.totalOriginationFee.currency} />

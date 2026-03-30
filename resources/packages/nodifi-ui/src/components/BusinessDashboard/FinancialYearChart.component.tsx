@@ -50,6 +50,12 @@ export const FinancialYearChart = ({
         toolbar: { show: false },
         stacked: true,
         height: 132,
+        animations: {
+          enabled: false,
+          dynamicAnimation: {
+            enabled: false,
+          },
+        },
       },
       plotOptions: {
         bar: {

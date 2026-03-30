@@ -6,7 +6,8 @@ export const formatCurrencyCompact = (val: number): string => {
   }
 
   if (Math.abs(val) >= 1_000) {
-    return currency(val / 1_000, { pattern: '!#k', negativePattern: '-!#k', precision: 0 }).format();
+    const precision = Number.isInteger(val / 1_000) ? 0 : 1;
+    return currency(val / 1_000, { pattern: '!#k', negativePattern: '-!#k', precision }).format();
   }
 
   return currency(val, { pattern: '!#', precision: 0 }).format();

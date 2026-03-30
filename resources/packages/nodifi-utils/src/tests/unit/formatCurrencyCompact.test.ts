@@ -13,7 +13,7 @@ describe('formatCurrencyCompact', () => {
     expect(formatCurrencyCompact(5_000)).toBe('$5k');
     expect(formatCurrencyCompact(40_000)).toBe('$40k');
     expect(formatCurrencyCompact(150_000)).toBe('$150k');
-    expect(formatCurrencyCompact(999_999)).toBe('$1,000k');
+    expect(formatCurrencyCompact(999_999)).toBe('$1,000.0k');
   });
 
   it('should format millions with M suffix', () => {

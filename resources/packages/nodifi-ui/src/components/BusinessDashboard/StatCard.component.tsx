@@ -39,6 +39,12 @@ export const StatCard = ({ title, value, format, subtitle, data, isLoading }: St
         stacked: true,
         toolbar: { show: false },
         sparkline: { enabled: true },
+        animations: {
+          enabled: false,
+          dynamicAnimation: {
+            enabled: false,
+          },
+        },
       },
       plotOptions: {
         bar: {
@@ -121,6 +127,7 @@ export const StatCard = ({ title, value, format, subtitle, data, isLoading }: St
                   backgroundColor: 'grey.200',
                   '& .MuiLinearProgress-bar': {
                     borderRadius: 4,
+                    transition: 'none',
                   },
                 }}
               />

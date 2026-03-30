@@ -1,3 +1,4 @@
+import { Stack } from '@mui/material';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
@@ -55,6 +56,7 @@ const PipelineExpanded = ({
       <PageHeader paddingX={{ xs: 1, sm: 2 }}>
         <PageTitle
           title={title}
+          variant={'flexible'}
           startAdornment={
             <NavigationBack
               label="Back"
@@ -92,11 +94,15 @@ const PipelineExpanded = ({
           />
         )}
 
-        <PipelineExpandedTable
-          data={data}
-          shouldGroupByBroker={shouldGroupByBroker}
-          hasEstimatedSettlementDate={hasEstimatedSettlementDate}
-        />
+        <Stack direction={'row'} flex={1} minHeight={0}>
+          <Stack direction={'column'} flexGrow={1} minHeight={0} minWidth={0}>
+            <PipelineExpandedTable
+              data={data}
+              shouldGroupByBroker={shouldGroupByBroker}
+              hasEstimatedSettlementDate={hasEstimatedSettlementDate}
+            />
+          </Stack>
+        </Stack>
       </PageContent>
     </PageContainer>
   );
