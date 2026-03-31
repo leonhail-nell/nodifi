@@ -6,6 +6,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  RoleTreeDrawerProvider,
   RoleTreeListView,
   useDeleteNode,
   useGuarantorRoleTree,
@@ -108,15 +109,17 @@ export const GuarantorListView = () => {
       </PageHeader>
 
       <PageContent isLoading={isLoading}>
-        <RoleTreeListView
-          roleTree={roleTree}
-          partKindId={NodifiEnumKindsPart.Guarantor}
-          application={application}
-          currentStructureId={structure}
-          handleNodeClick={handleNodeClick}
-          handleNodeDelete={handleNodeDelete}
-          handleStructureDelete={handleStructureDelete}
-        />
+        <RoleTreeDrawerProvider application={application}>
+          <RoleTreeListView
+            roleTree={roleTree}
+            partKindId={NodifiEnumKindsPart.Guarantor}
+            application={application}
+            currentStructureId={structure}
+            handleNodeClick={handleNodeClick}
+            handleNodeDelete={handleNodeDelete}
+            handleStructureDelete={handleStructureDelete}
+          />
+        </RoleTreeDrawerProvider>
       </PageContent>
     </PageContainer>
   );

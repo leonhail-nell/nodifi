@@ -16,6 +16,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
+  RoleTreeDrawerProvider,
   RoleTreeListView,
   useDeleteNode,
   useNotifications,
@@ -198,16 +199,18 @@ export const BusinessApplicationDefaultView = () => {
               </Stack>
             </Stack>
 
-            <RoleTreeListView
-              isReadOnly={applicationData.factFindLocked}
-              roleTree={applicationData.roleTree}
-              partKindId={NodifiEnumKindsPart.SpecialPurposeVehicle}
-              application={application}
-              currentStructureId={structure}
-              handleNodeClick={handleNodeClick}
-              handleNodeDelete={handleNodeDelete}
-              handleStructureDelete={handleStructureDelete}
-            />
+            <RoleTreeDrawerProvider application={application}>
+              <RoleTreeListView
+                isReadOnly={applicationData.factFindLocked}
+                roleTree={applicationData.roleTree}
+                partKindId={NodifiEnumKindsPart.SpecialPurposeVehicle}
+                application={application}
+                currentStructureId={structure}
+                handleNodeClick={handleNodeClick}
+                handleNodeDelete={handleNodeDelete}
+                handleStructureDelete={handleStructureDelete}
+              />
+            </RoleTreeDrawerProvider>
           </Stack>
         )}
 

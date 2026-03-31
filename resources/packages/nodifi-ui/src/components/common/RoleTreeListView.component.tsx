@@ -4,12 +4,8 @@ import { Button, List, Stack, Tab, Tabs, ToggleButton, ToggleButtonGroup, Typogr
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { Modal } from '../../constants';
-import { useCurrentUser, useModal } from '../../hooks';
-import { useRoleTreeViewModeContext } from '../../providers';
+import { useRoleTreeDrawerActions, useRoleTreeViewModeContext } from '../../providers';
 import { EntityStructurePartKind } from '../../types';
-import { AddBusinessToEntityStructureDrawerContainer } from '../Applications/AddBusinessToEntityStructureDrawerContainer.component';
-import { AddPersonToEntityStructureDrawerContainer } from '../Applications/AddPersonToEntityStructureDrawerContainer.component';
 import { AddStructureMenu } from '../Applications/AddStructureMenu.component';
 import { EditSpvDialog } from '../Blocks/CommercialLending/Discovery/EditSpvDialog.component';
 import { EditGuarantorDialog } from '../Blocks/EditGuarantorDialog.component';
@@ -38,41 +34,8 @@ export const RoleTreeListView = ({
   handleStructureDelete,
 }: RoleTreeListViewProps) => {
   const { setViewMode } = useRoleTreeViewModeContext();
-  const { isNewCrm } = useCurrentUser();
+  const { onAddPerson: handleAddPerson, onAddBusiness: handleAddBusiness } = useRoleTreeDrawerActions();
   const [editPurposeNode, setEditPurposeNode] = useState<{ id: string; purpose: string } | null>(null);
-  const [entityState, setEntityState] = useState<{ parentPartId: string; partKindId: EntityStructurePartKind } | null>(
-    null
-  );
-  const [openPersonDrawer, closePersonDrawer, isPersonDrawerOpen] = useModal(Modal.AddStructureIndividualDrawer);
-  const [openBusinessDrawer, closeBusinessDrawer, isBusinessDrawerOpen] = useModal(
-    Modal.AddStructureOrganisationDrawer
-  );
-
-  const handleAddPerson = useCallback(
-    (parentPartId: string, partKindId: EntityStructurePartKind) => {
-      setEntityState({ parentPartId, partKindId });
-      openPersonDrawer();
-    },
-    [openPersonDrawer]
-  );
-
-  const handleAddBusiness = useCallback(
-    (parentPartId: string, partKindId: EntityStructurePartKind) => {
-      setEntityState({ parentPartId, partKindId });
-      openBusinessDrawer();
-    },
-    [openBusinessDrawer]
-  );
-
-  const handlePersonDrawerClose = useCallback(() => {
-    closePersonDrawer();
-    setEntityState(null);
-  }, [closePersonDrawer]);
-
-  const handleBusinessDrawerClose = useCallback(() => {
-    closeBusinessDrawer();
-    setEntityState(null);
-  }, [closeBusinessDrawer]);
 
   const tabLabel = useCallback((node: App.ApplicationForms.RoleTree.Data.Responses.NodeData, isActive: boolean) => {
     return (
@@ -210,30 +173,6 @@ export const RoleTreeListView = ({
       >
         Show Tree View
       </Button>
-
-      {entityState?.partKindId && (
-        <>
-          <AddPersonToEntityStructureDrawerContainer
-            open={isPersonDrawerOpen}
-            onClose={handlePersonDrawerClose}
-            application={application}
-            parentPartId={entityState?.parentPartId}
-            partKindId={entityState.partKindId}
-            onSuccess={handlePersonDrawerClose}
-            canAccessCrm={isNewCrm}
-          />
-
-          <AddBusinessToEntityStructureDrawerContainer
-            open={isBusinessDrawerOpen}
-            onClose={handleBusinessDrawerClose}
-            application={application}
-            parentPartId={entityState?.parentPartId}
-            partKindId={entityState.partKindId}
-            onSuccess={handleBusinessDrawerClose}
-            canAccessCrm={isNewCrm}
-          />
-        </>
-      )}
     </Stack>
   );
 };
