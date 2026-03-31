@@ -52,7 +52,7 @@ export const BankStatementsBegin = ({ onBegin, individuals, businesses }: BankSt
 
         <Stack direction="row" spacing={1}>
           <DescriptionOutlined color="primary" />
-          <Typography sx={{ opacity: 0.6 }}>One time ready-only view of your bank statements</Typography>
+          <Typography sx={{ opacity: 0.6 }}>One time read-only view of your bank statements</Typography>
         </Stack>
 
         <Stack direction="row" spacing={1}>

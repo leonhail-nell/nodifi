@@ -17,7 +17,7 @@ export const BankStatementsSecurityInformation = () => {
 
       <Stack direction="row" spacing={1}>
         <DescriptionOutlined color="primary" />
-        <Typography color={'text.secondary'}>One time ready-only view of your bank statements</Typography>
+        <Typography color={'text.secondary'}>One time read-only view of your bank statements</Typography>
       </Stack>
 
       <Stack direction="row" spacing={1}>
