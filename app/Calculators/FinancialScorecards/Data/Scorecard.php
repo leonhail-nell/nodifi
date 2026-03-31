@@ -29,6 +29,8 @@ class Scorecard extends CalculatorInput
         public DataCollection $periods,
         #[DataCollectionOf(CollectedIncomeExpenseAdjustment::class)]
         public DataCollection $collectedIncomeExpenseAdjustments,
+        #[DataCollectionOf(CollectedIncomeExpenseAdjustment::class)]
+        public DataCollection $collectedOtherIncomeExpenseAdjustments,
         #[DataCollectionOf(Period::class)]
         public ?DataCollection $collectedPeriods = null,
     ) {
@@ -40,6 +42,7 @@ class Scorecard extends CalculatorInput
         $properties['businessName'] = $properties['businessName'] ?? '' ?: '';
         $properties['businessId'] = $properties['businessId'] ?? '' ?: '';
         $properties['collectedIncomeExpenseAdjustments'] = $properties['collectedIncomeExpenseAdjustments'] ?? [] ?: [];
+        $properties['collectedOtherIncomeExpenseAdjustments'] = $properties['collectedOtherIncomeExpenseAdjustments'] ?? [] ?: [];
 
         return $properties;
     }
@@ -48,6 +51,9 @@ class Scorecard extends CalculatorInput
     {
         /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment> */
         $collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect($data['collectedIncomeExpenseAdjustments'] ?? [], DataCollection::class);
+
+        /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment> */
+        $collectedOtherIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect($data['collectedOtherIncomeExpenseAdjustments'] ?? [], DataCollection::class);
 
         /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\Period> $collectedPeriods */
         $collectedPeriods = Period::collect($data['collectedPeriods'] ?? [], DataCollection::class);
@@ -59,6 +65,7 @@ class Scorecard extends CalculatorInput
             description: $data['description'] ?? '',
             toYear: $data['toYear'],
             collectedIncomeExpenseAdjustments: $collectedIncomeExpenseAdjustments,
+            collectedOtherIncomeExpenseAdjustments: $collectedOtherIncomeExpenseAdjustments,
             periodType: PeriodType::from($data['periodType']),
             periods: Period::fromRequest(new DataCollection(Period::class, collect($data['periods'])->sortByDesc('year')->values())),
             collectedPeriods: $collectedPeriods,
@@ -70,6 +77,9 @@ class Scorecard extends CalculatorInput
         /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment> */
         $collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect($request->input('collectedIncomeExpenseAdjustments') ?? [], DataCollection::class);
 
+        /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment> */
+        $collectedOtherIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect($request->input('collectedOtherIncomeExpenseAdjustments') ?? [], DataCollection::class);
+
         return new static(
             businessName: $request->input('businessName') ?? '',
             businessId: $request->input('businessId') ?? '',
@@ -77,6 +87,7 @@ class Scorecard extends CalculatorInput
             description: $request->input('description') ?? '',
             toYear: $request->input('toYear'),
             collectedIncomeExpenseAdjustments: $collectedIncomeExpenseAdjustments,
+            collectedOtherIncomeExpenseAdjustments: $collectedOtherIncomeExpenseAdjustments,
             periodType: $request->enum('periodType', PeriodType::class),
             periods: Period::fromRequest(new DataCollection(Period::class, $request->input('periods'))),
             collectedPeriods: Period::collect($request->input('collectedPeriods'), DataCollection::class),
@@ -93,6 +104,7 @@ class Scorecard extends CalculatorInput
             description: '',
             toYear: (string) Date::today()->year,
             collectedIncomeExpenseAdjustments: new DataCollection(CollectedIncomeExpenseAdjustment::class, []),
+            collectedOtherIncomeExpenseAdjustments: new DataCollection(CollectedIncomeExpenseAdjustment::class, []),
             periods: Period::collect([
                 Period::blank(),
             ], DataCollection::class),
@@ -117,6 +129,7 @@ class Scorecard extends CalculatorInput
             description: $this->description,
             toYear: (string) $periods->keys()->max(),
             collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments->merge($scorecard->collectedIncomeExpenseAdjustments),
+            collectedOtherIncomeExpenseAdjustments: $this->collectedOtherIncomeExpenseAdjustments->merge($scorecard->collectedOtherIncomeExpenseAdjustments),
             periods: Period::collect(
                 $periods->transform(fn (Collection $periods) => $periods->reduce(
                     fn (Period $carry, Period $period) => $carry->aggregate($period),
@@ -137,6 +150,7 @@ class Scorecard extends CalculatorInput
             description: $this->description,
             toYear: $this->toYear,
             collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
+            collectedOtherIncomeExpenseAdjustments: $this->collectedOtherIncomeExpenseAdjustments,
             periods: $this->periods,
         );
     }
@@ -151,6 +165,7 @@ class Scorecard extends CalculatorInput
             description: $this->description,
             toYear: $this->toYear,
             collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
+            collectedOtherIncomeExpenseAdjustments: $this->collectedOtherIncomeExpenseAdjustments,
             periods: $this->periods,
         );
     }

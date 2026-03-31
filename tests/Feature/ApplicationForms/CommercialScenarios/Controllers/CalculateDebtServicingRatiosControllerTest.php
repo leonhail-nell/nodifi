@@ -278,6 +278,7 @@ describe(CalculateDebtServicingRatiosController::class, function () {
                 numberOfPeriods: '1',
                 periodType: PeriodType::Financial,
                 collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
+                collectedOtherIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
                 periods: Period::collect([$scorecard->input->periods->first()], DataCollection::class),
                 toYear: '2024',
             ),

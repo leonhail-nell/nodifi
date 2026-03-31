@@ -58,6 +58,7 @@ describe('Financial scorecard pdf data', function () {
             description: 'description',
             toYear: '2024',
             collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
+            collectedOtherIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
             periods: Period::collect([period('2024', DataType::Interim, '3'), period('2023', DataType::Interim, '3')], DataCollection::class),
         );
 

@@ -77,6 +77,15 @@ class AnnualiseFinancialPeriodRequest extends FormRequest
             'incomeExpenseAdjustments.*.amount' => [
                 'nullable',
             ],
+            'otherIncomeExpenseAdjustments' => [
+                'array',
+            ],
+            'otherIncomeExpenseAdjustments.*.description' => [
+                'nullable',
+            ],
+            'otherIncomeExpenseAdjustments.*.amount' => [
+                'nullable',
+            ],
             'ownersSalaryAdjustments' => [
                 'required',
                 'numeric',

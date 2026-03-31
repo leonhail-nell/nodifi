@@ -41,6 +41,9 @@ class Period extends Data
     #[WithoutValidation]
     public readonly Money $totalIncomeExpenseAdjustments;
 
+    #[WithoutValidation]
+    public readonly Money $totalOtherIncomeExpenseAdjustments;
+
     public function __construct(
         public string $year,
         public DataType $dataType,
@@ -59,8 +62,13 @@ class Period extends Data
         public ?Money $amortisationAmount = null,
         #[DataCollectionOf(IncomeExpenseAdjustment::class)]
         public ?DataCollection $incomeExpenseAdjustments = null,
+        #[DataCollectionOf(IncomeExpenseAdjustment::class)]
+        public ?DataCollection $otherIncomeExpenseAdjustments = null,
     ) {
         $this->totalIncomeExpenseAdjustments = $this->sumAdjustments($incomeExpenseAdjustments ?? new DataCollection(IncomeExpenseAdjustment::class, []));
+        $this->totalOtherIncomeExpenseAdjustments = self::sumAdjustments(
+            $otherIncomeExpenseAdjustments ?? new DataCollection(IncomeExpenseAdjustment::class, [])
+        );
         $this->amortisationAmount = $amortisationAmount ?? Money::make(0);
         $this->grossProfit = $this->grossProfit();
         $this->grossMargin = $this->grossMargin();
@@ -90,6 +98,7 @@ class Period extends Data
                 depreciationAmount: $period->depreciationAmount,
                 amortisationAmount: $period->amortisationAmount,
                 incomeExpenseAdjustments: $period->incomeExpenseAdjustments,
+                otherIncomeExpenseAdjustments: $period->otherIncomeExpenseAdjustments,
                 ownersSalaryAdjustments: $period->ownersSalaryAdjustments,
                 dividends: $period->dividends,
                 balanceSheet: $period->balanceSheet,
@@ -116,6 +125,7 @@ class Period extends Data
             annualisationCommentary: null,
             amortisationAmount: Money::make(0),
             incomeExpenseAdjustments: null,
+            otherIncomeExpenseAdjustments: null,
         );
     }
 
@@ -150,6 +160,9 @@ class Period extends Data
             incomeExpenseAdjustments: is_null($this->incomeExpenseAdjustments)
                 ? null
                 : $this->incomeExpenseAdjustments->map(fn (IncomeExpenseAdjustment $incomeExpense) => $incomeExpense->toAnnual($this->numberOfMonths)),
+            otherIncomeExpenseAdjustments: is_null($this->otherIncomeExpenseAdjustments)
+                ? null
+                : $this->otherIncomeExpenseAdjustments->map(fn (IncomeExpenseAdjustment $adjustment) => $adjustment->toAnnual($this->numberOfMonths)),
             ownersSalaryAdjustments: $this->toAnnual($this->ownersSalaryAdjustments),
             dividends: $this->toAnnual($this->dividends),
         );
@@ -172,6 +185,8 @@ class Period extends Data
             interestPaid: $this->interestPaid->add($period->interestPaid),
             incomeExpenseAdjustments: ($this->incomeExpenseAdjustments ?? new DataCollection(IncomeExpenseAdjustment::class, []))
                 ->merge($period->incomeExpenseAdjustments ?? new DataCollection(IncomeExpenseAdjustment::class, [])),
+            otherIncomeExpenseAdjustments: ($this->otherIncomeExpenseAdjustments ?? new DataCollection(IncomeExpenseAdjustment::class, []))
+                ->merge($period->otherIncomeExpenseAdjustments ?? new DataCollection(IncomeExpenseAdjustment::class, [])),
             depreciationAmount: $this->depreciationAmount->add($period->depreciationAmount),
             amortisationAmount: Money::make($this->amortisationAmount)->add(Money::make($period->amortisationAmount)),
             ownersSalaryAdjustments: $this->ownersSalaryAdjustments->add($period->ownersSalaryAdjustments),

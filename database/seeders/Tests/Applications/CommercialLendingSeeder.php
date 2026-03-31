@@ -368,6 +368,7 @@ class CommercialLendingSeeder extends Seeder
                 toYear: '2024',
                 periodType: PeriodType::Financial,
                 collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
+                collectedOtherIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
                 periods: Period::collect([
                     new Period(
                         year: '2020',
@@ -532,6 +533,7 @@ class CommercialLendingSeeder extends Seeder
                 toYear: '2024',
                 periodType: PeriodType::Financial,
                 collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
+                collectedOtherIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
                 periods: Period::collect([
                     new Period(
                         year: '2020',

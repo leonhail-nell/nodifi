@@ -38,6 +38,39 @@ uses(TenantedTestCase::class)
 
 describe('Financial Scorecard calculator', function () {
     beforeEach(function () {
+        $this->collectedOtherIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect([
+            [
+                'id' => 'other-adjustment-1',
+                'description' => 'my first other adjustment',
+                'amount' => '0',
+                'periods' => [
+                    [
+                        'year' => '2020',
+                        'amount' => '100',
+                    ],
+                    [
+                        'year' => '2022',
+                        'amount' => '50',
+                    ],
+                ],
+            ],
+            [
+                'id' => 'other-adjustment-2',
+                'description' => 'my second other adjustment',
+                'amount' => '0',
+                'periods' => [
+                    [
+                        'year' => '2020',
+                        'amount' => '200',
+                    ],
+                    [
+                        'year' => '2021',
+                        'amount' => '-75',
+                    ],
+                ],
+            ],
+        ], DataCollection::class);
+
         $this->collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect([
             [
                 'id' => 'income-adjustment-1',
@@ -81,7 +114,8 @@ describe('Financial Scorecard calculator', function () {
             description: "Mike's Elite Crayon Emporium",
             toYear: '2024',
             periods: Period::collect([periodCle2020(), periodCle2021()], DataCollection::class),
-            collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class)
+            collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
+            collectedOtherIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
         );
         expect(new FinancialAnalysisData($scorecard))
             ->profitabilities->toHaveCount(2)
@@ -412,6 +446,7 @@ describe('Financial Scorecard calculator', function () {
             description: 'description',
             toYear: '2022',
             collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
+            collectedOtherIncomeExpenseAdjustments: $this->collectedOtherIncomeExpenseAdjustments,
             periods: Period::fromRequest(Period::collect([
                 periodCle2020(),
                 periodCle2021(),
@@ -426,6 +461,7 @@ describe('Financial Scorecard calculator', function () {
             description: 'child description',
             toYear: '2023',
             collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
+            collectedOtherIncomeExpenseAdjustments: $this->collectedOtherIncomeExpenseAdjustments,
             periods: Period::fromRequest(Period::collect([
                 periodCle2021(),
                 period('2022', DataType::Finalised),
@@ -662,6 +698,7 @@ describe('Financial Scorecard calculator', function () {
             description: 'description',
             toYear: '2022',
             collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
+            collectedOtherIncomeExpenseAdjustments: $this->collectedOtherIncomeExpenseAdjustments,
             periods: Period::fromRequest(
                 Period::collect([
                     period('2020'),
@@ -678,6 +715,7 @@ describe('Financial Scorecard calculator', function () {
             description: 'child description',
             toYear: '2023',
             collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
+            collectedOtherIncomeExpenseAdjustments: $this->collectedOtherIncomeExpenseAdjustments,
             periods: Period::fromRequest(Period::collect([
                 period('2021'),
                 period('2022', DataType::Finalised),
@@ -703,6 +741,124 @@ describe('Financial Scorecard calculator', function () {
             ->year->toBe('2022')
             ->totalIncomeExpenseAdjustments->toEqual(Money::make(30_000));
     });
+
+    it('computes totalOtherIncomeExpenseAdjustments correctly', function () {
+        expect(periodCle2020())
+            ->totalOtherIncomeExpenseAdjustments->toEqual(Money::make(20_000));
+
+        expect(periodCle2021())
+            ->totalOtherIncomeExpenseAdjustments->toEqual(Money::make(5_000));
+
+        expect(period('2024'))
+            ->totalOtherIncomeExpenseAdjustments->toEqual(Money::make(20_000));
+    });
+
+    it('can annualise other income expense adjustments', function () {
+        $period = period('2024', DataType::Interim, '3');
+
+        expect($period->annualise())
+            ->totalOtherIncomeExpenseAdjustments->toEqual(Money::make(80_000));
+    });
+
+    it('calculates other income expense adjustments in aggregate', function () {
+        $consolidatedGroup = new Scorecard(
+            businessName: 'Consolidated Group',
+            businessId: 'id',
+            numberOfPeriods: '12',
+            periodType: PeriodType::Financial,
+            description: 'description',
+            toYear: '2022',
+            collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
+            collectedOtherIncomeExpenseAdjustments: $this->collectedOtherIncomeExpenseAdjustments,
+            periods: Period::fromRequest(
+                Period::collect([
+                    period('2020'),
+                    period('2021'),
+                ], DataCollection::class)
+            ),
+        );
+
+        $aggregateChild = new Scorecard(
+            businessName: 'Aggregated Child',
+            businessId: 'id',
+            numberOfPeriods: '12',
+            periodType: PeriodType::Financial,
+            description: 'child description',
+            toYear: '2023',
+            collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
+            collectedOtherIncomeExpenseAdjustments: $this->collectedOtherIncomeExpenseAdjustments,
+            periods: Period::fromRequest(Period::collect([
+                period('2021'),
+                period('2022', DataType::Finalised),
+            ], DataCollection::class)),
+        );
+
+        expect($aggregated = $consolidatedGroup->aggregate($aggregateChild))
+            ->numberOfPeriods->toBe('3')
+            ->periods->toHaveCount(3)
+
+            ->and($aggregated->periods[0])
+            ->year->toBe('2020')
+            ->totalOtherIncomeExpenseAdjustments->toEqual(Money::make(20_000))
+
+            ->and($aggregated->periods[1])
+            ->year->toBe('2021')
+            ->totalOtherIncomeExpenseAdjustments->toEqual(Money::make(40_000))
+
+            ->and($aggregated->periods[2])
+            ->year->toBe('2022')
+            ->totalOtherIncomeExpenseAdjustments->toEqual(Money::make(20_000));
+    });
+
+    it('maps other income expense adjustments from scorecard request', function () {
+        $scorecard = Scorecard::fromRequest(new FinancialScorecardRequest([
+            'businessName' => 'This is business test',
+            'toYear' => '2024',
+            'id' => '123',
+            'numberOfPeriods' => '1',
+            'periodType' => PeriodType::Financial->value,
+            'collectedIncomeExpenseAdjustments' => [],
+            'collectedOtherIncomeExpenseAdjustments' => CollectedIncomeExpenseAdjustment::collect([
+                [
+                    'id' => 'other-adjustment-1',
+                    'description' => 'my first other adjustment',
+                    'periods' => [
+                        [
+                            'year' => '2025',
+                            'amount' => '50',
+                        ],
+                        [
+                            'year' => '2024',
+                            'amount' => '30',
+                        ],
+                    ],
+                ],
+                [
+                    'id' => 'other-adjustment-2',
+                    'description' => 'my second other adjustment',
+                    'periods' => [
+                        [
+                            'year' => '2025',
+                            'amount' => '10',
+                        ],
+                        [
+                            'year' => '2024',
+                            'amount' => '20',
+                        ],
+                    ],
+                ],
+            ], DataCollection::class),
+            'periods' => [period('2024', DataType::Interim)->toArray()],
+        ]));
+
+        $adjustment = $scorecard->collectedOtherIncomeExpenseAdjustments->toCollection()->first();
+
+        expect($adjustment)
+            ->toBeInstanceOf(CollectedIncomeExpenseAdjustment::class)
+            ->and($adjustment->id)->toBe('other-adjustment-1')
+            ->and($adjustment->description)->toBe('my first other adjustment')
+            ->and($adjustment->periods)->toHaveCount(2);
+    });
 });
 
 function periodCle2020(): Period
@@ -727,6 +883,18 @@ function periodCle2020(): Period
                 'id' => '2',
                 'description' => 'Rent',
                 'amount' => 30_000,
+            ],
+        ], DataCollection::class),
+        otherIncomeExpenseAdjustments: IncomeExpenseAdjustment::collect([
+            [
+                'id' => '1',
+                'description' => 'Other adjustment 1',
+                'amount' => 5000,
+            ],
+            [
+                'id' => '2',
+                'description' => 'Other adjustment 2',
+                'amount' => 15000,
             ],
         ], DataCollection::class),
         ownersSalaryAdjustments: Money::make(-150_000),
@@ -772,6 +940,18 @@ function periodCle2021(): Period
                 'id' => '2',
                 'description' => 'Rent',
                 'amount' => -13_000,
+            ],
+        ], DataCollection::class),
+        otherIncomeExpenseAdjustments: IncomeExpenseAdjustment::collect([
+            [
+                'id' => '1',
+                'description' => 'Other adjustment 1',
+                'amount' => -3000,
+            ],
+            [
+                'id' => '2',
+                'description' => 'Other adjustment 2',
+                'amount' => 8000,
             ],
         ], DataCollection::class),
         ownersSalaryAdjustments: Money::make(-150_000),
@@ -821,6 +1001,18 @@ function period(
                 'id' => '2',
                 'description' => 'Rent',
                 'amount' => 20000,
+            ],
+        ], DataCollection::class),
+        otherIncomeExpenseAdjustments: IncomeExpenseAdjustment::collect([
+            [
+                'id' => '1',
+                'description' => 'Other adjustment 1',
+                'amount' => 5000,
+            ],
+            [
+                'id' => '2',
+                'description' => 'Other adjustment 2',
+                'amount' => 15000,
             ],
         ], DataCollection::class),
         ownersSalaryAdjustments: Money::make(30_000),

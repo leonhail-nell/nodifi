@@ -51,9 +51,9 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 
     protected function setUp(): void
     {
-        $this->travelTo('2017-06-15');
-
         parent::setUp();
+
+        $this->travelTo('2017-06-15');
 
         Storage::fake();
 

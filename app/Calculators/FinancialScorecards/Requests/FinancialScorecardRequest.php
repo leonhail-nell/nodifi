@@ -59,6 +59,29 @@ class FinancialScorecardRequest extends CalculatorInputRequest
                 'required',
                 'numeric',
             ],
+            'collectedOtherIncomeExpenseAdjustments' => [
+                'sometimes',
+                'array',
+            ],
+            'collectedOtherIncomeExpenseAdjustments.*.id' => [
+                'required',
+                'string',
+            ],
+            'collectedOtherIncomeExpenseAdjustments.*.description' => [
+                'nullable',
+                'string',
+            ],
+            'collectedOtherIncomeExpenseAdjustments.*.periods' => [
+                'array',
+            ],
+            'collectedOtherIncomeExpenseAdjustments.*.periods.*.year' => [
+                'required',
+                'date_format:Y',
+            ],
+            'collectedOtherIncomeExpenseAdjustments.*.periods.*.amount' => [
+                'required',
+                'numeric',
+            ],
             'periods' => [
                 'present',
                 'array',
