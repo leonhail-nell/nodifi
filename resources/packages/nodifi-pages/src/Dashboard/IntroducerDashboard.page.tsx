@@ -4,6 +4,7 @@ import {
   ConversionRatesSection,
   DateFormat,
   DealOverviewSection,
+  FinancialYearSection,
   LayoutGrid,
   LayoutGridItem,
   PageContainer,
@@ -14,6 +15,7 @@ import {
   useGetCrmDashboardActiveDeals,
   useGetCrmDashboardConversionRates,
   useGetCrmDashboardDealOverview,
+  useGetCrmDashboardFinancialYear,
   useIntroducerGroups,
 } from '@nodifi/ui';
 import { endOfDay, format, startOfMonth } from 'date-fns';
@@ -75,6 +77,12 @@ const IntroducerDashboard = () => {
     to: endDate && !isNaN(endDate.getTime()) ? format(endDate, DateFormat.YEAR_MONTH_DAY) : null,
   });
 
+  const { data: financialYear, isFetching: isFetchingFinancialYear } = useGetCrmDashboardFinancialYear({
+    introducerType,
+    introducerGroupIds,
+    groupByIntroducer: true,
+  });
+
   return (
     <PageContainer size="xl" disableGutters={false}>
       <PageHeader>
@@ -134,6 +142,8 @@ const IntroducerDashboard = () => {
             onStartDateChange={setStartDate}
             onEndDateChange={setEndDate}
           />
+
+          <FinancialYearSection isLoading={isFetchingFinancialYear} data={financialYear} />
         </Stack>
       </PageContent>
     </PageContainer>

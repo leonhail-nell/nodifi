@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Crm\Actions\Reports\FinancialYearNewDealsReport;
 use App\Enums\Leads\Source;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\User;
 use Illuminate\Support\Facades\Date;
@@ -364,6 +365,112 @@ it('returns all months as empty arrays when no applications exist', function () 
 
     $result = app(FinancialYearNewDealsReport::class)->__invoke(
         brokerGroup: $user->defaultGroup,
+    );
+
+    expect($result)->toEqual([
+        ['Jul', []],
+        ['Aug', []],
+        ['Sep', []],
+        ['Oct', []],
+        ['Nov', []],
+        ['Dec', []],
+        ['Jan', []],
+        ['Feb', []],
+        ['Mar', []],
+        ['Apr', []],
+        ['May', []],
+        ['Jun', []],
+    ]);
+});
+
+it('groups results by introducer name', function () {
+    Date::setTestNow('2026-03-11');
+
+    $user = User::factory()->newcrm()->create();
+
+    $introducerGroupA = Group::factory()
+        ->introducer()
+        ->create(['name' => 'Finance Co']);
+
+    $introducerUserA = User::factory()
+        ->active()
+        ->create(['default_group_id' => $introducerGroupA->id]);
+
+    $introducerGroupB = Group::factory()
+        ->introducer()
+        ->create(['name' => 'Loans Inc']);
+
+    $introducerUserB = User::factory()
+        ->active()
+        ->create(['default_group_id' => $introducerGroupB->id]);
+
+    Application::factory()
+        ->times(3)
+        ->state([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $introducerUserA->id,
+        ])
+        ->create();
+
+    Application::factory()
+        ->times(2)
+        ->state([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $introducerUserB->id,
+        ])
+        ->create();
+
+    $result = app(FinancialYearNewDealsReport::class)->__invoke(
+        brokerGroup: $user->defaultGroup,
+        introducerGroups: collect([$introducerGroupA, $introducerGroupB]),
+        groupByIntroducer: true,
+    );
+
+    expect($result)->toEqual([
+        ['Jul', []],
+        ['Aug', []],
+        ['Sep', []],
+        ['Oct', []],
+        ['Nov', []],
+        ['Dec', []],
+        ['Jan', []],
+        ['Feb', []],
+        ['Mar', [
+            ['Finance Co', 3],
+            ['Loans Inc', 2],
+        ]],
+        ['Apr', []],
+        ['May', []],
+        ['Jun', []],
+    ]);
+});
+
+it('returns no results when an empty introducer groups collection is passed', function () {
+    Date::setTestNow('2026-03-11');
+
+    $user = User::factory()->newcrm()->create();
+
+    $introducerGroup = Group::factory()
+        ->introducer()
+        ->create(['name' => 'Finance Co']);
+
+    $introducerUser = User::factory()
+        ->active()
+        ->create(['default_group_id' => $introducerGroup->id]);
+
+    Application::factory()
+        ->state([
+            'group_id' => $user->defaultGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $introducerUser->id,
+        ])
+        ->createMany(3);
+
+    $result = app(FinancialYearNewDealsReport::class)->__invoke(
+        brokerGroup: $user->defaultGroup,
+        introducerGroups: collect([]),
     );
 
     expect($result)->toEqual([

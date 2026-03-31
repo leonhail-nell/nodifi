@@ -21,11 +21,21 @@ class FinancialYearSettlementsReport
     public function __invoke(
         Group $brokerGroup,
         ?Collection $brokers = null,
+        ?Collection $introducerGroups = null,
+        bool $groupByIntroducer = false,
     ) {
         $thisFinancialYear = DB::table('applications')
             // Filters.
-            ->where('group_id', $brokerGroup->id)
-            ->when(filled($brokers), fn ($q) => $q->whereIn('owner_user_id', $brokers?->pluck('id')))
+            ->where('applications.group_id', $brokerGroup->id)
+            ->when(! $groupByIntroducer, fn ($q) => $q
+                ->leftJoin('leads', 'leads.application_id', '=', 'applications.id')
+            )
+            ->when(filled($brokers), fn ($q) => $q->whereIn('applications.owner_user_id', $brokers?->pluck('id')))
+            ->when(! is_null($introducerGroups), fn ($q) => $q
+                ->leftJoin('users as introducer_users', 'introducer_users.id', '=', 'applications.referred_by_id')
+                ->leftJoin('groups as introducer_groups', 'introducer_groups.id', '=', 'introducer_users.default_group_id')
+                ->whereIn('introducer_groups.id', $introducerGroups?->pluck('id'))
+            )
             ->where('applications.status', ApplicationStatus::closedWon())
             ->whereBetween('applications.settlement_date', [
                 self::startOfFinancialYear(now()),
@@ -33,16 +43,22 @@ class FinancialYearSettlementsReport
             ])
 
             // Grouping.
-            ->leftJoin('leads', 'leads.application_id', '=', 'applications.id')
-            ->leftJoin('loans', 'loans.application_id', '=', 'applications.id')
-            ->selectRaw('DATE_FORMAT(applications.settlement_date, "%b") as month, leads.source as source, COUNT(*) as application_count')
+            ->selectRaw(
+                $groupByIntroducer
+                ? 'DATE_FORMAT(applications.settlement_date, "%b") as month, introducer_groups.name as source, COUNT(*) as application_count'
+                : 'DATE_FORMAT(applications.settlement_date, "%b") as month, leads.source as source, COUNT(*) as application_count')
             ->groupByRaw('month, source')
             ->get();
 
         $lastFinancialYear = DB::table('applications')
             // Filters.
-            ->where('group_id', $brokerGroup->id)
-            ->when(filled($brokers), fn ($q) => $q->whereIn('owner_user_id', $brokers?->pluck('id')))
+            ->where('applications.group_id', $brokerGroup->id)
+            ->when(filled($brokers), fn ($q) => $q->whereIn('applications.owner_user_id', $brokers?->pluck('id')))
+            ->when(filled($introducerGroups), fn ($q) => $q
+                ->leftJoin('users as introducer_users', 'introducer_users.id', '=', 'applications.referred_by_id')
+                ->leftJoin('groups as introducer_groups', 'introducer_groups.id', '=', 'introducer_users.default_group_id')
+                ->whereIn('introducer_groups.id', $introducerGroups?->pluck('id'))
+            )
             ->where('applications.status', ApplicationStatus::closedWon())
             ->whereBetween('applications.settlement_date', [
                 self::startOfFinancialYear(now()->subYear()),
