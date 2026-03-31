@@ -100,7 +100,9 @@ class User extends Resource
             Select::make('Platform')
                 ->required()
                 ->options(array_flip(Platform::options()))
-                ->default(fn () => Platform::Nodifi->value),
+                ->default(fn () => Platform::Nodifi->value)
+                ->sortable()
+                ->filterable(),
 
             Boolean::make('Active')
                 ->filterable()
