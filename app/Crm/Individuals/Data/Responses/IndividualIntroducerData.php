@@ -86,7 +86,7 @@ class IndividualIntroducerData extends Data
                 ->first()
                 ?->display_name ?: '',
             introducerEmail: $introducerUser->userSetting?->introducer_email ?: '',
-            introducerPhone: $introducerUser->userSetting?->introducer_phone?->formatted() ?: '',
+            introducerPhone: $introducerUser->userSetting?->introducer_phone?->value() ?: '',
             applications: $notWonApplications
                 ->sortByDesc->created_at
                 ->take(5)

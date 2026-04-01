@@ -1,11 +1,12 @@
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
 import LoginIcon from '@mui/icons-material/Login';
-import { Alert, Box, Stack, Typography } from '@mui/material';
+import { Alert, Box, IconButton, Stack, Typography } from '@mui/material';
 import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
 import { CrmEnumsIntroducerCategory } from '@nodifi/types';
-import { useMemo } from 'react';
-import { useNavigate } from 'react-router';
+import { useCallback, useMemo } from 'react';
+import { useNavigate, useParams } from 'react-router';
 import { AssetFinanceExchangeLogo } from '../../constants';
 import { NewCrmInsightItem } from '../../types';
 import { ApplicationsTable } from '../common/ApplicationsTable.component';
@@ -25,6 +26,7 @@ export const OrganisationIntroducerContent = ({
   isSoleTrader?: boolean;
 }) => {
   const navigate = useNavigate();
+  const { individual } = useParams();
 
   const insightsData: NewCrmInsightItem[] = useMemo(
     () =>
@@ -38,11 +40,27 @@ export const OrganisationIntroducerContent = ({
     [introducerData]
   );
 
+  const showSoleTraderEditButton = useMemo(
+    () => isSoleTrader && introducerData.isActive && !introducerData.isAfx,
+    [introducerData.isActive, introducerData.isAfx, isSoleTrader]
+  );
+
   const introducerCategoryText = useMemo(() => {
     return introducerData.introducerCategory === CrmEnumsIntroducerCategory.Other
       ? `${introducerData.introducerCategory} - ${introducerData.introducerOtherCategory}`
       : introducerData.introducerCategory;
   }, [introducerData.introducerOtherCategory, introducerData.introducerCategory]);
+
+  const handleEditSoleTraderIntroducer = useCallback(() => {
+    if (individual) {
+      navigate(
+        paths.individuals.individual.introducer.introducer.edit.href(individual, introducerData.introducerUserId),
+        {
+          state: { isSoleTrader: true },
+        }
+      );
+    }
+  }, [individual, introducerData.introducerUserId, navigate]);
 
   return (
     <Stack spacing={3}>
@@ -65,14 +83,21 @@ export const OrganisationIntroducerContent = ({
       )}
       <InsightsSection insights={insightsData} />
       <Typography variant={'h4'}>Introducer Details</Typography>
-      <LayoutGrid breakPoints={{ xs: 12, sm: 3 }}>
+      <LayoutGrid breakPoints={{ xs: 12, sm: 4 }}>
         <KeyValue icon={LocationOnOutlined} keyText={'Agreement Type'} valueText={introducerData.agreementType} />
         <KeyValue icon={LocalPhoneOutlined} keyText={'Introducer Category'} valueText={introducerCategoryText} />
-        <KeyValue
-          icon={LoginIcon}
-          keyText={'Referral Portal'}
-          valueText={introducerData.isReferralPortalActive ? 'Active' : 'Inactive'}
-        />
+        <Stack spacing={1} direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+          <KeyValue
+            icon={LoginIcon}
+            keyText={'Referral Portal'}
+            valueText={introducerData.isReferralPortalActive ? 'Active' : 'Inactive'}
+          />
+          {showSoleTraderEditButton && (
+            <IconButton onClick={handleEditSoleTraderIntroducer}>
+              <EditOutlinedIcon color="info" />
+            </IconButton>
+          )}
+        </Stack>
       </LayoutGrid>
       <Stack>
         <Typography variant={'body2'} color={'textSecondary'}>

@@ -36,19 +36,36 @@ import {
 import { getServerError } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router';
+import { useLocation, useParams } from 'react-router';
 import { useNavigate } from 'react-router-dom';
 
 const EditIntroducerDetails = () => {
   const { individual, introducer } = useParams();
+  const location = useLocation();
   const { data, isSuccess, isLoading: isGetLoading } = useGetIndividualIntroducers(individual, { throwOnError: true });
   const { addNotification } = useNotifications();
 
   const navigate = useNavigate();
 
+  const isSoleTrader = useMemo(() => location.state?.isSoleTrader, [location.state]);
+  const backLink = useMemo(() => {
+    if (location.state?.isSoleTrader) {
+      return '../../sole-trader';
+    }
+
+    return paths.individuals.individual.introducer.introducer.href(individual, introducer);
+  }, [location.state, individual, introducer]);
+
   const introducerData = useMemo(
-    () => (data?.introducerUsers ? data.introducerUsers.find((user) => user.id === introducer) : null),
-    [data, introducer]
+    () =>
+      isSoleTrader
+        ? data?.soleTraderIntroducerGroup
+          ? data?.soleTraderIntroducerGroup
+          : null
+        : data?.introducerUsers
+          ? data.introducerUsers.find((user) => user.id === introducer)
+          : null,
+    [data, introducer, isSoleTrader]
   );
 
   const methods = useForm<EditIndividualIntroducerSchemaType>({
@@ -137,7 +154,7 @@ const EditIntroducerDetails = () => {
               description: 'Successfully updated introducer details.',
               severity: 'success',
             });
-            navigate(paths.individuals.individual.introducer.introducer.href(individual, introducer));
+            navigate(backLink);
           },
           onError: (error) => {
             addNotification({
@@ -148,7 +165,7 @@ const EditIntroducerDetails = () => {
         }
       );
     })();
-  }, [individual, introducer, handleSubmit, navigate, updateIntroducer, addNotification]);
+  }, [individual, introducer, handleSubmit, navigate, updateIntroducer, addNotification, backLink]);
 
   const handleCreateAccount = useCallback(() => {
     if (!individual || !introducer) return;
@@ -264,7 +281,7 @@ const EditIntroducerDetails = () => {
               description: 'Successfully disabled introducer.',
               severity: 'success',
             });
-            navigate(paths.individuals.individual.introducer.introducer.href(individual, introducer));
+            navigate(backLink);
           },
           onError: (error) => {
             addNotification({
@@ -275,7 +292,7 @@ const EditIntroducerDetails = () => {
         }
       );
     }
-  }, [disableIntroducer, individual, introducer, addNotification, navigate]);
+  }, [disableIntroducer, individual, introducer, addNotification, navigate, backLink]);
 
   if (isGetLoading || !isSuccess) {
     return <PageLoader isLoading />;
@@ -284,10 +301,7 @@ const EditIntroducerDetails = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          title={'Back'}
-          to={paths.individuals.individual.introducer.introducer.href(individual, introducer)}
-        />
+        <NavigationBack title={'Back'} to={backLink} />
         <PageTitle title={'Edit Introducer Details'} />
       </PageHeader>
       <PageContent>
@@ -302,7 +316,7 @@ const EditIntroducerDetails = () => {
                 height={'32px'}
                 iconSize="small"
               />
-              <KeyValue keyText={'Organisation'} valueText={introducerData?.organisationName} />
+              <KeyValue keyText={'Organisation'} valueText={introducerData?.organisationName ?? ''} />
             </Stack>
             <Stack>
               <Typography variant={'label'}>Role</Typography>

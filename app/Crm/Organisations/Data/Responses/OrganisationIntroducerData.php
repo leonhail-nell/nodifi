@@ -7,6 +7,7 @@ namespace App\Crm\Organisations\Data\Responses;
 use App\Crm\Data\Responses\ApplicationRowData;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
+use App\Crm\Enums\PortalAccountStatus;
 use App\Data\Data;
 use App\Enablement\Support\LoanDetails;
 use App\Models\Application\Application;
@@ -22,6 +23,9 @@ class OrganisationIntroducerData extends Data
     public function __construct(
         public string $id,
         public string $organisationId,
+        public string $organisationName,
+        public string $introducerUserId,
+        public ?PortalAccountStatus $portalAccountStatus,
         public string $name,
         public bool $isActive,
         public bool $isAfx,
@@ -32,6 +36,10 @@ class OrganisationIntroducerData extends Data
         public ?IntroducerCategory $introducerCategory,
         public string $introducerOtherCategory,
         public bool $isReferralPortalActive,
+        /** @var string[] */
+        public array $roles,
+        public string $introducerEmail,
+        public string $introducerPhone,
         public string $introducerPrimaryEmail,
         public string $introducerSecondaryEmail,
         public string $introducerBankAccountNumber,
@@ -61,11 +69,12 @@ class OrganisationIntroducerData extends Data
             ->whereHas('referredBy', fn ($query) => $query->where('default_group_id', $introducerGroup->id))
             ->get() : collect();
 
-        $brokerGroup = $organisation->owningBrokerGroup;
-
         return new self(
             id: $introducerGroup?->id ?: '',
             organisationId: $organisation->id,
+            organisationName: $organisation->display_name,
+            introducerUserId: '',
+            portalAccountStatus: null,
             name: $organisation->display_name,
             isActive: $introducerGroup?->active ?: false,
             isAfx: $organisation->introducer_agreement_type === IntroducerAgreementType::AFX,
@@ -84,6 +93,9 @@ class OrganisationIntroducerData extends Data
             introducerCategory: $organisation->introducer_category,
             introducerOtherCategory: $organisation->introducer_other_category ?: '',
             isReferralPortalActive: $introducerGroup?->active ?: false,
+            roles: [],
+            introducerEmail: '',
+            introducerPhone: '',
             introducerPrimaryEmail: $organisation->introducer_primary_email ?: '',
             introducerSecondaryEmail: $organisation->introducer_secondary_email ?: '',
             introducerBankAccountName: $organisation->introducer_bank_account_name ?: '',
@@ -114,6 +126,10 @@ class OrganisationIntroducerData extends Data
 
     public static function fromSoleTrader(Individual $individual): self
     {
+        $introducerUser = $individual->introducerUsers->first();
+
+        $defaultGroup = $introducerUser?->defaultGroupOrFail();
+
         $introducerGroup = $individual
             ->sole_trader_introducer_group
             ?->load([
@@ -129,7 +145,16 @@ class OrganisationIntroducerData extends Data
 
         return new self(
             id: $introducerGroup?->id ?: '',
-            organisationId: '',
+            organisationId: $defaultGroup
+                ?->introducerOrganisations
+                ->first()
+                ?->id ?: '',
+            organisationName: $defaultGroup
+                ?->introducerOrganisations
+                ->first()
+                ?->display_name ?: '',
+            introducerUserId: $introducerUser?->id ?: '',
+            portalAccountStatus: $introducerUser ? PortalAccountStatus::fromUser($introducerUser, $brokerGroup) : null,
             name: $individual->display_name,
             isActive: $introducerGroup?->active ?: false,
             isAfx: $introducerGroup?->usesAfx() ?: false,
@@ -148,6 +173,12 @@ class OrganisationIntroducerData extends Data
             introducerCategory: $individual->introducer_category,
             introducerOtherCategory: $individual->introducer_other_category ?: '',
             isReferralPortalActive: $introducerGroup?->active ?: false,
+            roles: collect([
+                $introducerUser?->userSetting?->introducer ? 'Introducer' : '',
+                $introducerUser?->userSetting?->introducer_support ? 'Support' : '',
+            ])->filter()->values()->all(),
+            introducerEmail: $introducerUser?->userSetting?->introducer_email ?: '',
+            introducerPhone: $introducerUser?->userSetting?->introducer_phone?->value() ?: '',
             introducerPrimaryEmail: $individual->introducer_primary_email ?: '',
             introducerSecondaryEmail: $individual->introducer_secondary_email ?: '',
             introducerBankAccountName: $individual->introducer_bank_account_name ?: '',

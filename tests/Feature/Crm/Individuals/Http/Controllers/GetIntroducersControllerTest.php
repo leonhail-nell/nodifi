@@ -101,6 +101,10 @@ it('returns individual introducer data for an individual sole trader', function 
         ]))
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())
+            ->soleTraderIntroducerGroup->portalAccountStatus->toBe(PortalAccountStatus::Enabled->value)
+            ->soleTraderIntroducerGroup->introducerEmail->toBe('introducer@example.com')
+            ->soleTraderIntroducerGroup->introducerPhone->toBe('0400000000')
+            ->soleTraderIntroducerGroup->roles->toContain('Introducer')
             ->soleTraderIntroducerGroup->not->toBeNull()
             ->soleTraderIntroducerGroup->isActive->toBeTrue()
             ->soleTraderIntroducerGroup->isAfx->toBeFalse()
@@ -186,7 +190,7 @@ it('returns individual introducer data for an individual that is not a sole trad
             ->introducerUsers->{0}->totalCommissions->currency->toBe('$0.00')
             ->introducerUsers->{0}->organisationName->toBe($organisation->display_name)
             ->introducerUsers->{0}->introducerEmail->toBe('introducer@example.com')
-            ->introducerUsers->{0}->introducerPhone->toBe('0412 345 678')
+            ->introducerUsers->{0}->introducerPhone->toBe('0412345678')
             ->introducerUsers->{0}->applications->toBe([])
             ->introducerUsers->{0}->loans->toBe([])
         );
@@ -268,6 +272,7 @@ it('returns individual introducer data for an individual that is a sole trader, 
         ->tap(fn ($response) => expect($response->json())
             ->soleTraderIntroducerGroup->not->toBeNull()
             ->soleTraderIntroducerGroup->isActive->toBeTrue()
+            ->soleTraderIntroducerGroup->organisationName->toBe($organisation->display_name)
             ->soleTraderIntroducerGroup->agreementType->toBe(IntroducerAgreementType::AFX->value)
             ->soleTraderIntroducerGroup->introducerCategory->toBe(IntroducerCategory::Lawyer->value)
             ->soleTraderIntroducerGroup->introducerPrimaryEmail->toBe('sole-trader@example.test')
@@ -283,7 +288,7 @@ it('returns individual introducer data for an individual that is a sole trader, 
             ->introducerUsers->{0}->roles->toContain('Support')
             ->introducerUsers->{0}->organisationName->toBe($organisation->display_name)
             ->introducerUsers->{0}->introducerEmail->toBe('org-user@example.com')
-            ->introducerUsers->{0}->introducerPhone->toBe('0400 333 444')
+            ->introducerUsers->{0}->introducerPhone->toBe('0400333444')
         );
 });
 
