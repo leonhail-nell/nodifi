@@ -33,6 +33,8 @@ class GetIntroducerApplicationsRequest extends FormRequest implements HasPaginat
         return [
             'description',
             'updated_at',
+            'status',
+            'lender',
         ];
     }
 }

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Crm\Data\Responses;
 
+use App\Crm\Deals\Enum\DealRole;
 use App\Data\Data;
+use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
 use App\Models\Crm\RelatedContact;
@@ -73,6 +75,32 @@ final class RelatedApplicationRowData extends Data
             status: $contact->application->status,
             lender: $contact->application->loan?->lender_name,
             lastUpdated: $contact->application->updated_at,
+        );
+    }
+
+    public static function fromApplication(Application $application): self
+    {
+        return new self(
+            id: $application->id,
+            applicationGuid: $application->guid,
+            enquiryReference: $application->enquiry_reference ?? '',
+            roles: $application->people
+                ->flatMap(fn (Person $person) => $person->parentParts->pluck('kind.name'))
+                ->filter()
+                ->unique()
+                ->values()
+                ->concat($application->relatedContacts
+                    ->flatMap(fn (RelatedContact $contact) => $contact->roles->map(fn (DealRole $role) => $role->value
+                    ))->unique()
+                    ->values())
+                ->unique()
+                ->values()
+                ->all(),
+            applicant: $application->name,
+            description: $application->display_description,
+            status: $application->status,
+            lender: $application->loan?->lender_name,
+            lastUpdated: $application->updated_at,
         );
     }
 }

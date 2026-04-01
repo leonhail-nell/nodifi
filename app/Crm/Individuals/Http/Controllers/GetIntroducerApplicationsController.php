@@ -5,56 +5,59 @@ declare(strict_types=1);
 namespace App\Crm\Individuals\Http\Controllers;
 
 use App\Crm\Data\Responses\ApplicationRowData;
+use App\Crm\Individuals\Concerns\FiltersApplicationInfo;
 use App\Crm\Individuals\Http\Requests\GetIntroducerApplicationsRequest;
 use App\Models\Crm\Individual;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\User;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Str;
 use Spatie\LaravelData\PaginatedDataCollection;
 
 final readonly class GetIntroducerApplicationsController
 {
+    use FiltersApplicationInfo;
+
     public function __invoke(
+        GetIntroducerApplicationsRequest $request,
         Individual $individual,
         User $introducerUser,
-        GetIntroducerApplicationsRequest $request,
     ) {
-        $group = $request->authenticatedUser()->defaultGroupOrFail();
-        $query = $group->applications()
-            ->with([
-                'owner',
-                'loan',
-            ])
-            ->where('referred_by_id', $introducerUser->id)
-            ->where(function ($query) {
-                $query->whereNull('status')
-                    ->orWhere('status', '!=', (string) ApplicationStatus::closedWon());
-            })
-            ->when(
-                $request->filled('filter'),
-                function (Builder $query) use ($request) {
-                    $normalizedFilter = Str::of($request->input('filter') ?: '')
-                        ->trim()
-                        ->lower();
-
-                    return $query->where(fn ($query) => $query
-                        ->orWhereRaw('LOWER(enquiry_reference) LIKE ?', '%'.$normalizedFilter.'%')
-                        ->orWhereRaw('LOWER(description) LIKE ?', '%'.$normalizedFilter.'%')
-                    );
-                }
-            )
-            ->when(
-                $request->has('sort'),
-                fn (Builder $query) => $query->orderBy($request->sortField(), $request->sortOrder()),
-                fn (Builder $query) => $query->orderByDesc('updated_at')
-            );
-
         return ApplicationRowData::collect(
-            $query->paginate(
-                perPage: $request->rowsPerPage(),
-                page: $request->page(),
-            ),
+            $request->authenticatedUser()
+                ->defaultGroupOrFail()
+                ->applications()
+                ->with([
+                    'owner',
+                    'loan',
+                    'loan.actualLender',
+                ])
+                ->tap(fn (Builder $query) => $this->applyWithLenderJoin($query))
+                ->where('referred_by_id', $introducerUser->id)
+                ->where(function ($query) {
+                    $query->whereNull('status')
+                        ->orWhere('status', '!=', (string) ApplicationStatus::closedWon());
+                })
+                ->when(
+                    $request->filled('filter'),
+                    fn (Builder $query) => $this->applySearchByTerm($query, $request->string('filter')->trim()->toString())
+                )
+                ->when(
+                    $request->has('sort'),
+                    function (Builder $query) use ($request) {
+                        $sortField = match ($request->sortField()) {
+                            'description' => 'applications.description',
+                            'lender' => 'lenders.name',
+                            'status' => 'applications.status',
+                            default => 'applications.updated_at',
+                        };
+
+                        $query->orderBy($sortField, $request->sortOrder());
+                    },
+                    fn (Builder $query) => $query->orderByDesc('applications.updated_at')
+                )->paginate(
+                    perPage: $request->rowsPerPage(),
+                    page: $request->page(),
+                ),
             PaginatedDataCollection::class
         );
     }

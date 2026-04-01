@@ -85,6 +85,7 @@ const Applications = () => {
       columnHelper.accessor('status', {
         header: 'Status',
         size: 100,
+        enableSorting: true,
       }),
       columnHelper.accessor('lender', {
         header: 'Lender',
@@ -100,6 +101,7 @@ const Applications = () => {
             />
           </Stack>
         ),
+        enableSorting: true,
       }),
       columnHelper.accessor('lastUpdated', {
         header: 'Last Updated',
@@ -128,8 +130,8 @@ const Applications = () => {
   }
 
   return (
-    <PageContainer disableGutters={false} size="xl">
-      <PageHeader>
+    <PageContainer size={false}>
+      <PageHeader paddingX={{ xs: 1, sm: 2 }}>
         <PageTitle
           variant={'flexible'}
           startAdornment={
@@ -151,7 +153,6 @@ const Applications = () => {
           onChange={(value) => setFilters({ filter: value })}
           onSearch={handleSearch}
           enableViews={false}
-          sx={{ p: 0 }}
         />
         <NodifiTable
           slotProps={{

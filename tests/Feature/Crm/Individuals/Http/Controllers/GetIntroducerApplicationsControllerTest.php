@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Crm\Individuals\Http\Controllers;
 
+use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Application\Lender;
 use App\Models\Crm\Individual;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\User;
@@ -47,18 +49,23 @@ beforeEach(function () {
 
     // Application 1: Referred by introducer
     $this->app1 = Application::factory()
-        ->owned($this->broker)
+        ->owned($this->broker)->withLoan()
         ->create([
             'group_id' => $this->brokerGroup->id,
             'description' => 'Education Loan for University',
             'enquiry_reference' => 'ENQ-12345',
             'referred_by_id' => $this->introducerUser->id,
         ]);
+    $this->app1->loan->update([
+        'actual_lender_id' => Lender::where('slug', LenderSlug::Westpac->value)->value('id'),
+    ]);
     $this->app1->update(['status' => ApplicationStatus::submitted()]);
 
     // Application 2: Referred by SOMEONE ELSE - should NOT be included
     $this->app2 = Application::factory()
         ->owned($this->broker)
+        ->withLoan()
+
         ->create([
             'group_id' => $this->brokerGroup->id,
             'referred_by_id' => User::factory()->create()->id,
@@ -78,13 +85,25 @@ beforeEach(function () {
 
     // Application 4: Referred by introducer
     $this->app4 = Application::factory()
-        ->owned($this->broker)
+        ->owned($this->broker)->withLoan()
+        ->withPurchases([
+            'year_of_manufacture' => 2024,
+            'make' => 'Motorbike',
+            'model' => 'Loan',
+            'variant' => 'X',
+            'purchase_price' => 10000,
+            'cash_deposit' => 0,
+            'trade_in_amount' => 0,
+            'payout_amount' => 0,
+        ])
         ->create([
             'group_id' => $this->brokerGroup->id,
-            'description' => 'Motorbike Loan',
             'enquiry_reference' => 'ENL-67890',
             'referred_by_id' => $this->introducerUser->id,
         ]);
+    $this->app4->loan->update([
+        'actual_lender_id' => Lender::where('slug', LenderSlug::Capital->value)->value('id'),
+    ]);
 
     $this->app4->update(['status' => ApplicationStatus::submitted()]);
 });
@@ -119,7 +138,7 @@ it('handles pagination', function () {
         );
 });
 
-it('can filter applications by description or enquiry reference', function () {
+it('can filter applications by description or enquiry reference or lender', function () {
     // Description part
     getJson(route('api.v2.individuals.introducers.applications', [
         'individual' => $this->individual->id,
@@ -139,6 +158,16 @@ it('can filter applications by description or enquiry reference', function () {
         ->assertOk()
         ->assertJsonCount(1, 'data')
         ->assertJsonPath('data.0.id', $this->app4->id);
+
+    // Lender
+    getJson(route('api.v2.individuals.introducers.applications', [
+        'individual' => $this->individual->id,
+        'introducerUser' => $this->introducerUser->id,
+        'filter' => 'cap',
+    ]))
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.id', $this->app4->id);
 });
 
 it('can sort applications', function () {
@@ -150,8 +179,8 @@ it('can sort applications', function () {
         'order' => 1,
     ]))
         ->assertOk()
-        ->assertJsonPath('data.0.id', $this->app1->id)
-        ->assertJsonPath('data.1.id', $this->app4->id);
+        ->assertJsonPath('data.0.id', $this->app4->id)
+        ->assertJsonPath('data.1.id', $this->app1->id);
 
     // Sort by description DESC
     getJson(route('api.v2.individuals.introducers.applications', [
@@ -161,6 +190,40 @@ it('can sort applications', function () {
         'order' => 0,
     ]))
         ->assertOk()
+        ->assertJsonPath('data.0.id', $this->app1->id)
+        ->assertJsonPath('data.1.id', $this->app4->id);
+
+    // Sort by updated_at ASC
+    getJson(route('api.v2.individuals.introducers.applications', [
+        'individual' => $this->individual->id,
+        'introducerUser' => $this->introducerUser->id,
+        'sort' => 'updated_at',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->assertJsonPath('data.0.id', $this->app1->id)
+        ->assertJsonPath('data.1.id', $this->app4->id);
+
+    // Sort by updated_at DESC
+    getJson(route('api.v2.individuals.introducers.applications', [
+        'individual' => $this->individual->id,
+        'introducerUser' => $this->introducerUser->id,
+        'sort' => 'updated_at',
+        'order' => 0,
+    ]))
+        ->assertOk()
+        ->assertJsonPath('data.0.id', $this->app4->id)
+        ->assertJsonPath('data.1.id', $this->app1->id);
+
+    // Sort by lender ASC
+    getJson(route('api.v2.individuals.introducers.applications', [
+        'individual' => $this->individual->id,
+        'introducerUser' => $this->introducerUser->id,
+        'sort' => 'lender',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->assertJsonCount(2, 'data')
         ->assertJsonPath('data.0.id', $this->app4->id)
         ->assertJsonPath('data.1.id', $this->app1->id);
 });

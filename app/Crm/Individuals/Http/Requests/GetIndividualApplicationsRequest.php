@@ -33,6 +33,9 @@ class GetIndividualApplicationsRequest extends FormRequest implements HasPaginat
         return [
             'description',
             'updated_at',
+            'applicant',
+            'status',
+            'lender',
         ];
     }
 }

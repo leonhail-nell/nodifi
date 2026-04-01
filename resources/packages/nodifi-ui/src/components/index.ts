@@ -916,6 +916,7 @@ export {
   parseAsDealListView,
   parseAsSortField,
   parseAsSortOrder,
+  parseAsSortOrderLiteral,
 } from './common/FilterSidebar';
 export type {
   DealsFilterErrors,
