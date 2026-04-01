@@ -25,6 +25,7 @@ it('returns the user', function () {
                 'scenarios' => false,
                 'applicationForms' => false,
                 'equifax' => false,
+                'financialAnalysisCommentary' => false,
                 'integrations' => false,
                 'internalUserFeatures' => true,
                 'canCreateReferral' => false,

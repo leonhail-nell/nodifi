@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
+use App\Features\FinancialAnalysisCommentary;
 use App\Features\NodifiInsightsConsole;
 use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -22,6 +23,7 @@ class UserFeatureData
         public bool $internalUserFeatures,
         public bool $canCreateReferral,
         public bool $nodifiInsightsConsole,
+        public bool $financialAnalysisCommentary,
     ) {}
 
     public static function fromUser(User $user): self
@@ -37,6 +39,7 @@ class UserFeatureData
             internalUserFeatures: (bool) $user->isInternal(),
             canCreateReferral: $user->canCreateDirectReferral(),
             nodifiInsightsConsole: $user->features()->active(NodifiInsightsConsole::class),
+            financialAnalysisCommentary: $user->features()->active(FinancialAnalysisCommentary::class),
         );
     }
 }
