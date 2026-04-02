@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators\Data\FinancialAnalysis;
 
+use App\Calculators\FinancialScorecards\Concerns\ValidatesConsecutiveYears;
 use App\Calculators\FinancialScorecards\Data\BusinessValuationData;
 use App\Calculators\FinancialScorecards\Data\Period;
 use App\Data\Data;
@@ -16,6 +17,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 #[TypeScript]
 class BusinessValueData extends Data
 {
+    use ValidatesConsecutiveYears;
+
     public readonly Money $indicativeValuationAveEbitda;
 
     /**
@@ -25,6 +28,7 @@ class BusinessValueData extends Data
         public string $comments,
         #[DataCollectionOf(BusinessValuationData::class)]
         public DataCollection $data,
+        public bool $canGenerateCommentary,
     ) {
         $this->indicativeValuationAveEbitda = $data->toCollection()
             ->pluck('indicativeValuation')
@@ -38,11 +42,13 @@ class BusinessValueData extends Data
 
     public static function fromFinancialAnalysis(
         FinancialAnalysis $analysis,
-    ): static {
-        return new static(
+    ): self {
+        $periods = $analysis->calculator->input->periods->toCollection();
+
+        return new self(
             comments: $analysis->business_value ?: '',
             data: BusinessValuationData::collect(
-                $analysis->calculator->input->periods->toCollection()
+                $periods
                     ->sortByDesc('year')
                     ->take(4)
                     ->map(fn (Period $period) => new BusinessValuationData(
@@ -52,7 +58,8 @@ class BusinessValueData extends Data
                     ))
                     ->values(),
                 DataCollection::class,
-            )
+            ),
+            canGenerateCommentary: self::hasMinimumConsecutiveYears($periods, requiredConsecutive: 2),
         );
     }
 }

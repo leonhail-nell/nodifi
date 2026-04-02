@@ -104,6 +104,7 @@ use App\Equifax\Controllers\SubmitApplicationBusinessReportController;
 use App\Equifax\Controllers\SubmitApplicationPpsrController;
 use App\Equifax\Controllers\SummaryEquifaxReportsController;
 use App\Equifax\Http\Middleware\AuthoriseEquifax;
+use App\Features\FinancialAnalysisCommentary;
 use App\Features\InternalUser;
 use App\Http\Controllers\Api\Abr\SearchAbnController;
 use App\Http\Controllers\Api\Abr\SearchAcnController;
@@ -419,6 +420,10 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                         ->name('financial-analysis.update');
                     Route::post('financial-scorecard/{calculator:id}/financial-analysis/indicative-valuation', FinancialScorecards\CalculateIndicativeValuation::class)
                         ->name('calculate-indicative-valuation');
+
+                    Route::post('financial-scorecard/{calculator:id}/financial-analysis/{section}/generate-commentary', FinancialScorecards\GenerateFinancialAnalysisCommentaryController::class)
+                        ->name('generate-financial-analysis-commentary')
+                        ->middleware(EnsureFeaturesAreActive::using(FinancialAnalysisCommentary::class));
                 });
 
                 Route::prefix('enquiry')->name('enquiry.')->group(function () {

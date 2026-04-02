@@ -6,6 +6,8 @@ namespace Tests\Unit\Calculators;
 
 use App\Calculators\Data\FinancialAnalysis\BusinessValueData;
 use App\Calculators\Data\FinancialAnalysis\CashFlowData;
+use App\Calculators\Data\FinancialAnalysis\FundingAndServicingData;
+use App\Calculators\Data\FinancialAnalysis\ProfitabilityData;
 use App\Calculators\FinancialScorecards\Data\Annualisation\BalanceSheet as AnnualisedBalanceSheet;
 use App\Calculators\FinancialScorecards\Data\Annualisation\BalanceSheetReview;
 use App\Calculators\FinancialScorecards\Data\Annualisation\Variations;
@@ -568,6 +570,7 @@ describe('Financial Scorecard calculator', function () {
 
         expect(BusinessValueData::from($analysis))
             ->comments->toBe($analysis->business_value)
+            ->canGenerateCommentary->toBeTrue()
             ->data->toHaveCount(4)
             ->data->where('year', '2024')->first()->indicativeValuation->toEqual(Money::make(1_063_544))
             ->data->where('year', '2023')->first()->indicativeValuation->toEqual(Money::make(1_063_544))
@@ -617,12 +620,60 @@ describe('Financial Scorecard calculator', function () {
             ->create();
 
         expect(CashFlowData::fromFinancialAnalysis($analysis, FinancialAnalysisData::fromScorecard($analysis->calculator->input)))
+            ->canGenerateCommentary->toBeTrue()
             ->cashFlowData->toHaveCount(5)
             ->cashFlowData->last()->year->toBe('2020')
             ->cashFlowData->last()->cashReceivedFromCustomers->toBeNull()
             ->cashFlowData->last()->cashPaidToSuppliers->toBeNull()
             ->cashFlowData->last()->grossCashMargin->toBeNull()
             ->cashFlowData->last()->netCashProfit->toBeNull();
+    });
+
+    it('sets canGenerateCommentary to true for profitability with consecutive years', function () {
+        $analysis = FinancialAnalysis::factory()
+            ->for(Calculator::factory()->financialScorecard())
+            ->create();
+
+        expect(ProfitabilityData::fromFinancialAnalysis($analysis, FinancialAnalysisData::fromScorecard($analysis->calculator->input)))
+            ->canGenerateCommentary->toBeTrue();
+    });
+
+    it('sets canGenerateCommentary to true for funding and servicing with consecutive years', function () {
+        $analysis = FinancialAnalysis::factory()
+            ->for(Calculator::factory()->financialScorecard())
+            ->create();
+
+        expect(FundingAndServicingData::fromFinancialAnalysis($analysis))
+            ->canGenerateCommentary->toBeTrue();
+    });
+
+    it('sets canGenerateCommentary to false when only a single period exists', function () {
+        $analysis = FinancialAnalysis::factory()
+            ->for(Calculator::factory()->financialScorecard())
+            ->create();
+
+        $scorecard = $analysis->calculator->input;
+        $scorecard->periods = Period::collect(
+            $scorecard->periods->toCollection()->take(1),
+            DataCollection::class,
+        );
+        $scorecard->numberOfPeriods = '1';
+        $analysis->calculator->update(['input' => $scorecard]);
+        $analysis->refresh();
+
+        $financialAnalysisData = FinancialAnalysisData::fromScorecard($analysis->calculator->input);
+
+        expect(ProfitabilityData::fromFinancialAnalysis($analysis, $financialAnalysisData))
+            ->canGenerateCommentary->toBeFalse();
+
+        expect(CashFlowData::fromFinancialAnalysis($analysis, $financialAnalysisData))
+            ->canGenerateCommentary->toBeFalse();
+
+        expect(FundingAndServicingData::fromFinancialAnalysis($analysis))
+            ->canGenerateCommentary->toBeFalse();
+
+        expect(BusinessValueData::from($analysis))
+            ->canGenerateCommentary->toBeFalse();
     });
 
     it('maps the income expense adjustments from scorecard request', function () {
