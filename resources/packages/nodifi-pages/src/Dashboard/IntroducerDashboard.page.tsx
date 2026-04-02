@@ -17,6 +17,7 @@ import {
   useGetCrmDashboardConversionRates,
   useGetCrmDashboardDealOverview,
   useGetCrmDashboardFinancialYear,
+  useGetPipelineNotSettledIntroducerAggregates,
   useGetPipelineSettlementIntroducerAggregates,
   useIntroducerGroups,
 } from '@nodifi/ui';
@@ -85,6 +86,13 @@ const IntroducerDashboard = () => {
 
   const { data: pipelineSettlementAggregates, isFetching: isFetchingPipelineSettlementAggregates } =
     useGetPipelineSettlementIntroducerAggregates({
+      lastMonth: filters.lastMonth ?? false,
+      introducerType,
+      introducerGroupIds,
+    });
+
+  const { data: pipelineNotSettledAggregates, isFetching: isFetchingPipelineNotSettledAggregates } =
+    useGetPipelineNotSettledIntroducerAggregates({
       lastMonth: filters.lastMonth ?? false,
       introducerType,
       introducerGroupIds,
@@ -162,8 +170,8 @@ const IntroducerDashboard = () => {
             settlements={pipelineSettlementAggregates}
             isSettlementsLoading={isFetchingPipelineSettlementAggregates}
             onViewMoreSettlements={() => console.log('navigate')}
-            projected={pipelineSettlementAggregates}
-            isNotSettledLoading={isFetchingPipelineSettlementAggregates}
+            projected={pipelineNotSettledAggregates}
+            isNotSettledLoading={isFetchingPipelineNotSettledAggregates}
             onViewMoreNotSettled={() => console.log('navigate')}
             lastMonth={filters.lastMonth ?? false}
             onLastMonthChange={(value) => setFilters({ lastMonth: value })}
