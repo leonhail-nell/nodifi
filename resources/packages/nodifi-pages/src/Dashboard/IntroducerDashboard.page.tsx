@@ -5,6 +5,7 @@ import {
   DateFormat,
   DealOverviewSection,
   FinancialYearSection,
+  IntroducerPipelineSection,
   LayoutGrid,
   LayoutGridItem,
   PageContainer,
@@ -16,12 +17,17 @@ import {
   useGetCrmDashboardConversionRates,
   useGetCrmDashboardDealOverview,
   useGetCrmDashboardFinancialYear,
+  useGetPipelineSettlementIntroducerAggregates,
   useIntroducerGroups,
 } from '@nodifi/ui';
 import { endOfDay, format, startOfMonth } from 'date-fns';
+import { useQueryStates } from 'nuqs';
 import { useMemo, useState } from 'react';
+import { dashboardConfig } from './dashboardConfig';
 
 const IntroducerDashboard = () => {
+  const [filters, setFilters] = useQueryStates(dashboardConfig);
+
   const [introducerType, setIntroducerType] = useState<TypeOfCrmDashboardEnumsIntroducerFilterType | undefined>(
     CrmDashboardEnumsIntroducerFilterType.Both
   );
@@ -46,8 +52,8 @@ const IntroducerDashboard = () => {
   );
 
   const introducerGroupIds = useMemo(
-    () => (selectedGroups.length ? selectedGroups : filteredGroups).map((g) => g.groupId),
-    [selectedGroups, filteredGroups]
+    () => (selectedGroups.length ? selectedGroups : []).map((g) => g.groupId),
+    [selectedGroups]
   );
 
   const handleIntroducerTypeChange = (
@@ -76,6 +82,13 @@ const IntroducerDashboard = () => {
     from: startDate && !isNaN(startDate.getTime()) ? format(startDate, DateFormat.YEAR_MONTH_DAY) : null,
     to: endDate && !isNaN(endDate.getTime()) ? format(endDate, DateFormat.YEAR_MONTH_DAY) : null,
   });
+
+  const { data: pipelineSettlementAggregates, isFetching: isFetchingPipelineSettlementAggregates } =
+    useGetPipelineSettlementIntroducerAggregates({
+      lastMonth: filters.lastMonth ?? false,
+      introducerType,
+      introducerGroupIds,
+    });
 
   const { data: financialYear, isFetching: isFetchingFinancialYear } = useGetCrmDashboardFinancialYear({
     introducerType,
@@ -141,6 +154,19 @@ const IntroducerDashboard = () => {
             endDate={endDate}
             onStartDateChange={setStartDate}
             onEndDateChange={setEndDate}
+          />
+
+          <Divider sx={{ mx: 1, my: 2 }} />
+
+          <IntroducerPipelineSection
+            settlements={pipelineSettlementAggregates}
+            isSettlementsLoading={isFetchingPipelineSettlementAggregates}
+            onViewMoreSettlements={() => console.log('navigate')}
+            projected={pipelineSettlementAggregates}
+            isNotSettledLoading={isFetchingPipelineSettlementAggregates}
+            onViewMoreNotSettled={() => console.log('navigate')}
+            lastMonth={filters.lastMonth ?? false}
+            onLastMonthChange={(value) => setFilters({ lastMonth: value })}
           />
 
           <FinancialYearSection isLoading={isFetchingFinancialYear} data={financialYear} />

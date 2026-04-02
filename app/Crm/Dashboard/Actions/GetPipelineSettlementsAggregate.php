@@ -36,7 +36,7 @@ final readonly class GetPipelineSettlementsAggregate implements PipelineAggregat
 
     public function apply(bool $lastMonth, Builder $query): Builder
     {
-        $inMonth = $lastMonth ? Date::now()->subMonth() : Date::now();
+        $inMonth = $lastMonth ? Date::now()->subMonthNoOverflow() : Date::now();
 
         return $query
             ->where('applications.status', ApplicationStatus::closedWon())

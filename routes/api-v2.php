@@ -928,6 +928,12 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::get('not-settled', Dashboard\GetPipelineNotSettledController::class)->name('not-settled');
             });
         });
+
+        Route::prefix('introducer')->name('introducer.')->group(function () {
+            Route::prefix('pipeline')->name('pipeline.')->group(function () {
+                Route::get('settlements', Dashboard\GetPipelineSettlementIntroducerAggregatesController::class)->name('settlements');
+            });
+        });
     });
 
     Route::prefix('calculators')->name('calculators.')->group(function () {

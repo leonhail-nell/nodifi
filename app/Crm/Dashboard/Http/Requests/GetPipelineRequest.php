@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Dashboard\Http\Requests;
 
+use App\Crm\Dashboard\Concerns\FiltersIntroducerGroups;
 use App\Rules\Ruleset;
 use App\Rules\UserAccessible;
 use App\User;
@@ -12,6 +13,8 @@ use Illuminate\Support\Collection;
 
 final class GetPipelineRequest extends FormRequest
 {
+    use FiltersIntroducerGroups;
+
     public function __construct(private UserAccessible $userAccessible) {}
 
     public function rules(): array
@@ -22,6 +25,7 @@ final class GetPipelineRequest extends FormRequest
                 'boolean',
             ],
             ...Ruleset::accessibleUsers($this->userAccessible),
+            ...Ruleset::introducerGroups(),
         ];
     }
 

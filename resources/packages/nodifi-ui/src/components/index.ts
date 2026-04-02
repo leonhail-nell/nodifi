@@ -1,4 +1,5 @@
 // BusinessDashboard components
+
 export { BrokerPipelineSection } from './BusinessDashboard/BrokerPipelineSection.component';
 export type {
   ActiveDealsData,
@@ -14,6 +15,7 @@ export { ConversionRatesSection } from './BusinessDashboard/ConversionRatesSecti
 export { DealOverviewSection } from './BusinessDashboard/DealOverviewSection.component';
 export { FinancialYearChart } from './BusinessDashboard/FinancialYearChart.component';
 export { FinancialYearSection } from './BusinessDashboard/FinancialYearSection.component';
+export { IntroducerPipelineSection } from './BusinessDashboard/IntroducerPipelineSection.component';
 export { PipelineRowTable } from './BusinessDashboard/PipelineRowTable.component';
 export { PipelineSection } from './BusinessDashboard/PipelineSection.component';
 export { PipelineTable } from './BusinessDashboard/PipelineTable.component';
