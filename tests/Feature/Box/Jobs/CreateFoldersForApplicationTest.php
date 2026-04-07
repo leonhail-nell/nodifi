@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Queue;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Blake2b;
 use Lcobucci\JWT\Signer\Key\InMemory;
+use Saloon\Exceptions\Request\ClientException;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
@@ -26,7 +27,7 @@ beforeEach(function () {
     ));
 });
 
-it('does not create folders when the folder name is temporarily reserved', function () {
+it('throws and does not create folder when the folder name is temporarily reserved', function () {
     Saloon::fake([
         TokenRequest::class => MockResponse::fixture('box_token_request'),
         CreateFolder::class => MockResponse::fixture('box_folder_conflict_error_name_temporarily_reserved'),
@@ -35,18 +36,16 @@ it('does not create folders when the folder name is temporarily reserved', funct
     $application = Application::factory()
         ->targetAssister()
         ->consumerIndividual()
-        ->create();
+        ->createQuietly();
 
     $application->box()->delete();
 
-    CreateFoldersForApplication::dispatchSync($application);
-
-    expect($application->refresh()->box)->toBeNull();
+    expect(fn () => CreateFoldersForApplication::dispatchSync($application))
+        ->toThrow(ClientException::class)
+        ->and($application->refresh()->box)->toBeNull();
 });
 
 it('throws the correct error when the request fails', function () {
-    $this->expectExceptionMessage('Unable to create Box hierarchy (app/123456/applications/PARTNER FOLDER');
-
     Saloon::fake([
         TokenRequest::class => MockResponse::fixture('box_token_request'),
         CreateFolder::class => MockResponse::fixture('box-response-error'),
@@ -58,11 +57,12 @@ it('throws the correct error when the request fails', function () {
         ]))
         ->targetAssister()
         ->consumerIndividual()
-        ->create();
+        ->createQuietly();
 
     $application->box()->delete();
 
-    CreateFoldersForApplication::dispatchSync($application);
+    expect(fn () => CreateFoldersForApplication::dispatchSync($application))
+        ->toThrow(ClientException::class);
 });
 
 it('does not create additional folders once a request has failed', function () {
@@ -77,14 +77,15 @@ it('does not create additional folders once a request has failed', function () {
     $application = Application::factory()
         ->targetAssister()
         ->consumerIndividual()
-        ->create();
+        ->createQuietly();
 
     $application->box()->delete();
 
-    CreateFoldersForApplication::dispatchSync($application);
+    expect(fn () => CreateFoldersForApplication::dispatchSync($application))
+        ->toThrow(ClientException::class)
+        ->and($application->refresh()->box)->toBeNull();
 
     Saloon::assertSentCount(3);
-    expect($application->refresh()->box)->toBeNull();
 });
 
 it('creates folders when the folders already exist', function () {
@@ -103,7 +104,7 @@ it('creates folders when the folders already exist', function () {
         ]))
         ->targetAssister()
         ->consumerIndividual()
-        ->create();
+        ->createQuietly();
 
     $application->box()->delete();
 

@@ -64,7 +64,10 @@ class UploadBankStatementsFilesToBox implements ShouldQueue
         Application $application,
         Box $box,
     ): int {
-        CreateFoldersForApplication::dispatchSync($application);
+        retry(
+            [100, 500, 1500],
+            fn () => CreateFoldersForApplication::dispatchSync($application)
+        );
 
         throw_unless(
             filled($applicationFolder = $application->refresh()->box?->folder),

@@ -34,7 +34,10 @@ final class UploadReferralFilesToBox implements ShouldQueue
 
         $application = $this->lead->applicationOrFail();
 
-        CreateFoldersForApplication::dispatchSync($application);
+        retry(
+            [100, 500, 1500],
+            fn () => CreateFoldersForApplication::dispatchSync($application)
+        );
 
         $applicationFolder = $application->refresh()->box?->folder;
 

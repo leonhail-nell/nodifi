@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\BankStatements\Jobs\UploadBankStatementsFilesToBox;
 use App\Box\Jobs\CreateFoldersForApplication;
+use App\Models\Application\Application;
 use App\Models\Application\BankStatementCallback;
 use App\Models\Application\BankStatementRequest;
 use App\Models\Application\Box;
@@ -169,7 +170,7 @@ it('creates a box folder if the application does not have one', function () {
     ]);
 
     $request = BankStatementRequest::factory()
-        ->withApplication()
+        ->forApplication(Application::factory()->createQuietly())
         ->withRecipient()
         ->create();
 

@@ -74,7 +74,11 @@ it('can create a box folder', function () {
         MockResponse::fixture('create_box_folder_client'),
     ]);
 
-    $application = Application::factory()->targetAssister()->consumerIndividual()->create();
+    $application = Application::factory()
+        ->targetAssister()
+        ->consumerIndividual()
+        ->createQuietly();
+
     $application->box()->delete();
 
     CreateFoldersForApplication::dispatchSync($application);
@@ -97,7 +101,12 @@ it('uploads a file to box', function () {
         UploadFile::class => MockResponse::fixture('upload_testfile'),
     ]);
 
-    $application = Application::factory()->targetAssister()->withBox()->consumerIndividual()->create();
+    $application = Application::factory()
+        ->targetAssister()
+        ->withBox()
+        ->consumerIndividual()
+        ->createQuietly();
+
     $application->box()->delete();
 
     CreateFoldersForApplication::dispatch($application);
