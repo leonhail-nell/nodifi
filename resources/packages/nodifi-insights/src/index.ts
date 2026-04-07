@@ -5,6 +5,7 @@ export { ChatErrorMessage } from './components/AiChat/ChatErrorMessage.component
 export { KnowledgeBaseChatFeatureButton } from './components/AiChat/KnowledgeBaseChatFeatureButton.component';
 export * from './components/AiChat/LoadingDots.component';
 export * from './components/NodifiInsights.component';
+export { NodifiInsightsButton } from './components/NodifiInsightsButton.component';
 export { NodifiInsightsCard } from './components/NodifiInsightsCard.component';
 
 // Hooks

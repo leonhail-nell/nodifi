@@ -46,7 +46,7 @@ const FundingAndDebtServicing = () => {
     [node?.meta?.financialScorecardId, roleTree?.financialScorecardId]
   );
 
-  const { handleSubmit, control } = useFormContext<EditFinancialAnalysisSchemaType>();
+  const { handleSubmit, control, setValue } = useFormContext<EditFinancialAnalysisSchemaType>();
 
   const handleSave = useCallback(() => {
     handleSubmit(
@@ -88,7 +88,7 @@ const FundingAndDebtServicing = () => {
       </PageHeader>
 
       <PageContent>
-        <FundingAndDebtServicingContent control={control} calculator={calculator} />
+        <FundingAndDebtServicingContent control={control} calculator={calculator} setValue={setValue} />
       </PageContent>
 
       <FormulaDrawer />

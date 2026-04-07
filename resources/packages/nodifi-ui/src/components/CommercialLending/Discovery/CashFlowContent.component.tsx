@@ -1,10 +1,10 @@
 import { Box, FormControlLabel, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
-import { CalculatorsFinancialScorecardsEnumsDataType } from '@nodifi/types';
+import { NodifiInsightsButton } from '@nodifi/insights';
+import { AiEnumsFinancialAnalysisSection, CalculatorsFinancialScorecardsEnumsDataType } from '@nodifi/types';
 import { formatCurrency } from '@nodifi/utils';
 import { useMemo } from 'react';
-import { Control, Controller, useWatch } from 'react-hook-form';
-import { useParams } from 'react-router';
-import { useFinancialAnalysis } from '../../../hooks';
+import { Control, Controller, UseFormSetValue, useWatch } from 'react-hook-form';
+import { useFinancialAnalysisCommentary } from '../../../hooks';
 import { EditFinancialAnalysisSchemaType } from '../../../schemas';
 import { FinancialAnalysisTableData } from '../../../types';
 import { AnalysisTableHeader } from '../../Blocks/CommercialLending/Discovery/AnalysisTableHeader.component';
@@ -185,12 +185,26 @@ const ProfitToCashFlowComparisonTable = ({
 export const CashFlowContent = ({
   control,
   calculator,
+  setValue,
 }: {
   control: Control<EditFinancialAnalysisSchemaType>;
   calculator?: string;
+  setValue: UseFormSetValue<EditFinancialAnalysisSchemaType>;
 }) => {
-  const { application } = useParams();
-  const financialAnalysis = useFinancialAnalysis(application, calculator);
+  const {
+    financialAnalysis,
+    featureIsEnabled,
+    canGenerateCommentary,
+    isGenerating,
+    showUndo,
+    handleUndo,
+    handleGenerate,
+  } = useFinancialAnalysisCommentary({
+    section: AiEnumsFinancialAnalysisSection.CashFlow,
+    control,
+    calculator,
+    setValue,
+  });
 
   const cashFlowCharts = useWatch({ control, name: 'cashFlowCharts' });
 
@@ -248,6 +262,18 @@ export const CashFlowContent = ({
             <TextEditorField
               {...field}
               editable={true}
+              isLoading={isGenerating}
+              toolbarAction={
+                featureIsEnabled ? (
+                  <NodifiInsightsButton
+                    onClick={handleGenerate}
+                    loading={isGenerating}
+                    showUndo={showUndo}
+                    onUndo={handleUndo}
+                    disabled={!canGenerateCommentary}
+                  />
+                ) : undefined
+              }
               sx={(theme) => ({
                 minHeight: theme.spacing(25),
               })}

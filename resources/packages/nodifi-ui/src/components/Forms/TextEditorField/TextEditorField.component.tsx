@@ -1,6 +1,6 @@
 import { BoxProps } from '@mui/material';
 import { Content } from '@tiptap/react';
-import { forwardRef } from 'react';
+import { forwardRef, ReactNode } from 'react';
 import { TextEditorFieldContent } from './TextEditorFieldContent.component';
 import { TextEditorFieldProvider } from './TextEditorFieldProvider.component';
 
@@ -12,6 +12,7 @@ export interface TextEditorFieldProps extends Omit<BoxProps, 'onChange'> {
   onChange?: (value: string) => void;
   value?: Content;
   isScratchPad?: boolean;
+  toolbarAction?: ReactNode;
 }
 
 export const TextEditorField = forwardRef<HTMLDivElement | null, TextEditorFieldProps>(
@@ -24,6 +25,7 @@ export const TextEditorField = forwardRef<HTMLDivElement | null, TextEditorField
       error,
       isLoading = false,
       isScratchPad = false,
+      toolbarAction,
       ...rest
     }: TextEditorFieldProps,
     ref
@@ -36,7 +38,13 @@ export const TextEditorField = forwardRef<HTMLDivElement | null, TextEditorField
         value={value}
         isScratchPad={isScratchPad}
       >
-        <TextEditorFieldContent error={error} isLoading={isLoading} innerRef={ref} {...rest} />
+        <TextEditorFieldContent
+          error={error}
+          isLoading={isLoading}
+          innerRef={ref}
+          toolbarAction={toolbarAction}
+          {...rest}
+        />
       </TextEditorFieldProvider>
     );
   }

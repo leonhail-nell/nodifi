@@ -1,4 +1,5 @@
 import { Paper, Stack } from '@mui/material';
+import { ReactNode } from 'react';
 import { useTextEditorFieldContext } from './TextEditorFieldProvider.component';
 import { TextEditorFormattingButtons } from './TextEditorFormattingButtons.component';
 import { TextEditorLinkButtons } from './TextEditorLinkButtons.component';
@@ -7,7 +8,11 @@ import { TextEditorSelectHeading } from './TextEditorSelectHeading.component';
 import { TextEditorStyleButtons } from './TextEditorStyleButtons.component';
 import { TextEditorUnstyleButtons } from './TextEditorUnstyleButtons.component';
 
-export const TextEditorActionButtons = () => {
+interface TextEditorActionButtonsProps {
+  toolbarAction?: ReactNode;
+}
+
+export const TextEditorActionButtons = ({ toolbarAction }: TextEditorActionButtonsProps) => {
   const { isScratchPad } = useTextEditorFieldContext();
 
   if (isScratchPad) {
@@ -25,12 +30,13 @@ export const TextEditorActionButtons = () => {
         paddingBottom: theme.spacing(0.5),
       })}
     >
-      <Stack spacing={2} direction="row">
+      <Stack spacing={2} direction={'row'} alignItems={'center'}>
         <TextEditorSelectHeading />
         <TextEditorStyleButtons />
         <TextEditorFormattingButtons />
         <TextEditorLinkButtons />
         <TextEditorUnstyleButtons />
+        {toolbarAction && <Stack marginLeft={'auto'}>{toolbarAction}</Stack>}
       </Stack>
     </Paper>
   );

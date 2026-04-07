@@ -147,6 +147,7 @@ const BusinessValue = () => {
           control={control}
           calculator={calculator}
           isLoading={updateIndicativeValuationIsLoading}
+          setValue={setValue}
         />
       </PageContent>
 

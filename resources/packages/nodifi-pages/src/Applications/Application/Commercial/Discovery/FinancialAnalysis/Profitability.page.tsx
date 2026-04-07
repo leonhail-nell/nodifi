@@ -26,7 +26,7 @@ const Profitability = () => {
   const { application, node: nodeId } = useParams();
   const { data: roleTree } = useRoleTree(application);
   const { data: node } = useNode(application, nodeId);
-  const { handleSubmit, control } = useFormContext<EditFinancialAnalysisSchemaType>();
+  const { handleSubmit, control, setValue } = useFormContext<EditFinancialAnalysisSchemaType>();
   const { mutate: updateFinancialAnalysis, isPending: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
   const [openFormulas] = useModal(Modal.FormulaDrawer);
   const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
@@ -84,7 +84,7 @@ const Profitability = () => {
       </PageHeader>
 
       <PageContent>
-        <ProfitabilityContent control={control} calculator={calculator} />
+        <ProfitabilityContent control={control} calculator={calculator} setValue={setValue} />
       </PageContent>
 
       <FormulaDrawer />

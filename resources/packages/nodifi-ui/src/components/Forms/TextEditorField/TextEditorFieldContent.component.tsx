@@ -1,6 +1,6 @@
 import { Box, Skeleton, Stack, SxProps, Theme, styled } from '@mui/material';
 import { EditorContent } from '@tiptap/react';
-import { ForwardedRef, useCallback } from 'react';
+import { ForwardedRef, ReactNode, useCallback } from 'react';
 import { typography } from '../../../themes/typography';
 import { TextEditorActionButtons } from './TextEditorActionButtons.component';
 import { useTextEditorFieldContext } from './TextEditorFieldProvider.component';
@@ -100,16 +100,23 @@ interface TextEditorFieldContentProps {
   innerRef: ForwardedRef<HTMLDivElement | null>;
   error?: boolean;
   isLoading?: boolean;
+  toolbarAction?: ReactNode;
 }
 
-export const TextEditorFieldContent = ({ error, isLoading, innerRef, ...rest }: TextEditorFieldContentProps) => {
+export const TextEditorFieldContent = ({
+  error,
+  isLoading,
+  innerRef,
+  toolbarAction,
+  ...rest
+}: TextEditorFieldContentProps) => {
   const { editor, isScratchPad } = useTextEditorFieldContext();
 
   const handleFocus = useCallback(() => editor?.commands.focus(), [editor]);
 
   return (
     <TextEditorContainer error={error} isScratchPad={isScratchPad} {...rest} onClick={handleFocus}>
-      {editor && <TextEditorActionButtons />}
+      {editor && <TextEditorActionButtons toolbarAction={toolbarAction} />}
 
       {isLoading ? (
         <Stack spacing={1} sx={{ py: 1.75 }}>

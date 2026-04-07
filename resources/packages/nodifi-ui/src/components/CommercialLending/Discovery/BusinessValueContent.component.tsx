@@ -1,9 +1,10 @@
 import { Stack, Table, TableBody, TableCell, TableContainer, TableRow, Typography } from '@mui/material';
+import { NodifiInsightsButton } from '@nodifi/insights';
+import { AiEnumsFinancialAnalysisSection } from '@nodifi/types';
 import { formatCurrency } from '@nodifi/utils';
 import { useMemo } from 'react';
-import { Control, Controller, useFieldArray, useFormContext } from 'react-hook-form';
-import { useParams } from 'react-router';
-import { useFinancialAnalysis } from '../../../hooks';
+import { Control, Controller, UseFormSetValue, useFieldArray, useFormContext } from 'react-hook-form';
+import { useFinancialAnalysisCommentary } from '../../../hooks';
 import { EditFinancialAnalysisSchemaType } from '../../../schemas';
 import { FinancialAnalysisTableData } from '../../../types';
 import { AnalysisTableHeader } from '../../Blocks/CommercialLending/Discovery/AnalysisTableHeader.component';
@@ -134,13 +135,27 @@ export const BusinessValueContent = ({
   control,
   calculator,
   isLoading = false,
+  setValue,
 }: {
   control: Control<EditFinancialAnalysisSchemaType>;
   calculator?: string;
   isLoading?: boolean;
+  setValue: UseFormSetValue<EditFinancialAnalysisSchemaType>;
 }) => {
-  const { application } = useParams();
-  const financialAnalysis = useFinancialAnalysis(application, calculator);
+  const {
+    financialAnalysis,
+    featureIsEnabled,
+    canGenerateCommentary,
+    isGenerating,
+    showUndo,
+    handleUndo,
+    handleGenerate,
+  } = useFinancialAnalysisCommentary({
+    section: AiEnumsFinancialAnalysisSection.BusinessValue,
+    control,
+    calculator,
+    setValue,
+  });
 
   return (
     <Stack spacing={2}>
@@ -153,6 +168,18 @@ export const BusinessValueContent = ({
           <TextEditorField
             {...field}
             editable={true}
+            isLoading={isGenerating}
+            toolbarAction={
+              featureIsEnabled ? (
+                <NodifiInsightsButton
+                  onClick={handleGenerate}
+                  loading={isGenerating}
+                  showUndo={showUndo}
+                  onUndo={handleUndo}
+                  disabled={!canGenerateCommentary}
+                />
+              ) : undefined
+            }
             sx={(theme) => ({
               minHeight: theme.spacing(25),
             })}

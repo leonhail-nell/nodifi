@@ -46,7 +46,7 @@ const CashFlow = () => {
   );
 
   const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
-  const { handleSubmit, control } = useFormContext<EditFinancialAnalysisSchemaType>();
+  const { handleSubmit, control, setValue } = useFormContext<EditFinancialAnalysisSchemaType>();
 
   const handleSave = useCallback(() => {
     handleSubmit(
@@ -85,7 +85,7 @@ const CashFlow = () => {
       </PageHeader>
 
       <PageContent>
-        <CashFlowContent control={control} calculator={calculator} />
+        <CashFlowContent control={control} calculator={calculator} setValue={setValue} />
       </PageContent>
 
       <FormulaDrawer />

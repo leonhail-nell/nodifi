@@ -9,10 +9,14 @@ import { EditFinancialAnalysisSchemaType } from '../../../schemas';
 
 type FinancialAnalysisData = {
   profitabilityData: App.Calculators.Data.FinancialAnalysisData['profitability']['data'];
+  profitabilityCanGenerateCommentary: boolean;
   cashFlowData: App.Calculators.Data.FinancialAnalysisData['cashFlow']['cashFlowData'];
   cashRatioData: App.Calculators.Data.FinancialAnalysisData['cashFlow']['cashRatioData'];
+  cashFlowCanGenerateCommentary: boolean;
   fundingAndServicingData: App.Calculators.Data.FinancialAnalysisData['fundingAndServicing']['data'];
+  fundingAndServicingCanGenerateCommentary: boolean;
   businessValueData: App.Calculators.Data.FinancialAnalysisData['businessValue']['data'];
+  businessValueCanGenerateCommentary: boolean;
 };
 
 const transformResponse = (
@@ -39,6 +43,7 @@ const transformResponse = (
       ),
     },
     profitabilityData: data.profitability.data,
+    profitabilityCanGenerateCommentary: data.profitability.canGenerateCommentary,
     profitabilityComments: data.profitability.comments,
     cashFlowCharts: {
       receivableDays: data.cashFlow.charts.includes(CalculatorsFinancialScorecardsEnumsCashFlowChart.ReceivableDays),
@@ -50,6 +55,7 @@ const transformResponse = (
     },
     cashFlowData: data.cashFlow.cashFlowData,
     cashRatioData: data.cashFlow.cashRatioData,
+    cashFlowCanGenerateCommentary: data.cashFlow.canGenerateCommentary,
     cashFlowComments: data.cashFlow.comments,
     fundingAndServicingCharts: {
       debtToAssets: data.fundingAndServicing.charts.includes(
@@ -66,8 +72,10 @@ const transformResponse = (
       ),
     },
     fundingAndServicingData: data.fundingAndServicing.data,
+    fundingAndServicingCanGenerateCommentary: data.fundingAndServicing.canGenerateCommentary,
     fundingAndServicingComments: data.fundingAndServicing.comments,
     businessValueData: data.businessValue.data,
+    businessValueCanGenerateCommentary: data.businessValue.canGenerateCommentary,
     businessValue: data.businessValue.comments,
     indicativeValuation: data.businessValue.data.map((period) => ({
       year: period.year,
