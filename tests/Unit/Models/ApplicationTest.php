@@ -1783,6 +1783,74 @@ it('will proxy partner splits through to the loan', function () {
         ->toBe(1_234.56);
 });
 
+it('resolves the void status of a bid document', function (
+    Closure $bidsFactory,
+    string $isBidUser,
+    ?IndividualDetailsStatus $expected,
+) {
+    $actor = $this->resolveActor('user');
+
+    $actor->userSetting()->update([
+        'bid' => $isBidUser,
+    ]);
+
+    $application = Application::factory()
+        ->withLoan()
+        ->owned($actor)
+        ->create();
+
+    // Create bids using provided factory
+    $bidsFactory($application);
+
+    expect($application->fresh()->bid_status)
+        ->toBe($expected);
+})->with([
+    'non bid user' => [
+        function ($application) {
+            Bid::factory()->count(2)->for($application)->create();
+        },
+        '0',
+        null,
+    ],
+
+    '2nd to last bid is sent' => [
+        function ($application) {
+            Bid::factory()->sent()->for($application)->create(); // 1st
+            Bid::factory()->unsent()->for($application)->create(); // last
+        },
+        '1',
+        IndividualDetailsStatus::Void,
+    ],
+
+    '2nd to last bid is signed' => [
+        function ($application) {
+            Bid::factory()->signed()->for($application)->create(); // 1st
+            Bid::factory()->unsent()->for($application)->create(); // last
+        },
+        '1',
+        IndividualDetailsStatus::Void,
+    ],
+
+    '2nd to last bid is NOT processed' => [
+        function ($application) {
+            Bid::factory()->unsent()->for($application)->create(); // 1st
+            Bid::factory()->unsent()->for($application)->create(); // last
+        },
+        '1',
+        IndividualDetailsStatus::NotSent,
+    ],
+
+    'multiple bids where 2nd to last is processed' => [
+        function ($application) {
+            Bid::factory()->unsent()->for($application)->create();
+            Bid::factory()->sent()->for($application)->create(); // 2nd to last
+            Bid::factory()->unsent()->for($application)->create();
+        },
+        '1',
+        IndividualDetailsStatus::Void,
+    ],
+]);
+
 it('normalises source external reference', function (?string $reference, ?string $expected) {
     expect(Application::make([
         'source_external_reference' => $reference,

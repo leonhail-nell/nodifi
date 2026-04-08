@@ -201,6 +201,26 @@ class Bid extends Model
         return filled($this->document_signed_at);
     }
 
+    public function isVoid(): bool
+    {
+        if (! $this->application) {
+            return false;
+        }
+
+        $bids = $this->application->bids
+            ->sortBy('created_at')
+            ->values();
+
+        if ($bids->count() <= 1) {
+            return false;
+        }
+
+        $secondToLastBid = $bids->get($bids->count() - 2);
+
+        return filled($secondToLastBid?->document_sent_at)
+            || filled($secondToLastBid?->document_signed_at);
+    }
+
     protected function bidFilename(): Attribute
     {
         return Attribute::make(

@@ -679,6 +679,14 @@ class Application extends Model
     }
 
     /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Bid, $this>
+     */
+    public function bids(): HasMany
+    {
+        return $this->hasMany(Bid::class);
+    }
+
+    /**
      * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\App\Models\Application\BidLender, \App\Models\Application\Bid, $this>
      */
     public function bidLenders(): HasManyThrough
@@ -1979,6 +1987,7 @@ class Application extends Model
                             ->isNotEmpty()
                     )
                     ->isEmpty() => IndividualDetailsStatus::ManuallySigned,
+                $this->bid?->isVoid() => IndividualDetailsStatus::Void,
                 $this->bid?->isSigned() => IndividualDetailsStatus::Signed,
                 $this->bid?->isSent() => IndividualDetailsStatus::Sent,
                 default => IndividualDetailsStatus::NotSent,
