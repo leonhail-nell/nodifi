@@ -26,6 +26,7 @@ it('returns the user', function () {
                 'applicationForms' => false,
                 'equifax' => false,
                 'financialAnalysisCommentary' => false,
+                'financialScorecardImport' => false,
                 'integrations' => false,
                 'internalUserFeatures' => true,
                 'canCreateReferral' => false,
