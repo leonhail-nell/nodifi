@@ -520,6 +520,7 @@ export { useGetPipelineNotSettled } from './CrmDashboard/useGetPipelineNotSettle
 export { useGetPipelineNotSettledAggregates } from './CrmDashboard/useGetPipelineNotSettledAggregates';
 export { useGetPipelineNotSettledExpanded } from './CrmDashboard/useGetPipelineNotSettledExpanded';
 export { useGetPipelineNotSettledIntroducerAggregates } from './CrmDashboard/useGetPipelineNotSettledIntroducerAggregates';
+export { useGetPipelineNotSettledIntroducerExpanded } from './CrmDashboard/useGetPipelineNotSettledIntroducerExpanded';
 export { useGetPipelineSettlementAggregates } from './CrmDashboard/useGetPipelineSettlementAggregates';
 export { useGetPipelineSettlementIntroducerAggregates } from './CrmDashboard/useGetPipelineSettlementIntroducerAggregates';
 export { useGetPipelineSettlementIntroducerExpanded } from './CrmDashboard/useGetPipelineSettlementIntroducerExpanded';

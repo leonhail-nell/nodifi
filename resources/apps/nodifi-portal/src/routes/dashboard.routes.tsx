@@ -50,6 +50,11 @@ export const dashboardRoutes = (): RouteObject[] => [
         lazy: async () =>
           await import('@nodifi/pages/Dashboard/PipelineIntroducerSettlements.page').then(convertModule()),
       },
+      {
+        path: `${paths.dashboard.introducer.path}/${paths.dashboard.introducer.pipelineNotSettled.path}`,
+        lazy: async () =>
+          await import('@nodifi/pages/Dashboard/PipelineIntroducerNotSettled.page').then(convertModule()),
+      },
     ],
   },
 ];

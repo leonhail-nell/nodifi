@@ -41,6 +41,11 @@ export const dashboard = {
         path: 'pipeline-settlements',
         href: () => `/dashboard/introducer/pipeline-settlements` as const,
       },
+
+      pipelineNotSettled: {
+        path: 'pipeline-not-settled',
+        href: () => `/dashboard/introducer/pipeline-not-settled` as const,
+      },
     },
   },
 } as const;

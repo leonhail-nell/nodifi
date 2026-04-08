@@ -53,7 +53,9 @@ final class PipelineIntroducerExpandedDealData extends Data
             introducerContact: $application->referredBy?->name,
             enquiryNumber: $application->enquiry_reference ?: '',
             applicantName: $application->primaryApplicant()?->name,
-            settlementDate: $application->settlement_date,
+            settlementDate: $application->status?->isClosedWon()
+                ? $application->settlement_date
+                : $loan->estimated_settlement,
             dealName: $application->display_name,
             lender: $loan->actualLender ? LenderData::fromLender($loan->actualLender) : null,
             lenderReference: $loan->actual_lender_reference,

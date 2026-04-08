@@ -947,6 +947,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::get('settlements/expanded', Dashboard\GetPipelineSettlementIntroducerExpandedController::class)->name('settlements.expanded');
 
                 Route::get('not-settled', Dashboard\GetPipelineNotSettledIntroducerAggregatesController::class)->name('not-settled');
+                Route::get('not-settled/expanded', Dashboard\GetPipelineNotSettledIntroducerExpandedController::class)->name('not-settled.expanded');
             });
         });
     });

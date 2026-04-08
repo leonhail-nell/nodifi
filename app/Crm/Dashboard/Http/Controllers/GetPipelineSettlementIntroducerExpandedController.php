@@ -13,9 +13,9 @@ final readonly class GetPipelineSettlementIntroducerExpandedController
 {
     public function __invoke(
         GetPipelineRequest $request,
-        GetPipelineSettlementsIntroducerExpanded $action,
+        GetPipelineSettlementsIntroducerExpanded $getPipelineSettlementsIntroducerExpanded,
     ): PipelineIntroducerExpandedData {
-        $deals = $action->__invoke(
+        $deals = $getPipelineSettlementsIntroducerExpanded->__invoke(
             inBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
             filterType: IntroducerFilterType::tryFromNull($request->input('introducerType')),
             introducerGroups: $request->introducerGroups(

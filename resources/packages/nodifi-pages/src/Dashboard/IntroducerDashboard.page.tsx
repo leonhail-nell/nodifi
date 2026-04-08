@@ -184,7 +184,12 @@ const IntroducerDashboard = () => {
             }
             projected={pipelineNotSettledAggregates}
             isNotSettledLoading={isFetchingPipelineNotSettledAggregates}
-            onViewMoreNotSettled={() => console.log('navigate')}
+            onViewMoreNotSettled={() =>
+              navigate({
+                pathname: paths.dashboard.introducer.pipelineNotSettled.href(),
+                search: introducerDashboardSerializer(filters),
+              })
+            }
             lastMonth={lastMonth}
             onLastMonthChange={(value) => setFilters({ lastMonth: value })}
           />

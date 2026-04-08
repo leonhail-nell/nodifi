@@ -26,8 +26,10 @@ const ExGSTHeader = ({ label }: { label: string }) => (
 
 export const PipelineIntroducerExpandedTable = ({
   data,
+  dateColumnHeader = 'Settlement Date',
 }: {
   data: App.Crm.Dashboard.Data.Responses.PipelineIntroducerExpandedData;
+  dateColumnHeader?: string;
 }) => {
   const columnHelper = createColumnHelper<TableRow>();
 
@@ -51,7 +53,7 @@ export const PipelineIntroducerExpandedTable = ({
       meta: { textOverflow: true },
     }),
     columnHelper.accessor('settlementDate', {
-      header: 'Settlement Date',
+      header: dateColumnHeader,
       size: 140,
       cell: ({ row }) => {
         if (isIntroducerRow(row.original)) return null;
@@ -141,8 +143,7 @@ export const PipelineIntroducerExpandedTable = ({
       cell: ({ row }) => (isIntroducerRow(row.original) ? null : row.original.netCommission?.currency),
       meta: { align: 'right' },
     }),
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  ] as ColumnDef<TableRow, any>[];
+  ];
 
   return (
     <Stack spacing={2} flex={1} minHeight={0} overflow="hidden">
@@ -156,10 +157,10 @@ export const PipelineIntroducerExpandedTable = ({
       </Stack>
 
       <NodifiTable
-        data={data.introducers as TableRow[]}
+        data={data.introducers}
         columns={columns}
         subRowConfig={{
-          getSubRows: (row) => (isIntroducerRow(row) ? (row.deals as TableRow[]) : undefined),
+          getSubRows: (row) => (isIntroducerRow(row) ? row.deals : undefined),
           initiallyExpanded: true,
         }}
       />
