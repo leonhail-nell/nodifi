@@ -1,4 +1,5 @@
 import { Autocomplete, Chip, Divider, Stack, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { CrmDashboardEnumsIntroducerFilterType, TypeOfCrmDashboardEnumsIntroducerFilterType } from '@nodifi/types';
 import {
   ConversionRatesSection,
@@ -24,15 +25,17 @@ import {
 import { endOfDay, format, startOfMonth } from 'date-fns';
 import { useQueryStates } from 'nuqs';
 import { useMemo, useState } from 'react';
-import { dashboardConfig } from './dashboardConfig';
+import { useNavigate } from 'react-router';
+import { introducerDashboardConfig, introducerDashboardSerializer } from './introducerDashboardConfig';
 
 const IntroducerDashboard = () => {
-  const [filters, setFilters] = useQueryStates(dashboardConfig);
+  const navigate = useNavigate();
+  const [filters, setFilters] = useQueryStates(introducerDashboardConfig);
 
-  const [introducerType, setIntroducerType] = useState<TypeOfCrmDashboardEnumsIntroducerFilterType | undefined>(
-    CrmDashboardEnumsIntroducerFilterType.Both
-  );
-  const [selectedGroups, setSelectedGroups] = useState<App.Crm.Deals.Data.Responses.IntroducerGroupData[]>([]);
+  const introducerType = filters.introducerType ?? CrmDashboardEnumsIntroducerFilterType.Both;
+  const lastMonth = filters.lastMonth ?? false;
+  const introducerGroupIds = useMemo(() => filters.introducerGroupIds ?? [], [filters.introducerGroupIds]);
+
   const [startDate, setStartDate] = useState<Date | null>(startOfMonth(new Date()));
   const [endDate, setEndDate] = useState<Date | null>(endOfDay(new Date()));
 
@@ -52,17 +55,19 @@ const IntroducerDashboard = () => {
     [introducerGroups, introducerType]
   );
 
-  const introducerGroupIds = useMemo(
-    () => (selectedGroups.length ? selectedGroups : []).map((g) => g.groupId),
-    [selectedGroups]
+  const selectedGroups = useMemo(
+    () => filteredGroups.filter((g) => introducerGroupIds.includes(g.groupId)),
+    [filteredGroups, introducerGroupIds]
   );
 
   const handleIntroducerTypeChange = (
     _: React.MouseEvent<HTMLElement>,
     newValue: TypeOfCrmDashboardEnumsIntroducerFilterType | null
   ) => {
-    setIntroducerType(newValue !== null ? newValue : CrmDashboardEnumsIntroducerFilterType.Both);
-    setSelectedGroups([]);
+    setFilters({
+      introducerType: newValue,
+      introducerGroupIds: null,
+    });
   };
 
   const { data: activeDeals, isFetching } = useGetCrmDashboardActiveDeals({
@@ -86,14 +91,14 @@ const IntroducerDashboard = () => {
 
   const { data: pipelineSettlementAggregates, isFetching: isFetchingPipelineSettlementAggregates } =
     useGetPipelineSettlementIntroducerAggregates({
-      lastMonth: filters.lastMonth ?? false,
+      lastMonth,
       introducerType,
       introducerGroupIds,
     });
 
   const { data: pipelineNotSettledAggregates, isFetching: isFetchingPipelineNotSettledAggregates } =
     useGetPipelineNotSettledIntroducerAggregates({
-      lastMonth: filters.lastMonth ?? false,
+      lastMonth,
       introducerType,
       introducerGroupIds,
     });
@@ -122,14 +127,16 @@ const IntroducerDashboard = () => {
 
             <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 9 }}>
               <Autocomplete
-                disabled={introducerType === CrmDashboardEnumsIntroducerFilterType.Both}
+                disabled={!introducerType || introducerType === CrmDashboardEnumsIntroducerFilterType.Both}
                 multiple
                 fullWidth
                 sx={{ flexGrow: 1 }}
                 options={filteredGroups}
                 getOptionLabel={(option) => option.name}
                 value={selectedGroups}
-                onChange={(_, newValue) => setSelectedGroups(newValue)}
+                onChange={(_, newValue) =>
+                  setFilters({ introducerGroupIds: newValue.length ? newValue.map((g) => g.groupId) : null })
+                }
                 isOptionEqualToValue={(option, value) => option.groupId === value.groupId}
                 renderInput={(params) => <TextField {...params} placeholder="Select introducers..." />}
                 renderValue={(value, getTagProps) =>
@@ -169,11 +176,16 @@ const IntroducerDashboard = () => {
           <IntroducerPipelineSection
             settlements={pipelineSettlementAggregates}
             isSettlementsLoading={isFetchingPipelineSettlementAggregates}
-            onViewMoreSettlements={() => console.log('navigate')}
+            onViewMoreSettlements={() =>
+              navigate({
+                pathname: paths.dashboard.introducer.pipelineSettlements.href(),
+                search: introducerDashboardSerializer(filters),
+              })
+            }
             projected={pipelineNotSettledAggregates}
             isNotSettledLoading={isFetchingPipelineNotSettledAggregates}
             onViewMoreNotSettled={() => console.log('navigate')}
-            lastMonth={filters.lastMonth ?? false}
+            lastMonth={lastMonth}
             onLastMonthChange={(value) => setFilters({ lastMonth: value })}
           />
 

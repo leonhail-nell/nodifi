@@ -1,0 +1,168 @@
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
+import { format } from 'date-fns';
+
+import { DateFormat } from '../../constants';
+import { KeyValue } from '../common/KeyValue.component';
+import { LenderLogo } from '../common/LenderLogo.component';
+import { NodifiTable } from '../common/NodifiTable/NodifiTable.component';
+
+type TableRow =
+  | App.Crm.Dashboard.Data.Responses.PipelineIntroducerExpandedGroupData
+  | App.Crm.Dashboard.Data.Responses.PipelineIntroducerExpandedDealData;
+
+const isIntroducerRow = (row: TableRow): row is App.Crm.Dashboard.Data.Responses.PipelineIntroducerExpandedGroupData =>
+  'deals' in row;
+
+const ExGSTHeader = ({ label }: { label: string }) => (
+  <Stack>
+    <span>{label}</span>
+    <Typography variant="caption" color="text.secondary" fontWeight={400}>
+      ex GST
+    </Typography>
+  </Stack>
+);
+
+export const PipelineIntroducerExpandedTable = ({
+  data,
+}: {
+  data: App.Crm.Dashboard.Data.Responses.PipelineIntroducerExpandedData;
+}) => {
+  const columnHelper = createColumnHelper<TableRow>();
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const columns: ColumnDef<TableRow, any>[] = [
+    columnHelper.accessor('enquiryNumber', {
+      header: 'Enquiry Number',
+      minSize: 200,
+      cell: ({ row }) =>
+        isIntroducerRow(row.original) ? (
+          <Typography variant={'body2'}>{row.original.introducerName}</Typography>
+        ) : (
+          row.original.enquiryNumber
+        ),
+      meta: { textOverflow: true },
+    }),
+    columnHelper.accessor('dealName', {
+      header: 'Deal Name',
+      minSize: 200,
+      cell: ({ row }) => (isIntroducerRow(row.original) ? null : row.original.dealName),
+      meta: { textOverflow: true },
+    }),
+    columnHelper.accessor('settlementDate', {
+      header: 'Settlement Date',
+      size: 140,
+      cell: ({ row }) => {
+        if (isIntroducerRow(row.original)) return null;
+        const value = row.original.settlementDate;
+        return value ? format(new Date(value), DateFormat.DAY_MONTH_YEAR) : '-';
+      },
+      meta: { textOverflow: true },
+    }),
+    columnHelper.accessor('lender', {
+      header: 'Lender',
+      size: 120,
+      cell: ({ row }) =>
+        !isIntroducerRow(row.original) && row.original.lender ? (
+          <LenderLogo slug={row.original.lender.slug} name={row.original.lender.name} maxWidth={100} maxHeight={20} />
+        ) : null,
+    }),
+    columnHelper.accessor('lenderReference', {
+      header: 'Lender Reference',
+      size: 140,
+      cell: ({ row }) => (isIntroducerRow(row.original) ? null : row.original.lenderReference),
+      meta: { textOverflow: true },
+    }),
+    columnHelper.accessor('originationFee', {
+      header: () => <ExGSTHeader label="Origination Fee" />,
+      size: 140,
+      cell: ({ row }) =>
+        isIntroducerRow(row.original) ? (
+          <Typography variant={'body2'}>{row.original.totalOriginationFee.currency}</Typography>
+        ) : (
+          row.original.originationFee.currency
+        ),
+      meta: { align: 'right', textOverflow: true },
+    }),
+    columnHelper.accessor('lenderRebate', {
+      header: () => <ExGSTHeader label="Lender Rebate" />,
+      size: 130,
+      cell: ({ row }) =>
+        isIntroducerRow(row.original) ? (
+          <Typography variant={'body2'}>{row.original.totalLenderRebate.currency}</Typography>
+        ) : (
+          row.original.lenderRebate.currency
+        ),
+      meta: { align: 'right' },
+    }),
+    columnHelper.accessor('brokerage', {
+      header: () => <ExGSTHeader label="Brokerage" />,
+      size: 110,
+      cell: ({ row }) =>
+        isIntroducerRow(row.original) ? (
+          <Typography variant={'body2'}>{row.original.totalBrokerage.currency}</Typography>
+        ) : (
+          row.original.brokerage.currency
+        ),
+      meta: { align: 'right' },
+    }),
+    columnHelper.accessor('totalCommission', {
+      header: () => <ExGSTHeader label="Total Commission" />,
+      size: 160,
+      cell: ({ row }) =>
+        isIntroducerRow(row.original) ? (
+          <Typography variant={'body2'}>{row.original.totalCommission.currency}</Typography>
+        ) : (
+          row.original.totalCommission.currency
+        ),
+      meta: { align: 'right' },
+    }),
+    columnHelper.accessor('naf', {
+      header: 'NAF',
+      size: 110,
+      cell: ({ row }) =>
+        isIntroducerRow(row.original) ? (
+          <Typography variant={'body2'}>{row.original.totalNaf.currency}</Typography>
+        ) : (
+          row.original.naf.currency
+        ),
+      meta: { align: 'right' },
+    }),
+    columnHelper.accessor('partnerSplit', {
+      header: () => <ExGSTHeader label="Partner Split" />,
+      size: 130,
+      cell: ({ row }) => (isIntroducerRow(row.original) ? null : row.original.partnerSplit?.currency),
+      meta: { align: 'right' },
+    }),
+    columnHelper.accessor('netCommission', {
+      header: () => <ExGSTHeader label="Net Commission" />,
+      size: 140,
+      cell: ({ row }) => (isIntroducerRow(row.original) ? null : row.original.netCommission?.currency),
+      meta: { align: 'right' },
+    }),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  ] as ColumnDef<TableRow, any>[];
+
+  return (
+    <Stack spacing={2} flex={1} minHeight={0} overflow="hidden">
+      <Stack direction="row" spacing={4} mx={2} flexWrap="wrap">
+        <KeyValue keyText="Total Records" valueText={data.totalRecords} />
+        <KeyValue keyText="Total Origination Fee (exGST)" valueText={data.totalOriginationFee.currency} />
+        <KeyValue keyText="Total Lender Rebate (exGST)" valueText={data.totalLenderRebate.currency} />
+        <KeyValue keyText="Total Brokerage (exGST)" valueText={data.totalBrokerage.currency} />
+        <KeyValue keyText="Total Commission (exGST)" valueText={data.totalCommission.currency} />
+        <KeyValue keyText="Total NAF" valueText={data.totalNaf.currency} />
+      </Stack>
+
+      <NodifiTable
+        data={data.introducers as TableRow[]}
+        columns={columns}
+        subRowConfig={{
+          getSubRows: (row) => (isIntroducerRow(row) ? (row.deals as TableRow[]) : undefined),
+          initiallyExpanded: true,
+        }}
+      />
+    </Stack>
+  );
+};

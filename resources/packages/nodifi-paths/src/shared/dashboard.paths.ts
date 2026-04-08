@@ -36,6 +36,11 @@ export const dashboard = {
     introducer: {
       path: 'introducer',
       href: () => `/dashboard/introducer` as const,
+
+      pipelineSettlements: {
+        path: 'pipeline-settlements',
+        href: () => `/dashboard/introducer/pipeline-settlements` as const,
+      },
     },
   },
 } as const;

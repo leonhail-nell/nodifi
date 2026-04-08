@@ -754,6 +754,7 @@ export { PropertyDevelopmentFundingWorksheetForm } from './PropertyDevelopmentFu
 
 // Reports components
 export { PipelineExpandedTable } from './BusinessDashboard/PipelineExpandedTable.component';
+export { PipelineIntroducerExpandedTable } from './BusinessDashboard/PipelineIntroducerExpandedTable.component';
 
 // Quotes components
 export { AddQuoteSelector } from './Quotes/AddQuoteSelector.component';
