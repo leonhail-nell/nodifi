@@ -8,7 +8,6 @@ use App\Insights\Enums\TraceStepType;
 use App\Models\Evaluations\TraceRun;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Laravel\Ai\Providers\GeminiProvider;
 use Tests\TenantedTestCase;
 
@@ -41,8 +40,6 @@ it('runs the extraction', function () {
         ->years->first()->categories->get(0)->values->get(29)->scorecardCategories->all()->toEqual([
             'Net Profit Before Tax',
         ]);
-
-    Str::createUuidsNormally();
 });
 
 it('traces the agent calls in the database', function () {

@@ -414,6 +414,9 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 });
 
                 Route::prefix('discovery')->name('discovery.')->group(function () {
+                    Route::post('import-financial-scorecard', FinancialScorecards\ImportFinancialScorecardController::class)
+                        ->name('import-financial-scorecard');
+
                     Route::get('financial-scorecard/{calculator:id}/financial-analysis', [FinancialScorecards\FinancialAnalysisController::class, 'show'])
                         ->name('financial-analysis.show');
                     Route::patch('financial-scorecard/{calculator:id}/financial-analysis', [FinancialScorecards\FinancialAnalysisController::class, 'update'])
