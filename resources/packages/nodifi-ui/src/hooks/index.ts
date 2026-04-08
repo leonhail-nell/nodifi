@@ -595,6 +595,9 @@ export { useStatementOfPositionForm } from './StatementOfPosition/useStatementOf
 export { useStatementOfPositionFormExport } from './StatementOfPosition/useStatementOfPositionFormExport';
 export { useStatementOfPositionPrefillPersonAssetsLiabilities } from './StatementOfPosition/useStatementOfPositionPrefillPersonAssetsLiabilities';
 
+// System Notifications
+export { useGetSystemNotifications } from './SystemNotifications/useGetSystemNotifications';
+
 // Tax Invoice Request
 export { useCopy } from './TaxInvoiceRequest/useCopy';
 export { useCustomer } from './TaxInvoiceRequest/useCustomer';

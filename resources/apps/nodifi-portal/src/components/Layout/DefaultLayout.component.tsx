@@ -1,12 +1,22 @@
 import { Box, Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { ActionBar, ApplicationBar, BlockNavigation, useRouteHandle } from '@nodifi/ui';
-import { Outlet } from 'react-router';
+import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
+import {
+  ActionBar,
+  ApplicationBar,
+  BlockNavigation,
+  SystemNotificationsBanner,
+  useGetSystemNotifications,
+  useRouteHandle,
+} from '@nodifi/ui';
+import { Outlet, useNavigate } from 'react-router';
 import { actionItems, navigationItems } from '../../constants';
 
 export const DefaultLayout = () => {
   const { logout, user } = useAuth();
   const { showApplicationBar, showActionBar, showNavigation } = useRouteHandle();
+  const { data: notifications = [] } = useGetSystemNotifications();
+  const navigate = useNavigate();
 
   const theme = useTheme();
 
@@ -32,7 +42,14 @@ export const DefaultLayout = () => {
         )}
 
         <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden', height: '100dvh' }}>
-          {showActionBar && <ActionBar items={actionItems(user)} />}
+          <SystemNotificationsBanner />
+          {showActionBar && (
+            <ActionBar
+              items={actionItems(user)}
+              notificationCount={notifications.length}
+              onNotificationClick={() => navigate(paths.systemNotices.href())}
+            />
+          )}
 
           <Stack
             id={'outletContainer'}

@@ -1,6 +1,18 @@
 import AddIcon from '@mui/icons-material/Add';
 import MenuIcon from '@mui/icons-material/Menu';
-import { Avatar, Button, Chip, IconButton, Menu, MenuItem, Stack, Typography, useMediaQuery } from '@mui/material';
+import WarningAmberIcon from '@mui/icons-material/WarningAmber';
+import {
+  Avatar,
+  Badge,
+  Button,
+  Chip,
+  IconButton,
+  Menu,
+  MenuItem,
+  Stack,
+  Typography,
+  useMediaQuery,
+} from '@mui/material';
 import { NavigationItem } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -10,9 +22,11 @@ import { SwitchUserMenu } from './SwitchUserMenu/SwitchUserMenu.component';
 
 interface ActionBarProps {
   items: NavigationItem[];
+  notificationCount?: number;
+  onNotificationClick?: () => void;
 }
 
-export const ActionBar = ({ items }: ActionBarProps) => {
+export const ActionBar = ({ items, notificationCount, onNotificationClick }: ActionBarProps) => {
   const { data: currentUser } = useCurrentUser();
   const { isImpersonating } = useImpersonation();
   const {
@@ -90,6 +104,13 @@ export const ActionBar = ({ items }: ActionBarProps) => {
 
         {!isMobile && (
           <>
+            {notificationCount !== undefined && notificationCount > 0 && (
+              <IconButton color="warning" onClick={onNotificationClick}>
+                <Badge badgeContent={notificationCount} color="warning">
+                  <WarningAmberIcon />
+                </Badge>
+              </IconButton>
+            )}
             <Button variant={'contained'} onClick={handleOpenMenu}>
               <AddIcon fontSize={'medium'} sx={{ color: '#ffffff', mr: 1 }} />
               <Typography color="#ffffff">New</Typography>

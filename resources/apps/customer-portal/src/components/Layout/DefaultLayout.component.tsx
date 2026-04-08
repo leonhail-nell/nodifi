@@ -1,7 +1,7 @@
 import { navigationItems } from '@/constants/navigation';
 import { Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { FloatingNavigation } from '@nodifi/ui';
+import { FloatingNavigation, SystemNotificationsBanner } from '@nodifi/ui';
 import { Outlet, ScrollRestoration } from 'react-router';
 
 export const DefaultLayout = () => {
@@ -25,6 +25,7 @@ export const DefaultLayout = () => {
             mb: 4,
           }}
         >
+          <SystemNotificationsBanner />
           <Stack direction={'row'} sx={{ overflowY: 'auto', height: '100%', '> *': { width: '100%' } }}>
             <Outlet />
           </Stack>

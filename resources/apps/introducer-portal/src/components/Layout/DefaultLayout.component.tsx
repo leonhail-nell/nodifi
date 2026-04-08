@@ -1,6 +1,6 @@
 import { Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { FloatingNavigation } from '@nodifi/ui';
+import { FloatingNavigation, SystemNotificationsBanner } from '@nodifi/ui';
 import { Outlet } from 'react-router';
 import { navigationItems } from '../../constants/navigation';
 
@@ -16,6 +16,7 @@ export const DefaultLayout = () => {
         </Stack>
 
         <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden' }}>
+          <SystemNotificationsBanner />
           <Outlet />
         </Stack>
       </Stack>

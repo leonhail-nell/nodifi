@@ -165,6 +165,10 @@ const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[
                   },
                 ],
               },
+              {
+                path: paths.systemNotices.path,
+                lazy: async () => await import('@/pages/SystemNotices.page').then(convertModule()),
+              },
               ...equifaxRoutes(),
               ...dashboardRoutes(),
               ...newReferralRoutes({ queryClient }),

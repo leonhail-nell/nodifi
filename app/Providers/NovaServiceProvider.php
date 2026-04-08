@@ -19,6 +19,7 @@ use App\Nova\Resources\Tenant\Lender;
 use App\Nova\Resources\Tenant\ReferralHub;
 use App\Nova\Resources\Tenant\ReferralHubAgreement;
 use App\Nova\Resources\Tenant\ReferralHubAgreementTerms;
+use App\Nova\Resources\Tenant\SystemNotification;
 use App\Nova\User;
 use App\Quotes\Nova\Resources\Rates;
 use Illuminate\Support\Facades\Auth;
@@ -78,6 +79,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
 
                 MenuSection::make('Content', [
                     MenuItem::resource(Formula::class)->name('Formulas'),
+                    MenuItem::resource(SystemNotification::class)->name('Notifications'),
                 ])->icon('book-open'),
 
                 MenuSection::make('Introducers', [

@@ -851,6 +851,9 @@ export { SmsStatusLabel } from './SmsWidget/SmsStatusLabel.component';
 export { SmsTemplateDrawer } from './SmsWidget/SmsTemplateDrawer.component';
 export { SmsTemplateSearch } from './SmsWidget/SmsTemplateSearch.component';
 
+// SystemNotifications components
+export { SystemNotificationsBanner } from './SystemNotifications/SystemNotificationsBanner.component';
+
 // StatementOfPosition components
 export { ApplicantAndDescription } from './StatementOfPosition/ApplicantAndDescription.component';
 export { BusinessInvestmentsTable } from './StatementOfPosition/BusinessInvestmentsTable.component';

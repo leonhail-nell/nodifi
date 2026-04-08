@@ -1,6 +1,6 @@
 import { Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { ApplicationBar, FloatingNavigation, useRouteHandle } from '@nodifi/ui';
+import { ApplicationBar, FloatingNavigation, SystemNotificationsBanner, useRouteHandle } from '@nodifi/ui';
 import { Outlet } from 'react-router';
 import { navigationItems } from '../../constants';
 
@@ -34,7 +34,9 @@ export const DefaultLayout = () => {
               height: '100%',
               '> *': { width: '100%' },
             }}
-          >
+          ></Stack>
+          <SystemNotificationsBanner />
+          <Stack direction={'row'} sx={{ overflowY: 'auto', height: '100%', '> *': { width: '100%' } }}>
             <Outlet />
 
             {showApplicationBar && <ApplicationBar />}
