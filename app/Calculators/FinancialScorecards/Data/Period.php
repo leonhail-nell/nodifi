@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Calculators\FinancialScorecards\Data;
 
+use App\Calculators\Enums\FinancialScorecardImportCategory;
 use App\Calculators\FinancialScorecards\Enums\DataType;
 use App\Data\Data;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use InvalidArgumentException;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
@@ -193,6 +195,78 @@ class Period extends Data
             dividends: $this->dividends->add($period->dividends),
             balanceSheet: $this->balanceSheet?->aggregate($period->balanceSheet) ?: $period->balanceSheet,
             lending: $this->lending?->aggregate($period->lending) ?: $period->lending,
+        );
+    }
+
+    /**
+     * @param  \Illuminate\Support\Collection<array-key, \App\Calculators\Data\FinancialScorecardImportData>  $data
+     */
+    public function applyImported(Collection $data): self
+    {
+        $fn = function (FinancialScorecardImportCategory $category) use ($data) {
+            $values = $data
+                ->filter(fn ($item) => (string) $item->year === $this->year && $item->category === $category)
+                ->map->value
+                ->values();
+
+            return $values->isEmpty() ? null : new Money()->add(...$values);
+        };
+
+        return new self(
+            year: $this->year,
+            dataType: $this->dataType,
+            numberOfMonths: $this->numberOfMonths,
+            operatingRevenue: $fn(FinancialScorecardImportCategory::OperatingRevenue) ?: $this->operatingRevenue,
+            costOfGoodsSold: $fn(FinancialScorecardImportCategory::CostOfGoodsSold) ?: $this->costOfGoodsSold,
+            taxPaid: $fn(FinancialScorecardImportCategory::TaxPaid) ?: $this->taxPaid,
+            netProfitBeforeTax: $fn(FinancialScorecardImportCategory::NetProfitBeforeTax) ?: $this->netProfitBeforeTax,
+            interestPaid: $fn(FinancialScorecardImportCategory::InterestPaid) ?: $this->interestPaid,
+            depreciationAmount: $fn(FinancialScorecardImportCategory::DepreciationAndAmortisation) ?: $this->depreciationAmount,
+            ownersSalaryAdjustments: $this->ownersSalaryAdjustments,
+            dividends: $fn(FinancialScorecardImportCategory::Dividends) ?: $this->dividends,
+            balanceSheet: new BalanceSheet(
+                numberOfMonths: $this->balanceSheet?->numberOfMonths ?: $this->numberOfMonths,
+                cash: $fn(FinancialScorecardImportCategory::Cash) ?: $this->balanceSheet?->cash ?: new Money(),
+                accountsReceivable: $fn(FinancialScorecardImportCategory::AccountsReceivable) ?: $this->balanceSheet?->accountsReceivable ?: new Money(),
+                inventory: $fn(FinancialScorecardImportCategory::Inventory) ?: $this->balanceSheet?->inventory ?: new Money(),
+                fixedAssets: $fn(FinancialScorecardImportCategory::FixedAssets) ?: $this->balanceSheet?->fixedAssets ?: new Money(),
+                totalAssets: $fn(FinancialScorecardImportCategory::TotalAssets) ?: $this->balanceSheet?->totalAssets ?: new Money(),
+                totalCurrentAssets: $fn(FinancialScorecardImportCategory::TotalCurrentAssets) ?: $this->balanceSheet?->totalCurrentAssets ?: new Money(),
+                accountsPayable: $fn(FinancialScorecardImportCategory::AccountsPayable) ?: $this->balanceSheet?->accountsPayable ?: new Money(),
+                totalLiabilities: $fn(FinancialScorecardImportCategory::TotalLiabilities) ?: $this->balanceSheet?->totalLiabilities ?: new Money(),
+                totalCurrentLiabilities: $fn(FinancialScorecardImportCategory::TotalCurrentLiabilities) ?: $this->balanceSheet?->totalCurrentLiabilities ?: new Money(),
+            ),
+            lending: new Lending(
+                currentLoans: $fn(FinancialScorecardImportCategory::LoansCurrent) ?: $this->lending?->currentLoans ?: new Money(),
+                nonCurrentLoans: $fn(FinancialScorecardImportCategory::LoansNonCurrent) ?: $this->lending?->nonCurrentLoans ?: new Money()
+            ),
+            annualisationCommentary: $this->annualisationCommentary,
+            amortisationAmount: $this->amortisationAmount,
+            incomeExpenseAdjustments: $this->incomeExpenseAdjustments,
+            otherIncomeExpenseAdjustments: $this->otherIncomeExpenseAdjustments,
+        );
+    }
+
+    public function withYearAndMonths(string $year, string $months): self
+    {
+        return new self(
+            year: $year,
+            dataType: $this->dataType,
+            numberOfMonths: $months,
+            operatingRevenue: $this->operatingRevenue,
+            costOfGoodsSold: $this->costOfGoodsSold,
+            taxPaid: $this->taxPaid,
+            netProfitBeforeTax: $this->netProfitBeforeTax,
+            interestPaid: $this->interestPaid,
+            depreciationAmount: $this->depreciationAmount,
+            ownersSalaryAdjustments: $this->ownersSalaryAdjustments,
+            dividends: $this->dividends,
+            balanceSheet: $this->balanceSheet,
+            lending: $this->lending,
+            annualisationCommentary: $this->annualisationCommentary,
+            amortisationAmount: $this->amortisationAmount,
+            incomeExpenseAdjustments: $this->incomeExpenseAdjustments,
+            otherIncomeExpenseAdjustments: $this->otherIncomeExpenseAdjustments,
         );
     }
 

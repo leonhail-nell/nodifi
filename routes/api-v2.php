@@ -428,6 +428,9 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::post('financial-scorecard/{calculator:id}/financial-analysis/{section}/generate-commentary', FinancialScorecards\GenerateFinancialAnalysisCommentaryController::class)
                         ->name('generate-financial-analysis-commentary')
                         ->middleware(EnsureFeaturesAreActive::using(FinancialAnalysisCommentary::class));
+
+                    Route::post('financial-scorecard/{calculator:id}/apply-financial-scorecard-import', FinancialScorecards\ApplyFinancialScorecardImportController::class)
+                        ->name('apply-financial-scorecard-import');
                 });
 
                 Route::prefix('enquiry')->name('enquiry.')->group(function () {
