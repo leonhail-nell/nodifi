@@ -10,6 +10,7 @@ use App\Lodata\Models\FinancialLog;
 use App\Lodata\Models\Lead;
 use App\Lodata\Models\Part;
 use App\Lodata\Models\Purchase;
+use App\Lodata\Models\ReferralHub;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
 use App\Models\Application\Kind;
@@ -45,6 +46,7 @@ class LodataServiceProvider extends ServiceProvider
             new EloquentEntitySet(Part::class),
             new EloquentEntitySet(Note::class),
             new EloquentEntitySet(Purchase::class),
+            new EloquentEntitySet(ReferralHub::class),
         ];
 
         foreach ($entitySets as $entitySet) {

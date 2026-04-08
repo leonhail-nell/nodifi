@@ -35,6 +35,7 @@ use Illuminate\Support\Facades\Auth;
     LodataInt64(name: 'user_id', source: 'owner_user_id'),
     LodataInt64(name: 'group_id', source: 'group_id'),
     LodataInt64(name: 'referred_by_id', source: 'referred_by_id'),
+    LodataInt64(name: 'referred_to_id', source: 'referred_to_id'),
     LodataGuid(name: 'guid', source: 'guid'),
     LodataString(name: 'enquiry_reference', source: 'enquiry_reference'),
     LodataDate(name: 'submitted_to_lender_date', source: 'submitted_to_lender_date'),
@@ -97,6 +98,7 @@ class Application extends NodifiApplication
         'group_id',
         'owner_user_id',
         'referred_by_id',
+        'referred_to_id',
         'source_application_id',
         'actual_partner_split',
     ];
@@ -187,6 +189,12 @@ class Application extends NodifiApplication
     public function referredBy(): BelongsTo
     {
         return parent::referredBy();
+    }
+
+    #[LodataRelationship(name: 'ReferredTo')]
+    public function referredTo(): BelongsTo
+    {
+        return parent::referredTo();
     }
 
     #[LodataRelationship(name: 'FinancialLogs')]
