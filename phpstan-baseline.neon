@@ -181,8 +181,38 @@ parameters:
 			path: app/Actions/Applications/ListApplications.php
 
 		-
+			message: '#^Call to function abort_if\(\) with arguments false, 400 and non\-falsy\-string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Actions/Applications/SubmitToLender.php
+
+		-
+			message: '#^Call to function is_null\(\) with App\\Models\\Application\\LenderSubmission\|false will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Actions/Applications/SubmitToLender.php
+
+		-
+			message: '#^Cannot access property \$actualLender on App\\Models\\Application\\Loan\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Actions/Applications/SubmitToLender.php
+
+		-
+			message: '#^Cannot access property \$id on App\\Models\\Application\\Lender\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Actions/Applications/SubmitToLender.php
+
+		-
 			message: '#^Method App\\Actions\\Applications\\SubmitToLender\:\:__invoke\(\) should return App\\Models\\Application\\Application but returns App\\Models\\Application\\Application\|null\.$#'
 			identifier: return.type
+			count: 1
+			path: app/Actions/Applications/SubmitToLender.php
+
+		-
+			message: '#^Parameter \#1 \$lenderSubmission of method App\\Lender\\Submission\\PendingSubmission\:\:withLenderSubmission\(\) expects App\\Models\\Application\\LenderSubmission, App\\Models\\Application\\LenderSubmission\|false given\.$#'
+			identifier: argument.type
 			count: 1
 			path: app/Actions/Applications/SubmitToLender.php
 
@@ -17537,24 +17567,6 @@ parameters:
 			identifier: argument.type
 			count: 8
 			path: app/Nodifi/ApplicationInfoService.php
-
-		-
-			message: '#^Cannot call method accessible\(\) on App\\Models\\Application\\Application\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/ApplicationSubmitService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/ApplicationSubmitService.php
-
-		-
-			message: '#^Property App\\Nodifi\\ApplicationSubmitService\:\:\$application \(App\\Models\\Application\\Application\|null\) does not accept Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Application\\Application\>\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: app/Nodifi/ApplicationSubmitService.php
 
 		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'

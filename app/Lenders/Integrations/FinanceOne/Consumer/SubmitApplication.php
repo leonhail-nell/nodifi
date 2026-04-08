@@ -42,7 +42,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
         } catch (Throwable $e) {
             if ($e instanceof ValidationException) {
                 // A ValidationException here means that we failed to create a DTO before
-                // dispatching any requests, and is handled by the LenderSubmitService.
+                // dispatching any requests, and is handled by the SubmitToLender action.
                 throw $e;
             }
 

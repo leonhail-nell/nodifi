@@ -19,9 +19,9 @@ class SubmitToLenderController
     ) {
         Gate::denyIf($application->isClosed());
 
-        $application = $submitToLender(
-            request: $request,
-            application: $application
+        $application = $submitToLender->__invoke(
+            application: $application,
+            user: $request->authenticatedUser(),
         );
 
         /** @var \App\Models\Application\LenderSubmission $lenderSubmission */

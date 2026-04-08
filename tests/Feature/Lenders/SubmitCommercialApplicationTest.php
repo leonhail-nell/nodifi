@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\Applications\SubmitToLender;
 use App\Lenders\Integrations\FinanceOne\Requests as FinanceOne;
 use App\Lenders\Integrations\Macquarie\Requests as Macquarie;
 use App\Lenders\Integrations\Pepper\Requests\Commercial as Pepper;
@@ -10,16 +11,13 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
-use App\Nodifi\Services\LenderSubmitService;
 use Database\Seeders\Scenarios\IndividualPartnershipWithPrivateToolsOfTradeSale;
 use Database\Seeders\Scenarios\IndividualTrusteeWithYellowGoods;
 use Database\Seeders\Scenarios\SubmissionScenarioSeeder;
 use Database\Seeders\Tests\Applications\Commercial;
 use Database\Seeders\Tests\SubmittableCommercialApplicationsTestSeeder;
-use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
@@ -60,28 +58,7 @@ it('submits a commercial application', function (
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create("{$fileName}.pdf", $fileName), "{$fileName}.pdf");
     }
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    $request = Request::create('/');
-    $request->setUserResolver(fn () => $admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = $request;
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
-    $response = (string) ($service->responseData['message'] ?? '');
-
-    // Check the message to determine success/failure
-    $this->assertNotEquals('Lender Submission Failed', $response);
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     // The submission is recorded in the DB.
     tap($application->fresh(), function (Application $application) {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Lenders\Macquarie\Acceptance;
 
+use App\Actions\Applications\SubmitToLender;
 use App\Lenders\Integrations\Macquarie\Requests\AuthenticateRequest;
 use App\Lenders\Integrations\Macquarie\Requests\SubmitApplicationRequest;
 use App\Lenders\Integrations\Macquarie\Requests\SubmitQuoteRequest;
@@ -13,9 +14,6 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
-use App\Nodifi\Services\LenderSubmitService;
-use Illuminate\Http\Request;
-use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
@@ -26,29 +24,9 @@ abstract class ActualSubmission extends TenantedTestCase
     public function it_submits_the_application(
         Application $application,
     ): void {
-        $admin = $this->resolveActor('admin');
-        Passport::actingAs($admin);
-
         $application->lenderSubmissions()->delete();
 
-        $request = Request::create('/');
-        $request->setUserResolver(fn () => $admin);
-
-        LenderSubmitService::$routeName = 'lender-submit';
-        LenderSubmitService::$request = $request;
-
-        $service = new LenderSubmitService([
-            'data' => [
-                'application' => $application->guid,
-            ],
-        ], false);
-
-        $service->run();
-
-        $response = (string) ($service->responseData['message'] ?? '');
-
-        $this->assertSame(200, $service->responseStatus);
-        $this->assertNotEquals('Lender Submission Failed', $response);
+        app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
         // The submission is recorded in the DB.
         tap($application->fresh(), function (Application $application) {

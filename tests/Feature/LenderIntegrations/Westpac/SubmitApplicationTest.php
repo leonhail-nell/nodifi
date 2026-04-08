@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\LenderIntegrations\Westpac;
 
+use App\Actions\Applications\SubmitToLender;
 use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Westpac\Credentials\Westpac;
 use App\Lenders\Integrations\Westpac\Requests\SubmitApplicationRequest;
@@ -13,12 +14,9 @@ use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
-use App\Nodifi\Services\LenderSubmitService;
 use Database\Seeders\Scenarios;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
-use Laravel\Passport\Passport;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
@@ -264,9 +262,6 @@ class SubmitApplicationTest extends TenantedTestCase
     #[Test]
     public function it_handles_failure_with_invalid_response_xml(): void
     {
-        $admin = $this->resolveActor('admin');
-        Passport::actingAs($admin);
-
         $application = $this->seedScenario(Scenarios\SoleTraderWithDealerMotorVehicleSale::class);
 
         Saloon::fake([
@@ -275,22 +270,7 @@ class SubmitApplicationTest extends TenantedTestCase
             ]),
         ]);
 
-        $request = Request::create('/');
-        $request->setUserResolver(fn () => $admin);
-
-        LenderSubmitService::$routeName = 'lender-submit';
-        LenderSubmitService::$request = $request;
-
-        $service = new LenderSubmitService([
-            'data' => [
-                'application' => $application->guid,
-            ],
-        ], false);
-
-        $service->run();
-
-        $this->assertSame(200, $service->responseStatus);
-        $this->assertSame('Lender Submission Failed', (string) ($service->responseData['message'] ?? ''));
+        app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
         EnumAssertions::assertSameEnum(ApplicationStatus::new(), $application->fresh()->status);
         EnumAssertions::assertSameEnum(ApplicationStage::new(), $application->fresh()->stage);

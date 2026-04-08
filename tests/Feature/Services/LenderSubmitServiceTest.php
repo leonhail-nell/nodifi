@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Actions\Applications\SubmitToLender;
 use App\Enums\LenderSlug;
-use App\Events\Services\TriggeredService;
 use App\Jobs\LenderSubmitApplication;
 use App\Lenders\Integrations\NowFinance\SubmitApplication;
 use App\Lenders\Integrations\Pepper\Commercial\SubmitApplication as PepperSubmitCommercialApp;
@@ -19,19 +19,14 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
-use App\Nodifi\Services\LenderSubmitService;
-use App\User;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Response;
-use Illuminate\Http\Request;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
-use Laravel\Passport\Passport;
 use Mockery\MockInterface;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\Concerns\MocksGuzzle;
 use Tests\Fakes\Nodifi\Lenders\SubmitApplication as FakeSubmitApplication;
 use Tests\TenantedTestCase;
@@ -39,7 +34,7 @@ use Tests\TenantedTestCase;
 uses(
     TenantedTestCase::class,
     MocksGuzzle::class,
-)->group('Services', 'ApplicationSubmitService', 'Lenders', 'LenderSubmit', 'LenderConnectors');
+)->group('Actions', 'SubmitToLender', 'Lenders', 'LenderConnectors');
 
 beforeEach(function () {
     $this->travelTo('2022-08-29');
@@ -65,23 +60,10 @@ beforeEach(function () {
     ]);
 });
 
-/**
- * Helper to create a Passport-authenticated request for LenderSubmitService.
- */
-function makeAuthenticatedRequest(User $user): Request
-{
-    $request = Request::create('/');
-    $request->setUserResolver(fn () => $user);
-
-    return $request;
-}
-
 test('submit is sync when target is assister', function (): void {
     $this->mockGuzzle([
         new Response(200),
     ]);
-
-    Event::fake(TriggeredService::class);
 
     $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
@@ -98,32 +80,12 @@ test('submit is sync when target is assister', function (): void {
     });
 
     /** @var \App\Models\Application\Application $application */
-    $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
+    $application = Application::factory()->owned()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
-    $message = (string) ($service->responseData['message'] ?? '');
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
     $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
-    $this->assertSame('Lender Submission Successful', $message);
-
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
@@ -137,7 +99,6 @@ test('submit is sync when target is assister', function (): void {
 });
 
 test('submit is async when target is lender', function (): void {
-    Event::fake(TriggeredService::class);
     Bus::fake(LenderSubmitApplication::class);
     $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
@@ -148,30 +109,10 @@ test('submit is async when target is lender', function (): void {
         Connector::factory()->active()->nowFinance()->make()
     );
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
-    $message = (string) ($service->responseData['message'] ?? '');
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
     $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
-    $this->assertSame('Lender Submission Dispatched', $message);
-
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
 
     Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
         return $job->application->is($application)
@@ -191,7 +132,6 @@ test('submit is async when target is lender', function (): void {
 });
 
 it('can submit lender application when selected lender is inactive in lender submissions', function (): void {
-    Event::fake(TriggeredService::class);
     Bus::fake(LenderSubmitApplication::class);
     $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
@@ -202,28 +142,11 @@ it('can submit lender application when selected lender is inactive in lender sub
         Connector::factory()->active()->nowFinance()->make()
     );
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
     $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
 
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
     Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
         return $job->application->is($application)
             && $job->application->status->isReview()
@@ -239,72 +162,7 @@ it('can submit lender application when selected lender is inactive in lender sub
     });
 });
 
-it('cannot submit lender application when application guid is incorrect', function (): void {
-    Event::fake(TriggeredService::class);
-    Bus::fake(LenderSubmitApplication::class);
-
-    /** @var Application $application */
-    $application = Application::factory()->withLoanSelectedLenderNowFinance()->create();
-
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->id,
-        ],
-    ], false);
-
-    try {
-        $service->run();
-        $this->fail('Expected ValidationException');
-    } catch (\Illuminate\Validation\ValidationException $e) {
-        expect($e->errors())->toHaveKey('application');
-    }
-
-    $this->assertEmpty($application->lenderSubmissions()->get());
-    $this->assertNull($application->submitted_to_lender_date);
-
-    Event::assertNotDispatched(TriggeredService::class);
-    Bus::assertNotDispatched(LenderSubmitApplication::class);
-});
-
-it('requires application when submitting a lender application', function (): void {
-    Event::fake(TriggeredService::class);
-    Bus::fake(LenderSubmitApplication::class);
-
-    /** @var \App\Models\Application\Application $application */
-    $application = Application::factory()->withLoanSelectedLenderNowFinance()->create();
-
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [],
-    ], false);
-
-    try {
-        $service->run();
-        $this->fail('Expected ValidationException');
-    } catch (\Illuminate\Validation\ValidationException $e) {
-        expect($e->errors())->toHaveKey('application');
-    }
-
-    $this->assertEmpty($application->lenderSubmissions()->get());
-    $this->assertNull($application->submitted_to_lender_date);
-
-    Event::assertNotDispatched(TriggeredService::class);
-    Bus::assertNotDispatched(LenderSubmitApplication::class);
-});
-
 it('does create a new lender submission', function (): void {
-    Event::fake(TriggeredService::class);
     Bus::fake(LenderSubmitApplication::class);
     $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
@@ -315,28 +173,10 @@ it('does create a new lender submission', function (): void {
         Connector::factory()->active()->nowFinance()->make()
     );
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     $this->assertTrue(
         $application->getActiveLenderSubmissionFromLender($lender)->lender->is($lender)
-    );
-
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
     );
 
     Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
@@ -347,7 +187,6 @@ it('does create a new lender submission', function (): void {
 });
 
 it('does update stage of the application upon submission when target is lender', function (): void {
-    Event::fake(TriggeredService::class);
     Bus::fake(LenderSubmitApplication::class);
 
     /** @var \App\Models\Application\Application $application */
@@ -360,28 +199,10 @@ it('does update stage of the application upon submission when target is lender',
         Connector::factory()->active()->nowFinance()->make()
     );
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->fresh()->stage);
     $this->assertNull($application->submitted_to_lender_date);
-
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
 
     Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
         return $job->application->is($application)
@@ -399,8 +220,6 @@ it('will update external reference when lender submission succeeded', function (
 
     $this->travelTo('2022-08-29');
 
-    Event::fake(TriggeredService::class);
-
     $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
         return new FakeSubmitApplication($parameters['application'], true);
     });
@@ -412,25 +231,7 @@ it('will update external reference when lender submission succeeded', function (
         Connector::factory()->active()->nowFinance()->make()
     );
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
-
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     tap($application->getActiveLenderSubmissionFromLender($lender), function (LenderSubmission $lenderSubmission) {
         $this->assertSame("reference-{$lenderSubmission->application->id}", $lenderSubmission->external_reference);
@@ -440,7 +241,6 @@ it('will update external reference when lender submission succeeded', function (
 });
 
 it('will update application target to lender when target is null', function (): void {
-    Event::fake(TriggeredService::class);
     Bus::fake(LenderSubmitApplication::class);
     $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
@@ -453,26 +253,9 @@ it('will update application target to lender when target is null', function (): 
         Connector::factory()->active()->nowFinance()->make()
     );
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
     $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
-
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
 
     Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
         return $job->application->is($application)
@@ -487,7 +270,6 @@ it('will update application target to lender when target is null', function (): 
 });
 
 it('disallows submitting a lender application when the user cannot access', function (): void {
-    Event::fake(TriggeredService::class);
     Bus::fake(LenderSubmitApplication::class);
 
     /** @var \App\Models\Application\Application $application */
@@ -498,42 +280,9 @@ it('disallows submitting a lender application when the user cannot access', func
     );
 
     $user = $this->resolveActor('user');
-    Passport::actingAs($user);
 
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($user);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-})->throws(HttpException::class);
-
-it('disallows submitting a lender application when the user is guest', function (): void {
-    Event::fake(TriggeredService::class);
-    Bus::fake(LenderSubmitApplication::class);
-
-    /** @var \App\Models\Application\Application $application */
-    $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->create();
-
-    $application->owner->ownedConnectors()->save(
-        Connector::factory()->active()->nowFinance()->make()
-    );
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = Request::create('/');
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-})->throws(HttpException::class);
+    app(SubmitToLender::class)->__invoke(application: $application, user: $user);
+})->throws(AuthorizationException::class);
 
 it('restores application on failed submission', function (): void {
     $this->mockGuzzle([
@@ -541,7 +290,6 @@ it('restores application on failed submission', function (): void {
     ]);
 
     Mail::fake();
-    Event::fake(TriggeredService::class);
 
     $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
         return new FakeSubmitApplication($parameters['application'], false);
@@ -555,19 +303,7 @@ it('restores application on failed submission', function (): void {
         Connector::factory()->active()->nowFinance()->make()
     );
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
@@ -576,15 +312,10 @@ it('restores application on failed submission', function (): void {
         $this->assertNull($application->submitted_to_lender_date);
     });
 
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
-
     Mail::assertSent(SendMail::class);
 });
 
 it('marks active lender submission into inactive when submitting to different lender', function (): void {
-    Event::fake(TriggeredService::class);
     Bus::fake(LenderSubmitApplication::class);
 
     /** @var \App\Models\Application\Application $application */
@@ -594,28 +325,11 @@ it('marks active lender submission into inactive when submitting to different le
         Connector::factory()->active()->societyOne()->make()
     );
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
     $this->assertEquals(2, $application->lenderSubmissions()->count());
 
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
     Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
         return $job->application->is($application)
             && $job->application->status->isReview()
@@ -643,39 +357,17 @@ it('does not update application target status stage when target is assister', fu
 
     $this->travelTo('2022-08-29');
 
-    Event::fake(TriggeredService::class);
-
     $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
         return new FakeSubmitApplication($parameters['application']);
     });
 
     /** @var \App\Models\Application\Application $application */
-    $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
+    $application = Application::factory()->owned()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
-    $message = (string) ($service->responseData['message'] ?? '');
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
     $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
-    $this->assertSame('Lender Submission Successful', $message);
-
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
@@ -697,48 +389,17 @@ it('restore lender submission state on successful and return data when submissio
 
     $this->travelTo('2022-08-29');
 
-    Event::fake(TriggeredService::class);
-
     $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
         return new FakeSubmitApplication($parameters['application']);
     });
 
     /** @var \App\Models\Application\Application $application */
-    $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->approved()->create();
+    $application = Application::factory()->owned()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->approved()->create();
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
-    $this->assertEqualsCanonicalizing([
-        'message' => $service->responseData['message'],
-        'data' => [
-            'lender-submission-id' => $application->lenderSubmissions->last()->id,
-            'application-id' => $application->id,
-            'lender-id' => $application->lenderSubmissions->last()->lender->id,
-            'external-reference' => "reference-{$application->id}",
-        ],
-    ], $service->responseData);
-
-    $this->assertSame('Lender Submission Successful', (string) $service->responseData['message']);
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
     $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
-
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
@@ -757,39 +418,17 @@ it('restore lender submission state and return message on failed when submission
 
     $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
-    Event::fake(TriggeredService::class);
-
     $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
         return new FakeSubmitApplication($parameters['application'], false);
     });
 
     /** @var \App\Models\Application\Application $application */
-    $application = Application::factory()->targetAssister()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->submitted()->create();
+    $application = Application::factory()->owned()->targetAssister()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->submitted()->create();
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
-    $message = (string) ($service->responseData['message'] ?? '');
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
     $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
-    $this->assertSame('Lender Submission Failed', $message);
-
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
@@ -801,7 +440,6 @@ it('restore lender submission state and return message on failed when submission
 });
 
 it('restore lender submission state on dispatched when submission is async', function (): void {
-    Event::fake(TriggeredService::class);
     Bus::fake(LenderSubmitApplication::class);
 
     $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
@@ -813,30 +451,10 @@ it('restore lender submission state on dispatched when submission is async', fun
         Connector::factory()->active()->nowFinance()->make()
     );
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
-    $message = (string) ($service->responseData['message'] ?? '');
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
     $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
-    $this->assertSame('Lender Submission Dispatched', $message);
-
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
 
     Bus::assertDispatched(LenderSubmitApplication::class, function (LenderSubmitApplication $job) use ($application) {
         return $job->application->is($application)
@@ -858,39 +476,17 @@ it('does not reset active to zero on failed submission', function (): void {
         new Response(200),
     ]);
 
-    Event::fake(TriggeredService::class);
-
     $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
         return new FakeSubmitApplication($parameters['application'], false);
     });
 
     /** @var \App\Models\Application\Application $application */
-    $application = Application::factory()->targetAssister()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
+    $application = Application::factory()->owned()->targetAssister()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
-    $message = (string) ($service->responseData['message'] ?? '');
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
     $this->assertSame(1, $application->lenderSubmissions->last()->active);
-    $this->assertSame('Lender Submission Failed', $message);
-
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
@@ -908,42 +504,21 @@ it('allows to resubmit same lender when the previous lender submission is failed
 
     $this->travelTo('2022-08-29');
 
-    Event::fake(TriggeredService::class);
-
     $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
         return new FakeSubmitApplication($parameters['application']);
     });
 
     /** @var \App\Models\Application\Application $application */
-    $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
+    $application = Application::factory()->owned()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
     /** @var \App\Models\Application\LenderSubmission $previousLenderSubmission */
     $previousLenderSubmission = LenderSubmission::factory()->submissionFailedActiveLenderNowFinance()->create();
     $previousLenderSubmission->application()->associate($application)->save();
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $message = (string) ($service->responseData['message'] ?? '');
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
     $this->assertSame(0, $previousLenderSubmission->fresh()->active);
-    $this->assertSame('Lender Submission Successful', $message);
-
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
@@ -966,13 +541,13 @@ it('will send an email if has an error in pre load api', function (
     ]);
 
     Mail::fake();
-    Event::fake(TriggeredService::class);
 
     $this->app->bind($lenderClass, function ($app, $parameters) {
         return new FakeSubmitApplication($parameters['application'], false);
     });
 
     $states = [
+        'owned',
         'targetAssister',
         'withFlowStatuses',
         $withLender,
@@ -987,30 +562,9 @@ it('will send an email if has an error in pre load api', function (
 
     $application->loan->update(['selected_lender_quote_algorithm_slug' => $lender]);
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-            'lender' => $lender,
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
-    $response = (string) ($service->responseData['message'] ?? '');
-
-    $this->assertSame('Lender Submission Failed', $response);
     $this->assertSame(0, $application->flowStatuses->where(['completed' => 1])->count());
-
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
 
     Mail::assertSent(SendMail::class);
 
@@ -1029,13 +583,13 @@ it('should display external message when error encountered using society one', f
     ]);
 
     Mail::fake();
-    Event::fake(TriggeredService::class);
 
     $this->app->bind(SocietyOneSubmitApplication::class, function ($app, $parameters) {
         return new FakeSubmitApplication($parameters['application'], false);
     });
 
     $states = [
+        'owned',
         'targetAssister',
         'withFlowStatuses',
         'withLoanSelectedLenderSocietyOne',
@@ -1046,31 +600,7 @@ it('should display external message when error encountered using society one', f
 
     $application->loan->update(['selected_lender_quote_algorithm_slug' => 'api-personal-society-one']);
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
-
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-            'lender' => 'api-personal-society-one',
-        ],
-    ], false);
-
-    $service->run();
-
-    $this->assertSame(200, $service->responseStatus);
-    $this->assertSame('Lender Submission Failed', (string) ($service->responseData['message'] ?? ''));
-    $this->assertSame(
-        'Applicant does not meet lending criteria, please find an alternate lender',
-        data_get($service->responseData, 'data.external-data.message')
-    );
-
-    Event::assertDispatched(
-        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
-    );
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
     Mail::assertSent(SendMail::class);
 
@@ -1090,36 +620,19 @@ it('allows to resubmit a lender when the previous lender submission is failed', 
 
     $this->travelTo('2022-08-29');
 
-    Event::fake(TriggeredService::class);
-
     $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
         return new FakeSubmitApplication($parameters['application']);
     });
 
     /** @var \App\Models\Application\Application $application */
-    $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
+    $application = Application::factory()->owned()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
     /** @var \App\Models\Application\LenderSubmission $previousLenderSubmission */
     $previousLenderSubmission = LenderSubmission::factory()->submissionFailedActiveLenderNowFinance()->create();
     $previousLenderSubmission->application()->associate($application)->save();
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $message = (string) ($service->responseData['message'] ?? '');
-
-    expect($message)->toBe('Lender Submission Successful');
     expect($application->lenderSubmissions()->active()->count())->toBe(1);
     expect($previousLenderSubmission->fresh()->active)->toBe(0);
     expect($application->lenderSubmissions->last()->status)->toBe(LenderSubmissionStatus::lenderSubmissionSuccessful());
@@ -1132,36 +645,19 @@ it('allows to resubmit even with existing successful submission', function (): v
 
     $this->travelTo('2022-08-29');
 
-    Event::fake(TriggeredService::class);
-
     $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
         return new FakeSubmitApplication($parameters['application']);
     });
 
     /** @var \App\Models\Application\Application $application */
-    $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
+    $application = Application::factory()->owned()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
     /** @var \App\Models\Application\LenderSubmission $previousLenderSubmission */
     $previousLenderSubmission = LenderSubmission::factory()->activeLender(LenderSlug::NowFinance)->create();
     $previousLenderSubmission->application()->associate($application)->save();
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $message = (string) ($service->responseData['message'] ?? '');
-
-    expect($message)->toBe('Lender Submission Successful');
     expect($application->lenderSubmissions()->active()->count())->toBe(1);
     expect($previousLenderSubmission->fresh()->active)->toBe(0);
     expect($application->lenderSubmissions->last()->status)->toBe(LenderSubmissionStatus::lenderSubmissionSuccessful());
@@ -1172,32 +668,15 @@ it('resets application status on failed submission', function (): void {
         new Response(200),
     ]);
 
-    Event::fake(TriggeredService::class);
-
     $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
         return new FakeSubmitApplication($parameters['application'], false);
     });
 
     /** @var \App\Models\Application\Application $application */
-    $application = Application::factory()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
+    $application = Application::factory()->owned()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
-    $admin = $this->resolveActor('admin');
-    Passport::actingAs($admin);
+    app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
 
-    LenderSubmitService::$routeName = 'lender-submit';
-    LenderSubmitService::$request = makeAuthenticatedRequest($admin);
-
-    $service = new LenderSubmitService([
-        'data' => [
-            'application' => $application->guid,
-        ],
-    ], false);
-
-    $service->run();
-
-    $message = (string) ($service->responseData['message'] ?? '');
-
-    expect($message)->toBe('Lender Submission Failed');
     expect($application->refresh()->status)->toBe(ApplicationStatus::new());
     expect($application->refresh()->stage)->toBe(ApplicationStage::new());
 });
