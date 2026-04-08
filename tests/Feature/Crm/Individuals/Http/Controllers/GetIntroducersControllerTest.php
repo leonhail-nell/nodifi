@@ -272,7 +272,7 @@ it('returns individual introducer data for an individual that is a sole trader, 
         ->tap(fn ($response) => expect($response->json())
             ->soleTraderIntroducerGroup->not->toBeNull()
             ->soleTraderIntroducerGroup->isActive->toBeTrue()
-            ->soleTraderIntroducerGroup->organisationName->toBe($organisation->display_name)
+            ->soleTraderIntroducerGroup->organisationName->toBe($individual->legal_entity_name)
             ->soleTraderIntroducerGroup->agreementType->toBe(IntroducerAgreementType::AFX->value)
             ->soleTraderIntroducerGroup->introducerCategory->toBe(IntroducerCategory::Lawyer->value)
             ->soleTraderIntroducerGroup->introducerPrimaryEmail->toBe('sole-trader@example.test')

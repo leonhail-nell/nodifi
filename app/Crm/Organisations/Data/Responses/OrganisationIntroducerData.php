@@ -149,10 +149,7 @@ class OrganisationIntroducerData extends Data
                 ?->introducerOrganisations
                 ->first()
                 ?->id ?: '',
-            organisationName: $defaultGroup
-                ?->introducerOrganisations
-                ->first()
-                ?->display_name ?: '',
+            organisationName: $individual->legal_entity_name ?: '',
             introducerUserId: $introducerUser?->id ?: '',
             portalAccountStatus: $introducerUser ? PortalAccountStatus::fromUser($introducerUser, $brokerGroup) : null,
             name: $individual->display_name,
