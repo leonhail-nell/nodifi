@@ -424,3 +424,60 @@ it('returns the loans when they exist', function () {
             ->loans->{0}->id->toBe($application->loan->id)
         );
 });
+
+it('returns the number of applications and loans', function () {
+    $user = User::factory()->newcrm()->create();
+
+    $group = Group::factory()
+        ->introducer()
+        ->create([
+            'active' => true,
+        ]);
+
+    $referrer = User::factory()->active()->create([
+        'default_group_id' => $group->id,
+    ]);
+
+    $referrer->groups()->attach($group);
+
+    $organisation = Organisation::factory()
+        ->ownedByBrokerGroup($user->defaultGroup)
+        ->create([
+            'introducer_group_id' => $group->id,
+            'introducer_category' => IntroducerCategory::Accountant,
+        ]);
+
+    // Not won - is an "Application".
+    Application::factory()
+        ->has(Loan::factory()->noFinancedFees()->state([
+            'product_type' => ProductType::PersonalLoan,
+            'actual_required_loan_amount' => 50000.00,
+            'actual_broker_commission_inc_gst' => 1000.00,
+        ]))
+        ->create([
+            'referred_by_id' => $referrer->id,
+        ]);
+
+    // Won - is a "Loan".
+    Application::factory()
+        ->won()
+        ->has(Loan::factory()->noFinancedFees()->state([
+            'product_type' => ProductType::PersonalLoan,
+            'actual_required_loan_amount' => 30000.00,
+            'actual_broker_commission_inc_gst' => 1000.00,
+        ]))
+        ->create([
+            'referred_by_id' => $referrer->id,
+        ]);
+
+    actingAs($user)
+        ->getJson(route('api.v2.organisations.introducers', [
+            'organisation' => $organisation->id,
+        ]))
+        ->dump()
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->totalApplications->toBe(1)
+            ->totalLoans->toBe(1)
+        );
+});

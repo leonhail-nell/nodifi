@@ -142,7 +142,7 @@ export const OrganisationIntroducerContent = ({
       )}
       <ApplicationsTable
         applications={introducerData.applications}
-        totalCount={introducerData.numberOfReferrals}
+        totalCount={introducerData.totalApplications}
         onClickViewAll={() =>
           navigate(
             organisationsPaths.organisations.organisation.introducer.applications.href(introducerData.organisationId)

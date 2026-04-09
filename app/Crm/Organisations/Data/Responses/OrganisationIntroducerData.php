@@ -49,8 +49,10 @@ class OrganisationIntroducerData extends Data
         public array $introducerContacts,
         /** @var \App\Crm\Data\Responses\ApplicationRowData[] */
         public array $applications,
+        public int $totalApplications,
         /** @var \App\Crm\Organisations\Data\Responses\LoanRowData[] */
         public array $loans,
+        public int $totalLoans,
         public CarbonInterface $createdAt,
     ) {}
 
@@ -115,12 +117,18 @@ class OrganisationIntroducerData extends Data
                 ->values()
                 ->map(ApplicationRowData::fromApplication(...))
                 ->all(),
+            totalApplications: $applications
+                ->filter(fn (Application $application) => ! ($application->status?->isClosedWon() ?: false))
+                ->count(),
             loans: $applications
                 ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false)
                 ->sortByDesc->created_at
                 ->values()
                 ->map(LoanRowData::fromApplication(...))
                 ->all(),
+            totalLoans: $applications
+                ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false)
+                ->count(),
             createdAt: $introducerGroup?->created_at ?: now(),
         );
     }
@@ -196,12 +204,18 @@ class OrganisationIntroducerData extends Data
                 ->values()
                 ->map(ApplicationRowData::fromApplication(...))
                 ->all(),
+            totalApplications: $applications
+                ->filter(fn (Application $application) => ! ($application->status?->isClosedWon() ?: false))
+                ->count(),
             loans: $applications
                 ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false)
                 ->sortByDesc->created_at
                 ->values()
                 ->map(LoanRowData::fromApplication(...))
                 ->all(),
+            totalLoans: $applications
+                ->filter(fn (Application $application) => $application->status?->isClosedWon() ?: false)
+                ->count(),
             createdAt: $introducerGroup?->created_at ?: now(),
         );
     }
