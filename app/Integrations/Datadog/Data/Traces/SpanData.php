@@ -91,7 +91,7 @@ final class SpanData
             return Str::uuid()->getHex()->toString();
         }
 
-        return \DDTrace\logs_correlation_trace_id() ?: Str::uuid()->getHex()->toString(); // @phpstan-ignore-line
+        return \DDTrace\logs_correlation_trace_id() ?: Str::uuid()->getHex()->toString();
     }
 
     public function toArray(): array

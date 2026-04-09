@@ -19,7 +19,7 @@ class DocumentsServiceProvider extends ServiceProvider
             $chromiumPdf = Gotenberg::chromium(config('gotenberg.url'))->pdf();
 
             if (extension_loaded('ddtrace')) {
-                $chromiumPdf->trace(\DDTrace\logs_correlation_trace_id(), 'X-DataDog-Trace-Id'); // @phpstan-ignore-line
+                $chromiumPdf->trace(\DDTrace\logs_correlation_trace_id(), 'X-DataDog-Trace-Id');
             }
 
             return $chromiumPdf;
