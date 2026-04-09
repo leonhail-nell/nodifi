@@ -1,10 +1,10 @@
-import { parseAsSortField, parseAsSortOrder } from '@nodifi/ui';
+import { parseAsSortField, parseAsSortOrder, parseAsSortOrderLiteral } from '@nodifi/ui';
 import { createSerializer, parseAsString } from 'nuqs';
 
 export const applicationsQueryState = {
   filter: parseAsString,
   sort: parseAsString,
-  order: parseAsSortOrder,
+  order: parseAsSortOrderLiteral,
 };
 
 export const sortFieldMap: Record<string, string> = {

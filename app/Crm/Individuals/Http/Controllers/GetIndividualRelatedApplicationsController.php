@@ -6,6 +6,7 @@ namespace App\Crm\Individuals\Http\Controllers;
 
 use App\Crm\Data\Responses\RelatedApplicationRowData;
 use App\Crm\Deals\Enum\DealRole;
+use App\Crm\Enums\EntityType as CrmEnumsEntityType;
 use App\Crm\Individuals\Concerns\FiltersApplicationInfo;
 use App\Crm\Individuals\Http\Requests\GetIndividualApplicationsRequest;
 use App\Models\Application\Application;
@@ -107,7 +108,7 @@ final readonly class GetIndividualRelatedApplicationsController
                 ->paginate(
                     perPage: $request->rowsPerPage(),
                     page: $request->page(),
-                )->through(fn (Application $application) => RelatedApplicationRowData::fromApplication($application)),
+                )->through(fn (Application $application) => RelatedApplicationRowData::fromApplication($application, CrmEnumsEntityType::Individual)),
             PaginatedDataCollection::class
         );
     }

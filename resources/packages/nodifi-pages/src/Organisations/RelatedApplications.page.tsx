@@ -69,6 +69,7 @@ const RelatedApplications = () => {
       columnHelper.accessor('applicant', {
         header: 'Applicant',
         minSize: 180,
+        enableSorting: true,
       }),
       columnHelper.accessor('description', {
         header: 'Description',
@@ -78,6 +79,7 @@ const RelatedApplications = () => {
       columnHelper.accessor('status', {
         header: 'Status',
         size: 100,
+        enableSorting: true,
       }),
       columnHelper.accessor('lender', {
         header: 'Lender',
@@ -93,6 +95,7 @@ const RelatedApplications = () => {
             />
           </Stack>
         ),
+        enableSorting: true,
       }),
       columnHelper.accessor('lastUpdated', {
         header: 'Last Updated',

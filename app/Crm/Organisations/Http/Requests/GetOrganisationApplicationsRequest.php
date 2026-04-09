@@ -34,6 +34,10 @@ class GetOrganisationApplicationsRequest extends FormRequest implements HasPagin
         return [
             'description',
             'updated_at',
+            'status',
+            'lender',
+            'productType',
+            'applicant',
         ];
     }
 }

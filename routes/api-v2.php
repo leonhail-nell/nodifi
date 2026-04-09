@@ -836,6 +836,8 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::get('{organisation}/documents', Organisations\GetDocumentsController::class)->name('documents');
             Route::get('{organisation}/introducers', Organisations\GetIntroducersController::class)->name('introducers');
             Route::get('{organisation}/introducers/applicable-individuals', Organisations\GetIntroducerApplicableIndividualsController::class)->name('introducers.applicable-individuals');
+            Route::get('{organisation}/introducers/applications', Organisations\GetIntroducerApplicationsController::class)
+                ->name('introducers.applications');
 
             Route::get('{organisation}/notes', Organisations\GetNotesController::class)->name('notes.index');
             Route::post('{organisation}/notes', Organisations\CreateNoteController::class)->name('notes.store');

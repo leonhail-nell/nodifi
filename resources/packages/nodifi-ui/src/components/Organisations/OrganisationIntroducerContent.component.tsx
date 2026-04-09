@@ -4,6 +4,7 @@ import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
 import LoginIcon from '@mui/icons-material/Login';
 import { Alert, Box, IconButton, Stack, Typography } from '@mui/material';
 import { individuals as paths } from '@nodifi/paths/shared/individuals.paths';
+import { organisations as organisationsPaths } from '@nodifi/paths/shared/organisations.paths';
 import { CrmEnumsIntroducerCategory } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router';
@@ -139,7 +140,15 @@ export const OrganisationIntroducerContent = ({
           }
         />
       )}
-      <ApplicationsTable applications={introducerData.applications} />
+      <ApplicationsTable
+        applications={introducerData.applications}
+        totalCount={introducerData.numberOfReferrals}
+        onClickViewAll={() =>
+          navigate(
+            organisationsPaths.organisations.organisation.introducer.applications.href(introducerData.organisationId)
+          )
+        }
+      />
       <LoansTable loans={introducerData.loans} showStartDate={false} showMaturityDate={false} />
     </Stack>
   );

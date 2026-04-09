@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Data\Responses;
 
-use App\Crm\Deals\Enum\DealRole;
+use App\Crm\Enums\EntityType as CrmEnumsEntityType;
 use App\Data\Data;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -78,21 +78,16 @@ final class RelatedApplicationRowData extends Data
         );
     }
 
-    public static function fromApplication(Application $application): self
+    public static function fromApplication(Application $application, CrmEnumsEntityType $entityType): self
     {
         return new self(
             id: $application->id,
             applicationGuid: $application->guid,
             enquiryReference: $application->enquiry_reference ?? '',
-            roles: $application->people
-                ->flatMap(fn (Person $person) => $person->parentParts->pluck('kind.name'))
+            roles: ($entityType->isOrganisation() ? $application->businesses : $application->people)
+                ->flatMap->parentParts->pluck('kind.name')
+                ->concat($application->relatedContacts->flatMap->roles->map->value)
                 ->filter()
-                ->unique()
-                ->values()
-                ->concat($application->relatedContacts
-                    ->flatMap(fn (RelatedContact $contact) => $contact->roles->map(fn (DealRole $role) => $role->value
-                    ))->unique()
-                    ->values())
                 ->unique()
                 ->values()
                 ->all(),

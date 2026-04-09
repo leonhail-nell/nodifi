@@ -485,6 +485,7 @@ export { useGetOrganisation } from './useGetOrganisation';
 export { useGetOrganisationApplicationsInfinite } from './useGetOrganisationApplicationsInfinite';
 export { useGetOrganisationDocuments } from './useGetOrganisationDocuments';
 export { useGetOrganisationHome } from './useGetOrganisationHome';
+export { useGetOrganisationIntroducerApplicationsInfinite } from './useGetOrganisationIntroducerApplicationsInfinite';
 export { useGetOrganisationIntroducers } from './useGetOrganisationIntroducers';
 export { useGetOrganisationNotes } from './useGetOrganisationNotes';
 export { useGetOrganisationRelatedApplicationsInfinite } from './useGetOrganisationRelatedApplicationsInfinite';

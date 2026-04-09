@@ -42,4 +42,9 @@ enum EntityType: string
             self::Individual => Individual::class,
         };
     }
+
+    public function isOrganisation(): bool
+    {
+        return $this === self::Organisation;
+    }
 }

@@ -32,6 +32,10 @@ export const organisations = {
       introducer: {
         path: 'introducer',
         href: (organisation: string) => `/organisations/${organisation}/introducer` as const,
+        applications: {
+          path: 'applications',
+          href: (organisation?: string) => `/organisations/${organisation}/introducer/applications` as const,
+        },
       },
       entityStructure: {
         path: 'entity-structure',

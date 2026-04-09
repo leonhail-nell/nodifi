@@ -111,6 +111,7 @@ class OrganisationIntroducerData extends Data
             applications: $applications
                 ->filter(fn (Application $application) => ! ($application->status?->isClosedWon() ?: false))
                 ->sortByDesc->created_at
+                ->take(5)
                 ->values()
                 ->map(ApplicationRowData::fromApplication(...))
                 ->all(),
@@ -191,6 +192,7 @@ class OrganisationIntroducerData extends Data
             applications: $applications
                 ->filter(fn (Application $application) => ! ($application->status?->isClosedWon() ?: false))
                 ->sortByDesc->created_at
+                ->take(5)
                 ->values()
                 ->map(ApplicationRowData::fromApplication(...))
                 ->all(),

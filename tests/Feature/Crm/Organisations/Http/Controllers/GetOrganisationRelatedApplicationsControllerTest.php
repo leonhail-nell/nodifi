@@ -49,7 +49,7 @@ beforeEach(function () {
     // Application 1: Solicitor (Using RelatedContact)
     $this->app1 = tap(Application::factory()
         ->owned($this->broker)
-        ->withCompanyApplicant(['business_legal_name' => 'Another Business'])
+        ->withCompanyApplicant(['business_legal_name' => 'Amoeba Business'])
         ->withPurchases([
             'year_of_manufacture' => 2024,
             'make' => 'Test',
@@ -60,7 +60,7 @@ beforeEach(function () {
             'trade_in_amount' => 0,
             'payout_amount' => 0,
         ])
-        ->create(),
+        ->create(['group_id' => $this->brokerGroup->id]),
         function (Application $app) {
             $app->loan->update([
                 'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper->value)->value('id'),
@@ -96,7 +96,7 @@ beforeEach(function () {
             'trade_in_amount' => 0,
             'payout_amount' => 37_854.12,
         ])
-        ->create(),
+        ->create(['group_id' => $this->brokerGroup->id]),
         function (Application $app) {
             $app->loan->update([
                 'actual_lender_id' => Lender::where('slug', LenderSlug::Capital->value)->value('id'),
@@ -132,7 +132,7 @@ beforeEach(function () {
     // Application 3: Accountant (Using RelatedContact)
     $this->app3 = tap(Application::factory()
         ->owned($this->broker)
-        ->withCompanyApplicant(['business_legal_name' => 'Another Business'])
+        ->withCompanyApplicant(['business_legal_name' => 'Bolognese Business'])
         ->withPurchases([
             'year_of_manufacture' => 2024,
             'make' => 'Test',
@@ -143,10 +143,10 @@ beforeEach(function () {
             'trade_in_amount' => 0,
             'payout_amount' => 0,
         ])
-        ->create(),
+        ->create(['group_id' => $this->brokerGroup->id]),
         function (Application $app) {
             $app->loan->update([
-                'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper->value)->value('id'),
+                'actual_lender_id' => Lender::where('slug', LenderSlug::Azora->value)->value('id'),
                 'description' => 'Test Loan',
             ]);
 
@@ -215,7 +215,7 @@ it('handles pagination', function () {
         );
 });
 
-it('can filter applications by description or enquiry reference', function () {
+it('can filter applications by description, enquiry reference, applicant or roles', function () {
     // Description part
     getJson(route('api.v2.organisations.related-applications', [
         'organisation' => $this->organisation->id,
@@ -225,6 +225,15 @@ it('can filter applications by description or enquiry reference', function () {
         ->assertJsonCount(1, 'data')
         ->assertJsonPath('data.0.id', $this->app1->id);
 
+    // Role
+    getJson(route('api.v2.organisations.related-applications', [
+        'organisation' => $this->organisation->id,
+        'filter' => 'Benefi',
+    ]))
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.id', $this->app2->id);
+
     // Enquiry reference
     getJson(route('api.v2.organisations.related-applications', [
         'organisation' => $this->organisation->id,
@@ -233,6 +242,38 @@ it('can filter applications by description or enquiry reference', function () {
         ->assertOk()
         ->assertJsonCount(1, 'data')
         ->assertJsonPath('data.0.id', $this->app1->id);
+
+    // Applicant
+    getJson(route('api.v2.organisations.related-applications', [
+        'organisation' => $this->organisation->id,
+        'filter' => 'Amoeba',
+    ]))
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.id', $this->app1->id);
+
+    getJson(route('api.v2.organisations.related-applications', [
+        'organisation' => $this->organisation->id,
+        'filter' => 'Carbonara',
+    ]))
+        ->assertOk()
+        ->assertJsonCount(0, 'data'); // Carbonara is from reference, not here
+
+    getJson(route('api.v2.organisations.related-applications', [
+        'organisation' => $this->organisation->id,
+        'filter' => 'Bolognese',
+    ]))
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.id', $this->app3->id);
+
+    getJson(route('api.v2.organisations.related-applications', [
+        'organisation' => $this->organisation->id,
+        'filter' => 'Some Business',
+    ]))
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.id', $this->app2->id);
 });
 
 it('can sort applications', function () {
@@ -279,4 +320,48 @@ it('can sort applications', function () {
         ->assertJsonPath('data.0.id', $this->app3->id)
         ->assertJsonPath('data.1.id', $this->app2->id)
         ->assertJsonPath('data.2.id', $this->app1->id);
+
+    // Sort by lender ASC
+    getJson(route('api.v2.organisations.related-applications', [
+        'organisation' => $this->organisation->id,
+        'sort' => 'lender',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->assertJsonPath('data.0.id', $this->app3->id)
+        ->assertJsonPath('data.1.id', $this->app2->id)
+        ->assertJsonPath('data.2.id', $this->app1->id);
+
+    // Sort by lender DESC
+    getJson(route('api.v2.organisations.related-applications', [
+        'organisation' => $this->organisation->id,
+        'sort' => 'lender',
+        'order' => 0,
+    ]))
+        ->assertOk()
+        ->assertJsonPath('data.0.id', $this->app1->id)
+        ->assertJsonPath('data.1.id', $this->app2->id)
+        ->assertJsonPath('data.2.id', $this->app3->id);
+
+    // Sort by applicant ASC
+    getJson(route('api.v2.organisations.related-applications', [
+        'organisation' => $this->organisation->id,
+        'sort' => 'applicant',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->assertJsonPath('data.0.id', $this->app1->id)
+        ->assertJsonPath('data.1.id', $this->app3->id)
+        ->assertJsonPath('data.2.id', $this->app2->id);
+
+    // Sort by status ASC
+    getJson(route('api.v2.organisations.related-applications', [
+        'organisation' => $this->organisation->id,
+        'sort' => 'status',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->assertJsonPath('data.0.id', $this->app2->id) // Closed Won should be before Submitted alphabetically
+        ->assertJsonPath('data.1.id', $this->app1->id)
+        ->assertJsonPath('data.2.id', $this->app3->id);
 });

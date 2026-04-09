@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Crm\Organisations\Http\Controllers;
 
+use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Application\Lender;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Facades\Date;
@@ -48,6 +50,9 @@ beforeEach(function () {
             'description' => 'Education Loan for University',
             'enquiry_reference' => 'ENQ-12345',
         ]);
+    $this->app1->loan->update([
+        'actual_lender_id' => Lender::where('slug', LenderSlug::Westpac->value)->value('id'),
+    ]);
     $this->app1->update(['status' => ApplicationStatus::submitted()]);
 
     // Application 2: Closed won - should NOT be included
@@ -58,6 +63,9 @@ beforeEach(function () {
             'group_id' => $this->brokerGroup->id,
             'status' => ApplicationStatus::closedWon(),
         ]);
+    $this->app2->loan->update([
+        'actual_lender_id' => Lender::where('slug', LenderSlug::AFS->value)->value('id'),
+    ]);
     $this->app2->update(['status' => ApplicationStatus::closedWon()]);
 
     Date::setTestNow('2025-02-01');
@@ -71,7 +79,9 @@ beforeEach(function () {
             'description' => 'Motorbike Loan',
             'enquiry_reference' => 'ENL-67890',
         ]);
-
+    $this->app3->loan->update([
+        'actual_lender_id' => Lender::where('slug', LenderSlug::Capital->value)->value('id'),
+    ]);
     $this->app3->update(['status' => ApplicationStatus::submitted()]);
 });
 
@@ -115,7 +125,7 @@ it('handles pagination', function () {
         );
 });
 
-it('can filter applications by description or enquiry reference', function () {
+it('can filter applications by description or enquiry reference or lender', function () {
     // Description part
     getJson(route('api.v2.organisations.applications', [
         'organisation' => $this->organisation->id,
@@ -133,6 +143,15 @@ it('can filter applications by description or enquiry reference', function () {
         ->assertOk()
         ->assertJsonCount(1, 'data')
         ->assertJsonPath('data.0.id', $this->app1->id);
+
+    // Lender
+    getJson(route('api.v2.organisations.applications', [
+        'organisation' => $this->organisation->id,
+        'filter' => 'cap',
+    ]))
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.id', $this->app3->id);
 });
 
 it('can sort applications', function () {
@@ -173,6 +192,17 @@ it('can sort applications', function () {
         'order' => 0,
     ]))
         ->assertOk()
+        ->assertJsonPath('data.0.id', $this->app3->id)
+        ->assertJsonPath('data.1.id', $this->app1->id);
+
+    // Sort by lender ASC
+    getJson(route('api.v2.organisations.applications', [
+        'organisation' => $this->organisation->id,
+        'sort' => 'lender',
+        'order' => 1,
+    ]))
+        ->assertOk()
+        ->assertJsonCount(2, 'data')
         ->assertJsonPath('data.0.id', $this->app3->id)
         ->assertJsonPath('data.1.id', $this->app1->id);
 });

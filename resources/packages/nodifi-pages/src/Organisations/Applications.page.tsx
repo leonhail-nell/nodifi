@@ -15,6 +15,8 @@ import {
   PageTitle,
   useDebounce,
   useGetOrganisationApplicationsInfinite,
+  useGetOrganisationIntroducerApplicationsInfinite,
+  useRouteMatch,
   useSortingState,
   useValidatedParams,
 } from '@nodifi/ui';
@@ -30,11 +32,26 @@ const columnHelper = createColumnHelper<App.Crm.Data.Responses.ApplicationRowDat
 
 const Applications = () => {
   const { organisation } = useValidatedParams(['organisation']);
+  const { routeMatch: introducerApplicationsRoute } = useRouteMatch([
+    organisationsPaths.organisations.organisation.introducer.path,
+  ]);
   const [filters, setFilters] = useQueryStates(applicationsQueryState);
   const debouncedFilters = useDebounce(filters, 500);
   const navigate = useNavigate();
   const { ref: inViewRef, inView } = useInView();
   const { sorting, onSortingChange } = useSortingState(filters.sort, filters.order, setFilters);
+
+  const organisationApplications = useGetOrganisationApplicationsInfinite({
+    organisation,
+    filters: applicationsFilterSerializer(debouncedFilters),
+    enabled: !introducerApplicationsRoute,
+  });
+
+  const introducerApplications = useGetOrganisationIntroducerApplicationsInfinite({
+    organisation,
+    filters: applicationsFilterSerializer(debouncedFilters),
+    enabled: !!introducerApplicationsRoute,
+  });
 
   const {
     items: applications,
@@ -42,10 +59,7 @@ const Applications = () => {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useGetOrganisationApplicationsInfinite({
-    organisation,
-    filters: applicationsFilterSerializer(debouncedFilters),
-  });
+  } = introducerApplicationsRoute ? introducerApplications : organisationApplications;
 
   const handleSearch = useCallback((term?: string) => setFilters({ filter: term }), [setFilters]);
 
@@ -69,10 +83,12 @@ const Applications = () => {
         header: 'Product',
         size: 200,
         cell: ({ cell }) => t(cell.getValue(), { ns: 'applicationProductTypes' }),
+        enableSorting: true,
       }),
       columnHelper.accessor('status', {
         header: 'Status',
         size: 100,
+        enableSorting: true,
       }),
       columnHelper.accessor('lender', {
         header: 'Lender',
@@ -88,6 +104,7 @@ const Applications = () => {
             />
           </Stack>
         ),
+        enableSorting: true,
       }),
       columnHelper.accessor('lastUpdated', {
         header: 'Last Updated',
@@ -121,7 +138,14 @@ const Applications = () => {
         <PageTitle
           variant={'flexible'}
           startAdornment={
-            <NavigationBack title={'Back'} to={organisationsPaths.organisations.organisation.home.href(organisation)} />
+            <NavigationBack
+              title={'Back'}
+              to={
+                introducerApplicationsRoute
+                  ? organisationsPaths.organisations.organisation.introducer.href(organisation)
+                  : organisationsPaths.organisations.organisation.home.href(organisation)
+              }
+            />
           }
           title={'Applications'}
         />
