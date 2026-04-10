@@ -957,6 +957,7 @@ export { StyledListItem } from './common/StyledListItem.component';
 export { SwitchUserMenu } from './common/SwitchUserMenu/SwitchUserMenu.component';
 export { TooltipWrapper } from './common/TooltipWrapper.component';
 export { UnorderedList, UnorderedListItem } from './common/UnorderedList.component';
+export { UploadFiles } from './common/UploadFiles.component';
 
 // common > Nodifi Table
 export { createActionDisplayColumn } from './common/NodifiTable/helpers/createActionDisplayColumn';

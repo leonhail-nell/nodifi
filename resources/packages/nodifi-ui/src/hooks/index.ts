@@ -200,6 +200,7 @@ export { useFinancialAnalysis } from './CommercialLending/Discovery/useFinancial
 export { useFinancialAnalysisCommentary } from './CommercialLending/Discovery/useFinancialAnalysisCommentary';
 export { useGetApplicableApplicationFormIndividualsInfinite } from './CommercialLending/Discovery/useGetApplicableApplicationFormIndividualsInfinite';
 export { useGetApplicableApplicationFormOrganisationsInfinite } from './CommercialLending/Discovery/useGetApplicableApplicationFormOrganisationsInfinite';
+export { useImportFinancialScorecard } from './CommercialLending/Discovery/useImportFinancialScorecard';
 export { useIndicativeValuation } from './CommercialLending/Discovery/useIndicativeValuation';
 export { usePerson } from './CommercialLending/Discovery/usePerson';
 export { usePersonAddresses } from './CommercialLending/Discovery/usePersonAddresses';
