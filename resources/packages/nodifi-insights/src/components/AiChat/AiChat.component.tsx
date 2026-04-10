@@ -291,7 +291,7 @@ export const AiChat = ({ interactionId, messageHistory = [] }: AiChatProps) => {
 
   return (
     <Stack flexGrow={1} minHeight={0} height={'100%'} width={'100%'}>
-      <Panel>
+      <Panel flex={1}>
         {hasSeenWelcome ? (
           <Container
             component={Stack}

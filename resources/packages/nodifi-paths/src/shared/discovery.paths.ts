@@ -38,6 +38,11 @@ export const discovery = {
             href: (application?: string, structure?: string, node?: string) =>
               `/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/financial-data` as const,
           },
+          financialDocumentImport: {
+            path: 'financial-document-import',
+            href: (application?: string, structure?: string, node?: string) =>
+              `/applications/${application}/commercial/discovery/role-tree/${structure}/${node}/financial-document-import` as const,
+          },
           personCreate: {
             path: 'person/create',
             href: (application: string, structure: string, node: string) =>

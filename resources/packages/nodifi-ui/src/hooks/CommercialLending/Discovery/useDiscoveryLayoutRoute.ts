@@ -16,6 +16,9 @@ export const useDiscoveryLayoutRoute = () => {
   const isFinancialDataRoute = useMatch(
     '/applications/:application/commercial/discovery/role-tree/:structure/:node/financial-data'
   );
+  const isFinancialDocumentImportRoute = useMatch(
+    '/applications/:application/commercial/discovery/role-tree/:structure/:node/financial-document-import'
+  );
   const isConsolidatedGroupRoute = useMatch(
     '/applications/:application/commercial/discovery/role-tree/consolidated-group/:subpath/*'
   );
@@ -41,7 +44,8 @@ export const useDiscoveryLayoutRoute = () => {
     isIncomeRoute ||
     isAssetsAndLiabilitiesRoute ||
     isExpensesRoute ||
-    isPersonBusinessDetailsRoute;
+    isPersonBusinessDetailsRoute ||
+    isFinancialDocumentImportRoute;
 
   return { isRoute };
 };

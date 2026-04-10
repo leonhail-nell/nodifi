@@ -2,6 +2,7 @@ import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import {
   ActionButtons,
+  FinancialScorecardAiImportBanner,
   FinancialScorecardForm,
   FormulaDrawer,
   Modal,
@@ -11,6 +12,7 @@ import {
   PageHeader,
   PageTitle,
   PageTitleActionButtons,
+  useFeatureAccess,
   useFinancialScorecardForm,
   useModal,
 } from '@nodifi/ui';
@@ -19,8 +21,9 @@ import { FormProvider } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router';
 
 const FinancialData = () => {
-  const { application } = useParams();
+  const { application, structure, node } = useParams();
   const { methods, store, isLoading } = useFinancialScorecardForm();
+  const { isAccessible } = useFeatureAccess();
 
   const navigate = useNavigate();
 
@@ -47,6 +50,20 @@ const FinancialData = () => {
       </PageHeader>
 
       <PageContent>
+        {node && isAccessible('financialScorecardImport') && (
+          <FinancialScorecardAiImportBanner
+            onClick={() =>
+              navigate(
+                paths.applications.application.commercial.discovery.roleTree.structure.node.financialDocumentImport.href(
+                  application,
+                  structure,
+                  node
+                )
+              )
+            }
+          />
+        )}
+
         <FormProvider {...methods}>
           <FinancialScorecardForm method={aggregationMethod} />
         </FormProvider>

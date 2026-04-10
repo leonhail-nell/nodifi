@@ -1,3 +1,4 @@
+import { clientApi } from '@nodifi/client-api';
 import { businessIncomeLoader, discoveryLoader, roleTreeEditDetailsLoader } from '@nodifi/loaders';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { ErrorBoundary } from '@nodifi/ui';
@@ -85,6 +86,27 @@ export const discoveryRoutes = ({ queryClient }: { queryClient: QueryClient }): 
                       .path,
                     lazy: async () =>
                       await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialData.page').then(
+                        convertModule()
+                      ),
+                  },
+                  {
+                    path: paths.applications.application.commercial.discovery.roleTree.structure.node
+                      .financialDocumentImport.path,
+                    loader: async () => {
+                      const userData = await queryClient.fetchQuery<{
+                        user: App.Data.UserData;
+                        tenant: App.Data.TenantData;
+                      }>({
+                        queryKey: ['users', 'current-user'],
+                        queryFn: () => clientApi.get('users/current-user'),
+                      });
+
+                      if (!userData?.user.features.financialScorecardImport) {
+                        throw new Error('Unathorized feature access.');
+                      }
+                    },
+                    lazy: async () =>
+                      await import('@nodifi/pages/Applications/Application/Commercial/Discovery/FinancialDocumentImport.page').then(
                         convertModule()
                       ),
                   },

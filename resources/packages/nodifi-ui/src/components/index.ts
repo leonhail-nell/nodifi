@@ -570,6 +570,7 @@ export { EquifaxScoreSeekerReportContent } from './Equifax/EquifaxScoreSeekerRep
 export { AnnualiseDataDrawer } from './FinancialScorecard/AnnualiseDataDrawer.component';
 export { AnnualisedDataCommentsDrawer } from './FinancialScorecard/AnnualisedDataCommentsDrawer.component';
 export { AnnualisedDataCommentsFields } from './FinancialScorecard/AnnualisedDataCommentsFields.component';
+export { FinancialScorecardAiImportBanner } from './FinancialScorecard/FinancialScorecardAiImportBanner.component';
 export { FinancialScorecardDescription } from './FinancialScorecard/FinancialScorecardDescription.component';
 export { FinancialScorecardForm } from './FinancialScorecard/FinancialScorecardForm.component';
 export { FinancialScorecardReadOnly } from './FinancialScorecard/FinancialScorecardReadOnly.component';
