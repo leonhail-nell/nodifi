@@ -57,6 +57,7 @@ final readonly class SyncOrganisationFromNodifiCrmAccount
             businessName: $account->companyName,
             phone: $account->phone,
             trustType: $existing->trust_type,
+            introducer: $account->introducer,
             deferMyCrmSync: false,
         );
     }
@@ -75,6 +76,7 @@ final readonly class SyncOrganisationFromNodifiCrmAccount
             businessName: $account->companyName,
             externalId: $account->id,
             phone: $account->phone,
+            introducer: $account->introducer,
             deferMyCrmSync: false,
         );
     }

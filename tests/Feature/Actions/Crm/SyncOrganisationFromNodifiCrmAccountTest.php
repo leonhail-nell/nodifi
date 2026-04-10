@@ -3,6 +3,9 @@
 declare(strict_types=1);
 
 use App\Actions\Crm\SyncOrganisationFromNodifiCrmAccount;
+use App\Crm\Data\IntroducerData;
+use App\Crm\Enums\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerCategory;
 use App\Enums\Crm;
 use App\Enums\TrustType;
 use App\Models\Application\Group;
@@ -398,6 +401,203 @@ describe(SyncOrganisationFromNodifiCrmAccount::class, function () {
         expect($organisation)
             ->id->toBe($existing->id)
             ->phone->value()->toBe('0412345678');
+    });
+
+    it('sets introducer metadata fields when IsIntroducer__c is true', function () {
+        $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+        $owner = User::factory()
+            ->active()
+            ->for($brokerGroup, 'defaultGroup')
+            ->hasAttached($brokerGroup)
+            ->create();
+
+        $account = new AccountData(
+            id: 'SF_ACCOUNT_INTRODUCER',
+            ownerId: (int) $owner->id,
+            brokerGroupId: (int) $brokerGroup->id,
+            brokerGroupName: 'Test Broker Group',
+            mycrmId: null,
+            email: null,
+            entityType: 'Company',
+            phone: null,
+            name: 'Introducer Co',
+            companyName: null,
+            abn: null,
+            acn: null,
+            introducer: new IntroducerData(
+                agreementType: IntroducerAgreementType::PrivatePaid,
+                category: IntroducerCategory::Accountant,
+                otherCategory: null,
+                primaryEmail: 'accounts@introducer.test',
+                secondaryEmail: 'accounts2@introducer.test',
+                bankAccountName: 'Introducer Co Trust',
+                bankAccountBsb: '062-000',
+                bankAccountNumber: '12345678',
+            ),
+        );
+
+        $organisation = app(SyncOrganisationFromNodifiCrmAccount::class)->__invoke($account);
+
+        expect($organisation)
+            ->introducer_agreement_type->toBe(IntroducerAgreementType::PrivatePaid)
+            ->introducer_category->toBe(IntroducerCategory::Accountant)
+            ->introducer_primary_email->toBe('accounts@introducer.test')
+            ->introducer_secondary_email->toBe('accounts2@introducer.test')
+            ->introducer_bank_account_name->toBe('Introducer Co Trust')
+            ->introducer_bank_account_bsb->toBe('062-000')
+            ->introducer_bank_account_number->toBe('12345678');
+    });
+
+    it('maps LMG agreement type to AFX', function () {
+        $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+        $owner = User::factory()
+            ->active()
+            ->for($brokerGroup, 'defaultGroup')
+            ->hasAttached($brokerGroup)
+            ->create();
+
+        $account = new AccountData(
+            id: 'SF_ACCOUNT_LMG',
+            ownerId: (int) $owner->id,
+            brokerGroupId: (int) $brokerGroup->id,
+            brokerGroupName: 'Test Broker Group',
+            mycrmId: null,
+            email: null,
+            entityType: 'Company',
+            phone: null,
+            name: 'LMG Broker',
+            companyName: null,
+            abn: null,
+            acn: null,
+            introducer: new IntroducerData(
+                agreementType: IntroducerAgreementType::AFX,
+                category: null,
+                otherCategory: null,
+                primaryEmail: null,
+                secondaryEmail: null,
+                bankAccountName: null,
+                bankAccountBsb: null,
+                bankAccountNumber: null,
+            ),
+        );
+
+        $organisation = app(SyncOrganisationFromNodifiCrmAccount::class)->__invoke($account);
+
+        expect($organisation->introducer_agreement_type)->toBe(IntroducerAgreementType::AFX);
+    });
+
+    it('does not set introducer metadata when IsIntroducer__c is false', function () {
+        $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+        $owner = User::factory()
+            ->active()
+            ->for($brokerGroup, 'defaultGroup')
+            ->hasAttached($brokerGroup)
+            ->create();
+
+        $account = new AccountData(
+            id: 'SF_ACCOUNT_NOT_INTRODUCER',
+            ownerId: (int) $owner->id,
+            brokerGroupId: (int) $brokerGroup->id,
+            brokerGroupName: 'Test Broker Group',
+            mycrmId: null,
+            email: null,
+            entityType: 'Company',
+            phone: null,
+            name: 'Regular Co',
+            companyName: null,
+            abn: null,
+            acn: null,
+        );
+
+        $organisation = app(SyncOrganisationFromNodifiCrmAccount::class)->__invoke($account);
+
+        expect($organisation)
+            ->introducer_agreement_type->toBeNull()
+            ->introducer_primary_email->toBeNull();
+    });
+
+    it('handles null introducer fields gracefully', function () {
+        $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+        $owner = User::factory()
+            ->active()
+            ->for($brokerGroup, 'defaultGroup')
+            ->hasAttached($brokerGroup)
+            ->create();
+
+        $account = new AccountData(
+            id: 'SF_ACCOUNT_NULL_INTRODUCER',
+            ownerId: (int) $owner->id,
+            brokerGroupId: (int) $brokerGroup->id,
+            brokerGroupName: 'Test Broker Group',
+            mycrmId: null,
+            email: null,
+            entityType: 'Company',
+            phone: null,
+            name: 'Sparse Introducer',
+            companyName: null,
+            abn: null,
+            acn: null,
+            introducer: new IntroducerData(
+                agreementType: null,
+                category: null,
+                otherCategory: null,
+                primaryEmail: null,
+                secondaryEmail: null,
+                bankAccountName: null,
+                bankAccountBsb: null,
+                bankAccountNumber: null,
+            ),
+        );
+
+        $organisation = app(SyncOrganisationFromNodifiCrmAccount::class)->__invoke($account);
+
+        expect($organisation)
+            ->introducer_agreement_type->toBeNull()
+            ->introducer_category->toBeNull()
+            ->introducer_primary_email->toBeNull();
+    });
+
+    it('does not set introducer_group_id (that is the command\'s responsibility)', function () {
+        $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+        $owner = User::factory()
+            ->active()
+            ->for($brokerGroup, 'defaultGroup')
+            ->hasAttached($brokerGroup)
+            ->create();
+
+        $account = new AccountData(
+            id: 'SF_ACCOUNT_NO_GROUP_ID',
+            ownerId: (int) $owner->id,
+            brokerGroupId: (int) $brokerGroup->id,
+            brokerGroupName: 'Test Broker Group',
+            mycrmId: null,
+            email: null,
+            entityType: 'Company',
+            phone: null,
+            name: 'Introducer Co',
+            companyName: null,
+            abn: null,
+            acn: null,
+            introducer: new IntroducerData(
+                agreementType: IntroducerAgreementType::PrivatePaid,
+                category: null,
+                otherCategory: null,
+                primaryEmail: null,
+                secondaryEmail: null,
+                bankAccountName: null,
+                bankAccountBsb: null,
+                bankAccountNumber: null,
+            ),
+        );
+
+        $organisation = app(SyncOrganisationFromNodifiCrmAccount::class)->__invoke($account);
+
+        expect($organisation->introducer_group_id)->toBeNull();
     });
 
     it('preserves existing trust type when updating organisation', function () {

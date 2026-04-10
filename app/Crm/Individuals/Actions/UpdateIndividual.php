@@ -5,8 +5,7 @@ declare(strict_types=1);
 namespace App\Crm\Individuals\Actions;
 
 use App\Crm\Actions\ConfigurePartnerPortal;
-use App\Crm\Enums\IntroducerAgreementType;
-use App\Crm\Enums\IntroducerCategory;
+use App\Crm\Data\IntroducerData;
 use App\Data\FullAddress;
 use App\Jobs\Crm\SyncIndividualWithMyCrmJob;
 use App\Models\Application\Address;
@@ -41,14 +40,7 @@ final readonly class UpdateIndividual
         ?CarbonInterface $abnRegistrationDate = null,
         ?CarbonInterface $gstRegistrationDate = null,
         ?string $businessBackground = null,
-        ?IntroducerAgreementType $introducerAgreementType = null,
-        ?IntroducerCategory $introducerCategory = null,
-        ?string $introducerOtherCategory = null,
-        ?string $introducerPrimaryEmail = null,
-        ?string $introducerSecondaryEmail = null,
-        ?string $introducerBankAccountName = null,
-        ?string $introducerBankAccountBsb = null,
-        ?string $introducerBankAccountNumber = null,
+        ?IntroducerData $introducer = null,
         bool $marketingConsent = false,
         ?User $ownedByUser = null,
         bool $deferMyCrmSync = true,
@@ -71,14 +63,7 @@ final readonly class UpdateIndividual
             'abn_registration_date' => $abnRegistrationDate,
             'gst_registration_date' => $gstRegistrationDate,
             'business_background' => $businessBackground,
-            'introducer_agreement_type' => $introducerAgreementType,
-            'introducer_category' => $introducerCategory,
-            'introducer_other_category' => $introducerOtherCategory,
-            'introducer_primary_email' => $introducerPrimaryEmail,
-            'introducer_secondary_email' => $introducerSecondaryEmail,
-            'introducer_bank_account_name' => $introducerBankAccountName,
-            'introducer_bank_account_bsb' => $introducerBankAccountBsb,
-            'introducer_bank_account_number' => $introducerBankAccountNumber,
+            ...($introducer?->toArray() ?? []),
             'marketing_consent' => $marketingConsent,
         ];
 

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Actions\Applications\CloneApplication;
 use App\Events\Application\Cloned;
-use App\Exceptions\Applications\CloneException;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
@@ -337,19 +336,6 @@ it('throws AuthorizationException when the authenticated user cannot access the 
 
     Event::assertNotDispatched(Cloned::class);
 })->throws(AuthorizationException::class);
-
-it('throws CloneException when relationship cloning fails', function () {
-    Event::fake(Cloned::class);
-
-    $application = Application::factory()->grouped()->consumerIndividual()->create();
-
-    app(CloneApplication::class)->__invoke(
-        sourceApplication: $application,
-        user: $this->actor,
-    );
-
-    Event::assertNotDispatched(Cloned::class);
-})->throws(CloneException::class)->skip('Covered once DB::transaction rollback is testable in GREEN');
 
 it('clones correctly when there are multiple director with complete FO and occupancies in a company', function () {
     $application = Application::factory()->grouped()->commercialEntity()->create();

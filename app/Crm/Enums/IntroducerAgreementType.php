@@ -23,6 +23,15 @@ enum IntroducerAgreementType: string
 
     case PrivateUnpaid = 'Private - Unpaid';
 
+    public static function fromSalesforce(?string $value): ?self
+    {
+        return match ($value) {
+            'LMG' => self::AFX,
+            null => null,
+            default => self::tryFrom($value),
+        };
+    }
+
     public function isIntroducer(): bool
     {
         return $this !== self::None;

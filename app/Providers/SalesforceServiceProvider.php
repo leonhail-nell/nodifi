@@ -5,18 +5,7 @@ namespace App\Providers;
 use App\Console\Commands\SyncApplicationsToNodifiCRM;
 use App\ExternalApi\Crm\Fetchers\NodifiCRMFetcher;
 use App\NodifiCRM\Data\TROGenerator;
-use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
-use App\NodifiCRM\Jobs\PushAttributionToNodifiCRM;
-use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
-use App\NodifiCRM\Jobs\SyncApplicationEntities;
-use App\NodifiCRM\Jobs\SyncApplicationIndividuals;
-use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
-use App\NodifiCRM\Jobs\SyncIntroducer as NodifiCRMSyncIntroducer;
-use App\NodifiCRM\Jobs\SyncNoteToNodifiCrm;
-use App\NodifiCRM\Jobs\SyncPrivateIntroducer;
-use App\NodifiCRM\Jobs\SyncReferredByApplication;
-use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
-use App\NodifiCRM\Jobs\SyncUserStatusToNodifiCRM;
+use App\NodifiCRM\Jobs;
 use App\PositiveSalaryPackaging\Jobs\PushLeadToPSP;
 use App\PositiveSalaryPackaging\Jobs\SyncIntroducer as PspSyncIntroducer;
 use App\Salesforce\InstanceManager;
@@ -43,20 +32,21 @@ class SalesforceServiceProvider extends ServiceProvider
     {
         foreach ([
             'nodificrm' => [
-                SyncApplicationToNodifiCrm::class,
-                PushApplicationToNodifiCrm::class,
-                PushLeadToNodifiCrm::class,
-                PushAttributionToNodifiCRM::class,
-                NodifiCRMSyncIntroducer::class,
-                SyncTRODataToNodifiCrm::class,
+                Jobs\SyncApplicationToNodifiCrm::class,
+                Jobs\PushApplicationToNodifiCrm::class,
+                Jobs\PushLeadToNodifiCrm::class,
+                Jobs\PushAttributionToNodifiCRM::class,
+                Jobs\SyncIntroducerFromSalesforce::class,
+                Jobs\SyncTRODataToNodifiCrm::class,
                 TROGenerator::class,
                 SyncApplicationsToNodifiCRM::class,
-                SyncApplicationEntities::class,
-                SyncApplicationIndividuals::class,
-                SyncNoteToNodifiCrm::class,
-                SyncPrivateIntroducer::class,
-                SyncReferredByApplication::class,
-                SyncUserStatusToNodifiCRM::class,
+                Jobs\SyncApplicationEntities::class,
+                Jobs\SyncApplicationIndividuals::class,
+                Jobs\SyncNoteToNodifiCrm::class,
+                Jobs\SyncPrivateIntroducer::class,
+                Jobs\SyncReferredByApplication::class,
+                Jobs\SyncUserStatusToNodifiCRM::class,
+                Jobs\SyncIntroducerFromSalesforce::class,
                 NodifiCRMFetcher::class,
             ],
 

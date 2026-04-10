@@ -3,6 +3,9 @@
 declare(strict_types=1);
 
 use App\Actions\Crm\SyncIndividualFromNodifiCrmContact;
+use App\Crm\Data\IntroducerData;
+use App\Crm\Enums\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerCategory;
 use App\Enums\Crm;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
@@ -828,6 +831,128 @@ it('creates individual with preferred name', function () {
     expect($individual)
         ->first_name->toBe('Jonathan')
         ->preferred_name->toBe('Johnny');
+});
+
+it('sets introducer metadata fields when IsIntroducer__c is true', function () {
+    $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
+    $contact = new ContactData(
+        id: 'SF_CONTACT_INTRODUCER',
+        brokerGroupId: (int) $brokerGroup->id,
+        brokerGroupName: 'Test Broker Group',
+        ownerId: (int) $owner->id,
+        mycrmId: null,
+        email: 'john@example.test',
+        phone: null,
+        mobilePhone: '0412345678',
+        firstName: 'John',
+        middleName: null,
+        lastName: 'Smith',
+        birthdate: null,
+        title: null,
+        campaigns: [],
+        introducer: new IntroducerData(
+            agreementType: IntroducerAgreementType::PrivateUnpaid,
+            category: IntroducerCategory::Accountant,
+            otherCategory: null,
+            primaryEmail: 'accounts@introducer.test',
+            secondaryEmail: 'accounts2@introducer.test',
+            bankAccountName: 'John Smith Trust',
+            bankAccountBsb: '062-000',
+            bankAccountNumber: '98765432',
+        ),
+    );
+
+    $individual = app(SyncIndividualFromNodifiCrmContact::class)->__invoke($contact);
+
+    expect($individual)
+        ->introducer_agreement_type->toBe(IntroducerAgreementType::PrivateUnpaid)
+        ->introducer_category->toBe(IntroducerCategory::Accountant)
+        ->introducer_primary_email->toBe('accounts@introducer.test')
+        ->introducer_secondary_email->toBe('accounts2@introducer.test')
+        ->introducer_bank_account_name->toBe('John Smith Trust')
+        ->introducer_bank_account_bsb->toBe('062-000')
+        ->introducer_bank_account_number->toBe('98765432');
+});
+
+it('does not set introducer metadata when IsIntroducer__c is false', function () {
+    $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
+    $contact = new ContactData(
+        id: 'SF_CONTACT_NOT_INTRODUCER',
+        brokerGroupId: (int) $brokerGroup->id,
+        brokerGroupName: 'Test Broker Group',
+        ownerId: (int) $owner->id,
+        mycrmId: null,
+        email: 'john@example.test',
+        phone: null,
+        mobilePhone: '0412345678',
+        firstName: 'John',
+        middleName: null,
+        lastName: 'Smith',
+        birthdate: null,
+        title: null,
+        campaigns: [],
+    );
+
+    $individual = app(SyncIndividualFromNodifiCrmContact::class)->__invoke($contact);
+
+    expect($individual)
+        ->introducer_agreement_type->toBeNull()
+        ->introducer_primary_email->toBeNull();
+});
+
+it('does not create an introducer user (that is the command\'s responsibility)', function () {
+    $brokerGroup = Group::factory()->nodifiCrm()->create();
+
+    $owner = User::factory()
+        ->active()
+        ->for($brokerGroup, 'defaultGroup')
+        ->hasAttached($brokerGroup)
+        ->create();
+
+    $contact = new ContactData(
+        id: 'SF_CONTACT_NO_USER',
+        brokerGroupId: (int) $brokerGroup->id,
+        brokerGroupName: 'Test Broker Group',
+        ownerId: (int) $owner->id,
+        mycrmId: null,
+        email: 'john@example.test',
+        phone: null,
+        mobilePhone: '0412345678',
+        firstName: 'John',
+        middleName: null,
+        lastName: 'Smith',
+        birthdate: null,
+        title: null,
+        campaigns: [],
+        introducer: new IntroducerData(
+            agreementType: IntroducerAgreementType::PrivatePaid,
+            category: null,
+            otherCategory: null,
+            primaryEmail: null,
+            secondaryEmail: null,
+            bankAccountName: null,
+            bankAccountBsb: null,
+            bankAccountNumber: null,
+        ),
+    );
+
+    $individual = app(SyncIndividualFromNodifiCrmContact::class)->__invoke($contact);
+
+    expect($individual->introducerUsers)->toHaveCount(0);
 });
 
 it('creates complete sole trader individual with all new fields', function () {

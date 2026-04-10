@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Actions;
 
+use App\Crm\Data\IntroducerData;
 use App\Crm\Organisations\Exceptions\UnacknowledgedDuplicateOrganisationException;
 use App\Enums\TrustType;
 use App\Jobs\Crm\SyncOrganisationWithMyCrmJob;
@@ -36,6 +37,7 @@ final readonly class CreateOrganisation
         ?string $businessBackground = null,
         ?string $website = null,
         ?string $phone = null,
+        ?IntroducerData $introducer = null,
         bool $deferMyCrmSync = true,
     ): Organisation {
         $hasAllowableDuplicates = $this->checkForDuplicates
@@ -75,6 +77,7 @@ final readonly class CreateOrganisation
             'gst_registration_date' => $gstRegistrationDate,
             'business_background' => $businessBackground,
             'website' => $website,
+            ...($introducer?->toArray() ?? []),
         ]);
 
         $this->syncWithMyCrm($organisation, $deferMyCrmSync);

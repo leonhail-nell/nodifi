@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Crm\Data\IntroducerData;
+use App\Crm\Enums\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerCategory;
 use App\Crm\Organisations\Actions\CreateOrganisation;
 use App\Crm\Organisations\Exceptions\UnacknowledgedDuplicateOrganisationException;
 use App\Enums\TrustType;
@@ -160,6 +163,41 @@ describe(CreateOrganisation::class, function () {
             ->toBeInstanceOf(Organisation::class)
             ->abn->toBe('22222222222')
             ->legal_name->toBe('Existing Business Pty Ltd');
+    });
+
+    describe('introducer fields', function () {
+        it('creates an organisation with introducer fields', function () {
+            $owner = User::factory()->create();
+            $group = Group::factory()->newcrm()->create();
+
+            $organisation = app(CreateOrganisation::class)->__invoke(
+                ownedByUser: $owner,
+                ownedByBrokerGroup: $group,
+                entityType: Kinds\Business::company(),
+                duplicatesChecked: true,
+                legalName: 'Introducer Co Pty Ltd',
+                introducer: new IntroducerData(
+                    agreementType: IntroducerAgreementType::PrivatePaid,
+                    category: IntroducerCategory::Accountant,
+                    otherCategory: null,
+                    primaryEmail: 'accounts@introducer.test',
+                    secondaryEmail: 'accounts2@introducer.test',
+                    bankAccountName: 'Introducer Co Trust',
+                    bankAccountBsb: '062-000',
+                    bankAccountNumber: '12345678',
+                ),
+            );
+
+            expect($organisation)
+                ->introducer_agreement_type->toBe(IntroducerAgreementType::PrivatePaid)
+                ->introducer_category->toBe(IntroducerCategory::Accountant)
+                ->introducer_other_category->toBeNull()
+                ->introducer_primary_email->toBe('accounts@introducer.test')
+                ->introducer_secondary_email->toBe('accounts2@introducer.test')
+                ->introducer_bank_account_name->toBe('Introducer Co Trust')
+                ->introducer_bank_account_bsb->toBe('062-000')
+                ->introducer_bank_account_number->toBe('12345678');
+        });
     });
 
     describe('trust type handling', function () {

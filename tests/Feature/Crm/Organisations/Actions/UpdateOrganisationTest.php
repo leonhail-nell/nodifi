@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Crm\Data\IntroducerData;
+use App\Crm\Enums\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerCategory;
 use App\Crm\Organisations\Actions\UpdateOrganisation;
 use App\Enums\TrustType;
 use App\Jobs\Crm\SyncOrganisationWithMyCrmJob;
@@ -251,6 +254,62 @@ describe(UpdateOrganisation::class, function () {
         // Verify database was actually updated
         expect($organisation->fresh())
             ->legal_name->toBe('Updated Name');
+    });
+
+    describe('introducer fields', function () {
+        it('updates an organisation with introducer fields', function () {
+            $group = Group::factory()->create();
+            $organisation = Organisation::factory()
+                ->ownedByBrokerGroup($group)
+                ->company()
+                ->create();
+
+            $updated = app(UpdateOrganisation::class)->__invoke(
+                organisation: $organisation,
+                entityType: Kinds\Business::company(),
+                introducer: new IntroducerData(
+                    agreementType: IntroducerAgreementType::PrivatePaid,
+                    category: IntroducerCategory::Accountant,
+                    otherCategory: null,
+                    primaryEmail: 'accounts@introducer.test',
+                    secondaryEmail: 'accounts2@introducer.test',
+                    bankAccountName: 'Introducer Co Trust',
+                    bankAccountBsb: '062-000',
+                    bankAccountNumber: '12345678',
+                ),
+            );
+
+            expect($updated)
+                ->introducer_agreement_type->toBe(IntroducerAgreementType::PrivatePaid)
+                ->introducer_category->toBe(IntroducerCategory::Accountant)
+                ->introducer_other_category->toBeNull()
+                ->introducer_primary_email->toBe('accounts@introducer.test')
+                ->introducer_secondary_email->toBe('accounts2@introducer.test')
+                ->introducer_bank_account_name->toBe('Introducer Co Trust')
+                ->introducer_bank_account_bsb->toBe('062-000')
+                ->introducer_bank_account_number->toBe('12345678');
+        });
+
+        it('does not overwrite existing introducer fields when no introducer is provided', function () {
+            $group = Group::factory()->create();
+            $organisation = Organisation::factory()
+                ->ownedByBrokerGroup($group)
+                ->company()
+                ->create([
+                    'introducer_agreement_type' => IntroducerAgreementType::PrivatePaid,
+                    'introducer_primary_email' => 'accounts@introducer.test',
+                ]);
+
+            $updated = app(UpdateOrganisation::class)->__invoke(
+                organisation: $organisation,
+                entityType: Kinds\Business::company(),
+                legalName: 'Updated Name',
+            );
+
+            expect($updated)
+                ->introducer_agreement_type->toBe(IntroducerAgreementType::PrivatePaid)
+                ->introducer_primary_email->toBe('accounts@introducer.test');
+        });
     });
 
     describe('trust type handling', function () {

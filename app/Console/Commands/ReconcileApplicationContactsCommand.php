@@ -22,6 +22,7 @@ use App\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use RuntimeException;
 
 use function Laravel\Prompts\progress;
 
@@ -59,7 +60,7 @@ class ReconcileApplicationContactsCommand extends Command
         // active owner. A group must always have at least one user.
         $fallbackOwner = $group->users()->where('active', true)->first()
             ?? $group->users()->first()
-            ?? throw new \RuntimeException("Group [{$group->id}] has no users — cannot resolve a fallback owner.");
+            ?? throw new RuntimeException("Group [{$group->id}] has no users — cannot resolve a fallback owner.");
 
         // ── Phase 1: Discover unlinked records ─────────────────────────────
         $unlinkedPeople = $this->discoverUnlinkedPeople($group);

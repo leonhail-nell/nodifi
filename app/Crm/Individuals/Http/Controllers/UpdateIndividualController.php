@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Http\Controllers;
 
+use App\Crm\Data\IntroducerData;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Crm\Individuals\Actions\UpdateIndividual;
@@ -48,14 +49,16 @@ final readonly class UpdateIndividualController
             abnRegistrationDate: $request->date('abnRegistrationDate'),
             gstRegistrationDate: $request->date('gstRegistrationDate'),
             businessBackground: $request->input('businessBackground'),
-            introducerAgreementType: $request->enum('introducerAgreementType', IntroducerAgreementType::class),
-            introducerCategory: $request->enum('introducerCategory', IntroducerCategory::class),
-            introducerOtherCategory: $request->input('introducerOtherCategory'),
-            introducerPrimaryEmail: $request->input('introducerPrimaryEmail'),
-            introducerSecondaryEmail: $request->input('introducerSecondaryEmail'),
-            introducerBankAccountName: $request->input('introducerBankAccountName'),
-            introducerBankAccountBsb: $request->input('introducerBankAccountBsb'),
-            introducerBankAccountNumber: $request->input('introducerBankAccountNumber'),
+            introducer: new IntroducerData(
+                agreementType: $request->enum('introducerAgreementType', IntroducerAgreementType::class),
+                category: $request->enum('introducerCategory', IntroducerCategory::class),
+                otherCategory: $request->input('introducerOtherCategory'),
+                primaryEmail: $request->input('introducerPrimaryEmail'),
+                secondaryEmail: $request->input('introducerSecondaryEmail'),
+                bankAccountName: $request->input('introducerBankAccountName'),
+                bankAccountBsb: $request->input('introducerBankAccountBsb'),
+                bankAccountNumber: $request->input('introducerBankAccountNumber'),
+            ),
         );
 
         return IndividualData::fromIndividual($updated);

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Individuals\Actions;
 
+use App\Crm\Data\IntroducerData;
 use App\Crm\Individuals\Exceptions\UnacknowledgedDuplicateIndividualException;
 use App\Data\FullAddress;
 use App\Jobs\Crm\SyncIndividualWithMyCrmJob;
@@ -41,6 +42,7 @@ final readonly class CreateIndividual
         ?string $website = null,
         ?CarbonInterface $abnRegistrationDate = null,
         ?CarbonInterface $gstRegistrationDate = null,
+        ?IntroducerData $introducer = null,
         bool $deferMyCrmSync = true,
     ): Individual {
         $hasDuplicates = $this->checkForDuplicates->__invoke(
@@ -73,6 +75,7 @@ final readonly class CreateIndividual
             'website' => $website,
             'abn_registration_date' => $abnRegistrationDate,
             'gst_registration_date' => $gstRegistrationDate,
+            ...($introducer?->toArray() ?? []),
         ]);
 
         if (filled($residentialAddress)) {

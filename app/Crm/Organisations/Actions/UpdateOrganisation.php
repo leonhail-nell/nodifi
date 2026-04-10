@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Organisations\Actions;
 
+use App\Crm\Data\IntroducerData;
 use App\Enums\TrustType;
 use App\Jobs\Crm\SyncOrganisationWithMyCrmJob;
 use App\Models\Crm\Organisation;
@@ -23,6 +24,7 @@ final readonly class UpdateOrganisation
         ?string $businessName = null,
         ?string $phone = null,
         ?TrustType $trustType = null,
+        ?IntroducerData $introducer = null,
         bool $deferMyCrmSync = true,
     ): Organisation {
         $organisation->update([
@@ -33,6 +35,7 @@ final readonly class UpdateOrganisation
             'business_name' => $businessName,
             'phone' => filled($phone) ? AustralianPhoneNumber::make($phone) : null,
             'trust_type' => $entityType->isTrust() ? $trustType : null,
+            ...($introducer?->toArray() ?? []),
         ]);
 
         $organisation->refresh();

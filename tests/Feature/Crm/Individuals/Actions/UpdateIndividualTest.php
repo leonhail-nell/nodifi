@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Crm\Data\IntroducerData;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Crm\Individuals\Actions\UpdateIndividual;
@@ -250,14 +251,16 @@ it('can update introducer information', function () {
         firstName: $individual->first_name,
         lastName: $individual->last_name,
         isSoleTrader: true,
-        introducerAgreementType: IntroducerAgreementType::PrivatePaid,
-        introducerCategory: IntroducerCategory::Accountant,
-        introducerOtherCategory: null,
-        introducerPrimaryEmail: 'new.primary@introducer.test',
-        introducerSecondaryEmail: 'new.secondary@introducer.test',
-        introducerBankAccountName: 'New Introducer Bank Account Name',
-        introducerBankAccountBsb: '654321',
-        introducerBankAccountNumber: '0987654321',
+        introducer: new IntroducerData(
+            agreementType: IntroducerAgreementType::PrivatePaid,
+            category: IntroducerCategory::Accountant,
+            otherCategory: null,
+            primaryEmail: 'new.primary@introducer.test',
+            secondaryEmail: 'new.secondary@introducer.test',
+            bankAccountName: 'New Introducer Bank Account Name',
+            bankAccountBsb: '654321',
+            bankAccountNumber: '0987654321',
+        ),
     );
 
     expect($updated)

@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App\Salesforce\Data;
 
+use App\Crm\Data\IntroducerData;
+use App\Crm\Enums\IntroducerAgreementType;
+use App\Crm\Enums\IntroducerCategory;
+
 final readonly class AccountData
 {
     public function __construct(
@@ -19,10 +23,14 @@ final readonly class AccountData
         public ?string $companyName,
         public ?string $abn,
         public ?string $acn,
+        public ?string $nodifiId = null,
+        public ?IntroducerData $introducer = null,
     ) {}
 
     public static function fromArray(array $parameters): static
     {
+        $isIntroducer = (bool) ($parameters['IsIntroducer__c'] ?? false);
+
         return new self(
             id: $parameters['Id'] ?? null,
             ownerId: ($ownerId = $parameters['Owner']['NodifiUserId__c'] ?? null) ? (int) $ownerId : null,
@@ -36,6 +44,17 @@ final readonly class AccountData
             companyName: $parameters['BusinessName__c'] ?? null,
             abn: $parameters['ABN__c'] ?? null,
             acn: $parameters['ACN__c'] ?? null,
+            nodifiId: $parameters['NodifiID__c'] ?? null,
+            introducer: $isIntroducer ? new IntroducerData(
+                agreementType: IntroducerAgreementType::fromSalesforce($parameters['AgreementType__c'] ?? null),
+                category: IntroducerCategory::tryFrom($parameters['Referral_Categories__c'] ?? ''),
+                otherCategory: null,
+                primaryEmail: $parameters['Accounts_Email__c'] ?? null,
+                secondaryEmail: $parameters['Secondary_Accounts_Email__c'] ?? null,
+                bankAccountName: $parameters['Bank_Account_Name__c'] ?? null,
+                bankAccountBsb: $parameters['BSB_Number__c'] ?? null,
+                bankAccountNumber: $parameters['Bank_Account_Number__c'] ?? null,
+            ) : null,
         );
     }
 }
