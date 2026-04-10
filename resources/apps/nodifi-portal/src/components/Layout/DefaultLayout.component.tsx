@@ -43,6 +43,7 @@ export const DefaultLayout = () => {
 
         <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden', height: '100dvh' }}>
           <SystemNotificationsBanner />
+
           {showActionBar && (
             <ActionBar
               items={actionItems(user)}

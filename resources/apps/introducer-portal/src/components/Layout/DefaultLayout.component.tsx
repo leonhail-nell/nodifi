@@ -1,4 +1,4 @@
-import { Stack, useTheme } from '@mui/material';
+import { Stack, useMediaQuery, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { FloatingNavigation, SystemNotificationsBanner } from '@nodifi/ui';
 import { Outlet } from 'react-router';
@@ -7,6 +7,7 @@ import { navigationItems } from '../../constants/navigation';
 export const DefaultLayout = () => {
   const { logout } = useAuth();
   const theme = useTheme();
+  const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
 
   return (
     <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100vh', width: '100%' }}>
@@ -15,9 +16,31 @@ export const DefaultLayout = () => {
           <FloatingNavigation logos={theme.palette.branding?.logos} items={navigationItems} onLogout={logout} />
         </Stack>
 
-        <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden' }}>
+        <Stack
+          sx={[
+            {
+              flexGrow: 1,
+              zIndex: 4,
+              overflow: 'hidden',
+              height: '100dvh',
+            },
+            isMobile && {
+              pt: 5,
+            },
+          ]}
+        >
           <SystemNotificationsBanner />
-          <Outlet />
+
+          <Stack
+            direction={'row'}
+            sx={{
+              overflowY: 'auto',
+              height: '100%',
+              '> *': { width: '100%' },
+            }}
+          >
+            <Outlet />
+          </Stack>
         </Stack>
       </Stack>
     </Stack>

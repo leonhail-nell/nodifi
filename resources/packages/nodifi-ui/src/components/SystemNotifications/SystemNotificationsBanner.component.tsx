@@ -1,5 +1,5 @@
 import CloseIcon from '@mui/icons-material/Close';
-import { Alert, AlertColor, IconButton, Stack } from '@mui/material';
+import { Alert, AlertColor, IconButton, Stack, Typography } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { useGetSystemNotifications, useLocalStorage } from '../../hooks';
 import { usePlatformContext } from '../../providers/PlatformProvider';
@@ -7,7 +7,7 @@ import { usePlatformContext } from '../../providers/PlatformProvider';
 export const SystemNotificationsBanner = () => {
   const { data: notifications = [] } = useGetSystemNotifications();
   const [dismissedIds, setDismissedIds] = useLocalStorage<number[]>('dismissed-system-notifications', []);
-  const { platform } = usePlatformContext();
+  const { platform, isNodifi } = usePlatformContext();
   const { user } = useAuth();
 
   const crm = user?.defaultGroup?.crm;
@@ -37,19 +37,32 @@ export const SystemNotificationsBanner = () => {
   }
 
   return (
-    <Stack>
+    <Stack display="block">
       {visibleNotifications.map((notification) => (
         <Alert
           key={notification.id}
           severity={notification.severity as AlertColor}
-          sx={{ fontWeight: 'light' }}
+          sx={[
+            { fontWeight: 'light' },
+            !isNodifi && {
+              mt: 2,
+              mx: 2,
+              borderRadius: 2,
+              mb: 1,
+            },
+          ]}
           action={
             <IconButton aria-label="close" color="inherit" size="small" onClick={() => handleDismiss(notification.id)}>
               <CloseIcon fontSize="inherit" />
             </IconButton>
           }
         >
-          <strong>{notification.title}:</strong> {notification.description}
+          <Typography>
+            <Typography component="span" variant="body2">
+              {notification.title}:
+            </Typography>{' '}
+            {notification.description}
+          </Typography>
         </Alert>
       ))}
     </Stack>
