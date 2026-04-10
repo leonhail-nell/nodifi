@@ -11,10 +11,10 @@ final class SyncIntroducerFromSalesforce extends NodifiCrmJob implements ShouldQ
 {
     public $queue = 'nodificrm';
 
-    public function __construct(public readonly string $accountId) {}
+    public function __construct(public readonly string $groupId) {}
 
     public function handle(SyncIntroducerFromSalesforceAccount $action): void
     {
-        $action->__invoke($this->accountId);
+        $action->__invoke($this->groupId);
     }
 }

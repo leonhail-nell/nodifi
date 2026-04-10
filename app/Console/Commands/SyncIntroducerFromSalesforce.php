@@ -12,24 +12,24 @@ use Throwable;
 final class SyncIntroducerFromSalesforce extends Command
 {
     protected $signature = 'app:sync-introducer-from-salesforce
-                            {accountId : The Salesforce Account ID to sync}';
+                            {groupId : The Nodifi Group ID of the introducer to sync}';
 
     protected $description = 'Gap-fill and create referrer user accounts for a Salesforce introducer Account.';
 
     public function handle(SyncIntroducerFromSalesforceAccount $action): int
     {
-        $accountId = $this->argument('accountId');
+        $groupId = $this->argument('groupId');
 
-        $this->info("Syncing introducer account {$accountId}...");
+        $this->info("Syncing introducer for group {$groupId}...");
 
         try {
-            $action->__invoke($accountId);
+            $action->__invoke($groupId);
             $this->info('Done.');
 
             return Command::SUCCESS;
         } catch (Throwable $e) {
             $this->error("Failed: {$e->getMessage()}");
-            Log::error('Introducer sync failed', ['accountId' => $accountId, 'exception' => $e]);
+            Log::error('Introducer sync failed', ['groupId' => $groupId, 'exception' => $e]);
 
             return Command::FAILURE;
         }

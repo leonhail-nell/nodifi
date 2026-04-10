@@ -18,6 +18,20 @@ class GetAccountFromSalesforceAction extends SalesforceAction
         );
     }
 
+    public function findByNodifiId(string $nodifiId, array $fields = []): AccountData
+    {
+        $fields = array_unique($fields ?: $this->defaultFields());
+        $fieldList = implode(', ', $fields);
+
+        $response = $this->executeQueryRaw(
+            vsprintf("SELECT Id, %s FROM Account WHERE NodifiID__c = '%s'", [$fieldList, $nodifiId])
+        );
+
+        $this->ensureOneRecordExists($response);
+
+        return AccountData::fromArray($response['records'][0]);
+    }
+
     /**
      * @return string[]
      */
@@ -39,11 +53,6 @@ class GetAccountFromSalesforceAction extends SalesforceAction
             'NodifiID__c',
             'AgreementType__c',
             'Referral_Categories__c',
-            'Accounts_Email__c',
-            'Secondary_Accounts_Email__c',
-            'Bank_Account_Name__c',
-            'BSB_Number__c',
-            'Bank_Account_Number__c',
         ];
     }
 }

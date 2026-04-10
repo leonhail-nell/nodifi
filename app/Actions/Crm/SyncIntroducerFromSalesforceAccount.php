@@ -27,19 +27,19 @@ final readonly class SyncIntroducerFromSalesforceAccount
         private AddIntroducerToIndividual $addIntroducerToIndividual,
     ) {}
 
-    public function __invoke(string $accountId): void
+    public function __invoke(string $groupId): void
     {
-        $account = $this->getAccount->__invoke($accountId);
+        $account = $this->getAccount->findByNodifiId($groupId);
 
         if ($account->introducer === null) {
-            Log::info('Account is not an introducer, skipping.', ['accountId' => $accountId]);
+            Log::info('Account is not an introducer, skipping.', ['groupId' => $groupId]);
 
             return;
         }
 
         if (is_null($brokerGroup = Group::query()->nodifiCrm()->find($account->brokerGroupId))) {
             Log::warning('Broker group not found for SF Account.', [
-                'accountId' => $accountId,
+                'groupId' => $groupId,
                 'brokerGroupId' => $account->brokerGroupId,
             ]);
 
@@ -54,7 +54,7 @@ final readonly class SyncIntroducerFromSalesforceAccount
 
         $this->ensureIntroducerGroup($organisation, $account, $brokerGroup);
 
-        $contacts = $this->getIntroducerContacts->__invoke($accountId);
+        $contacts = $this->getIntroducerContacts->__invoke($account->id);
 
         $organisation->refresh();
 
@@ -78,17 +78,9 @@ final readonly class SyncIntroducerFromSalesforceAccount
 
     private function resolveOrganisation(AccountData $account, Group $brokerGroup): ?Organisation
     {
-        if ($account->nodifiId !== null) {
-            $organisation = $brokerGroup->organisations()->firstWhere('external_id', $account->id);
+        $organisation = $brokerGroup->organisations()->firstWhere('external_id', $account->id);
 
-            if ($organisation === null) {
-                Log::warning('Pre-existing SF Account has NodifiID__c but no matching Organisation found — manual review required', [
-                    'accountId' => $account->id,
-                ]);
-
-                return null;
-            }
-
+        if ($organisation !== null) {
             if ($account->introducer !== null) {
                 $organisation->update($account->introducer->toArray());
             }

@@ -6,7 +6,6 @@ namespace App\Salesforce\Data;
 
 use App\Crm\Data\IntroducerData;
 use App\Crm\Enums\IntroducerAgreementType;
-use App\Crm\Enums\IntroducerCategory;
 use App\Data\FullAddress;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Arr;
@@ -71,14 +70,14 @@ final readonly class ContactData
             website: $parameters['Website'] ?? null,
             nodifiId: $parameters['NodifiID__c'] ?? null,
             introducer: (bool) ($parameters['IsIntroducer__c'] ?? false) ? new IntroducerData(
-                agreementType: IntroducerAgreementType::fromSalesforce($parameters['AgreementType__c'] ?? null),
-                category: IntroducerCategory::tryFrom($parameters['Referral_Categories__c'] ?? ''),
+                agreementType: IntroducerAgreementType::None,
+                category: null,
                 otherCategory: null,
-                primaryEmail: $parameters['Accounts_Email__c'] ?? null,
-                secondaryEmail: $parameters['Secondary_Accounts_Email__c'] ?? null,
-                bankAccountName: $parameters['Bank_Account_Name__c'] ?? null,
-                bankAccountBsb: $parameters['BSB_Number__c'] ?? null,
-                bankAccountNumber: $parameters['Bank_Account_Number__c'] ?? null,
+                primaryEmail: null,
+                secondaryEmail: null,
+                bankAccountName: null,
+                bankAccountBsb: null,
+                bankAccountNumber: null,
             ) : null,
         );
     }

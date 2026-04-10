@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Crm\Enums\IntroducerAgreementType;
-use App\Crm\Enums\IntroducerCategory;
 use App\Salesforce\Actions\GetIntroducerContactsForAccountAction;
 use App\Salesforce\Data\ContactData;
 use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
@@ -38,12 +37,12 @@ describe(GetIntroducerContactsForAccountAction::class, function () {
             ->introducer->not->toBeNull();
 
         expect($contacts[0]->introducer)
-            ->agreementType->toBe(IntroducerAgreementType::PrivatePaid)
-            ->category->toBe(IntroducerCategory::Accountant)
-            ->primaryEmail->toBe('accounts@example.test')
-            ->bankAccountName->toBe('John Smith Trust')
-            ->bankAccountBsb->toBe('062-000')
-            ->bankAccountNumber->toBe('12345678');
+            ->agreementType->toBe(IntroducerAgreementType::None)
+            ->category->toBeNull()
+            ->primaryEmail->toBeNull()
+            ->bankAccountName->toBeNull()
+            ->bankAccountBsb->toBeNull()
+            ->bankAccountNumber->toBeNull();
 
         expect($contacts[1])
             ->id->toBe('0039200000lVvn5BBD')

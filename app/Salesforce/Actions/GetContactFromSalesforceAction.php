@@ -65,13 +65,6 @@ final class GetContactFromSalesforceAction extends SalesforceAction
             'ResidentialAddress__c',
             'IsIntroducer__c',
             'NodifiID__c',
-            'AgreementType__c',
-            'Referral_Categories__c',
-            'Accounts_Email__c',
-            'Secondary_Accounts_Email__c',
-            'Bank_Account_Name__c',
-            'BSB_Number__c',
-            'Bank_Account_Number__c',
         ];
     }
 }

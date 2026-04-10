@@ -7,8 +7,6 @@ use App\Models\Application\Group;
 use App\Models\Crm\Organisation;
 use App\User;
 use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
-use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
-use myoutdeskllc\SalesforcePhp\Requests\SObjects\GetRecord;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\SalesforceFixture;
@@ -51,30 +49,34 @@ function cmdAccountPayload(Group $brokerGroup, User $owner, array $overrides = [
         'ABN__c' => null,
         'ACN__c' => null,
         'IsIntroducer__c' => true,
-        'NodifiID__c' => null,
+        'NodifiID__c' => 'CMD_GROUP_TEST',
         'AgreementType__c' => 'Private - Paid',
         'Referral_Categories__c' => null,
-        'Accounts_Email__c' => null,
-        'Secondary_Accounts_Email__c' => null,
-        'Bank_Account_Name__c' => null,
-        'BSB_Number__c' => null,
-        'Bank_Account_Number__c' => null,
     ], $overrides);
+}
+
+/**
+ * Wraps an account payload in a SOQL query response envelope.
+ */
+function cmdAccountQueryResponse(Group $brokerGroup, User $owner, array $overrides = []): array
+{
+    return [
+        'totalSize' => 1,
+        'done' => true,
+        'records' => [cmdAccountPayload($brokerGroup, $owner, $overrides)],
+    ];
 }
 
 describe(SyncIntroducerFromSalesforce::class, function () {
     it('exits successfully and creates an organisation for a valid introducer account', function () {
         Saloon::fake([
             LoginApiUser::class => new SalesforceFixture('salesforce/account/auth'),
-            GetRecord::class => MockResponse::make(
-                cmdAccountPayload($this->brokerGroup, $this->owner, ['Id' => 'SF_CMD_VALID']),
-                200
-            ),
-            ExecuteQuery::class => MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 200),
+            MockResponse::make(cmdAccountQueryResponse($this->brokerGroup, $this->owner, ['Id' => 'SF_CMD_VALID']), 200),
+            MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 200),
         ]);
 
-        artisan('app:sync-introducer-from-salesforce', ['accountId' => 'SF_CMD_VALID'])
-            ->expectsOutputToContain('Syncing introducer account SF_CMD_VALID')
+        artisan('app:sync-introducer-from-salesforce', ['groupId' => 'CMD_GROUP_TEST'])
+            ->expectsOutputToContain('Syncing introducer for group CMD_GROUP_TEST')
             ->expectsOutputToContain('Done.')
             ->assertExitCode(0);
 
@@ -84,17 +86,14 @@ describe(SyncIntroducerFromSalesforce::class, function () {
     it('exits successfully when the account is not an introducer', function () {
         Saloon::fake([
             LoginApiUser::class => new SalesforceFixture('salesforce/account/auth'),
-            GetRecord::class => MockResponse::make(
-                cmdAccountPayload($this->brokerGroup, $this->owner, [
-                    'Id' => 'SF_CMD_NOT_INTRO',
-                    'IsIntroducer__c' => false,
-                ]),
-                200
-            ),
-            ExecuteQuery::class => MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 200),
+            MockResponse::make(cmdAccountQueryResponse($this->brokerGroup, $this->owner, [
+                'Id' => 'SF_CMD_NOT_INTRO',
+                'IsIntroducer__c' => false,
+            ]), 200),
+            MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 200),
         ]);
 
-        artisan('app:sync-introducer-from-salesforce', ['accountId' => 'SF_CMD_NOT_INTRO'])
+        artisan('app:sync-introducer-from-salesforce', ['groupId' => 'CMD_GROUP_TEST'])
             ->expectsOutputToContain('Done.')
             ->assertExitCode(0);
 
@@ -105,13 +104,10 @@ describe(SyncIntroducerFromSalesforce::class, function () {
     it('exits with failure when the Salesforce account is not found', function () {
         Saloon::fake([
             LoginApiUser::class => new SalesforceFixture('salesforce/account/auth'),
-            GetRecord::class => MockResponse::make(
-                ['message' => 'The requested resource does not exist', 'errorCode' => 'NOT_FOUND'],
-                404
-            ),
+            MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 200),
         ]);
 
-        artisan('app:sync-introducer-from-salesforce', ['accountId' => 'SF_CMD_MISSING'])
+        artisan('app:sync-introducer-from-salesforce', ['groupId' => 'CMD_GROUP_MISSING'])
             ->expectsOutputToContain('Failed:')
             ->assertExitCode(1);
     });

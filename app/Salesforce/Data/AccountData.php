@@ -49,11 +49,11 @@ final readonly class AccountData
                 agreementType: IntroducerAgreementType::fromSalesforce($parameters['AgreementType__c'] ?? null),
                 category: IntroducerCategory::tryFrom($parameters['Referral_Categories__c'] ?? ''),
                 otherCategory: null,
-                primaryEmail: $parameters['Accounts_Email__c'] ?? null,
-                secondaryEmail: $parameters['Secondary_Accounts_Email__c'] ?? null,
-                bankAccountName: $parameters['Bank_Account_Name__c'] ?? null,
-                bankAccountBsb: $parameters['BSB_Number__c'] ?? null,
-                bankAccountNumber: $parameters['Bank_Account_Number__c'] ?? null,
+                primaryEmail: $parameters['Email__c'] ?? null,
+                secondaryEmail: null,
+                bankAccountName: null,
+                bankAccountBsb: null,
+                bankAccountNumber: null,
             ) : null,
         );
     }

@@ -11,8 +11,6 @@ use App\Models\Crm\Organisation;
 use App\User;
 use Illuminate\Support\Facades\Log;
 use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
-use myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery;
-use myoutdeskllc\SalesforcePhp\Requests\SObjects\GetRecord;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\SalesforceFixture;
@@ -53,15 +51,22 @@ function accountPayload(Group $brokerGroup, User $owner, array $overrides = []):
         'ABN__c' => null,
         'ACN__c' => null,
         'IsIntroducer__c' => true,
-        'NodifiID__c' => null,
+        'NodifiID__c' => 'GROUP_TEST',
         'AgreementType__c' => 'Private - Paid',
         'Referral_Categories__c' => null,
-        'Accounts_Email__c' => null,
-        'Secondary_Accounts_Email__c' => null,
-        'Bank_Account_Name__c' => null,
-        'BSB_Number__c' => null,
-        'Bank_Account_Number__c' => null,
     ], $overrides);
+}
+
+/**
+ * Wraps an account payload in a SOQL query response envelope.
+ */
+function accountQueryResponse(Group $brokerGroup, User $owner, array $overrides = []): array
+{
+    return [
+        'totalSize' => 1,
+        'done' => true,
+        'records' => [accountPayload($brokerGroup, $owner, $overrides)],
+    ];
 }
 
 /**
@@ -105,13 +110,6 @@ function contactRecord(Group $brokerGroup, User $owner, array $overrides = []): 
             'Birthdate' => null,
             'Title' => null,
             'IsIntroducer__c' => true,
-            'AgreementType__c' => 'Private - Paid',
-            'Referral_Categories__c' => null,
-            'Accounts_Email__c' => null,
-            'Secondary_Accounts_Email__c' => null,
-            'Bank_Account_Name__c' => null,
-            'BSB_Number__c' => null,
-            'Bank_Account_Number__c' => null,
         ], $overrides['Contact'] ?? []),
     ];
 }
@@ -120,8 +118,8 @@ function fakeSalesforce(array $accountOverrides = [], array $contactRecords = []
 {
     Saloon::fake([
         LoginApiUser::class => new SalesforceFixture('salesforce/account/auth'),
-        GetRecord::class => MockResponse::make(accountPayload(test()->brokerGroup, test()->owner, $accountOverrides), 200),
-        ExecuteQuery::class => MockResponse::make(contactsPayload($contactRecords), 200),
+        MockResponse::make(accountQueryResponse(test()->brokerGroup, test()->owner, $accountOverrides), 200),
+        MockResponse::make(contactsPayload($contactRecords), 200),
     ]);
 }
 
@@ -131,7 +129,7 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             accountOverrides: ['Id' => 'SF_ACCOUNT_PP', 'AgreementType__c' => 'Private - Paid'],
         );
 
-        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('SF_ACCOUNT_PP');
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
 
         $organisation = Organisation::where('external_id', 'SF_ACCOUNT_PP')->first();
 
@@ -148,7 +146,7 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             accountOverrides: ['Id' => 'SF_ACCOUNT_PU', 'AgreementType__c' => 'Private - Unpaid'],
         );
 
-        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('SF_ACCOUNT_PU');
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
 
         $organisation = Organisation::where('external_id', 'SF_ACCOUNT_PU')->first();
 
@@ -166,7 +164,7 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             ],
         );
 
-        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('SF_ACCOUNT_WITH_CONTACT');
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
 
         $organisation = Organisation::where('external_id', 'SF_ACCOUNT_WITH_CONTACT')->first();
         $individual = Individual::where('external_id', 'SF_CONTACT_TEST')->first();
@@ -203,7 +201,7 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             ],
         );
 
-        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('SF_ACCOUNT_LMG');
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke((string) $afxGroup->id);
 
         $organisation = Organisation::where('external_id', 'SF_ACCOUNT_LMG')->first();
 
@@ -218,7 +216,7 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             accountOverrides: ['Id' => 'SF_ACCOUNT_NOT_INTRO', 'IsIntroducer__c' => false],
         );
 
-        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('SF_ACCOUNT_NOT_INTRO');
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
 
         expect(Organisation::where('external_id', 'SF_ACCOUNT_NOT_INTRO')->exists())->toBeFalse();
     });
@@ -228,19 +226,16 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
 
         Saloon::fake([
             LoginApiUser::class => new SalesforceFixture('salesforce/account/auth'),
-            GetRecord::class => MockResponse::make(
-                accountPayload($nonNodifiGroup, $this->owner, ['Id' => 'SF_ACCOUNT_NOGROUP']),
-                200
-            ),
-            ExecuteQuery::class => MockResponse::make(contactsPayload(), 200),
+            MockResponse::make(accountQueryResponse($nonNodifiGroup, $this->owner, ['Id' => 'SF_ACCOUNT_NOGROUP']), 200),
+            MockResponse::make(contactsPayload(), 200),
         ]);
 
-        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('SF_ACCOUNT_NOGROUP');
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
 
         expect(Organisation::where('external_id', 'SF_ACCOUNT_NOGROUP')->exists())->toBeFalse();
     });
 
-    it('writes metadata only and skips createOrganisation when NodifiID__c is set on account', function () {
+    it('writes metadata only when organisation already exists for the SF Account', function () {
         $existing = Organisation::factory()
             ->ownedByBrokerGroup($this->brokerGroup)
             ->withExternalId('SF_ACCOUNT_EXISTING')
@@ -250,13 +245,12 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
         fakeSalesforce(
             accountOverrides: [
                 'Id' => 'SF_ACCOUNT_EXISTING',
-                'NodifiID__c' => (string) $existing->id,
                 'AgreementType__c' => 'Private - Paid',
-                'Accounts_Email__c' => 'accounts@existing.test',
+                'Email__c' => 'accounts@existing.test',
             ],
         );
 
-        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('SF_ACCOUNT_EXISTING');
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
 
         expect(Organisation::where('external_id', 'SF_ACCOUNT_EXISTING')->count())->toBe(1);
 
@@ -265,21 +259,17 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             ->introducer_primary_email->toBe('accounts@existing.test');
     });
 
-    it('logs warning and returns early when NodifiID__c is set but no matching organisation exists', function () {
-        Log::spy();
-
+    it('creates a new organisation when no matching organisation exists for the SF Account', function () {
         fakeSalesforce(
             accountOverrides: [
-                'Id' => 'SF_ACCOUNT_ORPHAN',
-                'NodifiID__c' => '999999999',
+                'Id' => 'SF_ACCOUNT_NEW',
+                'AgreementType__c' => 'Private - Paid',
             ],
         );
 
-        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('SF_ACCOUNT_ORPHAN');
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
 
-        expect(Organisation::where('external_id', 'SF_ACCOUNT_ORPHAN')->exists())->toBeFalse();
-
-        Log::shouldHaveReceived('warning')->withArgs(fn ($message) => str_contains($message, 'manual review required'));
+        expect(Organisation::where('external_id', 'SF_ACCOUNT_NEW')->exists())->toBeTrue();
     });
 
     it('uses existing introducer group when organisation already has one', function () {
@@ -304,7 +294,7 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             ],
         );
 
-        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('SF_ACCOUNT_HAS_GROUP');
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
 
         // Should still only have 1 introducer group after sync
         expect(Group::introducer()->where('destination_group_id', $this->brokerGroup->id)->count())->toBe(1);
@@ -318,7 +308,7 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             ],
         );
 
-        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('SF_ACCOUNT_IDEMPOTENT');
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
 
         // Run again
         fakeSalesforce(
@@ -328,7 +318,7 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             ],
         );
 
-        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('SF_ACCOUNT_IDEMPOTENT');
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
 
         expect(Organisation::where('external_id', 'SF_ACCOUNT_IDEMPOTENT')->count())->toBe(1);
         expect(Individual::where('external_id', 'SF_CONTACT_TEST')->count())->toBe(1);
@@ -349,7 +339,7 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             ],
         );
 
-        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('SF_ACCOUNT_CONTACT_ORPHAN');
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
 
         expect(Individual::where('external_id', 'SF_CONTACT_TEST')->exists())->toBeFalse();
 
@@ -370,17 +360,16 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
                         'Id' => 'SF_CONTACT_PREEXISTING',
                         'NodifiID__c' => (string) $existingIndividual->id,
                         'FirstName' => 'UpdatedName',
-                        'Accounts_Email__c' => 'accounts@preexisting.test',
                     ],
                 ]),
             ],
         );
 
-        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('SF_ACCOUNT_PREEXISTING_CONTACT');
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
 
         expect($existingIndividual->refresh())
             ->first_name->toBe('Original') // unchanged — metadata only
-            ->introducer_primary_email->toBe('accounts@preexisting.test')
+            ->introducer_agreement_type->toBe(IntroducerAgreementType::None)
             ->introducerUsers->toHaveCount(1);
     });
 
@@ -395,7 +384,7 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             ],
         );
 
-        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('SF_ACCOUNT_NULL_AGREEMENT');
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
 
         $organisation = Organisation::where('external_id', 'SF_ACCOUNT_NULL_AGREEMENT')->first();
 
