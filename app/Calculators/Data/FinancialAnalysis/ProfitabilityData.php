@@ -37,12 +37,13 @@ class ProfitabilityData extends Data
     ): self {
         /** @var Collection<int, \App\Calculators\FinancialScorecards\Enums\ProfitabilityChart> $charts */
         $charts = $analysis->profitability_charts ?: collect();
+        $periods = $analysis->calculator?->input->periods->toCollection()->reject->isBlank() ?? collect();
 
         return new self(
             charts: $charts,
             comments: $analysis->profitability_comments ?: '',
             data: Profitability::collect($data->profitabilities->toCollection()->sortByDesc('year')->values(), DataCollection::class),
-            canGenerateCommentary: self::hasMinimumConsecutiveYears(collect($data->profitabilities->toCollection()), requiredConsecutive: 2),
+            canGenerateCommentary: self::hasMinimumConsecutiveYears($periods, requiredConsecutive: 2),
         );
     }
 }

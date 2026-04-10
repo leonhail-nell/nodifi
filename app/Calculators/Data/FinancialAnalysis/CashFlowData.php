@@ -40,13 +40,14 @@ class CashFlowData extends Data
     ): self {
         /** @var Collection<int, \App\Calculators\FinancialScorecards\Enums\CashFlowChart> $charts */
         $charts = $analysis->cash_flow_charts ?: collect();
+        $periods = $analysis->calculator?->input->periods->toCollection()->reject->isBlank() ?? collect();
 
         return new self(
             charts: $charts,
             comments: $analysis->cash_flow_comments ?: '',
             cashFlowData: CashFlow::collect($data->cashFlows->toCollection()->sortByDesc('year')->values(), DataCollection::class),
             cashRatioData: FinancialAnalysisCashRatio::collect($data->cashRatios->toCollection()->sortByDesc('year')->values(), DataCollection::class),
-            canGenerateCommentary: self::hasMinimumConsecutiveYears(collect($data->cashRatios->toCollection()), requiredConsecutive: 2),
+            canGenerateCommentary: self::hasMinimumConsecutiveYears($periods, requiredConsecutive: 2),
         );
     }
 }

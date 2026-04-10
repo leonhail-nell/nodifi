@@ -7,7 +7,6 @@ namespace App\Calculators\FinancialScorecards\Controllers;
 use App\Ai\Actions\GenerateFinancialAnalysisCommentary;
 use App\Ai\Enums\FinancialAnalysisSection;
 use App\Calculators\FinancialScorecards\Concerns\ValidatesConsecutiveYears;
-use App\Calculators\FinancialScorecards\Data\Responses\AnalysisCommentaryData;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use Illuminate\Validation\ValidationException;
@@ -30,17 +29,15 @@ final readonly class GenerateFinancialAnalysisCommentaryController
         );
 
         throw_if(
-            ! self::hasMinimumConsecutiveYears($calculator->input->periods->toCollection(), requiredConsecutive: 2),
+            ! self::hasMinimumConsecutiveYears($calculator->input->periods->toCollection()->reject->isBlank()->values(), requiredConsecutive: 2),
             ValidationException::withMessages([
                 'section' => "The {$section->toLabel()} section requires at least 2 consecutive periods of data to generate commentary.",
             ])
         );
 
-        return AnalysisCommentaryData::fromGeneratedCommentaryData(
-            $generateFinancialAnalysisCommentary->__invoke(
-                $calculator->analysis,
-                $section
-            )
+        return $generateFinancialAnalysisCommentary->__invoke(
+            $calculator->analysis,
+            $section,
         );
     }
 }

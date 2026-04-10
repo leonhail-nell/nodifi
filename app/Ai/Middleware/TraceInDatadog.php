@@ -7,9 +7,12 @@ namespace App\Ai\Middleware;
 use App\Integrations\Datadog\Data\Traces\SendLlmSpansRequestData;
 use App\Integrations\Datadog\Datadog;
 use App\Integrations\Datadog\Requests\Traces\SendLlmSpansRequest;
+use Carbon\CarbonInterface;
 use Closure;
 use Laravel\Ai\Prompts\AgentPrompt;
 use Laravel\Ai\Responses\AgentResponse;
+use Laravel\Ai\Responses\StreamableAgentResponse;
+use Laravel\Ai\Responses\StreamedAgentResponse;
 use Throwable;
 
 use function Illuminate\Support\defer;
@@ -28,23 +31,11 @@ class TraceInDatadog
         try {
             $response = $next($prompt);
 
-            $end = now();
-
-            // We can only trace `AgentResponse`. If something else is
-            // returned (which should not happen), we will continue
-            // as normal.
-            if (! $response instanceof AgentResponse) {
-                return $response;
-            }
-
-            defer(fn () => app(Datadog::class)->send(SendLlmSpansRequest::make(
-                SendLlmSpansRequestData::fromLaravelAgent(
-                    prompt: $prompt,
-                    response: $response,
-                    start: $start,
-                    end: $end,
-                )
-            )))->always();
+            return match (true) {
+                $response instanceof StreamableAgentResponse => $response->then(fn (StreamedAgentResponse $streamedResponse) => $this->traceResponse($prompt, $streamedResponse, $start, end: now())),
+                $response instanceof AgentResponse => $this->traceResponse($prompt, $response, $start, end: now()),
+                default => $response
+            };
         } catch (Throwable $exception) {
             $end = now();
 
@@ -59,6 +50,22 @@ class TraceInDatadog
 
             throw $exception;
         }
+    }
+
+    private function traceResponse(
+        AgentPrompt $prompt,
+        AgentResponse $response,
+        CarbonInterface $start,
+        CarbonInterface $end,
+    ): AgentResponse {
+        defer(fn () => app(Datadog::class)->send(SendLlmSpansRequest::make(
+            SendLlmSpansRequestData::fromLaravelAgent(
+                prompt: $prompt,
+                response: $response,
+                start: $start,
+                end: $end,
+            )
+        )))->always();
 
         return $response;
     }

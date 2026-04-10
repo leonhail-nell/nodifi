@@ -60,6 +60,13 @@ export const TextEditorFieldProvider = ({
     onBlur: handleBlur,
   });
 
+  // Support disabling the editor during certain loading states
+  useEffect(() => {
+    if (editor && editor.isEditable !== editable) {
+      editor.setEditable(editable ?? true);
+    }
+  }, [editor, editable]);
+
   useEffect(() => {
     if (!editor) return;
     const { from, to } = editor.state.selection;

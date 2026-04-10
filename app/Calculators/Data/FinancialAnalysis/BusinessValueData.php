@@ -59,7 +59,7 @@ class BusinessValueData extends Data
                     ->values(),
                 DataCollection::class,
             ),
-            canGenerateCommentary: self::hasMinimumConsecutiveYears($periods, requiredConsecutive: 2),
+            canGenerateCommentary: self::hasMinimumConsecutiveYears($periods->reject->isBlank(), requiredConsecutive: 2),
         );
     }
 }

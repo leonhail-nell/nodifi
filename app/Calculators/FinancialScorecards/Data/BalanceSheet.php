@@ -46,6 +46,19 @@ class BalanceSheet extends Data
         );
     }
 
+    public function isBlank(): bool
+    {
+        return $this->cash->isZero()
+            && $this->accountsReceivable->isZero()
+            && $this->inventory->isZero()
+            && $this->fixedAssets->isZero()
+            && $this->totalAssets->isZero()
+            && $this->totalCurrentAssets->isZero()
+            && $this->accountsPayable->isZero()
+            && $this->totalLiabilities->isZero()
+            && $this->totalCurrentLiabilities->isZero();
+    }
+
     public function aggregate(?BalanceSheet $balanceSheet): static
     {
         if (! $balanceSheet) {

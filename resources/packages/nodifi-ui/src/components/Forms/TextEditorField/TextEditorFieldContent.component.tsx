@@ -1,6 +1,9 @@
 import { Box, Skeleton, Stack, SxProps, Theme, styled } from '@mui/material';
+import { markdownComponents } from '@nodifi/insights';
 import { EditorContent } from '@tiptap/react';
-import { ForwardedRef, ReactNode, useCallback } from 'react';
+import { marked } from 'marked';
+import { ForwardedRef, ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { Streamdown } from 'streamdown';
 import { typography } from '../../../themes/typography';
 import { TextEditorActionButtons } from './TextEditorActionButtons.component';
 import { useTextEditorFieldContext } from './TextEditorFieldProvider.component';
@@ -100,33 +103,83 @@ interface TextEditorFieldContentProps {
   innerRef: ForwardedRef<HTMLDivElement | null>;
   error?: boolean;
   isLoading?: boolean;
+  isStreaming?: boolean;
+  streamingValue?: string;
   toolbarAction?: ReactNode;
 }
 
 export const TextEditorFieldContent = ({
   error,
   isLoading,
+  isStreaming,
+  streamingValue,
   innerRef,
   toolbarAction,
   ...rest
 }: TextEditorFieldContentProps) => {
   const { editor, isScratchPad } = useTextEditorFieldContext();
+  const prevStreamingRef = useRef(false);
+  const streamingContentRef = useRef<HTMLDivElement>(null);
 
   const handleFocus = useCallback(() => editor?.commands.focus(), [editor]);
 
-  return (
-    <TextEditorContainer error={error} isScratchPad={isScratchPad} {...rest} onClick={handleFocus}>
-      {editor && <TextEditorActionButtons toolbarAction={toolbarAction} />}
-
-      {isLoading ? (
+  const renderContent = useMemo(() => {
+    if (isLoading) {
+      return (
         <Stack spacing={1} sx={{ py: 1.75 }}>
           <Skeleton variant={'text'} sx={{ fontSize: '1rem' }} />
           <Skeleton variant={'text'} sx={{ fontSize: '1rem', width: '80%' }} />
           <Skeleton variant={'text'} sx={{ fontSize: '1rem', width: '60%' }} />
         </Stack>
-      ) : (
-        <EditorContent innerRef={innerRef} editor={editor} />
-      )}
+      );
+    }
+
+    if (isStreaming && streamingValue) {
+      return (
+        <Box ref={streamingContentRef} className={'tiptap'} sx={{ mt: 2, pb: 1, scrollMarginBottom: 100 }}>
+          <Streamdown mode="streaming" parseIncompleteMarkdown components={markdownComponents}>
+            {streamingValue}
+          </Streamdown>
+        </Box>
+      );
+    }
+
+    return <EditorContent innerRef={innerRef} editor={editor} />;
+  }, [editor, innerRef, isLoading, isStreaming, streamingValue]);
+
+  // When streaming ends, parse the final markdown into HTML and set it as the editor content.
+  // During streaming the Streamdown renderer is used instead of the Tiptap editor, so this
+  // hands the completed content back to the editor and ensures it's focused and scrolled into view.
+  useEffect(() => {
+    if (!isStreaming && prevStreamingRef.current) {
+      if (streamingValue && editor) {
+        const html = marked.parse(streamingValue, { async: false });
+        editor.commands.setContent(html, false, { preserveWhitespace: 'full' });
+      }
+      requestAnimationFrame(() => {
+        editor?.commands.focus('end');
+        const scrollContainer = editor?.view.dom.closest<HTMLElement>('[data-scrollable]')?.parentElement;
+        if (scrollContainer) {
+          scrollContainer.scrollTop = scrollContainer.scrollHeight;
+        }
+      });
+    }
+
+    prevStreamingRef.current = isStreaming ?? false;
+  }, [isStreaming, streamingValue, editor]);
+
+  // Keep the streaming content scrolled to the bottom as new chunks arrive.
+  useLayoutEffect(() => {
+    const el = streamingContentRef.current;
+    if (!isStreaming || !el) return;
+
+    el.scrollIntoView({ block: 'end' });
+  }, [isStreaming, streamingValue]);
+
+  return (
+    <TextEditorContainer error={error} isScratchPad={isScratchPad} {...rest} onClick={handleFocus}>
+      {editor && <TextEditorActionButtons toolbarAction={toolbarAction} />}
+      {renderContent}
     </TextEditorContainer>
   );
 };

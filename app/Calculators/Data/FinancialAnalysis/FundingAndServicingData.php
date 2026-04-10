@@ -42,7 +42,7 @@ class FundingAndServicingData extends Data
             charts: $charts,
             comments: $analysis->funding_and_servicing_comments ?: '',
             data: ServicingRatios::collect($periods->sortByDesc('year')->values(), DataCollection::class),
-            canGenerateCommentary: self::hasMinimumConsecutiveYears($periods, requiredConsecutive: 2),
+            canGenerateCommentary: self::hasMinimumConsecutiveYears($periods->reject->isBlank(), requiredConsecutive: 2),
         );
     }
 }

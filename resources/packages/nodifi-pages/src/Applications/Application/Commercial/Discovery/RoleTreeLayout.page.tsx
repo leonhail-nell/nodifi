@@ -24,7 +24,7 @@ const RoleTreeLayout = () => {
   }
 
   return (
-    <Stack height={'100%'}>
+    <Stack data-scrollable height={'100%'}>
       {!isRoute && (
         <Stack direction={'row'} justifyContent={'space-between'} sx={{ borderBottom: 1, borderColor: 'divider' }}>
           <Tabs value={currentTab} variant={'scrollable'} scrollButtons={'auto'}>

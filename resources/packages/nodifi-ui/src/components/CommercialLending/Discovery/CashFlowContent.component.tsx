@@ -192,10 +192,12 @@ export const CashFlowContent = ({
   setValue: UseFormSetValue<EditFinancialAnalysisSchemaType>;
 }) => {
   const {
+    completion,
     financialAnalysis,
     featureIsEnabled,
     canGenerateCommentary,
     isGenerating,
+    isAwaitingStream,
     showUndo,
     handleUndo,
     handleGenerate,
@@ -261,8 +263,9 @@ export const CashFlowContent = ({
           render={({ field }) => (
             <TextEditorField
               {...field}
-              editable={true}
-              isLoading={isGenerating}
+              isLoading={isAwaitingStream}
+              isStreaming={isGenerating}
+              streamingValue={completion}
               toolbarAction={
                 featureIsEnabled ? (
                   <NodifiInsightsButton

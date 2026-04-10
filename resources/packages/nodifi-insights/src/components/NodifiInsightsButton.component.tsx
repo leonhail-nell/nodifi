@@ -68,9 +68,9 @@ export const NodifiInsightsButton = ({
               position: 'relative',
               zIndex: 1,
               borderRadius: 2,
-              border: '2px solid #FFF',
-              backgroundColor: theme.palette.grey[100],
-              boxShadow: '0 6px 16px -8px rgba(69, 63, 199, 0.80)',
+              border: `2px solid ${disabled ? theme.palette.grey[50] : '#FFF'}`,
+              backgroundColor: disabled ? theme.palette.grey[100] : theme.palette.grey[50],
+              boxShadow: disabled ? 'none' : '0 6px 16px -8px rgba(69, 63, 199, 0.80)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -80,7 +80,7 @@ export const NodifiInsightsButton = ({
               minHeight: 34,
               minWidth: 'auto',
               '&:hover': {
-                backgroundColor: theme.palette.grey[200],
+                backgroundColor: theme.palette.grey[100],
                 boxShadow: '0 6px 16px -8px rgba(69, 63, 199, 0.80)',
               },
               ...sx,
@@ -91,12 +91,15 @@ export const NodifiInsightsButton = ({
             <Box
               component={'img'}
               src={'/assets/img/nodifi-ai-icon.svg'}
-              sx={{ height: 14, opacity: loading ? 0 : 1 }}
+              sx={{
+                height: 14,
+                opacity: loading ? 0 : disabled ? 0.5 : 1,
+              }}
             />
 
             <Typography
               sx={(theme) => ({
-                color: theme.palette.text.primary,
+                color: disabled ? theme.palette.grey[400] : theme.palette.text.primary,
                 fontSize: 14,
                 fontFamily: 'Inter',
                 fontWeight: 500,

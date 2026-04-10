@@ -9,6 +9,7 @@ use App\Insights\Data\TraceOutputs\FailedStepOutputData;
 use App\Insights\Data\TraceOutputs\LaravelAgentOutputData;
 use App\Insights\Enums\TraceStepType;
 use App\Models\Evaluations\TraceRun;
+use Carbon\CarbonInterface;
 use Closure;
 use Laravel\Ai\Files\Base64Document;
 use Laravel\Ai\Files\Base64Image;
@@ -16,6 +17,8 @@ use Laravel\Ai\Files\LocalDocument;
 use Laravel\Ai\Files\LocalImage;
 use Laravel\Ai\Prompts\AgentPrompt;
 use Laravel\Ai\Responses\AgentResponse;
+use Laravel\Ai\Responses\StreamableAgentResponse;
+use Laravel\Ai\Responses\StreamedAgentResponse;
 use Throwable;
 
 use function Illuminate\Support\defer;
@@ -31,26 +34,11 @@ class TraceInDatabase
         try {
             $response = $next($prompt);
 
-            $end = now();
-
-            // We can only trace `AgentResponse`. If something else is
-            // returned (which should not happen), we will continue
-            // as normal.
-            if (! $response instanceof AgentResponse) {
-                return $response;
-            }
-
-            defer(function () use ($prompt, $response, $start, $end) {
-                $trace = TraceRun::create([
-                    'step_type' => TraceStepType::LaravelAgent,
-                    'input_data' => LaravelAgentInputData::fromAgentPrompt($prompt),
-                    'output_data' => LaravelAgentOutputData::fromAgentResponse($response),
-                    'started_at' => $start->format('Y-m-d H:i:s.u'),
-                    'finished_at' => $end->format('Y-m-d H:i:s.u'),
-                ]);
-
-                $this->storeAttachments($trace, $prompt);
-            })->always();
+            return match (true) {
+                $response instanceof StreamableAgentResponse => $response->then(fn (StreamedAgentResponse $streamedResponse) => $this->traceResponse($prompt, $streamedResponse, $start, end: now())),
+                $response instanceof AgentResponse => $this->traceResponse($prompt, $response, $start, end: now()),
+                default => $response,
+            };
         } catch (Throwable $exception) {
             $end = now();
 
@@ -68,6 +56,25 @@ class TraceInDatabase
 
             throw $exception;
         }
+    }
+
+    private function traceResponse(
+        AgentPrompt $prompt,
+        AgentResponse $response,
+        CarbonInterface $start,
+        CarbonInterface $end,
+    ): AgentResponse {
+        defer(function () use ($prompt, $response, $start, $end) {
+            $trace = TraceRun::create([
+                'step_type' => TraceStepType::LaravelAgent,
+                'input_data' => LaravelAgentInputData::fromAgentPrompt($prompt),
+                'output_data' => LaravelAgentOutputData::fromAgentResponse($response),
+                'started_at' => $start->format('Y-m-d H:i:s.u'),
+                'finished_at' => $end->format('Y-m-d H:i:s.u'),
+            ]);
+
+            $this->storeAttachments($trace, $prompt);
+        })->always();
 
         return $response;
     }

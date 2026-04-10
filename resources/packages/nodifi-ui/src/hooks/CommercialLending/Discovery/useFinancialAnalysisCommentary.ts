@@ -1,12 +1,14 @@
+import { useCompletion } from '@ai-sdk/react';
+import { getCsrfToken } from '@nodifi/insights';
 import { AiEnumsFinancialAnalysisSection, TypeOfAiEnumsFinancialAnalysisSection } from '@nodifi/types';
-import { useCallback, useMemo } from 'react';
+import { marked } from 'marked';
+import { useCallback, useMemo, useState } from 'react';
 import { Control, UseFormSetValue, useWatch } from 'react-hook-form';
 import { useNotifications } from '../../../providers';
 import { EditFinancialAnalysisSchemaType } from '../../../schemas';
 import { useFeatureAccess } from '../../useFeatureAccess';
 import { useValidatedParams } from '../../useValidatedParams';
 import { useFinancialAnalysis } from './useFinancialAnalysis';
-import { useGenerateFinancialAnalysisCommentary } from './useGenerateFinancialAnalysisCommentary';
 
 const sectionCommentsFieldMap = {
   [AiEnumsFinancialAnalysisSection.Profitability]: 'profitabilityComments',
@@ -37,21 +39,43 @@ export const useFinancialAnalysisCommentary = ({
   const { application } = useValidatedParams(['application']);
   const { addNotification } = useNotifications();
   const financialAnalysis = useFinancialAnalysis(application, calculator);
-  const {
-    mutate: generateCommentary,
-    isPending: isGenerating,
-    isSuccess: hasGeneratedCommentary,
-  } = useGenerateFinancialAnalysisCommentary();
+  const [hasGeneratedCommentary, setHasGeneratedCommentary] = useState(false);
 
   const commentsField = sectionCommentsFieldMap[section];
   const canGenerateField = sectionCanGenerateFieldMap[section];
   const canGenerateCommentary = financialAnalysis.data?.[canGenerateField] ?? false;
+
+  const {
+    completion,
+    complete: sendRequest,
+    isLoading: isStreaming,
+    setCompletion,
+  } = useCompletion({
+    api: `/api/v2/applications/${application}/forms/discovery/financial-scorecard/${calculator}/financial-analysis/${section}/generate-commentary`,
+    headers: {
+      'X-XSRF-TOKEN': getCsrfToken(),
+    },
+    credentials: 'include',
+    onFinish: (_prompt, completionText) => {
+      const html = marked.parse(completionText, { async: false });
+      setValue(commentsField, html);
+      setHasGeneratedCommentary(true);
+    },
+    onError: () => {
+      addNotification({
+        title: 'Failed to generate commentary',
+        severity: 'error',
+      });
+    },
+  });
 
   const currentComments = useWatch({ control, name: commentsField });
   const originalComments = useMemo(
     () => financialAnalysis.data?.[commentsField] ?? '',
     [commentsField, financialAnalysis.data]
   );
+
+  const isAwaitingStream = isStreaming && !completion;
 
   const showUndo = useMemo(
     () => currentComments !== originalComments && hasGeneratedCommentary,
@@ -60,29 +84,23 @@ export const useFinancialAnalysisCommentary = ({
 
   const handleUndo = useCallback(() => {
     setValue(commentsField, originalComments ?? '');
+    setHasGeneratedCommentary(false);
   }, [commentsField, originalComments, setValue]);
 
   const handleGenerate = useCallback(() => {
-    generateCommentary(
-      { application, calculator, section },
-      {
-        onSuccess: (data) => {
-          setValue(commentsField, data.commentary);
-        },
-        onError: () =>
-          addNotification({
-            title: 'Failed to generate commentary',
-            severity: 'error',
-          }),
-      }
-    );
-  }, [addNotification, application, calculator, commentsField, generateCommentary, section, setValue]);
+    setHasGeneratedCommentary(false);
+    setCompletion('');
+    setValue(commentsField, '');
+    void sendRequest('');
+  }, [commentsField, sendRequest, setCompletion, setValue]);
 
   return {
+    completion,
     financialAnalysis,
     featureIsEnabled: isAccessible('financialAnalysisCommentary'),
     canGenerateCommentary,
-    isGenerating,
+    isGenerating: isStreaming,
+    isAwaitingStream,
     showUndo,
     handleUndo,
     handleGenerate,

@@ -137,6 +137,21 @@ class Period extends Data
             ->add(...$incomeExpenseAdjustments->map(fn (IncomeExpenseAdjustment $incomeExpense) => $incomeExpense->amount ?? Money::make(0))->toCollection());
     }
 
+    public function isBlank(): bool
+    {
+        return $this->operatingRevenue->isZero()
+            && $this->costOfGoodsSold->isZero()
+            && $this->netProfitBeforeTax->isZero()
+            && $this->taxPaid->isZero()
+            && $this->interestPaid->isZero()
+            && $this->depreciationAmount->isZero()
+            && $this->amortisationAmount?->isZero()
+            && $this->ownersSalaryAdjustments->isZero()
+            && $this->dividends->isZero()
+            && (is_null($this->balanceSheet) || $this->balanceSheet->isBlank())
+            && is_null($this->lending);
+    }
+
     public function annualise(bool $forAggregation = false): static
     {
         if ($this->alreadyAnnualised()) {

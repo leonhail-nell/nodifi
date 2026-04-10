@@ -8,6 +8,8 @@ export interface TextEditorFieldProps extends Omit<BoxProps, 'onChange'> {
   editable?: boolean;
   error?: boolean;
   isLoading?: boolean;
+  isStreaming?: boolean;
+  streamingValue?: string;
   onBlur?: () => void;
   onChange?: (value: string) => void;
   value?: Content;
@@ -24,6 +26,8 @@ export const TextEditorField = forwardRef<HTMLDivElement | null, TextEditorField
       onBlur,
       error,
       isLoading = false,
+      isStreaming = false,
+      streamingValue,
       isScratchPad = false,
       toolbarAction,
       ...rest
@@ -34,13 +38,15 @@ export const TextEditorField = forwardRef<HTMLDivElement | null, TextEditorField
       <TextEditorFieldProvider
         onChange={onChange}
         onBlur={onBlur}
-        editable={editable}
+        editable={editable && !isStreaming}
         value={value}
         isScratchPad={isScratchPad}
       >
         <TextEditorFieldContent
           error={error}
           isLoading={isLoading}
+          isStreaming={isStreaming}
+          streamingValue={streamingValue}
           innerRef={ref}
           toolbarAction={toolbarAction}
           {...rest}
