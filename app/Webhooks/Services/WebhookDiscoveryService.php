@@ -28,10 +28,11 @@ class WebhookDiscoveryService
             ->all();
     }
 
-    private function platform(): Platform
+    public function platform(): Platform
     {
         return once(fn () => match (true) {
             Str::of(request()->url())->contains('exchange') => Platform::Afx,
+            isIntroducerPortal() => Platform::IntroducerPortal,
             default => Platform::Nodifi,
         });
     }

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Enums\Platform;
+use App\Webhooks\Enums\WebhookEvent;
 use App\Webhooks\Services\WebhookDiscoveryService;
 use App\Webhooks\Services\WebhookOpenApiFormatter;
 use Closure;
@@ -126,6 +128,9 @@ readonly class AddWebhooksToOpenApiResponse
             }
         }
 
+        // Restrict webhook events per platform
+        $this->restrictWebhookEventsForPlatform($openApiData);
+
         // Update the response content directly
         $newContent = json_encode($openApiData, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
 
@@ -137,5 +142,27 @@ readonly class AddWebhooksToOpenApiResponse
         $response->setContent($newContent);
 
         return $response;
+    }
+
+    /**
+     * Restrict the allowed webhook events based on the current platform.
+     */
+    private function restrictWebhookEventsForPlatform(array &$openApiData): void
+    {
+        $allowedEvents = match ($this->discoveryService->platform()) {
+            Platform::IntroducerPortal => [WebhookEvent::ReferralUpdated->value],
+            default => null,
+        };
+
+        if ($allowedEvents === null) {
+            return;
+        }
+
+        // Override the WebhookEvent enum in the schema components
+        foreach ($openApiData['components']['schemas'] ?? [] as $name => &$schema) {
+            if ($name === 'WebhookEvent') {
+                $schema['enum'] = $allowedEvents;
+            }
+        }
     }
 }

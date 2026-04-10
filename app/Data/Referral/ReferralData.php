@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Data\Referral;
 
 use App\Enums\ReferralHubs\ReferralLoanType;
+use App\IntroducerApi\Http\Requests\CreateIntroducerReferralRequest;
 use App\Leads\Enum\State;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
@@ -17,7 +18,7 @@ use App\PartnerPortal\Referrals\Http\Requests\CreateReferralRequest;
 use App\ReferralHubs\Http\Requests as ReferralHubsRequests;
 use App\User;
 
-final readonly class ReferralData
+final class ReferralData
 {
     public function __construct(
         public string $groupId,
@@ -88,6 +89,34 @@ final readonly class ReferralData
         );
     }
 
+    public static function fromCreateIntroducerReferralRequest(
+        CreateIntroducerReferralRequest $request,
+    ): self {
+        $referralType = $request->enum('referralLoanType', ReferralLoanType::class, ReferralLoanType::ConsumerAsset);
+        $isForBusiness = $referralType->toReferralHubLoanType()->isFinanceForBusiness();
+
+        return new self(
+            groupId: '',
+            ownerId: '',
+            applicationType: $isForBusiness
+                ? ApplicationType::commercialCompany()
+                : ApplicationType::consumerIndividual(),
+            loanType: $referralType->toReferralHubLoanType()->toLoanType(),
+            formType: Form::introducerPortalTickFlick(),
+            clientFirstName: $request->validated('firstName'),
+            clientLastName: $request->validated('lastName'),
+            clientEmail: $request->validated('email'),
+            clientMobile: $request->validated('mobile'),
+            notes: $request->validated('notes') ?: '',
+            isForBusinessPurposes: $isForBusiness,
+            clientState: $request->enum('state', State::class)?->value,
+            clientOtherPhone: $request->validated('phone'),
+            clientPermissionGiven: $request->boolean('clientPermissionGiven'),
+            externalId: $request->validated('externalId'),
+            loanAmount: Money::makeWhen($request->validated('amount')),
+        );
+    }
+
     public static function fromHubCreateReferralRequest(ReferralHubsRequests\CreateReferralRequest $request, User $referrer): self
     {
         $referralHub = ReferralHub::whereKey($request->input('referral_hub_id'))->firstOrFail();
@@ -116,5 +145,21 @@ final readonly class ReferralData
             referredById: $referrer->id,
             loanAmount: Money::makeWhen($request->input('amount'))
         );
+    }
+
+    public function fromIntroducer(User $referrer): self
+    {
+        $this->referredById = $referrer->id;
+
+        return $this;
+    }
+
+    public function toGroup(Group $destinationGroup): self
+    {
+        $this->groupId = $destinationGroup->id;
+        $this->ownerId = $destinationGroup->groupAppManagers()->firstOrFail()->id;
+        $this->referredToId = $destinationGroup->referralHub?->id;
+
+        return $this;
     }
 }

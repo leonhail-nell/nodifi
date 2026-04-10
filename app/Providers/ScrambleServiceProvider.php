@@ -31,11 +31,13 @@ class ScrambleServiceProvider extends ServiceProvider
 
         config()->set('scramble.ui.title', match ($this->platform()) {
             Platform::Afx => 'Asset Finance Exchange',
+            Platform::IntroducerPortal => 'Introducer Portal',
             default => 'Nodifi'
         });
 
         config()->set('scramble.info.description', match ($this->platform()) {
             Platform::Afx => file_get_contents(resource_path('api_docs/afx.md')),
+            Platform::IntroducerPortal => file_get_contents(resource_path('api_docs/introducer.md')),
             default => file_get_contents(resource_path('api_docs/nodifi.md'))
         });
 
@@ -57,6 +59,9 @@ class ScrambleServiceProvider extends ServiceProvider
         $platformRoutes = match ($this->platform()) {
             Platform::Afx => [
                 'api/client/referrals',
+            ],
+            Platform::IntroducerPortal => [
+                'api/referrals',
             ],
             default => [
                 // Keep these sorted alphabetically
@@ -97,11 +102,6 @@ class ScrambleServiceProvider extends ServiceProvider
                 $document->secure(
                     SecurityScheme::http('bearer')
                 );
-            })->afterOpenApiGenerated(function ($openApi) {
-                // Add webhooks to the OpenAPI document by modifying the toArray output
-                // Since Scramble's OpenApi class doesn't have a webhooks property,
-                // we need to use middleware to add it to the JSON response
-                // This hook is kept for potential future use when Scramble adds webhook support
             });
     }
 
@@ -109,6 +109,10 @@ class ScrambleServiceProvider extends ServiceProvider
     {
         if (Str::of(request()->url())->contains('exchange')) {
             return Platform::Afx;
+        }
+
+        if (isIntroducerPortal()) {
+            return Platform::IntroducerPortal;
         }
 
         return Platform::Nodifi;

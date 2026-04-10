@@ -51,6 +51,8 @@ use App\Http\Controllers\SupportingDocumentsController;
 use App\Http\Controllers\ValidCreditLicenseController;
 use App\Http\Middleware\DefaultHeaders;
 use App\Http\Middleware\ResolvePlatformContext;
+use App\IntroducerApi\Http\Controllers\CreateIntroducerReferralController;
+use App\IntroducerApi\Http\Controllers\GetIntroducerReferralController;
 use App\Models\Application\Application;
 use App\ReferralHubs\Http\Controllers\CreateReferralController;
 use App\ReferralHubs\Http\Controllers\CreateReferralNoteController;
@@ -145,6 +147,27 @@ Route::prefix('api')->group(function () {
                     Route::post('/credit-guide', CreateCreditGuideAndQuoteController::class)
                         ->middleware('client:'.Scope::CreateCreditGuideAndQuote->value)
                         ->name('credit-guide.create');
+                });
+            });
+    });
+
+    // Introducer Portal API routes.
+    Route::middleware([
+        'client',
+        ResolvePlatformContext::class,
+        'throttle:tenant',
+        DefaultHeaders::class,
+    ])->group(function () {
+        Route::prefix('referrals')->name('introducer.referrals.')
+            ->middleware([
+                'client:'.Scope::SubmitReferral->value,
+            ])
+            ->group(function () {
+                Route::post('/', CreateIntroducerReferralController::class)
+                    ->name('create');
+
+                Route::prefix('{referral:guid}')->group(function () {
+                    Route::get('/', GetIntroducerReferralController::class)->name('show');
                 });
             });
     });

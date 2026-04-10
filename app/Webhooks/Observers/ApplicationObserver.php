@@ -7,6 +7,7 @@ namespace App\Webhooks\Observers;
 use App\Models\Application\Application;
 use App\Models\Webhooks\WebhookSubscription;
 use App\Webhooks\Concerns\DispatchesWebhook;
+use App\Webhooks\Data\IntroducerReferralUpdated;
 use App\Webhooks\Data\MyCrmApplicationUpdated;
 use App\Webhooks\Data\ReferralUpdated;
 use App\Webhooks\Enums\WebhookEvent;
@@ -26,15 +27,20 @@ class ApplicationObserver
             return;
         }
 
-        // Handle referral updated webhooks for AFX platform
+        // Handle referral updated webhooks for AFX and Introducer Portal platforms
         if ($application->isReferral() && $application->referredBy?->defaultGroup) {
+            $isIntroducerReferral = $application->lead?->form?->isIntroducerPortalTickFlick() ?? false;
+            $payloadClass = $isIntroducerReferral
+                ? IntroducerReferralUpdated::class
+                : ReferralUpdated::class;
+
             WebhookSubscription::where('group_id', $application->referredBy->defaultGroup->id)
                 ->active()
                 ->forEvent(WebhookEvent::ReferralUpdated->value)
-                ->each(function (WebhookSubscription $webhookSubscription) use ($application) {
+                ->each(function (WebhookSubscription $webhookSubscription) use ($application, $payloadClass) {
                     $this->dispatchWebhook(
                         subscription: $webhookSubscription,
-                        payloadFactory: fn (UuidInterface $uuid) => ReferralUpdated::make($uuid, $application),
+                        payloadFactory: fn (UuidInterface $uuid) => $payloadClass::make($uuid, $application),
                     );
                 });
         }
