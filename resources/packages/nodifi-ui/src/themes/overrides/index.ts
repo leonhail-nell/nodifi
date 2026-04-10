@@ -7,6 +7,7 @@ export { CssBaseline } from './CssBaseline';
 export { FormHelperText } from './FormHelperText';
 export { FormLabel } from './FormLabel';
 export { IconButton } from './IconButton';
+export { InputBase } from './InputBase';
 export { OutlinedInput } from './OutlinedInput';
 export { Select } from './Select';
 export { Stack } from './Stack';

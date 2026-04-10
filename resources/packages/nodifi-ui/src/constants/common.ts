@@ -163,3 +163,13 @@ export const YesNoOptions = [
   { label: 'Yes', value: true },
   { label: 'No', value: false },
 ] as const;
+
+/**
+ * Re-enables 1Password extension on specific TextFields.
+ * The global MuiInputBase theme sets `data-1p-ignore: true` via `slotProps.input` to prevent browser crashes in nested iframes (e.g. Salesforce Canvas Stack).
+ * This targets InputBase's `slotProps.input` so the deep merge in `resolveProps` lets the component override win.
+ *
+ * @example
+ * slotProps={{ input: ENABLE_1PASSWORD_AUTOCOMPLETE }}
+ */
+export const ENABLE_1PASSWORD_AUTOCOMPLETE = { slotProps: { input: { 'data-1p-ignore': false } } } as const;

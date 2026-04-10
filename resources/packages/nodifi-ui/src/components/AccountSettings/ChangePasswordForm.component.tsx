@@ -3,7 +3,14 @@ import { Alert, Button, Divider, Stack, TextField, Typography, useMediaQuery } f
 import { isValidationError } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { LayoutGrid, LayoutGridItem, useNotifications, useUpdatePassword, ValidationErrorResponse } from '../..';
+import {
+  ENABLE_1PASSWORD_AUTOCOMPLETE,
+  LayoutGrid,
+  LayoutGridItem,
+  useNotifications,
+  useUpdatePassword,
+  ValidationErrorResponse,
+} from '../..';
 import { accountSecurityChangePasswordFormSchema, AccountSecurityChangePasswordFormSchemaType } from '../../schemas';
 import { ResetPasswordFormRequirements } from '../common/Login/ResetPasswordFormRequirements.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
@@ -81,7 +88,14 @@ export const ChangePasswordForm = () => {
             error={!!errors.currentPassword}
             errorMessage={errors.currentPassword?.message}
             renderField={(error, id) => (
-              <TextField fullWidth id={id} error={error} {...register('currentPassword')} type={'password'} />
+              <TextField
+                fullWidth
+                id={id}
+                error={error}
+                {...register('currentPassword')}
+                type={'password'}
+                slotProps={{ input: ENABLE_1PASSWORD_AUTOCOMPLETE }}
+              />
             )}
           />
 
@@ -93,7 +107,14 @@ export const ChangePasswordForm = () => {
             error={!!errors.password}
             errorMessage={errors.password?.message}
             renderField={(error, id) => (
-              <TextField fullWidth id={id} error={error} {...register('password')} type={'password'} />
+              <TextField
+                fullWidth
+                id={id}
+                error={error}
+                {...register('password')}
+                type={'password'}
+                slotProps={{ input: ENABLE_1PASSWORD_AUTOCOMPLETE }}
+              />
             )}
           />
 
@@ -103,7 +124,14 @@ export const ChangePasswordForm = () => {
             error={!!errors.passwordConfirmation}
             errorMessage={errors.passwordConfirmation?.message}
             renderField={(error, id) => (
-              <TextField fullWidth id={id} error={error} {...register('passwordConfirmation')} type={'password'} />
+              <TextField
+                fullWidth
+                id={id}
+                error={error}
+                {...register('passwordConfirmation')}
+                type={'password'}
+                slotProps={{ input: ENABLE_1PASSWORD_AUTOCOMPLETE }}
+              />
             )}
           />
         </LayoutGrid>

@@ -4,6 +4,7 @@ import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router';
 import { z } from 'zod';
+import { ENABLE_1PASSWORD_AUTOCOMPLETE } from '../../../constants';
 import { verifyCodeSchema } from '../../../schemas';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { AuthContainer } from './AuthContainer.component';
@@ -59,7 +60,15 @@ export const TwoFactorEmailAuthenticationForm = ({
           label={'Authentication Code'}
           error={!!errors.code}
           errorMessage={errors.code?.message}
-          renderField={(error, id) => <TextField id={id} {...register('code')} fullWidth error={error} />}
+          renderField={(error, id) => (
+            <TextField
+              id={id}
+              {...register('code')}
+              fullWidth
+              error={error}
+              slotProps={{ input: ENABLE_1PASSWORD_AUTOCOMPLETE }}
+            />
+          )}
         />
 
         {error && <Alert severity={'error'}>{error}</Alert>}

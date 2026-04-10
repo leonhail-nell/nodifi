@@ -4,7 +4,7 @@ import { isValidationError } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
-import { useResetTwoFactor, ValidationErrorResponse } from '../..';
+import { ENABLE_1PASSWORD_AUTOCOMPLETE, useResetTwoFactor, ValidationErrorResponse } from '../..';
 import { accountSecurityResetTwoFactorFormSchema, AccountSecurityResetTwoFactorFormSchema } from '../../schemas';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
@@ -76,6 +76,7 @@ export const ResetTwoFactorForm = ({ onResetTwoFactorPath }: AccountSecurityProp
               error={error}
               {...resetTwoFactorFormRegister('currentPassword')}
               type={'password'}
+              slotProps={{ input: ENABLE_1PASSWORD_AUTOCOMPLETE }}
             />
           )}
         />

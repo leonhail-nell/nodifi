@@ -3,6 +3,7 @@ import Info from '@mui/icons-material/Info';
 import { Alert, AlertTitle, Button, Stack, TextField, Typography } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
+import { ENABLE_1PASSWORD_AUTOCOMPLETE } from '../../constants';
 import { ConfirmTwoFactorAuthSchemaType, confirmTwoFactorAuthSchema } from '../../schemas';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
@@ -45,7 +46,13 @@ export const ConfirmTwoFactorAuth = ({
             label={'Authentication Code'}
             error={!!errors.authenticationCode}
             errorMessage={errors.authenticationCode?.message}
-            renderField={(error) => <TextField {...register('authenticationCode')} error={error} />}
+            renderField={(error) => (
+              <TextField
+                {...register('authenticationCode')}
+                error={error}
+                slotProps={{ input: ENABLE_1PASSWORD_AUTOCOMPLETE }}
+              />
+            )}
           />
         ) : (
           <FieldWrapper
@@ -53,7 +60,13 @@ export const ConfirmTwoFactorAuth = ({
             label={'Recovery Code'}
             error={!!errors.recoveryCode}
             errorMessage={errors.recoveryCode?.message}
-            renderField={(error) => <TextField {...register('recoveryCode')} error={error} />}
+            renderField={(error) => (
+              <TextField
+                {...register('recoveryCode')}
+                error={error}
+                slotProps={{ input: ENABLE_1PASSWORD_AUTOCOMPLETE }}
+              />
+            )}
           />
         )}
       </FormProvider>

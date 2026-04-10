@@ -3,6 +3,7 @@ import { Alert, AlertTitle, Box, Button, Stack, TextField, Typography } from '@m
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router';
+import { ENABLE_1PASSWORD_AUTOCOMPLETE } from '../../../constants';
 import { loginFormSchema } from '../../../schemas';
 import { errorResponse } from '../../../types';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
@@ -50,7 +51,15 @@ export const LoginForm = ({ onLogin, forgotPasswordPath, error, brandLogo, isLoa
             label={'Email Address'}
             error={!!errors.email}
             errorMessage={errors.email?.message}
-            renderField={(error, id) => <TextField id={id} {...register('email')} error={error} type={'email'} />}
+            renderField={(error, id) => (
+              <TextField
+                id={id}
+                {...register('email')}
+                error={error}
+                type={'email'}
+                slotProps={{ input: ENABLE_1PASSWORD_AUTOCOMPLETE }}
+              />
+            )}
           />
 
           <FieldWrapper
@@ -58,7 +67,15 @@ export const LoginForm = ({ onLogin, forgotPasswordPath, error, brandLogo, isLoa
             label={'Password'}
             error={!!errors.password}
             errorMessage={errors.password?.message}
-            renderField={(error, id) => <TextField id={id} {...register('password')} error={error} type={'password'} />}
+            renderField={(error, id) => (
+              <TextField
+                id={id}
+                {...register('password')}
+                error={error}
+                type={'password'}
+                slotProps={{ input: ENABLE_1PASSWORD_AUTOCOMPLETE }}
+              />
+            )}
           />
         </Box>
 

@@ -4,6 +4,7 @@ import { getServerError } from '@nodifi/utils';
 import { isAxiosError } from 'axios';
 import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
+import { ENABLE_1PASSWORD_AUTOCOMPLETE } from '../../../constants';
 import { resetPasswordFormSchema } from '../../../schemas';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { AuthContainer } from './AuthContainer.component';
@@ -81,7 +82,14 @@ export const ResetPasswordForm = ({
             error={!!errors.password}
             errorMessage={errors.password?.message}
             renderField={(error, id) => (
-              <TextField id={id} error={error} fullWidth {...register('password')} type={'password'} />
+              <TextField
+                id={id}
+                error={error}
+                fullWidth
+                {...register('password')}
+                type={'password'}
+                slotProps={{ input: ENABLE_1PASSWORD_AUTOCOMPLETE }}
+              />
             )}
           />
 
@@ -91,7 +99,14 @@ export const ResetPasswordForm = ({
             error={!!errors.repeatPassword}
             errorMessage={errors.repeatPassword?.message}
             renderField={(error, id) => (
-              <TextField id={id} error={error} fullWidth {...register('repeatPassword')} type={'password'} />
+              <TextField
+                id={id}
+                error={error}
+                fullWidth
+                {...register('repeatPassword')}
+                type={'password'}
+                slotProps={{ input: ENABLE_1PASSWORD_AUTOCOMPLETE }}
+              />
             )}
           />
         </Stack>

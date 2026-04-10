@@ -4,6 +4,7 @@ import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router';
 import { z } from 'zod';
+import { ENABLE_1PASSWORD_AUTOCOMPLETE } from '../../../constants';
 import { twoFactorRecoveryCodeFormSchema } from '../../../schemas';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { AuthContainer } from './AuthContainer.component';
@@ -61,7 +62,15 @@ export const TwoFactorRecoveryCodeForm = ({
           label={'Recovery Code'}
           error={!!errors.recoveryCode}
           errorMessage={errors.recoveryCode?.message}
-          renderField={(error, id) => <TextField id={id} {...register('recoveryCode')} fullWidth error={error} />}
+          renderField={(error, id) => (
+            <TextField
+              id={id}
+              {...register('recoveryCode')}
+              fullWidth
+              error={error}
+              slotProps={{ input: ENABLE_1PASSWORD_AUTOCOMPLETE }}
+            />
+          )}
         />
 
         {error && <Alert severity={'error'}>Invalid code, please try again.</Alert>}

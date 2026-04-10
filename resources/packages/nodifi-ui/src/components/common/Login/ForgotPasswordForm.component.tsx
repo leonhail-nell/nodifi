@@ -4,6 +4,7 @@ import { FormEvent, useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router';
 import { z } from 'zod';
+import { ENABLE_1PASSWORD_AUTOCOMPLETE } from '../../../constants';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { AuthContainer } from './AuthContainer.component';
 
@@ -95,7 +96,14 @@ export const ForgotPasswordForm = ({
           error={!!errors.email}
           errorMessage={errors.email?.message}
           renderField={(error, id) => (
-            <TextField id={id} fullWidth {...register('email')} error={error} type={'email'} />
+            <TextField
+              id={id}
+              fullWidth
+              {...register('email')}
+              error={error}
+              type={'email'}
+              slotProps={{ input: ENABLE_1PASSWORD_AUTOCOMPLETE }}
+            />
           )}
         />
 
