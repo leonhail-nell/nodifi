@@ -39,10 +39,11 @@ describe(GetIntroducerContactsForAccountAction::class, function () {
         expect($contacts[0]->introducer)
             ->agreementType->toBe(IntroducerAgreementType::None)
             ->category->toBeNull()
-            ->primaryEmail->toBeNull()
-            ->bankAccountName->toBeNull()
-            ->bankAccountBsb->toBeNull()
-            ->bankAccountNumber->toBeNull();
+            ->primaryEmail->toBe('accounts@example.test')
+            ->secondaryEmail->toBeNull()
+            ->bankAccountName->toBe('John Smith Trust')
+            ->bankAccountBsb->toBe('062-000')
+            ->bankAccountNumber->toBe('12345678');
 
         expect($contacts[1])
             ->id->toBe('0039200000lVvn5BBD')
@@ -50,6 +51,13 @@ describe(GetIntroducerContactsForAccountAction::class, function () {
             ->lastName->toBe('Doe')
             ->introducer->not->toBeNull()
             ->nodifiId->toBe('999');
+
+        expect($contacts[1]->introducer)
+            ->primaryEmail->toBe('jane@example.test')
+            ->secondaryEmail->toBeNull()
+            ->bankAccountName->toBeNull()
+            ->bankAccountBsb->toBeNull()
+            ->bankAccountNumber->toBeNull();
     });
 
     it('returns empty array when no introducer contacts exist', function () {

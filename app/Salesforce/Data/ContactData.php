@@ -73,11 +73,11 @@ final readonly class ContactData
                 agreementType: IntroducerAgreementType::None,
                 category: null,
                 otherCategory: null,
-                primaryEmail: null,
-                secondaryEmail: null,
-                bankAccountName: null,
-                bankAccountBsb: null,
-                bankAccountNumber: null,
+                primaryEmail: $parameters['Account']['Accounts_Email__c'] ?? null,
+                secondaryEmail: $parameters['Account']['Secondary_Accounts_Email__c'] ?? null,
+                bankAccountName: $parameters['Account']['Bank_Account_Name__c'] ?? null,
+                bankAccountBsb: $parameters['Account']['BSB_Number__c'] ?? null,
+                bankAccountNumber: $parameters['Account']['Bank_Account_Number__c'] ?? null,
             ) : null,
         );
     }

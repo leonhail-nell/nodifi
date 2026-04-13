@@ -54,6 +54,11 @@ function accountPayload(Group $brokerGroup, User $owner, array $overrides = []):
         'NodifiID__c' => 'GROUP_TEST',
         'AgreementType__c' => 'Private - Paid',
         'Referral_Categories__c' => null,
+        'Accounts_Email__c' => null,
+        'Secondary_Accounts_Email__c' => null,
+        'Bank_Account_Name__c' => null,
+        'BSB_Number__c' => null,
+        'Bank_Account_Number__c' => null,
     ], $overrides);
 }
 
@@ -110,6 +115,14 @@ function contactRecord(Group $brokerGroup, User $owner, array $overrides = []): 
             'Birthdate' => null,
             'Title' => null,
             'IsIntroducer__c' => true,
+            'Account' => [
+                'attributes' => ['type' => 'Account'],
+                'Accounts_Email__c' => null,
+                'Secondary_Accounts_Email__c' => null,
+                'Bank_Account_Name__c' => null,
+                'BSB_Number__c' => null,
+                'Bank_Account_Number__c' => null,
+            ],
         ], $overrides['Contact'] ?? []),
     ];
 }
@@ -246,7 +259,7 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             accountOverrides: [
                 'Id' => 'SF_ACCOUNT_EXISTING',
                 'AgreementType__c' => 'Private - Paid',
-                'Email__c' => 'accounts@existing.test',
+                'Accounts_Email__c' => 'accounts@existing.test',
             ],
         );
 
@@ -257,6 +270,62 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
         expect($existing->refresh())
             ->legal_name->toBe('Existing Co') // unchanged — metadata only
             ->introducer_primary_email->toBe('accounts@existing.test');
+    });
+
+    it('syncs all introducer financial fields to the organisation', function () {
+        fakeSalesforce(
+            accountOverrides: [
+                'Id' => 'SF_ACCOUNT_BANK',
+                'AgreementType__c' => 'Private - Paid',
+                'Accounts_Email__c' => 'accounts@test.example',
+                'Secondary_Accounts_Email__c' => 'secondary@test.example',
+                'Bank_Account_Name__c' => 'Test Trust Account',
+                'BSB_Number__c' => '062-000',
+                'Bank_Account_Number__c' => '12345678',
+            ],
+        );
+
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
+
+        $organisation = Organisation::where('external_id', 'SF_ACCOUNT_BANK')->first();
+
+        expect($organisation)
+            ->introducer_primary_email->toBe('accounts@test.example')
+            ->introducer_secondary_email->toBe('secondary@test.example')
+            ->introducer_bank_account_name->toBe('Test Trust Account')
+            ->introducer_bank_account_bsb->toBe('062-000')
+            ->introducer_bank_account_number->toBe('12345678');
+    });
+
+    it('syncs introducer financial fields from linked account to individual via contact', function () {
+        fakeSalesforce(
+            accountOverrides: ['Id' => 'SF_ACCOUNT_CONTACT_BANK'],
+            contactRecords: [
+                contactRecord($this->brokerGroup, $this->owner, [
+                    'Contact' => [
+                        'Account' => [
+                            'attributes' => ['type' => 'Account'],
+                            'Accounts_Email__c' => 'intro-accounts@test.example',
+                            'Secondary_Accounts_Email__c' => null,
+                            'Bank_Account_Name__c' => 'Introducer Trust',
+                            'BSB_Number__c' => '033-000',
+                            'Bank_Account_Number__c' => '87654321',
+                        ],
+                    ],
+                ]),
+            ],
+        );
+
+        app(SyncIntroducerFromSalesforceAccount::class)->__invoke('GROUP_TEST');
+
+        $individual = Individual::where('external_id', 'SF_CONTACT_TEST')->first();
+
+        expect($individual)
+            ->introducer_primary_email->toBe('intro-accounts@test.example')
+            ->introducer_secondary_email->toBeNull()
+            ->introducer_bank_account_name->toBe('Introducer Trust')
+            ->introducer_bank_account_bsb->toBe('033-000')
+            ->introducer_bank_account_number->toBe('87654321');
     });
 
     it('creates a new organisation when no matching organisation exists for the SF Account', function () {

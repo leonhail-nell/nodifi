@@ -52,6 +52,11 @@ final class GetIntroducerContactsForAccountAction extends SalesforceAction
             'Birthdate',
             'Title',
             'IsIntroducer__c',
+            'Account.Accounts_Email__c',
+            'Account.Secondary_Accounts_Email__c',
+            'Account.Bank_Account_Name__c',
+            'Account.BSB_Number__c',
+            'Account.Bank_Account_Number__c',
         ];
     }
 }
