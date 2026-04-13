@@ -1,8 +1,22 @@
 <?php
 
 use App\Autograb\Data\FacetItemData;
+use App\Data\GlassGuide\AutoDetailsData;
+use App\Data\GlassGuide\AutoDetailsSpecificationData;
+use App\Data\GlassGuide\KilometersAdjustmentData;
+use App\Data\GlassGuide\ManufacturerData;
+use App\Data\GlassGuide\ModelData;
+use App\Data\GlassGuide\VariantData;
+use App\Equifax\OrganisationIdentification\Data\AsicReport;
+use App\Equifax\OrganisationIdentification\Data\AustralianBusinessRegisterReport;
+use App\Equifax\OrganisationIdentification\Data\OrganisationResult;
+use App\Equifax\OrganisationIdentification\SaloonResponses\OrganisationIdentificationResponse;
+use App\Google\Data\AddressComponent;
+use App\Google\Data\Place;
+use App\Google\Data\SimpleAddress;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
-use Spatie\LaravelData\Data;
+use Spatie\LaravelData\DataCollection;
 
 return [
     /*
@@ -133,14 +147,39 @@ return [
     | recommended).
     |
     | The classes listed below were identified by auditing all cache write
-    | operations in the codebase. Only App\Autograb\Resources\Facets stores
-    | PHP objects — an array of FacetItemData DTOs (Spatie\LaravelData\Data
-    | instances). All other cache operations store scalars or plain arrays.
+    | operations in the codebase. Every concrete class that may appear in a
+    | serialised object graph is listed explicitly — PHP's native
+    | unserialise() allowed_classes check does exact name matching and does
+    | not recognise parent classes. All other cache operations in the app
+    | store scalars or plain arrays.
     |
     */
 
     'serializable_classes' => [
+        // Autograb
         FacetItemData::class,
-        Data::class,
+
+        // GlassGuide
+        ManufacturerData::class,
+        ModelData::class,
+        VariantData::class,
+        AutoDetailsData::class,
+        AutoDetailsSpecificationData::class,
+        KilometersAdjustmentData::class,
+
+        // Google Places
+        Place::class,
+        AddressComponent::class,
+        SimpleAddress::class,
+
+        // Equifax Organisation Identification
+        OrganisationIdentificationResponse::class,
+        OrganisationResult::class,
+        AustralianBusinessRegisterReport::class,
+        AsicReport::class,
+
+        // Container types used by the above
+        DataCollection::class,
+        Collection::class,
     ],
 ];
