@@ -55,31 +55,8 @@ final class ReferralResponse extends JsonResource
 
             /**
              * The broker the referral has been assigned to
-             *
-             * @var array{name: string, email: string, phone: string}
              */
-            'broker' => [
-                /**
-                 * @var string
-                 *
-                 * @example John Ultimo
-                 */
-                'name' => $this->owner?->name,
-
-                /**
-                 * @var string
-                 *
-                 * @example john@ultimo.finance
-                 */
-                'email' => $this->owner?->email,
-
-                /**
-                 * @var string
-                 *
-                 * @example 0400 123 456
-                 */
-                'phone' => $this->owner?->phone,
-            ],
+            'broker' => BrokerResponse::make($this->owner),
         ];
     }
 }
