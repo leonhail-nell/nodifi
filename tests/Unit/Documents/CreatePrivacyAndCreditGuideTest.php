@@ -197,7 +197,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
     {
         $this->expectException(DocumentGenerationFailed::class);
 
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->consumerIndividual()->targetAssister()->owned()->create();
 
         $application->primaryApplicant()->privacyDisclosures()->save(
@@ -318,7 +318,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         $lender2 = Lender::factory()->create();
         $application->group->lenders()->sync([$lender1->id => ['show_on_privacy' => true], $lender2->id => ['show_on_privacy' => false]]);
 
-        $document = new \App\Documents\PrivacyDisclosure(
+        $document = new DocumentsPrivacyDisclosure(
             $person->fullname(),
             'Entity Name',
             'ABN',
@@ -348,7 +348,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             ])
         );
 
-        $document = new \App\Documents\PrivacyDisclosure(
+        $document = new DocumentsPrivacyDisclosure(
             $person->fullname(),
             'Entity Name',
             'ABN',
@@ -367,7 +367,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 
         $group = ApplicationGroup::factory()->create();
 
-        $document = \App\Documents\PrivacyDisclosure::forExternalCollaborator(
+        $document = DocumentsPrivacyDisclosure::forExternalCollaborator(
             partner: $group,
             applicantName: 'Test Person',
             dateSigned: null,
@@ -388,7 +388,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 
         $group = ApplicationGroup::factory()->create();
 
-        $document = \App\Documents\PrivacyDisclosure::forExternalCollaborator(
+        $document = DocumentsPrivacyDisclosure::forExternalCollaborator(
             partner: $group,
             applicantName: 'Test Person',
             dateSigned: '',
@@ -407,7 +407,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
     {
         $group = ApplicationGroup::factory()->create();
 
-        $document = \App\Documents\PrivacyDisclosure::forExternalCollaborator(
+        $document = DocumentsPrivacyDisclosure::forExternalCollaborator(
             partner: $group,
             applicantName: 'Test Person',
             dateSigned: 'APPLICANT_SIGNED',

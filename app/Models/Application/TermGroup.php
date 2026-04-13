@@ -21,16 +21,6 @@ class TermGroup extends Model
         'source',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'slug' => 'string',
-        'description' => 'string',
-        'source' => 'string',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -44,7 +34,7 @@ class TermGroup extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Term, $this>
+     * @return BelongsToMany<Term, $this>
      */
     public function terms(): BelongsToMany
     {
@@ -54,5 +44,20 @@ class TermGroup extends Model
     public function getCasts()
     {
         return $this->casts;
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'slug' => 'string',
+            'description' => 'string',
+            'source' => 'string',
+        ];
     }
 }

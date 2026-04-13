@@ -13,20 +13,17 @@ use App\Models\Application\DocumentCollectionFile;
 use App\Models\Application\Person;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Queue\Attributes\Backoff;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use RuntimeException;
 
+#[Backoff(10)]
 class UploadDocumentCollectionFileToBox implements ShouldQueue
 {
     use Queueable;
-
-    // If this job fails, it may be because Box folders are already being
-    // created and therefore we have encountered a directory lock. If
-    // so, we want to wait a bit before trying again.
-    public $backoff = 10;
 
     public function __construct(
         private DocumentCollectionFile $file,

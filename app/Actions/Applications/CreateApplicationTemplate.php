@@ -36,7 +36,7 @@ class CreateApplicationTemplate
     public function __invoke(
         CreateApplicationTemplateRequest $request,
     ): Application {
-        return match (ApplicationType::from($request->template)) {
+        return match (ApplicationType::from($request->input('template'))) {
             ApplicationType::consumerIndividual() => $this->createConsumerIndividualApplication->__invoke($request),
             ApplicationType::consumerJoint() => $this->createConsumerJointApplication->__invoke($request),
             ApplicationType::consumerIndividualNonBorrowingSpouse() => $this->createConsumerIndividualNonBorrowingSpouseApplication->__invoke($request),

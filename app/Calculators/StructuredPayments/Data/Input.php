@@ -79,7 +79,7 @@ final readonly class Input
     // End Lease / Novated Lease calculated values
 
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\AdditionalPayment>  $additionalPayments
+     * @param  Collection<int, AdditionalPayment>  $additionalPayments
      */
     public function __construct(
         public ProductType $type,
@@ -390,7 +390,7 @@ final readonly class Input
     }
 
     /**
-     * @return array{\App\Nodifi\Money\Money, int}
+     * @return array{Money, int}
      */
     private function calculateGoalSeek(): array
     {

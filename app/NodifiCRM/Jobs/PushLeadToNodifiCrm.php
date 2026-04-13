@@ -20,12 +20,12 @@ use App\Values\AustralianPhoneNumber;
 use Exception;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Support\Facades\Log;
 
+#[Queue('nodificrm')]
 class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
-    public $queue = 'nodificrm';
-
     public function __construct(public Lead $lead) {}
 
     public function handle(

@@ -35,16 +35,6 @@ class LenderQuoteAlgorithm extends Model
 
     protected $table = 'lender_quote_algorithms';
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'lender_id' => 'string',
-        'lender_submission_connector_type_id' => 'string',
-        'slug' => 'string',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -74,7 +64,7 @@ class LenderQuoteAlgorithm extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\ConnectorType, $this>
+     * @return BelongsTo<ConnectorType, $this>
      */
     public function lenderSubmissionConnectorType(): BelongsTo
     {
@@ -82,7 +72,7 @@ class LenderQuoteAlgorithm extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Lender, $this>
+     * @return BelongsTo<Lender, $this>
      */
     public function lender(): BelongsTo
     {
@@ -92,5 +82,20 @@ class LenderQuoteAlgorithm extends Model
     public function scopeSlug($query, $slug)
     {
         return $query->firstWhere('slug', $slug);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'lender_id' => 'string',
+            'lender_submission_connector_type_id' => 'string',
+            'slug' => 'string',
+        ];
     }
 }

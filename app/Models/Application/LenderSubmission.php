@@ -80,26 +80,6 @@ class LenderSubmission extends Model
         'lender_quote_algorithm_slug',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'lender_id' => 'string',
-        'connector_id' => 'string',
-        'submitted_by' => 'string',
-        'other_lender_name' => 'string',
-        'active' => 'integer',
-        'status' => 'string',
-        'external_reference' => 'string',
-        'external_data' => 'array',
-        'failure_reason' => 'string',
-        'lender_quote_algorithm_slug' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -122,7 +102,7 @@ class LenderSubmission extends Model
     }
 
     /**
-     * @param  \App\Nodifi\Enum\Values\LenderSubmissionStatus|string|null  $status
+     * @param  LenderSubmissionStatus|string|null  $status
      *
      * @throws \BadMethodCallException
      */
@@ -141,7 +121,7 @@ class LenderSubmission extends Model
 
     // Relationships
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     #[LodataRelationship('Application')]
     public function application(): BelongsTo
@@ -150,7 +130,7 @@ class LenderSubmission extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Connector, $this>
+     * @return BelongsTo<Connector, $this>
      */
     public function connector(): BelongsTo
     {
@@ -158,7 +138,7 @@ class LenderSubmission extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Lender, $this>
+     * @return BelongsTo<Lender, $this>
      */
     public function lender(): BelongsTo
     {
@@ -166,7 +146,7 @@ class LenderSubmission extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\LenderQuoteAlgorithm, $this>
+     * @return BelongsTo<LenderQuoteAlgorithm, $this>
      */
     public function lenderQuoteAlgorithm(): BelongsTo
     {
@@ -188,7 +168,7 @@ class LenderSubmission extends Model
     /**
      * Return validations attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -241,6 +221,31 @@ class LenderSubmission extends Model
     public function isForLender(LenderSlug $lender): bool
     {
         return $this->lender?->slug === $lender->value;
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'lender_id' => 'string',
+            'connector_id' => 'string',
+            'submitted_by' => 'string',
+            'other_lender_name' => 'string',
+            'active' => 'integer',
+            'status' => 'string',
+            'external_reference' => 'string',
+            'external_data' => 'array',
+            'failure_reason' => 'string',
+            'lender_quote_algorithm_slug' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function externalIdentifier(): Attribute

@@ -7,6 +7,7 @@ namespace App\Crm\Actions\Reports;
 use App\Crm\Dashboard\Concerns\GroupsResults;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -15,8 +16,8 @@ class ActiveDealsReport
     use GroupsResults;
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\User>  $brokers
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Group>  $introducerGroups
+     * @param  Collection<array-key, User>  $brokers
+     * @param  Collection<array-key, Group>  $introducerGroups
      * @return array<array{0: string, 1: int}>
      */
     public function __invoke(

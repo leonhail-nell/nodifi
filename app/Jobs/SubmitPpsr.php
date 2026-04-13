@@ -10,6 +10,7 @@ use App\Equifax\Enums\Status;
 use App\Equifax\Ppsr\Data\Responses\SearchResultData;
 use App\Equifax\Ppsr\Data\SerialNumberBodyData;
 use App\Equifax\Ppsr\Exceptions\PpsrException;
+use App\Equifax\Responses\EquifaxResponse;
 use App\Equifax\SaloonRequests\PpsrSoapRequest;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\EquifaxReport;
@@ -23,6 +24,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use InvalidArgumentException;
 use Saloon\Exceptions\Request\RequestException;
+use UnexpectedValueException;
 
 final class SubmitPpsr implements ShouldQueue
 {
@@ -42,7 +44,7 @@ final class SubmitPpsr implements ShouldQueue
         ]);
 
         try {
-            /** @var \App\Equifax\Responses\EquifaxResponse */
+            /** @var EquifaxResponse */
             $response = $request->send();
             $dto = $response->dto();
 
@@ -62,7 +64,7 @@ final class SubmitPpsr implements ShouldQueue
                 'status' => Status::Complete,
             ]);
         } catch (RequestException $e) {
-            /** @var \App\Equifax\Responses\EquifaxResponse */
+            /** @var EquifaxResponse */
             $response = $e->getResponse();
 
             $this->report->fill([
@@ -99,14 +101,22 @@ final class SubmitPpsr implements ShouldQueue
 
     private function ensurePpsrDetailsExists(SearchResultData $dto, string $filePath): PpsrDetail
     {
-        // @phpstan-ignore-next-line
-        return $this->report->ppsrDetails()->createMany(
-            $dto->registrations->map(function ($registration) use ($dto, $filePath) {
-                return $this->mapPpsrDetails($dto, $filePath, $registration->toArray());
-            })->toCollection()->whenEmpty(function (Collection $ppsrDetails) use ($dto, $filePath) {
-                return $ppsrDetails->push($this->mapPpsrDetails($dto, $filePath));
-            })
-        )->first();
+        $data = $dto->registrations->map(function ($registration) use ($dto, $filePath) {
+            return $this->mapPpsrDetails($dto, $filePath, $registration->toArray());
+        })->toCollection()->whenEmpty(function (Collection $ppsrDetails) use ($dto, $filePath) {
+            return $ppsrDetails->push($this->mapPpsrDetails($dto, $filePath));
+        });
+
+        $details = $this->report->ppsrDetails()->createMany($data);
+
+        $first = $details->first();
+
+        throw_unless(
+            condition: $first instanceof PpsrDetail,
+            exception: new UnexpectedValueException('Failed to create PPSR details: no records returned.')
+        );
+
+        return $first;
     }
 
     private function mapPpsrDetails(SearchResultData $dto, string $filePath, array $registration = []): array

@@ -26,13 +26,8 @@ class BankStatementCallback extends Model
         'raw_data',
     ];
 
-    protected $casts = [
-        'referral_code' => 'string',
-        'raw_data' => 'encrypted',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\BankStatementRequest, $this>
+     * @return BelongsTo<BankStatementRequest, $this>
      */
     public function bankStatementRequest(): BelongsTo
     {
@@ -54,6 +49,14 @@ class BankStatementCallback extends Model
         );
 
         return "/bank-statement-callbacks/{$this->getKey()}";
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'referral_code' => 'string',
+            'raw_data' => 'encrypted',
+        ];
     }
 
     protected function number(): Attribute

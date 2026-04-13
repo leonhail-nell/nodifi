@@ -10,6 +10,7 @@ use App\Nova\Actions\Tenants\DisableTwoFactor;
 use App\Nova\Actions\Tenants\EmailAccountCreated;
 use App\Nova\Resource;
 use App\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -29,7 +30,7 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\PennantTool\PennantTool;
 
 /**
- * @mixin \App\User
+ * @mixin User
  */
 class IntroducerUser extends Resource
 {
@@ -66,11 +67,11 @@ class IntroducerUser extends Resource
     /**
      * Sync the group after creating a user.
      *
-     * @param  \App\User  $model
+     * @param  User  $model
      */
     public static function afterCreate(NovaRequest $request, $model): void
     {
-        $model->groups()->sync($request->introducerGroup);
+        $model->groups()->sync($request->input('introducerGroup'));
         $model->userSetting()->create([
             'b2b' => 1,
         ]);
@@ -79,15 +80,15 @@ class IntroducerUser extends Resource
     /**
      * Sync the group after updating a user.
      *
-     * @param  \App\User  $model
+     * @param  User  $model
      */
     public static function afterUpdate(NovaRequest $request, Model $model): void
     {
-        $model->groups()->sync($request->introducerGroup);
+        $model->groups()->sync($request->input('introducerGroup'));
     }
 
     /**
-     * @param  \Illuminate\Database\Eloquent\Builder<\App\User>  $query
+     * @param  Builder<User>  $query
      */
     public static function indexQuery(NovaRequest $request, $query)
     {
@@ -133,7 +134,7 @@ class IntroducerUser extends Resource
                     Rule::unique('users', 'email')->where('platform', Platform::IntroducerPortal),
                 ])
                 ->updateRules([
-                    Rule::unique('users', 'email')->where('platform', Platform::IntroducerPortal)->ignore($request->resourceId),
+                    Rule::unique('users', 'email')->where('platform', Platform::IntroducerPortal)->ignore($request->input('resourceId')),
                 ]),
 
             Text::make('Title', 'title')->onlyOnForms(),
@@ -160,11 +161,11 @@ class IntroducerUser extends Resource
                 ->updateRules('nullable', Rules\Password::defaults()),
 
             Avatar::make('Photo')->store(function (Request $request, $model) {
-                /** @var \App\User $user */
+                /** @var User $user */
                 $user = $model;
 
                 return [
-                    'photo' => $request->photo->storePublicly("users/{$user->id}/photos") ?: null,
+                    'photo' => $request->input('photo')->storePublicly("users/{$user->id}/photos") ?: null,
                 ];
             }),
 

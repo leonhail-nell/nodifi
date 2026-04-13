@@ -15,16 +15,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property-read \App\Nodifi\Money\Money $existing_amount_financed
- * @property-read \App\Nodifi\Money\Money $existing_monthly_repayment
- * @property-read \App\Nodifi\Money\Money $existing_annual_repayment
- * @property-read \App\Nodifi\Money\Money $existing_buffered_monthly_repayment
- * @property-read \App\Nodifi\Money\Money $proposed_amount_financed
- * @property-read \App\Nodifi\Money\Money $proposed_annual_repayment
- * @property-read \App\Nodifi\Money\Money $proposed_monthly_repayment
- * @property-read \App\Nodifi\Money\Money $proposed_buffered_monthly_repayment
- * @property-read \App\Nodifi\Money\Money $proposed_annual_estimated_interest_paid
- * @property-read \App\Models\Application\Business|\App\Models\Application\Person|null $entity
+ * @property-read Money $existing_amount_financed
+ * @property-read Money $existing_monthly_repayment
+ * @property-read Money $existing_annual_repayment
+ * @property-read Money $existing_buffered_monthly_repayment
+ * @property-read Money $proposed_amount_financed
+ * @property-read Money $proposed_annual_repayment
+ * @property-read Money $proposed_monthly_repayment
+ * @property-read Money $proposed_buffered_monthly_repayment
+ * @property-read Money $proposed_annual_estimated_interest_paid
+ * @property-read Business|Person|null $entity
  * @property-read int $total_facilities
  */
 class CommercialScenarioEntity extends Model
@@ -33,15 +33,8 @@ class CommercialScenarioEntity extends Model
     use HasSnowflakes;
     use SoftDeletes;
 
-    protected $casts = [
-        'id' => 'string',
-        'commercial_scenario_id' => 'string',
-        'business_id' => 'string',
-        'person_id' => 'string',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\CommercialScenario, $this>
+     * @return BelongsTo<CommercialScenario, $this>
      */
     public function commercialScenario(): BelongsTo
     {
@@ -49,7 +42,7 @@ class CommercialScenarioEntity extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Business, $this>
+     * @return BelongsTo<Business, $this>
      */
     public function business(): BelongsTo
     {
@@ -57,7 +50,7 @@ class CommercialScenarioEntity extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     * @return BelongsTo<Person, $this>
      */
     public function person(): BelongsTo
     {
@@ -70,7 +63,7 @@ class CommercialScenarioEntity extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\CommercialScenarioFacility, $this>
+     * @return HasMany<CommercialScenarioFacility, $this>
      */
     public function commercialScenarioFacilities(): HasMany
     {
@@ -78,11 +71,21 @@ class CommercialScenarioEntity extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\CommercialScenarioSecurity, $this>
+     * @return HasMany<CommercialScenarioSecurity, $this>
      */
     public function commercialScenarioSecurities(): HasMany
     {
         return $this->hasMany(CommercialScenarioSecurity::class)->orderBy('created_at');
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'commercial_scenario_id' => 'string',
+            'business_id' => 'string',
+            'person_id' => 'string',
+        ];
     }
 
     protected function entity(): Attribute

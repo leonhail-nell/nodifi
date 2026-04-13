@@ -8,6 +8,8 @@ use App\Enums\LenderSlug;
 use App\User;
 use Database\Seeders\Scenarios\SubmissionScenarioSeeder;
 use File;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
@@ -16,15 +18,13 @@ use SplFileInfo;
 use function Laravel\Prompts\search;
 use function Laravel\Prompts\select;
 
+#[Signature('seed:application-scenario')]
+#[Description('Seed an application from a predefined scenario')]
 class CreateApplicationFromScenario extends Command
 {
-    protected $signature = 'seed:application-scenario';
-
-    protected $description = 'Seed an application from a predefined scenario';
-
     protected ?LenderSlug $lender;
 
-    /** @var class-string<\Database\Seeders\Scenarios\SubmissionScenarioSeeder> */
+    /** @var class-string<SubmissionScenarioSeeder> */
     protected string $scenario;
 
     public function handle(): void

@@ -8,22 +8,22 @@ use App\Insights\ContentGenerators\ContentGenerator;
 use App\Models\Application\InsightsKnowledgeBaseChange;
 use App\Models\Application\InsightsKnowledgeBaseDocument;
 use Aws\BedrockAgent\BedrockAgentClient;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
 
-final class InsightsSync extends Command
-{
-    protected $signature = 'insights:sync {knowledgeBaseId       : The ID for the knowledge base, files will be stored in a folder with this ID.}
+#[Signature('insights:sync {knowledgeBaseId       : The ID for the knowledge base, files will be stored in a folder with this ID.}
                                           {contentGenerator      : The class name for the content generator}
                                           {dataSourceId?         : The optional data source ID for ingestion jobs}
-                                          {--start-ingestion-job : Trigger AWS Bedrock StartIngestionJob after sync}';
-
-    protected $description = 'Synchronizes insights knowledge base documents with changes table based on hash IDs';
-
+                                          {--start-ingestion-job : Trigger AWS Bedrock StartIngestionJob after sync}')]
+#[Description('Synchronizes insights knowledge base documents with changes table based on hash IDs')]
+final class InsightsSync extends Command
+{
     private BedrockAgentClient $bedrockAgentClient;
 
     /**
-     * @var array<\App\Insights\ContentGenerators\ContentGenerator>
+     * @var array<ContentGenerator>
      */
     private array $contentGenerators = [];
 

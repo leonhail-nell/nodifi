@@ -22,18 +22,7 @@ class FinancialAnalysis extends Model
     protected $guarded = [];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'profitability_charts' => AsEnumCollection::class.':'.ProfitabilityChart::class,
-        'cash_flow_charts' => AsEnumCollection::class.':'.CashFlowChart::class,
-        'funding_and_servicing_charts' => AsEnumCollection::class.':'.FundingAndServicingChart::class,
-        'earnings_multiple' => AsCollection::class,
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Calculator, $this>
+     * @return BelongsTo<Calculator, $this>
      */
     public function calculator(): BelongsTo
     {
@@ -108,5 +97,21 @@ class FinancialAnalysis extends Model
     public function hasFundingAndServicingChartInterestCover(): bool
     {
         return $this->funding_and_servicing_charts?->contains(FundingAndServicingChart::InterestCover) ?: false;
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'profitability_charts' => AsEnumCollection::class.':'.ProfitabilityChart::class,
+            'cash_flow_charts' => AsEnumCollection::class.':'.CashFlowChart::class,
+            'funding_and_servicing_charts' => AsEnumCollection::class.':'.FundingAndServicingChart::class,
+            'earnings_multiple' => AsCollection::class,
+        ];
     }
 }

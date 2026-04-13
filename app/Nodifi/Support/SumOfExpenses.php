@@ -13,7 +13,7 @@ final class SumOfExpenses
 {
     private function __construct(
         private Collection $expenses,
-        readonly bool $excludeToBePaidOut = false,
+        public readonly bool $excludeToBePaidOut = false,
     ) {
         if ($excludeToBePaidOut) {
             $this->expenses = $this->expenses->reject(function (Expense $expense) {
@@ -23,7 +23,7 @@ final class SumOfExpenses
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Expense>  $expenses
+     * @param  Collection<array-key, Expense>  $expenses
      */
     public static function make(Collection $expenses, bool $excludeToBePaidOut = false): self
     {

@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Collection;
 
 /**
- * @property-read \Illuminate\Support\Collection<int, \App\Models\Application\Lender> $all_other_lenders
+ * @property-read Collection<int, Lender> $all_other_lenders
  */
 class CommercialEnquiry extends Model
 {
@@ -41,28 +41,7 @@ class CommercialEnquiry extends Model
     ];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'primary_bank_id' => 'string',
-        'initial_requirements' => 'string',
-        'customer_background' => 'string',
-        'business_strategy' => 'string',
-        'management_experience' => 'string',
-        'number_of_employees' => 'integer',
-        'tenure_with_primary_bank' => 'integer',
-        'ato_conduct' => ConductRating::class,
-        'financial_conduct' => ConductRating::class,
-        'other_bank' => 'string',
-        'other_lenders' => 'array',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -70,7 +49,7 @@ class CommercialEnquiry extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Lender, $this>
+     * @return BelongsTo<Lender, $this>
      */
     public function primaryBank(): BelongsTo
     {
@@ -78,7 +57,7 @@ class CommercialEnquiry extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Lender, $this>
+     * @return BelongsToMany<Lender, $this>
      */
     public function alternativeLenders(): BelongsToMany
     {
@@ -88,6 +67,32 @@ class CommercialEnquiry extends Model
     public function primaryBankName(): string
     {
         return $this->primaryBank?->name ?: $this->other_bank ?: '';
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'primary_bank_id' => 'string',
+            'initial_requirements' => 'string',
+            'customer_background' => 'string',
+            'business_strategy' => 'string',
+            'management_experience' => 'string',
+            'number_of_employees' => 'integer',
+            'tenure_with_primary_bank' => 'integer',
+            'ato_conduct' => ConductRating::class,
+            'financial_conduct' => ConductRating::class,
+            'other_bank' => 'string',
+            'other_lenders' => 'array',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function allOtherLenders(): Attribute

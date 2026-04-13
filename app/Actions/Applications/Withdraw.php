@@ -4,16 +4,14 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications;
 
+use App\Actions\Action;
 use App\Events\FileNote\Created;
 use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
-use App\Nodifi\Concerns\Makeable;
 use App\User;
 
-class Withdraw
+final class Withdraw extends Action
 {
-    use Makeable;
-
     public function __invoke(Application $application, User $user, string $message): void
     {
         throw_if(

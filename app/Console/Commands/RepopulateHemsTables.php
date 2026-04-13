@@ -12,26 +12,17 @@ use App\Models\Knowledge\HemServiceability;
 use App\Models\Knowledge\Lender;
 use Database\Seeders\Knowledge\HemsLendersSeeder;
 use Database\Seeders\Knowledge\HemsTableSeeder;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 
+#[Signature('hems:populate-tables')]
+#[Description('Drop any existing, then re-seed, HEMS table data.')]
 class RepopulateHemsTables extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'hems:populate-tables';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Drop any existing, then re-seed, HEMS table data.';
-
     public function handle(): int
     {
         if (app()->isProduction()) {
@@ -58,7 +49,7 @@ class RepopulateHemsTables extends Command
             HemFamilySituation::class,
             Lender::class,
         ] as $model) {
-            /** @var \Illuminate\Database\Eloquent\Model */
+            /** @var Model */
             $model = new $model();
 
             $this->info("Flushing {$model->getTable()}...");

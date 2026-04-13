@@ -9,21 +9,21 @@ use Illuminate\Http\Request;
 
 class BrokerBibleController
 {
-    public function __invoke(Request $request)
+    public function __invoke(Request $request, ?string $appendix = null, ?string $for = null)
     {
         EventLog::log('knowledge.view', [
-            'appendices' => $request->appendix,
-            'for' => $request->for,
+            'appendices' => $appendix,
+            'for' => $for,
         ]);
 
         return LenderResource::collection(
             Lender::active()
-                ->filterFor($request->for)
-                ->forAppendices($request->appendix)
-                ->forLoanType($request->loan_type)
-                ->forApplicantType($request->applicant_type)
-                ->forClassification($request->classification)
-                ->forIndustry($request->industry)
+                ->filterFor($for)
+                ->forAppendices($appendix)
+                ->forLoanType($request->input('loan_type'))
+                ->forApplicantType($request->input('applicant_type'))
+                ->forClassification($request->input('classification'))
+                ->forIndustry($request->input('industry'))
                 ->orderBy('name')
                 ->get()
         );

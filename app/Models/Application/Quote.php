@@ -27,16 +27,6 @@ class Quote extends Model
         'results',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'quoteable_id' => 'string',
-        'quoteable_type' => 'integer',
-        'results' => 'object',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -63,5 +53,20 @@ class Quote extends Model
     public function source(): MorphTo
     {
         return $this->morphTo('quoteable');
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'quoteable_id' => 'string',
+            'quoteable_type' => 'integer',
+            'results' => 'object',
+        ];
     }
 }

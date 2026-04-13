@@ -49,12 +49,6 @@ parameters:
 			path: app/AccountSettings/Integrations/Http/Controllers/SaveIntegrationController.php
 
 		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Actions/Action.php
-
-		-
 			message: '#^Match expression does not handle remaining value\: App\\Nodifi\\Enum\\Values\\ApplicationType$#'
 			identifier: match.unhandled
 			count: 1
@@ -115,18 +109,6 @@ parameters:
 			path: app/Actions/Applications/ListApplications.php
 
 		-
-			message: '#^Call to function abort_if\(\) with arguments false, 400 and non\-falsy\-string will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: app/Actions/Applications/SubmitToLender.php
-
-		-
-			message: '#^Call to function is_null\(\) with App\\Models\\Application\\LenderSubmission\|false will always evaluate to false\.$#'
-			identifier: function.impossibleType
-			count: 1
-			path: app/Actions/Applications/SubmitToLender.php
-
-		-
 			message: '#^Cannot access property \$actualLender on App\\Models\\Application\\Loan\|null\.$#'
 			identifier: property.nonObject
 			count: 1
@@ -141,12 +123,6 @@ parameters:
 		-
 			message: '#^Method App\\Actions\\Applications\\SubmitToLender\:\:__invoke\(\) should return App\\Models\\Application\\Application but returns App\\Models\\Application\\Application\|null\.$#'
 			identifier: return.type
-			count: 1
-			path: app/Actions/Applications/SubmitToLender.php
-
-		-
-			message: '#^Parameter \#1 \$lenderSubmission of method App\\Lender\\Submission\\PendingSubmission\:\:withLenderSubmission\(\) expects App\\Models\\Application\\LenderSubmission, App\\Models\\Application\\LenderSubmission\|false given\.$#'
-			identifier: argument.type
 			count: 1
 			path: app/Actions/Applications/SubmitToLender.php
 
@@ -2089,20 +2065,8 @@ parameters:
 			path: app/Calculators/StructuredPayments/AmortisationReport.php
 
 		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\AmortisationReport\:\:\$nextTwelveMonths is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 1
-			path: app/Calculators/StructuredPayments/AmortisationReport.php
-
-		-
 			message: '#^Readonly property App\\Calculators\\StructuredPayments\\AmortisationReport\:\:\$nextTwelveMonths is assigned outside of the constructor\.$#'
 			identifier: property.readOnlyAssignNotInConstructor
-			count: 1
-			path: app/Calculators/StructuredPayments/AmortisationReport.php
-
-		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\AmortisationReport\:\:\$nextTwelveMonthsPayments is already assigned\.$#'
-			identifier: assign.readOnlyProperty
 			count: 1
 			path: app/Calculators/StructuredPayments/AmortisationReport.php
 
@@ -2113,20 +2077,8 @@ parameters:
 			path: app/Calculators/StructuredPayments/AmortisationReport.php
 
 		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\AmortisationReport\:\:\$schedule is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 1
-			path: app/Calculators/StructuredPayments/AmortisationReport.php
-
-		-
 			message: '#^Readonly property App\\Calculators\\StructuredPayments\\AmortisationReport\:\:\$schedule is assigned outside of the constructor\.$#'
 			identifier: property.readOnlyAssignNotInConstructor
-			count: 1
-			path: app/Calculators/StructuredPayments/AmortisationReport.php
-
-		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\AmortisationReport\:\:\$scheduledPayments is already assigned\.$#'
-			identifier: assign.readOnlyProperty
 			count: 1
 			path: app/Calculators/StructuredPayments/AmortisationReport.php
 
@@ -2311,20 +2263,8 @@ parameters:
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
 		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$annualInterestRate is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 1
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
 			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$annualInterestRate is assigned outside of the constructor\.$#'
 			identifier: property.readOnlyAssignNotInConstructor
-			count: 1
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$balloon is already assigned\.$#'
-			identifier: assign.readOnlyProperty
 			count: 1
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
@@ -2335,20 +2275,8 @@ parameters:
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
 		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$balloonExInterest is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 1
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
 			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$balloonExInterest is assigned outside of the constructor\.$#'
 			identifier: property.readOnlyAssignNotInConstructor
-			count: 1
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$brokerage is already assigned\.$#'
-			identifier: assign.readOnlyProperty
 			count: 1
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
@@ -2359,21 +2287,9 @@ parameters:
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
 		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$brokerageGst is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 1
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
 			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$brokerageGst is assigned outside of the constructor\.$#'
 			identifier: property.readOnlyAssignNotInConstructor
 			count: 1
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$claimableGst is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 2
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
 		-
@@ -2383,20 +2299,8 @@ parameters:
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
 		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$financedAmountExBrokerage is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 1
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
 			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$financedAmountExBrokerage is assigned outside of the constructor\.$#'
 			identifier: property.readOnlyAssignNotInConstructor
-			count: 1
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$financedBrokerage is already assigned\.$#'
-			identifier: assign.readOnlyProperty
 			count: 1
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
@@ -2407,32 +2311,14 @@ parameters:
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
 		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$gstAmount is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 2
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
 			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$gstAmount is assigned outside of the constructor\.$#'
 			identifier: property.readOnlyAssignNotInConstructor
 			count: 2
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
 		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$interestRatePerPeriod is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 1
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
 			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$interestRatePerPeriod is assigned outside of the constructor\.$#'
 			identifier: property.readOnlyAssignNotInConstructor
-			count: 1
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$itcValue is already assigned\.$#'
-			identifier: assign.readOnlyProperty
 			count: 1
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
@@ -2443,21 +2329,9 @@ parameters:
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
 		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$luxuryCarTax is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 3
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
 			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$luxuryCarTax is assigned outside of the constructor\.$#'
 			identifier: property.readOnlyAssignNotInConstructor
 			count: 3
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$luxuryCarTaxThreshold is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 1
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
 		-
@@ -2467,21 +2341,9 @@ parameters:
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
 		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$nonClaimableGst is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 2
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
 			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$nonClaimableGst is assigned outside of the constructor\.$#'
 			identifier: property.readOnlyAssignNotInConstructor
 			count: 2
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$term is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 1
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
 		-
@@ -2491,21 +2353,9 @@ parameters:
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
 		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$totalBalancePayable is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 2
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
 			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$totalBalancePayable is assigned outside of the constructor\.$#'
 			identifier: property.readOnlyAssignNotInConstructor
 			count: 2
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
-			message: '#^Readonly property App\\Calculators\\StructuredPayments\\Data\\Input\:\:\$totalFinancedAmount is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 1
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
 		-
@@ -2605,72 +2455,6 @@ parameters:
 			path: app/Console/Commands/AddConnector.php
 
 		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Console/Commands/AddLender.php
-
-		-
-			message: '#^Method App\\Console\\Commands\\AddLender\:\:appendConfig\(\) is unused\.$#'
-			identifier: method.unused
-			count: 1
-			path: app/Console/Commands/AddLender.php
-
-		-
-			message: '#^Method App\\Console\\Commands\\AddLender\:\:buildClass\(\) is unused\.$#'
-			identifier: method.unused
-			count: 1
-			path: app/Console/Commands/AddLender.php
-
-		-
-			message: '#^Method App\\Console\\Commands\\AddLender\:\:buildEnum\(\) is unused\.$#'
-			identifier: method.unused
-			count: 1
-			path: app/Console/Commands/AddLender.php
-
-		-
-			message: '#^Method App\\Console\\Commands\\AddLender\:\:buildTrait\(\) is unused\.$#'
-			identifier: method.unused
-			count: 1
-			path: app/Console/Commands/AddLender.php
-
-		-
-			message: '#^Method App\\Console\\Commands\\AddLender\:\:checkArgsOpt\(\) is unused\.$#'
-			identifier: method.unused
-			count: 1
-			path: app/Console/Commands/AddLender.php
-
-		-
-			message: '#^Method App\\Console\\Commands\\AddLender\:\:getDefaultNamespace\(\) is unused\.$#'
-			identifier: method.unused
-			count: 1
-			path: app/Console/Commands/AddLender.php
-
-		-
-			message: '#^Parameter \#1 \$stream of function fclose expects resource, resource\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Console/Commands/AddLender.php
-
-		-
-			message: '#^Parameter \#1 \$stream of function fseek expects resource, resource\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Console/Commands/AddLender.php
-
-		-
-			message: '#^Parameter \#1 \$stream of function fwrite expects resource, resource\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Console/Commands/AddLender.php
-
-		-
-			message: '#^Parameter \#1 \$string of function trim expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Console/Commands/AddLender.php
-
-		-
 			message: '#^Parameter \#2 \$callback of function tap expects \(callable\(object\)\: mixed\)\|null, Closure\(Database\\Seeders\\Scenarios\\SubmissionScenarioSeeder\)\: void given\.$#'
 			identifier: argument.type
 			count: 1
@@ -2686,49 +2470,7 @@ parameters:
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
-			path: app/Console/Commands/GenerateConfig.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Console/Commands/HydrateTenantFlows.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
 			path: app/Console/Commands/ListLenders.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Console/Commands/MakeLenderClass.php
-
-		-
-			message: '#^Offset string does not exist on string\.$#'
-			identifier: offsetAccess.notFound
-			count: 2
-			path: app/Console/Commands/MakeLenderClass.php
-
-		-
-			message: '#^Offset string on string in isset\(\) does not exist\.$#'
-			identifier: isset.offset
-			count: 2
-			path: app/Console/Commands/MakeLenderClass.php
-
-		-
-			message: '#^Parameter \#1 \$string of function strtolower expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Console/Commands/MakeLenderClass.php
-
-		-
-			message: '#^Property App\\Console\\Commands\\MakeLenderClass\:\:\$prefixArray \(string\) does not accept default value of type array\<string, string\>\.$#'
-			identifier: property.defaultValue
-			count: 1
-			path: app/Console/Commands/MakeLenderClass.php
 
 		-
 			message: '#^PHPDoc tag @var with type Illuminate\\Database\\Eloquent\\Model is not subtype of native type App\\Models\\Knowledge\\HemFamilySituation\|App\\Models\\Knowledge\\HemLenderFamilySituation\|App\\Models\\Knowledge\\HemLenderScaleCriteria\|App\\Models\\Knowledge\\HemScaleCategory\|App\\Models\\Knowledge\\HemServiceability\|App\\Models\\Knowledge\\Lender\.$#'
@@ -3761,12 +3503,6 @@ parameters:
 			identifier: return.type
 			count: 1
 			path: app/Equifax/Responses/EquifaxResponse.php
-
-		-
-			message: '#^Readonly property App\\Equifax\\SaloonRequests\\EquifaxSoapRequest\:\:\$credentials is already assigned\.$#'
-			identifier: assign.readOnlyProperty
-			count: 1
-			path: app/Equifax/SaloonRequests/EquifaxSoapRequest.php
 
 		-
 			message: '#^Readonly property App\\Equifax\\SaloonRequests\\EquifaxSoapRequest\:\:\$credentials is assigned outside of the constructor\.$#'
@@ -5441,18 +5177,6 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Jobs/Email.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Jobs/GenerateFlowConfig.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Jobs/HydrateFlexConfig.php
 
 		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
@@ -15041,12 +14765,6 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Providers/BoxApiServiceProvider.php
-
-		-
-			message: '#^Call to static method getRelated\(\) on an unknown class App\\Http\\Helpers\\JsonApi\\Resources\.$#'
-			identifier: class.notFound
-			count: 1
-			path: app/Providers/CollectionServiceProvider.php
 
 		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'

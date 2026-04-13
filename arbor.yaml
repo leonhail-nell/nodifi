@@ -56,6 +56,19 @@ scaffold:
       key: APP_NAME
       value: '"Nodifi - {{ .DbSuffix }}"'
 
+    # Explicit cache/session prefixes derived from APP_NAME (Laravel 13 no longer derives these automatically)
+    - name: env.write
+      key: CACHE_PREFIX
+      value: "nodifi_{{ .DbSuffix }}_cache_"
+
+    - name: env.write
+      key: REDIS_PREFIX
+      value: "nodifi_{{ .DbSuffix }}_database_"
+
+    - name: env.write
+      key: SESSION_COOKIE
+      value: "nodifi_{{ .DbSuffix }}_session"
+
     - name: env.write
       key: APP_TENANT_KEY
       value: "{{ .AppKey }}"

@@ -6,6 +6,7 @@ namespace App\Models\Application;
 
 use App\Enums\BrokerAcknowledgementStatus;
 use App\Models\Model;
+use Carbon\CarbonInterface;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -17,9 +18,9 @@ use Illuminate\Support\Str;
 use Vinkla\Hashids\Facades\Hashids;
 
 /**
- * @property \Carbon\CarbonInterface|null $created_at
- * @property \Carbon\CarbonInterface|null $updated_at
- * @property-read \Carbon\CarbonInterface $expiration
+ * @property CarbonInterface|null $created_at
+ * @property CarbonInterface|null $updated_at
+ * @property-read CarbonInterface $expiration
  * @property-read string|null $name
  * @property-read string $short_url
  */
@@ -34,24 +35,7 @@ class BrokerAcknowledgement extends Model
     protected $guarded = [];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'person_id' => 'string',
-        'lender' => 'string',
-        'business_name' => 'string',
-        'document_id' => 'string',
-        'status' => BrokerAcknowledgementStatus::class,
-        'sent_at' => 'datetime',
-        'signed_at' => 'datetime',
-        'expires_at' => 'date',
-        'deleted_at' => 'datetime',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -59,7 +43,7 @@ class BrokerAcknowledgement extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     * @return BelongsTo<Person, $this>
      */
     public function recipient(): BelongsTo
     {
@@ -142,6 +126,28 @@ class BrokerAcknowledgement extends Model
         $query
             ->where('status', BrokerAcknowledgementStatus::Current->name)
             ->where('expires_at', '<', Date::today());
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'person_id' => 'string',
+            'lender' => 'string',
+            'business_name' => 'string',
+            'document_id' => 'string',
+            'status' => BrokerAcknowledgementStatus::class,
+            'sent_at' => 'datetime',
+            'signed_at' => 'datetime',
+            'expires_at' => 'date',
+            'deleted_at' => 'datetime',
+        ];
     }
 
     protected function shortUrl(): Attribute

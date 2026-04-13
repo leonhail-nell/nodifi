@@ -18,16 +18,6 @@ class MappingResult extends Model
         'output',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'mapping_id' => 'string',
-        'output' => 'string',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -53,7 +43,7 @@ class MappingResult extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -61,10 +51,25 @@ class MappingResult extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Mapping, $this>
+     * @return BelongsTo<Mapping, $this>
      */
     public function mapping(): BelongsTo
     {
         return $this->belongsTo(Mapping::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'mapping_id' => 'string',
+            'output' => 'string',
+        ];
     }
 }

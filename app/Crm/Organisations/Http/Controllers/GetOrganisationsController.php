@@ -11,6 +11,7 @@ use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Support\PartTree\PartGroup;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 use Spatie\Activitylog\Models\Activity;
 use Spatie\LaravelData\PaginatedDataCollection;
 
@@ -58,7 +59,7 @@ class GetOrganisationsController
                         $query->whereIn('id', $recentlyViewedIds);
 
                         if ($recentlyViewedIds->isNotEmpty()) {
-                            $query->orderByRaw('FIELD(id, '.$recentlyViewedIds->map(fn ($id) => "'{$id}'")->implode(',').')');
+                            $query->orderByRaw('FIND_IN_SET(id, ?)', [$recentlyViewedIds->implode(',')]);
                         }
                     }
                 )
@@ -120,7 +121,7 @@ class GetOrganisationsController
                         $sortOrder = $request->sortOrder();
 
                         if ($request->sortField() === 'name') {
-                            $query->orderByRaw('COALESCE(legal_name, business_name) '.$sortOrder);
+                            $query->orderBy(DB::raw('COALESCE(legal_name, business_name)'), $sortOrder);
                         } else {
                             $query->orderBy($request->sortField(), $sortOrder);
                         }

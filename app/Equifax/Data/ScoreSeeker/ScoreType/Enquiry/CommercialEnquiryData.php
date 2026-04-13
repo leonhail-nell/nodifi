@@ -32,7 +32,7 @@ class CommercialEnquiryData extends EnquiryData
     public static function fromRequest(ScoreSeekerFormRequest $request): self
     {
         return new self(
-            accountTypeCode: CommercialAccountTypeCode::from($request->accountTypeCode),
+            accountTypeCode: CommercialAccountTypeCode::from($request->input('accountTypeCode')),
             enquiryAmount: EnquiryAmount::from($request->only('enquiryAmount')),
             enquiryClientReference: $request->optional('fileNumber')
         );

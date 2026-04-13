@@ -7,20 +7,21 @@ namespace App\Csp;
 use Illuminate\Config\Repository;
 use Spatie\Csp\Directive;
 use Spatie\Csp\Keyword;
-use Spatie\Csp\Policies\Policy;
+use Spatie\Csp\Policy;
+use Spatie\Csp\Preset;
 
-class NodifiPolicy extends Policy
+class NodifiPolicy implements Preset
 {
     public function __construct(private Repository $config) {}
 
-    public function configure()
+    public function configure(Policy $policy): void
     {
-        $this->addDirective(
+        $policy->add(
             Directive::FRAME_ANCESTORS,
             implode(' ', $this->config->get('csp.frame_ancestors_sources'))
         );
 
-        $this->addDirective(Directive::IMG, [
+        $policy->add(Directive::IMG, [
             Keyword::SELF,
             'data:',
             'blob:',
@@ -32,32 +33,36 @@ class NodifiPolicy extends Policy
             ...explode(',', config('csp.img_src')),
         ]);
 
-        $this->addDirective(Directive::OBJECT, [
+        $policy->add(Directive::OBJECT, [
             'blob:',
             ...explode(',', config('csp.object_src')),
         ]);
 
-        $this->addDirective(Directive::SCRIPT, [
-            Keyword::SELF,
-            'https://cdn01.boxcdn.net',
-            'https://www.bankstatements.com.au',
-            ...explode(',', config('csp.script_src')),
-        ])->addNonceForDirective(Directive::SCRIPT);
+        $policy
+            ->add(Directive::SCRIPT, [
+                Keyword::SELF,
+                // Datadog Browser SDK and certain bundled dependencies require eval().
+                Keyword::UNSAFE_EVAL,
+                'https://cdn01.boxcdn.net',
+                'https://www.bankstatements.com.au',
+                ...explode(',', config('csp.script_src')),
+            ])
+            ->addNonce(Directive::SCRIPT);
 
-        $this->addDirective(Directive::WORKER, [
+        $policy->add(Directive::WORKER, [
             Keyword::SELF,
             'blob:',
             ...explode(',', config('csp.worker_src')),
         ]);
 
-        $this->addDirective(Directive::CONNECT, [
+        $policy->add(Directive::CONNECT, [
             Keyword::SELF,
             'https://browser-intake-datadoghq.com',
             ...explode(',', config('csp.connect_src')),
         ]);
 
         if (app()->isLocal()) {
-            $this->addDirective(Directive::CONNECT, [
+            $policy->add(Directive::CONNECT, [
                 'wss://*.test:*',
             ]);
         }

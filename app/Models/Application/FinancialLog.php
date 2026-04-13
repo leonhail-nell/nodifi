@@ -9,6 +9,7 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
+use Carbon\Carbon;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,15 +18,16 @@ use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
- * @property-read \App\Models\Application\Application $application
+ * @property string $id
+ * @property-read Application $application
  * @property float|null $gst
  * @property float|null $expected_total_inc_gst
- * @property \Carbon\Carbon|null $date_settled
+ * @property Carbon|null $date_settled
  * @property bool|null $paid
  * @property string|null $applicant_name
  * @property string|null $owner_group_name
  * @property string|null $owner_user_name
- * @property \App\Nodifi\Enum\Kinds\FinancialLog $kind_name
+ * @property Kinds\FinancialLog $kind_name
  * @property-read float $variance_inc_gst
  */
 class FinancialLog extends Model implements FamResource
@@ -58,30 +60,7 @@ class FinancialLog extends Model implements FamResource
     ];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'application_id' => 'string',
-        'kind_id' => 'string',
-        'reference' => 'integer',
-        'description' => 'string',
-        'supplier_name' => 'string',
-        'supplier_reference' => 'string',
-        'expected_value_ex_gst' => 'float',
-        'date_paid' => 'datetime',
-        'paid_value_inc_gst' => 'float',
-        'created_by' => 'string',
-        'created_date' => 'datetime',
-        'last_updated_by' => 'string',
-        'last_updated_date' => 'datetime',
-        'exported_date' => 'datetime',
-        'external_reference' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -89,7 +68,7 @@ class FinancialLog extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     * @return BelongsTo<Kind, $this>
      */
     public function kind(): BelongsTo
     {
@@ -102,6 +81,35 @@ class FinancialLog extends Model implements FamResource
             ->setDescriptionForEvent(fn (string $eventName) => "This model has been {$eventName}")
             ->logAll()
             ->logOnlyDirty();
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'kind_id' => 'string',
+            'reference' => 'integer',
+            'description' => 'string',
+            'supplier_name' => 'string',
+            'supplier_reference' => 'string',
+            'expected_value_ex_gst' => 'float',
+            'date_paid' => 'datetime',
+            'paid_value_inc_gst' => 'float',
+            'created_by' => 'string',
+            'created_date' => 'datetime',
+            'last_updated_by' => 'string',
+            'last_updated_date' => 'datetime',
+            'exported_date' => 'datetime',
+            'external_reference' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function kindName(): Attribute
@@ -163,7 +171,7 @@ class FinancialLog extends Model implements FamResource
     /**
      * `paid_value_inc_gst` - `expected_value_ex_gst (add GST)`
      *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<float, never>
+     * @return Attribute<float, never>
      */
     protected function varianceIncGst(): Attribute
     {

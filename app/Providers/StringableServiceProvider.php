@@ -15,21 +15,21 @@ class StringableServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Stringable::macro('ucwords', function (?string $separators = null): Stringable {
-            /** @var \Illuminate\Support\Stringable $this */
-            return new Stringable(is_null($separators) ? ucwords($this->value) : ucwords($this->value, $separators)); // @phpstan-ignore-line
+            /** @var Stringable $this */
+            return new Stringable(is_null($separators) ? ucwords($this->value()) : ucwords($this->value(), $separators));
         });
 
         Stringable::macro('toPhoneNumber', function (bool $replaceCountryPrefix = false): Stringable {
-            /** @var \Illuminate\Support\Stringable $this */
-            return (new Stringable($this->value)) // @phpstan-ignore-line
+            /** @var Stringable $this */
+            return (new Stringable($this->value()))
                 ->replaceMatches('/[^0-9]+/', '')
                 ->whenStartsWith('610', fn (Stringable $phone) => $replaceCountryPrefix ? $phone->replaceFirst('610', '61') : $phone)
                 ->whenStartsWith('61', fn (Stringable $phone) => $replaceCountryPrefix ? $phone->replaceFirst('61', '0') : $phone);
         });
 
         Stringable::macro('toAustralianPhoneNumber', function (bool $disallowMobile = true): Stringable {
-            /** @var \Illuminate\Support\Stringable $this */
-            $phone = (new Stringable($this->value))->toPhoneNumber(); // @phpstan-ignore-line
+            /** @var Stringable $this */
+            $phone = (new Stringable($this->value()))->toPhoneNumber();
 
             return match (true) {
                 $phone->length() < 6 => new Stringable(),
@@ -43,8 +43,8 @@ class StringableServiceProvider extends ServiceProvider
         });
 
         Stringable::macro('toMobileNumber', function (bool $replaceCountryPrefix = false): Stringable {
-            /** @var \Illuminate\Support\Stringable $this */
-            return (new Stringable($this->value)) // @phpstan-ignore-line
+            /** @var Stringable $this */
+            return (new Stringable($this->value()))
                 ->toPhoneNumber()
                 ->whenStartsWith('610', fn (Stringable $phone) => $replaceCountryPrefix ? $phone->replaceFirst('610', '61') : $phone)
                 ->whenStartsWith('61', fn (Stringable $phone) => $replaceCountryPrefix ? $phone->replaceFirst('61', '0') : $phone)
@@ -57,47 +57,48 @@ class StringableServiceProvider extends ServiceProvider
         });
 
         Stringable::macro('toISO3166', function (string $key = ISO3166::KEY_ALPHA3): Stringable {
-            /** @var \Illuminate\Support\Stringable $this */
-            if (blank($this->value)) { // @phpstan-ignore-line
+            /** @var Stringable $this */
+            if (blank($this->value())) {
                 return new Stringable();
             }
 
-            return new Stringable(
-                App::make(ISO3166::class)->name($this->value)[$key] ?? null // @phpstan-ignore-line
-            );
+            $data = App::make(ISO3166::class)->name($this->value());
+            $value = $data[$key] ?? '';
+
+            return new Stringable(is_string($value) ? $value : '');
         });
 
         // This is an alias of toISO3166
         Stringable::macro('toCountryCode', function (...$arguments): Stringable {
-            /** @var \Illuminate\Support\Stringable $this */
-            return (new Stringable($this->value))->toISO3166(...$arguments); // @phpstan-ignore-line
+            /** @var Stringable $this */
+            return (new Stringable($this->value()))->toISO3166(...$arguments);
         });
 
         Stringable::macro('toAbn', function (): Stringable {
             // An ABN contains exactly 11 digits, so remove extraneous data, then validate the ABN.
-            /** @var \Illuminate\Support\Stringable $this */
-            return (new Stringable(preg_replace('/[^0-9]+/', '', $this->value))) // @phpstan-ignore-line
+            /** @var Stringable $this */
+            return (new Stringable(preg_replace('/[^0-9]+/', '', $this->value()) ?? ''))
                 ->when(
-                    Validator::make(['abn' => $this->value], ['abn' => new Abn()])->fails(), // @phpstan-ignore-line
+                    Validator::make(['abn' => $this->value()], ['abn' => new Abn()])->fails(),
                     fn () => new Stringable()
                 );
         });
 
         Stringable::macro('toAcn', function (): Stringable {
-            /** @var \Illuminate\Support\Stringable $this */
-            return (new Stringable(preg_replace('/[^0-9]+/', '', $this->value))) // @phpstan-ignore-line
+            /** @var Stringable $this */
+            return (new Stringable(preg_replace('/[^0-9]+/', '', $this->value()) ?? ''))
                 ->when(
-                    Validator::make(['acn' => $this->value], ['acn' => new Acn()])->fails(), // @phpstan-ignore-line
+                    Validator::make(['acn' => $this->value()], ['acn' => new Acn()])->fails(),
                     fn () => new Stringable()
                 );
         });
 
         Stringable::macro('stripHtml', function () {
-            /** @var \Illuminate\Support\Stringable $this */
+            /** @var Stringable $this */
             $withNewlines = preg_replace(
                 '/(<(?:br\/|br|\/p|\/h1|\/h2|\/h3|\/h4|\/h5|\/h6)>)/',
                 '${1}'.PHP_EOL,
-                $this->value, // @phpstan-ignore-line
+                $this->value(),
             );
 
             $withoutTags = strip_tags($withNewlines ?: '');
@@ -106,8 +107,8 @@ class StringableServiceProvider extends ServiceProvider
         });
 
         Stringable::macro('stripUnicode', function () {
-            /** @var \Illuminate\Support\Stringable $this */
-            return new Stringable(preg_replace('/[\x{10000}-\x{10FFFF}]/u', '', $this->value) ?: ''); // @phpstan-ignore-line
+            /** @var Stringable $this */
+            return new Stringable(preg_replace('/[\x{10000}-\x{10FFFF}]/u', '', $this->value()) ?: '');
         });
     }
 }

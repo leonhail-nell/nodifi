@@ -8,6 +8,7 @@ use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * @property string $id
@@ -16,9 +17,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $accessible_groups
  * @property string $ip_address
  * @property string $user_agent
- * @property \Illuminate\Support\Carbon $created_at
- * @property-read \App\Models\Application\DocumentationAccessKey $documentationAccessKey
- * @property-read \App\Models\Application\Group $group
+ * @property Carbon $created_at
+ * @property-read DocumentationAccessKey $documentationAccessKey
+ * @property-read Group $group
  */
 class DocumentationAccessLog extends Model
 {
@@ -30,19 +31,7 @@ class DocumentationAccessLog extends Model
     protected $guarded = [];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'documentation_access_key_id' => 'string',
-        'group_id' => 'string',
-        'accessible_groups' => 'string',
-        'ip_address' => 'string',
-        'user_agent' => 'string',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\DocumentationAccessKey, $this>
+     * @return BelongsTo<DocumentationAccessKey, $this>
      */
     public function documentationAccessKey(): BelongsTo
     {
@@ -50,10 +39,27 @@ class DocumentationAccessLog extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'documentation_access_key_id' => 'string',
+            'group_id' => 'string',
+            'accessible_groups' => 'string',
+            'ip_address' => 'string',
+            'user_agent' => 'string',
+        ];
     }
 }

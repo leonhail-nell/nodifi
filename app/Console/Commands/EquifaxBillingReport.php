@@ -7,6 +7,8 @@ namespace App\Console\Commands;
 use App\Equifax\Actions\BuildEquifaxBillingReport;
 use App\Equifax\Mail\EquifaxBillingReportMailable;
 use Carbon\CarbonInterface;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
@@ -14,12 +16,10 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Throwable;
 
+#[Signature('report:equifax-billing-report {start?} {end?}')]
+#[Description('Generate a Monthly Equifax bill report.')]
 class EquifaxBillingReport extends Command
 {
-    protected $signature = 'report:equifax-billing-report {start?} {end?}';
-
-    protected $description = 'Generate a Monthly Equifax bill report.';
-
     public function handle(BuildEquifaxBillingReport $report): int
     {
         Log::info('Running command {class} at {date}.', [

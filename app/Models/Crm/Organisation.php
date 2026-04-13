@@ -25,6 +25,7 @@ use App\Nodifi\Support\PartTree\Concerns\InteractsWithPartTree;
 use App\Nodifi\Support\PartTree\PartGroup;
 use App\User;
 use App\Values\AustralianPhoneNumber;
+use Database\Factories\Crm\OrganisationFactory;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -39,19 +40,19 @@ use Illuminate\Support\Str;
 use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
- * @property-read \App\Models\Application\Group $owningBrokerGroup
- * @property \App\User|null $owner
- * @property-read \App\Nodifi\Enum\Kinds\Business $organisation_type
+ * @property-read Group $owningBrokerGroup
+ * @property User|null $owner
+ * @property-read Kinds\Business $organisation_type
  * @property-read string $display_name
  * @property-read string $display_type
- * @property-read \Illuminate\Support\Collection<array-key, \App\Crm\Enums\TaggedRole> $roles
- * @property-read \App\Values\AustralianPhoneNumber|null $phone
+ * @property-read Collection<array-key, TaggedRole> $roles
+ * @property-read AustralianPhoneNumber|null $phone
  */
 class Organisation extends Model
 {
     use ConfiguresLogsActivity;
 
-    /** @use \Illuminate\Database\Eloquent\Factories\HasFactory<\Database\Factories\Crm\OrganisationFactory> */
+    /** @use HasFactory<OrganisationFactory> */
     use HasFactory;
 
     use HasScratchpad;
@@ -67,39 +68,8 @@ class Organisation extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'owning_broker_group_id' => 'string',
-        'owning_user_id' => 'string',
-        'introducer_group_id' => 'string',
-        'kind_id' => 'string',
-        'primary_business_location_id' => 'string',
-        'external_id' => 'string',
-        'mycrm_id' => 'integer',
-        'trust_type' => TrustType::class,
-        'legal_name' => 'string',
-        'business_name' => 'string',
-        'abn_registration_date' => 'date:Y-m-d',
-        'gst_registration_date' => 'date:Y-m-d',
-        'business_background' => 'string',
-        'phone' => AustralianPhoneNumber::class,
-        'website' => 'string',
-        'abn' => 'string',
-        'acn' => 'string',
-        'introducer_bank_account_name' => 'string',
-        'introducer_bank_account_number' => 'string',
-        'introducer_bank_account_bsb' => 'string',
-        'introducer_primary_email' => 'string',
-        'introducer_secondary_email' => 'string',
-        'introducer_agreement_type' => IntroducerAgreementType::class,
-        'introducer_category' => IntroducerCategory::class,
-        'introducer_other_category' => 'string',
-        'box_folder_id' => 'string',
-        'archived_at' => 'date',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function owningBrokerGroup(): BelongsTo
     {
@@ -107,7 +77,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function owner(): BelongsTo
     {
@@ -115,7 +85,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function introducerGroup(): BelongsTo
     {
@@ -123,7 +93,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     * @return BelongsTo<Address, $this>
      */
     public function primaryBusinessLocation(): BelongsTo
     {
@@ -131,7 +101,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     * @return BelongsTo<Kind, $this>
      */
     public function kind(): BelongsTo
     {
@@ -139,7 +109,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Part, $this>
+     * @return MorphMany<Part, $this>
      */
     public function parentParts(): MorphMany
     {
@@ -147,7 +117,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Part, $this>
+     * @return MorphMany<Part, $this>
      */
     public function childParts(): MorphMany
     {
@@ -155,7 +125,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Business, $this>
+     * @return HasMany<Business, $this>
      */
     public function businesses(): HasMany
     {
@@ -163,7 +133,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Note, $this>
+     * @return MorphMany<Note, $this>
      */
     public function notes(): MorphMany
     {
@@ -171,7 +141,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\RelatedContact, $this>
+     * @return HasMany<RelatedContact, $this>
      */
     public function relatedContacts(): HasMany
     {
@@ -203,7 +173,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
+     * @return Collection<Application>
      */
     public function applicationsAsApplicant(): Collection
     {
@@ -220,7 +190,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Business>
+     * @return Collection<Business>
      */
     public function businessesOnRelatedApplications(): Collection
     {
@@ -245,7 +215,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
+     * @return Collection<Application>
      */
     public function notWonApplicationsAsApplicant(): Collection
     {
@@ -255,7 +225,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
+     * @return Collection<Application>
      */
     public function wonApplicationsAsApplicant(): Collection
     {
@@ -337,7 +307,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Models\Crm\Individual>
+     * @return Collection<array-key, Individual>
      */
     public function introducerIndividuals(): Collection
     {
@@ -350,8 +320,42 @@ class Organisation extends Model
             ?: collect();
     }
 
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'owning_broker_group_id' => 'string',
+            'owning_user_id' => 'string',
+            'introducer_group_id' => 'string',
+            'kind_id' => 'string',
+            'primary_business_location_id' => 'string',
+            'external_id' => 'string',
+            'mycrm_id' => 'integer',
+            'trust_type' => TrustType::class,
+            'legal_name' => 'string',
+            'business_name' => 'string',
+            'abn_registration_date' => 'date:Y-m-d',
+            'gst_registration_date' => 'date:Y-m-d',
+            'business_background' => 'string',
+            'phone' => AustralianPhoneNumber::class,
+            'website' => 'string',
+            'abn' => 'string',
+            'acn' => 'string',
+            'introducer_bank_account_name' => 'string',
+            'introducer_bank_account_number' => 'string',
+            'introducer_bank_account_bsb' => 'string',
+            'introducer_primary_email' => 'string',
+            'introducer_secondary_email' => 'string',
+            'introducer_agreement_type' => IntroducerAgreementType::class,
+            'introducer_category' => IntroducerCategory::class,
+            'introducer_other_category' => 'string',
+            'box_folder_id' => 'string',
+            'archived_at' => 'date',
+        ];
+    }
+
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<truthy-string, never>
+     * @return Attribute<truthy-string, never>
      */
     protected function displayName(): Attribute
     {
@@ -359,7 +363,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     * @return Attribute<string, never>
      */
     protected function displayType(): Attribute
     {
@@ -370,7 +374,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<covariant \Illuminate\Support\Collection<array-key, covariant \App\Crm\Enums\TaggedRole>, never>
+     * @return Attribute<covariant \Illuminate\Support\Collection<array-key, covariant \App\Crm\Enums\TaggedRole>, never>
      */
     protected function roles(): Attribute
     {
@@ -382,7 +386,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Nodifi\Enum\Kinds\Business, never>
+     * @return Attribute<Kinds\Business, never>
      */
     protected function organisationType(): Attribute
     {
@@ -390,7 +394,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Crm\Enums\IntroducerAgreementType|null, never>
+     * @return Attribute<IntroducerAgreementType|null, never>
      */
     protected function introducerAgreementType(): Attribute
     {
@@ -401,7 +405,7 @@ class Organisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<int, \App\Models\Crm\Individual>, never>
+     * @return Attribute<Collection<int, Individual>, never>
      */
     protected function primaryContacts(): Attribute
     {
@@ -410,7 +414,7 @@ class Organisation extends Model
             ->filter(fn (Part $part) => $part->child instanceof Individual)
             ->filter(fn (Part $child) => $child->priority === 1)
             ->map(function (Part $part) {
-                /** @var \App\Models\Crm\Individual $child */
+                /** @var Individual $child */
                 $child = $part->child;
 
                 return $child;

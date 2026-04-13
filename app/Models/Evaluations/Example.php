@@ -7,6 +7,8 @@ namespace App\Models\Evaluations;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Example extends Model
 {
@@ -21,13 +23,8 @@ class Example extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'config' => 'array',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<Dataset, $this>
+     * @return BelongsToMany<Dataset, $this>
      */
     public function datasets()
     {
@@ -35,7 +32,7 @@ class Example extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Turn, $this>
+     * @return HasMany<Turn, $this>
      */
     public function turns()
     {
@@ -43,7 +40,7 @@ class Example extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<EvaluatorResult, $this>
+     * @return HasMany<EvaluatorResult, $this>
      */
     public function evaluatorResults()
     {
@@ -51,10 +48,18 @@ class Example extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<TraceRun, $this>
+     * @return HasMany<TraceRun, $this>
      */
     public function traceRuns()
     {
         return $this->hasMany(TraceRun::class);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'config' => 'array',
+        ];
     }
 }

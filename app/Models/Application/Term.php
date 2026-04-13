@@ -24,16 +24,6 @@ class Term extends Model
         'content',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'slug' => 'string',
-        'description' => 'string',
-        'content' => 'string',
-    ];
-
     public static function getRelated()
     {
         return [
@@ -57,7 +47,7 @@ class Term extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\TermGroup, $this>
+     * @return BelongsToMany<TermGroup, $this>
      */
     public function termGroups(): BelongsToMany
     {
@@ -67,5 +57,20 @@ class Term extends Model
     public function scopeForSlug(Builder $query, TermSlug $slug): void
     {
         $query->where('slug', $slug->value);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'slug' => 'string',
+            'description' => 'string',
+            'content' => 'string',
+        ];
     }
 }

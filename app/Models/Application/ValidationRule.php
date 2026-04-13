@@ -21,23 +21,6 @@ class ValidationRule extends Model
     /** @var list<string> */
     protected $fillable = [];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'field_id' => 'string',
-        'resource' => 'string',
-        'strict' => 'boolean',
-        'level' => 'string',
-        'name' => 'string',
-        'value' => 'string',
-        'validator' => 'string',
-        'data' => 'array',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return ValidationRule::FOREIGN_KEY_NAME;
@@ -64,7 +47,7 @@ class ValidationRule extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Validation, $this>
+     * @return HasMany<Validation, $this>
      */
     public function validations(): HasMany
     {
@@ -72,7 +55,7 @@ class ValidationRule extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Field, $this>
+     * @return BelongsTo<Field, $this>
      */
     public function field(): BelongsTo
     {
@@ -80,7 +63,7 @@ class ValidationRule extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Flex\Flow, $this>
+     * @return BelongsToMany<Flow, $this>
      */
     public function flows(): BelongsToMany
     {
@@ -111,5 +94,27 @@ class ValidationRule extends Model
                 'strict' => 1,
                 'active' => 1,
             ]);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'field_id' => 'string',
+            'resource' => 'string',
+            'strict' => 'boolean',
+            'level' => 'string',
+            'name' => 'string',
+            'value' => 'string',
+            'validator' => 'string',
+            'data' => 'array',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

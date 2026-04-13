@@ -2,21 +2,17 @@
 
 namespace App\Models\Flex;
 
+use App\Models\Application\Event;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
+#[Table('flx1_listeners')]
 class Listener extends Model
 {
     protected const FOREIGN_KEY_NAME = 'listener_id';
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'flx1_listeners';
 
     /**
      * The attributes that are mass assignable.
@@ -24,17 +20,6 @@ class Listener extends Model
      * @var list<string>
      */
     protected $fillable = [];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'listenerable_id' => 'integer',
-        'listenerable_type' => 'string',
-        'event_id' => 'integer',
-        'method_id' => 'integer',
-    ];
 
     public static function foreignKeyName()
     {
@@ -59,15 +44,15 @@ class Listener extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Event, $this>
+     * @return BelongsTo<Event, $this>
      */
     public function event(): BelongsTo
     {
-        return $this->belongsTo(\App\Models\Application\Event::class);
+        return $this->belongsTo(Event::class);
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Step, $this>
+     * @return BelongsTo<Step, $this>
      */
     public function step(): BelongsTo
     {
@@ -75,7 +60,7 @@ class Listener extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Setting, $this>
+     * @return BelongsTo<Setting, $this>
      */
     public function setting(): BelongsTo
     {
@@ -83,7 +68,7 @@ class Listener extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Block, $this>
+     * @return BelongsTo<Block, $this>
      */
     public function block(): BelongsTo
     {
@@ -96,10 +81,26 @@ class Listener extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Flex\Method, $this>
+     * @return MorphMany<Method, $this>
      */
     public function method(): MorphMany
     {
         return $this->morphMany(Method::class, 'methodable');
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'listenerable_id' => 'integer',
+            'listenerable_type' => 'string',
+            'event_id' => 'integer',
+            'method_id' => 'integer',
+        ];
     }
 }

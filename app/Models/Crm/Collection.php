@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace App\Models\Crm;
 
+use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Application\Loan;
 use App\Models\Concerns\ConfiguresLogsActivity;
 use App\Models\Concerns\HasScratchpad;
 use App\Models\Model;
 use App\Nodifi\Money\Money;
 use App\User;
+use Database\Factories\Crm\CollectionFactory;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -20,15 +23,15 @@ use Illuminate\Support\Facades\Date;
 use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
- * @property \App\Models\Application\Group $owningBrokerGroup
- * @property \App\User|null $owner
+ * @property Group $owningBrokerGroup
+ * @property User|null $owner
  * @property-read bool $is_archived
  */
 class Collection extends Model
 {
     use ConfiguresLogsActivity;
 
-    /** @use \Illuminate\Database\Eloquent\Factories\HasFactory<\Database\Factories\Crm\CollectionFactory> */
+    /** @use HasFactory<CollectionFactory> */
     use HasFactory;
 
     use HasScratchpad;
@@ -43,15 +46,8 @@ class Collection extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'owning_broker_group_id' => 'string',
-        'owning_user_id' => 'string',
-        'archived_at' => 'datetime',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function owningBrokerGroup(): BelongsTo
     {
@@ -59,7 +55,7 @@ class Collection extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function owner(): BelongsTo
     {
@@ -67,7 +63,7 @@ class Collection extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Crm\Individual, $this>
+     * @return BelongsToMany<Individual, $this>
      */
     public function individualMembers(): BelongsToMany
     {
@@ -114,7 +110,7 @@ class Collection extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
+     * @return \Illuminate\Support\Collection<Application>
      */
     public function notWonApplicationsFromMembersAsApplicant(): \Illuminate\Support\Collection
     {
@@ -124,7 +120,7 @@ class Collection extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Loan>
+     * @return \Illuminate\Support\Collection<Loan>
      */
     public function wonLoansFromMembersAsApplicant(): \Illuminate\Support\Collection
     {
@@ -145,8 +141,18 @@ class Collection extends Model
         $this->update(['archived_at' => null]);
     }
 
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'owning_broker_group_id' => 'string',
+            'owning_user_id' => 'string',
+            'archived_at' => 'datetime',
+        ];
+    }
+
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
+     * @return Attribute<bool, never>
      */
     protected function isArchived(): Attribute
     {

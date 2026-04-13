@@ -2,20 +2,15 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
+#[Table('flx1_states')]
 class State extends Model
 {
     protected const FOREIGN_KEY_NAME = 'state_id';
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'flx1_states';
 
     /**
      * The attributes that are mass assignable.
@@ -23,17 +18,6 @@ class State extends Model
      * @var list<string>
      */
     protected $fillable = [];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'step_id' => 'integer',
-        'state_type_id' => 'integer',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
 
     public static function foreignKeyName()
     {
@@ -55,7 +39,7 @@ class State extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Step, $this>
+     * @return BelongsTo<Step, $this>
      */
     public function step(): BelongsTo
     {
@@ -63,7 +47,7 @@ class State extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\StateType, $this>
+     * @return BelongsTo<StateType, $this>
      */
     public function stateType(): BelongsTo
     {
@@ -71,10 +55,26 @@ class State extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Flex\Method, $this>
+     * @return MorphMany<Method, $this>
      */
     public function methods(): MorphMany
     {
         return $this->morphMany(Method::class, 'methodable');
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'step_id' => 'integer',
+            'state_type_id' => 'integer',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

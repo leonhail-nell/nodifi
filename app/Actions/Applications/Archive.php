@@ -4,15 +4,13 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications;
 
+use App\Actions\Action;
 use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
-use App\Nodifi\Concerns\Makeable;
 use Illuminate\Support\Facades\Date;
 
-class Archive
+final class Archive extends Action
 {
-    use Makeable;
-
     public function __invoke(Application $application): void
     {
         throw_if(

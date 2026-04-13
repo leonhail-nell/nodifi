@@ -23,7 +23,7 @@ class SubmitController extends Controller
     ) {
         $application = $convertToApplication(
             $request->quoteSetting(),
-            $request->selected_lender_name
+            $request->input('selected_lender_name')
         );
 
         $application->owner()->associate($secrets->user());
@@ -34,10 +34,10 @@ class SubmitController extends Controller
             'loan_type' => LoanType::assetFinance()->value,
             'form' => Form::nodifiCx()->value,
             'finance_for_business_purposes' => $application->loan->finance_for_business_purposes,
-            'person_1_first_name' => $request->first_name,
-            'person_1_last_name' => $request->last_name,
-            'person_1_email' => $request->email,
-            'person_1_mobile' => $request->mobile_number,
+            'person_1_first_name' => $request->input('first_name'),
+            'person_1_last_name' => $request->input('last_name'),
+            'person_1_email' => $request->input('email'),
+            'person_1_mobile' => $request->input('mobile_number'),
             'name' => sprintf(
                 'Lead Created From %s',
                 Form::nodifiCx()->value

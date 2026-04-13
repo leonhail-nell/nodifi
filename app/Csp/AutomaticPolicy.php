@@ -6,20 +6,21 @@ namespace App\Csp;
 
 use Illuminate\Config\Repository;
 use Spatie\Csp\Directive;
-use Spatie\Csp\Policies\Policy;
+use Spatie\Csp\Policy;
+use Spatie\Csp\Preset;
 
-class AutomaticPolicy extends Policy
+class AutomaticPolicy implements Preset
 {
     public function __construct(private Repository $config) {}
 
-    public function configure()
+    public function configure(Policy $policy): void
     {
         $request = request();
 
         if ($request->has('cxhost')) {
-            $this->addDirective(
+            $policy->add(
                 Directive::FRAME_ANCESTORS,
-                array_map(fn ($scheme) => "{$scheme}://{$request->get('cxhost')}", ['http', 'https'])
+                array_map(fn ($scheme) => "{$scheme}://{$request->input('cxhost')}", ['http', 'https'])
             );
         }
     }

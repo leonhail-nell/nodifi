@@ -34,18 +34,6 @@ class Visa extends Model
         'home_affairs_url',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'subclass' => 'string',
-        'name' => 'string',
-        'home_affairs_url' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return Visa::FOREIGN_KEY_NAME;
@@ -66,5 +54,22 @@ class Visa extends Model
     public function getCasts()
     {
         return $this->casts;
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'subclass' => 'string',
+            'name' => 'string',
+            'home_affairs_url' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

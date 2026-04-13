@@ -23,26 +23,6 @@ class Validation extends Model
     /** @var list<string> */
     protected $fillable = [];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'field_id' => 'string',
-        'validatable_type' => 'string',
-        'validatable_id' => 'string',
-        'application_id' => 'string',
-        'validation_rule_id' => 'string',
-        'rule_resource' => 'string',
-        'rule_name' => 'string',
-        'rule_level' => 'string',
-        'status' => 'string',
-        'passed' => 'boolean',
-        'message' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return Validation::FOREIGN_KEY_NAME;
@@ -70,7 +50,7 @@ class Validation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -78,7 +58,7 @@ class Validation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\ValidationRule, $this>
+     * @return BelongsTo<ValidationRule, $this>
      */
     public function validationRule(): BelongsTo
     {
@@ -86,7 +66,7 @@ class Validation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Field, $this>
+     * @return BelongsTo<Field, $this>
      */
     public function field(): BelongsTo
     {
@@ -96,5 +76,30 @@ class Validation extends Model
     public function validatable(): MorphTo
     {
         return $this->morphTo();
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'field_id' => 'string',
+            'validatable_type' => 'string',
+            'validatable_id' => 'string',
+            'application_id' => 'string',
+            'validation_rule_id' => 'string',
+            'rule_resource' => 'string',
+            'rule_name' => 'string',
+            'rule_level' => 'string',
+            'status' => 'string',
+            'passed' => 'boolean',
+            'message' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

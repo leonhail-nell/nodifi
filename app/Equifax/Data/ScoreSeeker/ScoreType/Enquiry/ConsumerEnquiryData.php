@@ -32,7 +32,7 @@ class ConsumerEnquiryData extends EnquiryData
     public static function fromRequest(ScoreSeekerFormRequest $request): self
     {
         return new self(
-            accountTypeCode: ConsumerAccountTypeCode::from($request->accountTypeCode),
+            accountTypeCode: ConsumerAccountTypeCode::from($request->input('accountTypeCode')),
             enquiryAmount: EnquiryAmount::from($request->only('enquiryAmount')),
             enquiryClientReference: $request->optional('fileNumber')
         );

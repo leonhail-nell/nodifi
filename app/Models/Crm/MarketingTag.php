@@ -6,16 +6,17 @@ namespace App\Models\Crm;
 
 use App\Models\Application\Group;
 use App\Models\Model;
+use Database\Factories\Crm\MarketingTagFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
- * @property \App\Models\Application\Group $owningBrokerGroup
+ * @property Group $owningBrokerGroup
  */
 class MarketingTag extends Model
 {
-    /** @use \Illuminate\Database\Eloquent\Factories\HasFactory<\Database\Factories\Crm\MarketingTagFactory> */
+    /** @use HasFactory<MarketingTagFactory> */
     use HasFactory;
 
     protected $guarded = [
@@ -24,13 +25,8 @@ class MarketingTag extends Model
         'updated_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'owning_broker_group_id' => 'string',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function owningBrokerGroup(): BelongsTo
     {
@@ -38,12 +34,20 @@ class MarketingTag extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Crm\Individual, $this>
+     * @return BelongsToMany<Individual, $this>
      */
     public function individuals(): BelongsToMany
     {
         return $this
             ->belongsToMany(Individual::class, 'individual_marketing_tag')
             ->withTimestamps();
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'owning_broker_group_id' => 'string',
+        ];
     }
 }

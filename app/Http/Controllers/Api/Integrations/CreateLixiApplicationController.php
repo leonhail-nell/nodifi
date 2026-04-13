@@ -52,7 +52,7 @@ class CreateLixiApplicationController
     ) {
         try {
             $application = DB::transaction(fn () => TransformLixi::make(
-                package: LixiPackage::make($request->data),
+                package: LixiPackage::make($request->input('data')),
                 referralType: Form::loanOptions(),
                 groupId: (int) $request->header(RequestHeader::NodifiGroupId->value),
                 ownerId: (int) $request->header(RequestHeader::NodifiUserId->value),

@@ -2,9 +2,11 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+#[Table(keyType: 'string', incrementing: false)]
 class Permission extends Model
 {
     public const HTTP_METHOD_ACTIONS = [
@@ -17,32 +19,11 @@ class Permission extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'permission_id';
 
-    public $incrementing = false;
-
     /** @var list<string> */
     protected $fillable = [
         'resource',
         'action',
         'level',
-    ];
-
-    /**
-     * Primary key type.
-     *
-     * @var string
-     */
-    protected $keyType = 'string';
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'resource' => 'string',
-        'action' => 'string',
-        'level' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
     ];
 
     // * ------------------------------------------------
@@ -71,7 +52,7 @@ class Permission extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Role, $this>
+     * @return BelongsToMany<Role, $this>
      */
     public function roles(): BelongsToMany
     {
@@ -106,6 +87,23 @@ class Permission extends Model
     public function scopeLevel($query, $levels)
     {
         return $this->searchPermission('level', $levels, $query);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'resource' => 'string',
+            'action' => 'string',
+            'level' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     private function searchPermission($type, $data, $query)

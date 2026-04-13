@@ -2,22 +2,20 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+/**
+ * @property string $name
+ */
+#[Table('flx1_tags')]
 class Tag extends Model
 {
     use HasFactory;
 
     protected const FOREIGN_KEY_NAME = 'tag_id';
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'flx1_tags';
 
     /**
      * The attributes that are mass assignable.
@@ -27,16 +25,6 @@ class Tag extends Model
     protected $fillable = [
         'name',
         'order',
-    ];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'name' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
     ];
 
     public static function foreignKeyName()
@@ -58,7 +46,7 @@ class Tag extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Flex\Flow, $this>
+     * @return BelongsToMany<Flow, $this>
      */
     public function flows(): BelongsToMany
     {
@@ -66,5 +54,20 @@ class Tag extends Model
             'flx1_flows',
             'flx1_tags',
         ]));
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'name' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

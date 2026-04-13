@@ -2,19 +2,14 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[Table('flx1_state_types')]
 class StateType extends Model
 {
     protected const FOREIGN_KEY_NAME = 'state_type_id';
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'flx1_state_types';
 
     /**
      * The attributes that are mass assignable.
@@ -23,16 +18,6 @@ class StateType extends Model
      */
     protected $fillable = [
         'name',
-    ];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'name' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
     ];
 
     public static function foreignKeyName()
@@ -54,10 +39,25 @@ class StateType extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\State, $this>
+     * @return HasMany<State, $this>
      */
     public function states(): HasMany
     {
         return $this->hasMany(State::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'name' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

@@ -20,19 +20,8 @@ class DocumentCollectionDocument extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'integer',
-        'document_collection_subject_id' => 'integer',
-        'type' => DocumentType::class,
-        'name' => 'string',
-        'description' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'deleted_at' => 'datetime',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\DocumentCollectionSubject, $this>
+     * @return BelongsTo<DocumentCollectionSubject, $this>
      */
     public function subject(): BelongsTo
     {
@@ -44,5 +33,19 @@ class DocumentCollectionDocument extends Model
     public function isType(DocumentType $type): bool
     {
         return $this->type === $type;
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'document_collection_subject_id' => 'integer',
+            'type' => DocumentType::class,
+            'name' => 'string',
+            'description' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+            'deleted_at' => 'datetime',
+        ];
     }
 }

@@ -74,10 +74,6 @@ class FinancialLog extends NodifiFinancialLog
         'external_reference',
     ];
 
-    protected $casts = [
-        'type' => LodataEnumsType::class,
-    ];
-
     #[LodataRelationship(name: 'Application')]
     public function application(): BelongsTo
     {
@@ -88,6 +84,13 @@ class FinancialLog extends NodifiFinancialLog
     public function kind(): BelongsTo
     {
         return parent::kind();
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'type' => LodataEnumsType::class,
+        ];
     }
 
     protected function reference(): Attribute

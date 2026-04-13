@@ -15,13 +15,14 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 
 /**
- * @property \App\Nodifi\Money\Money|null $price
+ * @property Money|null $price
  * @property string|null $description
- * @property-read \App\Models\Application\Person|null $person
- * @property-read \App\Models\Application\Business|null $business
- * @property-read \App\Models\Application\Purchase|null $purchase
+ * @property-read Person|null $person
+ * @property-read Business|null $business
+ * @property-read Purchase|null $purchase
  */
 class EquifaxReport extends Model
 {
@@ -31,26 +32,7 @@ class EquifaxReport extends Model
     protected $guarded = [];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'user_id' => 'string',
-        'group_id' => 'string',
-        'name' => 'string',
-        'description' => 'string',
-        'request' => 'encrypted',
-        'response' => 'encrypted',
-        'form_request' => 'encrypted:array',
-        'report_type' => ReportType::class,
-        'status' => Status::class,
-        'equifax_id' => 'string',
-        'pdf_path' => 'string',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -58,7 +40,7 @@ class EquifaxReport extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {
@@ -66,7 +48,7 @@ class EquifaxReport extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function group(): BelongsTo
     {
@@ -74,7 +56,7 @@ class EquifaxReport extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\PpsrDetail, $this>
+     * @return HasMany<PpsrDetail, $this>
      */
     public function ppsrDetails(): HasMany
     {
@@ -109,7 +91,31 @@ class EquifaxReport extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<(\App\Models\Application\Person&object{pivot: \Illuminate\Database\Eloquent\Relations\Pivot})|null, never>
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'user_id' => 'string',
+            'group_id' => 'string',
+            'name' => 'string',
+            'description' => 'string',
+            'request' => 'encrypted',
+            'response' => 'encrypted',
+            'form_request' => 'encrypted:array',
+            'report_type' => ReportType::class,
+            'status' => Status::class,
+            'equifax_id' => 'string',
+            'pdf_path' => 'string',
+        ];
+    }
+
+    /**
+     * @return Attribute<(Person&object{pivot: Pivot})|null, never>
      */
     protected function person(): Attribute
     {
@@ -126,7 +132,7 @@ class EquifaxReport extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<(\App\Models\Application\Business&object{pivot: \Illuminate\Database\Eloquent\Relations\Pivot})|null, never>
+     * @return Attribute<(Business&object{pivot: Pivot})|null, never>
      */
     protected function business(): Attribute
     {
@@ -143,7 +149,7 @@ class EquifaxReport extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<(\App\Models\Application\Purchase&object{pivot: \Illuminate\Database\Eloquent\Relations\Pivot})|null, never>
+     * @return Attribute<(Purchase&object{pivot: Pivot})|null, never>
      */
     protected function purchase(): Attribute
     {
@@ -160,7 +166,7 @@ class EquifaxReport extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<(\App\Models\Application\Person&object{pivot: \Illuminate\Database\Eloquent\Relations\Pivot})|(\App\Models\Application\Business&object{pivot: \Illuminate\Database\Eloquent\Relations\Pivot})|(\App\Models\Application\Purchase&object{pivot: \Illuminate\Database\Eloquent\Relations\Pivot})|null, never>
+     * @return Attribute<(Person&object{pivot: Pivot})|(Business&object{pivot: Pivot})|(Purchase&object{pivot: Pivot})|null, never>
      */
     protected function parent(): Attribute
     {

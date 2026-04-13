@@ -2,22 +2,17 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+#[Table('flx1_step_statuses')]
 class StepStatus extends Model
 {
     use HasFactory;
 
     protected const FOREIGN_KEY_NAME = 'step_status_id';
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'flx1_step_statuses';
 
     /** @var list<string> */
     protected $fillable = [
@@ -28,20 +23,6 @@ class StepStatus extends Model
     protected $attributes = [
         'included' => 1,
         'enabled' => 1,
-    ];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'flow_status_id' => 'integer',
-        'step_id' => 'integer',
-        'value' => 'string',
-        'included' => 'integer',
-        'enabled' => 'integer',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
     ];
 
     public static function foreignKeyName()
@@ -64,7 +45,7 @@ class StepStatus extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\FlowStatus, $this>
+     * @return BelongsTo<FlowStatus, $this>
      */
     public function flowStatus(): BelongsTo
     {
@@ -72,10 +53,29 @@ class StepStatus extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Step, $this>
+     * @return BelongsTo<Step, $this>
      */
     public function step(): BelongsTo
     {
         return $this->belongsTo(Step::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'flow_status_id' => 'integer',
+            'step_id' => 'integer',
+            'value' => 'string',
+            'included' => 'integer',
+            'enabled' => 'integer',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

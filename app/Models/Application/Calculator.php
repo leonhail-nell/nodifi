@@ -34,22 +34,7 @@ class Calculator extends Model
     protected $guarded = [];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'user_id' => 'string',
-        'type' => CalculatorType::class,
-        'aggregate_children' => 'array',
-        'input' => CalculatorInput::class,
-        'data_source' => DataSource::class,
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\AmortisationSchedule, $this>
+     * @return HasMany<AmortisationSchedule, $this>
      */
     public function amortisationSchedule(): HasMany
     {
@@ -57,7 +42,7 @@ class Calculator extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\FinancialAnalysis, $this>
+     * @return HasOne<FinancialAnalysis, $this>
      */
     public function analysis(): HasOne
     {
@@ -65,7 +50,7 @@ class Calculator extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -73,7 +58,7 @@ class Calculator extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\ApplicationQuote, $this>
+     * @return HasOne<ApplicationQuote, $this>
      */
     public function applicationQuote(): HasOne
     {
@@ -81,7 +66,7 @@ class Calculator extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Business, $this>
+     * @return MorphToMany<Business, $this>
      */
     public function businesses(): MorphToMany
     {
@@ -89,7 +74,7 @@ class Calculator extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Person, $this>
+     * @return MorphToMany<Person, $this>
      */
     public function people(): MorphToMany
     {
@@ -97,7 +82,7 @@ class Calculator extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {
@@ -160,7 +145,7 @@ class Calculator extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Collection<\App\Models\Application\Calculator>
+     * @return \Illuminate\Database\Eloquent\Collection<Calculator>
      */
     public function children(): Collection
     {
@@ -247,6 +232,26 @@ class Calculator extends Model
     public function scopeStandalone(Builder $query)
     {
         $query->whereDoesntHave('application');
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'user_id' => 'string',
+            'type' => CalculatorType::class,
+            'aggregate_children' => 'array',
+            'input' => CalculatorInput::class,
+            'data_source' => DataSource::class,
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function name(): Attribute

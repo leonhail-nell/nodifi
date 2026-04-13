@@ -22,21 +22,26 @@ class AutograbApiLog extends Model
     ];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'user_id' => 'string',
-        'type' => AutograbRequestType::class,
-        'request_data' => 'array',
-        'response_data' => 'array',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'user_id' => 'string',
+            'type' => AutograbRequestType::class,
+            'request_data' => 'array',
+            'response_data' => 'array',
+        ];
     }
 }

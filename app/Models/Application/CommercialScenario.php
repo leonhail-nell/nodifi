@@ -15,18 +15,19 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Collection;
 
 /**
- * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\CommercialScenarioFacility> $sources_of_additional_funds
- * @property-read \App\Nodifi\Money\Money $total_additional_funds
- * @property-read \App\Nodifi\Money\Money $total_amount_financed
- * @property-read \App\Nodifi\Money\Money $total_existing_amount_financed
- * @property-read \App\Nodifi\Money\Money $total_existing_monthly_repayment
- * @property-read \App\Nodifi\Money\Money $total_proposed_amount_financed
- * @property-read \App\Nodifi\Money\Money $total_proposed_monthly_repayment
- * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Calculator> $debt_servicing_financial_scorecards
+ * @property-read Collection<array-key, CommercialScenarioFacility> $sources_of_additional_funds
+ * @property-read Money $total_additional_funds
+ * @property-read Money $total_amount_financed
+ * @property-read Money $total_existing_amount_financed
+ * @property-read Money $total_existing_monthly_repayment
+ * @property-read Money $total_proposed_amount_financed
+ * @property-read Money $total_proposed_monthly_repayment
+ * @property-read Collection<array-key, Calculator> $debt_servicing_financial_scorecards
  * @property-read int $total_facility_count
- * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\CommercialScenarioFacility> $facilities
+ * @property-read Collection<array-key, CommercialScenarioFacility> $facilities
  */
 class CommercialScenario extends Model
 {
@@ -47,17 +48,7 @@ class CommercialScenario extends Model
     ];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'debt_servicing_method' => DebtServicingMethod::class,
-        'is_primary' => 'boolean',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -65,7 +56,7 @@ class CommercialScenario extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\CommercialScenarioEntity, $this>
+     * @return HasMany<CommercialScenarioEntity, $this>
      */
     public function commercialScenarioEntities(): HasMany
     {
@@ -73,7 +64,7 @@ class CommercialScenario extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Business, $this>
+     * @return BelongsToMany<Business, $this>
      */
     public function businesses(): BelongsToMany
     {
@@ -81,7 +72,7 @@ class CommercialScenario extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Person, $this>
+     * @return BelongsToMany<Person, $this>
      */
     public function people(): BelongsToMany
     {
@@ -89,7 +80,7 @@ class CommercialScenario extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\CommercialScenarioSecurity, $this>
+     * @return HasMany<CommercialScenarioSecurity, $this>
      */
     public function commercialScenarioSecurities(): HasMany
     {
@@ -168,6 +159,21 @@ class CommercialScenario extends Model
     public function scopePrimary(Builder $query)
     {
         return $query->where('is_primary', true);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'debt_servicing_method' => DebtServicingMethod::class,
+            'is_primary' => 'boolean',
+        ];
     }
 
     protected function debtServicingFinancialScorecards(): Attribute

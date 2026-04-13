@@ -35,17 +35,17 @@ enum ScoreCardId: string
     case ConsumerCommercialBehaviouralComprehensive = 'EM_2.0_XY_CR_B2C';
 
     /**
-     * @return \App\Equifax\Enums\ScoreCardId[]
+     * @return ScoreCardId[]
      */
     public static function fromScoreSeekerRequest(ScoreSeekerFormRequest $request): array
     {
-        /** @var \App\Equifax\Enums\FormRequest\ScoreSeekerReportType */
+        /** @var ScoreSeekerReportType */
         $reportType = $request->enum('reportType', ScoreSeekerReportType::class);
 
-        /** @var \App\Equifax\Enums\FormRequest\PermissionType */
+        /** @var PermissionType */
         $permissionType = $request->enum('permissionType', PermissionType::class);
 
-        return collect($request->scorecardId)
+        return collect($request->input('scorecardId'))
             ->map(fn (string $scorecard) => InterfaceScoreCard::from($scorecard))
             ->map(fn (InterfaceScoreCard $scorecard) => match ($reportType) {
                 ScoreSeekerReportType::Behavioural => self::resolveBehaviouralReport($scorecard, $permissionType),

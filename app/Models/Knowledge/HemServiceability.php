@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Knowledge;
 
 use App\Nodifi\Money\Money;
+use App\Nodifi\Serviceability\Calculator\Hems\Scales\Lookup;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -12,14 +13,8 @@ class HemServiceability extends Model
 {
     use HasFactory;
 
-    protected $casts = [
-        'lender_id' => 'integer',
-        'hem_lender_family_situation_id' => 'integer',
-        'hem_lender_scale_criteria_id' => 'integer',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Knowledge\HemLenderFamilySituation, $this>
+     * @return BelongsTo<HemLenderFamilySituation, $this>
      */
     public function hemLenderFamilySituation(): BelongsTo
     {
@@ -27,7 +22,7 @@ class HemServiceability extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Knowledge\HemLenderScaleCriteria, $this>
+     * @return BelongsTo<HemLenderScaleCriteria, $this>
      */
     public function hemLenderScaleCriteria(): BelongsTo
     {
@@ -45,7 +40,7 @@ class HemServiceability extends Model
     }
 
     /**
-     * @return class-string<\App\Nodifi\Serviceability\Calculator\Hems\Scales\Lookup>
+     * @return class-string<Lookup>
      */
     public function getHemsScale(): string
     {
@@ -55,5 +50,14 @@ class HemServiceability extends Model
         );
 
         return $type;
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'lender_id' => 'integer',
+            'hem_lender_family_situation_id' => 'integer',
+            'hem_lender_scale_criteria_id' => 'integer',
+        ];
     }
 }

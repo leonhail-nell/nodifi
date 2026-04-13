@@ -18,24 +18,7 @@ class AmortisationSchedule extends Model
     protected $guarded = ['id'];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'calculator_id' => 'string',
-        'payment_date' => 'date:d/m/Y',
-        'period' => 'int',
-        'principal' => 'double',
-        'interest' => 'double',
-        'remaining_principal' => 'double',
-        'running_balance' => 'double',
-        'amount' => 'double',
-        'additional_payment_amount' => 'double',
-        'additional_payment_includes_regular' => 'bool',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Calculator, $this>
+     * @return BelongsTo<Calculator, $this>
      */
     public function calculator(): BelongsTo
     {
@@ -45,5 +28,27 @@ class AmortisationSchedule extends Model
     public function toScheduledPayment(): ScheduledPayment
     {
         return ScheduledPayment::fromAmortisationSchedule($this);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'calculator_id' => 'string',
+            'payment_date' => 'date:d/m/Y',
+            'period' => 'int',
+            'principal' => 'double',
+            'interest' => 'double',
+            'remaining_principal' => 'double',
+            'running_balance' => 'double',
+            'amount' => 'double',
+            'additional_payment_amount' => 'double',
+            'additional_payment_includes_regular' => 'bool',
+        ];
     }
 }

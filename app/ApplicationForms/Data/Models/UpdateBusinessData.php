@@ -69,7 +69,7 @@ class UpdateBusinessData extends Data
         |AddSpvToRoleTreeRequest $request,
     ): self {
         return static::defaultOptional([
-            'kind_id' => $request->kindId ?: Kinds\Business::company()->value,
+            'kind_id' => $request->input('kindId') ?: Kinds\Business::company()->value,
             'business_legal_name' => $request->optional('legalEntityName'),
             'abn_number' => $request->optional('abn'),
             'acn_number' => $request->optional('acn'),

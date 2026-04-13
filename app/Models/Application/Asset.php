@@ -61,31 +61,6 @@ class Asset extends Model implements Nameable
         'year_of_manufacture',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'kind_id' => 'string',
-        'address_id' => 'string',
-        'asset_description' => 'string',
-        'asset_value' => 'double',
-        'bank_account_name' => 'string',
-        'bank_account_number' => 'string',
-        'bsb_number' => 'string',
-        'being_refinanced' => 'string',
-        'being_sold_traded' => 'string',
-        'covered_by_insurance' => 'string',
-        'description_other' => 'string',
-        'financial_institution' => 'string',
-        'make' => 'string',
-        'model' => 'string',
-        'other_institution' => 'string',
-        'year_of_manufacture' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return Asset::FOREIGN_KEY_NAME;
@@ -120,7 +95,7 @@ class Asset extends Model implements Nameable
     /**
      * Return Application attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -130,7 +105,7 @@ class Asset extends Model implements Nameable
     /**
      * Return businesses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Business, $this>
+     * @return MorphToMany<Business, $this>
      */
     public function businesses(): MorphToMany
     {
@@ -140,7 +115,7 @@ class Asset extends Model implements Nameable
     /**
      * Return people attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Person, $this>
+     * @return MorphToMany<Person, $this>
      */
     public function people(): MorphToMany
     {
@@ -150,7 +125,7 @@ class Asset extends Model implements Nameable
     /**
      * Return addresses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     * @return BelongsTo<Address, $this>
      */
     public function address(): BelongsTo
     {
@@ -160,7 +135,7 @@ class Asset extends Model implements Nameable
     /**
      * Return incomes attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Income, $this>
+     * @return MorphToMany<Income, $this>
      */
     public function incomes(): MorphToMany
     {
@@ -170,7 +145,7 @@ class Asset extends Model implements Nameable
     /**
      * Return liabilities attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Liability, $this>
+     * @return MorphToMany<Liability, $this>
      */
     public function liabilities(): MorphToMany
     {
@@ -180,7 +155,7 @@ class Asset extends Model implements Nameable
     /**
      * Return expenses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Expense, $this>
+     * @return MorphToMany<Expense, $this>
      */
     public function expenses(): MorphToMany
     {
@@ -190,7 +165,7 @@ class Asset extends Model implements Nameable
     /**
      * Return kinds attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     * @return BelongsTo<Kind, $this>
      */
     public function kind(): BelongsTo
     {
@@ -200,7 +175,7 @@ class Asset extends Model implements Nameable
     /**
      * Return validations attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -323,6 +298,36 @@ class Asset extends Model implements Nameable
     public function isForPeople(): bool
     {
         return $this->people->isNotEmpty();
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'kind_id' => 'string',
+            'address_id' => 'string',
+            'asset_description' => 'string',
+            'asset_value' => 'double',
+            'bank_account_name' => 'string',
+            'bank_account_number' => 'string',
+            'bsb_number' => 'string',
+            'being_refinanced' => 'string',
+            'being_sold_traded' => 'string',
+            'covered_by_insurance' => 'string',
+            'description_other' => 'string',
+            'financial_institution' => 'string',
+            'make' => 'string',
+            'model' => 'string',
+            'other_institution' => 'string',
+            'year_of_manufacture' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function description(): Attribute

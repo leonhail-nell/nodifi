@@ -10,6 +10,8 @@ use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\AsEnumCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class EvaluationRun extends Model
 {
@@ -24,25 +26,8 @@ class EvaluationRun extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'dataset_id' => 'string',
-        'example_id' => 'string',
-        'status' => EvaluationRunStatus::class,
-        'evaluators' => AsEnumCollection::class.':'.Evaluator::class,
-        'config' => 'array',
-        'started_at' => 'datetime:Y-m-d H:i:s.u',
-        'inference_started_at' => 'datetime:Y-m-d H:i:s.u',
-        'inference_finished_at' => 'datetime:Y-m-d H:i:s.u',
-        'evaluation_started_at' => 'datetime:Y-m-d H:i:s.u',
-        'evaluation_finished_at' => 'datetime:Y-m-d H:i:s.u',
-        'finished_at' => 'datetime:Y-m-d H:i:s.u',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Dataset, $this>
+     * @return BelongsTo<Dataset, $this>
      */
     public function dataset()
     {
@@ -50,7 +35,7 @@ class EvaluationRun extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<TraceRun, $this>
+     * @return HasMany<TraceRun, $this>
      */
     public function traceRuns()
     {
@@ -58,10 +43,30 @@ class EvaluationRun extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<EvaluatorResult, $this>
+     * @return HasMany<EvaluatorResult, $this>
      */
     public function evaluatorResults()
     {
         return $this->hasMany(EvaluatorResult::class);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'dataset_id' => 'string',
+            'example_id' => 'string',
+            'status' => EvaluationRunStatus::class,
+            'evaluators' => AsEnumCollection::class.':'.Evaluator::class,
+            'config' => 'array',
+            'started_at' => 'datetime:Y-m-d H:i:s.u',
+            'inference_started_at' => 'datetime:Y-m-d H:i:s.u',
+            'inference_finished_at' => 'datetime:Y-m-d H:i:s.u',
+            'evaluation_started_at' => 'datetime:Y-m-d H:i:s.u',
+            'evaluation_finished_at' => 'datetime:Y-m-d H:i:s.u',
+            'finished_at' => 'datetime:Y-m-d H:i:s.u',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

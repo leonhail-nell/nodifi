@@ -18,18 +18,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property-read \App\Nodifi\Money\Money $additional_funds
- * @property-read \App\Nodifi\Money\Money $amount_financed
+ * @property-read Money $additional_funds
+ * @property-read Money $amount_financed
  * @property-read string $lender
- * @property-read \App\Nodifi\Money\Money $existing_monthly_repayment
- * @property-read \App\Nodifi\Money\Money $existing_annual_repayment
- * @property-read \App\Nodifi\Money\Money $existing_buffered_monthly_repayment
- * @property-read \App\Nodifi\Money\Money $existing_buffered_annual_repayment
- * @property-read \App\Nodifi\Money\Money $proposed_monthly_repayment
- * @property-read \App\Nodifi\Money\Money $proposed_annual_repayment
- * @property-read \App\Nodifi\Money\Money $proposed_buffered_monthly_repayment
- * @property-read \App\Nodifi\Money\Money $proposed_buffered_annual_repayment
- * @property-read \App\Nodifi\Money\Money $proposed_annual_estimated_interest_paid
+ * @property-read Money $existing_monthly_repayment
+ * @property-read Money $existing_annual_repayment
+ * @property-read Money $existing_buffered_monthly_repayment
+ * @property-read Money $existing_buffered_annual_repayment
+ * @property-read Money $proposed_monthly_repayment
+ * @property-read Money $proposed_annual_repayment
+ * @property-read Money $proposed_buffered_monthly_repayment
+ * @property-read Money $proposed_buffered_annual_repayment
+ * @property-read Money $proposed_annual_estimated_interest_paid
  */
 class CommercialScenarioFacility extends Model
 {
@@ -40,42 +40,8 @@ class CommercialScenarioFacility extends Model
         'id',
     ];
 
-    protected $casts = [
-        'id' => 'integer',
-        'key' => 'string',
-        'type' => FacilityType::class,
-        'use_of_funds' => 'string',
-
-        'existing_lender' => 'string',
-        'existing_product' => Product::class,
-        'existing_amount_financed' => Casts\Money::class,
-        'existing_term' => 'integer',
-        'existing_repayment_type' => RepaymentType::class,
-        'existing_interest_rate' => 'double',
-        'existing_interest_rate_buffer' => 'double',
-        'existing_loan_reference' => 'string',
-        'existing_has_manual_repayments_calculation' => 'boolean',
-        'existing_manual_monthly_repayment' => Casts\Money::class,
-        'existing_manual_annual_repayment' => Casts\Money::class,
-        'existing_manual_buffered_monthly_repayment' => Casts\Money::class,
-        'existing_manual_buffered_annual_repayment' => Casts\Money::class,
-
-        'proposed_lender' => 'string',
-        'proposed_product' => Product::class,
-        'proposed_amount_financed' => Casts\Money::class,
-        'proposed_term' => 'integer',
-        'proposed_repayment_type' => RepaymentType::class,
-        'proposed_interest_rate' => 'double',
-        'proposed_interest_rate_buffer' => 'double',
-        'proposed_has_manual_repayments_calculation' => 'boolean',
-        'proposed_manual_monthly_repayment' => Casts\Money::class,
-        'proposed_manual_annual_repayment' => Casts\Money::class,
-        'proposed_manual_buffered_monthly_repayment' => Casts\Money::class,
-        'proposed_manual_buffered_annual_repayment' => Casts\Money::class,
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\CommercialScenario, $this>
+     * @return BelongsTo<CommercialScenario, $this>
      */
     public function commercialScenario(): BelongsTo
     {
@@ -83,7 +49,7 @@ class CommercialScenarioFacility extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\CommercialScenarioEntity, $this>
+     * @return BelongsTo<CommercialScenarioEntity, $this>
      */
     public function commercialScenarioEntity(): BelongsTo
     {
@@ -91,7 +57,7 @@ class CommercialScenarioFacility extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\CommercialScenarioSecurity, $this>
+     * @return BelongsToMany<CommercialScenarioSecurity, $this>
      */
     public function commercialScenarioSecurities(): BelongsToMany
     {
@@ -140,6 +106,43 @@ class CommercialScenarioFacility extends Model
                 ? $this->proposed_lender
                 : $this->existing_lender
         );
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'key' => 'string',
+            'type' => FacilityType::class,
+            'use_of_funds' => 'string',
+
+            'existing_lender' => 'string',
+            'existing_product' => Product::class,
+            'existing_amount_financed' => Casts\Money::class,
+            'existing_term' => 'integer',
+            'existing_repayment_type' => RepaymentType::class,
+            'existing_interest_rate' => 'double',
+            'existing_interest_rate_buffer' => 'double',
+            'existing_loan_reference' => 'string',
+            'existing_has_manual_repayments_calculation' => 'boolean',
+            'existing_manual_monthly_repayment' => Casts\Money::class,
+            'existing_manual_annual_repayment' => Casts\Money::class,
+            'existing_manual_buffered_monthly_repayment' => Casts\Money::class,
+            'existing_manual_buffered_annual_repayment' => Casts\Money::class,
+
+            'proposed_lender' => 'string',
+            'proposed_product' => Product::class,
+            'proposed_amount_financed' => Casts\Money::class,
+            'proposed_term' => 'integer',
+            'proposed_repayment_type' => RepaymentType::class,
+            'proposed_interest_rate' => 'double',
+            'proposed_interest_rate_buffer' => 'double',
+            'proposed_has_manual_repayments_calculation' => 'boolean',
+            'proposed_manual_monthly_repayment' => Casts\Money::class,
+            'proposed_manual_annual_repayment' => Casts\Money::class,
+            'proposed_manual_buffered_monthly_repayment' => Casts\Money::class,
+            'proposed_manual_buffered_annual_repayment' => Casts\Money::class,
+        ];
     }
 
     protected function existingMonthlyRepayment(): Attribute

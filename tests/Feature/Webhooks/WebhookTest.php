@@ -11,6 +11,7 @@ use App\ReferralHubs\Http\Responses\ReferralResponse;
 use App\User;
 use App\Webhooks\Enums\WebhookEvent;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 use Ramsey\Uuid\Uuid;
 use Spatie\WebhookServer\CallWebhookJob;
@@ -296,7 +297,7 @@ describe('webhook event filtering', function () {
 
         // Create a public note to trigger note.created webhook
         $application->brokerNotes()->create([
-            'id' => \Illuminate\Support\Str::orderedUuid()->toString(),
+            'id' => Str::orderedUuid()->toString(),
             'created_by_id' => $hubUser->id,
             'public' => true,
             'content' => 'This is a test note.',

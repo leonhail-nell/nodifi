@@ -111,55 +111,6 @@ class Lead extends Model implements FamResource
         'introducer_business_abn',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'best_time_to_contact' => Leads\BestTimeToContact::class,
-        'contact_attempts' => 'integer',
-        'purpose' => Leads\Purpose::class,
-        'source' => Leads\Source::class,
-        'form_version' => 'integer',
-        'expanded' => 'integer',
-        'should_expand' => 'boolean',
-        'finance_for_business_purposes' => 'string',
-        'financials_available' => 'string',
-        'person_1_first_name' => 'string',
-        'person_1_middle_name' => 'string',
-        'person_1_last_name' => 'string',
-        'person_1_email' => 'string',
-        'person_1_mobile' => 'string',
-        'person_1_other_phone' => 'string',
-        'person_1_address_1_street_number' => 'string',
-        'person_1_address_1_street_name' => 'string',
-        'person_1_address_1_street_type' => 'string',
-        'person_1_address_1_suburb' => 'string',
-        'person_1_address_1_state' => 'string',
-        'person_1_address_1_postcode' => 'string',
-        'person_1_address_1_country' => 'string',
-        'person_1_part' => 'string',
-        'business_1_abn_number' => 'string',
-        'business_1_gst_registered' => 'string',
-        'purchase_1_purchase_price' => 'double',
-        'purchase_1_nvic' => 'string',
-        'purchase_1_year_of_manufacture' => 'string',
-        'purchase_1_make' => 'string',
-        'purchase_1_model' => 'string',
-        'purchase_1_variant' => 'string',
-        'purchase_1_kind' => 'string',
-        'notes' => 'string',
-        'name' => 'string',
-        'description' => 'string',
-        'strengths' => 'string',
-        'employer_name' => 'string',
-        'client_permission_given' => 'boolean',
-        'concerns' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return Lead::FOREIGN_KEY_NAME;
@@ -191,7 +142,7 @@ class Lead extends Model implements FamResource
     /**
      * Return Application attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -209,7 +160,7 @@ class Lead extends Model implements FamResource
     }
 
     /**
-     * @param  \App\Nodifi\Enum\Values\LeadType|string|null  $leadType
+     * @param  LeadType|string|null  $leadType
      *
      * @throws \BadMethodCallException
      */
@@ -232,13 +183,67 @@ class Lead extends Model implements FamResource
     }
 
     /**
-     * @throws \App\Exceptions\ApplicationException
+     * @throws ApplicationException
      */
     public function applicationOrFail(): Application
     {
         return filled($this->application)
             ? $this->application
             : throw ApplicationException::noApplication($this);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'best_time_to_contact' => Leads\BestTimeToContact::class,
+            'contact_attempts' => 'integer',
+            'purpose' => Leads\Purpose::class,
+            'source' => Leads\Source::class,
+            'form_version' => 'integer',
+            'expanded' => 'integer',
+            'should_expand' => 'boolean',
+            'finance_for_business_purposes' => 'string',
+            'financials_available' => 'string',
+            'person_1_first_name' => 'string',
+            'person_1_middle_name' => 'string',
+            'person_1_last_name' => 'string',
+            'person_1_email' => 'string',
+            'person_1_mobile' => 'string',
+            'person_1_other_phone' => 'string',
+            'person_1_address_1_street_number' => 'string',
+            'person_1_address_1_street_name' => 'string',
+            'person_1_address_1_street_type' => 'string',
+            'person_1_address_1_suburb' => 'string',
+            'person_1_address_1_state' => 'string',
+            'person_1_address_1_postcode' => 'string',
+            'person_1_address_1_country' => 'string',
+            'person_1_part' => 'string',
+            'business_1_abn_number' => 'string',
+            'business_1_gst_registered' => 'string',
+            'purchase_1_purchase_price' => 'double',
+            'purchase_1_nvic' => 'string',
+            'purchase_1_year_of_manufacture' => 'string',
+            'purchase_1_make' => 'string',
+            'purchase_1_model' => 'string',
+            'purchase_1_variant' => 'string',
+            'purchase_1_kind' => 'string',
+            'notes' => 'string',
+            'name' => 'string',
+            'description' => 'string',
+            'strengths' => 'string',
+            'employer_name' => 'string',
+            'client_permission_given' => 'boolean',
+            'concerns' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function leadName(): Attribute

@@ -31,6 +31,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Address as MailAddress;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
@@ -38,8 +39,8 @@ use Illuminate\Support\Str;
 
 /**
  * @property-read string $full_address
- * @property \App\Data\Groups\GroupSettingsData $settings
- * @property \Illuminate\Support\Collection<int, \App\Models\Application\Lender> $lendersForPrivacy
+ * @property GroupSettingsData $settings
+ * @property Collection<int, Lender> $lendersForPrivacy
  * @property string|null $external_identifier
  * @property-read string $crm_label
  * @property-read bool $can_access_new_crm
@@ -120,36 +121,6 @@ class Group extends Model implements LodataReadonly
         'review_link',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'name' => 'string',
-        'slug' => 'string',
-        'group_type' => 'string',
-        'can_own_applications' => 'integer',
-        'parent_id' => 'string',
-        'organisation_id' => 'string',
-        'destination_group_id' => 'string',
-        'active_theme_id' => 'string',
-        'active_email_theme_id' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'settings' => GroupSettingsData::class,
-        'crm' => Crm::class,
-        'platform' => Platform::class,
-        'mycrm_id' => 'string',
-        'sms_from_name' => 'string',
-        'original_tenant_id' => 'string',
-        'enterprise_id' => 'string',
-        'state' => AuState::class,
-        'broker_type' => BrokerType::class,
-        'credit_license_source' => CreditLicenseSource::class,
-        'aggregator_upfront_split' => 'integer',
-        'active' => 'boolean',
-    ];
-
     public static function foreignKeyName()
     {
         return Group::FOREIGN_KEY_NAME;
@@ -183,7 +154,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\User, $this>
+     * @return BelongsToMany<User, $this>
      */
     #[LodataRelationship('Users')]
     public function users(): BelongsToMany
@@ -192,7 +163,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Application, $this>
+     * @return HasMany<Application, $this>
      */
     public function applications(): HasMany
     {
@@ -200,7 +171,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function destinationGroup(): BelongsTo
     {
@@ -208,7 +179,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Group, $this>
+     * @return HasMany<Group, $this>
      */
     public function partners(): HasMany
     {
@@ -218,7 +189,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Theme, $this>
+     * @return BelongsToMany<Theme, $this>
      */
     public function themes(): BelongsToMany
     {
@@ -226,7 +197,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Theme, $this>
+     * @return BelongsTo<Theme, $this>
      */
     public function activeTheme(): BelongsTo
     {
@@ -234,7 +205,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\GroupOrganisation, $this>
+     * @return BelongsTo<GroupOrganisation, $this>
      */
     public function organisation(): BelongsTo
     {
@@ -242,7 +213,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\Organisation, $this>
+     * @return HasMany<Organisation, $this>
      */
     public function organisations(): HasMany
     {
@@ -250,7 +221,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\Organisation, $this>
+     * @return HasMany<Organisation, $this>
      */
     public function introducerOrganisations(): HasMany
     {
@@ -258,7 +229,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function parent(): BelongsTo
     {
@@ -271,7 +242,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\PlatformDomain, $this>
+     * @return HasOne<PlatformDomain, $this>
      */
     public function partnerPortalDomain(): HasOne
     {
@@ -281,7 +252,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Group, $this>
+     * @return HasMany<Group, $this>
      */
     public function children(): HasMany
     {
@@ -289,7 +260,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EventLog, $this>
+     * @return HasMany<EventLog, $this>
      */
     public function eventLogs(): HasMany
     {
@@ -297,7 +268,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Theme, $this>
+     * @return BelongsTo<Theme, $this>
      */
     public function activeEmailTheme(): BelongsTo
     {
@@ -305,7 +276,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EquifaxReport, $this>
+     * @return HasMany<EquifaxReport, $this>
      */
     public function equifaxReports(): HasMany
     {
@@ -313,7 +284,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\ReferralHub, $this>
+     * @return HasOne<ReferralHub, $this>
      */
     public function referralHub(): HasOne
     {
@@ -321,7 +292,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ReferralHubAgreement, $this>
+     * @return HasMany<ReferralHubAgreement, $this>
      */
     public function agreements(): HasMany
     {
@@ -329,7 +300,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Passport\Client, $this>
+     * @return BelongsToMany<Client, $this>
      */
     public function clients(): BelongsToMany
     {
@@ -337,7 +308,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\User, $this, \App\Models\Application\IntroducerUserPivot>
+     * @return BelongsToMany<User, $this, IntroducerUserPivot>
      */
     public function introducerUsers(): BelongsToMany
     {
@@ -345,7 +316,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\Individual, $this>
+     * @return HasMany<Individual, $this>
      */
     public function individuals(): HasMany
     {
@@ -353,7 +324,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\Collection, $this>
+     * @return HasMany<\App\Models\Crm\Collection, $this>
      */
     public function collections(): HasMany
     {
@@ -441,7 +412,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\Illuminate\Mail\Mailables\Address>
+     * @return Collection<Address>
      */
     public function referralAgreementExecutorEmailAddresses(): Collection
     {
@@ -453,7 +424,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\User>
+     * @return Collection<User>
      */
     public function referralAgreementExecutors(): Collection
     {
@@ -464,7 +435,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\User>
+     * @return Collection<User>
      */
     public function groupAppManagers(): Collection
     {
@@ -480,7 +451,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Enums\AuState>
+     * @return Collection<array-key, AuState>
      */
     public function operatingStates(): Collection
     {
@@ -518,7 +489,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Lender, $this>
+     * @return BelongsToMany<Lender, $this>
      */
     public function lenders(): BelongsToMany
     {
@@ -549,7 +520,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Models\Crm\Individual>
+     * @return Collection<array-key, Individual>
      */
     public function introducerIndividualsForBrokerGroup(Group $brokerGroup): Collection
     {
@@ -561,7 +532,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Group>
+     * @return Collection<Group>
      */
     public function afxGroups(): Collection
     {
@@ -576,7 +547,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Group>
+     * @return Collection<Group>
      */
     public function partnerGroups(): Collection
     {
@@ -587,6 +558,41 @@ class Group extends Model implements LodataReadonly
             ->filter(fn ($introducerGroup) => $introducerGroup->introducerOrganisationForBrokerGroup($this)?->isNotArchived()
                 || $introducerGroup->introducerIndividualsForBrokerGroup($this)->filter->isNotArchived()->isNotEmpty())
             ->values();
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'name' => 'string',
+            'slug' => 'string',
+            'group_type' => 'string',
+            'can_own_applications' => 'integer',
+            'parent_id' => 'string',
+            'organisation_id' => 'string',
+            'destination_group_id' => 'string',
+            'active_theme_id' => 'string',
+            'active_email_theme_id' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+            'settings' => GroupSettingsData::class,
+            'crm' => Crm::class,
+            'platform' => Platform::class,
+            'mycrm_id' => 'string',
+            'sms_from_name' => 'string',
+            'original_tenant_id' => 'string',
+            'enterprise_id' => 'string',
+            'state' => AuState::class,
+            'broker_type' => BrokerType::class,
+            'credit_license_source' => CreditLicenseSource::class,
+            'aggregator_upfront_split' => 'integer',
+            'active' => 'boolean',
+        ];
     }
 
     protected function fullAddress(): Attribute
@@ -633,7 +639,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     * @return Attribute<string, never>
      */
     protected function legalName(): Attribute
     {

@@ -13,8 +13,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property string $domain
- * @property-read \App\Models\Application\Platform $platform
- * @property-read \App\Models\Application\Group|null $group
+ * @property-read Platform $platform
+ * @property-read Group|null $group
  */
 #[ObservedBy(PlatformDomainObserver::class)]
 class PlatformDomain extends Model
@@ -24,14 +24,8 @@ class PlatformDomain extends Model
 
     protected $guarded = [];
 
-    protected $casts = [
-        'id' => 'string',
-        'platform_id' => 'string',
-        'group_id' => 'string',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function group(): BelongsTo
     {
@@ -39,10 +33,19 @@ class PlatformDomain extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Platform, $this>
+     * @return BelongsTo<Platform, $this>
      */
     public function platform(): BelongsTo
     {
         return $this->belongsTo(Platform::class);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'platform_id' => 'string',
+            'group_id' => 'string',
+        ];
     }
 }

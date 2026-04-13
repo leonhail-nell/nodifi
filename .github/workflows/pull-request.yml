@@ -192,7 +192,6 @@ jobs:
       - name: Test with phpunit (Shard ${{ matrix.shard }}/5)
         env:
           APP_ENV: testing
-          BITS_EPOCH: "2017-06-15"
           DB_HOST: 127.0.0.1
           QUOTES_DB_HOST: 127.0.0.1
           KNOWLEDGE_DB_HOST: 127.0.0.1

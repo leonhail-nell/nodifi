@@ -53,20 +53,6 @@ class Lender extends Model implements LodataReadonly
 
     protected $table = 'lenders';
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'address_id' => 'string',
-        'name' => 'string',
-        'slug' => 'string',
-        'logo' => 'string',
-        'features' => 'integer',
-        'active' => 'boolean',
-        'on_panel' => 'boolean',
-    ];
-
     public static function fromQuoteAlgorithmSlug(string $slug): ?self
     {
         return static::query()
@@ -99,7 +85,7 @@ class Lender extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\LenderQuoteAlgorithm, $this>
+     * @return HasMany<LenderQuoteAlgorithm, $this>
      */
     public function lenderQuoteAlgorithms(): HasMany
     {
@@ -107,7 +93,7 @@ class Lender extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\LenderSubmission, $this>
+     * @return HasMany<LenderSubmission, $this>
      */
     public function lenderSubmissions(): HasMany
     {
@@ -115,7 +101,7 @@ class Lender extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     * @return BelongsTo<Address, $this>
      */
     public function address(): BelongsTo
     {
@@ -141,7 +127,7 @@ class Lender extends Model implements LodataReadonly
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Group, $this>
+     * @return BelongsToMany<Group, $this>
      */
     public function groups(): BelongsToMany
     {
@@ -156,6 +142,25 @@ class Lender extends Model implements LodataReadonly
     public function isOnPanel(): bool
     {
         return $this->on_panel == true;
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'address_id' => 'string',
+            'name' => 'string',
+            'slug' => 'string',
+            'logo' => 'string',
+            'features' => 'integer',
+            'active' => 'boolean',
+            'on_panel' => 'boolean',
+        ];
     }
 
     protected function features(): Attribute

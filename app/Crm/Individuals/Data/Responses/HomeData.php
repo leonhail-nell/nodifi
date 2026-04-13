@@ -43,12 +43,12 @@ final class HomeData extends Data
         public readonly Money $totalLending,
         public readonly Money $totalCommission,
         public readonly int $activeLoans,
-        /** @var \App\Crm\Data\Responses\ApplicationRowData[] $applications */
+        /** @var ApplicationRowData[] $applications */
         public readonly array $applications,
         public readonly int $applicationsCount,
-        /** @var \App\Crm\Individuals\Data\Responses\LoanRowData[] $loans */
+        /** @var LoanRowData[] $loans */
         public readonly array $loans,
-        /** @var \App\Crm\Data\Responses\RelatedApplicationRowData[] $relatedApplications */
+        /** @var RelatedApplicationRowData[] $relatedApplications */
         public readonly array $relatedApplications,
         public readonly int $relatedApplicationsCount,
     ) {}

@@ -53,7 +53,7 @@ class LivingExpense
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\ApplicationForms\Expenses\Data\LivingExpense>
+     * @return Collection<array-key, LivingExpense>
      */
     public static function fromBankStatementRequest(BankStatementRequest $request): Collection
     {
@@ -66,8 +66,8 @@ class LivingExpense
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\BankStatementRequest>  $requests
-     * @return \Illuminate\Support\Collection<array-key, \App\ApplicationForms\Expenses\Data\LivingExpense>
+     * @param  Collection<array-key, BankStatementRequest>  $requests
+     * @return Collection<array-key, LivingExpense>
      */
     public static function fromBankStatementRequests(Collection $requests): Collection
     {
@@ -89,7 +89,7 @@ class LivingExpense
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\ApplicationForms\Expenses\Data\LivingExpense>
+     * @return Collection<array-key, LivingExpense>
      */
     public static function fromPayload(Payload $payload): Collection
     {

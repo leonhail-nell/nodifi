@@ -1,15 +1,31 @@
 <?php
 
 use App\Csp\NodifiPolicy;
-use App\Csp\NodifiReportOnlyPolicy;
+use App\Http\Middleware\EnsureUserHasRole;
+use App\Http\Middleware\FeatureFlag;
+use App\Http\Middleware\HandleEmbedding;
+use App\Http\Middleware\HandleImpersonation;
+use App\Http\Middleware\Headers;
 use App\Http\Middleware\IdentifyRequest;
+use App\Http\Middleware\RequirePassword;
 use App\Http\Middleware\ResolvePlatformContext;
+use App\Http\Middleware\Validation;
 use App\Providers\AppServiceProvider;
+use Illuminate\Auth\Middleware\Authenticate;
+use Illuminate\Auth\Middleware\Authorize;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Middleware\HandleCors;
+use Illuminate\Http\Middleware\TrustProxies;
+use Illuminate\Routing\Middleware\SubstituteBindings;
+use Illuminate\Session\Middleware\AuthenticateSession;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Laravel\Passport\Http\Middleware\CheckToken;
 use Laravel\Passport\Passport;
+use SocialiteProviders\Manager\ServiceProvider;
 use Spatie\Csp\AddCspHeaders;
 
 // Disable device code grant before routes are registered, as this application
@@ -18,7 +34,7 @@ Passport::$deviceCodeGrantEnabled = false;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withProviders([
-        \SocialiteProviders\Manager\ServiceProvider::class,
+        ServiceProvider::class,
     ])
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
@@ -50,7 +66,6 @@ return Application::configure(basePath: dirname(__DIR__))
                         ResolvePlatformContext::class,
                         IdentifyRequest::class,
                         AddCspHeaders::class.':'.NodifiPolicy::class,
-                        AddCspHeaders::class.':'.NodifiReportOnlyPolicy::class,
                     ])->group(__DIR__.'/../routes/platform.php');
                 }
             });
@@ -74,49 +89,49 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->append([
-            \App\Http\Middleware\ResolvePlatformContext::class,
+            ResolvePlatformContext::class,
         ]);
 
         $middleware->web([
-            \App\Http\Middleware\HandleEmbedding::class,
-            \App\Http\Middleware\HandleImpersonation::class,
+            HandleEmbedding::class,
+            HandleImpersonation::class,
         ]);
 
         $middleware->api([
-            \App\Http\Middleware\HandleImpersonation::class,
+            HandleImpersonation::class,
         ]);
 
         $middleware->replace(
-            \Illuminate\Http\Middleware\TrustProxies::class,
-            \App\Http\Middleware\TrustProxies::class
+            TrustProxies::class,
+            App\Http\Middleware\TrustProxies::class
         );
 
         $middleware->replace(
-            \Illuminate\Http\Middleware\HandleCors::class,
-            \App\Http\Middleware\HandleCors::class,
+            HandleCors::class,
+            App\Http\Middleware\HandleCors::class,
         );
 
         $middleware->statefulApi();
 
         $middleware->alias([
-            'client' => \Laravel\Passport\Http\Middleware\CheckToken::class,
-            'feature' => \App\Http\Middleware\FeatureFlag::class,
-            'headers' => \App\Http\Middleware\Headers::class,
-            'password.require' => \App\Http\Middleware\RequirePassword::class,
-            'request.identify' => \App\Http\Middleware\IdentifyRequest::class,
-            'resource.validate' => \App\Http\Middleware\Validation::class,
-            'role' => \App\Http\Middleware\EnsureUserHasRole::class,
+            'client' => CheckToken::class,
+            'feature' => FeatureFlag::class,
+            'headers' => Headers::class,
+            'password.require' => RequirePassword::class,
+            'request.identify' => IdentifyRequest::class,
+            'resource.validate' => Validation::class,
+            'role' => EnsureUserHasRole::class,
         ]);
 
         $middleware->priority([
-            \Illuminate\Session\Middleware\StartSession::class,
-            \App\Http\Middleware\HandleEmbedding::class,
-            \App\Http\Middleware\HandleImpersonation::class,
-            \Illuminate\View\Middleware\ShareErrorsFromSession::class,
-            \Illuminate\Auth\Middleware\Authenticate::class,
-            \Illuminate\Session\Middleware\AuthenticateSession::class,
-            \Illuminate\Routing\Middleware\SubstituteBindings::class,
-            \Illuminate\Auth\Middleware\Authorize::class,
+            StartSession::class,
+            HandleEmbedding::class,
+            HandleImpersonation::class,
+            ShareErrorsFromSession::class,
+            Authenticate::class,
+            AuthenticateSession::class,
+            SubstituteBindings::class,
+            Authorize::class,
         ]);
     })
     ->withCommands([

@@ -22,11 +22,6 @@ class Trust extends Business
         'kind_id',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-    ];
-
     public static function boot()
     {
         parent::boot();
@@ -58,5 +53,13 @@ class Trust extends Business
     public function getMorphClass()
     {
         return 'businesses';
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+        ];
     }
 }

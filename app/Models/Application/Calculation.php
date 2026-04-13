@@ -24,22 +24,6 @@ class Calculation extends Model
     /** @var list<string> */
     protected $fillable = [];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'application_type' => 'string',
-        'loan_amount' => 'double',
-        'primary_applicant_id' => 'string',
-        'primary_applicant_type' => 'string',
-        'app_loan_type' => 'string',
-        'application_name' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return Calculation::FOREIGN_KEY_NAME;
@@ -69,7 +53,7 @@ class Calculation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -90,5 +74,26 @@ class Calculation extends Model
     public function getAppLoanTypeAttribute(): ?AppLoanType
     {
         return $this->getEnum(AppLoanType::class, $this->attributes['app_loan_type']);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'application_type' => 'string',
+            'loan_amount' => 'double',
+            'primary_applicant_id' => 'string',
+            'primary_applicant_type' => 'string',
+            'app_loan_type' => 'string',
+            'application_name' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

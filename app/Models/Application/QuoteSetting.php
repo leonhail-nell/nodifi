@@ -110,78 +110,6 @@ class QuoteSetting extends Model implements DetailsQuote
     ];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'guid' => 'string',
-        'active' => 'integer',
-        'name' => 'string',
-        'loan_product' => 'string',
-        'product_type' => ProductType::class,
-        'quote_type' => QuoteType::class,
-        'amount_required' => 'double',
-        'term_requested' => 'string',
-        'balloon_requested' => 'double',
-        'balloon_method' => FinancialMethod::class,
-        'balloon_percentage' => 'double',
-        'asset_type' => 'string',
-        'sub_asset_type' => 'string',
-        'vendor_type' => 'string',
-        'vehicle_condition' => 'string',
-        'vehicle_year' => 'string',
-        'nvic' => 'string',
-        'trade_low' => 'double',
-        'trade_value' => 'double',
-        'retail_value' => 'double',
-        'applicant_type' => 'string',
-        'residential_status' => 'string',
-        'property_owner' => 'string',
-        'employment_type' => 'string',
-        'credit_history' => 'string',
-        'requested_broker_fee' => 'string',
-        'requested_writing_rate' => 'string',
-        'term_current_employment' => 'string',
-        'previous_bankrupt' => 'string',
-        'vehicle_purchase_price' => 'double',
-        'deposit' => 'double',
-        'term_current_residential' => 'string',
-        'payout_amount' => 'double',
-        'business_in_operation_term' => 'string',
-        'abn_registered_term' => 'string',
-        'gst_registered_term' => 'string',
-        'term_previous_residential' => 'string',
-        'term_previous_employment' => 'string',
-        'gap_between_jobs' => 'string',
-        'vehicle_make' => 'string',
-        'vehicle_model' => 'string',
-        'vehicle_variant' => 'string',
-        'vehicle_series' => 'string',
-        'vehicle_transmission' => 'string',
-        'vehicle_fuel_type' => 'string',
-        'vehicle_body_type' => 'string',
-        'vehicle_glasses_description' => 'string',
-        'vehicle_doors' => 'string',
-        'vehicle_gross_mass' => 'string',
-        'vehicle_rrp' => 'string',
-        'business_income_verification_method' => 'string',
-        'status' => 'string',
-        'date_of_birth' => 'date',
-        'description' => 'string',
-        'credit_score_range' => 'string',
-        'payment_terms' => 'string',
-        'customer_discount_rate' => 'string',
-        'template' => 'integer',
-        'asset_broker' => 'string',
-        'dealer_retail' => 'double',
-        'brokerage_amount' => 'double',
-        'brokerage_method' => 'string',
-        'electric_vehicle' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
-    /**
      *  Setup model event hooks for guid.
      */
     public static function boot()
@@ -264,7 +192,7 @@ class QuoteSetting extends Model implements DetailsQuote
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function owner(): BelongsTo
     {
@@ -272,7 +200,7 @@ class QuoteSetting extends Model implements DetailsQuote
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphOne<\App\Models\Application\Quote, $this>
+     * @return MorphOne<Quote, $this>
      */
     public function quote(): MorphOne
     {
@@ -282,7 +210,7 @@ class QuoteSetting extends Model implements DetailsQuote
     public function scopeAccessible(Builder $query, User $user)
     {
         $query->whereHas('owner', function (Builder $query) use ($user) {
-            /** @var \Illuminate\Database\Eloquent\Builder<\App\User> $query */
+            /** @var Builder<User> $query */
             $query->active()->accessible($user);
         });
     }
@@ -316,7 +244,7 @@ class QuoteSetting extends Model implements DetailsQuote
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Nodifi\Support\FixedPayment, never>
+     * @return Attribute<FixedPayment, never>
      */
     public function balloon(): Attribute
     {
@@ -339,6 +267,83 @@ class QuoteSetting extends Model implements DetailsQuote
     public function isApplicationQuote(): bool
     {
         return $this->quote_type === QuoteType::Application;
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'guid' => 'string',
+            'active' => 'integer',
+            'name' => 'string',
+            'loan_product' => 'string',
+            'product_type' => ProductType::class,
+            'quote_type' => QuoteType::class,
+            'amount_required' => 'double',
+            'term_requested' => 'string',
+            'balloon_requested' => 'double',
+            'balloon_method' => FinancialMethod::class,
+            'balloon_percentage' => 'double',
+            'asset_type' => 'string',
+            'sub_asset_type' => 'string',
+            'vendor_type' => 'string',
+            'vehicle_condition' => 'string',
+            'vehicle_year' => 'string',
+            'nvic' => 'string',
+            'trade_low' => 'double',
+            'trade_value' => 'double',
+            'retail_value' => 'double',
+            'applicant_type' => 'string',
+            'residential_status' => 'string',
+            'property_owner' => 'string',
+            'employment_type' => 'string',
+            'credit_history' => 'string',
+            'requested_broker_fee' => 'string',
+            'requested_writing_rate' => 'string',
+            'term_current_employment' => 'string',
+            'previous_bankrupt' => 'string',
+            'vehicle_purchase_price' => 'double',
+            'deposit' => 'double',
+            'term_current_residential' => 'string',
+            'payout_amount' => 'double',
+            'business_in_operation_term' => 'string',
+            'abn_registered_term' => 'string',
+            'gst_registered_term' => 'string',
+            'term_previous_residential' => 'string',
+            'term_previous_employment' => 'string',
+            'gap_between_jobs' => 'string',
+            'vehicle_make' => 'string',
+            'vehicle_model' => 'string',
+            'vehicle_variant' => 'string',
+            'vehicle_series' => 'string',
+            'vehicle_transmission' => 'string',
+            'vehicle_fuel_type' => 'string',
+            'vehicle_body_type' => 'string',
+            'vehicle_glasses_description' => 'string',
+            'vehicle_doors' => 'string',
+            'vehicle_gross_mass' => 'string',
+            'vehicle_rrp' => 'string',
+            'business_income_verification_method' => 'string',
+            'status' => 'string',
+            'date_of_birth' => 'date',
+            'description' => 'string',
+            'credit_score_range' => 'string',
+            'payment_terms' => 'string',
+            'customer_discount_rate' => 'string',
+            'template' => 'integer',
+            'asset_broker' => 'string',
+            'dealer_retail' => 'double',
+            'brokerage_amount' => 'double',
+            'brokerage_method' => 'string',
+            'electric_vehicle' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function calculateBrokeragePercentage(): float

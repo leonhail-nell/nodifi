@@ -29,6 +29,7 @@ use App\Nodifi\Support\NormalisePaymentTerm;
 use App\Observers\Application\LoanObserver;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
+use Carbon\CarbonInterface;
 use Flat3\Lodata\Attributes\LodataRelationship;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -44,22 +45,22 @@ use RuntimeException;
 use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
- * @property-read \App\Nodifi\Money\Money $total_commissions
- * @property-read \App\Nodifi\Money\Money $total_bank_fees
- * @property-read \App\Nodifi\Money\Money $total_financed_fees
+ * @property-read Money $total_commissions
+ * @property-read Money $total_bank_fees
+ * @property-read Money $total_financed_fees
  * @property-read int|float|null $total_naf
- * @property-read \App\Nodifi\Money\Money $total_upfront_fees
+ * @property-read Money $total_upfront_fees
  * @property-read string $lender_name
- * @property \App\DataTransferObjects\Lender\Loan $lender
- * @property-read \Brick\Math\BigDecimal $brokerage_net_percentage
+ * @property LenderLoan $lender
+ * @property-read BigDecimal $brokerage_net_percentage
  * @property-read float $actual_term_partial_months
  * @property string $description
  * @property string $consolidated_group_name
  * @property-read FixedPayment $balloon
  * @property-read FixedPayment $brokerage_inc_gst
  * @property-read FixedPayment $brokerage_ex_gst
- * @property-read \Carbon\CarbonInterface|null $maturity_date
- * @property-read \Carbon\CarbonInterface|null $final_date
+ * @property-read CarbonInterface|null $maturity_date
+ * @property-read CarbonInterface|null $final_date
  */
 #[ObservedBy(LoanObserver::class)]
 class Loan extends Model implements FamResource
@@ -192,114 +193,6 @@ class Loan extends Model implements FamResource
         'estimated_settlement',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'kind_id' => 'string',
-        'loan_type' => 'string',
-        'product_type' => ProductType::class,
-        'finance_for_business_purposes' => 'string',
-        'lead_purpose' => 'string',
-        'lead_loan_amount' => 'double',
-        'client_ideal_repayment' => 'double',
-        'requested_payment_frequency' => 'string',
-        'budgeted_payment_amount' => 'double',
-        'quoted_lender_selected' => 'string',
-        'quoted_term_months' => 'integer',
-        'quoted_monthly_payments' => 'double',
-        'quoted_payment_terms' => 'string',
-        'quoted_naf' => 'double',
-        'quoted_balloon' => 'double',
-        'quoted_base_rate' => 'double',
-        'quoted_customer_rate' => 'double',
-        'quoted_broker_commission_inc_gst' => 'double',
-        'quoted_bank_fees' => 'double',
-        'quoted_broker_fee' => 'double',
-        'quoted_account_fee' => 'double',
-        'quoted_ppsr_fee' => 'double',
-        'quoted_risk_fee' => 'double',
-        'submission_comments' => Wysiwyg::class,
-        'sale_type' => 'string',
-        'sum_purchase_price' => 'double',
-        'bank_bsb_number' => 'string',
-        'bank_account_name' => 'string',
-        'bank_account_number' => 'string',
-        'personal_loan_reason' => 'string',
-        'requested_broker_fee' => 'double',
-        'requested_writing_rate' => 'decimal: 2',
-        'customer_discount_rate' => 'decimal: 2',
-        'quoted_results' => 'string',
-        'submit_to_lender' => 'string',
-        'lender_plenti_customer_reason' => 'string',
-        'lender_plenti_customer_reason_explanation' => 'string',
-        'lender_plenti_customer_paid_method_when_loan_due' => 'string',
-        'selected_lender_quote_algorithm_slug' => 'string',
-        'requested_required_loan_amount' => 'double',
-        'requested_term_months' => 'integer',
-        'requested_payment_terms' => 'string',
-        'requested_balloon' => 'double',
-        'actual_required_loan_amount' => 'double',
-        'actual_payment_frequency' => 'string',
-        'actual_term_months' => 'integer',
-        'actual_term_payments' => 'integer',
-        'actual_monthly_payments' => 'double',
-        'regular_repayment' => Casts\Money::class,
-        'is_regular_repayment_adjusted' => 'boolean',
-        'actual_payment_terms' => 'string',
-        'actual_balloon' => 'double',
-        'balloon_method' => FinancialMethod::class,
-        'balloon_percentage' => 'double',
-        'actual_base_rate' => 'double',
-        'actual_customer_rate' => 'double',
-        'is_effective_rate_adjusted' => 'boolean',
-        'actual_broker_commission_inc_gst' => 'double',
-        'brokerage_method' => FinancialMethod::class,
-        'brokerage_gst_method' => GstMethod::class,
-        'brokerage_percentage' => 'double',
-        'itc_applies' => 'boolean',
-        'actual_bank_fees' => 'double',
-        'actual_broker_fee' => 'double',
-        'actual_account_fee' => 'double',
-        'actual_writing_rate' => 'double',
-        'actual_lender_id' => 'int',
-        'actual_lender_reference' => 'string',
-        'other_lender_name' => 'string',
-        'actual_partner_split' => 'double',
-        'actual_total_amount_financed' => 'double',
-        'actual_ppsr_fee' => 'double',
-        'actual_risk_fee' => 'double',
-        'structured_payment_amount' => 'double',
-        'structured_payment_month' => 'integer',
-        'actual_lender_quote_algorithm_slug' => 'string',
-        'lender_morris_business_description' => 'string',
-        'lender_morris_source_of_business' => 'string',
-        'lender_morris_loan_purpose' => 'string',
-        'lender_morris_credit_history' => 'string',
-        'lender_pepper_risk_tier' => 'string',
-        'lender' => 'array',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'payout_quote' => 'double',
-        'payout_expiry' => 'datetime',
-        'actual_payout_amount' => 'double',
-        'actual_other_bank_fees' => 'double',
-        'origination_fee_financed' => 'boolean',
-        'risk_fee_financed' => 'boolean',
-        'ppsr_fee_financed' => 'boolean',
-        'other_bank_fees_financed' => 'boolean',
-        'bank_fees_financed' => 'boolean',
-        'actual_lender_rebate' => 'double',
-        'is_gst_exempt' => 'boolean',
-        'gst_free_amount' => Casts\Money::class,
-        'is_car_loan' => 'boolean',
-        'lct_applies' => 'boolean',
-        'is_fuel_efficient' => 'boolean',
-        'estimated_settlement' => 'date:Y-m-d',
-    ];
-
     public static function foreignKeyName()
     {
         return Loan::FOREIGN_KEY_NAME;
@@ -331,7 +224,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     #[LodataRelationship(name: 'Application')]
     public function application(): BelongsTo
@@ -342,7 +235,7 @@ class Loan extends Model implements FamResource
     /**
      * Return kind attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     * @return BelongsTo<Kind, $this>
      */
     public function kind(): BelongsTo
     {
@@ -350,7 +243,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Lender, $this>
+     * @return BelongsTo<Lender, $this>
      */
     #[LodataRelationship(name: 'Lender')]
     public function actualLender(): BelongsTo
@@ -359,7 +252,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\LenderQuoteAlgorithm, $this>
+     * @return BelongsTo<LenderQuoteAlgorithm, $this>
      */
     public function selectedLenderQuoteAlgorithm(): BelongsTo
     {
@@ -367,7 +260,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\LenderQuoteAlgorithm, $this>
+     * @return BelongsTo<LenderQuoteAlgorithm, $this>
      */
     public function actualLenderQuoteAlgorithm(): BelongsTo
     {
@@ -377,7 +270,7 @@ class Loan extends Model implements FamResource
     /**
      * Return validations attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -385,7 +278,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Part, $this>
+     * @return MorphMany<Part, $this>
      */
     public function childParts(): MorphMany
     {
@@ -393,7 +286,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ScheduledPayment, $this>
+     * @return HasMany<ScheduledPayment, $this>
      */
     public function scheduledPayments(): HasMany
     {
@@ -401,7 +294,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\AmortisationSchedule, $this>
+     * @return HasMany<AmortisationSchedule, $this>
      */
     public function amortisationSchedule(): HasMany
     {
@@ -527,7 +420,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Nodifi\Support\FixedPayment, never>
+     * @return Attribute<FixedPayment, never>
      */
     public function balloon(): Attribute
     {
@@ -537,7 +430,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Nodifi\Support\FixedPayment, never>
+     * @return Attribute<FixedPayment, never>
      */
     public function brokerageIncGst(): Attribute
     {
@@ -547,7 +440,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Nodifi\Support\FixedPayment, never>
+     * @return Attribute<FixedPayment, never>
      */
     public function brokerageExGst(): Attribute
     {
@@ -581,7 +474,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Part> The `Part`s that attach special purpose vehicles to this loan.
+     * @return Collection<Part> The `Part`s that attach special purpose vehicles to this loan.
      */
     public function specialPurposeVehicles(): Collection
     {
@@ -594,7 +487,7 @@ class Loan extends Model implements FamResource
     /**
      * Get the Guarantors structures attached to this loan.
      *
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Part>
+     * @return Collection<Part>
      */
     public function guarantors(): ?Collection
     {
@@ -607,7 +500,7 @@ class Loan extends Model implements FamResource
     /**
      * Get the key contacts attached to this loan.
      *
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Person>
+     * @return Collection<Person>
      */
     public function keyContacts(): Collection
     {
@@ -622,7 +515,7 @@ class Loan extends Model implements FamResource
     /**
      * Get any root people entities which are attached to this loan.
      *
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Person>
+     * @return Collection<Person>
      */
     public function peopleRoots(): Collection
     {
@@ -639,7 +532,7 @@ class Loan extends Model implements FamResource
     /**
      * Get any root business entities which are attached to this loan.
      *
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Business>
+     * @return Collection<Business>
      */
     public function businessRoots(): Collection
     {
@@ -653,13 +546,126 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @throws \App\Exceptions\ApplicationException
+     * @throws ApplicationException
      */
     public function applicationOrFail(): Application
     {
         return filled($this->application)
             ? $this->application
             : throw ApplicationException::noApplication($this);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'kind_id' => 'string',
+            'loan_type' => 'string',
+            'product_type' => ProductType::class,
+            'finance_for_business_purposes' => 'string',
+            'lead_purpose' => 'string',
+            'lead_loan_amount' => 'double',
+            'client_ideal_repayment' => 'double',
+            'requested_payment_frequency' => 'string',
+            'budgeted_payment_amount' => 'double',
+            'quoted_lender_selected' => 'string',
+            'quoted_term_months' => 'integer',
+            'quoted_monthly_payments' => 'double',
+            'quoted_payment_terms' => 'string',
+            'quoted_naf' => 'double',
+            'quoted_balloon' => 'double',
+            'quoted_base_rate' => 'double',
+            'quoted_customer_rate' => 'double',
+            'quoted_broker_commission_inc_gst' => 'double',
+            'quoted_bank_fees' => 'double',
+            'quoted_broker_fee' => 'double',
+            'quoted_account_fee' => 'double',
+            'quoted_ppsr_fee' => 'double',
+            'quoted_risk_fee' => 'double',
+            'submission_comments' => Wysiwyg::class,
+            'sale_type' => 'string',
+            'sum_purchase_price' => 'double',
+            'bank_bsb_number' => 'string',
+            'bank_account_name' => 'string',
+            'bank_account_number' => 'string',
+            'personal_loan_reason' => 'string',
+            'requested_broker_fee' => 'double',
+            'requested_writing_rate' => 'decimal: 2',
+            'customer_discount_rate' => 'decimal: 2',
+            'quoted_results' => 'string',
+            'submit_to_lender' => 'string',
+            'lender_plenti_customer_reason' => 'string',
+            'lender_plenti_customer_reason_explanation' => 'string',
+            'lender_plenti_customer_paid_method_when_loan_due' => 'string',
+            'selected_lender_quote_algorithm_slug' => 'string',
+            'requested_required_loan_amount' => 'double',
+            'requested_term_months' => 'integer',
+            'requested_payment_terms' => 'string',
+            'requested_balloon' => 'double',
+            'actual_required_loan_amount' => 'double',
+            'actual_payment_frequency' => 'string',
+            'actual_term_months' => 'integer',
+            'actual_term_payments' => 'integer',
+            'actual_monthly_payments' => 'double',
+            'regular_repayment' => Casts\Money::class,
+            'is_regular_repayment_adjusted' => 'boolean',
+            'actual_payment_terms' => 'string',
+            'actual_balloon' => 'double',
+            'balloon_method' => FinancialMethod::class,
+            'balloon_percentage' => 'double',
+            'actual_base_rate' => 'double',
+            'actual_customer_rate' => 'double',
+            'is_effective_rate_adjusted' => 'boolean',
+            'actual_broker_commission_inc_gst' => 'double',
+            'brokerage_method' => FinancialMethod::class,
+            'brokerage_gst_method' => GstMethod::class,
+            'brokerage_percentage' => 'double',
+            'itc_applies' => 'boolean',
+            'actual_bank_fees' => 'double',
+            'actual_broker_fee' => 'double',
+            'actual_account_fee' => 'double',
+            'actual_writing_rate' => 'double',
+            'actual_lender_id' => 'int',
+            'actual_lender_reference' => 'string',
+            'other_lender_name' => 'string',
+            'actual_partner_split' => 'double',
+            'actual_total_amount_financed' => 'double',
+            'actual_ppsr_fee' => 'double',
+            'actual_risk_fee' => 'double',
+            'structured_payment_amount' => 'double',
+            'structured_payment_month' => 'integer',
+            'actual_lender_quote_algorithm_slug' => 'string',
+            'lender_morris_business_description' => 'string',
+            'lender_morris_source_of_business' => 'string',
+            'lender_morris_loan_purpose' => 'string',
+            'lender_morris_credit_history' => 'string',
+            'lender_pepper_risk_tier' => 'string',
+            'lender' => 'array',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+            'payout_quote' => 'double',
+            'payout_expiry' => 'datetime',
+            'actual_payout_amount' => 'double',
+            'actual_other_bank_fees' => 'double',
+            'origination_fee_financed' => 'boolean',
+            'risk_fee_financed' => 'boolean',
+            'ppsr_fee_financed' => 'boolean',
+            'other_bank_fees_financed' => 'boolean',
+            'bank_fees_financed' => 'boolean',
+            'actual_lender_rebate' => 'double',
+            'is_gst_exempt' => 'boolean',
+            'gst_free_amount' => Casts\Money::class,
+            'is_car_loan' => 'boolean',
+            'lct_applies' => 'boolean',
+            'is_fuel_efficient' => 'boolean',
+            'estimated_settlement' => 'date:Y-m-d',
+        ];
     }
 
     protected function totalNaf(): Attribute
@@ -782,7 +788,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<float, never>
+     * @return Attribute<float, never>
      */
     protected function actualTermPartialMonths(): Attribute
     {
@@ -793,7 +799,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<int, int|null>
+     * @return Attribute<int, int|null>
      */
     protected function actualTermPayments(): Attribute
     {
@@ -804,7 +810,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Carbon\CarbonInterface|null, never>
+     * @return Attribute<CarbonInterface|null, never>
      */
     protected function maturityDate(): Attribute
     {
@@ -817,7 +823,7 @@ class Loan extends Model implements FamResource
      * directly once we've removed the Attribute from the `Application`
      * model that falls back to the calculated version.
      *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Carbon\CarbonInterface|null, never>
+     * @return Attribute<CarbonInterface|null, never>
      */
     protected function finalDate(): Attribute
     {
@@ -828,7 +834,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     * @return Attribute<string, never>
      */
     protected function actualPaymentTerms(): Attribute
     {
@@ -839,7 +845,7 @@ class Loan extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<non-falsy-string, never>
+     * @return Attribute<non-falsy-string, never>
      */
     protected function loanTerm(): Attribute
     {

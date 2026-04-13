@@ -37,12 +37,12 @@ class FortifyServiceProvider extends ServiceProvider
 
         Fortify::authenticateUsing(function (Request $request) {
             $user = Auth::getProvider()->retrieveByCredentials([
-                'email' => $request->get(Fortify::username()),
+                'email' => $request->input(Fortify::username()),
             ]) ?? Auth::getProvider()->retrieveByCredentials([
-                'username' => $request->get(Fortify::username()),
+                'username' => $request->input(Fortify::username()),
             ]);
 
-            return ($user && Hash::check($request->get('password'), $user->getAuthPassword())) ? $user : null;
+            return ($user && Hash::check($request->input('password'), $user->getAuthPassword())) ? $user : null;
         });
 
         Fortify::authenticateThrough(function (Request $request) {
@@ -60,7 +60,7 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
 
         RateLimiter::for('login', function (Request $request) {
-            $email = (string) $request->email;
+            $email = (string) $request->input('email');
 
             return Limit::perMinute(5)->by($email.$request->ip());
         });

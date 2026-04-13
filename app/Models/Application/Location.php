@@ -27,20 +27,6 @@ class Location extends Model
         'country',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'name' => 'string',
-        'postcode' => 'string',
-        'locality' => 'string',
-        'state_abr' => 'string',
-        'country' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return Location::FOREIGN_KEY_NAME;
@@ -61,5 +47,24 @@ class Location extends Model
     public function getCasts()
     {
         return $this->casts;
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'name' => 'string',
+            'postcode' => 'string',
+            'locality' => 'string',
+            'state_abr' => 'string',
+            'country' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

@@ -8,18 +8,13 @@ use App\Models\Application\Application;
 use App\NodifiCRM\Data\OpportunityData;
 use App\NodifiCRM\Data\TROGenerator;
 use App\Salesforce\SalesforceApi;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 
+#[Signature('app:nodificrm:sync {groupId?} {applicationId?} {--csv} {--chunk=100}')]
 class SyncApplicationsToNodifiCRM extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'app:nodificrm:sync {groupId?} {applicationId?} {--csv} {--chunk=100}';
-
     private SalesforceApi $salesforce;
 
     private TROGenerator $troGenerator;

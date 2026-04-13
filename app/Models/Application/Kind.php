@@ -50,19 +50,6 @@ class Kind extends Model
      */
     protected $keyType = 'string';
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'name' => 'string',
-        'resource' => 'string',
-        'parent_kind_id' => 'string',
-        'deactivated_at' => 'datetime',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return Kind::FOREIGN_KEY_NAME;
@@ -110,7 +97,7 @@ class Kind extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Loan, $this>
+     * @return HasMany<Loan, $this>
      */
     public function loans(): HasMany
     {
@@ -118,7 +105,7 @@ class Kind extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Person, $this>
+     * @return HasMany<Person, $this>
      */
     public function people(): HasMany
     {
@@ -126,7 +113,7 @@ class Kind extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Business, $this>
+     * @return HasMany<Business, $this>
      */
     public function businesses(): HasMany
     {
@@ -134,7 +121,7 @@ class Kind extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\FinancialLog, $this>
+     * @return HasMany<FinancialLog, $this>
      */
     #[LodataRelationship('FinancialLogs')]
     public function financialLogs(): HasMany
@@ -143,7 +130,7 @@ class Kind extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Purchase, $this>
+     * @return HasMany<Purchase, $this>
      */
     public function purchases(): HasMany
     {
@@ -151,7 +138,7 @@ class Kind extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Asset, $this>
+     * @return HasMany<Asset, $this>
      */
     public function assets(): HasMany
     {
@@ -159,7 +146,7 @@ class Kind extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Liability, $this>
+     * @return HasMany<Liability, $this>
      */
     public function liabilities(): HasMany
     {
@@ -167,7 +154,7 @@ class Kind extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Income, $this>
+     * @return HasMany<Income, $this>
      */
     public function incomes(): HasMany
     {
@@ -175,7 +162,7 @@ class Kind extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Expense, $this>
+     * @return HasMany<Expense, $this>
      */
     public function expenses(): HasMany
     {
@@ -183,7 +170,7 @@ class Kind extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Reference, $this>
+     * @return HasMany<Reference, $this>
      */
     public function references(): HasMany
     {
@@ -191,7 +178,7 @@ class Kind extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Part, $this>
+     * @return HasMany<Part, $this>
      */
     public function parts(): HasMany
     {
@@ -199,7 +186,7 @@ class Kind extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     * @return BelongsTo<Kind, $this>
      */
     public function parent(): BelongsTo
     {
@@ -207,10 +194,28 @@ class Kind extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Kind, $this>
+     * @return HasMany<Kind, $this>
      */
     public function children(): HasMany
     {
         return $this->hasMany(Kind::class, 'parent_kind_id');
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'name' => 'string',
+            'resource' => 'string',
+            'parent_kind_id' => 'string',
+            'deactivated_at' => 'datetime',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

@@ -14,12 +14,15 @@ class AppObject extends Model
     public $timestamps = false;
 
     /**
-     * The attributes that should be cast to native types.
+     * Get the attributes that should be cast.
      *
-     * @var array<string, string>
+     * @return array<string, string>
      */
-    protected $casts = [
-        'id' => 'string',
-        'name' => 'string',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'name' => 'string',
+        ];
+    }
 }

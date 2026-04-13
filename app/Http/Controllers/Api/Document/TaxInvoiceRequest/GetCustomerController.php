@@ -14,7 +14,7 @@ class GetCustomerController extends Controller
 {
     public function __invoke(Request $request)
     {
-        $application = Application::where('guid', $request->applicationGuid)->firstOrFail();
+        $application = Application::where('guid', $request->input('applicationGuid'))->firstOrFail();
 
         $this->authorize('view', $application);
 

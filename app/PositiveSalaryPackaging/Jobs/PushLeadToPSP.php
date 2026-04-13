@@ -10,13 +10,13 @@ use App\Salesforce\SalesforceApi;
 use Exception;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
+#[Queue('psp')]
 class PushLeadToPSP extends PspJob implements ShouldQueue
 {
-    public $queue = 'psp';
-
     public function __construct(private Lead $lead) {}
 
     public function handle(SalesforceApi $salesforce): void

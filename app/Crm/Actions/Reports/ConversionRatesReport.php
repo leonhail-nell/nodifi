@@ -6,6 +6,7 @@ namespace App\Crm\Actions\Reports;
 
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\User;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -13,8 +14,8 @@ use Illuminate\Support\Facades\DB;
 class ConversionRatesReport
 {
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\User>  $brokers
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Group>  $introducerGroups
+     * @param  Collection<array-key, User>  $brokers
+     * @param  Collection<array-key, Group>  $introducerGroups
      * @return array<array{0: string, 1: float}>
      */
     public function __invoke(
@@ -111,7 +112,7 @@ class ConversionRatesReport
                 ->join('activity_log', 'activity_log.subject_id', '=', 'applications.id')
                 ->where('activity_log.event', 'updated')
                 ->where('activity_log.created_at', '>=', now()->subDays(90))
-                ->whereRaw("json_unquote(json_extract(`activity_log`.`properties`, '$.attributes.status')) in ('".implode("','", $areCurrentlyInStatuses)."')")
+                ->whereIn(DB::raw("json_unquote(json_extract(`activity_log`.`properties`, '$.attributes.status'))"), $areCurrentlyInStatuses)
 
                 // Has moved through the given statuses.
                 ->whereExists(fn (Builder $query) => $query
@@ -119,7 +120,7 @@ class ConversionRatesReport
                     ->from('applications', 'a2')
                     ->join('activity_log', 'activity_log.subject_id', '=', 'a2.id')
                     ->where('activity_log.event', 'updated')
-                    ->whereRaw("json_unquote(json_extract(`activity_log`.`properties`, '$.attributes.status')) in ('".implode("','", $haveMovedThroughStatuses)."')")
+                    ->whereIn(DB::raw("json_unquote(json_extract(`activity_log`.`properties`, '$.attributes.status'))"), $haveMovedThroughStatuses)
                     ->whereRaw('applications.id = a2.id')
                 )
 

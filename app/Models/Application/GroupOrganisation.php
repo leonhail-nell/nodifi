@@ -24,17 +24,6 @@ class GroupOrganisation extends Model
         'slug',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'name' => 'string',
-        'slug' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -55,7 +44,7 @@ class GroupOrganisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Theme, $this>
+     * @return HasMany<Theme, $this>
      */
     public function themes(): HasMany
     {
@@ -63,7 +52,7 @@ class GroupOrganisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Group, $this>
+     * @return HasMany<Group, $this>
      */
     public function groups(): HasMany
     {
@@ -71,7 +60,7 @@ class GroupOrganisation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\App\Models\Application\Application, \App\Models\Application\Group, $this>
+     * @return HasManyThrough<Application, Group, $this>
      */
     public function applications(): HasManyThrough
     {
@@ -86,5 +75,21 @@ class GroupOrganisation extends Model
     public function scopeSlug($query, $slug)
     {
         return $query->where('slug', $slug)->value('id');
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'name' => 'string',
+            'slug' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

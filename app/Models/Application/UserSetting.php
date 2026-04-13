@@ -86,45 +86,6 @@ class UserSetting extends Model
         'assister' => 0,
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'settingable_id' => 'string',
-        'settingable_type' => 'string',
-        'bid' => 'integer',
-        'b2b' => 'integer',
-        'assister' => 'integer',
-        'locked_rate' => 'float',
-        'locked_discount' => 'float',
-        'can_submit_app_own' => 'integer',
-        'can_submit_app_others' => 'integer',
-        'can_select_app_owner_own' => 'integer',
-        'can_select_app_owner_others' => 'integer',
-        'attach_to_users_on_applications_created' => 'integer',
-        'attach_to_users_on_applications_updated' => 'integer',
-        'can_select_application' => 'integer',
-        'can_select_quote' => 'integer',
-        'can_select_tnf' => 'integer',
-        'can_select_scenario' => 'integer',
-        'can_select_app_consumer_asset' => 'integer',
-        'can_select_app_consumer_personal' => 'integer',
-        'can_select_app_commercial_asset' => 'integer',
-        'can_select_app_commercial_funding' => 'integer',
-        'can_select_app_inspector' => 'integer',
-        'can_select_integrations' => 'integer',
-        'can_select_credit_papers' => 'integer',
-        'can_use_application_forms' => 'boolean',
-        'can_execute_referral_hub_agreement' => 'boolean',
-        'can_impersonate_users' => 'boolean',
-        'asset_broker' => 'integer',
-        'restrict_to_lightning_lenders' => 'array',
-        'api_rate_limit' => 'integer',
-        'introducer_email' => 'string',
-        'introducer_phone' => AustralianPhoneNumber::class,
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -162,7 +123,7 @@ class UserSetting extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphTo<\App\User, $this>
+     * @return MorphTo<User, $this>
      */
     public function owner(): MorphTo
     {
@@ -175,12 +136,56 @@ class UserSetting extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<int, never>
+     * @return Attribute<int, never>
      */
     public function apiRateLimit(): Attribute
     {
         return Attribute::get(
             fn (?int $apiRateLimit) => $apiRateLimit ?: config('app.requests_per_minute'),
         );
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'settingable_id' => 'string',
+            'settingable_type' => 'string',
+            'bid' => 'integer',
+            'b2b' => 'integer',
+            'assister' => 'integer',
+            'locked_rate' => 'float',
+            'locked_discount' => 'float',
+            'can_submit_app_own' => 'integer',
+            'can_submit_app_others' => 'integer',
+            'can_select_app_owner_own' => 'integer',
+            'can_select_app_owner_others' => 'integer',
+            'attach_to_users_on_applications_created' => 'integer',
+            'attach_to_users_on_applications_updated' => 'integer',
+            'can_select_application' => 'integer',
+            'can_select_quote' => 'integer',
+            'can_select_tnf' => 'integer',
+            'can_select_scenario' => 'integer',
+            'can_select_app_consumer_asset' => 'integer',
+            'can_select_app_consumer_personal' => 'integer',
+            'can_select_app_commercial_asset' => 'integer',
+            'can_select_app_commercial_funding' => 'integer',
+            'can_select_app_inspector' => 'integer',
+            'can_select_integrations' => 'integer',
+            'can_select_credit_papers' => 'integer',
+            'can_use_application_forms' => 'boolean',
+            'can_execute_referral_hub_agreement' => 'boolean',
+            'can_impersonate_users' => 'boolean',
+            'asset_broker' => 'integer',
+            'restrict_to_lightning_lenders' => 'array',
+            'api_rate_limit' => 'integer',
+            'introducer_email' => 'string',
+            'introducer_phone' => AustralianPhoneNumber::class,
+        ];
     }
 }

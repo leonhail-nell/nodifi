@@ -22,12 +22,12 @@ class AddBusinessToRoleTreeController extends RoleTreeController
     ) {
         $part = AddApplicationPart::make($application)
             ->add($this->saveBusinessFromRequest(
-                business: $request->selectExisting ? Business::findOrFail($request->businessId) : null,
+                business: $request->input('selectExisting') ? Business::findOrFail($request->input('businessId')) : null,
                 application: $application,
                 request: $request,
             ))
             ->to($part->child)
-            ->as(Kinds\Part::from($request->partKindId))
+            ->as(Kinds\Part::from($request->input('partKindId')))
             ->save();
 
         BusinessAddedToRoleTree::dispatch($application, $part);

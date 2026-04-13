@@ -6,6 +6,8 @@ use App\Data\PartMetaData;
 use App\Models\Application\Concerns\InteractsWithKinds;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CastsEnums;
+use App\Models\Crm\Individual;
+use App\Models\Crm\Organisation;
 use App\Models\Model;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
@@ -38,18 +40,6 @@ class Part extends Model implements FamResource
         'metadata->childKeyIndividuals',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'parent_partable_id' => 'string',
-        'child_partable_id' => 'string',
-        'priority' => 'integer',
-        'metadata' => PartMetaData::class.':default',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -78,7 +68,7 @@ class Part extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -86,7 +76,7 @@ class Part extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     * @return BelongsTo<Kind, $this>
      */
     public function kind(): BelongsTo
     {
@@ -94,7 +84,7 @@ class Part extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphTo<\App\Models\Application\Loan|\App\Models\Application\Business|\App\Models\Application\Person|\App\Models\Application\Reference|\App\Models\Crm\Organisation|\App\Models\Crm\Individual, $this>
+     * @return MorphTo<Loan|Business|Person|Reference|Organisation|Individual, $this>
      */
     public function parent(): MorphTo
     {
@@ -102,7 +92,7 @@ class Part extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphTo<\App\Models\Application\Business|\App\Models\Application\Person|\App\Models\Application\Reference|\App\Models\Crm\Organisation|\App\Models\Crm\Individual, $this>
+     * @return MorphTo<Business|Person|Reference|Organisation|Individual, $this>
      */
     public function child(): MorphTo
     {
@@ -110,7 +100,7 @@ class Part extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -199,6 +189,23 @@ class Part extends Model implements FamResource
     public function isTrustee(): bool
     {
         return $this->kind_type === PartKind::trustee();
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'parent_partable_id' => 'string',
+            'child_partable_id' => 'string',
+            'priority' => 'integer',
+            'metadata' => PartMetaData::class.':default',
+        ];
     }
 
     protected function metadataPurpose(): Attribute

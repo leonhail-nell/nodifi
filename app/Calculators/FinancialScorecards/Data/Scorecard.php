@@ -49,13 +49,13 @@ class Scorecard extends CalculatorInput
 
     public static function fromArray(array $data): self
     {
-        /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment> */
+        /** @var DataCollection<CollectedIncomeExpenseAdjustment> */
         $collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect($data['collectedIncomeExpenseAdjustments'] ?? [], DataCollection::class);
 
-        /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment> */
+        /** @var DataCollection<CollectedIncomeExpenseAdjustment> */
         $collectedOtherIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect($data['collectedOtherIncomeExpenseAdjustments'] ?? [], DataCollection::class);
 
-        /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\Period> $collectedPeriods */
+        /** @var DataCollection<Period> $collectedPeriods */
         $collectedPeriods = Period::collect($data['collectedPeriods'] ?? [], DataCollection::class);
 
         return new self(
@@ -74,10 +74,10 @@ class Scorecard extends CalculatorInput
 
     public static function fromRequest(FinancialScorecardRequest $request): static
     {
-        /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment> */
+        /** @var DataCollection<CollectedIncomeExpenseAdjustment> */
         $collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect($request->input('collectedIncomeExpenseAdjustments') ?? [], DataCollection::class);
 
-        /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment> */
+        /** @var DataCollection<CollectedIncomeExpenseAdjustment> */
         $collectedOtherIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collect($request->input('collectedOtherIncomeExpenseAdjustments') ?? [], DataCollection::class);
 
         return new static(
@@ -113,7 +113,7 @@ class Scorecard extends CalculatorInput
 
     public function aggregate(Scorecard $scorecard): static
     {
-        /** @var \Illuminate\Support\Collection $periods */
+        /** @var Collection $periods */
         $periods = $this->periods->toCollection()
             ->concat($scorecard->periods)
             ->groupBy('year')

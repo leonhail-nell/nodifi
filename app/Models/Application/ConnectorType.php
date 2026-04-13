@@ -57,20 +57,7 @@ class ConnectorType extends Model
     ];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'lender_id' => 'string',
-        'name' => 'string',
-        'description' => 'string',
-        'slug' => 'string',
-        'lender_submission_flow_slug' => 'string',
-        'active' => 'boolean',
-    ];
-
-    /**
-     * @param  \App\Models\Application\LenderQuoteAlgorithm|string  $lenderQuoteAlgorithm
+     * @param  LenderQuoteAlgorithm|string  $lenderQuoteAlgorithm
      */
     public static function forLenderQuoteAlgorithm($lenderQuoteAlgorithm): ?self
     {
@@ -82,7 +69,7 @@ class ConnectorType extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Lender, $this>
+     * @return BelongsTo<Lender, $this>
      */
     public function lender(): BelongsTo
     {
@@ -102,12 +89,30 @@ class ConnectorType extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Enums\LenderFeature>
+     * @return Collection<LenderFeature>
      */
     public function lenderFeatures(): Collection
     {
         return collect(LenderFeature::cases())
             ->filter(fn ($feature) => $this->supports($feature))
             ->values();
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'lender_id' => 'string',
+            'name' => 'string',
+            'description' => 'string',
+            'slug' => 'string',
+            'lender_submission_flow_slug' => 'string',
+            'active' => 'boolean',
+        ];
     }
 }

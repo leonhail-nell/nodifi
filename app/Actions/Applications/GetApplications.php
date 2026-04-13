@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace App\Actions\Applications;
 
 use App\Crm\Deals\Enum\DealListView;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\User;
@@ -21,7 +24,7 @@ use Spatie\Activitylog\Models\Activity;
 final readonly class GetApplications
 {
     /**
-     * @return \Illuminate\Pagination\LengthAwarePaginator<\App\Models\Application\Application>
+     * @return LengthAwarePaginator<Application>
      */
     public function __invoke(
         User $user,
@@ -30,11 +33,11 @@ final readonly class GetApplications
         ?string $sortField = null,
         ?string $sortOrder = null,
         string $nameFilter = '',
-        /** @param \App\Enums\Applications\ProductType[]|null */
+        /** @param ProductType[]|null */
         array $productTypes = [],
         /** @param  string[]|null  */
         array $ownerUsers = [],
-        /** @param  \App\Nodifi\Enum\Values\ApplicationStatus[]|null */
+        /** @param  ApplicationStatus[]|null */
         array $statuses = [],
         /** @param  string[]|null */
         array $lenders = [],
@@ -160,8 +163,8 @@ final readonly class GetApplications
     /**
      * Join the primary applicant's current address for state sorting.
      *
-     * @see \App\Models\Application\Person::currentAddress()
-     * @see \App\Models\Application\Business::currentAddress()
+     * @see Person::currentAddress()
+     * @see Business::currentAddress()
      */
     private function joinCurrentAddresses(Builder $query): void
     {

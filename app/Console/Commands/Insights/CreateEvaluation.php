@@ -7,12 +7,16 @@ namespace App\Console\Commands\Insights;
 use App\Insights\Actions\ConverseWithBedrock;
 use App\Insights\Actions\DecomposeQuery;
 use App\Insights\Actions\RetrieveQueries;
+use App\Insights\Data\BedrockRetrieveResult;
 use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Models\Application\InsightsInteraction;
+use App\Nodifi\BrokerBible\Enums\ApplicationType;
 use App\User;
 use Exception;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -20,17 +24,15 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\LazyCollection;
 use Str;
 
-final class CreateEvaluation extends Command
-{
-    protected $signature = 'insights:create-evaluation-output
+#[Signature('insights:create-evaluation-output
         {knowledge-base-identifier : The knowledge base identifier to use}
         {application-type=Consumer Asset : The application type to use}
         {input-file=storage/evaluation/dataset.jsonl : The file to use for processing}
         {output-file=storage/evaluation/dataset_with_outputs.jsonl : The file to write the output to}
-    ';
-
-    protected $description = 'Creates an evaluation output';
-
+    ')]
+#[Description('Creates an evaluation output')]
+final class CreateEvaluation extends Command
+{
     protected InsightsInteraction $interaction;
 
     public function __construct(
@@ -99,7 +101,7 @@ final class CreateEvaluation extends Command
 
                 $queries = $this->decomposeQuery->__invoke($content, $this->interaction);
 
-                /** @var \App\Nodifi\BrokerBible\Enums\ApplicationType $applicationType */
+                /** @var ApplicationType $applicationType */
                 $applicationType = $this->interaction->application_types?->first() ?? throw new Exception('No application type found');
 
                 $retrieveResults = $this->retrieveQueries->__invoke(
@@ -164,7 +166,7 @@ final class CreateEvaluation extends Command
 
     private function formatRetrievalResults(Collection $results): array
     {
-        return $results->map(fn (\App\Insights\Data\BedrockRetrieveResult $result) => [
+        return $results->map(fn (BedrockRetrieveResult $result) => [
             'content' => ['text' => $result->text],
             'metadata' => [
                 'lender' => $result->metadata->lender,

@@ -21,17 +21,6 @@ class Assister extends Model
         'slug',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'name' => 'string',
-        'slug' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -43,7 +32,7 @@ class Assister extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\AssisterSubmission, $this>
+     * @return HasMany<AssisterSubmission, $this>
      */
     public function assisterSubmissions(): HasMany
     {
@@ -68,5 +57,21 @@ class Assister extends Model
     public function getSlugAttribute(): ?AssisterSlug
     {
         return $this->getEnum(AssisterSlug::class, $this->attributes['slug']);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'name' => 'string',
+            'slug' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

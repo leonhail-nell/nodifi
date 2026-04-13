@@ -25,8 +25,8 @@ class AddressesData extends Data
     {
         return static::from([
             'address' => AddressData::collect(array_filter([
-                $request->currentAddress,
-                $request->previousAddress,
+                $request->input('currentAddress'),
+                $request->input('previousAddress'),
             ]), DataCollection::class),
         ]);
     }

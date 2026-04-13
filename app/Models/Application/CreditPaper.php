@@ -15,8 +15,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 
 /**
- * @property \App\Data\CreditPapers\CreditPaperReportData $report_data
- * @property-read \App\Models\Application\Application $application
+ * @property CreditPaperReportData $report_data
+ * @property-read Application $application
  * @property-read \DateTimeImmutable $created_at
  * @property-read \DateTimeImmutable $updated_at
  */
@@ -34,17 +34,6 @@ class CreditPaper extends Model
         'generated_at',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'user_id' => 'string',
-        'application_id' => 'string',
-        'report_data' => CreditPaperReportData::class,
-        'generated_at' => 'datetime',
-    ];
-
     protected static function booted(): void
     {
         static::updating(function (CreditPaper $creditPaper) {
@@ -56,7 +45,7 @@ class CreditPaper extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -64,7 +53,7 @@ class CreditPaper extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {
@@ -87,5 +76,21 @@ class CreditPaper extends Model
         $this->generated_at = Date::now();
 
         $this->save();
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'user_id' => 'string',
+            'application_id' => 'string',
+            'report_data' => CreditPaperReportData::class,
+            'generated_at' => 'datetime',
+        ];
     }
 }

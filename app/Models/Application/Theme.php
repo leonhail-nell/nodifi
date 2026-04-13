@@ -17,18 +17,6 @@ class Theme extends Model
     /** @var list<string> */
     protected $fillable = [];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'organisation_id' => 'string',
-        'name' => 'string',
-        'slug' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return Theme::FOREIGN_KEY_NAME;
@@ -49,7 +37,7 @@ class Theme extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\GroupOrganisation, $this>
+     * @return BelongsTo<GroupOrganisation, $this>
      */
     public function organisation(): BelongsTo
     {
@@ -57,7 +45,7 @@ class Theme extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Group, $this>
+     * @return BelongsToMany<Group, $this>
      */
     public function groups(): BelongsToMany
     {
@@ -67,5 +55,22 @@ class Theme extends Model
     public function getCasts()
     {
         return $this->casts;
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'organisation_id' => 'string',
+            'name' => 'string',
+            'slug' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

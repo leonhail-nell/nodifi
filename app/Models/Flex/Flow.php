@@ -5,6 +5,7 @@ namespace App\Models\Flex;
 use App\Models\Application\EventLog;
 use App\Models\Application\Field;
 use App\Models\Application\ValidationRule;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,6 +15,10 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
+/**
+ * @property string $slug
+ */
+#[Table('flx1_flows')]
 class Flow extends Model
 {
     use HasFactory;
@@ -33,13 +38,6 @@ class Flow extends Model
     public $source_name;
 
     /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'flx1_flows';
-
-    /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
@@ -49,20 +47,6 @@ class Flow extends Model
         'description',
         'controller',
         'config',
-    ];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'slug' => 'string',
-        'description' => 'string',
-        'controller' => 'string',
-        'config' => 'array',
-        'parent_flow_id' => 'integer',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
     ];
 
     public static function foreignKeyName()
@@ -295,7 +279,7 @@ class Flow extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Flow, $this>
+     * @return BelongsTo<Flow, $this>
      */
     public function parentFlow(): BelongsTo
     {
@@ -303,7 +287,7 @@ class Flow extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\Step, $this>
+     * @return HasMany<Step, $this>
      */
     public function steps(): HasMany
     {
@@ -311,7 +295,7 @@ class Flow extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\FlowStatus, $this>
+     * @return HasMany<FlowStatus, $this>
      */
     public function statuses(): HasMany
     {
@@ -319,7 +303,7 @@ class Flow extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\App\Models\Flex\StepStatus, \App\Models\Flex\Step, $this>
+     * @return HasManyThrough<StepStatus, Step, $this>
      */
     public function stepStatuses(): HasManyThrough
     {
@@ -327,7 +311,7 @@ class Flow extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\ValidationRule, $this>
+     * @return BelongsToMany<ValidationRule, $this>
      */
     public function validationRules(): BelongsToMany
     {
@@ -335,7 +319,7 @@ class Flow extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Field, $this>
+     * @return BelongsToMany<Field, $this>
      */
     public function fields(): BelongsToMany
     {
@@ -343,7 +327,7 @@ class Flow extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EventLog, $this>
+     * @return HasMany<EventLog, $this>
      */
     public function eventLogs(): HasMany
     {
@@ -351,7 +335,7 @@ class Flow extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Flex\Redirect, $this>
+     * @return HasOne<Redirect, $this>
      */
     public function redirect(): HasOne
     {
@@ -359,7 +343,7 @@ class Flow extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Flex\Tag, $this>
+     * @return BelongsToMany<Tag, $this>
      */
     public function tags(): BelongsToMany
     {
@@ -377,5 +361,24 @@ class Flow extends Model
     public function isB2CFlow(): bool
     {
         return Str::startsWith($this->attributes['slug'], 'b2c-');
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'slug' => 'string',
+            'description' => 'string',
+            'controller' => 'string',
+            'config' => 'array',
+            'parent_flow_id' => 'integer',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

@@ -17,14 +17,6 @@ class UserPreference extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'user_preference_id';
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'active_group_id' => 'integer',
-        'user_id' => 'integer',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -56,7 +48,7 @@ class UserPreference extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function activeGroup(): BelongsTo
     {
@@ -64,10 +56,23 @@ class UserPreference extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'active_group_id' => 'integer',
+            'user_id' => 'integer',
+        ];
     }
 }

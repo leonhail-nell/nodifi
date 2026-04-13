@@ -7,6 +7,8 @@ namespace App\Models\Evaluations;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Dataset extends Model
 {
@@ -21,13 +23,8 @@ class Dataset extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'version' => 'integer',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<Example, $this>
+     * @return BelongsToMany<Example, $this>
      */
     public function examples()
     {
@@ -35,10 +32,18 @@ class Dataset extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<EvaluationRun, $this>
+     * @return HasMany<EvaluationRun, $this>
      */
     public function evaluationRuns()
     {
         return $this->hasMany(EvaluationRun::class);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'version' => 'integer',
+        ];
     }
 }

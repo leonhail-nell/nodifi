@@ -19,6 +19,7 @@ use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use RuntimeException;
 
 /**
@@ -39,23 +40,8 @@ class TraceRun extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'evaluation_run_id' => 'string',
-        'example_id' => 'string',
-        'turn_id' => 'string',
-        'step_type' => TraceStepType::class,
-        'input_data' => TraceInputData::class,
-        'output_data' => TraceOutputData::class,
-        'started_at' => 'datetime:Y-m-d H:i:s.u',
-        'finished_at' => 'datetime:Y-m-d H:i:s.u',
-        'interaction_message_id' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<EvaluationRun, $this>
+     * @return BelongsTo<EvaluationRun, $this>
      */
     public function evaluationRun()
     {
@@ -63,7 +49,7 @@ class TraceRun extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Example, $this>
+     * @return BelongsTo<Example, $this>
      */
     public function example()
     {
@@ -71,7 +57,7 @@ class TraceRun extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Turn, $this>
+     * @return BelongsTo<Turn, $this>
      */
     public function turn()
     {
@@ -207,5 +193,23 @@ class TraceRun extends Model
     public function scopeUserQuery(Builder $query): void
     {
         $query->where('step_type', TraceStepType::UserQuery);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'evaluation_run_id' => 'string',
+            'example_id' => 'string',
+            'turn_id' => 'string',
+            'step_type' => TraceStepType::class,
+            'input_data' => TraceInputData::class,
+            'output_data' => TraceOutputData::class,
+            'started_at' => 'datetime:Y-m-d H:i:s.u',
+            'finished_at' => 'datetime:Y-m-d H:i:s.u',
+            'interaction_message_id' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

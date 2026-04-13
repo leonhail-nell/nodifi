@@ -6,26 +6,16 @@ namespace App\Console\Commands;
 
 use App\Enums\PrivacyDisclosureStatus;
 use App\Models\Application\PrivacyDisclosure;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
 use function Laravel\Prompts\info;
 
+#[Signature('expire:privacy-disclosures')]
+#[Description('Mark all expiring privacy disclosures as expired')]
 class ExpirePrivacyDisclosures extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'expire:privacy-disclosures';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Mark all expiring privacy disclosures as expired';
-
     public function handle(): void
     {
         info('Expiring privacy disclosures');

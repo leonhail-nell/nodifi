@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
+use App\Enablement\Quotes\Contracts\DetailsQuote;
 use App\Enablement\Quotes\NullQuoteDetails;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -17,17 +18,8 @@ class ApplicationQuote extends Model
     use HasFactory;
     use HasSnowflakes;
 
-    /** @var array<string, string> */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'loan_calculator_id' => 'string',
-        'lender_comparison_id' => 'string',
-        'lender_id' => 'string',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -35,7 +27,7 @@ class ApplicationQuote extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\QuoteSetting, $this>
+     * @return BelongsTo<QuoteSetting, $this>
      */
     public function lenderComparison(): BelongsTo
     {
@@ -43,7 +35,7 @@ class ApplicationQuote extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Calculator, $this>
+     * @return BelongsTo<Calculator, $this>
      */
     public function loanCalculator(): BelongsTo
     {
@@ -61,9 +53,25 @@ class ApplicationQuote extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<never, \App\Enablement\Quotes\Contracts\DetailsQuote>
+     * Get the attributes that should be cast.
      *
-     * @throws \RuntimeException When this quote has neither a lender comparison nor loan calculator attached.
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'loan_calculator_id' => 'string',
+            'lender_comparison_id' => 'string',
+            'lender_id' => 'string',
+        ];
+    }
+
+    /**
+     * @return Attribute<never, DetailsQuote>
+     *
+     * @throws RuntimeException When this quote has neither a lender comparison nor loan calculator attached.
      */
     protected function details(): Attribute
     {
@@ -79,7 +87,7 @@ class ApplicationQuote extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<never, float|null>
+     * @return Attribute<never, float|null>
      */
     protected function balloonAmount(): Attribute
     {
@@ -89,7 +97,7 @@ class ApplicationQuote extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<never, float|null>
+     * @return Attribute<never, float|null>
      */
     protected function loanAmount(): Attribute
     {
@@ -99,7 +107,7 @@ class ApplicationQuote extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<never, int|null>
+     * @return Attribute<never, int|null>
      */
     protected function loanTerm(): Attribute
     {

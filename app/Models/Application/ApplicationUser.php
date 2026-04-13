@@ -11,12 +11,15 @@ class ApplicationUser extends Pivot
 {
     public $timestamps = true;
 
-    protected $casts = [
-        'fact_find_enabled' => 'boolean',
-    ];
-
     public function person(): BelongsTo
     {
         return $this->belongsTo(Person::class, 'person_id');
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'fact_find_enabled' => 'boolean',
+        ];
     }
 }

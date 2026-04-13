@@ -17,13 +17,13 @@ use App\Salesforce\Actions\UpdateContactAction;
 use App\Salesforce\Exceptions\UnexpectedRecordsException;
 use App\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
+#[Queue('nodificrm')]
 class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
 {
-    public $queue = 'nodificrm';
-
     public function __construct(public User $introducer, public User $owner) {}
 
     public function handle(

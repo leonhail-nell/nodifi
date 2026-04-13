@@ -37,23 +37,6 @@ class EventLog extends Model
         'created' => Created::class,
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'client_id' => 'string',
-        'user_id' => 'string',
-        'group_id' => 'string',
-        'application_id' => 'string',
-        'flow_id' => 'string',
-        'event_id' => 'string',
-        'ip' => 'string',
-        'meta' => 'json',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -99,7 +82,7 @@ class EventLog extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {
@@ -107,7 +90,7 @@ class EventLog extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -115,7 +98,7 @@ class EventLog extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Flow, $this>
+     * @return BelongsTo<Flow, $this>
      */
     public function flow(): BelongsTo
     {
@@ -123,7 +106,7 @@ class EventLog extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Event, $this>
+     * @return BelongsTo<Event, $this>
      */
     public function event(): BelongsTo
     {
@@ -131,10 +114,32 @@ class EventLog extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'group_id');
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'client_id' => 'string',
+            'user_id' => 'string',
+            'group_id' => 'string',
+            'application_id' => 'string',
+            'flow_id' => 'string',
+            'event_id' => 'string',
+            'ip' => 'string',
+            'meta' => 'json',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

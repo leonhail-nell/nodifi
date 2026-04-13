@@ -18,7 +18,7 @@ class AddGuarantorToRoleTreeController extends RoleTreeController
     {
         $part = AddApplicationPart::make($application)
             ->add($this->saveBusinessFromRequest(
-                business: $request->selectExisting ? Business::firstWhere('id', $request->businessId) : null,
+                business: $request->input('selectExisting') ? Business::firstWhere('id', $request->input('businessId')) : null,
                 application: $application,
                 request: $request,
             ))
@@ -30,7 +30,7 @@ class AddGuarantorToRoleTreeController extends RoleTreeController
 
         if ($request->has('purpose')) {
             $part->update([
-                'metadata->purpose' => $request->purpose ?: '',
+                'metadata->purpose' => $request->input('purpose') ?: '',
             ]);
         }
 

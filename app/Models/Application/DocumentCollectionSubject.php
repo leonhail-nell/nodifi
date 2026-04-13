@@ -23,17 +23,8 @@ class DocumentCollectionSubject extends Model
         'updated_at',
     ];
 
-    protected $casts = [
-        'id' => 'integer',
-        'business_id' => 'string',
-        'person_id' => 'string',
-        'document_collection_request_id' => 'integer',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     * @return BelongsTo<Person, $this>
      */
     public function person(): BelongsTo
     {
@@ -43,7 +34,7 @@ class DocumentCollectionSubject extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Business, $this>
+     * @return BelongsTo<Business, $this>
      */
     public function business(): BelongsTo
     {
@@ -53,7 +44,7 @@ class DocumentCollectionSubject extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\DocumentCollectionRequest, $this>
+     * @return BelongsTo<DocumentCollectionRequest, $this>
      */
     public function documentCollectionRequest(): BelongsTo
     {
@@ -63,7 +54,7 @@ class DocumentCollectionSubject extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\DocumentCollectionDocument, $this>
+     * @return HasMany<DocumentCollectionDocument, $this>
      */
     public function documents(): HasMany
     {
@@ -88,6 +79,18 @@ class DocumentCollectionSubject extends Model
         }
 
         return filled($this->person_id);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'business_id' => 'string',
+            'person_id' => 'string',
+            'document_collection_request_id' => 'integer',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function displayName(): Attribute

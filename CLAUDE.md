@@ -1,6 +1,6 @@
 # Nodifi Data Platform
 
-Finance broker platform connecting brokers, customers, and 20+ lending institutions. **Backend**: PHP 8.5, Laravel 12, MySQL (multi-database), Redis. **Frontend**: React 18, TypeScript 5.8, Material-UI 7, Vite 7, Bun 1.3.0.
+Finance broker platform connecting brokers, customers, and 20+ lending institutions. **Backend**: PHP 8.5, Laravel 13, MySQL (multi-database), Redis. **Frontend**: React 18, TypeScript 5.8, Material-UI 7, Vite 7, Bun 1.3.0.
 
 ## Development Commands
 
@@ -39,7 +39,7 @@ bun run build # Build all applications
 
 **Frontend** (React 18 + TypeScript + Vite 7): 4 portal apps (Customer, Introducer, Nodifi, AFX) built on shared packages (`@nodifi/*`: ui, auth, client-api, types, utils, paths, loaders).
 
-**Backend** (Laravel 11 + PHP 8.4): API layer (JSON:API v1, RESTful v2, External API) serving business domains (ApplicationForms, Lenders, Quotes, Documents, CRM, Insights).
+**Backend** (Laravel 13 + PHP 8.4): API layer (JSON:API v1, RESTful v2, External API) serving business domains (ApplicationForms, Lenders, Quotes, Documents, CRM, Insights).
 
 **Data Layer**: 3 MySQL databases - `default` (users, applications, lenders, config), `quotes` (rate tables, quote algorithms), `knowledge` (AWS Bedrock AI training data).
 

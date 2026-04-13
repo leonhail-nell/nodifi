@@ -15,11 +15,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Collection;
 
 /**
- * @property-read \App\Models\Application\Group $group
+ * @property-read Group $group
  * @property-read string $logo_path
- * @property \Illuminate\Support\Collection<array-key, \App\Enums\ReferralHubs\ReferralHubLoanType>|null $loan_types
+ * @property Collection<array-key, ReferralHubLoanType>|null $loan_types
  */
 class ReferralHub extends Model
 {
@@ -30,27 +31,7 @@ class ReferralHub extends Model
     protected $guarded = [];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'available' => 'boolean',
-        'open_for_new_agreements' => 'boolean',
-        'supports_co_pilot' => 'boolean',
-        'only_enterprise_accessible' => 'boolean',
-        'automatically_create_default_agreement' => 'boolean',
-        'loan_types' => AsEnumCollection::class.':'.ReferralHubLoanType::class,
-        'states' => AsEnumCollection::class.':'.AuState::class,
-        'phone' => 'string',
-        'email' => 'string',
-        'description' => 'string',
-        'enterprise_ids' => 'array',
-        'requires_credit_licensing' => 'boolean',
-        'priority' => 'integer',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ReferralHubAgreement, $this>
+     * @return HasMany<ReferralHubAgreement, $this>
      */
     public function agreements(): HasMany
     {
@@ -58,7 +39,7 @@ class ReferralHub extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ReferralHubFee, $this>
+     * @return HasMany<ReferralHubFee, $this>
      */
     public function fees(): HasMany
     {
@@ -66,7 +47,7 @@ class ReferralHub extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function group(): BelongsTo
     {
@@ -74,7 +55,7 @@ class ReferralHub extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ReferralHubAgreementTerms, $this>
+     * @return HasMany<ReferralHubAgreementTerms, $this>
      */
     public function terms(): HasMany
     {
@@ -143,7 +124,7 @@ class ReferralHub extends Model
     public function scopeWithActiveAgreementForGroup(Builder $query, Group $group): void
     {
         $query->whereHas('agreements', function (Builder $query) use ($group) {
-            /** @var \Illuminate\Database\Eloquent\Builder<\App\Models\Application\ReferralHubAgreement> $query */
+            /** @var \Illuminate\Database\Eloquent\Builder<ReferralHubAgreement> $query */
             $query->whereHas('group', function (Builder $query) use ($group) {
                 $query->where('id', $group->id);
             })->active();
@@ -158,6 +139,31 @@ class ReferralHub extends Model
     public function usesPsp(): bool
     {
         return $this->group->usesPsp();
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'available' => 'boolean',
+            'open_for_new_agreements' => 'boolean',
+            'supports_co_pilot' => 'boolean',
+            'only_enterprise_accessible' => 'boolean',
+            'automatically_create_default_agreement' => 'boolean',
+            'loan_types' => AsEnumCollection::class.':'.ReferralHubLoanType::class,
+            'states' => AsEnumCollection::class.':'.AuState::class,
+            'phone' => 'string',
+            'email' => 'string',
+            'description' => 'string',
+            'enterprise_ids' => 'array',
+            'requires_credit_licensing' => 'boolean',
+            'priority' => 'integer',
+        ];
     }
 
     protected function logoPath(): Attribute

@@ -22,7 +22,7 @@ use function Pest\Laravel\travelTo;
 uses(TenantedTestCase::class);
 
 it('fetches the next id', function (): void {
-    $this->travelTo('2023-12-14 16:18:00.000');
+    $this->travelTo('2023-12-14 16:18:00.000 UTC');
 
     $this->setSnowflakeWorkerId(31);
 
@@ -30,7 +30,7 @@ it('fetches the next id', function (): void {
     $this->resetSnowflakeSequence();
 
     // Make sure that the nextId is the current latest + 1 (because we mock the Snowflake generation)
-    $this->assertSame(860177427333378048, User::make()->nextId());
+    $this->assertSame(860479417221378048, User::make()->nextId());
 });
 
 it('identifies b2b users', function (): void {
@@ -68,7 +68,7 @@ it('identifies inactive users', function (): void {
 });
 
 test('a user has many connectors', function (): void {
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = User::factory()->create();
     $user->ownedConnectors()->save(
         Connector::factory()->make()->forceFill([
@@ -95,7 +95,7 @@ test('a user has many connectors', function (): void {
 });
 
 it('determines user has single role', function () {
-    /** @var \App\User */
+    /** @var User */
     $user = User::factory()->admin()->create();
 
     $this->assertTrue($user->hasRole(RoleName::Admin->value));

@@ -9,6 +9,7 @@ use Exception;
 use Illuminate\Auth\Access\AuthorizationException;
 use Throwable;
 
+/** @phpstan-consistent-constructor */
 abstract class CrmException extends Exception
 {
     use HasPrevious;
@@ -18,7 +19,6 @@ abstract class CrmException extends Exception
      */
     public static function notFound(string $id, ?Throwable $previous = null): static
     {
-        /** @phpstan-ignore-next-line */
         return new static(static::entityName()." [{$id}] not found.", 0, $previous);
     }
 

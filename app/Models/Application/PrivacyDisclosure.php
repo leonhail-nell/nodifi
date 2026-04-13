@@ -9,6 +9,7 @@ use App\Models\Application\Contracts\FamResource;
 use App\Models\Model;
 use App\Observers\Application\PrivacyDisclosureObserver;
 use App\User;
+use Carbon\CarbonInterface;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
@@ -20,9 +21,9 @@ use Illuminate\Support\Str;
 use Vinkla\Hashids\Facades\Hashids;
 
 /**
- * @property \Carbon\CarbonInterface|null $created_at
- * @property \Carbon\CarbonInterface|null $updated_at
- * @property-read \Carbon\CarbonInterface $expiration
+ * @property CarbonInterface|null $created_at
+ * @property CarbonInterface|null $updated_at
+ * @property-read CarbonInterface $expiration
  * @property-read string|null $name
  * @property-read string $short_url
  */
@@ -41,21 +42,7 @@ class PrivacyDisclosure extends Model implements FamResource
     protected $guarded = [];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'person_id' => 'string',
-        'loan_writer_id' => 'string',
-        'status' => PrivacyDisclosureStatus::class,
-        'sent_at' => 'datetime',
-        'signed_at' => 'datetime',
-        'expires_at' => 'date',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -63,7 +50,7 @@ class PrivacyDisclosure extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     * @return BelongsTo<Person, $this>
      */
     public function recipient(): BelongsTo
     {
@@ -71,7 +58,7 @@ class PrivacyDisclosure extends Model implements FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function loanWriter(): BelongsTo
     {
@@ -154,6 +141,25 @@ class PrivacyDisclosure extends Model implements FamResource
     public function isSent(): bool
     {
         return filled($this->sent_at);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'person_id' => 'string',
+            'loan_writer_id' => 'string',
+            'status' => PrivacyDisclosureStatus::class,
+            'sent_at' => 'datetime',
+            'signed_at' => 'datetime',
+            'expires_at' => 'date',
+        ];
     }
 
     protected function shortUrl(): Attribute

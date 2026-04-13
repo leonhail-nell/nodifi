@@ -37,7 +37,7 @@ it('syncs application information to a single opportunity without referrer group
             'instance_url' => 'https://fake.salesforce.com',
         ]),
         ExecuteQuery::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $query = $request->defaultQuery()['q'] ?? null;
@@ -150,7 +150,7 @@ it('syncs application information to an opportunity with no settlement date', fu
             'instance_url' => 'https://fake.salesforce.com',
         ]),
         ExecuteQuery::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $query = $request->defaultQuery()['q'] ?? null;
@@ -238,7 +238,7 @@ it('handles when no opportunity is not found', function () {
             'instance_url' => 'https://fake.salesforce.com',
         ]),
         ExecuteQuery::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $query = $request->defaultQuery()['q'] ?? null;
@@ -265,7 +265,7 @@ it('throws an error when more then two opportunity are found', function () {
             'instance_url' => 'https://fake.salesforce.com',
         ]),
         ExecuteQuery::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $query = $request->defaultQuery()['q'] ?? null;
@@ -333,7 +333,7 @@ it('maps a stage to valid substages', function (
             'instance_url' => 'https://fake.salesforce.com',
         ]),
         ExecuteQuery::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
             $query = $request->query()->get('q', '');
 
@@ -446,7 +446,7 @@ it('syncs the co-pilot relevant application data into NodifiCRM when referred by
             'instance_url' => 'https://fake.salesforce.com',
         ]),
         ExecuteQuery::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $query = $request->defaultQuery()['q'] ?? null;
@@ -575,7 +575,7 @@ it('syncs a co-pilot application into NodifiCRM when both referrer and hub oppor
             'instance_url' => 'https://fake.salesforce.com',
         ]),
         ExecuteQuery::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $query = $request->defaultQuery()['q'] ?? null;
@@ -642,7 +642,7 @@ it('syncs a co-pilot application into NodifiCRM when both referrer and hub oppor
                     'ApprovalDate__c' => null,
                     'PartnerSplit__c' => 0.0,
                 ],
-                default => throw new Exception("Unexpected opportunity ID: {$request->id}")
+                default => throw new Exception("Unexpected opportunity ID: {$request->input('id')}")
             };
 
             expect($request->getRequest()->body()->all())->toBe($expectedData);
@@ -736,7 +736,7 @@ it('syncs closed lost reason', function () {
             'instance_url' => 'https://fake.salesforce.com',
         ]),
         ExecuteQuery::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $query = $request->defaultQuery()['q'] ?? null;

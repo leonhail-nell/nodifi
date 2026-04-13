@@ -22,15 +22,8 @@ class Todo extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'completed' => 'boolean',
-        'created_by' => 'string',
-        'created_at' => 'datetime',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -38,10 +31,20 @@ class Todo extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function createdByUser(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'completed' => 'boolean',
+            'created_by' => 'string',
+            'created_at' => 'datetime',
+        ];
     }
 }

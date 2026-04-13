@@ -29,15 +29,7 @@ class LenderFacet extends Model
     ];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'classification' => Category::class,
-        'industry' => Industry::class,
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Knowledge\Lender, $this>
+     * @return BelongsTo<Lender, $this>
      */
     public function lender(): BelongsTo
     {
@@ -107,5 +99,18 @@ class LenderFacet extends Model
     public function isConsumer(): bool
     {
         return $this->applicant_type === static::APPLICANT_CONSUMER;
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'classification' => Category::class,
+            'industry' => Industry::class,
+        ];
     }
 }

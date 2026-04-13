@@ -10,7 +10,7 @@ use App\Enums\LenderSlug;
 class ResolveSupportedDirectIntegrations
 {
     /**
-     * @return \App\Enablement\DirectIntegrations\Support\SupportedDirectIntegration[]
+     * @return SupportedDirectIntegration[]
      */
     public function __invoke(): array
     {

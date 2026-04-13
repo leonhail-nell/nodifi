@@ -22,13 +22,13 @@ class ChangeStageAndStatusController extends Controller
     ) {
         $changeStatusAndStage(
             $application,
-            ApplicationStatus::from($request->status),
-            ApplicationStage::from($request->stage),
-            $request->settlementDate ? new CarbonImmutable($request->settlementDate) : null,
-            $request->submittedDate ? new CarbonImmutable($request->submittedDate) : null,
-            $request->approvedDate ? new CarbonImmutable($request->approvedDate) : null,
-            $request->closedDate ? new CarbonImmutable($request->closedDate) : null,
-            $request->closedReason ? ClosedReason::from($request->closedReason) : null,
+            ApplicationStatus::from($request->input('status')),
+            ApplicationStage::from($request->input('stage')),
+            $request->input('settlementDate') ? new CarbonImmutable($request->input('settlementDate')) : null,
+            $request->input('submittedDate') ? new CarbonImmutable($request->input('submittedDate')) : null,
+            $request->input('approvedDate') ? new CarbonImmutable($request->input('approvedDate')) : null,
+            $request->input('closedDate') ? new CarbonImmutable($request->input('closedDate')) : null,
+            $request->input('closedReason') ? ClosedReason::from($request->input('closedReason')) : null,
         );
 
         return response()->noContent();

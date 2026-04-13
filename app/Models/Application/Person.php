@@ -59,19 +59,19 @@ use Illuminate\Support\Str;
 
 /**
  * @property-read string $name
- * @property-read \Carbon\CarbonInterval $total_employment_history
- * @property-read \Carbon\CarbonInterval $total_occupancy_duration
- * @property-read \App\Models\Application\Address|null $current_address
- * @property-read \App\Models\Application\Employment|null $current_employment
- * @property-read \App\Models\Application\DocumentCollectionRequest|null $active_document_collection_request
- * @property-read \Illuminate\Support\Collection<\App\Models\Application\Income> $secondary_incomes
- * @property-read \App\Nodifi\Money\Money $total_monthly_income
+ * @property-read CarbonInterval $total_employment_history
+ * @property-read CarbonInterval $total_occupancy_duration
+ * @property-read Address|null $current_address
+ * @property-read Employment|null $current_employment
+ * @property-read DocumentCollectionRequest|null $active_document_collection_request
+ * @property-read Collection<Income> $secondary_incomes
+ * @property-read Money $total_monthly_income
  * @property-read string $display_name
- * @property-read \App\Enablement\Enums\IndividualDetailsStatus $privacy_disclosure_status
- * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $credit_guide_and_quote_status
- * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $fact_find_status
- * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $bid_status
- * @property-read \App\Enablement\Enums\IndividualDetailsStatus $broker_acknowledgement_status
+ * @property-read IndividualDetailsStatus $privacy_disclosure_status
+ * @property-read IndividualDetailsStatus|null $credit_guide_and_quote_status
+ * @property-read IndividualDetailsStatus|null $fact_find_status
+ * @property-read IndividualDetailsStatus|null $bid_status
+ * @property-read IndividualDetailsStatus $broker_acknowledgement_status
  * @property-read string|null $external_link
  * @property-read bool $fact_find_enabled
  */
@@ -200,87 +200,6 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
         'primary_business_location_id',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'individual_id' => 'string',
-        'application_id' => 'string',
-        'kind_id' => 'string',
-        'external_reference' => 'string',
-        'first_name' => 'string',
-        'middle_name' => 'string',
-        'last_name' => 'string',
-        'date_of_birth' => 'datetime:Y-m-d',
-        'marital_status' => 'string',
-        'number_of_dependants' => 'integer',
-        'age_of_dependants' => 'string',
-        'mobile_phone' => 'string',
-        'other_phone' => 'string',
-        'email' => 'string',
-        'primary_country_of_citizenship' => 'string',
-        'secondary_country_of_citizenship' => 'string',
-        'visa_expiry_date' => 'datetime:Y-m-d',
-        'previous_bankrupt' => 'string',
-        'bankruptcy_status' => BankruptcyStatus::class,
-        'bankruptcy_declared_date' => 'datetime:Y-m-d',
-        'bankruptcy_discharge_date' => 'datetime:Y-m-d',
-        'medicare_number' => 'string',
-        'medicare_expiry' => 'date:Y-m-d',
-        'medicare_colour_of_card' => 'string',
-        'medicare_position_on_card' => 'integer',
-        'drivers_licence_number' => 'string',
-        'drivers_licence_state' => 'string',
-        'drivers_licence_card_number' => 'string',
-        'drivers_licence_expiry' => 'datetime:Y-m-d',
-        'passport_number' => 'string',
-        'passport_expiry' => 'datetime:Y-m-d',
-        'passport_issue_date' => 'date:Y-m-d',
-        'passport_country_of_issue' => 'string',
-        'gender' => 'string',
-        'credit_status' => 'string',
-        'comprehensive_credit_score' => 'integer',
-        'comprehensive_credit_score_source' => 'string',
-        'visa' => 'string',
-        'lender' => 'array',
-        'lender_plenti_residency' => 'string',
-        'lender_plenti_forsee_repayment' => 'integer',
-        'lender_society_one_visa_status' => 'string',
-        'lender_pepper_residency' => 'string',
-        'lender_pepper_purpose' => 'string',
-        'lender_pepper_term_suit' => 'string',
-        'lender_pepper_term_suit_details' => 'string',
-        'lender_pepper_loan_looking_for' => 'array',
-        'lender_pepper_foreseeable_change' => 'integer',
-        'lender_pepper_change_expected' => 'string',
-        'lender_pepper_loan_repayment_after_change' => 'string',
-        'lender_pepper_increase_loan_amount' => 'integer',
-        'lender_pepper_is_balloon_payment' => 'integer',
-        'lender_pepper_balloon_payment' => 'string',
-        'lender_pepper_reduced_payment' => 'string',
-        'lender_pepper_detailed_reason_for_refinance' => 'string',
-        'lender_pepper_is_planning_to_retire' => 'integer',
-        'lender_pepper_response' => 'string',
-        'lender_pepper_details' => 'string',
-        'lender_pepper_relationship' => 'string',
-        'other_first_name' => 'string',
-        'other_middle_name' => 'string',
-        'other_last_name' => 'string',
-        'lender_wisr_bank_statement_preference' => 'string',
-        'lender_wisr_illion_document' => 'string',
-        'lender_wisr_has_significant_plan' => 'boolean',
-        'lender_wisr_expense_increase_short_term' => 'boolean',
-        'lender_wisr_expense_increase_long_term' => 'boolean',
-        'lender_wisr_income_decrease_short_term' => 'boolean',
-        'lender_wisr_income_decrease_long_term' => 'boolean',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'commercial_role' => 'string',
-        'is_sole_trader' => 'boolean',
-        'abn' => 'string',
-        'abn_registration_date' => 'date:Y-m-d',
-        'gst_registration_date' => 'date:Y-m-d',
-        'anzsic_code' => AnzsicCode::class,
-    ];
-
     public static function foreignKeyName()
     {
         return Person::FOREIGN_KEY_NAME;
@@ -318,7 +237,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @param  \App\Nodifi\Enum\Values\MedicareColourOfCard|string|null  $medicareColourOfCard
+     * @param  MedicareColourOfCard|string|null  $medicareColourOfCard
      *
      * @throws \BadMethodCallException
      */
@@ -336,7 +255,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @param  \App\Nodifi\Enum\Values\Country|string|null  $country
+     * @param  Country|string|null  $country
      *
      * @throws \BadMethodCallException
      */
@@ -354,7 +273,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Crm\Individual, $this>
+     * @return BelongsTo<Individual, $this>
      */
     public function individual(): BelongsTo
     {
@@ -364,7 +283,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     /**
      * Return application this person belongs to.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     #[LodataRelationship('Application')]
     public function application(): BelongsTo
@@ -375,7 +294,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     /**
      * Return incomes attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Income, $this>
+     * @return MorphToMany<Income, $this>
      */
     public function incomes(): MorphToMany
     {
@@ -383,7 +302,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Employment, $this>
+     * @return MorphToMany<Employment, $this>
      */
     public function employments(): MorphToMany
     {
@@ -393,7 +312,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     /**
      * Return assets attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Asset, $this>
+     * @return MorphToMany<Asset, $this>
      */
     public function assets(): MorphToMany
     {
@@ -403,7 +322,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     /**
      * Return liabilities attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Liability, $this>
+     * @return MorphToMany<Liability, $this>
      */
     public function liabilities(): MorphToMany
     {
@@ -413,7 +332,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     /**
      * Return expenses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Expense, $this>
+     * @return MorphToMany<Expense, $this>
      */
     public function expenses(): MorphToMany
     {
@@ -423,7 +342,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     /**
      * Return occupancies attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Occupancy, $this>
+     * @return HasMany<Occupancy, $this>
      */
     public function occupancies(): HasMany
     {
@@ -431,7 +350,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\PrivacyDisclosure, $this>
+     * @return HasOne<PrivacyDisclosure, $this>
      */
     public function privacyDisclosure(): HasOne
     {
@@ -439,7 +358,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\PrivacyDisclosure, $this>
+     * @return HasMany<PrivacyDisclosure, $this>
      */
     public function privacyDisclosures(): HasMany
     {
@@ -449,7 +368,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     /**
      * Return validations attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -459,7 +378,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     /**
      * Return kind attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     * @return BelongsTo<Kind, $this>
      */
     public function kind(): BelongsTo
     {
@@ -467,7 +386,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Part, $this>
+     * @return MorphMany<Part, $this>
      */
     public function parentParts(): MorphMany
     {
@@ -475,7 +394,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Commitment, $this>
+     * @return MorphToMany<Commitment, $this>
      */
     public function commitments(): MorphToMany
     {
@@ -483,7 +402,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Flex\FlowStatus, $this>
+     * @return MorphMany<FlowStatus, $this>
      */
     public function flowStatuses(): MorphMany
     {
@@ -491,7 +410,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Calculator, $this>
+     * @return MorphToMany<Calculator, $this>
      */
     public function calculators(): MorphToMany
     {
@@ -499,7 +418,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\BrokerAcknowledgement, $this>
+     * @return HasOne<BrokerAcknowledgement, $this>
      */
     public function brokerAcknowledgement(): HasOne
     {
@@ -507,7 +426,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\BrokerAcknowledgement, $this>
+     * @return HasMany<BrokerAcknowledgement, $this>
      */
     public function brokerAcknowledgements(): HasMany
     {
@@ -515,7 +434,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\BankStatementRequest, $this>
+     * @return HasMany<BankStatementRequest, $this>
      */
     public function bankStatementRequests(): HasMany
     {
@@ -523,7 +442,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\DocumentCollectionRequest, $this>
+     * @return HasMany<DocumentCollectionRequest, $this>
      */
     public function documentCollectionRequests(): HasMany
     {
@@ -531,7 +450,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\EquifaxReport, $this>
+     * @return BelongsToMany<EquifaxReport, $this>
      */
     public function equifaxReports(): BelongsToMany
     {
@@ -544,7 +463,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     * @return BelongsTo<Address, $this>
      */
     public function primaryBusinessLocation(): BelongsTo
     {
@@ -856,13 +775,97 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @throws \App\Exceptions\ApplicationException
+     * @throws ApplicationException
      */
     public function applicationOrFail(): Application
     {
         return filled($this->application)
             ? $this->application
             : throw ApplicationException::noApplication($this);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'individual_id' => 'string',
+            'application_id' => 'string',
+            'kind_id' => 'string',
+            'external_reference' => 'string',
+            'first_name' => 'string',
+            'middle_name' => 'string',
+            'last_name' => 'string',
+            'date_of_birth' => 'datetime:Y-m-d',
+            'marital_status' => 'string',
+            'number_of_dependants' => 'integer',
+            'age_of_dependants' => 'string',
+            'mobile_phone' => 'string',
+            'other_phone' => 'string',
+            'email' => 'string',
+            'primary_country_of_citizenship' => 'string',
+            'secondary_country_of_citizenship' => 'string',
+            'visa_expiry_date' => 'datetime:Y-m-d',
+            'previous_bankrupt' => 'string',
+            'bankruptcy_status' => BankruptcyStatus::class,
+            'bankruptcy_declared_date' => 'datetime:Y-m-d',
+            'bankruptcy_discharge_date' => 'datetime:Y-m-d',
+            'medicare_number' => 'string',
+            'medicare_expiry' => 'date:Y-m-d',
+            'medicare_colour_of_card' => 'string',
+            'medicare_position_on_card' => 'integer',
+            'drivers_licence_number' => 'string',
+            'drivers_licence_state' => 'string',
+            'drivers_licence_card_number' => 'string',
+            'drivers_licence_expiry' => 'datetime:Y-m-d',
+            'passport_number' => 'string',
+            'passport_expiry' => 'datetime:Y-m-d',
+            'passport_issue_date' => 'date:Y-m-d',
+            'passport_country_of_issue' => 'string',
+            'gender' => 'string',
+            'credit_status' => 'string',
+            'comprehensive_credit_score' => 'integer',
+            'comprehensive_credit_score_source' => 'string',
+            'visa' => 'string',
+            'lender' => 'array',
+            'lender_plenti_residency' => 'string',
+            'lender_plenti_forsee_repayment' => 'integer',
+            'lender_society_one_visa_status' => 'string',
+            'lender_pepper_residency' => 'string',
+            'lender_pepper_purpose' => 'string',
+            'lender_pepper_term_suit' => 'string',
+            'lender_pepper_term_suit_details' => 'string',
+            'lender_pepper_loan_looking_for' => 'array',
+            'lender_pepper_foreseeable_change' => 'integer',
+            'lender_pepper_change_expected' => 'string',
+            'lender_pepper_loan_repayment_after_change' => 'string',
+            'lender_pepper_increase_loan_amount' => 'integer',
+            'lender_pepper_is_balloon_payment' => 'integer',
+            'lender_pepper_balloon_payment' => 'string',
+            'lender_pepper_reduced_payment' => 'string',
+            'lender_pepper_detailed_reason_for_refinance' => 'string',
+            'lender_pepper_is_planning_to_retire' => 'integer',
+            'lender_pepper_response' => 'string',
+            'lender_pepper_details' => 'string',
+            'lender_pepper_relationship' => 'string',
+            'other_first_name' => 'string',
+            'other_middle_name' => 'string',
+            'other_last_name' => 'string',
+            'lender_wisr_bank_statement_preference' => 'string',
+            'lender_wisr_illion_document' => 'string',
+            'lender_wisr_has_significant_plan' => 'boolean',
+            'lender_wisr_expense_increase_short_term' => 'boolean',
+            'lender_wisr_expense_increase_long_term' => 'boolean',
+            'lender_wisr_income_decrease_short_term' => 'boolean',
+            'lender_wisr_income_decrease_long_term' => 'boolean',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+            'commercial_role' => 'string',
+            'is_sole_trader' => 'boolean',
+            'abn' => 'string',
+            'abn_registration_date' => 'date:Y-m-d',
+            'gst_registration_date' => 'date:Y-m-d',
+            'anzsic_code' => AnzsicCode::class,
+        ];
     }
 
     #[Scope]
@@ -1150,7 +1153,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<int, \App\Nodifi\Enum\Kinds\Part>, never>
+     * @return Attribute<Collection<int, Kinds\Part>, never>
      */
     protected function roles(): Attribute
     {
@@ -1164,7 +1167,7 @@ class Person extends Model implements CanHaveInsights, FamResource, Nameable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
+     * @return Attribute<bool, never>
      */
     protected function isLinkedToCrm(): Attribute
     {

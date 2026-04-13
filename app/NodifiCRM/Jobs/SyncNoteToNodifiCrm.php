@@ -8,13 +8,13 @@ use App\Models\Application\Application;
 use App\Models\Application\Note;
 use App\Salesforce\SalesforceApi;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
+#[Queue('nodificrm')]
 final class SyncNoteToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
-    public $queue = 'nodificrm';
-
     public function __construct(
         public Application $application,
         public Note $brokerNote,

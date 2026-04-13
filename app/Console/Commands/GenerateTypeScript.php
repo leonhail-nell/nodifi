@@ -4,27 +4,29 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use App\TypeScriptTransformer\EnumWriter;
+use App\TypeScriptTransformer\TypeWriter;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Spatie\TypeScriptTransformer\TypeScriptTransformer;
 use Spatie\TypeScriptTransformer\TypeScriptTransformerConfig;
 use Throwable;
 
+#[Signature('app:generate-typescript')]
+#[Description('Generates TypeScript types from PHP DTOs and enums.')]
 class GenerateTypeScript extends Command
 {
-    protected $signature = 'app:generate-typescript';
-
-    protected $description = 'Generates TypeScript types from PHP DTOs and enums.';
-
     public function handle(TypeScriptTransformerConfig $config): void
     {
         $this->info('Transforming PHP types to TypeScript typedefs for React.');
         $config->outputFile(resource_path('packages/nodifi-types/src/generated.d.ts'));
-        $config->writer(\App\TypeScriptTransformer\TypeWriter::class);
+        $config->writer(TypeWriter::class);
         $this->runTransformer($config);
 
         $this->info('Transforming PHP enums to TypeScript constants for React.');
         $config->outputFile(resource_path('packages/nodifi-types/src/enums.ts'));
-        $config->writer(\App\TypeScriptTransformer\EnumWriter::class);
+        $config->writer(EnumWriter::class);
         $this->runTransformer($config);
     }
 

@@ -23,15 +23,8 @@ class CommercialScenarioSecurity extends Model
         'id',
     ];
 
-    protected $casts = [
-        'id' => 'integer',
-        'key' => 'string',
-        'description' => 'string',
-        'comments' => 'string',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\CommercialScenario, $this>
+     * @return BelongsTo<CommercialScenario, $this>
      */
     public function commercialScenario(): BelongsTo
     {
@@ -39,7 +32,7 @@ class CommercialScenarioSecurity extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\CommercialScenarioEntity, $this>
+     * @return BelongsTo<CommercialScenarioEntity, $this>
      */
     public function commercialScenarioEntity(): BelongsTo
     {
@@ -47,7 +40,7 @@ class CommercialScenarioSecurity extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Business, $this>
+     * @return BelongsToMany<Business, $this>
      */
     public function businesses(): BelongsToMany
     {
@@ -55,7 +48,7 @@ class CommercialScenarioSecurity extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Person, $this>
+     * @return BelongsToMany<Person, $this>
      */
     public function people(): BelongsToMany
     {
@@ -63,7 +56,7 @@ class CommercialScenarioSecurity extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\CommercialScenarioFacility, $this>
+     * @return BelongsToMany<CommercialScenarioFacility, $this>
      */
     public function facilities(): BelongsToMany
     {
@@ -76,6 +69,16 @@ class CommercialScenarioSecurity extends Model
     public function secures(): BelongsToMany
     {
         return $this->facilities();
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'key' => 'string',
+            'description' => 'string',
+            'comments' => 'string',
+        ];
     }
 
     protected function ownerNames(): Attribute

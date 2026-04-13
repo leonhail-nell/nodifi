@@ -12,10 +12,13 @@ class AlexBankBaseRate extends Model
 {
     protected $table = 'alex_bank_auto_base_rates';
 
-    protected $casts = [
-        'category' => 'string',
-        'comprehensive_credit_score' => ComprehensiveCreditScoreRange::class,
-        'age' => VehicleAgeTerms::class,
-        'rate' => 'double',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'category' => 'string',
+            'comprehensive_credit_score' => ComprehensiveCreditScoreRange::class,
+            'age' => VehicleAgeTerms::class,
+            'rate' => 'double',
+        ];
+    }
 }

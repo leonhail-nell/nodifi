@@ -7,14 +7,14 @@ namespace App\NodifiCRM\Jobs;
 use App\Salesforce\SalesforceApi;
 use App\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Saloon\Exceptions\Request\RequestException;
 
+#[Queue('nodificrm')]
 class SyncUserStatusToNodifiCRM extends NodifiCrmJob implements ShouldQueue
 {
-    public $queue = 'nodificrm';
-
     public function __construct(public User $user) {}
 
     public function handle(

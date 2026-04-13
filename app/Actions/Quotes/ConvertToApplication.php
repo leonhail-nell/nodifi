@@ -16,13 +16,14 @@ use App\Nodifi\Enum\Values;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class ConvertToApplication
 {
     public function __construct(private Request $request) {}
 
     /**
-     * @throws \Symfony\Component\HttpKernel\Exception\HttpException With a bad request HTTP status when the selected lender is not available in the quote.
+     * @throws HttpException With a bad request HTTP status when the selected lender is not available in the quote.
      */
     public function __invoke(
         QuoteSetting $quoteSetting,
@@ -81,7 +82,7 @@ class ConvertToApplication
         $person->occupancies()->save($occupancy);
 
         if ($this->shouldAddRequestUserToApplication($quoteSetting)) {
-            $application->users()->save($this->request->user()); // @phpstan-ignore-line
+            $application->users()->save($this->request->authenticatedUser());
         }
 
         AddApplicationPart::make($application)

@@ -13,13 +13,13 @@ use App\NodifiCRM\Data\OpportunityContactRoleData;
 use App\NodifiCRM\Data\Organisation;
 use App\Salesforce\SalesforceApi;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
+#[Queue('nodificrm')]
 class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
 {
-    public $queue = 'nodificrm';
-
     private SalesforceApi $salesforceClient;
 
     public function __construct(public Application $application, public string $opportunityId) {}

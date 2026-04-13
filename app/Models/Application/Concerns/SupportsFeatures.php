@@ -7,6 +7,7 @@ use Illuminate\Contracts\Database\Eloquent\Builder;
 
 trait SupportsFeatures
 {
+    /** @return literal-string */
     public function featureField(): string
     {
         return 'features';
@@ -20,7 +21,7 @@ trait SupportsFeatures
     }
 
     /**
-     * @param  array<int, \BackedEnum>  $features
+     * @param  array<int, BackedEnum>  $features
      */
     public function supportsAll(array $features): bool
     {
@@ -28,7 +29,7 @@ trait SupportsFeatures
     }
 
     /**
-     * @param  array<int, \BackedEnum>  $features
+     * @param  array<int, BackedEnum>  $features
      */
     public function supportsAny(array $features): bool
     {
@@ -41,14 +42,14 @@ trait SupportsFeatures
     {
         $feature = $this->resolveFeatureValue($feature);
 
-        $query->whereRaw("{$this->featureField()} & ? = ?", [
+        $query->whereRaw($this->featureField().' & ? = ?', [
             $feature,
             $feature,
         ]);
     }
 
     /**
-     * @param  array<int, \BackedEnum>  $features
+     * @param  array<int, BackedEnum>  $features
      */
     public function scopeSupportsAll(Builder $query, array $features): void
     {
@@ -56,13 +57,13 @@ trait SupportsFeatures
     }
 
     /**
-     * @param  array<int, \BackedEnum>  $features
+     * @param  array<int, BackedEnum>  $features
      */
     public function scopeSupportsAny(Builder $query, array $features)
     {
         $query->where(function ($query) use ($features) {
             foreach ($features as $feature) {
-                $query->orWhereRaw("({$this->featureField()} & ? = ?)", [
+                $query->orWhereRaw('('.$this->featureField().' & ? = ?)', [
                     $feature->value,
                     $feature->value,
                 ]);
@@ -76,7 +77,7 @@ trait SupportsFeatures
     }
 
     /**
-     * @param  array<int, \BackedEnum>  $features
+     * @param  array<int, BackedEnum>  $features
      */
     private function calculateFeatureMask(array $features): int
     {

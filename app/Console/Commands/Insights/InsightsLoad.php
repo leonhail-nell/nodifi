@@ -8,15 +8,15 @@ use App\Models\Application\InsightsKnowledgeBaseChange;
 use App\Models\Knowledge\Lender;
 use App\Nodifi\BrokerBible\Actions\DownloadProductBibleSheets;
 use App\Nodifi\BrokerBible\Parser;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Arr;
 
+#[Signature('insights:load')]
+#[Description('Loads the product bible and generates rows into the staging table `insights_knowledge_base_changes`')]
 final class InsightsLoad extends Command
 {
-    protected $signature = 'insights:load';
-
-    protected $description = 'Loads the product bible and generates rows into the staging table `insights_knowledge_base_changes`';
-
     public function handle(DownloadProductBibleSheets $downloadProductBibleSheets): int
     {
         $this->processProductBibleSheets($downloadProductBibleSheets);

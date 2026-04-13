@@ -4,17 +4,15 @@ declare(strict_types=1);
 
 namespace App\Actions\Documents;
 
+use App\Actions\Action;
 use App\Enums\Document;
 use App\Models\Application\Application;
-use App\Nodifi\Concerns\Makeable;
 use App\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
-class DocumentsForApplication
+final class DocumentsForApplication extends Action
 {
-    use Makeable;
-
     /**
      * @return Illuminate\Support\Collection<array-key, App\Enums\Document>
      */

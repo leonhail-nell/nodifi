@@ -9,6 +9,7 @@ use App\Models\Concerns\CalculatesAge;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\IncomeAmounts\IncomeAmounts;
@@ -25,12 +26,12 @@ use Illuminate\Support\Str;
 
 /**
  * @property string|null $abn
- * @property \App\DataTransferObjects\Lender\Income $lender
+ * @property LenderIncome $lender
  * @property-read float $income_amount
- * @property-read \App\Nodifi\Enum\Values\Frequency|null $income_frequency
- * @property-read \App\Nodifi\Money\Money $monthly_amount
- * @property-read \App\Nodifi\Money\Money $total_monthly_amount
- * @property-read \Carbon\CarbonInterval $duration
+ * @property-read Frequency|null $income_frequency
+ * @property-read Money $monthly_amount
+ * @property-read Money $total_monthly_amount
+ * @property-read CarbonInterval $duration
  * @property-read int $months_active
  * @property-read int $duration_in_months
  * @property-read string $occupation
@@ -109,67 +110,6 @@ class Income extends Model
         'primary_income_split',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'kind_id' => 'string',
-        'abn' => 'string',
-        'additional_notes' => 'string',
-        'benefit_amount' => 'double',
-        'bonus_monthly_net' => 'double',
-        'business_name' => 'string',
-        'commission_monthly_net' => 'double',
-        'contact_person_direct_mobile' => 'string',
-        'employment_contact_phone' => 'string',
-        'depreciation' => 'double',
-        'employer_name' => 'string',
-        'employment_contact_person' => 'string',
-        'employment_job_status' => 'string',
-        'employment_on_probation' => 'string',
-        'end_date' => 'datetime:Y-m-d',
-        'gross_annual_income' => 'double',
-        'income_additional_comments' => 'string',
-        'income_period' => 'string',
-        'income_situation' => 'string',
-        'situation_casual_under_20_hours' => 'string',
-        'income_verification_method' => 'string',
-        'investment_income' => 'double',
-        'job_title' => 'string',
-        'nature_of_business' => 'string',
-        'net_income' => 'double',
-        'net_monthly_amount' => 'double',
-        'net_standard_pay' => 'double',
-        'no_income_reason' => 'string',
-        'other_benefit_description' => 'string',
-        'overtime_pay_monthly_net' => 'double',
-        'profit_before_tax_annual' => 'double',
-        'reporting_period' => 'string',
-        'revenue' => 'double',
-        'same_industry' => 'string',
-        'self_employed_date_registered_abn' => 'datetime:Y-m-d',
-        'self_employed_date_registered_gst' => 'datetime:Y-m-d',
-        'self_employed_gst_registered' => 'string',
-        'start_date' => 'datetime:Y-m-d',
-        'estimated_term_in_months' => 'integer',
-        'estimated_gap_before_in_weeks' => 'integer',
-        'work_allowance_net_monthly' => 'double',
-        'lender' => 'array',
-        'lender_plenti_industry' => 'string',
-        'lender_plenti_occupation' => 'string',
-        'lender_now_finance_partner_employed' => 'string',
-        'lender_pepper_industry' => 'string',
-        'lender_pepper_occupation' => 'string',
-        'lender_society_one_occupation' => 'string',
-        'lender_wisr_occupation' => 'string',
-        'lender_wisr_industry' => 'string',
-        'primary_income_split' => 'integer',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return Income::FOREIGN_KEY_NAME;
@@ -202,7 +142,7 @@ class Income extends Model
     /**
      * Return Application attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -212,7 +152,7 @@ class Income extends Model
     /**
      * Return businesses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Business, $this>
+     * @return MorphToMany<Business, $this>
      */
     public function businesses(): MorphToMany
     {
@@ -222,7 +162,7 @@ class Income extends Model
     /**
      * Return people attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Person, $this>
+     * @return MorphToMany<Person, $this>
      */
     public function people(): MorphToMany
     {
@@ -232,7 +172,7 @@ class Income extends Model
     /**
      * Return addresses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     * @return BelongsTo<Address, $this>
      */
     public function address(): BelongsTo
     {
@@ -242,7 +182,7 @@ class Income extends Model
     /**
      * Return assets attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Asset, $this>
+     * @return MorphToMany<Asset, $this>
      */
     public function assets(): MorphToMany
     {
@@ -252,7 +192,7 @@ class Income extends Model
     /**
      * Return validations attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -262,7 +202,7 @@ class Income extends Model
     /**
      * Return kind attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     * @return BelongsTo<Kind, $this>
      */
     public function kind(): BelongsTo
     {
@@ -382,6 +322,72 @@ class Income extends Model
     public function isSecondaryNonEmployed(): bool
     {
         return ! $this->isEmployed() && $this->isSecondary();
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'kind_id' => 'string',
+            'abn' => 'string',
+            'additional_notes' => 'string',
+            'benefit_amount' => 'double',
+            'bonus_monthly_net' => 'double',
+            'business_name' => 'string',
+            'commission_monthly_net' => 'double',
+            'contact_person_direct_mobile' => 'string',
+            'employment_contact_phone' => 'string',
+            'depreciation' => 'double',
+            'employer_name' => 'string',
+            'employment_contact_person' => 'string',
+            'employment_job_status' => 'string',
+            'employment_on_probation' => 'string',
+            'end_date' => 'datetime:Y-m-d',
+            'gross_annual_income' => 'double',
+            'income_additional_comments' => 'string',
+            'income_period' => 'string',
+            'income_situation' => 'string',
+            'situation_casual_under_20_hours' => 'string',
+            'income_verification_method' => 'string',
+            'investment_income' => 'double',
+            'job_title' => 'string',
+            'nature_of_business' => 'string',
+            'net_income' => 'double',
+            'net_monthly_amount' => 'double',
+            'net_standard_pay' => 'double',
+            'no_income_reason' => 'string',
+            'other_benefit_description' => 'string',
+            'overtime_pay_monthly_net' => 'double',
+            'profit_before_tax_annual' => 'double',
+            'reporting_period' => 'string',
+            'revenue' => 'double',
+            'same_industry' => 'string',
+            'self_employed_date_registered_abn' => 'datetime:Y-m-d',
+            'self_employed_date_registered_gst' => 'datetime:Y-m-d',
+            'self_employed_gst_registered' => 'string',
+            'start_date' => 'datetime:Y-m-d',
+            'estimated_term_in_months' => 'integer',
+            'estimated_gap_before_in_weeks' => 'integer',
+            'work_allowance_net_monthly' => 'double',
+            'lender' => 'array',
+            'lender_plenti_industry' => 'string',
+            'lender_plenti_occupation' => 'string',
+            'lender_now_finance_partner_employed' => 'string',
+            'lender_pepper_industry' => 'string',
+            'lender_pepper_occupation' => 'string',
+            'lender_society_one_occupation' => 'string',
+            'lender_wisr_occupation' => 'string',
+            'lender_wisr_industry' => 'string',
+            'primary_income_split' => 'integer',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function monthsActive(): Attribute

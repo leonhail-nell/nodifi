@@ -7,9 +7,10 @@ trait Makeable
     /**
      * Make a new instance of the using class.
      */
-    public static function make(...$arguments): static
+    public static function make(mixed ...$arguments): static
     {
-        /** @phpstan-ignore new.static */
-        return new static(...$arguments);
+        $class = static::class;
+
+        return new $class(...$arguments);
     }
 }

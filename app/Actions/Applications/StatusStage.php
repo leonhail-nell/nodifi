@@ -4,17 +4,15 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications;
 
+use App\Actions\Action;
 use App\Enums\Applications\ClosedReason;
 use App\Models\Application\Application;
-use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Carbon\CarbonInterface;
 
-class StatusStage
+final class StatusStage extends Action
 {
-    use Makeable;
-
     public function __invoke(
         Application $application,
         ApplicationStatus $status,

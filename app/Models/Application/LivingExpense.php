@@ -15,8 +15,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property \App\Nodifi\Enum\Values\Frequency $frequency
- * @property-read \App\Nodifi\Money\Money $monthly_amount
+ * @property Frequency $frequency
+ * @property-read Money $monthly_amount
  */
 class LivingExpense extends Model
 {
@@ -31,18 +31,7 @@ class LivingExpense extends Model
     ];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'expense_id' => 'string',
-        'type' => LivingExpenseType::class,
-        'frequency' => 'string',
-        'amount' => Casts\Money::class,
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Expense, $this>
+     * @return BelongsTo<Expense, $this>
      */
     public function expense(): BelongsTo
     {
@@ -52,6 +41,22 @@ class LivingExpense extends Model
     public function isType(LivingExpenseType ...$types): bool
     {
         return in_array($this->type, $types);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'expense_id' => 'string',
+            'type' => LivingExpenseType::class,
+            'frequency' => 'string',
+            'amount' => Casts\Money::class,
+        ];
     }
 
     protected function frequency(): Attribute

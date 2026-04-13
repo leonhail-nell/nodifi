@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\LaravelData\DataCollection;
 
 /**
- * @property-read \Spatie\LaravelData\DataCollection<\App\ReferralHubs\Data\ReferralFees\FlatFeeData|\App\ReferralHubs\Data\ReferralFees\PercentageFeeData>|null $fees
+ * @property-read DataCollection<FlatFeeData|PercentageFeeData>|null $fees
  */
 class ReferralHubFee extends Model
 {
@@ -26,23 +26,28 @@ class ReferralHubFee extends Model
     protected $guarded = [];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'referral_hub_id' => 'string',
-        'loan_type' => ReferralHubLoanType::class,
-        'fee_type' => ReferralHubFeeType::class,
-        'flat_fees' => DataCollection::class.':'.FlatFeeData::class,
-        'percentage_fees' => DataCollection::class.':'.PercentageFeeData::class,
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\ReferralHub, $this>
+     * @return BelongsTo<ReferralHub, $this>
      */
     public function referralHub(): BelongsTo
     {
         return $this->belongsTo(ReferralHub::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'referral_hub_id' => 'string',
+            'loan_type' => ReferralHubLoanType::class,
+            'fee_type' => ReferralHubFeeType::class,
+            'flat_fees' => DataCollection::class.':'.FlatFeeData::class,
+            'percentage_fees' => DataCollection::class.':'.PercentageFeeData::class,
+        ];
     }
 
     protected function fees(): Attribute

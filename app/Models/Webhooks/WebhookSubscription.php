@@ -30,23 +30,13 @@ class WebhookSubscription extends Model
         'events',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'user_id' => 'string',
-        'group_id' => 'string',
-        'events' => 'array',
-    ];
-
     public function scopeActive(Builder $query): void
     {
         $query->where('active', true);
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Webhooks\WebhookNotification, $this>
+     * @return HasMany<WebhookNotification, $this>
      */
     public function notifications(): HasMany
     {
@@ -54,7 +44,7 @@ class WebhookSubscription extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function group(): BelongsTo
     {
@@ -62,7 +52,7 @@ class WebhookSubscription extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {
@@ -72,5 +62,20 @@ class WebhookSubscription extends Model
     public function scopeForEvent(Builder $query, string $event): void
     {
         $query->whereJsonContains('events', $event);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'user_id' => 'string',
+            'group_id' => 'string',
+            'events' => 'array',
+        ];
     }
 }

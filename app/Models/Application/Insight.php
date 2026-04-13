@@ -12,7 +12,9 @@ use App\Insights\Data\EmploymentInsight;
 use App\Insights\Data\Insight as InsightData;
 use App\Insights\Enums\DataSource;
 use App\Insights\Enums\InsightType;
+use App\Models\Application\Contracts\CanHaveInsights;
 use App\Models\Model;
+use Database\Factories\Application\InsightFactory;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -22,11 +24,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Date;
 
 /**
- * @property-read  (\App\Models\Model&\App\Models\Application\Contracts\CanHaveInsights) $for
+ * @property-read  (Model&CanHaveInsights) $for
  */
 class Insight extends Model
 {
-    /** @use HasFactory<\Database\Factories\Application\InsightFactory> */
+    /** @use HasFactory<InsightFactory> */
     use HasFactory;
 
     use HasSnowflakes;
@@ -39,18 +41,8 @@ class Insight extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'for_id' => 'string',
-        'data_source' => DataSource::class,
-        'type' => InsightType::class,
-        'is_hidden' => 'boolean',
-        'is_applied' => 'boolean',
-        'data' => InsightData::class,
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -85,6 +77,19 @@ class Insight extends Model
     public function asEmployment(): EmploymentInsight
     {
         return $this->data;
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'for_id' => 'string',
+            'data_source' => DataSource::class,
+            'type' => InsightType::class,
+            'is_hidden' => 'boolean',
+            'is_applied' => 'boolean',
+            'data' => InsightData::class,
+        ];
     }
 
     protected function scopeHidden(Builder $query): Builder

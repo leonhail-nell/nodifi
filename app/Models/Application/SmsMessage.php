@@ -28,25 +28,7 @@ class SmsMessage extends Model
     ];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'individual_id' => 'string',
-        'recipient_id' => 'string',
-        'message' => 'string',
-        'mobile_number' => 'string',
-        'status' => SmsStatus::class,
-        'external_id' => 'string',
-        'sms_from_name' => 'string',
-        'delivered_on' => 'datetime',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -54,7 +36,7 @@ class SmsMessage extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Crm\Individual, $this>
+     * @return BelongsTo<Individual, $this>
      */
     public function individual(): BelongsTo
     {
@@ -62,7 +44,7 @@ class SmsMessage extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     * @return BelongsTo<Person, $this>
      */
     public function recipient(): BelongsTo
     {
@@ -73,5 +55,28 @@ class SmsMessage extends Model
     {
         $query->where('status', SmsStatus::Sending)
             ->whereNotNull('external_id');
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'individual_id' => 'string',
+            'recipient_id' => 'string',
+            'message' => 'string',
+            'mobile_number' => 'string',
+            'status' => SmsStatus::class,
+            'external_id' => 'string',
+            'sms_from_name' => 'string',
+            'delivered_on' => 'datetime',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

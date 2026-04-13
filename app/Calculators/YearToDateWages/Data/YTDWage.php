@@ -26,12 +26,12 @@ class YTDWage extends Data
     public static function fromRequest(YTDWageCalculatorRequest $request): self
     {
         return new static(
-            financialYearStart: Date::parse("{$request->financial_year_start}-07-01"),
-            paidToDate: Date::parse($request->paid_to_date),
-            frequency: Frequency::from($request->frequency),
-            type: Type::from($request->type),
-            income: Money::make($request->income),
-            midYearStartDate: $request->mid_year_start_date ? Date::parse($request->mid_year_start_date) : null,
+            financialYearStart: Date::parse("{$request->input('financial_year_start')}-07-01"),
+            paidToDate: Date::parse($request->input('paid_to_date')),
+            frequency: Frequency::from($request->input('frequency')),
+            type: Type::from($request->input('type')),
+            income: Money::make($request->input('income')),
+            midYearStartDate: $request->input('mid_year_start_date') ? Date::parse($request->input('mid_year_start_date')) : null,
         );
     }
 }

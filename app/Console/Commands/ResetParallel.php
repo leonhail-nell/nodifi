@@ -5,15 +5,15 @@ declare(strict_types=1);
 namespace App\Console\Commands;
 
 use Fidry\CpuCoreCounter\CpuCoreCounter;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
+#[Signature('test:reset-parallel')]
+#[Description('Resets test databases when performing parallel testing')]
 final class ResetParallel extends Command
 {
-    protected $signature = 'test:reset-parallel';
-
-    protected $description = 'Resets test databases when performing parallel testing';
-
     private $connections = [
         'nodifi',
         'quotes',

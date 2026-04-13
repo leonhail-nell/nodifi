@@ -7,6 +7,8 @@ namespace App\Models\Evaluations;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Turn extends Model
 {
@@ -21,13 +23,8 @@ class Turn extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'example_id' => 'string',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Example, $this>
+     * @return BelongsTo<Example, $this>
      */
     public function example()
     {
@@ -35,10 +32,18 @@ class Turn extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<TraceRun, $this>
+     * @return HasMany<TraceRun, $this>
      */
     public function traceRuns()
     {
         return $this->hasMany(TraceRun::class);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'example_id' => 'string',
+        ];
     }
 }

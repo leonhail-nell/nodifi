@@ -7,6 +7,7 @@ namespace App\Models\Application;
 use App\Models\Model;
 use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\User;
+use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,13 +18,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property-read \App\Models\Application\ReferralHub $referralHub
- * @property-read \App\Models\Application\Group $group
- * @property-read \App\Models\Application\ReferralHubAgreementTerms $terms
+ * @property-read ReferralHub $referralHub
+ * @property-read Group $group
+ * @property-read ReferralHubAgreementTerms $terms
  * @property-read string|null $document_url
- * @property-read \Carbon\CarbonImmutable|null $terminated_at
- * @property-read \Carbon\CarbonImmutable|null $executed_at
- * @property-read \Carbon\CarbonImmutable|null $deleted_at
+ * @property-read CarbonImmutable|null $terminated_at
+ * @property-read CarbonImmutable|null $executed_at
+ * @property-read CarbonImmutable|null $deleted_at
  */
 class ReferralHubAgreement extends Model
 {
@@ -35,21 +36,7 @@ class ReferralHubAgreement extends Model
     protected $guarded = [];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'group_id' => 'string',
-        'created_by_id' => 'string',
-        'executed_by_id' => 'string',
-        'terminated_by_id' => 'string',
-        'executed_at' => 'datetime',
-        'terminated_at' => 'datetime',
-        'deleted_at' => 'datetime',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function createdBy(): BelongsTo
     {
@@ -57,7 +44,7 @@ class ReferralHubAgreement extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function executedBy(): BelongsTo
     {
@@ -65,7 +52,7 @@ class ReferralHubAgreement extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ReferralHubAgreementFee, $this>
+     * @return HasMany<ReferralHubAgreementFee, $this>
      */
     public function fees(): HasMany
     {
@@ -73,7 +60,7 @@ class ReferralHubAgreement extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function group(): BelongsTo
     {
@@ -81,7 +68,7 @@ class ReferralHubAgreement extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\ReferralHub, $this>
+     * @return BelongsTo<ReferralHub, $this>
      */
     public function referralHub(): BelongsTo
     {
@@ -89,7 +76,7 @@ class ReferralHubAgreement extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function terminatedBy(): BelongsTo
     {
@@ -97,7 +84,7 @@ class ReferralHubAgreement extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\ReferralHubAgreementTerms, $this>
+     * @return BelongsTo<ReferralHubAgreementTerms, $this>
      */
     public function terms(): BelongsTo
     {
@@ -149,6 +136,26 @@ class ReferralHubAgreement extends Model
         return is_null($this->executed_at)
             && is_null($this->terminated_at)
             && is_null($this->deleted_at);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'group_id' => 'string',
+            'referral_hub_agreement_terms_id' => 'string',
+            'created_by_id' => 'string',
+            'executed_by_id' => 'string',
+            'terminated_by_id' => 'string',
+            'executed_at' => 'datetime',
+            'terminated_at' => 'datetime',
+            'deleted_at' => 'datetime',
+        ];
     }
 
     protected function documentUrl(): Attribute

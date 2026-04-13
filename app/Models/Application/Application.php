@@ -14,7 +14,6 @@ use App\Enums\LoanTerm;
 use App\Enums\ReferralType;
 use App\Enums\TermSlug;
 use App\Exceptions\ApplicationException;
-
 use App\Models\Concerns\CastsEnums;
 use App\Models\Concerns\HasScratchpad;
 use App\Models\Crm\RelatedContact;
@@ -37,6 +36,7 @@ use App\Observers\Application\ApplicationObserver;
 use App\Role;
 use App\User;
 use App\Webhooks\Observers\ApplicationObserver as WebhookApplicationObserver;
+use Carbon\CarbonInterface;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
@@ -50,7 +50,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
@@ -64,26 +63,26 @@ use Spatie\Activitylog\Traits\LogsActivity;
 /**
  * @property string $guid
  * @property string|null $enquiry_reference
- * @property \App\Nodifi\Enum\Values\ApplicationType|null $type
- * @property-read \App\Enums\ReferralType $referral_type
- * @property-read \App\User|null $loan_writer
+ * @property ApplicationType|null $type
+ * @property-read ReferralType $referral_type
+ * @property-read User|null $loan_writer
  * @property-read string|null $sms_sender
  * @property-read bool $is_archived
- * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $bid_status
- * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $cpd_status
- * @property-read \App\Nodifi\Enum\ApplicantType|null $applicant_type
- * @property-read \Carbon\CarbonInterface|null $actual_early_payout_date
- * @property-read \App\Models\Application\ReferralHubAgreement|null $associated_referral_hub_agreement
- * @property-read \App\Nodifi\Money\Money $purchase_deposit_trade_in_amount
- * @property-read \App\Nodifi\Money\Money $purchase_payment_payout_amount
- * @property-read \App\Nodifi\Money\Money $purchase_price
- * @property-read \App\Nodifi\Money\Money $purchase_deposit
- * @property-read \App\Nodifi\Money\Money $purchase_trade_in_amount
- * @property-read \App\Nodifi\Money\Money $purchase_payout_amount
- * @property-read \App\Nodifi\Money\Money $upfront_policies_amount
- * @property-read \App\Nodifi\Money\Money $financed_policies_amount
- * @property-read \App\Enums\Applications\ApplicationFormType|null $application_form_type
- * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Person> $fact_find_applicants
+ * @property-read IndividualDetailsStatus|null $bid_status
+ * @property-read IndividualDetailsStatus|null $cpd_status
+ * @property-read ApplicantType|null $applicant_type
+ * @property-read CarbonInterface|null $actual_early_payout_date
+ * @property-read ReferralHubAgreement|null $associated_referral_hub_agreement
+ * @property-read Money $purchase_deposit_trade_in_amount
+ * @property-read Money $purchase_payment_payout_amount
+ * @property-read Money $purchase_price
+ * @property-read Money $purchase_deposit
+ * @property-read Money $purchase_trade_in_amount
+ * @property-read Money $purchase_payout_amount
+ * @property-read Money $upfront_policies_amount
+ * @property-read Money $financed_policies_amount
+ * @property-read ApplicationFormType|null $application_form_type
+ * @property-read Collection<array-key, Person> $fact_find_applicants
  * @property float $actual_partner_split
  * @property string|null $name
  * @property string $display_name
@@ -156,52 +155,6 @@ class Application extends Model
         'actual_partner_split',
         'approval_conditions',
         'settlement_conditions',
-    ];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'guid' => 'string',
-        'enquiry_reference' => 'string',
-        'description' => 'string',
-        'group_id' => 'string',
-        'owner_user_id' => 'string',
-        'clone' => 'integer',
-        'source_application_id' => 'string',
-        'meta_data' => 'json',
-        'tnf' => 'integer',
-        'hybrid_tnf' => 'integer',
-        'target' => 'string',
-        'source_external_reference' => 'string',
-        'edited' => 'integer',
-        'locked' => 'integer',
-        'type' => 'string',
-        'status' => 'string',
-        'stage' => 'string',
-        'credit_officer_name' => 'string',
-        'credit_officer_user_id' => 'string',
-        'settlement_officer_name' => 'string',
-        'settlement_date' => 'date:Y-m-d',
-        'approval_date' => 'date:Y-m-d',
-        'closed_date' => 'date:Y-m-d',
-        'approval_condition' => 'string',
-        'settlement_docs_req' => 'string',
-        'submitted_to_assister_date' => 'date:Y-m-d',
-        'submitted_to_lender_date' => 'date:Y-m-d',
-        'closed_reason' => ClosedReason::class,
-        'lender' => 'array',
-        'notes' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'archived_at' => 'datetime',
-        'referred_by_id' => 'string',
-        'referred_by_support_id' => 'string',
-        'referred_to_id' => 'string',
-        'actual_early_payout_date' => 'date:Y-m-d',
-        'engagement_external_reference' => 'string',
-        'fact_find_locked' => 'boolean',
     ];
 
     public static function foreignKeyName()
@@ -310,7 +263,7 @@ class Application extends Model
     }
 
     /**
-     * @param  \App\Nodifi\Enum\Values\ApplicationStage|string|null  $stage
+     * @param  ApplicationStage|string|null  $stage
      *
      * @throws \BadMethodCallException
      */
@@ -328,7 +281,7 @@ class Application extends Model
     }
 
     /**
-     * @param  \App\Nodifi\Enum\Values\ApplicationStatus|string|null  $status
+     * @param  ApplicationStatus|string|null  $status
      *
      * @throws \BadMethodCallException
      */
@@ -346,7 +299,7 @@ class Application extends Model
     }
 
     /**
-     * @param  \App\Nodifi\Enum\Values\ApplicationTarget|string|null  $target
+     * @param  ApplicationTarget|string|null  $target
      *
      * @throws \BadMethodCallException
      */
@@ -364,7 +317,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function owner(): BelongsTo
     {
@@ -372,7 +325,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\User, $this, \App\Models\Application\ApplicationUser>
+     * @return BelongsToMany<User, $this, ApplicationUser>
      */
     public function users(): BelongsToMany
     {
@@ -388,7 +341,7 @@ class Application extends Model
     /**
      * Return loan attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\Loan, $this>
+     * @return HasOne<Loan, $this>
      */
     public function loan(): HasOne
     {
@@ -398,7 +351,7 @@ class Application extends Model
     /**
      * Return box attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\Box, $this>
+     * @return HasOne<Box, $this>
      */
     public function box(): HasOne
     {
@@ -406,7 +359,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\CreditProposalDisclosure, $this>
+     * @return HasOne<CreditProposalDisclosure, $this>
      */
     public function creditProposalDisclosure(): HasOne
     {
@@ -414,7 +367,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\CreditProposalDisclosure, $this>
+     * @return HasMany<CreditProposalDisclosure, $this>
      */
     public function creditProposalDisclosures(): HasMany
     {
@@ -422,7 +375,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\PrivacyDisclosure, $this>
+     * @return HasMany<PrivacyDisclosure, $this>
      */
     public function privacyDisclosures(): HasMany
     {
@@ -430,7 +383,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\BrokerAcknowledgement, $this>
+     * @return HasMany<BrokerAcknowledgement, $this>
      */
     public function brokerAcknowledgements(): HasMany
     {
@@ -438,7 +391,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Purchase, $this>
+     * @return HasMany<Purchase, $this>
      */
     public function purchasesAndPolicies(): HasMany
     {
@@ -448,7 +401,7 @@ class Application extends Model
     /**
      * Return purchases attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Purchase, $this>
+     * @return HasMany<Purchase, $this>
      */
     public function purchases(): HasMany
     {
@@ -458,7 +411,7 @@ class Application extends Model
     /**
      * Return policies attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Purchase, $this>
+     * @return HasMany<Purchase, $this>
      */
     public function policies(): HasMany
     {
@@ -468,7 +421,7 @@ class Application extends Model
     /**
      * Return addresses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Address, $this>
+     * @return HasMany<Address, $this>
      */
     public function addresses(): HasMany
     {
@@ -478,7 +431,7 @@ class Application extends Model
     /**
      * Return occupancies attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Occupancy, $this>
+     * @return HasMany<Occupancy, $this>
      */
     public function occupancies(): HasMany
     {
@@ -488,7 +441,7 @@ class Application extends Model
     /**
      * Return people attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Person, $this>
+     * @return HasMany<Person, $this>
      */
     public function people(): HasMany
     {
@@ -496,7 +449,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Person>
+     * @return Collection<Person>
      */
     public function peopleOnPartTree(): Collection
     {
@@ -506,7 +459,7 @@ class Application extends Model
     /**
      * Return businesses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Business, $this>
+     * @return HasMany<Business, $this>
      */
     public function businesses(): HasMany
     {
@@ -514,7 +467,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Business>
+     * @return Collection<Business>
      */
     public function businessesOnPartTree(): Collection
     {
@@ -522,7 +475,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Trust, $this>
+     * @return HasMany<Trust, $this>
      */
     public function trusts(): HasMany
     {
@@ -532,7 +485,7 @@ class Application extends Model
     /**
      * Return occupancies attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Reference, $this>
+     * @return HasMany<Reference, $this>
      */
     public function references(): HasMany
     {
@@ -542,7 +495,7 @@ class Application extends Model
     /**
      * Return assets attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Asset, $this>
+     * @return HasMany<Asset, $this>
      */
     public function assets(): HasMany
     {
@@ -552,7 +505,7 @@ class Application extends Model
     /**
      * Return liabilities attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Liability, $this>
+     * @return HasMany<Liability, $this>
      */
     public function liabilities(): HasMany
     {
@@ -562,7 +515,7 @@ class Application extends Model
     /**
      * Return incomes attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Income, $this>
+     * @return HasMany<Income, $this>
      */
     public function incomes(): HasMany
     {
@@ -570,7 +523,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Employment, $this>
+     * @return HasMany<Employment, $this>
      */
     public function employments(): HasMany
     {
@@ -580,7 +533,7 @@ class Application extends Model
     /**
      * Return expenses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Expense, $this>
+     * @return HasMany<Expense, $this>
      */
     public function expenses(): HasMany
     {
@@ -590,7 +543,7 @@ class Application extends Model
     /**
      * Return validations attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Validation, $this>
+     * @return HasMany<Validation, $this>
      */
     public function validations(): HasMany
     {
@@ -598,7 +551,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function group(): BelongsTo
     {
@@ -606,7 +559,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\FlowStatus, $this>
+     * @return HasMany<FlowStatus, $this>
      */
     public function flowStatuses(): HasMany
     {
@@ -614,7 +567,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\App\Models\Flex\StepStatus, \App\Models\Flex\FlowStatus, $this>
+     * @return HasManyThrough<StepStatus, FlowStatus, $this>
      */
     public function stepStatuses(): HasManyThrough
     {
@@ -622,7 +575,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Part, $this>
+     * @return HasMany<Part, $this>
      */
     public function parts(): HasMany
     {
@@ -655,7 +608,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EventLog, $this>
+     * @return HasMany<EventLog, $this>
      */
     public function eventLogs(): HasMany
     {
@@ -663,7 +616,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\Sub, $this>
+     * @return HasOne<Sub, $this>
      */
     public function sub(): HasOne
     {
@@ -671,7 +624,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\Bid, $this>
+     * @return HasOne<Bid, $this>
      */
     public function bid(): HasOne
     {
@@ -679,7 +632,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Bid, $this>
+     * @return HasMany<Bid, $this>
      */
     public function bids(): HasMany
     {
@@ -687,7 +640,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\App\Models\Application\BidLender, \App\Models\Application\Bid, $this>
+     * @return HasManyThrough<BidLender, Bid, $this>
      */
     public function bidLenders(): HasManyThrough
     {
@@ -695,7 +648,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\Lead, $this>
+     * @return HasOne<Lead, $this>
      */
     public function lead(): HasOne
     {
@@ -703,7 +656,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Lead, $this>
+     * @return HasMany<Lead, $this>
      */
     public function leads(): HasMany
     {
@@ -711,7 +664,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\Calculation, $this>
+     * @return HasOne<Calculation, $this>
      */
     public function calculation(): HasOne
     {
@@ -719,7 +672,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphOne<\App\Models\Application\Quote, $this>
+     * @return MorphOne<Quote, $this>
      */
     public function quote(): MorphOne
     {
@@ -727,7 +680,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\MappingResult, $this>
+     * @return HasMany<MappingResult, $this>
      */
     public function mappingResults(): HasMany
     {
@@ -735,7 +688,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\FileNote, $this>
+     * @return HasMany<FileNote, $this>
      */
     public function fileNotes(): HasMany
     {
@@ -743,7 +696,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Commitment, $this>
+     * @return HasMany<Commitment, $this>
      */
     public function commitments(): HasMany
     {
@@ -751,7 +704,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\AssisterSubmission, $this>
+     * @return HasMany<AssisterSubmission, $this>
      */
     public function assisterSubmissions(): HasMany
     {
@@ -759,7 +712,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\LenderSubmission, $this>
+     * @return HasOne<LenderSubmission, $this>
      */
     public function lenderSubmission(): HasOne
     {
@@ -767,7 +720,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\LenderSubmission, $this>
+     * @return HasMany<LenderSubmission, $this>
      */
     public function lenderSubmissions(): HasMany
     {
@@ -775,7 +728,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\CommercialScenario, $this>
+     * @return HasMany<CommercialScenario, $this>
      */
     public function commercialScenarios(): HasMany
     {
@@ -793,7 +746,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\FinancialLog, $this>
+     * @return HasMany<FinancialLog, $this>
      */
     public function financialLogs(): HasMany
     {
@@ -801,7 +754,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\SmsMessage, $this>
+     * @return HasMany<SmsMessage, $this>
      */
     public function smsMessages(): HasMany
     {
@@ -809,7 +762,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EquifaxReport, $this>
+     * @return HasMany<EquifaxReport, $this>
      */
     public function equifaxReports(): HasMany
     {
@@ -817,7 +770,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\BankStatementRequest, $this>
+     * @return HasMany<BankStatementRequest, $this>
      */
     public function bankStatementRequests(): HasMany
     {
@@ -825,7 +778,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\DocumentCollectionRequest, $this>
+     * @return HasMany<DocumentCollectionRequest, $this>
      */
     public function documentCollectionRequests(): HasMany
     {
@@ -1514,7 +1467,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function creditOfficer(): BelongsTo
     {
@@ -1629,7 +1582,7 @@ class Application extends Model
             return null;
         }
 
-        /** @var \App\Models\Application\Person|null */
+        /** @var Person|null */
         return $this->users
             ->firstWhere('id', $user->id)
             ?->getRelationValue('pivot')
@@ -1674,7 +1627,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Models\Application\CommercialEnquiry, $this>
+     * @return HasOne<CommercialEnquiry, $this>
      */
     public function commercialEnquiry(): HasOne
     {
@@ -1682,7 +1635,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\CreditPaper, $this>
+     * @return HasMany<CreditPaper, $this>
      */
     public function creditPapers(): HasMany
     {
@@ -1690,7 +1643,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Calculator, $this>
+     * @return HasMany<Calculator, $this>
      */
     public function calculators(): HasMany
     {
@@ -1698,7 +1651,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ApplicationQuote, $this>
+     * @return HasMany<ApplicationQuote, $this>
      */
     public function applicationQuotes(): HasMany
     {
@@ -1706,7 +1659,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\ReferralHub, $this>
+     * @return BelongsTo<ReferralHub, $this>
      */
     public function referredTo(): BelongsTo
     {
@@ -1714,7 +1667,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function referredBy(): BelongsTo
     {
@@ -1722,7 +1675,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function referredBySupport(): BelongsTo
     {
@@ -1730,7 +1683,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Insight, $this>
+     * @return HasMany<Insight, $this>
      */
     public function insights(): HasMany
     {
@@ -1738,7 +1691,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\RelatedContact, $this>
+     * @return HasMany<RelatedContact, $this>
      */
     public function relatedContacts(): HasMany
     {
@@ -1774,7 +1727,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Note, $this>
+     * @return MorphMany<Note, $this>
      */
     public function brokerNotes(): MorphMany
     {
@@ -1782,7 +1735,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Todo, $this>
+     * @return HasMany<Todo, $this>
      */
     public function todos(): HasMany
     {
@@ -1804,7 +1757,7 @@ class Application extends Model
     }
 
     /**
-     * @throws \App\Exceptions\ApplicationException
+     * @throws ApplicationException
      */
     public function groupOrFail(): Group
     {
@@ -1814,7 +1767,7 @@ class Application extends Model
     }
 
     /**
-     * @throws \App\Exceptions\ApplicationException
+     * @throws ApplicationException
      */
     public function loanOrFail(): Loan
     {
@@ -1824,7 +1777,7 @@ class Application extends Model
     }
 
     /**
-     * @throws \App\Exceptions\ApplicationException
+     * @throws ApplicationException
      */
     public function leadOrFail(): Lead
     {
@@ -1834,7 +1787,58 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'guid' => 'string',
+            'enquiry_reference' => 'string',
+            'description' => 'string',
+            'group_id' => 'string',
+            'owner_user_id' => 'string',
+            'clone' => 'integer',
+            'source_application_id' => 'string',
+            'meta_data' => 'json',
+            'tnf' => 'integer',
+            'hybrid_tnf' => 'integer',
+            'target' => 'string',
+            'source_external_reference' => 'string',
+            'edited' => 'integer',
+            'locked' => 'integer',
+            'type' => 'string',
+            'status' => 'string',
+            'stage' => 'string',
+            'credit_officer_name' => 'string',
+            'credit_officer_user_id' => 'string',
+            'settlement_officer_name' => 'string',
+            'settlement_date' => 'date:Y-m-d',
+            'approval_date' => 'date:Y-m-d',
+            'closed_date' => 'date:Y-m-d',
+            'approval_condition' => 'string',
+            'settlement_docs_req' => 'string',
+            'submitted_to_assister_date' => 'date:Y-m-d',
+            'submitted_to_lender_date' => 'date:Y-m-d',
+            'closed_reason' => ClosedReason::class,
+            'lender' => 'array',
+            'notes' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+            'archived_at' => 'datetime',
+            'referred_by_id' => 'string',
+            'referred_by_support_id' => 'string',
+            'referred_to_id' => 'string',
+            'actual_early_payout_date' => 'date:Y-m-d',
+            'engagement_external_reference' => 'string',
+            'fact_find_locked' => 'boolean',
+        ];
+    }
+
+    /**
+     * @return Attribute<bool, never>
      */
     protected function isArchived(): Attribute
     {
@@ -1954,7 +1958,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\User|null, never>
+     * @return Attribute<User|null, never>
      */
     protected function loanWriter(): Attribute
     {
@@ -2102,7 +2106,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string|null, string|null>
+     * @return Attribute<string|null, string|null>
      */
     protected function approvalConditions(): Attribute
     {
@@ -2115,7 +2119,7 @@ class Application extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string|null, string|null>
+     * @return Attribute<string|null, string|null>
      */
     protected function settlementConditions(): Attribute
     {

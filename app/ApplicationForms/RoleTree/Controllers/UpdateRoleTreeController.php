@@ -13,7 +13,7 @@ class UpdateRoleTreeController
     public function __invoke(Request $request, Application $application)
     {
         if ($request->has('consolidatedGroupName')) {
-            $application->loan->consolidated_group_name = $request->consolidatedGroupName;
+            $application->loan->consolidated_group_name = $request->input('consolidatedGroupName');
         }
 
         return RoleTreeData::from($application);

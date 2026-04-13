@@ -15,7 +15,7 @@ class DownloadDocumentController extends Controller
         DownloadDocumentRequest $request,
         Documents $documents,
     ) {
-        $application = Application::firstWhere('guid', $request->applicationGuid);
+        $application = Application::firstWhere('guid', $request->input('applicationGuid'));
 
         $this->authorize('view', $application);
 

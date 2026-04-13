@@ -2,22 +2,20 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+/**
+ * @property string $name
+ */
+#[Table('flx1_subscriptions')]
 class Subscription extends Model
 {
     use HasFactory;
 
     protected const FOREIGN_KEY_NAME = 'subscription_id';
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'flx1_subscriptions';
 
     /**
      * The attributes that are mass assignable.
@@ -26,16 +24,6 @@ class Subscription extends Model
      */
     protected $fillable = [
         'name',
-    ];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'name' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
     ];
 
     public static function foreignKeyName()
@@ -57,7 +45,7 @@ class Subscription extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Flex\Block, $this>
+     * @return BelongsToMany<Block, $this>
      */
     public function blocks(): BelongsToMany
     {
@@ -65,5 +53,20 @@ class Subscription extends Model
             'flx1_block',
             'flx1_subscription',
         ]));
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'name' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

@@ -2,30 +2,23 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 
+#[Table('migrations', timestamps: false)]
 class Migration extends Model
 {
     /**
-     * Do not automatically manage timestamps by Eloquent.
+     * Get the attributes that should be cast.
      *
-     * @var bool
+     * @return array<string, string>
      */
-    public $timestamps = false;
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'migrations';
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'migration' => 'string',
-        'batch' => 'integer',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'migration' => 'string',
+            'batch' => 'integer',
+        ];
+    }
 }

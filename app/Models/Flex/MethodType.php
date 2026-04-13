@@ -2,19 +2,14 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[Table('flx1_method_types')]
 class MethodType extends Model
 {
     protected const FOREIGN_KEY_NAME = 'method_type_id';
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'flx1_method_types';
 
     /**
      * The attributes that are mass assignable.
@@ -25,17 +20,6 @@ class MethodType extends Model
         'client',
         'side',
         'name',
-    ];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'side' => 'string',
-        'name' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
     ];
 
     public static function foreignKeyName()
@@ -57,10 +41,26 @@ class MethodType extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\Method, $this>
+     * @return HasMany<Method, $this>
      */
     public function methods(): HasMany
     {
         return $this->hasMany(Method::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'side' => 'string',
+            'name' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

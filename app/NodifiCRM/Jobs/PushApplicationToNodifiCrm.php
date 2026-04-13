@@ -16,13 +16,13 @@ use App\NodifiCRM\Data\CoPilot;
 use App\Salesforce\SalesforceApi;
 use Exception;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
+#[Queue('nodificrm')]
 final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
-    public $queue = 'nodificrm';
-
     public function __construct(private Application $application) {}
 
     public function handle(SalesforceApi $salesforce): void

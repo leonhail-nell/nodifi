@@ -10,9 +10,11 @@ use App\Insights\Enums\LlmModel;
 use App\Models\Model;
 use App\Nodifi\BrokerBible\Enums\ApplicationType;
 use App\User;
+use Database\Factories\Application\InsightsInteractionFactory;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\AsEnumCollection;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -20,14 +22,14 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\InsightsInteractionMessage> $messages
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\InsightsInteractionMessage> $conversation_messages
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\InsightsInteractionMessage> $system_messages
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\InsightsInteractionMessageFeedback> $feedback
+ * @property-read Collection<int, InsightsInteractionMessage> $messages
+ * @property-read Collection<int, InsightsInteractionMessage> $conversation_messages
+ * @property-read Collection<int, InsightsInteractionMessage> $system_messages
+ * @property-read Collection<int, InsightsInteractionMessageFeedback> $feedback
  */
 class InsightsInteraction extends Model
 {
-    /** @use HasFactory<\Database\Factories\Application\InsightsInteractionFactory> */
+    /** @use HasFactory<InsightsInteractionFactory> */
     use HasFactory;
 
     use HasSnowflakes;
@@ -40,26 +42,8 @@ class InsightsInteraction extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'user_id' => 'string',
-        'insight' => Insight::class,
-        'llm_model' => LlmModel::class,
-        'pinned' => 'boolean',
-        'application_types' => AsEnumCollection::class.':'.ApplicationType::class,
-        'title' => 'string',
-        'knowledge_base' => KnowledgeBase::class,
-        'system_role' => 'string',
-        'task_prompt' => 'string',
-        'temperature' => 'float',
-        'number_of_retrieval_results' => 'integer',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'deleted_at' => 'datetime',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {
@@ -67,7 +51,7 @@ class InsightsInteraction extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\InsightsInteractionMessage, $this>
+     * @return HasMany<InsightsInteractionMessage, $this>
      */
     public function messages(): HasMany
     {
@@ -75,7 +59,7 @@ class InsightsInteraction extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\App\Models\Application\InsightsInteractionMessageFeedback, \App\Models\Application\InsightsInteractionMessage, $this>
+     * @return HasManyThrough<InsightsInteractionMessageFeedback, InsightsInteractionMessage, $this>
      */
     public function feedback(): HasManyThrough
     {
@@ -85,6 +69,27 @@ class InsightsInteraction extends Model
             'interaction_id',
             'insights_interaction_message_id',
         );
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'user_id' => 'string',
+            'insight' => Insight::class,
+            'llm_model' => LlmModel::class,
+            'pinned' => 'boolean',
+            'application_types' => AsEnumCollection::class.':'.ApplicationType::class,
+            'title' => 'string',
+            'knowledge_base' => KnowledgeBase::class,
+            'system_role' => 'string',
+            'task_prompt' => 'string',
+            'temperature' => 'float',
+            'number_of_retrieval_results' => 'integer',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+            'deleted_at' => 'datetime',
+        ];
     }
 
     protected function conversationMessages(): Attribute

@@ -23,20 +23,6 @@ class AssisterSubmission extends Model
         'external_data',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'assister_id' => 'string',
-        'active' => 'integer',
-        'external_reference' => 'string',
-        'external_data' => 'array',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -57,7 +43,7 @@ class AssisterSubmission extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -65,7 +51,7 @@ class AssisterSubmission extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Assister, $this>
+     * @return BelongsTo<Assister, $this>
      */
     public function assister(): BelongsTo
     {
@@ -90,5 +76,24 @@ class AssisterSubmission extends Model
     public function isActive(): bool
     {
         return $this->active === 1;
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'assister_id' => 'string',
+            'active' => 'integer',
+            'external_reference' => 'string',
+            'external_data' => 'array',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

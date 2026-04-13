@@ -19,19 +19,22 @@ class ScheduledPayment extends Model
         'id',
     ];
 
-    protected $casts = [
-        'id' => 'integer',
-        'period' => 'integer',
-        'date' => 'date:Y-m-d',
-        'payment_amount' => Money::class,
-        'plus_regular_payment' => 'boolean',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Loan, $this>
+     * @return BelongsTo<Loan, $this>
      */
     public function loan(): BelongsTo
     {
         return $this->belongsTo(Loan::class);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'period' => 'integer',
+            'date' => 'date:Y-m-d',
+            'payment_amount' => Money::class,
+            'plus_regular_payment' => 'boolean',
+        ];
     }
 }

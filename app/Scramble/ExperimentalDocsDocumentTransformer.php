@@ -61,7 +61,7 @@ class ExperimentalDocsDocumentTransformer implements DocumentTransformer
         $accessKey = $this->resolveAccessKey($secret);
 
         // Filter paths based on access permissions
-        $paths = $document->paths ?? [];
+        $paths = $document->paths;
         $filteredPaths = [];
 
         foreach ($paths as $path) {

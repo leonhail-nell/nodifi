@@ -29,17 +29,7 @@ class Connector extends Model
     ];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'connector_type_id' => 'string',
-        'owner_user_id' => 'string',
-        'deleted_at' => 'datetime',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function owner(): BelongsTo
     {
@@ -47,7 +37,7 @@ class Connector extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\LenderSubmission, $this>
+     * @return HasMany<LenderSubmission, $this>
      */
     public function lenderSubmissions(): HasMany
     {
@@ -55,7 +45,7 @@ class Connector extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\ConnectorType, $this>
+     * @return BelongsTo<ConnectorType, $this>
      */
     public function type(): BelongsTo
     {
@@ -89,5 +79,20 @@ class Connector extends Model
         }
 
         return Credentials::unlock($this->attributes['settings']);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'connector_type_id' => 'string',
+            'owner_user_id' => 'string',
+            'deleted_at' => 'datetime',
+        ];
     }
 }

@@ -9,18 +9,18 @@ use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Lead;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Queue\Attributes\Backoff;
+use Illuminate\Queue\Attributes\Tries;
 use Illuminate\Queue\Attributes\WithoutRelations;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 
+#[Tries(3)]
+#[Backoff(10)]
 final class UploadReferralFilesToBox implements ShouldQueue
 {
     use Queueable;
-
-    public int $tries = 3;
-
-    public int $backoff = 10;
 
     public function __construct(
         #[WithoutRelations] private readonly Lead $lead,

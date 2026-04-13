@@ -9,13 +9,13 @@ use App\Salesforce\SalesforceApi;
 use Exception;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Support\Facades\Log;
 use Saloon\Exceptions\Request\RequestException;
 
+#[Queue('nodificrm')]
 class PushAttributionToNodifiCRM extends NodifiCrmJob implements ShouldQueue
 {
-    public $queue = 'nodificrm';
-
     public function __construct(public AttributionData $data) {}
 
     public function handle(SalesforceApi $salesforce): void

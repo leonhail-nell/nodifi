@@ -1,17 +1,38 @@
 <?php
 
+use App\Csp\LaravelViteNonceGenerator;
+use Spatie\Csp\Presets\Basic;
+
 return [
     /*
-     * A policy will determine which CSP headers will be set. A valid CSP policy is
-     * any class that extends `Spatie\Csp\Policies\Policy`
+    * Presets will determine which CSP headers will be set. A valid CSP preset is
+    * any class that implements `Spatie\Csp\Preset`
+    */
+    'presets' => [
+        Basic::class,
+    ],
+
+    /**
+     * Register additional global CSP directives here.
      */
-    'policy' => Spatie\Csp\Policies\Basic::class,
+    'directives' => [
+        // [Directive::SCRIPT, [Keyword::UNSAFE_EVAL, Keyword::UNSAFE_INLINE]],
+    ],
 
     /*
-     * This policy which will be put in report only mode. This is great for testing out
-     * a new policy or changes to existing csp policy without breaking anything.
+    * These presets which will be put in a report-only policy. This is great for testing out
+    * a new policy or changes to existing CSP policy without breaking anything.
+    */
+    'report_only_presets' => [
+        //
+    ],
+
+    /**
+     * Register additional global report-only CSP directives here.
      */
-    'report_only_policy' => '',
+    'report_only_directives' => [
+        // [Directive::SCRIPT, [Keyword::UNSAFE_EVAL, Keyword::UNSAFE_INLINE]],
+    ],
 
     /*
      * All violations against the policy will be reported to this url.
@@ -26,10 +47,15 @@ return [
      */
     'enabled' => env('CSP_ENABLED', true),
 
+    /**
+     * Headers will be added when Vite is hot reloading.
+     */
+    'enabled_while_hot_reloading' => env('CSP_ENABLED_WHILE_HOT_RELOADING', false),
+
     /*
      * The class responsible for generating the nonces used in inline tags and headers.
      */
-    'nonce_generator' => \App\Csp\LaravelViteNonceGenerator::class,
+    'nonce_generator' => LaravelViteNonceGenerator::class,
 
     /**
      * URLs in this array will be allowed to be displayed in iframes when the

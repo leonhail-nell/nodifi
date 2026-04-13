@@ -7,15 +7,16 @@ namespace App\Actions\Applications;
 use App\Enums\Leads\Source;
 use App\Events\Application\Cloned;
 use App\Exceptions\Applications\CloneException;
-use App\Models\Application\Application;
-use App\Models\Application\Business;
-use App\Models\Application\Person;
+use App\Models;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\User;
 use Exception;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOneOrMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -33,14 +34,14 @@ final class CloneApplication
         ],
     ];
 
-    /** @var array<int, array{type: string, parent_id: int|null, clone: Model}> */
+    /** @var array<int, array{type: string, parent_id: int|null, clone: Models\Model}> */
     private array $clonesContainer = [];
 
     public function __invoke(
-        Application $sourceApplication,
+        Models\Application\Application $sourceApplication,
         User $user,
-        ?Application $destinationApplication = null,
-    ): Application {
+        ?Models\Application\Application $destinationApplication = null,
+    ): Models\Application\Application {
         Gate::forUser($user)->authorize('update', $sourceApplication);
 
         Log::info('CloneApplication: starting clone', [
@@ -48,9 +49,9 @@ final class CloneApplication
             'user-id' => $user->id,
         ]);
 
-        /** @var Application $clone */
+        /** @var Models\Application\Application $clone */
         $clone = DB::transaction(function () use ($sourceApplication, $destinationApplication) {
-            $clone = $destinationApplication ?? Application::make();
+            $clone = $destinationApplication ?? Models\Application\Application::make();
 
             $clone->forceFill([
                 'guid' => Str::orderedUuid()->toString(),
@@ -89,7 +90,7 @@ final class CloneApplication
             'clone-application-id' => $clone->id,
         ]);
 
-        /** @var Application $cloned */
+        /** @var Models\Application\Application $cloned */
         $cloned = $clone->fresh();
 
         return $cloned;
@@ -99,11 +100,11 @@ final class CloneApplication
      * @param  Collection<int, string>  $relationships
      */
     private function cloneRelationships(
-        Model $parent,
-        Model $clone,
+        Models\Model $parent,
+        Models\Model $clone,
         Collection $relationships,
-        Application $sourceApplication,
-        Application $rootClone,
+        Models\Application\Application $sourceApplication,
+        Models\Application\Application $rootClone,
     ): void {
         foreach ($relationships as $relationship) {
             if (collect($parent->$relationship)->isEmpty()) {
@@ -119,13 +120,23 @@ final class CloneApplication
             /** @var class-string<Model> $relModelClass */
             $relModelClass = $parent->$relationship()->getModel()::class;
             $relModelInstance = new $relModelClass();
-            $relResRelationships = $this->getRelationships($relModelInstance);
+            $relResRelationships = $relModelInstance instanceof Models\Model
+                ? $this->getRelationships($relModelInstance)
+                : collect();
 
             foreach ($relResource as $resource) {
+                if (! $resource instanceof Models\Model) {
+                    continue;
+                }
+
+                if (! $relModelInstance instanceof Models\Model) {
+                    continue;
+                }
+
                 $resourceClone = $this->getClone($resource);
 
                 if ($parent->$relationship() instanceof MorphTo) {
-                    if ($resource instanceof Business && $relationship === 'parent') {
+                    if ($resource instanceof Models\Application\Business && $relationship === 'parent') {
                         continue;
                     }
 
@@ -134,8 +145,8 @@ final class CloneApplication
                     $this->cloneRelationships($resource, $resourceClone, $relResRelationships, $sourceApplication, $rootClone);
                 } elseif (is_null($resourceClone) && $this->isCloneable($relModelClass) && $relationship !== 'people') {
                     if (($sourceApplication->applicationType() === ApplicationType::consumerIndividual()->value && $resource->getAttribute('type') === 'person') ||
-                        ($resource instanceof Business && $relationship === 'businesses') ||
-                        ($resource instanceof Person && $relationship === 'person')) {
+                        ($resource instanceof Models\Application\Business && $relationship === 'businesses') ||
+                        ($resource instanceof Models\Application\Person && $relationship === 'person')) {
                         continue;
                     }
 
@@ -158,12 +169,12 @@ final class CloneApplication
     }
 
     private function cloneProcess(
-        Model $resource,
-        Model $relModelInstance,
-        Model $clone,
+        Models\Model $resource,
+        Models\Model $relModelInstance,
+        Models\Model $clone,
         string $relationship,
-        Application $rootClone,
-    ): Model {
+        Models\Application\Application $rootClone,
+    ): Models\Model {
         $resourceClone = $resource->replicate($this->getExcludedFields($relModelInstance));
         $resourceClone->save();
 
@@ -171,13 +182,13 @@ final class CloneApplication
             $resourceClone->application()->associate($rootClone)->save();
         }
 
-        if ($resourceClone instanceof Person) {
+        if ($resourceClone instanceof Models\Application\Person) {
             $resourceClone->forceFill([
                 'individual_id' => $resource->getAttribute('individual_id'),
             ])->save();
         }
 
-        if ($resourceClone instanceof Business) {
+        if ($resourceClone instanceof Models\Application\Business) {
             $resourceClone->forceFill([
                 'organisation_id' => $resource->getAttribute('organisation_id'),
             ])->save();
@@ -191,23 +202,22 @@ final class CloneApplication
     /**
      * @return Collection<int, string>
      */
-    private function getRelationships(Model $resource): Collection
+    private function getRelationships(Models\Model $resource): Collection
     {
-        /** @phpstan-ignore method.notFound */
         return collect($resource->getRelated())
             ->except(['assisterSubmissions', 'lenderSubmissions', 'sub'])
             ->keys();
     }
 
     /**
-     * @return Collection<int, Model>
+     * @return Collection<array-key, mixed>
      */
     private function getRelatedResource(mixed $related): Collection
     {
         return $related instanceof EloquentCollection ? $related->toBase() : collect([$related]);
     }
 
-    private function getClone(Model $resource): ?Model
+    private function getClone(Models\Model $resource): ?Models\Model
     {
         $data = collect($this->clonesContainer)
             ->where('type', $resource::class)
@@ -243,7 +253,7 @@ final class CloneApplication
     /**
      * @return array<int, string>
      */
-    private function getExcludedFields(Model $model): array
+    private function getExcludedFields(Models\Model $model): array
     {
         $fields = Schema::getColumnListing($model->getTable());
 
@@ -262,15 +272,17 @@ final class CloneApplication
         return $excluded;
     }
 
-    private function saveOrAssociate(Model $resource, string $relationship, Model $record): void
-    {
+    private function saveOrAssociate(
+        Models\Model $resource,
+        string $relationship,
+        Models\Model $record,
+    ): void {
         /** @var object $relation */
         $relation = $resource->$relationship();
 
-        if (method_exists($relation, 'save')) {
+        if ($relation instanceof HasOneOrMany || $relation instanceof BelongsToMany) {
             $relation->save($record);
-        } else {
-            /** @phpstan-ignore method.notFound */
+        } elseif ($relation instanceof BelongsTo) {
             $relation->associate($record)->save();
         }
     }

@@ -2,6 +2,7 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,18 +10,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
+#[Table('flx1_blocks')]
 class Block extends Model
 {
     use HasFactory;
 
     protected const FOREIGN_KEY_NAME = 'block_id';
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'flx1_blocks';
 
     /**
      * The attributes that are mass assignable.
@@ -29,19 +24,6 @@ class Block extends Model
      */
     protected $fillable = [
         'order',
-    ];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'step_id' => 'integer',
-        'component_id' => 'integer',
-        'space_id' => 'integer',
-        'order' => 'integer',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
     ];
 
     public static function foreignKeyName()
@@ -68,7 +50,7 @@ class Block extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\Setting, $this>
+     * @return HasMany<Setting, $this>
      */
     public function settings(): HasMany
     {
@@ -76,7 +58,7 @@ class Block extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Step, $this>
+     * @return BelongsTo<Step, $this>
      */
     public function step(): BelongsTo
     {
@@ -84,7 +66,7 @@ class Block extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Component, $this>
+     * @return BelongsTo<Component, $this>
      */
     public function component(): BelongsTo
     {
@@ -92,7 +74,7 @@ class Block extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Space, $this>
+     * @return BelongsTo<Space, $this>
      */
     public function space(): BelongsTo
     {
@@ -100,7 +82,7 @@ class Block extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Flex\Subscription, $this>
+     * @return BelongsToMany<Subscription, $this>
      */
     public function subscriptions(): BelongsToMany
     {
@@ -111,10 +93,28 @@ class Block extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Flex\Listener, $this>
+     * @return MorphMany<Listener, $this>
      */
     public function listeners(): MorphMany
     {
         return $this->morphMany(Listener::class, 'listenerable');
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'step_id' => 'integer',
+            'component_id' => 'integer',
+            'space_id' => 'integer',
+            'order' => 'integer',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

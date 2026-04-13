@@ -12,7 +12,7 @@ use Spatie\LaravelData\PaginatedDataCollection;
 class ListQuotes
 {
     /**
-     * @return \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\Data\Quotes\QuoteSettingData>
+     * @return PaginatedDataCollection<array-key, QuoteSettingData>
      */
     public function __invoke(ListApplicationsRequest $request, int $template = 0)
     {
@@ -36,7 +36,7 @@ class ListQuotes
         return QuoteSettingData::collect($quotes
             ->orderBy($request->sortField('created_at'), $request->sortOrder())
             ->paginate(
-                perPage: $request->rowsPerPage,
+                perPage: $request->input('rowsPerPage'),
                 page: $request->page()
             ), PaginatedDataCollection::class);
     }

@@ -22,20 +22,8 @@ class DocumentCollectionFile extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'integer',
-        'document_collection_request_id' => 'integer',
-        'person_id' => 'string',
-        'business_id' => 'string',
-        'type' => DocumentType::class,
-        'custom_name' => 'string',
-        'box_id' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\DocumentCollectionRequest, $this>
+     * @return BelongsTo<DocumentCollectionRequest, $this>
      */
     public function documentCollectionRequest(): BelongsTo
     {
@@ -45,7 +33,7 @@ class DocumentCollectionFile extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     * @return BelongsTo<Person, $this>
      */
     public function person(): BelongsTo
     {
@@ -55,7 +43,7 @@ class DocumentCollectionFile extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Business, $this>
+     * @return BelongsTo<Business, $this>
      */
     public function business(): BelongsTo
     {
@@ -80,5 +68,20 @@ class DocumentCollectionFile extends Model
     {
         return $this->person_id === $subject->person_id
             && $this->business_id === $subject->business_id;
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'document_collection_request_id' => 'integer',
+            'person_id' => 'string',
+            'business_id' => 'string',
+            'type' => DocumentType::class,
+            'custom_name' => 'string',
+            'box_id' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

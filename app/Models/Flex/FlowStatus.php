@@ -5,6 +5,7 @@ namespace App\Models\Flex;
 use App\Models\Application\Application;
 use App\Models\Application\EventLog;
 use App\Traits\PatchesJsonAttribute;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,6 +13,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
+/**
+ * @property int $current_step
+ */
+#[Table('flx1_flow_statuses')]
 class FlowStatus extends Model
 {
     use HasFactory;
@@ -23,13 +28,6 @@ class FlowStatus extends Model
         'entity_type',
     ];
 
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'flx1_flow_statuses';
-
     /** @var list<string> */
     protected $fillable = [
         'entity_id',
@@ -37,23 +35,6 @@ class FlowStatus extends Model
         'current_step',
         'completed',
         'data',
-    ];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'application_id' => 'integer',
-        'flow_id' => 'integer',
-        'entity_id' => 'integer',
-        'entity_type' => 'string',
-        'current_step' => 'integer',
-        'highest_step' => 'integer',
-        'completed' => 'integer',
-        'data' => 'array',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
     ];
 
     public static function foreignKeyName()
@@ -88,7 +69,7 @@ class FlowStatus extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -96,7 +77,7 @@ class FlowStatus extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Flow, $this>
+     * @return BelongsTo<Flow, $this>
      */
     public function flow(): BelongsTo
     {
@@ -104,7 +85,7 @@ class FlowStatus extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EventLog, $this>
+     * @return HasMany<EventLog, $this>
      */
     public function eventLogs(): HasMany
     {
@@ -112,7 +93,7 @@ class FlowStatus extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\StepStatus, $this>
+     * @return HasMany<StepStatus, $this>
      */
     public function stepStatuses(): HasMany
     {
@@ -137,5 +118,27 @@ class FlowStatus extends Model
     public function scopeNotB2C(Builder $query): void
     {
         $query->whereHas('flow', fn ($query) => $query->where('slug', 'not like', 'b2c-%'));
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'application_id' => 'integer',
+            'flow_id' => 'integer',
+            'entity_id' => 'integer',
+            'entity_type' => 'string',
+            'current_step' => 'integer',
+            'highest_step' => 'integer',
+            'completed' => 'integer',
+            'data' => 'array',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

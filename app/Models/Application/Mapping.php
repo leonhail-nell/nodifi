@@ -17,16 +17,6 @@ class Mapping extends Model
         'description',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'software_id' => 'integer',
-        'method' => 'string',
-        'description' => 'string',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -52,7 +42,7 @@ class Mapping extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Software, $this>
+     * @return BelongsTo<Software, $this>
      */
     public function software(): BelongsTo
     {
@@ -60,10 +50,25 @@ class Mapping extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\MappingResult, $this>
+     * @return HasMany<MappingResult, $this>
      */
     public function mappingResults(): HasMany
     {
         return $this->hasMany(MappingResult::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'software_id' => 'integer',
+            'method' => 'string',
+            'description' => 'string',
+        ];
     }
 }

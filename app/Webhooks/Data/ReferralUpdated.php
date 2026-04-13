@@ -39,13 +39,9 @@ final class ReferralUpdated extends Data
         /**
          * The resource type that triggered this webhook
          *
-         * @var string
-         *
          * @example Referral
          *
          * @const
-         *
-         * @phpstan-ignore property.phpDocType
          */
         public WebhookResource $resource,
 
@@ -61,13 +57,9 @@ final class ReferralUpdated extends Data
         /**
          * The type of event that occurred
          *
-         * @var string
-         *
          * @example Updated
          *
          * @const
-         *
-         * @phpstan-ignore property.phpDocType
          */
         public WebhookEventType $type,
 

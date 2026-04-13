@@ -22,22 +22,7 @@ class PpsrDetail extends Model
     protected $guarded = [];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'equifax_report_id' => 'string',
-        'registration_number' => 'string',
-        'search_number' => 'string',
-        'search_certificate_number' => 'string',
-        'description' => 'string',
-        'file_path' => 'string',
-        'file_size' => 'string',
-        'restriction_detail' => 'string',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\EquifaxReport, $this>
+     * @return BelongsTo<EquifaxReport, $this>
      */
     public function equifaxReport(): BelongsTo
     {
@@ -47,6 +32,26 @@ class PpsrDetail extends Model
     public function isSearchCertificate(): bool
     {
         return $this->description == PpsrFileDescription::SearchCertificate->value;
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'equifax_report_id' => 'string',
+            'registration_number' => 'string',
+            'search_number' => 'string',
+            'search_certificate_number' => 'string',
+            'description' => 'string',
+            'file_path' => 'string',
+            'file_size' => 'string',
+            'restriction_detail' => 'string',
+        ];
     }
 
     protected function formattedFileSize(): Attribute

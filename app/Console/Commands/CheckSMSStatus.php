@@ -8,14 +8,14 @@ use App\Models\Application\Application;
 use App\Models\Application\SmsMessage;
 use App\SMS\Data\SaloonResponses\SmsMagicStatus;
 use App\SMS\SMSMagic;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
+#[Signature('sms:check-status {applicationId?}')]
+#[Description('Polls the SMS Magic API for the status of a pending SMS message')]
 final class CheckSMSStatus extends Command
 {
-    protected $signature = 'sms:check-status {applicationId?}';
-
-    protected $description = 'Polls the SMS Magic API for the status of a pending SMS message';
-
     public function __construct(
         private readonly SMSMagic $smsMagic,
     ) {

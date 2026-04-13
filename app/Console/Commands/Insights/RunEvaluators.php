@@ -14,17 +14,15 @@ use App\Models\Evaluations\Example;
 use App\Models\Evaluations\TraceRun;
 use App\Models\Evaluations\Turn;
 use Exception;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 
+#[Signature('insights:run-evaluators {evaluation-run-id : The evaluation run ID to process}')]
+#[Description('Run evaluators against the trace data from an evaluation run')]
 final class RunEvaluators extends Command
 {
-    protected $signature = 'insights:run-evaluators
-        {evaluation-run-id : The evaluation run ID to process}
-    ';
-
-    protected $description = 'Run evaluators against the trace data from an evaluation run';
-
     public function handle(): int
     {
         /** @var EvaluationRun $evaluationRun */

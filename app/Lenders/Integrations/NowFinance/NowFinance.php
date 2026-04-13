@@ -102,8 +102,7 @@ trait NowFinance
         if ($loanPurpose === 'Debt Consolidation') {
             return collect([
                 ...$application->primaryApplicant()?->liabilities->filter->isToBePaidOut() ?? [],
-                ...optional($application->secondaryPerson()?->liabilities)
-                    ->filter(fn ($liability) => $liability->isToBePaidOut())
+                ...$application->secondaryPerson()?->liabilities?->filter(fn ($liability) => $liability->isToBePaidOut())
                     ?->reject(fn ($liability) => $liability->isShared()) ?? [],
             ])
                 ->values()

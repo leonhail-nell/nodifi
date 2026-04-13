@@ -6,6 +6,7 @@ namespace App\Crm\Actions\Reports;
 
 use App\Concerns\FinancialYears;
 use App\Models\Application\Group;
+use App\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -14,7 +15,7 @@ class FinancialYearNewDealsReport
     use FinancialYears;
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\User>|null  $brokers
+     * @param  Collection<array-key, User>|null  $brokers
      * @return array<array{0: string, 1: array<array{0: string, 1: float}>}>
      */
     public function __invoke(

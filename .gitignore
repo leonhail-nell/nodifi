@@ -1,3 +1,4 @@
+*.log
 /nodifidb/coverage
 /nodifidb/clover.xml
 *.code-workspace

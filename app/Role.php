@@ -3,25 +3,18 @@
 namespace App;
 
 use Illuminate\Contracts\Database\Query\Builder;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+#[Table(keyType: 'string', incrementing: false, timestamps: false)]
 class Role extends Model
 {
     use HasFactory;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'role_id';
-
-    public $incrementing = false;
-
-    /**
-     * Do not automatically manage timestamps by Eloquent.
-     *
-     * @var bool
-     */
-    public $timestamps = false;
 
     // default `type`
     public $type = 'roles';
@@ -35,15 +28,6 @@ class Role extends Model
         'active',
     ];
 
-    // protected $table = 'approles';
-
-    /**
-     * Primary key type.
-     *
-     * @var string
-     */
-    protected $keyType = 'string';
-
     /**
      * The model's default values for attributes.
      *
@@ -51,15 +35,6 @@ class Role extends Model
      */
     protected $attributes = [
         'active' => 1,
-    ];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'name' => 'string',
-        'active' => 'integer',
     ];
 
     // * ------------------------------------------------
@@ -85,7 +60,7 @@ class Role extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\User, $this>
+     * @return BelongsToMany<User, $this>
      */
     public function users(): BelongsToMany
     {
@@ -93,7 +68,7 @@ class Role extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Permission, $this>
+     * @return BelongsToMany<Permission, $this>
      */
     public function permissions(): BelongsToMany
     {
@@ -101,7 +76,7 @@ class Role extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Role, $this>
+     * @return BelongsToMany<Role, $this>
      */
     public function assignees(): BelongsToMany
     {
@@ -109,7 +84,7 @@ class Role extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Role, $this>
+     * @return BelongsToMany<Role, $this>
      */
     public function assigners(): BelongsToMany
     {
@@ -145,5 +120,19 @@ class Role extends Model
         };
 
         return $query->whereIn('id', $assigners)->whereHas('assignees', $filter)->doesntExist();
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'name' => 'string',
+            'active' => 'integer',
+        ];
     }
 }

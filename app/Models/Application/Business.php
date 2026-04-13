@@ -38,6 +38,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 /**
@@ -45,14 +46,14 @@ use Illuminate\Support\Str;
  * @property string|null $acn_number
  * @property string|null $previous_abn
  * @property-read string|null $name
- * @property-read \App\Nodifi\Enum\Kinds\Business|null $kind_type
+ * @property-read Kinds\Business|null $kind_type
  * @property-read string $display_name
- * @property \App\DataTransferObjects\Lender\Business $lender
- * @property-read \App\Models\Application\Address|null $current_address
- * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Part> $beneficiaries
- * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Part> $directors
- * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Part> $partners
- * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Part> $trustees
+ * @property LenderBusiness $lender
+ * @property-read Address|null $current_address
+ * @property-read Collection<array-key, Part> $beneficiaries
+ * @property-read Collection<array-key, Part> $directors
+ * @property-read Collection<array-key, Part> $partners
+ * @property-read Collection<array-key, Part> $trustees
  * @property-read string|null $external_link
  */
 #[
@@ -121,38 +122,6 @@ class Business extends Model implements CanHaveInsights, FamResource
         'trust_type',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'organisation_id' => 'string',
-        'kind_id' => 'string',
-        'external_reference' => 'string',
-        'abn_number' => 'string',
-        'previous_abn' => 'string',
-        'acn_number' => 'string',
-        'previous_acn' => 'string',
-        'business_legal_name' => 'string',
-        'business_phone_number' => 'string',
-        'cash_flow_forecast_available' => 'string',
-        'created_at' => 'datetime',
-        'date_registered_abn' => 'datetime:Y-m-d',
-        'date_registered_gst' => 'datetime:Y-m-d',
-        'deposit_available' => 'string',
-        'gst_registered' => 'string',
-        'last_tax_return_available' => 'string',
-        'nature_of_business' => 'string',
-        'registered_business_name' => 'string',
-        'updated_at' => 'datetime',
-        'lender' => 'array',
-        'anzsic_code' => AnzsicCode::class,
-        'website' => 'string',
-        'notes' => Wysiwyg::class,
-        'trust_type' => TrustType::class,
-    ];
-
     public static function foreignKeyName()
     {
         return Business::FOREIGN_KEY_NAME;
@@ -188,7 +157,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Crm\Organisation, $this>
+     * @return BelongsTo<Organisation, $this>
      */
     public function organisation(): BelongsTo
     {
@@ -198,7 +167,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     /**
      * Return application this business belongs to.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     #[LodataRelationship('Application')]
     public function application(): BelongsTo
@@ -219,7 +188,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     /**
      * Return kind this business belongs to.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     * @return BelongsTo<Kind, $this>
      */
     #[LodataRelationship(name: 'Kind')]
     public function kind(): BelongsTo
@@ -230,7 +199,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     /**
      * Return addresses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Address, $this>
+     * @return MorphToMany<Address, $this>
      */
     public function addresses(): MorphToMany
     {
@@ -240,7 +209,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     /**
      * Return incomes attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Income, $this>
+     * @return MorphToMany<Income, $this>
      */
     public function incomes(): MorphToMany
     {
@@ -250,7 +219,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     /**
      * Return assets attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Asset, $this>
+     * @return MorphToMany<Asset, $this>
      */
     public function assets(): MorphToMany
     {
@@ -260,7 +229,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     /**
      * Return liabilities attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Liability, $this>
+     * @return MorphToMany<Liability, $this>
      */
     public function liabilities(): MorphToMany
     {
@@ -270,7 +239,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     /**
      * Return expenses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Expense, $this>
+     * @return MorphToMany<Expense, $this>
      */
     public function expenses(): MorphToMany
     {
@@ -280,7 +249,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     /**
      * Return validations attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -288,7 +257,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Commitment, $this>
+     * @return MorphToMany<Commitment, $this>
      */
     public function commitments(): MorphToMany
     {
@@ -301,7 +270,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Flex\FlowStatus, $this>
+     * @return MorphMany<FlowStatus, $this>
      */
     public function flowStatuses(): MorphMany
     {
@@ -309,7 +278,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Part, $this>
+     * @return MorphMany<Part, $this>
      */
     public function parentParts(): MorphMany
     {
@@ -317,7 +286,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Part, $this>
+     * @return MorphMany<Part, $this>
      */
     public function childParts(): MorphMany
     {
@@ -342,7 +311,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Calculator, $this>
+     * @return MorphToMany<Calculator, $this>
      */
     public function calculators(): MorphToMany
     {
@@ -350,7 +319,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\EquifaxReport, $this>
+     * @return BelongsToMany<EquifaxReport, $this>
      */
     public function equifaxReports(): BelongsToMany
     {
@@ -464,6 +433,43 @@ class Business extends Model implements CanHaveInsights, FamResource
         return $this->assets->isNotEmpty() || $this->liabilities->isNotEmpty();
     }
 
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'organisation_id' => 'string',
+            'kind_id' => 'string',
+            'external_reference' => 'string',
+            'abn_number' => 'string',
+            'previous_abn' => 'string',
+            'acn_number' => 'string',
+            'previous_acn' => 'string',
+            'business_legal_name' => 'string',
+            'business_phone_number' => 'string',
+            'cash_flow_forecast_available' => 'string',
+            'created_at' => 'datetime',
+            'date_registered_abn' => 'datetime:Y-m-d',
+            'date_registered_gst' => 'datetime:Y-m-d',
+            'deposit_available' => 'string',
+            'gst_registered' => 'string',
+            'last_tax_return_available' => 'string',
+            'nature_of_business' => 'string',
+            'registered_business_name' => 'string',
+            'updated_at' => 'datetime',
+            'lender' => 'array',
+            'anzsic_code' => AnzsicCode::class,
+            'website' => 'string',
+            'notes' => Wysiwyg::class,
+            'trust_type' => TrustType::class,
+        ];
+    }
+
     protected function lender(): Attribute
     {
         return Attribute::make(
@@ -553,7 +559,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<int, \App\Nodifi\Enum\Kinds\Part>, never>
+     * @return Attribute<Collection<int, Kinds\Part>, never>
      */
     protected function roles(): Attribute
     {
@@ -567,7 +573,7 @@ class Business extends Model implements CanHaveInsights, FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
+     * @return Attribute<bool, never>
      */
     protected function isLinkedToCrm(): Attribute
     {

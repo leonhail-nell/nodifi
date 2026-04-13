@@ -23,8 +23,8 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Str;
 
 /**
- * @property \App\DataTransferObjects\Lender\Liability $lender
- * @property \App\Nodifi\Money\Money $amount_borrowed
+ * @property LenderLiability $lender
+ * @property Money $amount_borrowed
  * @property-read string $description
  * @property-read string $financial_institution_name
  */
@@ -64,31 +64,6 @@ class Liability extends Model
         'lender_wisr_close_account',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'kind_id' => 'string',
-        'amount_financed' => 'double',
-        'amount_owing' => 'double',
-        'credit_limit' => 'double',
-        'description_other' => 'string',
-        'end_date' => 'datetime:Y-m-d',
-        'financial_institution' => 'string',
-        'interest_rate' => 'double',
-        'liability_description' => 'string',
-        'loan_account_number' => 'string',
-        'mortgage_structure' => 'string',
-        'other_institution' => 'string',
-        'to_be_paid_out' => 'string',
-        'lender' => 'array',
-        'lender_wisr_close_account' => 'boolean',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return Liability::FOREIGN_KEY_NAME;
@@ -121,7 +96,7 @@ class Liability extends Model
     /**
      * Return Application attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -131,7 +106,7 @@ class Liability extends Model
     /**
      * Return businesses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Business, $this>
+     * @return MorphToMany<Business, $this>
      */
     public function businesses(): MorphToMany
     {
@@ -141,7 +116,7 @@ class Liability extends Model
     /**
      * Return people attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Person, $this>
+     * @return MorphToMany<Person, $this>
      */
     public function people(): MorphToMany
     {
@@ -151,7 +126,7 @@ class Liability extends Model
     /**
      * Return assets attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Asset, $this>
+     * @return MorphToMany<Asset, $this>
      */
     public function assets(): MorphToMany
     {
@@ -161,7 +136,7 @@ class Liability extends Model
     /**
      * Return expenses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Expense, $this>
+     * @return MorphToMany<Expense, $this>
      */
     public function expenses(): MorphToMany
     {
@@ -171,7 +146,7 @@ class Liability extends Model
     /**
      * Return kind attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     * @return BelongsTo<Kind, $this>
      */
     #[LodataRelationship(name: 'Kind')]
     public function kind(): BelongsTo
@@ -182,7 +157,7 @@ class Liability extends Model
     /**
      * Return validations attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -279,6 +254,36 @@ class Liability extends Model
     public function isShared(): bool
     {
         return $this->people->count() > 1;
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'kind_id' => 'string',
+            'amount_financed' => 'double',
+            'amount_owing' => 'double',
+            'credit_limit' => 'double',
+            'description_other' => 'string',
+            'end_date' => 'datetime:Y-m-d',
+            'financial_institution' => 'string',
+            'interest_rate' => 'double',
+            'liability_description' => 'string',
+            'loan_account_number' => 'string',
+            'mortgage_structure' => 'string',
+            'other_institution' => 'string',
+            'to_be_paid_out' => 'string',
+            'lender' => 'array',
+            'lender_wisr_close_account' => 'boolean',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function lender(): Attribute

@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace App\Webhooks\Services;
 
+use App\Data\Data;
+use App\Data\Mappers\KebabCaseMapper;
+use Composer\Autoload\ClassLoader;
+use Spatie\LaravelData\Mappers\SnakeCaseMapper;
+
 /**
  * Service for extracting detailed schema information from Laravel Data classes and JsonResource classes.
  *
@@ -300,13 +305,13 @@ class WebhookSchemaExtractor
     /**
      * Get Composer's class loader instance
      */
-    private function getComposerClassLoader(): ?\Composer\Autoload\ClassLoader
+    private function getComposerClassLoader(): ?ClassLoader
     {
         // Get all autoload functions
         $autoloadFunctions = spl_autoload_functions();
 
         foreach ($autoloadFunctions as $autoloadFunction) {
-            if (is_array($autoloadFunction) && $autoloadFunction[0] instanceof \Composer\Autoload\ClassLoader) {
+            if (is_array($autoloadFunction) && $autoloadFunction[0] instanceof ClassLoader) {
                 return $autoloadFunction[0];
             }
         }
@@ -374,7 +379,7 @@ class WebhookSchemaExtractor
     private function isLaravelDataClass(\ReflectionClass $reflection): bool
     {
         return $reflection->isSubclassOf('Spatie\LaravelData\Data') ||
-               $reflection->isSubclassOf('App\Data\Data');
+               $reflection->isSubclassOf(Data::class);
     }
 
     /**
@@ -543,7 +548,6 @@ class WebhookSchemaExtractor
                 $phpDoc = $phpDocComments[$propertyName];
 
                 // Check if this is a constant value (overrides enum behavior)
-                // @phpstan-ignore-next-line isset.offset, booleanAnd.alwaysFalse
                 if (isset($phpDoc['const']) && $phpDoc['const'] === true && isset($phpDoc['example'])) {
                     // For constant values, use string type with the example as the only allowed value
                     $constantValue = $this->parseExampleValue($phpDoc['example'], 'string');
@@ -608,7 +612,7 @@ class WebhookSchemaExtractor
     /**
      * Parse PHPDoc comments from Data class constructor parameters
      *
-     * @return array<string, array{description?: string, example?: string, var?: string, values?: array}>
+     * @return array<string, array{description?: string, example?: string, var?: string, values?: array, const?: bool}>
      */
     private function parseDataClassConstructorPhpDoc(\ReflectionClass $reflection): array
     {
@@ -765,8 +769,8 @@ class WebhookSchemaExtractor
         }
 
         return match ($mapperClass) {
-            'Spatie\LaravelData\Mappers\SnakeCaseMapper' => $this->camelToSnakeCase($propertyName),
-            'App\Data\Mappers\KebabCaseMapper' => $this->camelToKebabCase($propertyName),
+            SnakeCaseMapper::class => $this->camelToSnakeCase($propertyName),
+            KebabCaseMapper::class => $this->camelToKebabCase($propertyName),
             default => $propertyName,
         };
     }

@@ -13,10 +13,13 @@ class WisrAutoBaseRate extends Model
 {
     protected $table = 'wisrauto_base_rates';
 
-    protected $casts = [
-        'category' => CategoryType::class,
-        'credit_score' => CreditScoreRange::class,
-        'age' => AgeRange::class,
-        'rate' => 'double',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'category' => CategoryType::class,
+            'credit_score' => CreditScoreRange::class,
+            'age' => AgeRange::class,
+            'rate' => 'double',
+        ];
+    }
 }

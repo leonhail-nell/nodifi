@@ -25,9 +25,9 @@ use Illuminate\Support\Str;
 use Mews\Purifier\Facades\Purifier;
 
 /**
- * @property-read \App\Models\Application\Application|null $application
+ * @property-read Application|null $application
  * @property string|null $html_content
- * @property-read \App\User $createdBy
+ * @property-read User $createdBy
  */
 #[ObservedBy(NoteObserver::class)]
 #[LodataIdentifier('Notes')]
@@ -44,12 +44,6 @@ class Note extends Model
     use HasUuids;
     use SoftDeletes;
 
-    public $casts = [
-        'id' => 'string',
-        'public' => 'bool',
-        'is_scratchpad' => 'bool',
-    ];
-
     /** @var list<string> */
     protected $fillable = [
         'id',
@@ -65,7 +59,7 @@ class Note extends Model
     ];
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphTo<\Illuminate\Database\Eloquent\Model, $this>
+     * @return MorphTo<\Illuminate\Database\Eloquent\Model, $this>
      */
     public function noteable(): MorphTo
     {
@@ -75,7 +69,7 @@ class Note extends Model
     /**
      * Accessor for backward compatibility with OData attributes.
      *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<?int, never>
+     * @return Attribute<?int, never>
      */
     public function applicationId(): Attribute
     {
@@ -93,7 +87,7 @@ class Note extends Model
     /**
      * Accessor for backward compatibility - returns the application if this note belongs to one.
      *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<Application|null, never>
+     * @return Attribute<Application|null, never>
      */
     public function application(): Attribute
     {
@@ -121,7 +115,7 @@ class Note extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string|null, never>
+     * @return Attribute<string|null, never>
      */
     public function htmlContent(): Attribute
     {
@@ -132,7 +126,7 @@ class Note extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function createdBy(): BelongsTo
     {
@@ -140,7 +134,7 @@ class Note extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function updatedBy(): BelongsTo
     {
@@ -165,5 +159,14 @@ class Note extends Model
     public function setHtmlContentAttribute(?string $value): void
     {
         $this->attributes['content'] = is_null($value) ? null : Str::squish(Purifier::clean($value));
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'public' => 'bool',
+            'is_scratchpad' => 'bool',
+        ];
     }
 }

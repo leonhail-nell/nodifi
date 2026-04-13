@@ -56,7 +56,7 @@ final readonly class GetIndividualsController
                         $query->whereIn('id', $recentlyViewedIds);
 
                         if (! $hasSortParam && $recentlyViewedIds->isNotEmpty()) {
-                            $query->orderByRaw('FIELD(id, '.$recentlyViewedIds->map(fn ($id) => "'{$id}'")->implode(',').')');
+                            $query->orderByRaw('FIND_IN_SET(id, ?)', [$recentlyViewedIds->implode(',')]);
                         }
                     }
                 )

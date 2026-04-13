@@ -46,7 +46,10 @@ class HemFamilySituation extends Model
 
     public const PARTNERED_8_DEPENDANTS = 18;
 
-    protected $casts = [
-        'dependants' => 'integer',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'dependants' => 'integer',
+        ];
+    }
 }

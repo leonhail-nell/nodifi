@@ -4,18 +4,17 @@ namespace App\Console\Commands;
 
 use App\Enums\LenderFeature;
 use App\Models\Application\Lender;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
+#[Signature('lenders:list {--slug=  : Return only a specific lender by slug.} {--type=* : Return only lenders supporting a given loan type.}')]
+#[Description('List all lenders and their supported loan types.')]
 class ListLenders extends Command
 {
-    protected $signature = 'lenders:list {--slug=  : Return only a specific lender by slug.}
-                                         {--type=* : Return only lenders supporting a given loan type.}';
-
-    protected $description = 'List all lenders and their supported loan types.';
-
     public function handle(): void
     {
         Validator::validate([

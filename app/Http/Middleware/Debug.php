@@ -20,7 +20,7 @@ class Debug
     {
         if ((config('app.debug') || config('app.env') == 'local') && $request->has('debug')) {
             config([
-                'debug.code' => $request->debug,
+                'debug.code' => $request->input('debug'),
             ]);
         }
 

@@ -32,8 +32,7 @@ enum SubFinancedGoodType: string implements HasLabel, SubFinancedGoodTypeContrac
             self::SurveyingEquipment => 'Surveying Equipment',
             self::ToolsLaserBeam => 'Tools - Laser Beam',
             self::ToolsGeneral => 'Tools General',
-            self::OtherToolsOfTrade => 'Other', // @phpstan-ignore-line
-            default => $this->value
+            self::OtherToolsOfTrade => 'Other',
         };
     }
 }

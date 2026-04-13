@@ -2,24 +2,25 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
+/**
+ * @property string $name
+ * @property string $css_class
+ * @property string|null $icon
+ * @property int $can_bypass
+ */
+#[Table('flx1_steps')]
 class Step extends Model
 {
     use HasFactory;
 
     protected const FOREIGN_KEY_NAME = 'step_id';
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'flx1_steps';
 
     /**
      * The attributes that are mass assignable.
@@ -30,21 +31,6 @@ class Step extends Model
         'index',
         'name',
         'css_class',
-    ];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'flow_id' => 'integer',
-        'layout_id' => 'integer',
-        'index' => 'integer',
-        'name' => 'string',
-        'css_class' => 'string',
-        'can_bypass' => 'integer',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
     ];
 
     public static function foreignKeyName()
@@ -71,7 +57,7 @@ class Step extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\Block, $this>
+     * @return HasMany<Block, $this>
      */
     public function blocks(): HasMany
     {
@@ -79,7 +65,7 @@ class Step extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Flow, $this>
+     * @return BelongsTo<Flow, $this>
      */
     public function flow(): BelongsTo
     {
@@ -87,7 +73,7 @@ class Step extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\Layout, $this>
+     * @return BelongsTo<Layout, $this>
      */
     public function layout(): BelongsTo
     {
@@ -95,7 +81,7 @@ class Step extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\StepStatus, $this>
+     * @return HasMany<StepStatus, $this>
      */
     public function statuses(): HasMany
     {
@@ -103,7 +89,7 @@ class Step extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Flex\State, $this>
+     * @return HasMany<State, $this>
      */
     public function states(): HasMany
     {
@@ -111,10 +97,30 @@ class Step extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Flex\Listener, $this>
+     * @return MorphMany<Listener, $this>
      */
     public function listeners(): MorphMany
     {
         return $this->morphMany(Listener::class, 'listenerable');
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'flow_id' => 'integer',
+            'layout_id' => 'integer',
+            'index' => 'integer',
+            'name' => 'string',
+            'css_class' => 'string',
+            'can_bypass' => 'integer',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

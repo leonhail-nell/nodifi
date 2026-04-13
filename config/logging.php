@@ -35,6 +35,8 @@ return [
             'with' => [
                 'stream' => 'php://stderr',
             ],
+            'stream' => 'php://stderr',
+            'processors' => [PsrLogMessageProcessor::class],
         ],
 
         'blackhole' => [

@@ -13,7 +13,7 @@ class NodifiCxController extends Controller
         $url = parse_url(config('widget.data_url'));
 
         return view('nodificx', [
-            'secret' => $request->get('secret'),
+            'secret' => $request->input('secret'),
             'name' => config('widget.name'),
             'src' => "{$url['scheme']}://{$url['host']}/widget/nodificx-widget.js",
         ]);

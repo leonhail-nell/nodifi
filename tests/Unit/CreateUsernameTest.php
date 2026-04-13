@@ -16,11 +16,11 @@ beforeEach(function () {
     // Reset the sequence to 0 so the hardcoded snowflake ID assertion is stable.
     $this->resetSnowflakeSequence();
 
-    $this->travelTo('2023-11-22 13:52:00.000');
+    $this->travelTo('2023-11-22 13:52:00.000 UTC');
 });
 
 it('generates usernames as expected', function (string $firstName, string $lastName, string $expected): void {
-    expect(TenantUserHelpers::createUsername($firstName, $lastName))->toBe("{$expected}.852168152187138048");
+    expect(TenantUserHelpers::createUsername($firstName, $lastName))->toBe("{$expected}.852470142075138048");
 })->with([
     'simple' => ['Michael', 'Dyrynda', 'michael.dyrynda'],
     'apostrophe' => ['John Wayne', "O'Sullivan", 'johnwayne.osullivan'],

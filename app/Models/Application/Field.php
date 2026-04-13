@@ -25,18 +25,6 @@ class Field extends Model
         'label',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'resource' => 'string',
-        'name' => 'string',
-        'label' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -58,7 +46,7 @@ class Field extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Validation, $this>
+     * @return HasMany<Validation, $this>
      */
     public function validations(): HasMany
     {
@@ -66,7 +54,7 @@ class Field extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ValidationRule, $this>
+     * @return HasMany<ValidationRule, $this>
      */
     public function validationRules(): HasMany
     {
@@ -74,10 +62,27 @@ class Field extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Flex\Flow, $this>
+     * @return BelongsToMany<Flow, $this>
      */
     public function flows(): BelongsToMany
     {
         return $this->belongsToMany(Flow::class, 'field_flx1_flow');
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'resource' => 'string',
+            'name' => 'string',
+            'label' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

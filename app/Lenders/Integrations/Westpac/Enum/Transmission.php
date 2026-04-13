@@ -31,8 +31,7 @@ enum Transmission: string implements HasLabel
             self::ConstantlyVariable => 'Constantly Variable',
             self::SequentialManual => 'Sequential Manual',
             self::AutoSingleClutch => 'Auto single Clutch',
-            self::SportsAutomatic => 'Sports Automatic', // @phpstan-ignore-line
-            default => $this->value
+            self::SportsAutomatic => 'Sports Automatic',
         };
     }
 }

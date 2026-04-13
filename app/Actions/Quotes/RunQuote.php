@@ -20,6 +20,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
+use Spatie\LaravelData\DataCollection;
 
 class RunQuote
 {
@@ -28,7 +29,7 @@ class RunQuote
     ) {}
 
     /**
-     * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\Quotes\ResultData>
+     * @return DataCollection<array-key, ResultData>
      */
     public function __invoke(
         CanRunQuotes&Request $request,
@@ -53,7 +54,7 @@ class RunQuote
             'description' => $request->description(),
             'employment_type' => $this->employmentStatus($request->employmentStatus()),
             'gap_between_jobs' => null,
-            'gst_registered_term' => $request->gstRegisteredTerm
+            'gst_registered_term' => $request->filled('gstRegisteredTerm')
                 ? Date::now()->diffInDays($request->gstRegisteredTerm(), absolute: true) / 365
                 : 0,
             'loan_product' => $request->loanProduct()->value,

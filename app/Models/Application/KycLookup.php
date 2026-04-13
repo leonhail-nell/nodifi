@@ -23,16 +23,6 @@ class KycLookup extends Model
 
     protected $guarded = [];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'user_id' => 'string',
-        'source' => Source::class,
-        'status' => LookupStatus::class,
-    ];
-
     protected static function boot()
     {
         parent::boot();
@@ -53,7 +43,7 @@ class KycLookup extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function owner(): BelongsTo
     {
@@ -75,5 +65,20 @@ class KycLookup extends Model
         return $this->created_at->addMinutes(
             static::EXPIRE_IN_MINUTES
         )->isPast();
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'user_id' => 'string',
+            'source' => Source::class,
+            'status' => LookupStatus::class,
+        ];
     }
 }

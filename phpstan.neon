@@ -32,6 +32,7 @@ parameters:
         - app/Nodifi/Lixi/Enum/YyYear.php
 
     noModelMake: false
+    parseModelCastsMethod: true
     checkNullables: true
     checkUnionTypes: true
     reportUnmatchedIgnoredErrors: true

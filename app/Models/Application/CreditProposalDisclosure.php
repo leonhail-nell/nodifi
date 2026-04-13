@@ -11,19 +11,21 @@ use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Models\Model;
 use App\Nodifi\Money\Money;
 use App\Observers\Application\CreditProposalDisclosureObserver;
+use Carbon\CarbonImmutable;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 /**
- * @property \Illuminate\Support\Collection<array-key, \App\Enums\ConsumerAsset\CustomerPriority>|null $customer_priorities
+ * @property Collection<array-key, CustomerPriority>|null $customer_priorities
  * @property string $formatted_referral_fee
  * @property-read  string $referral_partner_name
- * @property \Carbon\CarbonImmutable $created_at
+ * @property CarbonImmutable $created_at
  */
 #[ObservedBy(CreditProposalDisclosureObserver::class)]
 class CreditProposalDisclosure extends Model
@@ -69,33 +71,7 @@ class CreditProposalDisclosure extends Model
     ];
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'lender_id' => 'integer',
-        'status' => CreditProposalDisclosureStatus::class,
-        'tmd_client_fit' => 'boolean',
-        'referral_payment' => 'boolean',
-        'referral_fee_estimate' => 'decimal:2',
-        'referral_fee_method' => ReferralHubFeeType::class,
-        'client_budgeted_monthly_repayment' => 'string',
-        'client_lender_preference' => 'string',
-        'why_this_lender' => 'string',
-        'priorities' => 'string',
-        'other_priorities' => 'string',
-        'client_additional_payments' => 'string',
-        'client_settlement' => 'string',
-        'needs_objectives' => 'string',
-        'sent_at' => 'datetime',
-        'lender_name' => 'string',
-        'has_changing_circumstances' => 'bool',
-        'changing_circumstances_details' => 'string',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -103,7 +79,7 @@ class CreditProposalDisclosure extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Lender, $this>
+     * @return BelongsTo<Lender, $this>
      */
     public function lender(): BelongsTo
     {
@@ -175,6 +151,37 @@ class CreditProposalDisclosure extends Model
     public function isSent(): bool
     {
         return filled($this->sent_at);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'lender_id' => 'integer',
+            'status' => CreditProposalDisclosureStatus::class,
+            'tmd_client_fit' => 'boolean',
+            'referral_payment' => 'boolean',
+            'referral_fee_estimate' => 'decimal:2',
+            'referral_fee_method' => ReferralHubFeeType::class,
+            'client_budgeted_monthly_repayment' => 'string',
+            'client_lender_preference' => 'string',
+            'why_this_lender' => 'string',
+            'priorities' => 'string',
+            'other_priorities' => 'string',
+            'client_additional_payments' => 'string',
+            'client_settlement' => 'string',
+            'needs_objectives' => 'string',
+            'sent_at' => 'datetime',
+            'lender_name' => 'string',
+            'has_changing_circumstances' => 'bool',
+            'changing_circumstances_details' => 'string',
+        ];
     }
 
     protected function referralPartnerName(): Attribute

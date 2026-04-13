@@ -71,7 +71,7 @@ class UpdateSecurityData extends Data
     public static function fromSaveSecurityRequest(SaveSecurityRequest $request): self
     {
         return self::defaultOptional([
-            'kind_id' => $request->kindId ?: Purchase::otherNotListed()->value,
+            'kind_id' => $request->input('kindId') ?: Purchase::otherNotListed()->value,
             'vendor_known' => $request->boolean('vendorDetails.isVendorFound'),
             'vendor_name' => $request->input('vendorDetails.name'),
             'vendor_type' => VendorType::tryFromNull($request->input('vendorDetails.type'))?->value,

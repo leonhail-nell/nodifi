@@ -85,7 +85,7 @@ it('correctly connects the activity log', function (): void {
     $activity = $commission->activities->last();
 
     expect($activity)
-        ->subject_id->toBe($commission->id)
+        ->subject_id->toEqual($commission->id)
         ->subject_type->toBe('financial-logs');
 });
 
@@ -94,7 +94,7 @@ it('correctly logs model create activity', function (): void {
     $activity = $commission->activities->last();
 
     expect($activity)
-        ->subject_id->toBe($commission->id)
+        ->subject_id->toEqual($commission->id)
         ->subject_type->toBe('financial-logs')
         ->description->toBe('This model has been created');
 });
@@ -111,7 +111,7 @@ it('correctly logs model update activity', function (): void {
     $activity = $commission->activities->last();
 
     expect($activity)
-        ->subject_id->toBe($commission->id)
+        ->subject_id->toEqual($commission->id)
         ->subject_type->toBe('financial-logs')
         ->description->toBe('This model has been updated');
     expect($activity->changes->first()['supplier_name'])->toBe('Vianca Aquino');

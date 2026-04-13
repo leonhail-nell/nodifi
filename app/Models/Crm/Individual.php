@@ -11,6 +11,7 @@ use App\Enums\Leads\Source;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Application\Loan;
 use App\Models\Application\Note;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
@@ -23,6 +24,7 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
 use App\User;
 use App\Values\AustralianPhoneNumber;
+use Database\Factories\Crm\IndividualFactory;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -39,19 +41,19 @@ use Illuminate\Support\Str;
 use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
- * @property \App\Models\Application\Group $owningBrokerGroup
- * @property \App\User|null $owner
+ * @property Group $owningBrokerGroup
+ * @property User|null $owner
  * @property-read string $display_name
  * @property-read bool $is_archived
- * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Group> $introducer_groups
- * @property-read \App\Models\Application\Group|null $sole_trader_introducer_group
- * @property-read \App\Values\AustralianPhoneNumber|null $phone
+ * @property-read Collection<array-key, Group> $introducer_groups
+ * @property-read Group|null $sole_trader_introducer_group
+ * @property-read AustralianPhoneNumber|null $phone
  */
 class Individual extends Model
 {
     use ConfiguresLogsActivity;
 
-    /** @use \Illuminate\Database\Eloquent\Factories\HasFactory<\Database\Factories\Crm\IndividualFactory> */
+    /** @use HasFactory<IndividualFactory> */
     use HasFactory;
 
     use HasScratchpad;
@@ -66,29 +68,8 @@ class Individual extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'owning_broker_group_id' => 'string',
-        'owning_user_id' => 'string',
-        'external_id' => 'string',
-        'mycrm_id' => 'integer',
-        'is_sole_trader' => 'boolean',
-        'phone' => AustralianPhoneNumber::class,
-        'date_of_birth' => 'date:Y-m-d',
-        'abn_registration_date' => 'date:Y-m-d',
-        'gst_registration_date' => 'date:Y-m-d',
-        'introducer_agreement_type' => IntroducerAgreementType::class,
-        'introducer_category' => IntroducerCategory::class,
-        'box_folder_id' => 'string',
-        'residential_address_id' => 'string',
-        'postal_address_id' => 'string',
-        'primary_business_location_id' => 'string',
-        'marketing_consent' => 'boolean',
-        'staying_in_touch' => 'boolean',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function owningBrokerGroup(): BelongsTo
     {
@@ -96,7 +77,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function owner(): BelongsTo
     {
@@ -104,7 +85,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\User, $this>
+     * @return BelongsToMany<User, $this>
      */
     public function introducerUsers(): BelongsToMany
     {
@@ -112,7 +93,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Crm\Collection, $this>
+     * @return BelongsToMany<Crm\Collection, $this>
      */
     public function collections(): BelongsToMany
     {
@@ -122,7 +103,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Crm\MarketingTag, $this>
+     * @return BelongsToMany<MarketingTag, $this>
      */
     public function marketingTags(): BelongsToMany
     {
@@ -132,7 +113,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Part, $this>
+     * @return MorphMany<Part, $this>
      */
     public function parentParts(): MorphMany
     {
@@ -140,7 +121,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Part, $this>
+     * @return MorphMany<Part, $this>
      */
     public function childParts(): MorphMany
     {
@@ -148,7 +129,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     * @return BelongsTo<Address, $this>
      */
     public function residentialAddress(): BelongsTo
     {
@@ -156,7 +137,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     * @return BelongsTo<Address, $this>
      */
     public function postalAddress(): BelongsTo
     {
@@ -164,7 +145,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     * @return BelongsTo<Address, $this>
      */
     public function primaryBusinessLocation(): BelongsTo
     {
@@ -172,7 +153,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Person, $this>
+     * @return HasMany<Person, $this>
      */
     public function people(): HasMany
     {
@@ -180,7 +161,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Person>
+     * @return Collection<Person>
      */
     public function peopleOnRelatedApplications(): Collection
     {
@@ -200,7 +181,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
+     * @return Collection<Application>
      */
     public function applicationsAsApplicant(): Collection
     {
@@ -213,7 +194,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Note, $this>
+     * @return MorphMany<Note, $this>
      */
     public function notes(): MorphMany
     {
@@ -221,7 +202,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\SmsMessage, $this>
+     * @return HasMany<SmsMessage, $this>
      */
     public function smsMessages(): HasMany
     {
@@ -229,7 +210,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Crm\RelatedContact, $this>
+     * @return HasMany<RelatedContact, $this>
      */
     public function relatedContacts(): HasMany
     {
@@ -244,7 +225,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Loan>
+     * @return Collection<Loan>
      */
     public function wonLoansAsApplicant(): Collection
     {
@@ -286,7 +267,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     * @return Attribute<string, never>
      */
     public function displayName(): Attribute
     {
@@ -337,7 +318,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
+     * @return Collection<Application>
      */
     public function wonApplicationsAsApplicant(): Collection
     {
@@ -347,11 +328,11 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Crm\Organisation>
+     * @return Collection<Organisation>
      */
     public function keyContactOf(): Collection
     {
-        /** @var \Illuminate\Support\Collection<\App\Models\Crm\Organisation> $organisations */
+        /** @var Collection<Organisation> $organisations */
         $organisations = $this
             ->load('parentParts.parent')
             ->parentParts
@@ -422,8 +403,32 @@ class Individual extends Model
         return $this->phone?->value() ?: '';
     }
 
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'owning_broker_group_id' => 'string',
+            'owning_user_id' => 'string',
+            'external_id' => 'string',
+            'mycrm_id' => 'integer',
+            'is_sole_trader' => 'boolean',
+            'phone' => AustralianPhoneNumber::class,
+            'date_of_birth' => 'date:Y-m-d',
+            'abn_registration_date' => 'date:Y-m-d',
+            'gst_registration_date' => 'date:Y-m-d',
+            'introducer_agreement_type' => IntroducerAgreementType::class,
+            'introducer_category' => IntroducerCategory::class,
+            'box_folder_id' => 'string',
+            'residential_address_id' => 'string',
+            'postal_address_id' => 'string',
+            'primary_business_location_id' => 'string',
+            'marketing_consent' => 'boolean',
+            'staying_in_touch' => 'boolean',
+        ];
+    }
+
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     * @return Attribute<string, never>
      */
     protected function smsSender(): Attribute
     {
@@ -433,7 +438,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
+     * @return Attribute<bool, never>
      */
     protected function isArchived(): Attribute
     {
@@ -441,7 +446,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<int, \App\Models\Application\Group>, never>
+     * @return Attribute<Collection<int, Group>, never>
      */
     protected function introducerGroups(): Attribute
     {
@@ -455,7 +460,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<int, \App\Models\Crm\Organisation>, never>
+     * @return Attribute<Collection<int, Organisation>, never>
      */
     protected function introducerOrganisations(): Attribute
     {
@@ -468,7 +473,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Models\Application\Group|null, never>
+     * @return Attribute<Group|null, never>
      */
     protected function soleTraderIntroducerGroup(): Attribute
     {
@@ -482,7 +487,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Crm\Enums\IntroducerAgreementType|null, never>
+     * @return Attribute<IntroducerAgreementType|null, never>
      */
     protected function introducerAgreementType(): Attribute
     {
@@ -493,7 +498,7 @@ class Individual extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Enums\Leads\Source, never>
+     * @return Attribute<Source, never>
      */
     protected function originalLeadSource(): Attribute
     {

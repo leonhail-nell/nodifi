@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Date;
 use RuntimeException;
 
 /**
- * @property-read \App\Models\Application\Application $application
+ * @property-read Application $application
  * @property-read bool $is_for_custom_recipient
  * @property-read bool $is_expired
  * @property-read bool $is_revoked
@@ -46,23 +46,8 @@ class DocumentCollectionRequest extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'integer',
-        'application_id' => 'string',
-        'recipient_id' => 'string',
-        'recipient_email' => 'string',
-        'recipient_phone' => 'string',
-        'via_phone' => 'boolean',
-        'is_enabled_in_client_portal' => 'boolean',
-        'revoked_at' => 'datetime',
-        'expires_at' => 'datetime',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'deleted_at' => 'datetime',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -73,7 +58,7 @@ class DocumentCollectionRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     * @return BelongsTo<Person, $this>
      */
     public function recipient(): BelongsTo
     {
@@ -84,7 +69,7 @@ class DocumentCollectionRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\DocumentCollectionSubject, $this>
+     * @return HasMany<DocumentCollectionSubject, $this>
      */
     public function subjects(): HasMany
     {
@@ -94,7 +79,7 @@ class DocumentCollectionRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Business, $this>
+     * @return BelongsToMany<Business, $this>
      */
     public function businesses(): BelongsToMany
     {
@@ -107,7 +92,7 @@ class DocumentCollectionRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Person, $this>
+     * @return BelongsToMany<Person, $this>
      */
     public function people(): BelongsToMany
     {
@@ -120,7 +105,7 @@ class DocumentCollectionRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\App\Models\Application\DocumentCollectionDocument, \App\Models\Application\DocumentCollectionSubject, $this>
+     * @return HasManyThrough<DocumentCollectionDocument, DocumentCollectionSubject, $this>
      */
     public function documents(): HasManyThrough
     {
@@ -138,7 +123,7 @@ class DocumentCollectionRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Commitment, $this>
+     * @return MorphToMany<Commitment, $this>
      */
     public function commitments(): MorphToMany
     {
@@ -189,6 +174,24 @@ class DocumentCollectionRequest extends Model
             ->filter(fn ($notification) => $this->id === ($notification->data['documentCollectionRequest'] ?? 0))
             ->filter(fn ($notification) => Date::parse($notification->created_at)->isAfter(Date::now()->subHour()))
             ->isEmpty();
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'application_id' => 'string',
+            'recipient_id' => 'string',
+            'recipient_email' => 'string',
+            'recipient_phone' => 'string',
+            'via_phone' => 'boolean',
+            'is_enabled_in_client_portal' => 'boolean',
+            'revoked_at' => 'datetime',
+            'expires_at' => 'datetime',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+            'deleted_at' => 'datetime',
+        ];
     }
 
     protected function publicLink(): Attribute

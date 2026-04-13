@@ -13,7 +13,7 @@ class ListDocumentsController extends Controller
 {
     public function __invoke(Request $request, DocumentsForApplication $documentsForApplication)
     {
-        $application = Application::where('guid', $request->applicationGuid)->firstOrFail();
+        $application = Application::where('guid', $request->input('applicationGuid'))->firstOrFail();
 
         return $documentsForApplication($application, $request->user());
     }

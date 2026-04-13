@@ -60,46 +60,6 @@ class BidLender extends Model
         'regular_repayment',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'bid_id' => 'string',
-        'lender_type' => 'string',
-        'lender_name' => 'string',
-        'lender_logo_class' => 'string',
-        'loan_term' => 'string',
-        'payment_frequency' => 'string',
-        'loan_term_months' => 'integer',
-        'balloon_amount' => 'decimal:2',
-        'rate_range_from' => 'decimal:2',
-        'rate_range_to' => 'decimal:2',
-        'payment_range_from' => 'decimal:2',
-        'payment_range_to' => 'decimal:2',
-        'required_loan_amount' => 'decimal:2',
-        'loan_fees_amount' => 'decimal:2',
-        'total_loan_amount' => 'decimal:2',
-        'total_cost_range_from' => 'decimal:2',
-        'total_cost_range_to' => 'decimal:2',
-        'brokerage_commission_from' => 'decimal:2',
-        'brokerage_commission_to' => 'decimal:2',
-        'origination_fee' => 'decimal:2',
-        'establishment_fee' => 'decimal:2',
-        'risk_fee' => 'decimal:2',
-        'ppsr_fee' => 'decimal:2',
-        'monthly_account_fee' => 'decimal:2',
-        'payment_terms' => 'string',
-        'base_rate' => 'decimal:2',
-        'customer_rate' => 'decimal:2',
-        'brokerage_commission' => 'decimal:2',
-        'total_commission' => 'decimal:2',
-        'monthly_payment' => 'decimal:2',
-        'regular_repayment' => Money::class,
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return BidLender::FOREIGN_KEY_NAME;
@@ -131,7 +91,7 @@ class BidLender extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Bid, $this>
+     * @return BelongsTo<Bid, $this>
      */
     public function bid(): BelongsTo
     {
@@ -141,7 +101,7 @@ class BidLender extends Model
     /**
      * Return validations attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -174,6 +134,51 @@ class BidLender extends Model
         }
 
         return $value;
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'bid_id' => 'string',
+            'lender_type' => 'string',
+            'lender_name' => 'string',
+            'lender_logo_class' => 'string',
+            'loan_term' => 'string',
+            'payment_frequency' => 'string',
+            'loan_term_months' => 'integer',
+            'balloon_amount' => 'decimal:2',
+            'rate_range_from' => 'decimal:2',
+            'rate_range_to' => 'decimal:2',
+            'payment_range_from' => 'decimal:2',
+            'payment_range_to' => 'decimal:2',
+            'required_loan_amount' => 'decimal:2',
+            'loan_fees_amount' => 'decimal:2',
+            'total_loan_amount' => 'decimal:2',
+            'total_cost_range_from' => 'decimal:2',
+            'total_cost_range_to' => 'decimal:2',
+            'brokerage_commission_from' => 'decimal:2',
+            'brokerage_commission_to' => 'decimal:2',
+            'origination_fee' => 'decimal:2',
+            'establishment_fee' => 'decimal:2',
+            'risk_fee' => 'decimal:2',
+            'ppsr_fee' => 'decimal:2',
+            'monthly_account_fee' => 'decimal:2',
+            'payment_terms' => 'string',
+            'base_rate' => 'decimal:2',
+            'customer_rate' => 'decimal:2',
+            'brokerage_commission' => 'decimal:2',
+            'total_commission' => 'decimal:2',
+            'monthly_payment' => 'decimal:2',
+            'regular_repayment' => Money::class,
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function scopePrimary(Builder $query): Builder

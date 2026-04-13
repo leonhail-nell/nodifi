@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Arr;
 
 /**
- * @property-read \App\Enums\Platform $type
+ * @property-read Enums\Platform $type
  * @property-read string|null $domain_root
  */
 class Platform extends Model
@@ -23,12 +23,8 @@ class Platform extends Model
 
     protected $guarded = [];
 
-    protected $casts = [
-        'id' => 'string',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\PlatformDomain, $this>
+     * @return HasMany<PlatformDomain, $this>
      */
     public function domains(): HasMany
     {
@@ -55,8 +51,15 @@ class Platform extends Model
         return $this->id === Enums\Platform::Nodifi->id();
     }
 
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+        ];
+    }
+
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string|null, never>
+     * @return Attribute<string|null, never>
      */
     protected function domainRoot(): Attribute
     {

@@ -6,14 +6,14 @@ use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\User;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
+#[Signature('app:add-connector')]
+#[Description('Add a new set of lender connector credentials')]
 class AddConnector extends Command
 {
-    protected $signature = 'app:add-connector';
-
-    protected $description = 'Add a new set of lender connector credentials';
-
     public function handle(): int
     {
         $user = $this->askForUser();

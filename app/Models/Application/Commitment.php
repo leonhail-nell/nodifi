@@ -33,17 +33,6 @@ class Commitment extends Model
         'application_id',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'committer_user_id' => 'string',
-        'application_id' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function scopeTermsForGroup($query, string $groupSlug): ?self
     {
         return $query
@@ -77,7 +66,7 @@ class Commitment extends Model
 
     // Relationships
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -85,7 +74,7 @@ class Commitment extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Term, $this>
+     * @return BelongsToMany<Term, $this>
      */
     public function terms(): BelongsToMany
     {
@@ -93,7 +82,7 @@ class Commitment extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Person, $this>
+     * @return MorphToMany<Person, $this>
      */
     public function committedPeople(): MorphToMany
     {
@@ -101,7 +90,7 @@ class Commitment extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Business, $this>
+     * @return MorphToMany<Business, $this>
      */
     public function committedBusinesses(): MorphToMany
     {
@@ -109,7 +98,7 @@ class Commitment extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\User, $this>
+     * @return MorphToMany<User, $this>
      */
     public function committedUsers(): MorphToMany
     {
@@ -117,7 +106,7 @@ class Commitment extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function committer(): BelongsTo
     {
@@ -136,5 +125,21 @@ class Commitment extends Model
         return $this
             ->terms
             ->contains(fn ($term) => in_array($term->slug, array_column($slugs, 'value')));
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'committer_user_id' => 'string',
+            'application_id' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

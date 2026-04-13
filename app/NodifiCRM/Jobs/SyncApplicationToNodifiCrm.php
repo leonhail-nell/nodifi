@@ -9,14 +9,14 @@ use App\NodifiCRM\Data\OpportunityData;
 use App\NodifiCRM\Data\ReferredByData;
 use App\Salesforce\SalesforceApi;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
+#[Queue('nodificrm')]
 class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
-    public $queue = 'nodificrm';
-
     public function __construct(public Application $application) {}
 
     public function handle(SalesforceApi $salesforce): void

@@ -10,7 +10,7 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 it('identifies a lender by quote algorithm slug', function (): void {
-    /** @var \App\Models\Application\Lender $lender */
+    /** @var Lender $lender */
     $lender = Lender::factory()->create();
 
     $lender->lenderQuoteAlgorithms()->save(

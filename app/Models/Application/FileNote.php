@@ -36,27 +36,6 @@ class FileNote extends Model
         'sf_last_modified_by_name',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'sf_comment_body' => 'string',
-        'sf_file_note' => 'string',
-        'sf_lead' => 'string',
-        'sf_opportunity' => 'string',
-        'sf_is_published' => 'integer',
-        'sf_created_date' => 'datetime',
-        'sf_last_modified_date' => 'datetime',
-        'sf_created_by' => 'string',
-        'sf_creator_name' => 'string',
-        'sf_last_modified_by' => 'string',
-        'sf_last_modified_by_name' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -81,10 +60,36 @@ class FileNote extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'sf_comment_body' => 'string',
+            'sf_file_note' => 'string',
+            'sf_lead' => 'string',
+            'sf_opportunity' => 'string',
+            'sf_is_published' => 'integer',
+            'sf_created_date' => 'datetime',
+            'sf_last_modified_date' => 'datetime',
+            'sf_created_by' => 'string',
+            'sf_creator_name' => 'string',
+            'sf_last_modified_by' => 'string',
+            'sf_last_modified_by_name' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

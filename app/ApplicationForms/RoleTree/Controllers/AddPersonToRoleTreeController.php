@@ -21,12 +21,12 @@ class AddPersonToRoleTreeController extends RoleTreeController
     ) {
         $part = AddApplicationPart::make($application)
             ->add($this->savePersonFromRequest(
-                person: $request->selectExisting ? Person::findOrFail($request->personId) : null,
+                person: $request->input('selectExisting') ? Person::findOrFail($request->input('personId')) : null,
                 application: $application,
                 request: $request,
             ))
             ->to($part->child)
-            ->as(Kinds\Part::from($request->partKindId))
+            ->as(Kinds\Part::from($request->input('partKindId')))
             ->save();
 
         return NodeData::from($part);

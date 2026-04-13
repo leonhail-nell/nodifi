@@ -8,6 +8,7 @@ use App\Crm\Dashboard\Contracts\PipelineAggregateFilter;
 use App\Crm\Dashboard\Data\PipelineAggregateResult;
 use App\Models\Application\Group;
 use App\Nodifi\Money\Money;
+use App\User;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -16,8 +17,8 @@ use stdClass;
 final readonly class GetPipelineAggregate
 {
     /**
-     * @param  \Illuminate\Support\Collection<\App\User>  $forUsers
-     * @return \Illuminate\Support\Collection<\App\Crm\Dashboard\Data\PipelineAggregateResult>
+     * @param  Collection<User>  $forUsers
+     * @return Collection<PipelineAggregateResult>
      */
     public function __invoke(
         Group $inBrokerGroup,

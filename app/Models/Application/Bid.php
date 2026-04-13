@@ -18,10 +18,10 @@ use Illuminate\Support\Str;
 use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 
 /**
- * @property \Illuminate\Support\Collection<array-key, \App\Enums\ConsumerAsset\CustomerPriority>|null $customer_priorities
+ * @property Collection<array-key, CustomerPriority>|null $customer_priorities
  * @property-read string $bid_filename
- * @property-read \App\Models\Application\BidLender|null $primary_lender
- * @property-read \App\Models\Application\BidLender|null $alternative_lender
+ * @property-read BidLender|null $primary_lender
+ * @property-read BidLender|null $alternative_lender
  * @property-read string $formatted_referral_fee
  * @property-read string|null $token
  */
@@ -72,45 +72,6 @@ class Bid extends Model
         'document_signed_at',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'guid' => 'string',
-        'application_id' => 'string',
-        'recommendation_cost' => 'string',
-        'recommendation_priorities' => 'string',
-        'recommendation_needs_objectives' => 'string',
-        'recommendation_circumstances' => 'string',
-        'recommendation_other' => 'string',
-        'alternative_summary' => 'string',
-        'client_lender_preference' => 'string',
-        'why_this_lender' => 'string',
-        'client_budgeted_monthly_repayment' => 'integer',
-        'client_additional_payments' => 'string',
-        'client_settlement' => 'string',
-        'customer_priorities_ratings' => 'string',
-        'other_priorities' => 'string',
-        'referral_fee_payment' => 'boolean',
-        'referral_partner_name' => 'string',
-        'referral_fee_estimate' => 'decimal:2',
-        'referral_fee_method' => ReferralHubFeeType::class,
-        'client_found_asset' => 'integer',
-        'asset_preference_type' => 'string',
-        'file_url' => 'string',
-        'tmd_client_fit' => 'string',
-        'tmd_client_recommendation_reason' => 'string',
-        'tmd_client_recommendation_reason_other' => 'string',
-        'document_id' => 'string',
-        'document_sent_at' => 'datetime',
-        'document_signed_at' => 'datetime',
-        'has_changing_circumstances' => 'boolean',
-        'changing_circumstances_details' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return Bid::FOREIGN_KEY_NAME;
@@ -142,7 +103,7 @@ class Bid extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -150,7 +111,7 @@ class Bid extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\BidLender, $this>
+     * @return HasMany<BidLender, $this>
      */
     public function bidLenders(): HasMany
     {
@@ -160,7 +121,7 @@ class Bid extends Model
     /**
      * Return validations attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -219,6 +180,50 @@ class Bid extends Model
 
         return filled($secondToLastBid?->document_sent_at)
             || filled($secondToLastBid?->document_signed_at);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'guid' => 'string',
+            'application_id' => 'string',
+            'recommendation_cost' => 'string',
+            'recommendation_priorities' => 'string',
+            'recommendation_needs_objectives' => 'string',
+            'recommendation_circumstances' => 'string',
+            'recommendation_other' => 'string',
+            'alternative_summary' => 'string',
+            'client_lender_preference' => 'string',
+            'why_this_lender' => 'string',
+            'client_budgeted_monthly_repayment' => 'integer',
+            'client_additional_payments' => 'string',
+            'client_settlement' => 'string',
+            'customer_priorities_ratings' => 'string',
+            'other_priorities' => 'string',
+            'referral_fee_payment' => 'boolean',
+            'referral_partner_name' => 'string',
+            'referral_fee_estimate' => 'decimal:2',
+            'referral_fee_method' => ReferralHubFeeType::class,
+            'client_found_asset' => 'integer',
+            'asset_preference_type' => 'string',
+            'file_url' => 'string',
+            'tmd_client_fit' => 'string',
+            'tmd_client_recommendation_reason' => 'string',
+            'tmd_client_recommendation_reason_other' => 'string',
+            'document_id' => 'string',
+            'document_sent_at' => 'datetime',
+            'document_signed_at' => 'datetime',
+            'has_changing_circumstances' => 'boolean',
+            'changing_circumstances_details' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function bidFilename(): Attribute

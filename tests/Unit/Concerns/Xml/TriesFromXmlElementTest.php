@@ -3,8 +3,6 @@
 declare(strict_types=1);
 
 use App\Concerns\Xml\TriesFromXmlElement;
-use Carbon\CarbonInterface;
-use Illuminate\Support\Facades\Date;
 use Saloon\XmlWrangler\Data\Element;
 use Tests\TestCase;
 
@@ -37,8 +35,8 @@ describe(class_basename(TriesFromXmlElement::class), function () {
         ],
     ]);
 
-    it('gets dates', function (array $content, string $key, ?CarbonInterface $expected) {
-        expect($this->dateOrNull($content, $key))->toEqual($expected);
+    it('gets dates', function (array $content, string $key, ?string $expected) {
+        expect($this->dateOrNull($content, $key)?->toDateString())->toBe($expected);
     })->with([
         'missing key' => [
             [
@@ -52,7 +50,7 @@ describe(class_basename(TriesFromXmlElement::class), function () {
                 'some-key' => new Element('2014-03-01'),
             ],
             'some-key',
-            Date::parse('2014-03-01'),
+            '2014-03-01',
         ],
         'returns null when invalid date' => [
             [

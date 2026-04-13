@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models\Knowledge;
 
+use App\Nodifi\BrokerBible\Enums\ApplicantType;
+use App\Nodifi\BrokerBible\Enums\Category;
+use App\Nodifi\BrokerBible\Enums\Industry;
+use App\Nodifi\BrokerBible\Enums\LoanType;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -25,21 +29,7 @@ class Lender extends Model
     public const WISR = 6;
 
     /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'categories' => 'array',
-        'centrelink_only' => 'boolean',
-        'applicant_types' => 'array',
-        'loan_types' => 'array',
-        'show_in_knowledge' => 'boolean',
-        'show_in_lender_hub' => 'boolean',
-        'active_from' => 'datetime',
-        'active_to' => 'datetime',
-    ];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Knowledge\LenderFacet, $this>
+     * @return HasMany<LenderFacet, $this>
      */
     public function facets(): HasMany
     {
@@ -47,7 +37,7 @@ class Lender extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Knowledge\LenderContact, $this>
+     * @return HasMany<LenderContact, $this>
      */
     public function contacts(): HasMany
     {
@@ -143,46 +133,73 @@ class Lender extends Model
 
     public function scopeForClassification(Builder $query, array|string|null $classifications = null): void
     {
-        $classifications = Arr::wrap($classifications);
+        $values = array_filter(
+            Arr::wrap($classifications),
+            fn ($v) => in_array($v, Category::values())
+        );
 
-        $query
-            ->when($classifications)
-            ->withWhereHas('facets', function ($query) use ($classifications) {
-                $query->forClassification($classifications);
-            });
+        $query->when(
+            ! empty($values),
+            fn ($q) => $q->withWhereHas('facets', fn ($q) => $q->whereIn('classification', $values))
+        );
     }
 
     public function scopeForIndustry(Builder $query, array|string|null $industries = null): void
     {
-        $industries = Arr::wrap($industries);
+        $values = array_filter(
+            Arr::wrap($industries),
+            fn ($v) => in_array($v, Industry::values())
+        );
 
-        $query
-            ->when($industries)
-            ->withWhereHas('facets', function ($query) use ($industries) {
-                $query->forIndustry($industries);
-            });
+        $query->when(
+            ! empty($values),
+            fn ($q) => $q->withWhereHas('facets', fn ($q) => $q->whereIn('industry', $values))
+        );
     }
 
     public function scopeForApplicantType(Builder $query, array|string|null $applicantTypes = null): void
     {
-        $applicantTypes = Arr::wrap($applicantTypes);
+        $values = array_filter(
+            Arr::wrap($applicantTypes),
+            fn ($v) => in_array($v, ApplicantType::values())
+        );
 
-        $query
-            ->when($applicantTypes)
-            ->withWhereHas('facets', function ($query) use ($applicantTypes) {
-                $query->forApplicantType($applicantTypes);
-            });
+        $query->when(
+            ! empty($values),
+            fn ($q) => $q->withWhereHas('facets', fn ($q) => $q->whereIn('applicant_type', $values))
+        );
     }
 
     public function scopeForLoanType(Builder $query, array|string|null $loanTypes = null): void
     {
-        $loanTypes = Arr::wrap($loanTypes);
+        $values = array_filter(
+            Arr::wrap($loanTypes),
+            fn ($v) => in_array($v, LoanType::values())
+        );
 
-        $query
-            ->when($loanTypes)
-            ->withWhereHas('facets', function ($query) use ($loanTypes) {
-                $query->forLoanType($loanTypes);
-            });
+        $query->when(
+            ! empty($values),
+            fn ($q) => $q->withWhereHas('facets', fn ($q) => $q->whereIn('loan_type', $values))
+        );
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'categories' => 'array',
+            'centrelink_only' => 'boolean',
+            'applicant_types' => 'array',
+            'loan_types' => 'array',
+            'show_in_knowledge' => 'boolean',
+            'show_in_lender_hub' => 'boolean',
+            'active_from' => 'datetime',
+            'active_to' => 'datetime',
+        ];
     }
 
     private function mapAppendix(?string $appendix): ?string

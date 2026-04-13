@@ -14,7 +14,7 @@ class CreateCommercialTrustIndividualTrusteeApplication extends BaseCreateApplic
 {
     public function __invoke(CreateApplicationTemplateRequest $request): Application
     {
-        $application = $this->createEmptyApplication($request->group_id, $request->owner_user_id);
+        $application = $this->createEmptyApplication($request->input('group_id'), $request->input('owner_user_id'));
 
         $this->attachLoan($application, Kinds\Loan::trust(), true, LoanType::assetFinance());
 

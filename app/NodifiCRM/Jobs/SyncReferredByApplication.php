@@ -8,12 +8,12 @@ use App\Models\Application\Application;
 use App\NodifiCRM\Data\ReferredByData;
 use App\Salesforce\SalesforceApi;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Support\Facades\Log;
 
+#[Queue('nodificrm')]
 final class SyncReferredByApplication extends NodifiCrmJob implements ShouldQueue
 {
-    public $queue = 'nodificrm';
-
     public function __construct(public Application $application) {}
 
     public function handle(SalesforceApi $salesforce): void

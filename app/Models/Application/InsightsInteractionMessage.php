@@ -6,7 +6,9 @@ namespace App\Models\Application;
 
 use App\Insights\Data\BedrockRetrieveResult;
 use App\Insights\Enums\Role;
+use App\Models\Evaluations\TraceRun;
 use App\Models\Model;
+use Database\Factories\Application\InsightsInteractionMessageFactory;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,11 +19,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\LaravelData\DataCollection;
 
 /**
- * @property-read \App\Models\Application\InsightsInteraction $interaction
+ * @property-read InsightsInteraction $interaction
  */
 class InsightsInteractionMessage extends Model
 {
-    /** @use HasFactory<\Database\Factories\Application\InsightsInteractionMessageFactory> */
+    /** @use HasFactory<InsightsInteractionMessageFactory> */
     use HasFactory;
 
     use HasSnowflakes;
@@ -34,22 +36,8 @@ class InsightsInteractionMessage extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'interaction_id' => 'string',
-        'role' => \App\Insights\Enums\Role::class,
-        'retrieval_results' => DataCollection::class.':'.BedrockRetrieveResult::class,
-        'input_token_count' => 'integer',
-        'output_token_count' => 'integer',
-        'request' => 'array',
-        'response' => 'array',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'deleted_at' => 'datetime',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\InsightsInteraction, $this>
+     * @return BelongsTo<InsightsInteraction, $this>
      */
     public function interaction(): BelongsTo
     {
@@ -62,11 +50,11 @@ class InsightsInteractionMessage extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Evaluations\TraceRun, $this>
+     * @return HasMany<TraceRun, $this>
      */
     public function traceRuns(): HasMany
     {
-        return $this->hasMany(\App\Models\Evaluations\TraceRun::class, 'interaction_message_id');
+        return $this->hasMany(TraceRun::class, 'interaction_message_id');
     }
 
     public function scopeUserAndAssistant(Builder $query): void
@@ -77,5 +65,22 @@ class InsightsInteractionMessage extends Model
     public function scopeSystem(Builder $query): void
     {
         $query->where('role', Role::System);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'interaction_id' => 'string',
+            'role' => Role::class,
+            'retrieval_results' => DataCollection::class.':'.BedrockRetrieveResult::class,
+            'input_token_count' => 'integer',
+            'output_token_count' => 'integer',
+            'request' => 'array',
+            'response' => 'array',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+            'deleted_at' => 'datetime',
+        ];
     }
 }

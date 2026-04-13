@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Facades\Date;
 
 /**
- * @property-read \Carbon\CarbonInterval $duration
+ * @property-read CarbonInterval $duration
  * @property-read int $duration_in_months
  * @property-read int $months_active
  */
@@ -54,26 +54,6 @@ class Occupancy extends Model
         'lender',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'person_id' => 'string',
-        'address_id' => 'string',
-        'start_date' => 'datetime:Y-m-d',
-        'end_date' => 'datetime:Y-m-d',
-        'residential_situation' => 'string',
-        'residential_category' => 'string',
-        'occupancy_situation' => 'string',
-        'estimated_term_in_months' => 'integer',
-        'lender_pepper_is_mailing_residential' => 'integer',
-        'lender' => 'array',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return Occupancy::FOREIGN_KEY_NAME;
@@ -101,7 +81,7 @@ class Occupancy extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -109,7 +89,7 @@ class Occupancy extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     * @return BelongsTo<Address, $this>
      */
     public function address(): BelongsTo
     {
@@ -117,7 +97,7 @@ class Occupancy extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -125,7 +105,7 @@ class Occupancy extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     * @return BelongsTo<Person, $this>
      */
     public function person(): BelongsTo
     {
@@ -191,6 +171,31 @@ class Occupancy extends Model
     public function isOutsideAustalia(): bool
     {
         return State::tryFrom($this->address?->state)?->value === State::outsideAustralia()->value;
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'person_id' => 'string',
+            'address_id' => 'string',
+            'start_date' => 'datetime:Y-m-d',
+            'end_date' => 'datetime:Y-m-d',
+            'residential_situation' => 'string',
+            'residential_category' => 'string',
+            'occupancy_situation' => 'string',
+            'estimated_term_in_months' => 'integer',
+            'lender_pepper_is_mailing_residential' => 'integer',
+            'lender' => 'array',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function durationInMonths(): Attribute

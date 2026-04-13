@@ -48,13 +48,9 @@ final class NoteCreated extends Data
         /**
          * The resource type that triggered this webhook
          *
-         * @var string
-         *
          * @example Note
          *
          * @const
-         *
-         * @phpstan-ignore property.phpDocType
          */
         public WebhookResource $resource,
 
@@ -70,13 +66,9 @@ final class NoteCreated extends Data
         /**
          * The type of event that occurred
          *
-         * @var string
-         *
          * @example Created
          *
          * @const
-         *
-         * @phpstan-ignore property.phpDocType
          */
         public WebhookEventType $type,
 

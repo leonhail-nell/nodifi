@@ -8,13 +8,13 @@ use App\Salesforce\SalesforceApi;
 use App\User;
 use Illuminate\Container\Attributes\Config;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
+#[Queue('psp')]
 class SyncIntroducer extends PspJob implements ShouldQueue
 {
-    public $queue = 'psp';
-
     public function __construct(public User $introducer) {}
 
     public function handle(

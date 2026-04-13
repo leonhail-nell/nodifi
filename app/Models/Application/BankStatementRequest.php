@@ -7,6 +7,7 @@ namespace App\Models\Application;
 use App\BankStatements\Enums\RequestType;
 use App\BankStatements\Enums\StatementPeriod;
 use App\Models\Model;
+use Database\Factories\Application\BankStatementRequestFactory;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -27,11 +28,11 @@ use Vinkla\Hashids\Facades\Hashids;
  * @property-read bool $is_expired
  * @property-read bool $is_completed
  * @property-read bool $is_void
- * @property-read \App\Models\Application\BankStatementCallback|null $callback
+ * @property-read BankStatementCallback|null $callback
  */
 class BankStatementRequest extends Model
 {
-    /** @use HasFactory<\Database\Factories\Application\BankStatementRequestFactory> */
+    /** @use HasFactory<BankStatementRequestFactory> */
     use HasFactory;
 
     use HasSnowflakes;
@@ -50,17 +51,6 @@ class BankStatementRequest extends Model
         'expires_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'is_revoked' => 'boolean',
-        'via_sms' => 'boolean',
-        'statement_period' => StatementPeriod::class,
-        'request_type' => RequestType::class,
-        'expires_at' => 'datetime',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function sendToIndividualOnApplication(Person $recipient, Application $application): self
     {
         return self::make([
@@ -71,7 +61,7 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\BankStatementCallback, $this>
+     * @return HasMany<BankStatementCallback, $this>
      */
     public function callbacks(): HasMany
     {
@@ -104,7 +94,7 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<\App\Models\Application\Person>  $individuals
+     * @param  Collection<Person>  $individuals
      */
     public function withIndividualSubjects(Collection $individuals): self
     {
@@ -131,7 +121,7 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -139,7 +129,7 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Person, $this>
+     * @return BelongsTo<Person, $this>
      */
     public function recipient(): BelongsTo
     {
@@ -147,7 +137,7 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Person, $this>
+     * @return BelongsToMany<Person, $this>
      */
     public function individuals(): BelongsToMany
     {
@@ -155,11 +145,25 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Business, $this>
+     * @return BelongsToMany<Business, $this>
      */
     public function businesses(): BelongsToMany
     {
         return $this->belongsToMany(Business::class, 'bank_statement_request_business_subjects');
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'is_revoked' => 'boolean',
+            'via_sms' => 'boolean',
+            'statement_period' => StatementPeriod::class,
+            'request_type' => RequestType::class,
+            'expires_at' => 'datetime',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function callback(): Attribute
@@ -172,7 +176,7 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Models\Application\Business, never>
+     * @return Attribute<Business, never>
      */
     protected function business(): Attribute
     {
@@ -180,7 +184,7 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<non-falsy-string, never>
+     * @return Attribute<non-falsy-string, never>
      */
     protected function link(): Attribute
     {
@@ -192,7 +196,7 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
+     * @return Attribute<bool, never>
      */
     protected function isExpired(): Attribute
     {
@@ -200,7 +204,7 @@ class BankStatementRequest extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
+     * @return Attribute<bool, never>
      */
     protected function isCompleted(): Attribute
     {

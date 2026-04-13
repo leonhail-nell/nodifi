@@ -18,16 +18,14 @@ use App\Models\Evaluations\Example;
 use App\Models\Evaluations\Turn;
 use App\Nodifi\BrokerBible\Enums\ApplicationType;
 use Exception;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
+#[Signature('insights:generate-llm-output {dataset-id : The dataset ID to process}')]
+#[Description('Process evaluation datasets through the KnowledgeBaseRag pipeline')]
 final class GenerateLlmOutput extends Command
 {
-    protected $signature = 'insights:generate-llm-output
-        {dataset-id : The dataset ID to process}
-    ';
-
-    protected $description = 'Process evaluation datasets through the KnowledgeBaseRag pipeline';
-
     public function __construct(
         private readonly KnowledgeBaseRag $knowledgeBaseRag,
     ) {

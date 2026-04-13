@@ -2,37 +2,23 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 
+#[Table('password_resets', incrementing: false, timestamps: false)]
 class PasswordReset extends Model
 {
     /**
-     * Primary key is non-autoincrementing.
+     * Get the attributes that should be cast.
      *
-     * @var bool
+     * @return array<string, string>
      */
-    public $incrementing = false;
-
-    /**
-     * Do not automatically manage timestamps by Eloquent.
-     *
-     * @var bool
-     */
-    public $timestamps = false;
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'password_resets';
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'email' => 'string',
-        'token' => 'string',
-        'created_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'email' => 'string',
+            'token' => 'string',
+            'created_at' => 'datetime',
+        ];
+    }
 }

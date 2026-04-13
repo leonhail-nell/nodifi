@@ -17,12 +17,8 @@ class LenderContact extends Model
 
     public const TYPE_INDIVIDUAL = 'Individual';
 
-    protected $casts = [
-        'state' => 'array',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Knowledge\Lender, $this>
+     * @return BelongsTo<Lender, $this>
      */
     public function lender(): BelongsTo
     {
@@ -42,5 +38,12 @@ class LenderContact extends Model
     public function isIndividual(): bool
     {
         return $this->type === static::TYPE_INDIVIDUAL;
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'state' => 'array',
+        ];
     }
 }

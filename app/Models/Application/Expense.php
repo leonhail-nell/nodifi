@@ -8,7 +8,6 @@ use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Application\Concerns\InteractsWithKinds;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
-use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseEnum;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
@@ -22,8 +21,8 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 /**
- * @property \App\DataTransferObjects\Lender\Expense $lender
- * @property-read \App\Nodifi\Money\Money $monthly_amount
+ * @property LenderExpense $lender
+ * @property-read Money $monthly_amount
  */
 class Expense extends Model
 {
@@ -92,62 +91,6 @@ class Expense extends Model
         'lender_wisr_living_utilities',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'kind_id' => 'string',
-        'expense_group' => 'string',
-        'payment_amount' => 'double',
-        'payment_frequency' => 'string',
-        'financial_institution' => 'string',
-        'other_institution' => 'string',
-        'to_be_paid_out' => 'string',
-        'living_food_and_clothing' => 'double',
-        'living_transport' => 'double',
-        'living_utilities_and_rates' => 'double',
-        'living_lifestyle' => 'double',
-        'living_tv_and_communications' => 'double',
-        'living_child_care_fees' => 'double',
-        'living_family_maintenance' => 'double',
-        'living_insurance' => 'double',
-        'living_education' => 'double',
-        'living_other_living_expenses' => 'double',
-        'lender' => 'array',
-        'lender_now_finance_accommodations_payed_by_partner' => 'double',
-        'lender_now_finance_living_expenses_payed_by_partner' => 'double',
-        'lender_pepper_living_basic' => 'double',
-        'lender_pepper_living_clothing' => 'double',
-        'lender_pepper_living_household' => 'double',
-        'lender_pepper_living_travel' => 'double',
-        'lender_pepper_living_additional_vehicle' => 'double',
-        'lender_pepper_living_utilities' => 'double',
-        'lender_pepper_living_owner_occupied' => 'double',
-        'lender_pepper_living_investment' => 'double',
-        'lender_pepper_living_home_insurance' => 'double',
-        'lender_pepper_living_vehicle_insurance' => 'double',
-        'lender_pepper_living_life_insurance' => 'double',
-        'lender_pepper_living_medical' => 'double',
-        'lender_pepper_living_description' => 'string',
-        'lender_wisr_living_car_home_insurance' => 'double',
-        'lender_wisr_living_car_motorbike_registration' => 'double',
-        'lender_wisr_living_clothing' => 'double',
-        'lender_wisr_living_council_rates' => 'double',
-        'lender_wisr_living_entertainment' => 'double',
-        'lender_wisr_living_basic' => 'double',
-        'lender_wisr_living_household' => 'double',
-        'lender_wisr_living_health_insurance' => 'double',
-        'lender_wisr_living_petrol_maintenance' => 'double',
-        'lender_wisr_living_phone_internet' => 'double',
-        'lender_wisr_living_second_car_motorbike' => 'double',
-        'lender_wisr_living_transportation_other' => 'double',
-        'lender_wisr_living_utilities' => 'double',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return Expense::FOREIGN_KEY_NAME;
@@ -181,7 +124,7 @@ class Expense extends Model
     /**
      * Return Application attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -191,7 +134,7 @@ class Expense extends Model
     /**
      * Return businesses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Business, $this>
+     * @return MorphToMany<Business, $this>
      */
     public function businesses(): MorphToMany
     {
@@ -201,7 +144,7 @@ class Expense extends Model
     /**
      * Return people attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Person, $this>
+     * @return MorphToMany<Person, $this>
      */
     public function people(): MorphToMany
     {
@@ -211,7 +154,7 @@ class Expense extends Model
     /**
      * Return addresses attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     * @return BelongsTo<Address, $this>
      */
     public function address(): BelongsTo
     {
@@ -221,7 +164,7 @@ class Expense extends Model
     /**
      * Return assets attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Asset, $this>
+     * @return MorphToMany<Asset, $this>
      */
     public function assets(): MorphToMany
     {
@@ -231,7 +174,7 @@ class Expense extends Model
     /**
      * Return liabilities attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Liability, $this>
+     * @return MorphToMany<Liability, $this>
      */
     public function liabilities(): MorphToMany
     {
@@ -241,7 +184,7 @@ class Expense extends Model
     /**
      * Return kind attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     * @return BelongsTo<Kind, $this>
      */
     public function kind(): BelongsTo
     {
@@ -251,7 +194,7 @@ class Expense extends Model
     /**
      * Return validations attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -259,7 +202,7 @@ class Expense extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\LivingExpense, $this>
+     * @return HasMany<LivingExpense, $this>
      */
     public function livingExpenses(): HasMany
     {
@@ -267,7 +210,7 @@ class Expense extends Model
     }
 
     /**
-     * @param  \App\Models\Application\Person|int  $person
+     * @param  Person|int  $person
      */
     public function hasPerson($person): bool
     {
@@ -277,7 +220,7 @@ class Expense extends Model
     }
 
     /**
-     * @param  \App\Models\Application\Person|int  $person
+     * @param  Person|int  $person
      */
     public function doesntHavePerson($person): bool
     {
@@ -346,11 +289,11 @@ class Expense extends Model
         // They do not exist to pay a liability, as is the case with
         // payments like property mortgages.
         return in_array($this->kind_id, [
-            Kinds\Expense::boarder()->value,
-            Kinds\Expense::employerProvided()->value,
-            Kinds\Expense::livingWithParents()->value,
-            Kinds\Expense::renterAgent()->value,
-            Kinds\Expense::renterPrivate()->value,
+            ExpenseEnum::boarder()->value,
+            ExpenseEnum::employerProvided()->value,
+            ExpenseEnum::livingWithParents()->value,
+            ExpenseEnum::renterAgent()->value,
+            ExpenseEnum::renterPrivate()->value,
         ]);
     }
 
@@ -381,7 +324,7 @@ class Expense extends Model
     }
 
     /**
-     * @param  array<array-key, \App\Enums\LivingExpenseType>|null  $types
+     * @param  array<array-key, LivingExpenseType>|null  $types
      */
     public function sumLivingExpenseTypes(?array $types = null): Money
     {
@@ -403,6 +346,67 @@ class Expense extends Model
             'frequency' => Frequency::monthly(),
             'amount' => Money::make(0),
         ]);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'kind_id' => 'string',
+            'expense_group' => 'string',
+            'payment_amount' => 'double',
+            'payment_frequency' => 'string',
+            'financial_institution' => 'string',
+            'other_institution' => 'string',
+            'to_be_paid_out' => 'string',
+            'living_food_and_clothing' => 'double',
+            'living_transport' => 'double',
+            'living_utilities_and_rates' => 'double',
+            'living_lifestyle' => 'double',
+            'living_tv_and_communications' => 'double',
+            'living_child_care_fees' => 'double',
+            'living_family_maintenance' => 'double',
+            'living_insurance' => 'double',
+            'living_education' => 'double',
+            'living_other_living_expenses' => 'double',
+            'lender' => 'array',
+            'lender_now_finance_accommodations_payed_by_partner' => 'double',
+            'lender_now_finance_living_expenses_payed_by_partner' => 'double',
+            'lender_pepper_living_basic' => 'double',
+            'lender_pepper_living_clothing' => 'double',
+            'lender_pepper_living_household' => 'double',
+            'lender_pepper_living_travel' => 'double',
+            'lender_pepper_living_additional_vehicle' => 'double',
+            'lender_pepper_living_utilities' => 'double',
+            'lender_pepper_living_owner_occupied' => 'double',
+            'lender_pepper_living_investment' => 'double',
+            'lender_pepper_living_home_insurance' => 'double',
+            'lender_pepper_living_vehicle_insurance' => 'double',
+            'lender_pepper_living_life_insurance' => 'double',
+            'lender_pepper_living_medical' => 'double',
+            'lender_pepper_living_description' => 'string',
+            'lender_wisr_living_car_home_insurance' => 'double',
+            'lender_wisr_living_car_motorbike_registration' => 'double',
+            'lender_wisr_living_clothing' => 'double',
+            'lender_wisr_living_council_rates' => 'double',
+            'lender_wisr_living_entertainment' => 'double',
+            'lender_wisr_living_basic' => 'double',
+            'lender_wisr_living_household' => 'double',
+            'lender_wisr_living_health_insurance' => 'double',
+            'lender_wisr_living_petrol_maintenance' => 'double',
+            'lender_wisr_living_phone_internet' => 'double',
+            'lender_wisr_living_second_car_motorbike' => 'double',
+            'lender_wisr_living_transportation_other' => 'double',
+            'lender_wisr_living_utilities' => 'double',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function lender(): Attribute

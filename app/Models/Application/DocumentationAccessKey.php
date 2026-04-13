@@ -7,10 +7,12 @@ namespace App\Models\Application;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
@@ -21,12 +23,12 @@ use Illuminate\Support\Str;
  * @property string $key
  * @property array<int, string> $allowed_groups
  * @property bool $active
- * @property \Illuminate\Support\Carbon|null $expires_at
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property-read \App\Models\Application\Group $group
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\DocumentationAccessLog> $accessLogs
+ * @property Carbon|null $expires_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read Group $group
+ * @property-read Collection<int, DocumentationAccessLog> $accessLogs
  */
 class DocumentationAccessKey extends Model
 {
@@ -35,19 +37,6 @@ class DocumentationAccessKey extends Model
     use SoftDeletes;
 
     protected $guarded = [];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'group_id' => 'string',
-        'name' => 'string',
-        'key' => 'string',
-        'allowed_groups' => 'array',
-        'active' => 'boolean',
-        'expires_at' => 'datetime',
-    ];
 
     /**
      * @var list<string>
@@ -65,7 +54,7 @@ class DocumentationAccessKey extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function group(): BelongsTo
     {
@@ -73,7 +62,7 @@ class DocumentationAccessKey extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\DocumentationAccessLog, $this>
+     * @return HasMany<DocumentationAccessLog, $this>
      */
     public function accessLogs(): HasMany
     {
@@ -152,5 +141,23 @@ class DocumentationAccessKey extends Model
                     ->whereNull('expires_at')
                     ->orWhere('expires_at', '>', Date::now());
             });
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'group_id' => 'string',
+            'name' => 'string',
+            'key' => 'string',
+            'allowed_groups' => 'array',
+            'active' => 'boolean',
+            'expires_at' => 'datetime',
+        ];
     }
 }

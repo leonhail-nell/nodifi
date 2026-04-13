@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications;
 
+use App\Actions\Action;
 use App\Lender\Submit;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
@@ -13,7 +14,7 @@ use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\User;
 use Illuminate\Support\Facades\Gate;
 
-final readonly class SubmitToLender
+final class SubmitToLender extends Action
 {
     public function __invoke(Application $application, User $user): Application
     {
@@ -61,7 +62,7 @@ final readonly class SubmitToLender
         );
 
         abort_if(
-            is_null($lenderSubmission),
+            $lenderSubmission === false,
             400,
             'Failed to create lender submission record for Application '.$application->id
         );

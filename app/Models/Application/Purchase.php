@@ -23,10 +23,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 /**
- * @property \App\DataTransferObjects\Lender\Purchase $lender
+ * @property LenderPurchase $lender
  * @property-read string $formatted_description
  * @property-read float|null $recalculated_required_loan_amount
  * @property-read float|null $lvr
@@ -115,67 +116,6 @@ class Purchase extends Model implements CanHaveInsights, FamResource
         'property_address_id',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'kind_id' => 'string',
-        'purchase_known' => 'string',
-        'purchase_price' => 'double',
-        'cash_deposit' => 'double',
-        'trade_in_amount' => 'double',
-        'trade_in_description' => 'string',
-        'payout_amount' => 'double',
-        'payout_to' => 'string',
-        'required_loan_amount' => 'double',
-        'description' => 'string',
-        'condition' => 'string',
-        'year_of_manufacture' => 'integer',
-        'make' => 'string',
-        'make_code' => 'string',
-        'model' => 'string',
-        'model_code' => 'string',
-        'variant' => 'string',
-        'variant_code' => 'string',
-        'vin' => 'string',
-        'hin' => 'string',
-        'serial_number' => 'string',
-        'engine_number' => 'string',
-        'registration_number' => 'string',
-        'registration_state' => 'string',
-        'nvic' => 'string',
-        'transmission' => 'string',
-        'fuel_type' => 'string',
-        'body_type' => 'string',
-        'colour' => 'string',
-        'odometer' => 'integer',
-        'hours' => 'integer',
-        'trade_low' => 'double',
-        'trade_value' => 'double',
-        'retail_value' => 'double',
-        'vehicle_rrp' => 'double',
-        'dealer_retail' => 'double',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'vendor_known' => 'string',
-        'vendor_name' => 'string',
-        'vendor_phone' => 'string',
-        'build_date' => 'date:Y-m-d',
-        'compliance_date' => 'date:Y-m-d',
-        'lender' => 'array',
-        'vendor_email' => 'string',
-        'is_financed' => 'boolean',
-        'stamp_duty' => 'decimal:2',
-        'gst_on_property' => 'decimal:2',
-        'valuer_name' => 'string',
-        'valuation_method' => ValuationMethod::class,
-        'valuation_amount' => 'decimal:2',
-        'valuation_date' => 'date:Y-m-d',
-        'property_address_id' => 'string',
-    ];
-
     public static function foreignKeyName()
     {
         return Purchase::FOREIGN_KEY_NAME;
@@ -202,7 +142,7 @@ class Purchase extends Model implements CanHaveInsights, FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -212,7 +152,7 @@ class Purchase extends Model implements CanHaveInsights, FamResource
     /**
      * Return kind attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     * @return BelongsTo<Kind, $this>
      */
     public function kind(): BelongsTo
     {
@@ -222,7 +162,7 @@ class Purchase extends Model implements CanHaveInsights, FamResource
     /**
      * Return validations attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -230,7 +170,7 @@ class Purchase extends Model implements CanHaveInsights, FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     * @return BelongsTo<Address, $this>
      */
     public function address(): BelongsTo
     {
@@ -238,7 +178,7 @@ class Purchase extends Model implements CanHaveInsights, FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     * @return BelongsTo<Address, $this>
      */
     public function propertyAddress(): BelongsTo
     {
@@ -246,7 +186,7 @@ class Purchase extends Model implements CanHaveInsights, FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\EquifaxReport, $this>
+     * @return BelongsToMany<EquifaxReport, $this>
      */
     public function equifaxReports(): BelongsToMany
     {
@@ -391,13 +331,79 @@ class Purchase extends Model implements CanHaveInsights, FamResource
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Illuminate\Support\Collection<string, string>, never>
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'kind_id' => 'string',
+            'purchase_known' => 'string',
+            'purchase_price' => 'double',
+            'cash_deposit' => 'double',
+            'trade_in_amount' => 'double',
+            'trade_in_description' => 'string',
+            'payout_amount' => 'double',
+            'payout_to' => 'string',
+            'required_loan_amount' => 'double',
+            'description' => 'string',
+            'condition' => 'string',
+            'year_of_manufacture' => 'integer',
+            'make' => 'string',
+            'make_code' => 'string',
+            'model' => 'string',
+            'model_code' => 'string',
+            'variant' => 'string',
+            'variant_code' => 'string',
+            'vin' => 'string',
+            'hin' => 'string',
+            'serial_number' => 'string',
+            'engine_number' => 'string',
+            'registration_number' => 'string',
+            'registration_state' => 'string',
+            'nvic' => 'string',
+            'transmission' => 'string',
+            'fuel_type' => 'string',
+            'body_type' => 'string',
+            'colour' => 'string',
+            'odometer' => 'integer',
+            'hours' => 'integer',
+            'trade_low' => 'double',
+            'trade_value' => 'double',
+            'retail_value' => 'double',
+            'vehicle_rrp' => 'double',
+            'dealer_retail' => 'double',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+            'vendor_known' => 'string',
+            'vendor_name' => 'string',
+            'vendor_phone' => 'string',
+            'build_date' => 'date:Y-m-d',
+            'compliance_date' => 'date:Y-m-d',
+            'lender' => 'array',
+            'vendor_email' => 'string',
+            'is_financed' => 'boolean',
+            'stamp_duty' => 'decimal:2',
+            'gst_on_property' => 'decimal:2',
+            'valuer_name' => 'string',
+            'valuation_method' => ValuationMethod::class,
+            'valuation_amount' => 'decimal:2',
+            'valuation_date' => 'date:Y-m-d',
+            'property_address_id' => 'string',
+        ];
+    }
+
+    /**
+     * @return Attribute<Collection<string, string>, never>
      */
     protected function metadata(): Attribute
     {
         return Attribute::get(function () {
             if (is_null($kind = $this->purchase_kind)) {
-                /** @var \Illuminate\Support\Collection<string, string> */
+                /** @var Collection<string, string> */
                 return collect();
             }
 
@@ -452,7 +458,7 @@ class Purchase extends Model implements CanHaveInsights, FamResource
     /**
      * Loan to Valuation Ratio: required loan amount as a percentage of the valuation amount for real estate purchase kinds.
      *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<float|null, never>
+     * @return Attribute<float|null, never>
      */
     protected function lvr(): Attribute
     {

@@ -7,16 +7,17 @@ namespace App\Models\Application;
 use App\Insights\Enums\FeedbackRating;
 use App\Models\Model;
 use App\User;
+use Database\Factories\Application\InsightsInteractionMessageFeedbackFactory;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property-read \App\Models\Application\InsightsInteractionMessage $interactionMessage
+ * @property-read InsightsInteractionMessage $interactionMessage
  */
 class InsightsInteractionMessageFeedback extends Model
 {
-    /** @use HasFactory<\Database\Factories\Application\InsightsInteractionMessageFeedbackFactory> */
+    /** @use HasFactory<InsightsInteractionMessageFeedbackFactory> */
     use HasFactory;
 
     use HasSnowflakes;
@@ -27,15 +28,8 @@ class InsightsInteractionMessageFeedback extends Model
         'updated_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'user_id' => 'string',
-        'insights_interaction_message_id' => 'string',
-        'rating' => FeedbackRating::class,
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\InsightsInteractionMessage, $this>
+     * @return BelongsTo<InsightsInteractionMessage, $this>
      */
     public function interactionMessage(): BelongsTo
     {
@@ -43,10 +37,20 @@ class InsightsInteractionMessageFeedback extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'user_id' => 'string',
+            'insights_interaction_message_id' => 'string',
+            'rating' => FeedbackRating::class,
+        ];
     }
 }

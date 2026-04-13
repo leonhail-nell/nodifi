@@ -70,11 +70,11 @@ class User extends Resource
     /**
      * Sync the group and creates the user setting (if not setup already) after creating the user.
      *
-     * @param  \App\User  $model
+     * @param  UserModel  $model
      */
     public static function afterCreate(NovaRequest $request, $model): void
     {
-        $model->groups()->syncWithoutDetaching($request->group);
+        $model->groups()->syncWithoutDetaching($request->input('group'));
 
         $model->userSetting()->updateOrCreate([
             'settingable_id' => $model->id,
@@ -111,7 +111,7 @@ class User extends Resource
             Avatar::make('Photo')
                 ->store(function (Request $request, $model) {
                     return [
-                        'photo' => $request->photo->storePublicly("users/{$model->id}/photos") ?: null,
+                        'photo' => $request->input('photo')->storePublicly("users/{$model->id}/photos") ?: null,
                     ];
                 }),
 
@@ -156,9 +156,9 @@ class User extends Resource
                 ->required()
                 ->creationRules('required', Rule::exists('groups', 'id'))
                 ->fillUsing(function ($request, $model) {
-                    /** @var \App\User $model */
+                    /** @var UserModel $model */
                     $model->forceFill([
-                        'default_group_id' => $request->group,
+                        'default_group_id' => $request->input('group'),
                     ])->save();
                 }),
 

@@ -23,6 +23,7 @@ use App\Models\Application\PlatformDomain;
 use App\Models\Application\QuoteSetting;
 use App\Models\Application\UserSetting;
 use App\Models\Crm\Individual;
+use App\Nodifi\Enum\RoleName;
 use App\Notifications\AccountCreatedNotification;
 use App\Notifications\ResetPasswordNotification;
 use App\Observers\UserObserver;
@@ -140,31 +141,6 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
         'saved' => Saved::class,
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'created_by_user_id' => 'string',
-        'active' => 'integer',
-        'username' => 'string',
-        'password' => 'string',
-        'email' => 'string',
-        'email_verified_at' => 'datetime',
-        'first_name' => 'string',
-        'last_name' => 'string',
-        'preferred_name' => 'string',
-        'phone' => 'string',
-        'remember_token' => 'string',
-        'default_group_id' => 'string',
-        'mycrm_id' => 'string',
-        'is_invited_applicant' => 'boolean',
-        'two_factor_notification_code' => 'string',
-        'two_factor_notification_code_expires_at' => 'datetime',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return User::FOREIGN_KEY_NAME;
@@ -260,7 +236,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Crm\Individual, $this>
+     * @return BelongsToMany<Individual, $this>
      */
     public function individuals(): BelongsToMany
     {
@@ -268,7 +244,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function creator(): BelongsTo
     {
@@ -276,7 +252,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Application, $this>
+     * @return HasMany<Application, $this>
      */
     public function ownedApplications(): HasMany
     {
@@ -284,7 +260,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Application, $this>
+     * @return HasMany<Application, $this>
      */
     public function referredApplications(): HasMany
     {
@@ -292,7 +268,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Connector, $this>
+     * @return HasMany<Connector, $this>
      */
     public function ownedConnectors(): HasMany
     {
@@ -300,7 +276,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Application, $this>
+     * @return BelongsToMany<Application, $this>
      */
     public function applications(): BelongsToMany
     {
@@ -308,7 +284,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Role, $this>
+     * @return BelongsToMany<Role, $this>
      */
     public function roles(): BelongsToMany
     {
@@ -316,7 +292,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Group, $this>
+     * @return BelongsToMany<Group, $this>
      */
     #[LodataRelationship('Groups')]
     public function groups(): BelongsToMany
@@ -325,7 +301,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphOne<\App\Models\Application\UserSetting, $this>
+     * @return MorphOne<UserSetting, $this>
      */
     public function userSetting(): MorphOne
     {
@@ -333,7 +309,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\QuoteSetting, $this>
+     * @return HasMany<QuoteSetting, $this>
      */
     public function quoteSettings(): HasMany
     {
@@ -341,7 +317,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EventLog, $this>
+     * @return HasMany<EventLog, $this>
      */
     public function eventLogs(): HasMany
     {
@@ -349,7 +325,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Commitment, $this>
+     * @return MorphToMany<Commitment, $this>
      */
     public function committedCommitments(): MorphToMany
     {
@@ -357,7 +333,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Commitment, $this>
+     * @return HasMany<Commitment, $this>
      */
     public function committerCommitments(): HasMany
     {
@@ -365,7 +341,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\KycLookup, $this>
+     * @return HasMany<KycLookup, $this>
      */
     public function kycLookups(): HasMany
     {
@@ -373,7 +349,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function defaultGroup(): BelongsTo
     {
@@ -381,7 +357,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Group, $this>
+     * @return BelongsTo<Group, $this>
      */
     public function introducerGroup(): BelongsTo
     {
@@ -389,7 +365,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\EquifaxReport, $this>
+     * @return HasMany<EquifaxReport, $this>
      */
     public function equifaxReports(): HasMany
     {
@@ -397,7 +373,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Calculator, $this>
+     * @return HasMany<Calculator, $this>
      */
     public function calculators(): HasMany
     {
@@ -415,7 +391,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @param  \App\Nodifi\Enum\RoleName|\App\Nodifi\Enum\RoleName[]|string[]|string  $names
+     * @param  RoleName|RoleName[]|string[]|string  $names
      */
     public function hasRole($names): bool
     {
@@ -701,7 +677,7 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
     }
 
     /**
-     * @throws \App\Exceptions\UserException
+     * @throws UserException
      */
     public function defaultGroupOrFail(): Group
     {
@@ -726,6 +702,36 @@ class User extends Authenticatable implements LodataReadonly, OAuthenticatable
             $this->userSetting?->introducer
             || $this->userSetting?->introducer_support
         );
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'created_by_user_id' => 'string',
+            'active' => 'integer',
+            'username' => 'string',
+            'password' => 'string',
+            'email' => 'string',
+            'email_verified_at' => 'datetime',
+            'first_name' => 'string',
+            'last_name' => 'string',
+            'preferred_name' => 'string',
+            'phone' => 'string',
+            'remember_token' => 'string',
+            'default_group_id' => 'string',
+            'mycrm_id' => 'string',
+            'is_invited_applicant' => 'boolean',
+            'two_factor_notification_code' => 'string',
+            'two_factor_notification_code_expires_at' => 'datetime',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function name(): Attribute

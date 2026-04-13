@@ -19,7 +19,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
 
 /**
- * @property \App\DataTransferObjects\Lender\Address $lender
+ * @property LenderAddress $lender
  * @property string|null $street_number
  * @property-read string|null $street_number_raw
  * @property string|null $unit_number
@@ -51,26 +51,6 @@ class Address extends Model
         'country',
         'location_id',
         'lender',
-    ];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'street_number' => 'string',
-        'street_name' => 'string',
-        'street_type' => 'string',
-        'suburb' => 'string',
-        'state' => 'string',
-        'postcode' => 'string',
-        'country' => 'string',
-        'location_id' => 'string',
-        'lender' => 'array',
-        'address_line_1' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
     ];
 
     public static function foreignKeyName()
@@ -105,7 +85,7 @@ class Address extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -113,7 +93,7 @@ class Address extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Location, $this>
+     * @return BelongsTo<Location, $this>
      */
     public function location(): BelongsTo
     {
@@ -121,7 +101,7 @@ class Address extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Business, $this>
+     * @return MorphToMany<Business, $this>
      */
     public function businesses(): MorphToMany
     {
@@ -129,7 +109,7 @@ class Address extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Reference, $this>
+     * @return HasMany<Reference, $this>
      */
     public function references(): HasMany
     {
@@ -137,7 +117,7 @@ class Address extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Asset, $this>
+     * @return HasMany<Asset, $this>
      */
     public function assets(): HasMany
     {
@@ -145,7 +125,7 @@ class Address extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Expense, $this>
+     * @return HasMany<Expense, $this>
      */
     public function expenses(): HasMany
     {
@@ -153,7 +133,7 @@ class Address extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Income, $this>
+     * @return HasMany<Income, $this>
      */
     public function incomes(): HasMany
     {
@@ -161,7 +141,7 @@ class Address extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Occupancy, $this>
+     * @return HasMany<Occupancy, $this>
      */
     public function occupancies(): HasMany
     {
@@ -171,7 +151,7 @@ class Address extends Model
     /**
      * Return validations attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -219,6 +199,31 @@ class Address extends Model
         }
 
         return $state->equals(State::outsideAustralia()) || Country::outsideAustralia($this->country);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'street_number' => 'string',
+            'street_name' => 'string',
+            'street_type' => 'string',
+            'suburb' => 'string',
+            'state' => 'string',
+            'postcode' => 'string',
+            'country' => 'string',
+            'location_id' => 'string',
+            'lender' => 'array',
+            'address_line_1' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     protected function complete(): Attribute

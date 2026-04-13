@@ -1,19 +1,37 @@
 <?php
 
 namespace App {
-    class User extends \Illuminate\Database\Eloquent\Model {}
+    use Illuminate\Database\Eloquent\Model;
+
+    class User extends Model {}
+}
+
+// Stubs for the optional ddtrace PHP extension (DataDog APM).
+// These declarations allow PHPStan to type-check call sites that guard with
+// extension_loaded('ddtrace') without requiring the extension to be installed.
+
+namespace DDTrace {
+    function logs_correlation_trace_id(): string {}
+
+    /** @return array<string, mixed> */
+    function current_context(): array {}
+}
+
+namespace {
+    function dd_trace_peek_span_id(): string {}
 }
 
 // PHPStan 2.x enforces @psalm-readonly on Spatie\Enum\Enum::$value and $label,
 // preventing assignment in child-class constructors. Override the PHPDoc to lift
 // the readonly constraint so our custom Enum base class can initialise them.
+
 namespace Spatie\Enum {
     abstract class Enum
     {
         /** @var string|int */
         protected $value;
 
-        /** @var string */
+        /** @phpstan-var string */
         protected string $label;
     }
 }

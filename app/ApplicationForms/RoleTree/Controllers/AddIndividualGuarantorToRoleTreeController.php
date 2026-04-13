@@ -17,7 +17,7 @@ class AddIndividualGuarantorToRoleTreeController extends RoleTreeController
     {
         $part = AddApplicationPart::make($application)
             ->add($this->savePersonFromRequest(
-                person: $request->selectExisting ? Person::where('id', $request->personId)->firstOrFail() : null,
+                person: $request->input('selectExisting') ? Person::where('id', $request->input('personId'))->firstOrFail() : null,
                 application: $application,
                 request: $request,
             ))
@@ -27,7 +27,7 @@ class AddIndividualGuarantorToRoleTreeController extends RoleTreeController
 
         if ($request->has('purpose')) {
             $part->update([
-                'metadata->purpose' => $request->purpose ?: '',
+                'metadata->purpose' => $request->input('purpose') ?: '',
             ]);
         }
 

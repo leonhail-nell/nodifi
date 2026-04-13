@@ -2,20 +2,15 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
+#[Table('flx1_methods')]
 class Method extends Model
 {
     protected const FOREIGN_KEY_NAME = 'method_id';
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'flx1_methods';
 
     /**
      * The attributes that are mass assignable.
@@ -24,19 +19,6 @@ class Method extends Model
      */
     protected $fillable = [
         'arguments',
-    ];
-
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'methodable_id' => 'integer',
-        'methodable_type' => 'string',
-        'method_type_id' => 'integer',
-        'arguments' => 'object',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
     ];
 
     public static function foreignKeyName()
@@ -63,10 +45,28 @@ class Method extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Flex\MethodType, $this>
+     * @return BelongsTo<MethodType, $this>
      */
     public function methodType(): BelongsTo
     {
         return $this->belongsTo(MethodType::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'methodable_id' => 'integer',
+            'methodable_type' => 'string',
+            'method_type_id' => 'integer',
+            'arguments' => 'object',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

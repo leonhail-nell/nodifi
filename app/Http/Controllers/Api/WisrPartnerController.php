@@ -14,6 +14,6 @@ class WisrPartnerController extends Controller
         Request $request,
         Actions\GetPartners $getPartners,
     ) {
-        return response()->json($getPartners($request->get('email')));
+        return response()->json($getPartners($request->input('email')));
     }
 }

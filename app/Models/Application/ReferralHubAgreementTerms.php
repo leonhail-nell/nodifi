@@ -14,6 +14,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property string $id
+ */
 class ReferralHubAgreementTerms extends Model
 {
     use HasFactory;
@@ -26,7 +29,7 @@ class ReferralHubAgreementTerms extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\ReferralHubAgreement, $this>
+     * @return HasMany<ReferralHubAgreement, $this>
      */
     public function agreements(): HasMany
     {
@@ -39,6 +42,18 @@ class ReferralHubAgreementTerms extends Model
             $this->content,
             app(GetDataForReferralHubAgreementTerms::class)->__invoke($broker, $referrer)
         );
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+        ];
     }
 
     protected function scopeAvailable(Builder $query): void

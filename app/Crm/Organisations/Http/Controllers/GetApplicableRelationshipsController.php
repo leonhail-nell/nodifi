@@ -26,11 +26,7 @@ class GetApplicableRelationshipsController
                 $request->has('filter'),
                 fn ($builder) => $builder->defaultFilter($request->input('filter'))
             )
-            ->select([
-                'id',
-                DB::raw("'".str_replace('\\', '\\\\', Organisation::class)."' as entity_type"),
-                DB::raw('COALESCE(legal_name, business_name) as name'),
-            ]);
+            ->selectRaw('id, ? as entity_type, COALESCE(legal_name, business_name) as name', [Organisation::class]);
 
         $individualQuery = Individual::query()
             ->where('owning_broker_group_id', $request->authenticatedUser()->defaultGroup?->id)
@@ -39,11 +35,7 @@ class GetApplicableRelationshipsController
                 $request->has('filter'),
                 fn ($builder) => $builder->defaultFilter($request->input('filter'))
             )
-            ->select([
-                'id',
-                DB::raw("'".str_replace('\\', '\\\\', Individual::class)."' as entity_type"),
-                DB::raw('CONCAT(first_name, " ", last_name) as name'),
-            ]);
+            ->selectRaw('id, ? as entity_type, CONCAT(first_name, " ", last_name) as name', [Individual::class]);
 
         $paginated = DB::table($organisationQuery->union($individualQuery)->toBase(), 'subquery')
             ->when(

@@ -7,6 +7,7 @@ namespace App\Models\Evaluations;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class EvaluatorResult extends Model
 {
@@ -21,19 +22,8 @@ class EvaluatorResult extends Model
         'deleted_at',
     ];
 
-    protected $casts = [
-        'id' => 'string',
-        'evaluation_run_id' => 'string',
-        'example_id' => 'string',
-        'trace_run_id' => 'string',
-        'started_at' => 'datetime:Y-m-d H:i:s.u',
-        'finished_at' => 'datetime:Y-m-d H:i:s.u',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<EvaluationRun, $this>
+     * @return BelongsTo<EvaluationRun, $this>
      */
     public function evaluationRun()
     {
@@ -41,7 +31,7 @@ class EvaluatorResult extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Example, $this>
+     * @return BelongsTo<Example, $this>
      */
     public function example()
     {
@@ -49,10 +39,24 @@ class EvaluatorResult extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<TraceRun, $this>
+     * @return BelongsTo<TraceRun, $this>
      */
     public function traceRun()
     {
         return $this->belongsTo(TraceRun::class);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'evaluation_run_id' => 'string',
+            'example_id' => 'string',
+            'trace_run_id' => 'string',
+            'started_at' => 'datetime:Y-m-d H:i:s.u',
+            'finished_at' => 'datetime:Y-m-d H:i:s.u',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

@@ -40,25 +40,6 @@ class Reference extends Model
         'relationship',
     ];
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'string',
-        'application_id' => 'string',
-        'kind_id' => 'string',
-        'address_id' => 'string',
-        'name' => 'string',
-        'business_name' => 'string',
-        'email' => 'string',
-        'is_business' => 'string',
-        'phone' => 'string',
-        'date' => 'datetime:Y-m-d',
-        'relationship' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
     public static function foreignKeyName()
     {
         return Reference::FOREIGN_KEY_NAME;
@@ -91,7 +72,7 @@ class Reference extends Model
     /**
      * Return Application attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
@@ -99,7 +80,7 @@ class Reference extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Address, $this>
+     * @return BelongsTo<Address, $this>
      */
     public function address(): BelongsTo
     {
@@ -109,7 +90,7 @@ class Reference extends Model
     /**
      * Return kind attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Application\Kind, $this>
+     * @return BelongsTo<Kind, $this>
      */
     public function kind(): BelongsTo
     {
@@ -119,7 +100,7 @@ class Reference extends Model
     /**
      * Return validations attached.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Validation, $this>
+     * @return MorphMany<Validation, $this>
      */
     public function validations(): MorphMany
     {
@@ -127,7 +108,7 @@ class Reference extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<\App\Models\Application\Part, $this>
+     * @return MorphMany<Part, $this>
      */
     public function parentParts(): MorphMany
     {
@@ -151,5 +132,29 @@ class Reference extends Model
             (! YesNo::tryFromNull($this->is_business)?->toBoolean()) && filled($this->name) => $this->name,
             default => "Reference {$this->getKey()}",
         }));
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+            'application_id' => 'string',
+            'kind_id' => 'string',
+            'address_id' => 'string',
+            'name' => 'string',
+            'business_name' => 'string',
+            'email' => 'string',
+            'is_business' => 'string',
+            'phone' => 'string',
+            'date' => 'datetime:Y-m-d',
+            'relationship' => 'string',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 }

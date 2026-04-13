@@ -8,13 +8,13 @@ use App\Leads\Data\IntroducerData;
 use App\Salesforce\SalesforceApi;
 use App\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
+#[Queue('nodificrm')]
 class SyncPrivateIntroducer extends NodifiCrmJob implements ShouldQueue
 {
-    public $queue = 'nodificrm';
-
     public function __construct(public IntroducerData $introducer, public User $owner) {}
 
     public function handle(SalesforceApi $salesforce): void

@@ -20,15 +20,6 @@ class Software extends Model
 
     protected $table = 'softwares';
 
-    /**
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'id' => 'integer',
-        'name' => 'string',
-        'description' => 'string',
-    ];
-
     public static function foreignKeyName()
     {
         return self::FOREIGN_KEY_NAME;
@@ -53,10 +44,24 @@ class Software extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Application\Mapping, $this>
+     * @return HasMany<Mapping, $this>
      */
     public function mappings(): HasMany
     {
         return $this->hasMany(Mapping::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'id' => 'integer',
+            'name' => 'string',
+            'description' => 'string',
+        ];
     }
 }
