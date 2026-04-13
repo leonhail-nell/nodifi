@@ -7,6 +7,7 @@ namespace App\Data;
 use App\Features\FinancialAnalysisCommentary;
 use App\Features\FinancialScorecardImport;
 use App\Features\NodifiInsightsConsole;
+use App\Nodifi\Enum\RoleName;
 use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -26,6 +27,7 @@ class UserFeatureData
         public bool $nodifiInsightsConsole,
         public bool $financialAnalysisCommentary,
         public bool $financialScorecardImport,
+        public bool $canAccessBusinessDashboard,
     ) {}
 
     public static function fromUser(User $user): self
@@ -43,6 +45,7 @@ class UserFeatureData
             nodifiInsightsConsole: $user->features()->active(NodifiInsightsConsole::class),
             financialAnalysisCommentary: $user->features()->active(FinancialAnalysisCommentary::class),
             financialScorecardImport: $user->features()->active(FinancialScorecardImport::class),
+            canAccessBusinessDashboard: $user->hasRole([RoleName::GroupAppManager]),
         );
     }
 }

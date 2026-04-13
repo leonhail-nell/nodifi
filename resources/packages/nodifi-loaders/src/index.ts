@@ -2,6 +2,7 @@ export { applicationLoader } from './applicationLoader';
 export { applicationQuoteLoader } from './applicationQuoteLoader';
 export { businessIncomeLoader } from './businessIncomeLoader';
 export { crmLoader, type CrmLoaderData } from './crmLoader';
+export { dashboardLoader } from './dashboardLoader';
 export { discoveryLoader } from './discoveryLoader';
 export { entitiesLoader } from './entitiesLoader';
 export { entityStructureLoader } from './entityStructureLoader';

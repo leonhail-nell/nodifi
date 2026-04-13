@@ -31,6 +31,7 @@ it('returns the user', function () {
                 'internalUserFeatures' => true,
                 'canCreateReferral' => false,
                 'nodifiInsightsConsole' => false,
+                'canAccessBusinessDashboard' => false,
             ],
         ]);
 });

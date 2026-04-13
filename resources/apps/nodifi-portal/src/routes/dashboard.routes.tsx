@@ -1,15 +1,17 @@
+import { dashboardLoader } from '@nodifi/loaders';
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { convertModule } from '@nodifi/utils';
-import { redirect, RouteObject } from 'react-router';
+import { QueryClient } from '@tanstack/react-query';
+import { RouteObject } from 'react-router';
 
-export const dashboardRoutes = (): RouteObject[] => [
+export const dashboardRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     handle: { context: paths.dashboard.path, showTabs: true },
     path: paths.dashboard.path,
     children: [
       {
         index: true,
-        loader: () => redirect(paths.dashboard.business.href()),
+        loader: async () => await dashboardLoader({ queryClient }),
       },
       {
         lazy: async () => await import('@nodifi/pages/DetailsLayout.page').then(convertModule()),

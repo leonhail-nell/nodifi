@@ -19,6 +19,7 @@ import {
   useApplicationTabs,
   useBusinessOrCommercialLayoutRoute,
   useCurrentUser,
+  useFeatureAccess,
   useIndividualTabs,
   useModal,
   useOrganisationTabs,
@@ -36,6 +37,7 @@ const DetailsLayout = (): ReactElement => {
   const { data: roleTreeData } = useRoleTree(application);
   const { isAfx } = usePlatformContext();
   const { isNewCrm } = useCurrentUser();
+  const { isAccessible } = useFeatureAccess();
 
   const { context, showTabs } = useRouteHandle();
   const isLargeOrSmaller = useMediaQuery((theme) => theme.breakpoints.down('lg'));
@@ -55,17 +57,16 @@ const DetailsLayout = (): ReactElement => {
       [organisations.organisations.path]: organisationTabs,
       [groups.groups.path]: groupsTabs,
       [dashboard.dashboard.path]: [
-        {
-          label: 'Business',
-          route: dashboard.dashboard.business.path,
-        },
+        ...(isAccessible('canAccessBusinessDashboard')
+          ? [{ label: 'Business', route: dashboard.dashboard.business.path }]
+          : []),
         {
           label: 'Broker',
           route: dashboard.dashboard.broker.path,
         },
       ],
     }),
-    [applicationTabs, individualTabs, organisationTabs]
+    [applicationTabs, individualTabs, isAccessible, organisationTabs]
   );
 
   const isCommercialApplication = useMemo(
