@@ -24,7 +24,7 @@ final readonly class GetPipelineIntroducerAggregate
      */
     public function __invoke(
         Group $inBrokerGroup,
-        ?IntroducerFilterType $filterType,
+        IntroducerFilterType $filterType,
         Collection $introducerGroups,
         bool $lastMonth,
         PipelineIntroducerAggregateFilter $filter,
@@ -34,7 +34,6 @@ final readonly class GetPipelineIntroducerAggregate
                 ->concat($this->forAfxGroups($inBrokerGroup, $introducerGroups, $lastMonth, $filter)),
             IntroducerFilterType::Afx => $this->forAfxGroups($inBrokerGroup, $introducerGroups, $lastMonth, $filter),
             IntroducerFilterType::PrivateIntroducer => $this->forPrivateIntroducers($inBrokerGroup, $introducerGroups, $lastMonth, $filter),
-            null => collect(),
         };
     }
 

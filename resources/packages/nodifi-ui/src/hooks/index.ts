@@ -108,10 +108,19 @@ export { useValidatePrivacyAndCreditGuide } from './Applications/useValidatePriv
 export { useGetAvailableOwnersForCrmEntities } from './useGetAvailableOwnersForCrmEntities';
 
 // CRM Dashboard
+export {
+  dashboardConfig,
+  dashboardSerializer,
+  filterOptionToUser,
+  userToFilterOption,
+} from './CrmDashboard/dashboardConfig';
+export { introducerDashboardConfig, introducerDashboardSerializer } from './CrmDashboard/introducerDashboardConfig';
+export { useDashboardFilters } from './CrmDashboard/useDashboardFilters';
 export { useGetCrmDashboardActiveDeals } from './CrmDashboard/useGetCrmDashboardActiveDeals';
 export { useGetCrmDashboardConversionRates } from './CrmDashboard/useGetCrmDashboardConversionRates';
 export { useGetCrmDashboardDealOverview } from './CrmDashboard/useGetCrmDashboardDealOverview';
 export { useGetCrmDashboardFinancialYear } from './CrmDashboard/useGetCrmDashboardFinancialYear';
+export { useIntroducerDashboardFilters } from './CrmDashboard/useIntroducerDashboardFilters';
 
 // Asset Finance Exchange
 export { useCreateCoPilotApplication } from './AssetFinanceExchange/useCreateCoPilotApplication';

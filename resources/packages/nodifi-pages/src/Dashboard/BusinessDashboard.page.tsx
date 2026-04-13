@@ -13,6 +13,9 @@ import {
   PageTitle,
   PipelineSection,
   StatCard,
+  dashboardConfig,
+  dashboardSerializer,
+  filterOptionToUser,
   useCurrentUser,
   useGetCrmDashboardActiveDeals,
   useGetCrmDashboardConversionRates,
@@ -20,13 +23,13 @@ import {
   useGetCrmDashboardFinancialYear,
   useGetPipelineNotSettledAggregates,
   useGetPipelineSettlementAggregates,
+  userToFilterOption,
 } from '@nodifi/ui';
 import { MultipleAccessibleUsersField } from '@nodifi/ui/src/components/Forms/MultipleAccessibleUsersField.component';
 import { endOfDay, format, startOfMonth } from 'date-fns';
 import { useQueryStates } from 'nuqs';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { dashboardConfig, dashboardSerializer, filterOptionToUser, userToFilterOption } from './dashboardConfig';
 
 const BusinessDashboard = () => {
   const navigate = useNavigate();

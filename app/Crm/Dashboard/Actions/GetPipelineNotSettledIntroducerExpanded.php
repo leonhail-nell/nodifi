@@ -21,7 +21,7 @@ final readonly class GetPipelineNotSettledIntroducerExpanded
      */
     public function __invoke(
         Group $inBrokerGroup,
-        ?IntroducerFilterType $filterType,
+        IntroducerFilterType $filterType,
         Collection $introducerGroups,
         bool $lastMonth = false,
     ): Collection {
@@ -30,7 +30,6 @@ final readonly class GetPipelineNotSettledIntroducerExpanded
                 ->concat($this->notSettledApplications($inBrokerGroup, $introducerGroups, $lastMonth, isAfx: true)),
             IntroducerFilterType::Afx => $this->notSettledApplications($inBrokerGroup, $introducerGroups, $lastMonth, isAfx: true),
             IntroducerFilterType::PrivateIntroducer => $this->notSettledApplications($inBrokerGroup, $introducerGroups, $lastMonth, isAfx: false),
-            null => collect(),
         };
     }
 

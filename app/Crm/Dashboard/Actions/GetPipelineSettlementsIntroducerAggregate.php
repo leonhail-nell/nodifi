@@ -25,7 +25,7 @@ final readonly class GetPipelineSettlementsIntroducerAggregate implements Pipeli
      */
     public function __invoke(
         Group $inBrokerGroup,
-        ?IntroducerFilterType $filterType,
+        IntroducerFilterType $filterType,
         Collection $introducerGroups,
         bool $lastMonth = false,
     ): Collection {

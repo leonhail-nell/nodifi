@@ -14,6 +14,8 @@ import {
   PageHeader,
   PageTitle,
   StatCard,
+  introducerDashboardConfig,
+  introducerDashboardSerializer,
   useGetCrmDashboardActiveDeals,
   useGetCrmDashboardConversionRates,
   useGetCrmDashboardDealOverview,
@@ -26,7 +28,6 @@ import { endOfDay, format, startOfMonth } from 'date-fns';
 import { useQueryStates } from 'nuqs';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { introducerDashboardConfig, introducerDashboardSerializer } from './introducerDashboardConfig';
 
 const IntroducerDashboard = () => {
   const navigate = useNavigate();

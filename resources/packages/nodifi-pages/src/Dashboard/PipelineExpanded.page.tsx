@@ -12,41 +12,32 @@ import {
   PageTitle,
   PipelineExpandedTable,
 } from '@nodifi/ui';
-import type { UseQueryResult } from '@tanstack/react-query';
-import { useQueryStates } from 'nuqs';
-import { useNavigate } from 'react-router';
-import { dashboardConfig, dashboardSerializer, filterOptionToUser, userToFilterOption } from './dashboardConfig';
 
 interface PipelineExpandedProps {
   title: string;
   shouldGroupByBroker: boolean;
-  useData: (params: {
-    lastMonth?: boolean;
-    brokers?: App.Data.UserListData[];
-  }) => UseQueryResult<App.Crm.Dashboard.Data.Responses.PipelineExpandedData>;
+  data?: App.Crm.Dashboard.Data.Responses.PipelineExpandedData;
+  isLoading: boolean;
   hasEstimatedSettlementDate?: boolean;
-  backRoute: string;
+  lastMonth: boolean;
+  onLastMonthChange: (checked: boolean) => void;
+  selectedBrokers: App.Data.UserListData[];
+  onBrokersChange: (users: App.Data.UserListData[]) => void;
+  onBack: () => void;
 }
 
 const PipelineExpanded = ({
   title,
   shouldGroupByBroker,
-  useData,
+  data,
+  isLoading,
   hasEstimatedSettlementDate,
-  backRoute,
+  lastMonth,
+  onLastMonthChange,
+  selectedBrokers,
+  onBrokersChange,
+  onBack,
 }: PipelineExpandedProps) => {
-  const navigate = useNavigate();
-
-  const [filters, setFilters] = useQueryStates(dashboardConfig);
-
-  const selectedBrokers = (filters.brokers ?? []).map(filterOptionToUser);
-  const lastMonth = filters.lastMonth ?? false;
-
-  const { data, isLoading } = useData({
-    lastMonth,
-    brokers: shouldGroupByBroker ? selectedBrokers : undefined,
-  });
-
   if (isLoading || !data) {
     return <PageLoader isLoading={isLoading} />;
   }
@@ -61,19 +52,13 @@ const PipelineExpanded = ({
             <NavigationBack
               label="Back"
               buttonProps={{
-                onClick: () =>
-                  navigate({
-                    pathname: backRoute,
-                    search: dashboardSerializer(filters),
-                  }),
+                onClick: onBack,
               }}
             />
           }
           endAdornment={
             <FormControlLabel
-              control={
-                <Switch checked={lastMonth} onChange={(e) => setFilters({ lastMonth: e.target.checked || null })} />
-              }
+              control={<Switch checked={lastMonth} onChange={(e) => onLastMonthChange(e.target.checked)} />}
               label="Last Month"
             />
           }
@@ -84,7 +69,7 @@ const PipelineExpanded = ({
         {shouldGroupByBroker && (
           <MultipleAccessibleUsersField
             defaultSelectedUsers={selectedBrokers}
-            onChange={(_, users) => setFilters({ brokers: users.map(userToFilterOption) })}
+            onChange={(_, users) => onBrokersChange(users)}
             canOwnApplications
             renderInput={(params) => <TextField placeholder="Filter by broker..." {...params} />}
             sx={{

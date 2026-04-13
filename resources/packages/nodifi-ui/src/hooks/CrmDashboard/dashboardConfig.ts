@@ -1,5 +1,5 @@
-import { FilterOption, parseAsFilterOption } from '@nodifi/ui/src/components/common/FilterSidebar';
 import { createSerializer, parseAsArrayOf, parseAsBoolean } from 'nuqs';
+import { FilterOption, parseAsFilterOption } from '../../components/common/FilterSidebar';
 
 export const dashboardConfig = {
   brokers: parseAsArrayOf(parseAsFilterOption),

@@ -1,14 +1,35 @@
 import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
-import { useGetPipelineSettlementsExpanded } from '@nodifi/ui';
+import {
+  dashboardSerializer,
+  useDashboardFilters,
+  useGetPipelineSettlementsExpanded,
+  userToFilterOption,
+} from '@nodifi/ui';
+import { useNavigate } from 'react-router';
 import PipelineExpanded from './PipelineExpanded.page';
 
-const PipelineBusinessSettlements = () => (
-  <PipelineExpanded
-    title="Pipeline | Settlements"
-    shouldGroupByBroker={true}
-    useData={useGetPipelineSettlementsExpanded}
-    backRoute={paths.dashboard.business.href()}
-  />
-);
+const PipelineBusinessSettlements = () => {
+  const navigate = useNavigate();
+  const { filters, setFilters, selectedBrokers, lastMonth } = useDashboardFilters();
+
+  const { data, isLoading } = useGetPipelineSettlementsExpanded({
+    lastMonth,
+    brokers: selectedBrokers,
+  });
+
+  return (
+    <PipelineExpanded
+      title="Pipeline | Settlements"
+      shouldGroupByBroker={true}
+      data={data}
+      isLoading={isLoading}
+      lastMonth={lastMonth}
+      onLastMonthChange={(checked) => setFilters({ lastMonth: checked || null })}
+      selectedBrokers={selectedBrokers}
+      onBrokersChange={(users) => setFilters({ brokers: users.map(userToFilterOption) })}
+      onBack={() => navigate({ pathname: paths.dashboard.business.href(), search: dashboardSerializer(filters) })}
+    />
+  );
+};
 
 export default PipelineBusinessSettlements;

@@ -18,10 +18,10 @@ class GetPipelineSettlementIntroducerAggregatesController
         return $getPipelineSettlementsIntroducerAggregate
             ->__invoke(
                 inBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
-                filterType: IntroducerFilterType::tryFromNull($request->input('introducerType')),
+                filterType: IntroducerFilterType::from($request->input('introducerType')),
                 introducerGroups: $request->introducerGroups(
                     user: $request->authenticatedUser(),
-                    introducerType: IntroducerFilterType::tryFromNull($request->input('introducerType')),
+                    introducerType: IntroducerFilterType::from($request->input('introducerType')),
                     introducerGroupIds: $request->collect('introducerGroupIds')
                 ) ?: collect(),
                 lastMonth: $request->boolean('lastMonth')

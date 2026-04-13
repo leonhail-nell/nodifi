@@ -1,6 +1,5 @@
 import { Autocomplete, Chip, FormControlLabel, Stack, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import Switch from '@mui/material/Switch';
-import { nodifiPortalPaths as paths } from '@nodifi/paths/apps/nodifi-portal.paths';
 import { CrmDashboardEnumsIntroducerFilterType, TypeOfCrmDashboardEnumsIntroducerFilterType } from '@nodifi/types';
 import {
   LayoutGrid,
@@ -14,30 +13,37 @@ import {
   PipelineIntroducerExpandedTable,
   useIntroducerGroups,
 } from '@nodifi/ui';
-import { UseQueryResult } from '@tanstack/react-query';
-import { useQueryStates } from 'nuqs';
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router';
-import { introducerDashboardConfig, introducerDashboardSerializer } from './introducerDashboardConfig';
 
 interface PipelineIntroducerExpandedProps {
   title: string;
   dateColumnHeader?: string;
-  useData: (params: {
-    lastMonth: boolean;
-    introducerType?: TypeOfCrmDashboardEnumsIntroducerFilterType;
-    introducerGroupIds?: string[];
-  }) => UseQueryResult<App.Crm.Dashboard.Data.Responses.PipelineIntroducerExpandedData>;
+  data?: App.Crm.Dashboard.Data.Responses.PipelineIntroducerExpandedData;
+  isLoading: boolean;
+  isSuccess: boolean;
+  lastMonth: boolean;
+  onLastMonthChange: (checked: boolean) => void;
+  introducerType?: TypeOfCrmDashboardEnumsIntroducerFilterType;
+  onIntroducerTypeChange: (type: TypeOfCrmDashboardEnumsIntroducerFilterType | null) => void;
+  introducerGroupIds: string[];
+  onIntroducerGroupIdsChange: (ids: string[]) => void;
+  onBack: () => void;
 }
 
-export const PipelineIntroducerExpanded = ({ title, dateColumnHeader, useData }: PipelineIntroducerExpandedProps) => {
-  const navigate = useNavigate();
-  const [filters, setFilters] = useQueryStates(introducerDashboardConfig);
-
-  const introducerType = filters.introducerType ?? undefined;
-  const lastMonth = filters.lastMonth ?? false;
-  const introducerGroupIds = useMemo(() => filters.introducerGroupIds ?? [], [filters.introducerGroupIds]);
-
+export const PipelineIntroducerExpanded = ({
+  title,
+  dateColumnHeader,
+  data,
+  isLoading,
+  isSuccess,
+  lastMonth,
+  onLastMonthChange,
+  introducerType,
+  onIntroducerTypeChange,
+  introducerGroupIds,
+  onIntroducerGroupIdsChange,
+  onBack,
+}: PipelineIntroducerExpandedProps) => {
   const { data: introducerGroups } = useIntroducerGroups();
 
   const filteredGroups = useMemo(
@@ -59,15 +65,7 @@ export const PipelineIntroducerExpanded = ({ title, dateColumnHeader, useData }:
     [filteredGroups, introducerGroupIds]
   );
 
-  const effectiveIntroducerType = introducerType ?? CrmDashboardEnumsIntroducerFilterType.Both;
-
-  const { data, isLoading, isSuccess } = useData({
-    lastMonth,
-    introducerType: effectiveIntroducerType,
-    introducerGroupIds: introducerGroupIds.length ? introducerGroupIds : undefined,
-  });
-
-  if (!isSuccess) {
+  if (!isSuccess || !data) {
     return <PageLoader isLoading={isLoading} />;
   }
 
@@ -81,19 +79,13 @@ export const PipelineIntroducerExpanded = ({ title, dateColumnHeader, useData }:
             <NavigationBack
               label="Back"
               buttonProps={{
-                onClick: () =>
-                  navigate({
-                    pathname: paths.dashboard.introducer.href(),
-                    search: introducerDashboardSerializer(filters),
-                  }),
+                onClick: onBack,
               }}
             />
           }
           endAdornment={
             <FormControlLabel
-              control={
-                <Switch checked={lastMonth} onChange={(e) => setFilters({ lastMonth: e.target.checked || null })} />
-              }
+              control={<Switch checked={lastMonth} onChange={(e) => onLastMonthChange(e.target.checked)} />}
               label="Last Month"
             />
           }
@@ -107,12 +99,7 @@ export const PipelineIntroducerExpanded = ({ title, dateColumnHeader, useData }:
               fullWidth
               exclusive
               value={introducerType}
-              onChange={(_, newValue) =>
-                setFilters({
-                  introducerType: newValue,
-                  introducerGroupIds: null,
-                })
-              }
+              onChange={(_, newValue) => onIntroducerTypeChange(newValue)}
             >
               <ToggleButton value={CrmDashboardEnumsIntroducerFilterType.Afx}>AFX</ToggleButton>
               <ToggleButton value={CrmDashboardEnumsIntroducerFilterType.PrivateIntroducer}>
@@ -130,9 +117,7 @@ export const PipelineIntroducerExpanded = ({ title, dateColumnHeader, useData }:
               options={filteredGroups}
               getOptionLabel={(option) => option.name}
               value={selectedGroups}
-              onChange={(_, newValue) =>
-                setFilters({ introducerGroupIds: newValue.length ? newValue.map((g) => g.groupId) : null })
-              }
+              onChange={(_, newValue) => onIntroducerGroupIdsChange(newValue.map((g) => g.groupId))}
               isOptionEqualToValue={(option, value) => option.groupId === value.groupId}
               renderInput={(params) => <TextField {...params} placeholder="Select introducers..." />}
               renderValue={(value, getTagProps) =>

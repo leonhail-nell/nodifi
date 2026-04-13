@@ -12,6 +12,8 @@ import {
   PageHeader,
   PageTitle,
   StatCard,
+  dashboardConfig,
+  dashboardSerializer,
   useCurrentUser,
   useGetCrmDashboardActiveDeals,
   useGetCrmDashboardConversionRates,
@@ -24,7 +26,6 @@ import { endOfDay, format, startOfMonth } from 'date-fns';
 import { useQueryStates } from 'nuqs';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { dashboardConfig, dashboardSerializer } from './dashboardConfig';
 
 const BrokerDashboard = () => {
   const [startDate, setStartDate] = useState<Date | null>(startOfMonth(new Date()));

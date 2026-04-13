@@ -92,7 +92,7 @@ export const StatCard = ({ title, value, format, subtitle, data, isLoading }: St
   );
 
   return (
-    <Box p={2} bgcolor={'grey.50'} height={142} position={'relative'}>
+    <Box p={2} bgcolor={'grey.50'} minHeight={142} position={'relative'}>
       {isLoading && !data && value === undefined && <ContentLoader isLoading />}
 
       {(!isLoading || data || value !== undefined) && (

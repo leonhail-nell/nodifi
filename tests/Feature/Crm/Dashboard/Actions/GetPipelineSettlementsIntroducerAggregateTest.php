@@ -32,16 +32,6 @@ beforeEach(function () {
     Date::setTestNow('2026-03-15');
 });
 
-it('returns an empty collection when filterType is null', function () {
-    $results = $this->action->__invoke(
-        inBrokerGroup: $this->brokerGroup,
-        filterType: null,
-        introducerGroups: collect(),
-    );
-
-    expect($results)->toBeEmpty();
-});
-
 describe('private introducer', function () {
     it('returns an aggregate result for each private introducer with settled applications this month', function () {
         $introducerGroup = Group::factory()
