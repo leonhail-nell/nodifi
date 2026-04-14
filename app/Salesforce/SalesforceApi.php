@@ -4,25 +4,27 @@ declare(strict_types=1);
 
 namespace App\Salesforce;
 
+use myoutdeskllc\SalesforcePhp\Connectors\SalesforceOAuthLoginConnector;
 use myoutdeskllc\SalesforcePhp\Requests\Auth\LoginApiUser;
 use myoutdeskllc\SalesforcePhp\SalesforceApi as BaseSalesforceApi;
 
 /**
- * Wraps the vendor SalesforceApi to override login() with a connector that
- * opts in to base URL override (CVE-2026-33182).
+ * Wraps the vendor's SalesforceApi to override the login method with explicit
+ * SalesforceOAuthLoginConnector so the login URL resolves to the absolute
+ * token URL rather than being prefixed with the data-API's base path.
  *
- * The vendor's login() hardcodes `new SalesforceApiConnector()`, which has
- * allowBaseUrlOverride = false. LoginApiUser::resolveEndpoint() returns a
- * fully-qualified URL, so Saloon v4 rejects it. Using SalesforceConnector
- * (which extends SalesforceApiConnector and sets allowBaseUrlOverride = true)
- * is safe because both the base URL and login endpoint are derived from
- * server-side config, not user input.
+ * The vendor's login() hardcodes a fresh SalesforceApiConnector, which
+ * prevents us from swapping in our own subclass after login. We replicate the
+ * flow here so:
+ *   - the auth request is sent through the OAuth login connector (whose base URL is the plain instance host)
+ *   - failed auth surfaces via `->throw()` instead of silently poisoning cached credentials with an empty instance URL
+ *   - once auth succeeds, the API connector (our SalesforceConnector subclass) is installed on $this
  */
 class SalesforceApi extends BaseSalesforceApi
 {
     public function login(string $username, string $password, string $consumerKey, string $consumerSecret): string
     {
-        $connector = new SalesforceConnector();
+        $authConnector = new SalesforceOAuthLoginConnector();
 
         $loginRequest = new LoginApiUser();
         $loginRequest->body()->set([
@@ -33,12 +35,20 @@ class SalesforceApi extends BaseSalesforceApi
             'password' => $password,
         ]);
 
-        $response = $connector->send($loginRequest);
+        $response = $authConnector->send($loginRequest)->throw();
 
-        $this->setConnector($connector);
-        $this->setInstanceUrl($response->json('instance_url') ?? '');
-        $this->restoreAccessToken($response->json('access_token') ?? '');
+        $instanceUrl = $response->json('instance_url');
+        $accessToken = $response->json('access_token');
 
-        return $response->json('access_token') ?? '';
+        throw_if(
+            condition: blank($instanceUrl) || blank($accessToken),
+            exception: 'Salesforce login response missing instance_url or access_token.'
+        );
+
+        $this->setInstanceUrl($instanceUrl);
+        $this->setConnector(new SalesforceConnector());
+        $this->restoreAccessToken($accessToken);
+
+        return $accessToken;
     }
 }

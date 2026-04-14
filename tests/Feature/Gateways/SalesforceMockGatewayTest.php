@@ -6,6 +6,7 @@ use App\Gateways\Salesforce\Fake\SalesforceMockHandler;
 use App\Salesforce\SalesforceApi;
 use Saloon\Config;
 use Saloon\Enums\PipeOrder;
+use Saloon\Exceptions\Request\ClientException;
 use Tests\TestCase;
 
 uses(TestCase::class)->group('Salesforce');
@@ -60,16 +61,14 @@ it('works for different mock patterns scenarios', function () {
 it('blocks unmatched requests through mock gateway', function () {
     $salesforceApi = new SalesforceApi('https://test.salesforce.com', 'v51.0');
 
-    // Try to make a request that doesn't match any patterns
-    // This should be blocked by the mock gateway and return a mock error token
-    $result = $salesforceApi->login(
+    // Try to make a request that doesn't match any patterns.
+    // The mock gateway responds with a 400 error payload; our login() now
+    // calls `->throw()`, surfacing the error instead of silently returning
+    // the mock error token (which would mask real auth failures in prod).
+    $salesforceApi->login(
         'unmatched@unknown.com',
         'password',
         'unknown_client_id',
         'unknown_client_secret'
     );
-
-    // The result should be the mock error token, proving our mock is working
-    // and blocking the request (preventing real API calls)
-    expect($result)->toBe('MOCK_ERROR_TOKEN');
-});
+})->throws(ClientException::class);

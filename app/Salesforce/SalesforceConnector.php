@@ -7,12 +7,13 @@ namespace App\Salesforce;
 use myoutdeskllc\SalesforcePhp\Connectors\SalesforceApiConnector;
 
 /**
- * Extends the vendor connector to opt in to base URL override.
+ * Data-API connector used for every Salesforce request after login.
  *
- * LoginApiUser::resolveEndpoint() returns a fully qualified URL pointing to a
- * different path than the connector's base URL (oauth2/token vs services/data/).
- * Saloon v4 blocks this by default (CVE-2026-33182). Both URLs are derived from
- * server-side config, not user input, so the override is safe to enable here.
+ * `$allowBaseUrlOverride = true` is retained as defence-in-depth: if any
+ * request class under this connector ever resolves to an absolute URL, Saloon
+ * will permit it rather than throwing. All endpoints used with this connector
+ * are defined in server-side code, not user input, so the override is safe
+ * per CVE-2026-33182.
  */
 class SalesforceConnector extends SalesforceApiConnector
 {

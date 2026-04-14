@@ -22,7 +22,7 @@ Route::get('brokerage-and-origination-invoice/preview', BrokerageAndOriginationF
 
 /* Platform routes */
 Route::get('/', PlatformController::class);
-Route::get('/{any?}', PlatformController::class)->where('any', '(?!api\/|admin|nova-api\/|nova-vendor\/|horizon|oauth\/).*');
+Route::get('/{any?}', PlatformController::class)->where('any', '(?!api\/|admin|nova-api\/|nova-vendor\/|horizon|oauth\/|odata$|odata\/).*');
 Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class);
 Route::post('/account-setup', AccountSetupController::class)
     ->middleware(['guest:'.config('fortify.guard')]);
