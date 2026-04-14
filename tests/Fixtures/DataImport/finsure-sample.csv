@@ -1,0 +1,4 @@
+first_name,last_name,email,phone,lead_status,proposed_settlement_date,loan_term,facility_amount,total_loan_value,referrer_type,referrer_name,lender,client_profiles,balloon_payment_type,balloon_payment_amount,residency_status,street_address,city,postcode,state
+Nicole,True,nicole@example.com,0422417073,settled,24/11/2025 0:00,84,20990,20990,scheme,,MoneyPlace,ALL CLIENTS,none,0,Own Home Mortgage,3 Jayden Court,McLaren Flat,5171,SA
+Tyler,Osborne,tyler@example.com,0438549891,approved,19/11/2025 0:00,84,51519,51519,scheme,,Firstmac Asset Finance,CONSUMER CAR LOAN,none,0,,40 Fuller Street,Ouyen,3490,VIC
+Daniel,Fritch,daniel@example.com,0406412378,,10/11/2025 0:00,60,25945,25945,scheme,,Latitude Financial Services,PERSONAL LOAN,none,0,Own Home Mortgage,215 Mine Road,Cottles Bridge,3099,VIC

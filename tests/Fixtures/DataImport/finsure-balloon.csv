@@ -1,0 +1,2 @@
+first_name,last_name,email,phone,lead_status,proposed_settlement_date,loan_term,facility_amount,total_loan_value,referrer_type,referrer_name,lender,client_profiles,balloon_payment_type,balloon_payment_amount,residency_status,street_address,city,postcode,state
+Test,User,test@example.com,0400000000,,1/1/2026 0:00,60,50000,50000,scheme,,MoneyPlace,,dollars,15000,,1 Test St,Sydney,2000,NSW
