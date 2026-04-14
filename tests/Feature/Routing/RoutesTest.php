@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Auth\ProviderLoginController;
 use Flat3\Lodata\Controller\OData;
 use Tests\TestCase;
 
@@ -27,6 +28,12 @@ describe('Lodata routing on portal domains', function () {
         get('http://nodifi-portal.test/odata/');
 
         expect(app('router')->current()->getActionName())->toBe(OData::class.'@handle');
+    });
+
+    it('routes /login/okta to correct controller', function () {
+        get('http://nodifi-portal.test/login/okta');
+
+        expect(app('router')->current()->getActionName())->toBe(ProviderLoginController::class.'@redirectToProvider');
     });
 
     it('routes /odata/ to lodata on an AFX domain, not to the SPA catch-all', function () {
