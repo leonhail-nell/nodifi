@@ -28,4 +28,9 @@ final class SendBoxSignFailed extends RuntimeException
     {
         return new self("No recipients for application `{$application->guid}`");
     }
+
+    public static function noSignRequest(Models\Application $application): static
+    {
+        return new self("No sign request for application `{$application->guid}`");
+    }
 }

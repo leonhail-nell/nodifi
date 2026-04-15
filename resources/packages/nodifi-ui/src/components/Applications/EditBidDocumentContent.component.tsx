@@ -159,7 +159,15 @@ export const EditBidDocumentContent = () => {
   }, [sendBidError?.response?.data.errors]);
 
   const resendBidErrors = useMemo(() => {
-    return Object.entries(resendBidError?.response?.data.errors || {}).map(([field]) => startCase(field));
+    const fieldsWithMessage = ['application'];
+
+    return Object.entries(resendBidError?.response?.data.errors || {}).map(([field, messages]) => {
+      if (fieldsWithMessage.includes(field)) {
+        return messages[0] ?? startCase(field);
+      }
+
+      return startCase(field);
+    });
   }, [resendBidError?.response?.data.errors]);
 
   const formErrors = useMemo(() => {

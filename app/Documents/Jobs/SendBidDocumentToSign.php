@@ -61,16 +61,20 @@ class SendBidDocumentToSign implements ShouldQueue
             $this->tempFolderId,
         );
 
+        throw_if(empty($bidFile), SendBoxSignFailed::noSignRequest($this->application));
+
         // Create a sign request
         $signRequest = $box->createSignRequest(
             email: $emails,
-            fileIds: [$bidFile?->id],
+            fileIds: [$bidFile->id],
             destinationFolderId: $this->application->box?->folder,
             recipients: [],
         );
 
+        throw_if(empty($signRequest), SendBoxSignFailed::noSignRequest($this->application));
+
         $this->application->bid->update([
-            'document_id' => $signRequest?->id,
+            'document_id' => $signRequest->id,
             'document_sent_at' => Date::now(),
         ]);
 

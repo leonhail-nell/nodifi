@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Box\Box;
 use App\Enablement\Http\Controllers\Bid\ResendBidController;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
@@ -10,6 +11,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Lender;
 use Illuminate\Support\Facades\Date;
 use Laravel\Passport\Passport;
+use Mockery\MockInterface;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
@@ -66,6 +68,15 @@ describe(ResendBidController::class, function () {
             ])
         );
 
+        $this->mock(Box::class, function (MockInterface $mock) {
+            $mock
+                ->shouldReceive('resendSignRequest')->withSomeOfArgs(
+                    'test-document-id'
+                )
+                ->once()
+                ->andReturn(['new-test-document-id']);
+        });
+
         Passport::actingAs($actor);
 
         postJson(route('api.v2.applications.enablement.bid.resend', [
@@ -98,7 +109,7 @@ describe(ResendBidController::class, function () {
             'application' => $application->guid,
         ]))
             ->assertUnprocessable()
-            ->assertJsonValidationErrors(['application' => 'Missing bid document ID']);
+            ->assertJsonValidationErrors(['application' => 'Unable to upload the document to Box.']);
     });
 
     it('throws validation exception when no bid exists', function () {
@@ -115,7 +126,7 @@ describe(ResendBidController::class, function () {
             'application' => $application->guid,
         ]))
             ->assertUnprocessable()
-            ->assertJsonValidationErrors(['application' => 'Missing bid document ID']);
+            ->assertJsonValidationErrors(['application' => 'Unable to upload the document to Box.']);
     });
 
     it('throws validation exception when resending too soon', function () {
@@ -143,5 +154,41 @@ describe(ResendBidController::class, function () {
         ]))
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['application' => 'You can only resend the bid document once every 10 minutes.']);
+    });
+
+    it('throws validation exception when resend sign request fails', function () {
+        Date::setTestNow('2025-12-03');
+
+        $actor = $this->resolveActor('user');
+
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->owned($actor)
+            ->create();
+
+        $application->bid()->save(
+            Bid::factory()->make()->forceFill([
+                'application_id' => $application->id,
+                'document_id' => 'test-document-id',
+                'document_sent_at' => Date::now()->subMinutes(10),
+            ])
+        );
+
+        $this->mock(Box::class, function (MockInterface $mock) {
+            $mock
+                ->shouldReceive('resendSignRequest')->withSomeOfArgs(
+                    'test-document-id'
+                )
+                ->once()
+                ->andReturnNull();
+        });
+
+        Passport::actingAs($actor);
+
+        postJson(route('api.v2.applications.enablement.bid.resend', [
+            'application' => $application->guid,
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['application' => 'Unable to resend the bid document to the recipient.']);
     });
 });

@@ -382,3 +382,118 @@ it('handles a lack of applicants', function () {
 
     SendBidDocumentToSign::dispatch($application);
 });
+
+it('does not create a sign request if file is failed to upload to Box', function () {
+    Storage::fake();
+
+    /** @var \App\Models\Application\Application */
+    $application = Models\Application::factory([
+        'guid' => 'test-guid',
+    ])->owned()->consumerJoint()->create();
+
+    $application->bid()->save(
+        Bid::factory()->make([
+            'document_id' => null,
+            'document_sent_at' => null,
+        ])
+    );
+
+    $application->bid()->update([
+        'file_url' => "files/bids/{$application->guid}/{$application->bid->bid_filename}",
+    ]);
+
+    Storage::putFileAs(
+        "files/bids/{$application->guid}",
+        UploadedFile::fake()->create($application->bid->bidFilename),
+        $application->bid->bidFilename,
+    );
+
+    $this->mock(Box::class, function (MockInterface $mock) use ($application) {
+        $mock
+            ->shouldReceive('uploadFromStorage')->withSomeOfArgs(
+                "files/bids/{$application->guid}/{$application->bid->bid_filename}"
+            )
+            ->once()
+            ->andReturnNull();
+    });
+
+    expect($application->bid)
+        ->document_id->toBeNull()
+        ->document_sent_at->toBeNull();
+
+    $this->expectException(SendBoxSignFailed::class);
+
+    SendBidDocumentToSign::dispatch($application);
+});
+
+it('throws error if sign request is failed', function () {
+    Storage::fake();
+
+    /** @var \App\Models\Application\Application */
+    $application = Models\Application::factory([
+        'guid' => 'test-guid',
+    ])->owned()->consumerJoint()->create();
+
+    $application->bid()->save(
+        Bid::factory()->make([
+            'document_id' => null,
+            'document_sent_at' => null,
+        ])
+    );
+
+    $application->bid()->update([
+        'file_url' => "files/bids/{$application->guid}/{$application->bid->bid_filename}",
+    ]);
+
+    $application->primaryApplicant()->update([
+        'first_name' => 'Bid Document',
+        'last_name' => 'BoxSignTest',
+        'email' => 'owner.email@test.com',
+    ]);
+
+    $application->secondaryPerson()->update([
+        'first_name' => 'Bid Document',
+        'last_name' => 'BoxSignTest',
+        'email' => 'owner.email@test.com',
+    ]);
+
+    $application->owner->update([
+        'email' => 'owner.email@test.com',
+    ]);
+
+    Storage::putFileAs(
+        "files/bids/{$application->guid}",
+        UploadedFile::fake()->create($application->bid->bidFilename),
+        $application->bid->bidFilename,
+    );
+
+    $this->mock(Box::class, function (MockInterface $mock) use ($application) {
+        $mock
+            ->shouldReceive('uploadFromStorage')->withSomeOfArgs(
+                "files/bids/{$application->fresh()->guid}/{$application->bid->bid_filename}"
+            )
+            ->once()
+            ->andReturn(new File([
+                'id' => 'bid-pdf-file-id',
+                'name' => "files/bids/{$application->guid}/{$application->bid->bid_filename}",
+            ]));
+
+        $mock
+            ->shouldReceive('createSignRequest')
+            ->withSomeOfArgs([
+                'owner.email@test.com',
+            ], [
+                'bid-pdf-file-id',
+            ])
+            ->once()
+            ->andReturnNull();
+    });
+
+    expect($application->bid)
+        ->document_id->toBeNull()
+        ->document_sent_at->toBeNull();
+
+    $this->expectException(SendBoxSignFailed::class);
+
+    SendBidDocumentToSign::dispatch($application);
+});

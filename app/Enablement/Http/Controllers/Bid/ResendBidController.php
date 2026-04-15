@@ -18,7 +18,7 @@ class ResendBidController
         throw_unless(
             condition: $application->bid?->document_id,
             exception: ValidationException::withMessages([
-                'application' => 'Missing bid document ID',
+                'application' => 'Unable to upload the document to Box.',
             ]),
         );
 
@@ -29,8 +29,15 @@ class ResendBidController
             ]),
         );
 
-        $box->resendSignRequest(
+        $signRequest = $box->resendSignRequest(
             signRequestId: $application->bid->document_id,
+        );
+
+        throw_unless(
+            condition: filled($signRequest),
+            exception: ValidationException::withMessages([
+                'application' => 'Unable to resend the bid document to the recipient.',
+            ]),
         );
 
         $application->bid->update([
