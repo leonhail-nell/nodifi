@@ -84,7 +84,9 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
                 'email' => $applicant->email,
             ])->all(),
 
-            'financier' => $this->application->loan?->actualLender->name ?? Str::title($this->application->creditProposalDisclosure?->lender_name ?: ''),
+            'financier' => filled($this->application->loan?->lender_name)
+                ? $this->application->loan->lender_name
+                : Str::title($this->application->creditProposalDisclosure?->lender_name ?: ''),
             'financedAmount' => $amountFinanced->toDollars(),
             'financeTerm' => $this->application->loan?->loan_term,
             'balloon' => Money::make($this->application->loan?->actual_balloon ?: 0)->toDollars(),

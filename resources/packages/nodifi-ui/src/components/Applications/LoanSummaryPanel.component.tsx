@@ -1,7 +1,7 @@
 import Edit from '@mui/icons-material/Edit';
 import { Button, Stack } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { NodifiEnumValuesFrequency } from '@nodifi/types';
+import { EnumsLenderSlug, NodifiEnumValuesFrequency } from '@nodifi/types';
 import { StyledCard } from '../Cards/StyledCard.component';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
@@ -36,7 +36,14 @@ export const LoanSummaryPanel = ({ onEdit, lenderDetails, bidSent, isSecured = f
         </Stack>
 
         <LayoutGrid container variant={'container'} spacing={2} breakPoints={{ xs: 6, md: 2 }}>
-          <KeyValue keyText={'Lender'} valueText={lenderDetails?.lender?.name} />
+          <KeyValue
+            keyText={'Lender'}
+            valueText={
+              lenderDetails?.lender?.slug === EnumsLenderSlug.Other && lenderDetails?.otherLenderName
+                ? lenderDetails.otherLenderName
+                : lenderDetails?.lender?.name
+            }
+          />
 
           <KeyValue keyText={'Required Loan Amount'} valueText={lenderDetails?.totalAmountFinanced.currency} />
 
