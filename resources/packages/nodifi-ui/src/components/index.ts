@@ -573,6 +573,7 @@ export { AnnualisedDataCommentsFields } from './FinancialScorecard/AnnualisedDat
 export { FinancialScorecardAiImportBanner } from './FinancialScorecard/FinancialScorecardAiImportBanner.component';
 export { FinancialScorecardDescription } from './FinancialScorecard/FinancialScorecardDescription.component';
 export { FinancialScorecardForm } from './FinancialScorecard/FinancialScorecardForm.component';
+export { FinancialScorecardMappingTable } from './FinancialScorecard/FinancialScorecardMappingTable.component';
 export { FinancialScorecardReadOnly } from './FinancialScorecard/FinancialScorecardReadOnly.component';
 export { FinancialScorecardTable } from './FinancialScorecard/FinancialScorecardTable.component';
 export { IncomeAdjustmentDrawer } from './FinancialScorecard/IncomeAdjustmentDrawer.component';

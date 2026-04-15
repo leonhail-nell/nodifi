@@ -91,6 +91,7 @@ export * from './EquifaxReportsApplyOptions.schema';
 export * from './EquifaxReportsScoreSeekerOptions.schema';
 export * from './Expenses.schema';
 export * from './FacilitySetup.schema';
+export * from './FinancialDocumentImportForm.schema';
 export * from './FinancialScorecard.schema';
 export * from './FixedPayment.schema';
 export * from './ForgotPassword.schema';

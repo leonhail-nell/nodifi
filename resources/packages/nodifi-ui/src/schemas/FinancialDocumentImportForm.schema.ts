@@ -1,0 +1,28 @@
+import { CalculatorsEnumsFinancialScorecardImportCategory } from '@nodifi/types';
+import { z } from 'zod';
+
+const categorySchema = z.object({
+  title: z.string(),
+  get categories() {
+    return z.array(categorySchema).nullable();
+  },
+  values: z.array(
+    z.object({
+      id: z.string(),
+      title: z.string(),
+      value: z.number(),
+      scorecardCategories: z.array(z.enum(CalculatorsEnumsFinancialScorecardImportCategory)),
+    })
+  ),
+});
+
+export const financialDocumentImportFormSchema = z.object({
+  years: z.array(
+    z.object({
+      year: z.string(),
+      categories: z.array(categorySchema),
+    })
+  ),
+});
+
+export type FinancialDocumentImportFormSchemaType = z.infer<typeof financialDocumentImportFormSchema>;

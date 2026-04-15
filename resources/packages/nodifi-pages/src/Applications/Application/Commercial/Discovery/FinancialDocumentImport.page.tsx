@@ -1,37 +1,43 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import Refresh from '@mui/icons-material/Refresh';
-import { Alert, Box, Button, Container, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, Container, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import {
   ActionButtons,
   ContentLoader,
+  financialDocumentImportFormSchema,
+  FinancialDocumentImportFormSchemaType,
+  FinancialScorecardMappingTable,
   FormulaDrawer,
   Modal,
   NavigationBack,
+  PageActions,
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
   PageTitleActionButtons,
   UploadFiles,
   useImportFinancialScorecard,
   useModal,
+  useNode,
   useStepper,
   useValidatedParams,
 } from '@nodifi/ui';
 import { getServerError } from '@nodifi/utils';
 import { useCallback, useMemo, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
+import { findScorecardPathForValue } from './financialDocumentImport';
 
 const FinancialDocumentImport = () => {
   const { application, structure, node } = useValidatedParams(['application', 'structure', 'node']);
   const navigate = useNavigate();
   const [openFormulas] = useModal(Modal.FormulaDrawer);
+  const { data: nodeData, isSuccess: isNodeSuccess } = useNode(application, node, { throwOnError: true });
   const { mutate: importFinancialScorecard, error } = useImportFinancialScorecard();
-
-  const [mappings, setMappings] =
-    useState<App.Calculators.FinancialScorecards.Data.Responses.ImportFinancialScorecardResponseData>();
-
   const { goTo: changeState, isCurrent: isState } = useStepper({
     uploading: {},
     processing: {},
@@ -39,6 +45,18 @@ const FinancialDocumentImport = () => {
     mapping: {},
     mappingError: {},
   });
+
+  const { setValue, getValues, watch } = useForm<FinancialDocumentImportFormSchemaType>({
+    resolver: zodResolver(financialDocumentImportFormSchema),
+    defaultValues: {
+      years: [],
+    },
+  });
+
+  const years = watch('years');
+
+  const [selectedYear, setSelectedYear] = useState<string>('');
+  const selectedYearData = useMemo(() => years?.find((y) => y.year === selectedYear) ?? '', [selectedYear, years]);
 
   const pageActions = useMemo((): ActionButtons[] => {
     return [
@@ -57,7 +75,10 @@ const FinancialDocumentImport = () => {
         { application, file },
         {
           onSuccess: (data) => {
-            setMappings(data);
+            setValue('years', data.years);
+
+            setSelectedYear(data.years[0]?.year);
+
             changeState('mapping');
           },
           onError: () => {
@@ -68,8 +89,21 @@ const FinancialDocumentImport = () => {
 
       changeState('processing');
     },
-    [application, changeState, importFinancialScorecard]
+    [application, changeState, importFinancialScorecard, setValue]
   );
+
+  const handleApplyMappings = useCallback(() => {
+    if (!nodeData) {
+      throw new Error('Node does not exist.');
+    }
+
+    // TODO: Save the mapped calculator input.
+    console.log(getValues());
+  }, [nodeData, getValues]);
+
+  if (!isNodeSuccess) {
+    return <PageLoader isLoading />;
+  }
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
@@ -184,11 +218,49 @@ const FinancialDocumentImport = () => {
               identified.
             </Alert>
 
-            <Typography component="pre">{JSON.stringify(mappings, null, 2)}</Typography>
+            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+              <Tabs value={selectedYear} onChange={(_, v: string) => setSelectedYear(v)}>
+                {years.map((year) => (
+                  <Tab key={year.year} label={year.year} value={year.year} />
+                ))}
+              </Tabs>
+            </Box>
+
+            <Stack direction="row" spacing={2} alignItems="flex-start">
+              <Box sx={{ flex: 1, minWidth: 0, overflow: 'auto' }}>
+                {selectedYearData && (
+                  <FinancialScorecardMappingTable
+                    year={selectedYearData}
+                    onUpdateMapping={(id, scorecardCategory) => {
+                      const path = findScorecardPathForValue(years, id);
+
+                      if (path) setValue(path, scorecardCategory ? [scorecardCategory] : []);
+                    }}
+                  />
+                )}
+              </Box>
+            </Stack>
           </Stack>
         )}
       </PageContent>
 
+      <PageActions
+        primaryAction={{
+          text: 'Import Data',
+          onClick: handleApplyMappings,
+        }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () =>
+            navigate(
+              paths.applications.application.commercial.discovery.roleTree.structure.node.financialData.href(
+                application,
+                structure,
+                node
+              )
+            ),
+        }}
+      />
       <FormulaDrawer />
     </PageContainer>
   );

@@ -106,3 +106,21 @@ it('returns extracted financial scorecard data for an image', function () {
             ->years->not->toBeNull()
         );
 });
+
+it('returns a validation message when no data is extracted.', function () {
+    FinancialDocumentToScorecardCategoriesMapper::fake([
+        ['years' => []],
+    ]);
+
+    $user = User::factory()->create();
+    $application = Application::factory()->withLoan()->create(['owner_user_id' => $user->id]);
+
+    actingAs($user)
+        ->postJson(route('api.v2.applications.forms.discovery.import-financial-scorecard', [
+            'application' => $application->guid,
+        ]), [
+            'file' => UploadedFile::fake()->image('Financials.png'),
+        ])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['file']);
+});
