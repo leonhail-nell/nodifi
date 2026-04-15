@@ -10,8 +10,10 @@ use App\Models\Application\Kind;
 use App\Models\Application\Lender;
 use App\Models\Application\Purchase;
 use App\Nodifi\CalculationEngine;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
@@ -57,13 +59,14 @@ class MyCrmApplicationController
         );
 
         $application->load(['loan', 'purchases']);
+        $status = ApplicationStatus::tryFrom($request->json('data.status'));
 
         $data = collect([
             'approval_date' => $request->json('data.approval-date'),
-            'settlement_date' => $request->json('data.settlement-date'),
+            'settlement_date' => $status?->isClosedWon() ? ($request->json('data.settlement-date') ?: Date::today()) : null,
             'submitted_to_lender_date' => $request->json('data.submitted-date'),
             'closed_reason' => MyCRM\ClosedReason::tryFrom($request->json('data.closed-reason'))?->toNodifi(),
-            'status' => $request->json('data.status'),
+            'status' => $status,
         ])->mergeWhen(
             $request->json('data.owner-user-id'),
             ['owner_user_id' => $request->json('data.owner-user-id')]
@@ -84,6 +87,8 @@ class MyCrmApplicationController
             'actual_payment_frequency' => $request->json('data.repayment-frequency'),
             'actual_repayment_terms' => $request->json('data.loan-term'),
             'actual_partner_split' => $request->json('data.referrer-comission'),
+            'estimated_settlement' => ! $status?->isClosedWon() ?
+                $request->json('data.settlement-date') : $application->loan?->estimated_settlement,
         ])->filter()->merge([
             'actual_lender_id' => Lender::firstWhere('slug', $request->json('data.lender'))?->id,
             'actual_lender_reference' => $request->json('data.lender-reference'),

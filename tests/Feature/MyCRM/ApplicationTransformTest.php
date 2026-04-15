@@ -387,10 +387,11 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $user = User::factory()->create();
 
-        $application = Application::factory()->owned()->create([
+        $application = Application::factory()->owned()->withLoan()->create([
             'credit_officer_name' => $user->name,
             'credit_officer_user_id' => $user->id,
             'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
+            'settlement_date' => null,
         ]);
 
         Loan::factory()
@@ -412,6 +413,7 @@ class ApplicationTransformTest extends TenantedTestCase
                 'submitted-date' => '2022-01-01',
                 'approval-date' => '2022-01-01',
                 'settlement-date' => '2022-01-01',
+                'status' => 'Closed - Lost',
                 'closed-reason' => MyCRM\ClosedReason::LostToCash->value,
                 'purchases' => [[
                     'id' => $purchase->id,
@@ -425,7 +427,8 @@ class ApplicationTransformTest extends TenantedTestCase
         $application->refresh();
 
         $this->assertSame('2022-01-01', $application->approval_date->format('Y-m-d'));
-        $this->assertSame('2022-01-01', $application->settlement_date->format('Y-m-d'));
+        $this->assertNull($application->settlement_date);
+        $this->assertSame('2022-01-01', $application->loan->estimated_settlement->format('Y-m-d'));
         $this->assertSame('2022-01-01', $application->submitted_to_lender_date->format('Y-m-d'));
         $this->assertSame(Nodifi\ClosedReason::LostToCash, $application->closed_reason);
         $this->assertCount(1, $application->purchases);
@@ -764,5 +767,49 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertSuccessful();
 
         $this->assertNull($response->json('data.closed-reason'));
+    }
+
+    #[Test]
+    public function it_will_update_settlement_date_if_closed_won(): void
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $user = User::factory()->create();
+
+        $application = Application::factory()->owned()->withLoan()->create([
+            'settlement_date' => null,
+        ]);
+
+        Loan::factory()
+            ->consumerIndividual()
+            ->withApplication($application)
+            ->create([
+                'actual_lender_quote_algorithm_slug' => 'api-personal-now-finance',
+            ]);
+
+        $purchase = Purchase::factory()
+            ->motorVehicle()
+            ->withApplication($application)
+            ->create([
+                'kind_id' => '9-38',
+            ]);
+
+        $this->putJson(route('mycrm.application.update', $application), [
+            'data' => [
+                'submitted-date' => '2022-01-01',
+                'approval-date' => '2022-01-01',
+                'settlement-date' => '2022-01-01',
+                'status' => 'Closed - Won',
+                'purchases' => [[
+                    'id' => $purchase->id,
+                    'description' => 'test',
+                    'price' => 100_000,
+                    'required-loan-amount' => 100_000,
+                ]],
+            ],
+        ])->assertOk();
+
+        $this->assertSame('2022-01-01', $application->fresh()->settlement_date->format('Y-m-d'));
+        $this->assertNull($application->loan->estimated_settlement);
     }
 }
