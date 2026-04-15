@@ -9,6 +9,7 @@ use App\Crm\Dashboard\Data\PipelineIntroducerAggregateResult;
 use App\Crm\Dashboard\Enums\IntroducerFilterType;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\User;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Collection;
@@ -29,6 +30,7 @@ final readonly class GetPipelineSettlementsIntroducerAggregate implements Pipeli
         IntroducerFilterType $filterType,
         Collection $introducerGroups,
         bool $lastMonth = false,
+        ?User $user = null,
     ): Collection {
         return $this->getPipelineIntroducerAggregate->__invoke(
             inBrokerGroup: $inBrokerGroup,
@@ -36,6 +38,7 @@ final readonly class GetPipelineSettlementsIntroducerAggregate implements Pipeli
             introducerGroups: $introducerGroups,
             lastMonth: $lastMonth,
             filter: $this,
+            user: $user,
         );
     }
 

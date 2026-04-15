@@ -379,6 +379,52 @@ describe('private introducer', function () {
 
         expect($results)->toBeEmpty();
     });
+
+    it('restricts non group app manager to their own deals for private introducers', function () {
+        $otherBroker = User::factory()
+            ->newcrm()
+            ->create(['default_group_id' => $this->brokerGroup->id]);
+
+        $introducerGroup = Group::factory()
+            ->introducer()
+            ->create();
+
+        $introducerUser = User::factory()
+            ->active()
+            ->create(['default_group_id' => $introducerGroup->id]);
+
+        Application::factory()
+            ->submitted()
+            ->withLoan(['estimated_settlement' => '2026-03-20'])
+            ->count(2)
+            ->create([
+                'group_id' => $this->brokerGroup->id,
+                'owner_user_id' => $this->user->id,
+                'referred_by_id' => $introducerUser->id,
+                'referred_to_id' => null,
+            ]);
+
+        Application::factory()
+            ->submitted()
+            ->withLoan(['estimated_settlement' => '2026-03-20'])
+            ->count(3)
+            ->create([
+                'group_id' => $this->brokerGroup->id,
+                'owner_user_id' => $otherBroker->id,
+                'referred_by_id' => $introducerUser->id,
+                'referred_to_id' => null,
+            ]);
+
+        $results = $this->action->__invoke(
+            inBrokerGroup: $this->brokerGroup,
+            filterType: IntroducerFilterType::PrivateIntroducer,
+            introducerGroups: collect([$introducerGroup]),
+            user: $this->user,
+        );
+
+        expect($results)->toHaveCount(1)
+            ->and($results->first())->records->toBe(2);
+    });
 });
 
 describe('AFX', function () {
@@ -811,6 +857,59 @@ describe('AFX', function () {
         expect($firstResult->totalCommission->toFloat())->toBe(1750.0);
         expect($firstResult->partnerSplits->toFloat())->toBe(175.0);
         expect($firstResult->netCommission->toFloat())->toBe(1575.0);
+    });
+
+    it('restricts non group app manager to their own deals for AFX introducers', function () {
+        $otherBroker = User::factory()
+            ->newcrm()
+            ->create(['default_group_id' => $this->brokerGroup->id]);
+
+        $referralHub = ReferralHub::factory()->create();
+
+        $afxGroup = Group::factory()
+            ->afx()
+            ->create();
+
+        ReferralHubAgreement::factory()->create([
+            'referral_hub_id' => $referralHub->id,
+            'group_id' => $afxGroup->id,
+        ]);
+
+        $introducerUser = User::factory()
+            ->active()
+            ->create(['default_group_id' => $afxGroup->id]);
+
+        Application::factory()
+            ->submitted()
+            ->withLoan(['estimated_settlement' => '2026-03-20'])
+            ->count(2)
+            ->create([
+                'group_id' => $this->brokerGroup->id,
+                'owner_user_id' => $this->user->id,
+                'referred_by_id' => $introducerUser->id,
+                'referred_to_id' => $referralHub->id,
+            ]);
+
+        Application::factory()
+            ->submitted()
+            ->withLoan(['estimated_settlement' => '2026-03-20'])
+            ->count(3)
+            ->create([
+                'group_id' => $this->brokerGroup->id,
+                'owner_user_id' => $otherBroker->id,
+                'referred_by_id' => $introducerUser->id,
+                'referred_to_id' => $referralHub->id,
+            ]);
+
+        $results = $this->action->__invoke(
+            inBrokerGroup: $this->brokerGroup,
+            filterType: IntroducerFilterType::Afx,
+            introducerGroups: collect([$afxGroup]),
+            user: $this->user,
+        );
+
+        expect($results)->toHaveCount(1)
+            ->and($results->first())->records->toBe(2);
     });
 });
 

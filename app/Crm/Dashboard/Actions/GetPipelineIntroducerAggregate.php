@@ -9,6 +9,7 @@ use App\Crm\Dashboard\Data\PipelineIntroducerAggregateResult;
 use App\Crm\Dashboard\Enums\IntroducerFilterType;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Nodifi\Enum\RoleName;
 use App\Nodifi\Money\Money;
 use App\User;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
@@ -29,12 +30,13 @@ final readonly class GetPipelineIntroducerAggregate
         Collection $introducerGroups,
         bool $lastMonth,
         PipelineIntroducerAggregateFilter $filter,
+        ?User $user = null,
     ): Collection {
         return match ($filterType) {
-            IntroducerFilterType::Both => $this->forPrivateIntroducers($inBrokerGroup, $introducerGroups, $lastMonth, $filter)
-                ->concat($this->forAfxGroups($inBrokerGroup, $introducerGroups, $lastMonth, $filter)),
-            IntroducerFilterType::Afx => $this->forAfxGroups($inBrokerGroup, $introducerGroups, $lastMonth, $filter),
-            IntroducerFilterType::PrivateIntroducer => $this->forPrivateIntroducers($inBrokerGroup, $introducerGroups, $lastMonth, $filter),
+            IntroducerFilterType::Both => $this->forPrivateIntroducers($inBrokerGroup, $introducerGroups, $lastMonth, $filter, $user)
+                ->concat($this->forAfxGroups($inBrokerGroup, $introducerGroups, $lastMonth, $filter, $user)),
+            IntroducerFilterType::Afx => $this->forAfxGroups($inBrokerGroup, $introducerGroups, $lastMonth, $filter, $user),
+            IntroducerFilterType::PrivateIntroducer => $this->forPrivateIntroducers($inBrokerGroup, $introducerGroups, $lastMonth, $filter, $user),
         };
     }
 
@@ -43,6 +45,7 @@ final readonly class GetPipelineIntroducerAggregate
         Collection $introducerGroups,
         bool $lastMonth,
         PipelineIntroducerAggregateFilter $filter,
+        ?User $user,
     ): Collection {
         return $inBrokerGroup
             ->applications()
@@ -50,6 +53,10 @@ final readonly class GetPipelineIntroducerAggregate
             ->whereNotNull('applications.referred_by_id')
             ->whereNotNull('applications.referred_to_id')
             ->whereHas('referredBy', fn ($query) => $query->whereIn('default_group_id', $introducerGroups->pluck('id')->toArray()))
+            ->when(
+                filled($user) && ! $user->hasRole([RoleName::Admin, RoleName::TenantAppManager, RoleName::GroupAppManager]),
+                fn (EloquentBuilder $query) => $query->where('applications.owner_user_id', $user?->id)
+            )
             ->tap(fn (EloquentBuilder $query) => $filter->applyToAfxGroups($lastMonth, $query))
             ->get()
             ->filter(fn (Application $application) => filled($application->referredBy))
@@ -98,6 +105,7 @@ final readonly class GetPipelineIntroducerAggregate
         Collection $introducerGroups,
         bool $lastMonth,
         PipelineIntroducerAggregateFilter $filter,
+        ?User $user,
     ): Collection {
         return DB::table('applications')
             ->select('introducer_groups.id as introducer_id')
@@ -110,6 +118,10 @@ final readonly class GetPipelineIntroducerAggregate
             ->where('applications.group_id', $inBrokerGroup->id)
             ->whereNull('applications.referred_to_id')
             ->whereIn('introducer_groups.id', $introducerGroups->pluck('id'))
+            ->when(
+                filled($user) && ! $user->hasRole([RoleName::Admin, RoleName::TenantAppManager, RoleName::GroupAppManager]),
+                fn (QueryBuilder $query) => $query->where('applications.owner_user_id', $user?->id)
+            )
             ->tap(fn (QueryBuilder $query) => $filter->applyToPrivateIntroducers($lastMonth, $query))
             ->groupBy('introducer_groups.id')
             ->groupByRaw('COALESCE(introducer_groups.name, \'\')')

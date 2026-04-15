@@ -22,7 +22,7 @@ trait FiltersBrokers
 
         if (filled($introducerFilterType)) {
             // If the user is not a GAM they can only see their own deals on the introducer dashboard
-            return ! $user->hasRole([RoleName::GroupAppManager])
+            return ! $user->hasRole([RoleName::Admin, RoleName::TenantAppManager, RoleName::GroupAppManager])
                 ? collect([$user])
                 : null;
         }

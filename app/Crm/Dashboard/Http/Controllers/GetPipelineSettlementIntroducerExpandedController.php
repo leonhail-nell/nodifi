@@ -15,15 +15,19 @@ final readonly class GetPipelineSettlementIntroducerExpandedController
         GetPipelineRequest $request,
         GetPipelineSettlementsIntroducerExpanded $getPipelineSettlementsIntroducerExpanded,
     ): PipelineIntroducerExpandedData {
+        $user = $request->authenticatedUser();
+        $introducerFilterType = IntroducerFilterType::from($request->input('introducerType'));
+
         $deals = $getPipelineSettlementsIntroducerExpanded->__invoke(
-            inBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
-            filterType: IntroducerFilterType::from($request->input('introducerType')),
+            inBrokerGroup: $user->defaultGroupOrFail(),
+            filterType: $introducerFilterType,
             introducerGroups: $request->introducerGroups(
-                user: $request->authenticatedUser(),
-                introducerType: IntroducerFilterType::from($request->input('introducerType')),
+                user: $user,
+                introducerType: $introducerFilterType,
                 introducerGroupIds: $request->collect('introducerGroupIds'),
             ) ?: collect(),
             lastMonth: $request->boolean('lastMonth'),
+            user: $user,
         );
 
         return PipelineIntroducerExpandedData::fromExpandedDealData($deals);

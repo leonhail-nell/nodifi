@@ -15,16 +15,20 @@ class GetPipelineNotSettledIntroducerAggregatesController
         GetPipelineRequest $request,
         GetPipelineNotSettledIntroducerAggregate $getPipelineNotSettledIntroducerAggregate,
     ) {
+        $user = $request->authenticatedUser();
+        $introducerFilterType = IntroducerFilterType::from($request->input('introducerType'));
+
         return $getPipelineNotSettledIntroducerAggregate
             ->__invoke(
-                inBrokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
-                filterType: IntroducerFilterType::from($request->input('introducerType')),
+                inBrokerGroup: $user->defaultGroupOrFail(),
+                filterType: $introducerFilterType,
                 introducerGroups: $request->introducerGroups(
-                    user: $request->authenticatedUser(),
-                    introducerType: IntroducerFilterType::from($request->input('introducerType')),
+                    user: $user,
+                    introducerType: $introducerFilterType,
                     introducerGroupIds: $request->collect('introducerGroupIds')
                 ) ?: collect(),
-                lastMonth: $request->boolean('lastMonth')
+                lastMonth: $request->boolean('lastMonth'),
+                user: $user,
             )
             ->map(PipelineIntroducerAggregatedRowData::fromResult(...))
             ->values()
