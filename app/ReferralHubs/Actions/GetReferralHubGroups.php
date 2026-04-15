@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ReferralHubs\Actions;
 
 use App\Exceptions\UserException;
+use App\Models\Application\Group;
 use App\User;
 use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
@@ -12,7 +13,7 @@ use Illuminate\Support\Collection;
 class GetReferralHubGroups
 {
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Models\Application\Group>
+     * @return Collection<array-key, Group>
      */
     public function __invoke(
         User $user,

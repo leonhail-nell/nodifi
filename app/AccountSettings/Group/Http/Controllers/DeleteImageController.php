@@ -7,6 +7,7 @@ namespace App\AccountSettings\Group\Http\Controllers;
 use App\AccountSettings\Group\Enum\BrandImageType;
 use App\Actions\Group\DeleteGroupImage;
 use App\Exceptions\UserException;
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
@@ -17,7 +18,7 @@ class DeleteImageController
         BrandImageType $type,
         DeleteGroupImage $deleteGroupImage,
     ) {
-        /** @var \App\User $user */
+        /** @var User $user */
         $user = $request->user();
 
         Gate::authorize('update', $defaultGroup = $user->defaultGroup);

@@ -11,6 +11,7 @@ use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
@@ -175,7 +176,7 @@ it('omits the asset seller name and asset seller email when vendor known is yes'
 it('correctly computes the sum of expenses fixed', function () {
     $application = $this->traveler->getApplication();
 
-    /** @var \App\Models\Application\Expense $livingExpenses */
+    /** @var Expense $livingExpenses */
     $livingExpenses = $application->primaryApplicant()->expenses->first(fn (Expense $e) => $e->isLivingExpenses());
 
     $livingExpenses->livingExpenses()->updateOrCreate(
@@ -183,7 +184,7 @@ it('correctly computes the sum of expenses fixed', function () {
         values: [
             'type' => LivingExpenseType::GroceriesFoodAndAlcohol,
             'amount' => Money::make(265.00),
-            'frequency' => App\Nodifi\Enum\Values\Frequency::monthly(),
+            'frequency' => Frequency::monthly(),
         ]
     );
 
@@ -192,7 +193,7 @@ it('correctly computes the sum of expenses fixed', function () {
         values: [
             'type' => LivingExpenseType::MotorVehicleMaintenance,
             'amount' => Money::make(123.00),
-            'frequency' => App\Nodifi\Enum\Values\Frequency::monthly(),
+            'frequency' => Frequency::monthly(),
         ]
     );
 
@@ -201,7 +202,7 @@ it('correctly computes the sum of expenses fixed', function () {
         values: [
             'type' => LivingExpenseType::Electricity,
             'amount' => Money::make(200.00),
-            'frequency' => App\Nodifi\Enum\Values\Frequency::monthly(),
+            'frequency' => Frequency::monthly(),
         ]
     );
 

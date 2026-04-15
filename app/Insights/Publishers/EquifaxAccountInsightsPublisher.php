@@ -22,7 +22,7 @@ use RuntimeException;
 use Saloon\XmlWrangler\Data\Element;
 use Saloon\XmlWrangler\XmlReader;
 
-/** @implements \App\Insights\Contracts\InsightPublisher<EquifaxReport, AccountInsight> */
+/** @implements InsightPublisher<EquifaxReport, AccountInsight> */
 final class EquifaxAccountInsightsPublisher implements InsightPublisher
 {
     use DefaultApplyInsight;

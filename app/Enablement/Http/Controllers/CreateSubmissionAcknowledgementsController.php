@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Http\Controllers;
 
 use App\Models\Application\Application;
+use App\User;
 use Illuminate\Http\Request;
 
 final readonly class CreateSubmissionAcknowledgementsController
@@ -13,7 +14,7 @@ final readonly class CreateSubmissionAcknowledgementsController
         Request $request,
         Application $application,
     ) {
-        /** @var \App\User $user */
+        /** @var User $user */
         $user = $request->user();
         $terms = $request->collect()->values();
 

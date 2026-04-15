@@ -111,7 +111,7 @@ it('correctly serialises sole trader contact details', function () {
 });
 
 it('correctly maps a business person', function () {
-    /** @var \App\Models\Application\Person */
+    /** @var Person */
     $person = Person::factory()->create([
         'mobile_phone' => '0488992185',
         'other_phone' => '0877200526',

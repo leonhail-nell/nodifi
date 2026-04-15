@@ -57,7 +57,7 @@ final class CommercialScenarioFacilityData extends Data
         public readonly Money $proposedBufferedMonthlyRepayment,
         public readonly Money $proposedBufferedAnnualRepayment,
 
-        /** @var \App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioSecurityData[] */
+        /** @var CommercialScenarioSecurityData[] */
         public readonly array $securities,
     ) {}
 

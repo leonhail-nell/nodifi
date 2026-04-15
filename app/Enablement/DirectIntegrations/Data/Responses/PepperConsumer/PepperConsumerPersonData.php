@@ -26,7 +26,7 @@ class PepperConsumerPersonData extends Data
         public string $role,
         public bool $displayResidencyStatus,
         public ?ResidencyStatus $residencyStatus,
-        /** @var \App\Enablement\DirectIntegrations\Data\Responses\PepperConsumer\PepperConsumerIncomeData[] $incomes */
+        /** @var PepperConsumerIncomeData[] $incomes */
         public array $incomes,
         public bool $hasAcceptedTerms,
     ) {

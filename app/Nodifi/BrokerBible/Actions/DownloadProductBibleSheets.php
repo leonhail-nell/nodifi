@@ -27,8 +27,8 @@ final class DownloadProductBibleSheets
     ) {}
 
     /**
-     * @param  (callable(\App\Nodifi\BrokerBible\DocumentConfig): bool)|null  $filter
-     * @return \Illuminate\Support\Collection<\App\Nodifi\BrokerBible\DocumentConfig>
+     * @param  (callable(DocumentConfig): bool)|null  $filter
+     * @return Collection<DocumentConfig>
      */
     public function __invoke(?callable $filter = null): Collection
     {
@@ -36,8 +36,8 @@ final class DownloadProductBibleSheets
     }
 
     /**
-     * @param  (callable(\App\Nodifi\BrokerBible\DocumentConfig): bool)|null  $filter
-     * @return \Illuminate\Support\Collection<\App\Nodifi\BrokerBible\DocumentConfig>
+     * @param  (callable(DocumentConfig): bool)|null  $filter
+     * @return Collection<DocumentConfig>
      */
     protected function sheets(?callable $filter = null): Collection
     {

@@ -12,7 +12,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 final class ImportFinancialScorecardResponseData extends Data
 {
     public function __construct(
-        /** @var \App\Calculators\FinancialScorecards\Data\Responses\ImportFinancialScorecardYearData[] $years */
+        /** @var ImportFinancialScorecardYearData[] $years */
         public readonly array $years,
     ) {}
 

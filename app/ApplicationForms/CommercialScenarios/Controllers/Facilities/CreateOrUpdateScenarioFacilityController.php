@@ -24,7 +24,7 @@ class CreateOrUpdateScenarioFacilityController
         CommercialScenarioEntity $commercialScenarioEntity,
         ?CommercialScenarioFacility $commercialScenarioFacility = null,
     ) {
-        /** @var \App\Models\Application\CommercialScenarioFacility $facility */
+        /** @var CommercialScenarioFacility $facility */
         $facility = $commercialScenarioEntity
             ->commercialScenarioFacilities()
             ->updateOrCreate(

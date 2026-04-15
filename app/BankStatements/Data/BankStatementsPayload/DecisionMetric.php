@@ -72,7 +72,7 @@ class DecisionMetric
     }
 
     /**
-     * @return array<\App\BankStatements\Data\BankStatementsPayload\KeyValue>
+     * @return array<KeyValue>
      */
     public function asKeyValuePairs(): array
     {

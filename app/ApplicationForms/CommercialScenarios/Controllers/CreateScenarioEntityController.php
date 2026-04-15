@@ -9,6 +9,7 @@ use App\ApplicationForms\CommercialScenarios\Requests\CreateScenarioEntityReques
 use App\ApplicationForms\Data\Models\UpdateCommercialScenarioEntityData;
 use App\Models\Application\Application;
 use App\Models\Application\CommercialScenario;
+use App\Models\Application\CommercialScenarioEntity;
 
 final readonly class CreateScenarioEntityController
 {
@@ -17,7 +18,7 @@ final readonly class CreateScenarioEntityController
         Application $application,
         CommercialScenario $commercialScenario,
     ) {
-        /** @var \App\Models\Application\CommercialScenarioEntity $entity */
+        /** @var CommercialScenarioEntity $entity */
         $entity = $commercialScenario
             ->commercialScenarioEntities()
             ->forceCreate(

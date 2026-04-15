@@ -11,7 +11,7 @@ use App\Models\Application\Person;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\CommercialScenario>
+ * @extends Factory<CommercialScenario>
  */
 class CommercialScenarioFactory extends Factory
 {

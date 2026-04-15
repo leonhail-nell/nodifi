@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\Calculators\BusinessActivityStatements\Data\BasCalculatorInput;
 use App\Calculators\Data\CalculatorData;
+use App\Calculators\Data\CalculatorInput;
 use App\Calculators\Enums\AggregationMethod;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\Enums\DataSource;
@@ -22,8 +23,11 @@ use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\StructuredPayments\Listeners\PersistAmortisationSchedule;
 use App\Calculators\WALE\Data\Input as WaleInput;
 use App\Enums\Kind;
+use App\Models\Application\AmortisationSchedule;
 use App\Models\Application as Models;
+use App\Models\Application\Calculator;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Queue;
@@ -50,7 +54,7 @@ describe('List application calculators', function () {
         Passport::actingAs($user = $this->resolveActor('user'));
 
         $application = Models\Application::factory()->has(
-            Models\Calculator::factory()->times(3)
+            Calculator::factory()->times(3)
         )->for($user, 'owner')->create();
 
         getJson(route('api.v2.applications.forms.calculators.index', $application))
@@ -65,7 +69,7 @@ describe('List application calculators', function () {
         Passport::actingAs($this->resolveActor('user'));
 
         $application = Models\Application::factory()->has(
-            Models\Calculator::factory()->times(3)
+            Calculator::factory()->times(3)
         )->create();
 
         getJson(
@@ -78,7 +82,7 @@ describe('Display application calculators', function () {
     it('authorises viewing a calculator', function () {
         Passport::actingAs($this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory())
             ->create();
 
@@ -91,7 +95,7 @@ describe('Display application calculators', function () {
     it('retrieves a calculator', function () {
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory()->for($user, 'owner'))
             ->hasAttached(Models\Business::factory([
                 'business_legal_name' => 'Pooppad',
@@ -187,7 +191,7 @@ describe('Create application calculators', function () {
             'input' => null,
             'parties' => [],
             'aggregateChildren' => [
-                ($calculator = Models\Calculator::factory()->financialScorecard()->for($application)->create([
+                ($calculator = Calculator::factory()->financialScorecard()->for($application)->create([
                     'input' => null,
                 ]))->id,
             ],
@@ -220,7 +224,7 @@ describe('Create application calculators', function () {
             'type' => CalculatorType::BusinessActivityStatement->value,
             'input' => null,
             'aggregateChildren' => [
-                Models\Calculator::factory()->create()->id,
+                Calculator::factory()->create()->id,
             ],
         ])
             ->assertUnprocessable()
@@ -241,8 +245,8 @@ describe('Create application calculators', function () {
             'input' => null,
             'parties' => [],
             'aggregateChildren' => [
-                ($calculator = Models\Calculator::factory()->financialScorecard()->for($application)->create())->id,
-                Models\Calculator::factory()->financialScorecard()->for($application)->create()->id,
+                ($calculator = Calculator::factory()->financialScorecard()->for($application)->create())->id,
+                Calculator::factory()->financialScorecard()->for($application)->create()->id,
             ],
         ])
             ->assertCreated()
@@ -277,7 +281,7 @@ describe('Create application calculators', function () {
             'input' => null,
             'parties' => [],
             'aggregateChildren' => [
-                ($calculator = Models\Calculator::factory()->financialScorecard()->for($application)->create([
+                ($calculator = Calculator::factory()->financialScorecard()->for($application)->create([
                     'input' => Scorecard::from([
                         'businessName' => "Mike's Crayon Emporium",
                         'businessId' => 'some business id',
@@ -308,7 +312,7 @@ describe('Create application calculators', function () {
                         ],
                     ]),
                 ]))->id,
-                Models\Calculator::factory()->financialScorecard()->for($application)->create()->id,
+                Calculator::factory()->financialScorecard()->for($application)->create()->id,
             ],
         ])
             ->assertCreated()
@@ -450,7 +454,7 @@ describe('Create application calculators', function () {
     });
 
     /**
-     * @param  class-string<\App\Calculators\Data\CalculatorInput>  $inputType
+     * @param  class-string<CalculatorInput>  $inputType
      */
     it('creates a calculator for an application with input if present', function (
         array $input,
@@ -817,7 +821,7 @@ describe('Create application calculators', function () {
         ])
             ->assertCreated()
             ->tap(function (TestResponse $response) {
-                $schedule = Models\AmortisationSchedule::where('calculator_id', $response->json('id'))->get();
+                $schedule = AmortisationSchedule::where('calculator_id', $response->json('id'))->get();
 
                 expect($schedule)->toHaveCount(60);
 
@@ -841,7 +845,7 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory()->for($user, 'owner'))
             ->create([
                 'type' => CalculatorType::FinancialScorecard,
@@ -888,7 +892,7 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory()->for($user, 'owner'))
             ->create([
                 'type' => CalculatorType::FinancialScorecard,
@@ -922,7 +926,7 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory()->for($user, 'owner'))
             ->create([
                 'type' => CalculatorType::FinancialScorecard,
@@ -969,7 +973,7 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory()->for($user, 'owner'))
             ->create([
                 'type' => CalculatorType::FinancialScorecard,
@@ -1003,7 +1007,7 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory())
             ->create([
                 'type' => CalculatorType::FinancialScorecard,
@@ -1028,7 +1032,7 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory()->for($user, 'owner'))
             ->hasAttached(Models\Business::factory())
             ->hasAttached(Models\Person::factory())
@@ -1060,7 +1064,7 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->financialScorecard()
             ->for(Models\Application::factory()->for($user, 'owner'))
             ->create();
@@ -1072,7 +1076,7 @@ describe('Update application calculators', function () {
             'calculator' => $calculator,
         ]), [
             'aggregateChildren' => [
-                ($otherCalculator = Models\Calculator::factory()->financialScorecard()->for($calculator->application)->create())->id,
+                ($otherCalculator = Calculator::factory()->financialScorecard()->for($calculator->application)->create())->id,
             ],
         ])
             ->assertOk()
@@ -1097,7 +1101,7 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory()->for($user, 'owner'))
             ->create([
                 'type' => CalculatorType::FinancialScorecard,
@@ -1125,12 +1129,12 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory()->for($user, 'owner'))
             ->create([
                 'type' => CalculatorType::FinancialScorecard,
                 'aggregate_children' => [
-                    Models\Calculator::factory()->financialScorecard()->for(Models\Application::factory()->owned($user))->create()->id,
+                    Calculator::factory()->financialScorecard()->for(Models\Application::factory()->owned($user))->create()->id,
                 ],
             ]);
 
@@ -1155,7 +1159,7 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory()->for($user, 'owner'))
             ->create([
                 'type' => CalculatorType::FinancialScorecard,
@@ -1222,7 +1226,7 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for($application = Models\Application::factory()->for($user, 'owner'))
             ->has(Models\Business::factory()->for($application))
             ->create([
@@ -1278,7 +1282,7 @@ describe('Update application calculators', function () {
     it('allows updating aggregate rule as long as input is not present', function () {
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()->financialScorecard()->withAggregateChildren()->for(
+        $calculator = Calculator::factory()->financialScorecard()->withAggregateChildren()->for(
             Models\Application::factory()->owned($user)
         )->create();
 
@@ -1298,7 +1302,7 @@ describe('Update application calculators', function () {
     });
 
     /**
-     * @param  class-string<\App\Calculators\Data\CalculatorInput>  $inputType
+     * @param  class-string<CalculatorInput>  $inputType
      */
     it('can update an existing application calculator', function (
         array $input,
@@ -1309,7 +1313,7 @@ describe('Update application calculators', function () {
         test()->travelTo('2024-04-10 15:10:00');
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory()->for($user, 'owner'))
             ->create([
                 'type' => $type->value,
@@ -1655,13 +1659,13 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $parent = Models\Calculator::factory()
+        $parent = Calculator::factory()
             ->financialScorecard()
             ->withAggregateChildren()
             ->for(Models\Application::factory()->for($user, 'owner'))
             ->create();
 
-        $child = Models\Calculator::find($parent->aggregate_children[0]);
+        $child = Calculator::find($parent->aggregate_children[0]);
 
         patchJson(route('api.v2.applications.forms.calculators.update', [
             'application' => $parent->application,
@@ -1684,13 +1688,13 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        /** @var \App\Models\Application\Calculator */
-        $calculator = Models\Calculator::factory()
+        /** @var Calculator */
+        $calculator = Calculator::factory()
             ->amortisation(Date::parse('2024-08-06'))
             ->for(Models\Application::factory()->owned($user))
             ->create();
 
-        /** @var \Illuminate\Support\Collection<int, \App\Models\Application\AmortisationSchedule> */
+        /** @var Collection<int, AmortisationSchedule> */
         $schedule = $calculator->amortisationSchedule()->saveMany(
             AmortisationCalculator::fromInput($calculator->input->toInput())->schedule->map->toModel()
         );
@@ -1726,7 +1730,7 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->amortisation(Date::parse('2024-08-06'))
             ->for(Models\Application::factory()->owned($user))
             ->create();
@@ -1758,7 +1762,7 @@ describe('Update application calculators', function () {
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory()->for($user, 'owner'))
             ->create([
                 'type' => CalculatorType::FinancialScorecard,
@@ -1793,7 +1797,7 @@ describe('Update application calculators', function () {
 
 describe('Delete application calculators', function () {
     it('authorises deleting a calculator for an application', function () {
-        $calculator = Models\Calculator::factory()->create();
+        $calculator = Calculator::factory()->create();
 
         deleteJson(route('api.v2.applications.forms.calculators.destroy', [
             'application' => $calculator->application,
@@ -1804,7 +1808,7 @@ describe('Delete application calculators', function () {
     it('prevents deleting a calculator the user cannot access', function () {
         Passport::actingAs($this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()->for(Models\Application::factory())->create();
+        $calculator = Calculator::factory()->for(Models\Application::factory())->create();
 
         deleteJson(route('api.v2.applications.forms.calculators.destroy', [
             'application' => $calculator->application,
@@ -1815,7 +1819,7 @@ describe('Delete application calculators', function () {
     it('deletes a calculator', function () {
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory()->owned($user))
             ->hasAttached($business = Models\Business::factory()->create())
             ->hasAttached($person = Models\Person::factory()->create())
@@ -1854,7 +1858,7 @@ describe('Delete application calculators', function () {
     it('deletes a financial scorecard calculator', function () {
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->for(Models\Application::factory()->owned($user))
             ->has(Models\FinancialAnalysis::factory(), 'analysis')
             ->hasAttached($business = Models\Business::factory()->create())
@@ -1887,7 +1891,7 @@ describe('Delete application calculators', function () {
     it('prevents deleting financial scorecards', function () {
         Passport::actingAs($user = $this->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()
+        $calculator = Calculator::factory()
             ->financialScorecard()
             ->for(Models\Application::factory()->owned($user))
             ->create();

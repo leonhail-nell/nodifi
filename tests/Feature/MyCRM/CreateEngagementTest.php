@@ -58,7 +58,7 @@ describe('Create engagement for application', function () {
             ])
         )->withPrimaryIndividualApplicant()->create();
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $application->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
@@ -87,7 +87,7 @@ describe('Create engagement for application', function () {
             ])
         )->withPrimaryIndividualApplicant()->create();
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $application->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
@@ -141,7 +141,7 @@ describe('Create engagement for application', function () {
             ])
         )->withIndividualLead()->withPrimaryIndividualApplicant()->create();
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $application->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
@@ -182,7 +182,7 @@ describe('Create engagement for application', function () {
 
         $application->loan->actualLender()->associate(Models\Lender::factory()->offPanel()->create())->save();
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $application->group()->associate(
             Group::factory()->nodifiCrm()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();

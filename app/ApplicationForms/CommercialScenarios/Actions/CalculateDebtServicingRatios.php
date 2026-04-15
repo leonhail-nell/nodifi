@@ -21,7 +21,7 @@ use Spatie\LaravelData\DataCollection;
 final readonly class CalculateDebtServicingRatios
 {
     /**
-     * @var \Illuminate\Support\Collection<array-key, \App\Calculators\FinancialScorecards\Data\Scorecard>
+     * @var Collection<array-key, Scorecard>
      */
     public function __invoke(CommercialScenario $scenario, Collection $scorecards): DebtServicingRatios
     {

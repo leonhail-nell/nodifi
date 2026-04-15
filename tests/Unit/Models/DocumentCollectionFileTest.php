@@ -18,7 +18,7 @@ beforeEach(function () {
 it('can store a file', function () {
     $file = UploadedFile::fake()->create('test.json', 1024);
 
-    /** @var \App\Models\Application\DocumentCollectionFile $documentCollectionFile */
+    /** @var DocumentCollectionFile $documentCollectionFile */
     $documentCollectionFile = DocumentCollectionFile::factory()->create([
         'id' => 123,
     ]);
@@ -30,7 +30,7 @@ it('can store a file', function () {
 });
 
 it('can store multiple files, and retrieve the most recent', function () {
-    /** @var \App\Models\Application\DocumentCollectionFile $documentCollectionFile */
+    /** @var DocumentCollectionFile $documentCollectionFile */
     $documentCollectionFile = DocumentCollectionFile::factory()->create([
         'id' => 123,
     ]);
@@ -60,7 +60,7 @@ it('can store multiple files, and retrieve the most recent', function () {
 });
 
 it('stores files with unique names when duplicates exist', function () {
-    /** @var \App\Models\Application\DocumentCollectionFile $documentCollectionFile */
+    /** @var DocumentCollectionFile $documentCollectionFile */
     $documentCollectionFile = DocumentCollectionFile::factory()->create([
         'id' => 123,
     ]);
@@ -85,7 +85,7 @@ it('stores files with unique names when duplicates exist', function () {
 });
 
 it('can store files with a name', function () {
-    /** @var \App\Models\Application\DocumentCollectionFile $documentCollectionFile */
+    /** @var DocumentCollectionFile $documentCollectionFile */
     $documentCollectionFile = DocumentCollectionFile::factory()->create([
         'id' => 123,
     ]);
@@ -100,7 +100,7 @@ it('can store files with a name', function () {
 });
 
 it('removes invalid characters from a name', function () {
-    /** @var \App\Models\Application\DocumentCollectionFile $documentCollectionFile */
+    /** @var DocumentCollectionFile $documentCollectionFile */
     $documentCollectionFile = DocumentCollectionFile::factory()->create([
         'id' => 123,
     ]);

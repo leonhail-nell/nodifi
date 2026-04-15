@@ -12,7 +12,7 @@ use Illuminate\Support\Collection;
 final readonly class GetRecipientsController
 {
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Enablement\Data\Responses\ContactInformationData>
+     * @return Collection<array-key, ContactInformationData>
      */
     public function __invoke(
         Application $application,

@@ -6,6 +6,7 @@ namespace App\Nodifi\Support;
 
 use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
+use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Models\Application\ReferralHubAgreement;
 use App\Nodifi\Money\Money;
@@ -71,7 +72,7 @@ final readonly class SplitCalculator
 
     private function calculatePartnerSplitFromAgreement(ReferralHubAgreement $agreement): Money
     {
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = $this->loan->application;
 
         $splitLoanType = match (true) {

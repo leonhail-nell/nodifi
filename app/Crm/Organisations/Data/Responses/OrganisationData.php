@@ -7,6 +7,7 @@ namespace App\Crm\Organisations\Data\Responses;
 use App\Crm\Data\Responses\OwnerData;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
+use App\Crm\Enums\TaggedRole;
 use App\Data\Data;
 use App\Data\FullAddress;
 use App\Enums\TrustType;
@@ -24,7 +25,7 @@ class OrganisationData extends Data
         public readonly bool $isArchived,
         public string $displayName,
         public string $displayType,
-        /** @var \App\Crm\Enums\TaggedRole[] $roles */
+        /** @var TaggedRole[] $roles */
         public array $roles,
         public Kinds\Business $organisationType,
         public ?TrustType $trustType,

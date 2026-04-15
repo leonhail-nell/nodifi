@@ -16,7 +16,7 @@ it('correctly maps household expenses', function () {
 });
 
 it('will include living expense percentage if is shared', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
 
     // People
@@ -45,7 +45,7 @@ it('will include living expense percentage if is shared', function () {
 });
 
 it('will exclude living expense percentage if not shared', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
 
     // People
@@ -66,7 +66,7 @@ it('will exclude living expense percentage if not shared', function () {
 });
 
 it('maps the household expense even without living expenses', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
 
     $primary = $application->people()->save(

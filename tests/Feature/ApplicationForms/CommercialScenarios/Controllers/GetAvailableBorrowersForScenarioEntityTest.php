@@ -10,7 +10,6 @@ use App\Models\Application\Business;
 use App\Models\Application\CommercialScenario;
 use App\Models\Application\CommercialScenarioEntity;
 use App\Models\Application\Person;
-use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Illuminate\Testing\TestResponse;
@@ -96,7 +95,7 @@ describe(GetAvailableBorrowersForScenarioEntity::class, function () {
 
             AddApplicationPart::make($this->application)
                 ->add($business)
-                ->as(Kinds\Part::applicant())
+                ->as(Part::applicant())
                 ->toLoan()
                 ->save();
         });
@@ -133,13 +132,13 @@ describe(GetAvailableBorrowersForScenarioEntity::class, function () {
 
             AddApplicationPart::make($this->application)
                 ->add($business)
-                ->as(Kinds\Part::specialPurposeVehicle())
+                ->as(Part::specialPurposeVehicle())
                 ->toLoan()
                 ->save();
 
             AddApplicationPart::make($this->application)
                 ->add($person)
-                ->as(Kinds\Part::beneficialOwner())
+                ->as(Part::beneficialOwner())
                 ->to($business)
                 ->save();
         });
@@ -170,7 +169,7 @@ describe(GetAvailableBorrowersForScenarioEntity::class, function () {
 
         AddApplicationPart::make($this->application)
             ->add($person)
-            ->as(Kinds\Part::applicant())
+            ->as(Part::applicant())
             ->toLoan()
             ->save();
 
@@ -186,13 +185,13 @@ describe(GetAvailableBorrowersForScenarioEntity::class, function () {
 
             AddApplicationPart::make($this->application)
                 ->add($business)
-                ->as(Kinds\Part::specialPurposeVehicle())
+                ->as(Part::specialPurposeVehicle())
                 ->toLoan()
                 ->save();
 
             AddApplicationPart::make($this->application)
                 ->add($person)
-                ->as(Kinds\Part::specialPurposeVehicle())
+                ->as(Part::specialPurposeVehicle())
                 ->toLoan()
                 ->save();
         });

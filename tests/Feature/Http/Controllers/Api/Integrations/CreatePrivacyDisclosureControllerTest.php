@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\Integrations\CreatePrivacyDisclosureController;
 use App\Http\Requests\Api\Integrations\ClientGroupFormRequest;
 use App\Http\Requests\Api\Integrations\CreatePrivacyDisclosureRequest;
 use App\Models\Application\Group;
+use App\Models\Passport\Client;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
@@ -48,7 +49,7 @@ describe(CreatePrivacyDisclosureController::class, function () {
     });
 
     it('can create a privacy disclosure', function () {
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [
@@ -69,7 +70,7 @@ describe(CreatePrivacyDisclosureController::class, function () {
     });
 
     it('can create a privacy disclosure as html', function () {
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [

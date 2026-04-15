@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\MyCRM\Data\Income;
 
 use App\MyCRM\Data;
+use App\MyCRM\Data\OwnerData;
 use App\MyCRM\Enums\Frequency;
 
 final class IncomeData extends Data
 {
     /**
-     * @param  \App\MyCRM\Data\OwnerData[]  $ownership
+     * @param  OwnerData[]  $ownership
      */
     public function __construct(
         public readonly int $familyId,

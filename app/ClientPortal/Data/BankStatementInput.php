@@ -17,7 +17,7 @@ final readonly class BankStatementInput
         public ?string $id,
         public bool $updateRevokeStatus,
         public StatementPeriod $statementPeriod,
-        /** @var \Illuminate\Support\Collection<int, \App\Models\Application\Person> $individuals */
+        /** @var Collection<int, Person> $individuals */
         public Collection $individuals = new Collection(),
         public ?Business $business = null,
     ) {}

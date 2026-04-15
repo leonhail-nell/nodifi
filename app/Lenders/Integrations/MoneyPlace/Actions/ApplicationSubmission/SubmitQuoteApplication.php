@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 final class SubmitQuoteApplication extends ApplicationSubmission
 {
     /**
-     * @throws \App\Lenders\Integrations\MoneyPlace\Exceptions\QuoteSubmissionException
+     * @throws QuoteSubmissionException
      */
     public function execute(): void
     {

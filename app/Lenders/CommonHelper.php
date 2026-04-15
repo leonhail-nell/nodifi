@@ -8,6 +8,7 @@ use App\Models\Application\Person;
 use App\Traits\FinancialObjectsTotalCalculation;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Date;
+use League\ISO3166\Exception\OutOfBoundsException;
 use League\ISO3166\ISO3166 as CountryCode;
 
 trait CommonHelper
@@ -109,7 +110,7 @@ trait CommonHelper
     }
 
     /**
-     * @throws \League\ISO3166\Exception\OutOfBoundsException If country cannot be identified
+     * @throws OutOfBoundsException If country cannot be identified
      */
     public function getCountryCode(?string $countryName = 'Australia'): string
     {

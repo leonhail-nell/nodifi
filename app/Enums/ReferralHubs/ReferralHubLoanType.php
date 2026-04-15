@@ -62,7 +62,7 @@ enum ReferralHubLoanType: string
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, \App\ReferralHubs\Data\ReferralFees\FlatFeeData> $fees
+     * @return Collection<int, FlatFeeData> $fees
      */
     public function getDefaultFlatFees(): Collection
     {
@@ -102,7 +102,7 @@ enum ReferralHubLoanType: string
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, \App\ReferralHubs\Data\ReferralFees\PercentageFeeData> $fees
+     * @return Collection<int, PercentageFeeData> $fees
      */
     public function getDefaultPercentageFees(): Collection
     {
@@ -116,11 +116,11 @@ enum ReferralHubLoanType: string
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, \App\Enums\ReferralHubs\ReferralHubAdditionalFeeType>
+     * @return Collection<int, ReferralHubAdditionalFeeType>
      */
     public function getDefaultAdditionalFees(): Collection
     {
-        /** @var \Illuminate\Support\Collection<int, \App\Enums\ReferralHubs\ReferralHubAdditionalFeeType> */
+        /** @var Collection<int, ReferralHubAdditionalFeeType> */
         return match ($this) {
             ReferralHubLoanType::CommercialAssetCopilotProcessing => collect(ReferralHubAdditionalFeeType::cases()),
             default => collect(),

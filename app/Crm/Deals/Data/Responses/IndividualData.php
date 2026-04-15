@@ -16,7 +16,7 @@ final class IndividualData extends Data
         public readonly string $name,
         public readonly ?string $phone,
         public readonly ?string $email,
-        /** @var \App\Crm\Deals\Data\Responses\KeyContactOfOrganisationData[] */
+        /** @var KeyContactOfOrganisationData[] */
         public readonly array $keyContactOf = [],
     ) {}
 

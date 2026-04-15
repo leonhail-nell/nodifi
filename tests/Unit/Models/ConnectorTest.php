@@ -12,7 +12,7 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class)->group('LenderConnectors');
 
 it('encrypts the connector credentials', function () {
-    /** @var \App\Models\Application\Connector $connector */
+    /** @var Connector $connector */
     $connector = Connector::factory()->nowFinance()->create([
         'settings' => NowFinance::make($settings = [
             'token-key' => 'the-super-secret-key',
@@ -23,7 +23,7 @@ it('encrypts the connector credentials', function () {
 });
 
 it('decrypts the connector credentials', function () {
-    /** @var \App\Models\Application\Connector $connector */
+    /** @var Connector $connector */
     $connector = Connector::factory()->create([
         'settings' => NowFinance::make([
             'token-key' => 'the-super-secret-key',
@@ -38,7 +38,7 @@ it('decrypts the connector credentials', function () {
 });
 
 it('resolves credentials from a connector', function () {
-    /** @var \App\Models\Application\Connector $connector */
+    /** @var Connector $connector */
     $connector = Connector::factory()->create([
         'settings' => SocietyOne::make([
             'aggregator-id' => 'the-aggregator-id',
@@ -56,7 +56,7 @@ it('resolves credentials from a connector', function () {
 });
 
 it('filters by connector type', function () {
-    /** @var \App\Models\Application\Connector $connector */
+    /** @var Connector $connector */
     $connector = Connector::factory()->societyOne()->create();
 
     expect($connector)

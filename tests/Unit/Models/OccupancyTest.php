@@ -10,10 +10,10 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 it('identifies the current occupancy', function (): void {
-    /** @var \App\Models\Application\Occupancy $current */
+    /** @var Occupancy $current */
     $current = Occupancy::factory()->current()->create();
 
-    /** @var \App\Models\Application\Occupancy $other */
+    /** @var Occupancy $other */
     $previous = Occupancy::factory()->previous()->create();
 
     $occupancies = Occupancy::current()->get();
@@ -26,10 +26,10 @@ it('identifies the current occupancy', function (): void {
 });
 
 it('identifies the previous occupancy', function (): void {
-    /** @var \App\Models\Application\Occupancy $current */
+    /** @var Occupancy $current */
     $current = Occupancy::factory()->current()->create();
 
-    /** @var \App\Models\Application\Occupancy $other */
+    /** @var Occupancy $other */
     $previous = Occupancy::factory()->previous()->create();
 
     $occupancies = Occupancy::previous()->get();
@@ -72,7 +72,7 @@ it('correctly identifies rental property', function (): void {
 });
 
 it('identifies the address is outside australia', function () {
-    /** @var \App\Models\Application\Occupancy $current */
+    /** @var Occupancy $current */
     $occupancy = Occupancy::factory()->current()->create();
 
     Address::factory()->create([

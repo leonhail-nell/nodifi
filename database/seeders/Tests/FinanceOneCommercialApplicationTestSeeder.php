@@ -51,7 +51,7 @@ class FinanceOneCommercialApplicationTestSeeder extends Seeder
         $loanType ??= LoanType::assetFinance();
 
         // Application
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()
             ->targetLender()
             ->withCommitments()

@@ -36,7 +36,7 @@ class SyncNodifiCrmContactWithMyCrmController
     ) {}
 
     /**
-     * @throws \InvalidArgumentException If an unhandled SalesforceObject is encountered
+     * @throws InvalidArgumentException If an unhandled SalesforceObject is encountered
      */
     public function __invoke(): Responsable
     {

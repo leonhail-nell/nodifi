@@ -119,7 +119,7 @@ it('sets the assigned people', function (
     ],
     [
         'initial' => ['2'],
-        'updated' => ['1', 2],
+        'updated' => ['1', '2'],
     ],
 ]);
 

@@ -18,7 +18,7 @@ final readonly class AttachMarketingTags
      * Attach marketing tags to an individual.
      *
      * @param  array<int, string>  $tagNames
-     * @return \Illuminate\Support\Collection<int, \App\Models\Crm\MarketingTag>
+     * @return Collection<int, MarketingTag>
      */
     public function __invoke(
         Individual $individual,

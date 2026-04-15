@@ -541,9 +541,9 @@ it('deduplicates campaign tags with same name', function () {
         birthdate: null,
         title: null,
         campaigns: [
-            new \App\Salesforce\Data\CampaignData('VIP Customer'),
-            new \App\Salesforce\Data\CampaignData('VIP Customer'),
-            new \App\Salesforce\Data\CampaignData('Newsletter'),
+            new CampaignData('VIP Customer'),
+            new CampaignData('VIP Customer'),
+            new CampaignData('Newsletter'),
         ],
     );
 
@@ -660,7 +660,7 @@ it('creates marketing tags scoped to correct broker group', function () {
         birthdate: null,
         title: null,
         campaigns: [
-            new \App\Salesforce\Data\CampaignData('VIP Customer'),
+            new CampaignData('VIP Customer'),
         ],
     );
 

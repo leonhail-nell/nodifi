@@ -6,13 +6,14 @@ namespace App\AccountSettings\Group\Http\Controllers;
 
 use App\AccountSettings\Group\Http\Requests\UpdateTopSixLendersRequest;
 use App\Exceptions\UserException;
+use App\User;
 
 class UpdateTopSixLendersController
 {
     public function __invoke(
         UpdateTopSixLendersRequest $request,
     ) {
-        /** @var \App\User $user */
+        /** @var User $user */
         $user = $request->user();
 
         throw_unless(

@@ -4,30 +4,32 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Support\Specifications\Contracts;
 
+use App\Nodifi\Support\Specifications\Data\SpecificationMessage;
+
 interface Specification
 {
     /**
-     * @param  \App\Nodifi\Support\Specifications\Contracts\Specification|iterable<\App\Nodifi\Support\Specifications\Contracts\Specification>|null  $validation
+     * @param  Specification|iterable<Specification>|null  $validation
      */
     public function and(self|iterable|null $validation): self;
 
     /**
-     * @param  \App\Nodifi\Support\Specifications\Contracts\Specification|iterable<\App\Nodifi\Support\Specifications\Contracts\Specification>|null  $validation
+     * @param  Specification|iterable<Specification>|null  $validation
      */
     public function or(self|iterable|null $validation): self;
 
     /**
-     * @param  \App\Nodifi\Support\Specifications\Contracts\Specification|iterable<\App\Nodifi\Support\Specifications\Contracts\Specification>|callable(\App\Nodifi\Support\Specifications\Contracts\Specification): \App\Nodifi\Support\Specifications\Contracts\Specification|null  $validation
+     * @param  Specification|iterable<Specification>|callable(Specification): Specification|null  $validation
      */
     public function if(bool $value, self|iterable|callable|null $validation): self;
 
     /**
-     * @param  \App\Nodifi\Support\Specifications\Contracts\Specification|iterable<\App\Nodifi\Support\Specifications\Contracts\Specification>|callable(\App\Nodifi\Support\Specifications\Contracts\Specification): \App\Nodifi\Support\Specifications\Contracts\Specification|null  $validation
+     * @param  Specification|iterable<Specification>|callable(Specification): Specification|null  $validation
      */
     public function unless(bool $value, self|iterable|callable|null $validation): self;
 
     /**
-     * @return \App\Nodifi\Support\Specifications\Data\SpecificationMessage[]
+     * @return SpecificationMessage[]
      */
     public function run(): array;
 }

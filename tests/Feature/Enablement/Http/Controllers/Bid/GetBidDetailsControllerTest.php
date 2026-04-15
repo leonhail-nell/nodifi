@@ -163,7 +163,7 @@ describe(GetBidDetailsController::class, function () {
 
         $application->loan->actualLender()->associate(Lender::where('slug', LenderSlug::Pepper)->value('id'))->save();
 
-        /** @var \App\Models\Application\Bid $bid */
+        /** @var Bid $bid */
         $bid = $application->bid()->save(
             Bid::factory()->make()
         );

@@ -10,7 +10,7 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Enums');
 
 it('identifies consent and report value from request', function (
-    /** @var \App\Equifax\Enums\ConsentAndReport[] */
+    /** @var ConsentAndReport[] */
     array $consentAndReport,
     ConsentAndReport $expected,
 ) {

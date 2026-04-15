@@ -33,7 +33,7 @@ enum EntityType: string
     }
 
     /**
-     * @return class-string<\App\Models\Crm\Organisation|\App\Models\Crm\Individual>
+     * @return class-string<Organisation|Individual>
      */
     public function toClass(): string
     {

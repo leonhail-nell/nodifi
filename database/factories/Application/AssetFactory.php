@@ -119,7 +119,7 @@ class AssetFactory extends Factory
     {
         return $this
             ->state([
-                'kind_id' => (string) Kinds\Asset::ownerOccupied(),
+                'kind_id' => (string) AssetKind::ownerOccupied(),
                 'asset_value' => 450_000,
             ])
             ->afterCreating(function (Asset $asset) {
@@ -172,7 +172,7 @@ class AssetFactory extends Factory
     {
         return $this
             ->state([
-                'kind_id' => (string) Kinds\Asset::investmentProperty(),
+                'kind_id' => (string) AssetKind::investmentProperty(),
                 'asset_value' => 450_000,
             ])
             ->afterCreating(function (Asset $asset) use ($application) {

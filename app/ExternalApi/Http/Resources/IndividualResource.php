@@ -16,7 +16,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * Represents a person in the CRM system, either from CRM or Salesforce.
  *
- * @mixin \App\Models\Crm\Individual
+ * @mixin Individual
  */
 class IndividualResource extends JsonResource
 {

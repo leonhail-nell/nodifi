@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 final readonly class FinancialYearData
 {
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\Ai\Data\FinancialDocumentReader\FinancialCategoryData>  $categories
+     * @param  Collection<int, FinancialCategoryData>  $categories
      */
     public function __construct(
         public string $year,

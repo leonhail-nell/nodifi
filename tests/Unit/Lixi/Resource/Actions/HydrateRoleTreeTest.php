@@ -26,7 +26,7 @@ describe(HydrateRoleTree::class, function () {
             $application = Application::factory()->has(Loan::factory()->trust()->commercial())->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-4996-asset-finance')));
 
-        /** @var \App\Models\Application\Trust $trust */
+        /** @var Trust $trust */
         $traveler->setFamResource(
             'Family_372548',
             ($trust = $application->trusts()->save(Trust::factory()->make()))->getKey()
@@ -112,7 +112,7 @@ describe(HydrateRoleTree::class, function () {
             $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-8126-asset-finance')));
 
-        /** @var \App\Models\Application\Business $business */
+        /** @var Business $business */
         $traveler->setFamResource(
             'Family_176273',
             ($business = $application->businesses()->save(Business::factory()->make()))->getKey()
@@ -170,7 +170,7 @@ describe(HydrateRoleTree::class, function () {
             $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-17575-commercial-finance')));
 
-        /** @var \App\Models\Application\Business $business */
+        /** @var Business $business */
         $traveler->setFamResource(
             'Family_396411',
             ($business = $application->businesses()->save(Business::factory()->make()))->getKey()
@@ -209,7 +209,7 @@ describe(HydrateRoleTree::class, function () {
             $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-16247-commercial-finance')));
 
-        /** @var \App\Models\Application\Business $primaryApplication */
+        /** @var Business $primaryApplication */
         $traveler->setFamResource(
             'Family_394526',
             ($primaryApplication = $application->businesses()->save(Business::factory()->make()))->getKey()
@@ -218,7 +218,7 @@ describe(HydrateRoleTree::class, function () {
         // Add the applicant to the loan here, which is otherwise done by AssociateCompanyApplicants
         AddApplicationPart::make($application)->add($primaryApplication)->toLoan()->asPrimaryApplicant()->save();
 
-        /** @var \App\Models\Application\Business $relatedCompany */
+        /** @var Business $relatedCompany */
         // Family_Family_383247 Shareholder
         $traveler->setFamResource(
             'Family_394527',
@@ -235,7 +235,7 @@ describe(HydrateRoleTree::class, function () {
             $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/loan-options-pkg-001-simple-business')));
 
-        /** @var \App\Models\Application\Business $primaryApplicant */
+        /** @var Business $primaryApplicant */
         $traveler->setFamResource(
             'COMPANY-001',
             ($primaryApplicant = $application->businesses()->save(Business::factory()->make()))->getKey()
@@ -244,7 +244,7 @@ describe(HydrateRoleTree::class, function () {
         // Add the applicant to the loan here, which is otherwise done by AssociateCompanyApplicants
         AddApplicationPart::make($application)->add($primaryApplicant)->toLoan()->asPrimaryApplicant()->save();
 
-        /** @var \App\Models\Application\Person $guarantor */
+        /** @var Person $guarantor */
         // PERSON-001 Guarantor
         $traveler->setFamResource(
             'PERSON-001',
@@ -265,7 +265,7 @@ describe(HydrateRoleTree::class, function () {
             $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/sole-trader-related-company')));
 
-        /** @var \App\Models\Application\Business $business */
+        /** @var Business $business */
         $traveler->setFamResource(
             'Company_Main_1',
             ($business = $application->businesses()->save(Business::factory()->make([

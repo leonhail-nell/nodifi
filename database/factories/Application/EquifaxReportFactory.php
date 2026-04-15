@@ -19,7 +19,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Tests\Concerns\HasPayloads;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\EquifaxReport>
+ * @extends Factory<EquifaxReport>
  */
 class EquifaxReportFactory extends Factory
 {

@@ -3,11 +3,12 @@
 namespace Database\Factories\Application;
 
 use App\DocumentCollection\Enums\DocumentType;
+use App\Models\Application\DocumentCollectionDocument;
 use App\Models\Application\DocumentCollectionSubject;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\DocumentCollectionDocument>
+ * @extends Factory<DocumentCollectionDocument>
  */
 class DocumentCollectionDocumentFactory extends Factory
 {

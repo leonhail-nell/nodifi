@@ -15,7 +15,7 @@ class ExistingRequestData extends Data
         public int $id,
         public string $link,
         public bool $viaPhone,
-        /** @var \App\DocumentCollection\Data\Responses\SubjectData[] $subjects */
+        /** @var SubjectData[] $subjects */
         public array $subjects,
     ) {}
 

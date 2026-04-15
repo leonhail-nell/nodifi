@@ -18,7 +18,7 @@ final class CheckRateEstimateStatus extends ApplicationSubmission
     protected RateEstimateStatus $status;
 
     /**
-     * @throws \App\Lenders\Integrations\Wisr\Exceptions\RateEstimateException
+     * @throws RateEstimateException
      */
     public function execute(): void
     {
@@ -51,7 +51,7 @@ final class CheckRateEstimateStatus extends ApplicationSubmission
     }
 
     /**
-     * @throws \App\Lenders\Integrations\Wisr\Exceptions\RateEstimateException
+     * @throws RateEstimateException
      */
     public function ensureValidAction(): self
     {
@@ -81,7 +81,7 @@ final class CheckRateEstimateStatus extends ApplicationSubmission
 
     private function makeRequest(): CheckRateEstimateStatusResponse
     {
-        /** @var \App\Lenders\Integrations\Wisr\DataTransferObjects\Response\CheckRateEstimateStatus */
+        /** @var CheckRateEstimateStatusResponse */
         $response = retry(3, function () {
             $response = $this->traveler->sendRequest(
                 CheckRateEstimateStatusRequest::make(

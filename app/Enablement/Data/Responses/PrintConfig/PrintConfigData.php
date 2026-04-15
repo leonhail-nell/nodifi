@@ -13,11 +13,11 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 final class PrintConfigData extends Data
 {
     public function __construct(
-        /** @var \App\Enablement\Data\Responses\PrintConfig\IdentifierData[] $structures */
+        /** @var IdentifierData[] $structures */
         public array $structures,
-        /** @var \App\Enablement\Data\Responses\PrintConfig\IdentifierData[] $businesses */
+        /** @var IdentifierData[] $businesses */
         public array $businesses,
-        /** @var \App\Enablement\Data\Responses\PrintConfig\IdentifierData[] $people */
+        /** @var IdentifierData[] $people */
         public array $people,
     ) {}
 

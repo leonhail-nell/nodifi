@@ -6,6 +6,7 @@ namespace App\Nova\Resources\Tenant;
 
 use App\Models\Application\InsightsInteraction as InsightsInteractionModel;
 use App\Nova\Resource;
+use App\Nova\User;
 use Illuminate\Http\Request;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\DateTime;
@@ -97,7 +98,7 @@ class InsightsInteraction extends Resource
         return [
             ID::make()->sortable(),
 
-            BelongsTo::make('User', 'user', \App\Nova\User::class)
+            BelongsTo::make('User', 'user', User::class)
                 ->sortable()
                 ->readonly(),
 
@@ -114,10 +115,10 @@ class InsightsInteraction extends Resource
                 ->sortable()
                 ->readonly(),
 
-            HasMany::make('Messages', 'messages', \App\Nova\Resources\Tenant\InsightsInteractionMessage::class)
+            HasMany::make('Messages', 'messages', InsightsInteractionMessage::class)
                 ->singularLabel('Message'),
 
-            HasManyThrough::make('Feedback', 'feedback', \App\Nova\Resources\Tenant\InsightsInteractionMessageFeedback::class)
+            HasManyThrough::make('Feedback', 'feedback', InsightsInteractionMessageFeedback::class)
                 ->singularLabel('Feedback'),
         ];
     }

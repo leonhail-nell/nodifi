@@ -34,7 +34,7 @@ final class ApplyEquifaxReportData extends Data
         public ?IndividualData $individualData,
         public ?AddressData $currentAddress,
         public ?AddressData $previousAddress,
-        /** @var \Illuminate\Support\Collection<int, \App\Equifax\Enums\InterfaceScoreCard> */
+        /** @var Collection<int, InterfaceScoreCard> */
         public Collection $selectedScorecards,
         public bool $creditFileConsent,
         public bool $consumerCommercialConsent,

@@ -16,7 +16,7 @@ use Ramsey\Uuid\UuidInterface;
 class ApplicationObserver
 {
     /**
-     * @use DispatchesWebhook<\App\Models\Application\Application>
+     * @use DispatchesWebhook<Application>
      */
     use DispatchesWebhook;
 

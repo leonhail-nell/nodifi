@@ -24,7 +24,7 @@ class AvailableServicing extends Data
 
     public static function fromScorecardAndYear(Scorecard $scorecard, string $year): self
     {
-        /** @var \App\Calculators\FinancialScorecards\Data\Period $period */
+        /** @var Period $period */
         $period = $scorecard->periods->first(fn (Period $period) => $period->year === $year);
 
         return new static(

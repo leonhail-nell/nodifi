@@ -41,8 +41,8 @@ enum EquifaxApplyScorecardId: string
     case CommercialConsumerVeda = 'VS_1.1_YX_NR';
 
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\Equifax\Enums\InterfaceScoreCard>  $scorecards
-     * @return \App\Equifax\Enums\EquifaxApplyScorecardId[]
+     * @param  Collection<int, InterfaceScoreCard>  $scorecards
+     * @return EquifaxApplyScorecardId[]
      */
     public static function fromScorecardsPermissionTypeAndConsent(
         Collection $scorecards,
@@ -80,7 +80,7 @@ enum EquifaxApplyScorecardId: string
     }
 
     /**
-     * @return \App\Equifax\Enums\EquifaxApplyScorecardId[]
+     * @return EquifaxApplyScorecardId[]
      */
     public static function fromCollection(Collection $collection): array
     {

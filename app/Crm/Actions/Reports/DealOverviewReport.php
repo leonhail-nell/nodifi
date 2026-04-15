@@ -6,6 +6,7 @@ namespace App\Crm\Actions\Reports;
 
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\User;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
@@ -14,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 class DealOverviewReport
 {
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\User>|null  $brokers
+     * @param  Collection<array-key, User>|null  $brokers
      * @return array<array{0: string, 1: float}>
      */
     public function __invoke(

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Nodifi\Enum\Values\Frequency;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -13,7 +14,7 @@ return new class() extends Migration
         Schema::table('bid_lenders', function (Blueprint $table) {
             $table
                 ->string('payment_frequency')
-                ->default(App\Nodifi\Enum\Values\Frequency::monthly()->value)
+                ->default(Frequency::monthly()->value)
                 ->after('loan_term');
 
             $table

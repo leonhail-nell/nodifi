@@ -11,7 +11,7 @@ use App\Models\Application\QuoteSetting;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\ApplicationQuote>
+ * @extends Factory<ApplicationQuote>
  */
 class ApplicationQuoteFactory extends Factory
 {

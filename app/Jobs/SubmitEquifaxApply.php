@@ -8,6 +8,7 @@ use App\Equifax\Data\EquifaxApply\EquifaxApplyFileData;
 use App\Equifax\Data\EquifaxApply\EquifaxApplyPersonData;
 use App\Equifax\Enums\Status;
 use App\Equifax\Exceptions\EquifaxClientException;
+use App\Equifax\Responses\EquifaxResponse;
 use App\Equifax\SaloonRequests\EquifaxApplyRequest;
 use App\Insights\Actions\PublishInsights;
 use App\Insights\Enums\DataSource;
@@ -39,7 +40,7 @@ class SubmitEquifaxApply implements ShouldQueue
         ]);
 
         try {
-            /** @var \App\Equifax\Responses\EquifaxResponse */
+            /** @var EquifaxResponse */
             $response = $request->send();
 
             $this->report->fill([
@@ -72,7 +73,7 @@ class SubmitEquifaxApply implements ShouldQueue
                 );
             }
         } catch (RequestException $e) {
-            /** @var \App\Equifax\Responses\EquifaxResponse */
+            /** @var EquifaxResponse */
             $response = $e->getResponse();
 
             $this->report->fill([

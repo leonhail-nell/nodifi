@@ -1,9 +1,12 @@
 <?php
 
+use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\Assister;
 use App\Nodifi\Money\Money;
 use GuzzleHttp\Psr7\Utils;
 use Illuminate\Support\Str;
+use Symfony\Component\HttpKernel\Exception\HttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /*
  * note:.
@@ -18,8 +21,8 @@ if (! function_exists('debug')) {
      * @param  string  $name
      * @param  mixed  $data
      *
-     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
-     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException
+     * @throws HttpException
+     * @throws NotFoundHttpException
      */
     function debug($name, $data): void
     {
@@ -180,7 +183,7 @@ if (! function_exists('array_of_strings')) {
 if (! function_exists('getGroupSlug')) {
     function getGroupSlug($mixedData = []): ?string
     {
-        /** @var \App\Models\Application\Application|null */
+        /** @var Application|null */
         $application = data_get($mixedData, 'application');
 
         if ($application) {

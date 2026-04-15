@@ -34,7 +34,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
     {
         Date::setTestNow('2023-08-07 16:40:00');
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = Person::factory()->for(Application::factory())->create();
 
         $privacyDisclosure = $person->privacyDisclosures()->save(
@@ -64,7 +64,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
     #[Test]
     public function it_returns_not_found_if_there_is_no_current_privacy_disclosure(): void
     {
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = Person::factory()->for(Application::factory())->create();
 
         $person->privacyDisclosures()->save(
@@ -84,7 +84,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
     #[Test]
     public function it_ensures_application_and_person_are_related(): void
     {
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = Person::factory()->for(Application::factory())->create();
 
         Passport::actingAs($this->resolveActor('admin'));
@@ -101,7 +101,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
     #[Test]
     public function it_ensures_user_has_access_to_application(string $user, int $expected): void
     {
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = Person::factory()->for(Application::factory())->create();
 
         $person->privacyDisclosures()->save(
@@ -123,7 +123,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
     {
         Passport::actingAs($actor = $this->resolveActor('group_app_manager'));
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = Person::factory()->for(Application::factory([
             'group_id' => $actor->groups->first()->id,
         ]))->create();
@@ -145,7 +145,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = Person::factory()->for(Application::factory([
             'group_id' => $actor->groups->first()->id,
         ]))->create();
@@ -167,7 +167,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = Person::factory()->for(Application::factory([
             'owner_user_id' => $actor->id,
         ]))->create();
@@ -189,7 +189,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = Person::factory()->for(Application::factory())->create();
         $person->application->users()->attach($actor);
 

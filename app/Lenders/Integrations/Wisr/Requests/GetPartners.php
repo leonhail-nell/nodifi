@@ -44,7 +44,7 @@ final class GetPartners extends Request
     }
 
     /**
-     * @return \App\Lenders\Integrations\Wisr\DataTransferObjects\Partner[]
+     * @return Partner[]
      */
     public function createDtoFromResponse(Response $response): mixed
     {

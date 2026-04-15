@@ -13,9 +13,9 @@ final class ImportFinancialScorecardCategoryData extends Data
 {
     public function __construct(
         public readonly string $title,
-        /** @var \App\Calculators\FinancialScorecards\Data\Responses\ImportFinancialScorecardCategoryData[]|null $categories */
+        /** @var ImportFinancialScorecardCategoryData[]|null $categories */
         public readonly ?array $categories,
-        /** @var \App\Calculators\FinancialScorecards\Data\Responses\ImportFinancialScorecardValueData[] $values */
+        /** @var ImportFinancialScorecardValueData[] $values */
         public readonly array $values,
     ) {}
 

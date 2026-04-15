@@ -6,6 +6,7 @@ use App\Http\Helpers\LeadRelatedDataHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
+use App\Models\Application\Person;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
@@ -128,7 +129,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
     #[Test]
     public function it_should_return_correct_submission_type(string $expected, ?string $form, array $applicationData): void
     {
-        /** @var \App\Models\Application\Person $application */
+        /** @var Person $application */
         $application = Application::factory()->create([
             'hybrid_tnf' => data_get($applicationData, 'hybrid-tnf'),
             'tnf' => data_get($applicationData, 'tnf'),

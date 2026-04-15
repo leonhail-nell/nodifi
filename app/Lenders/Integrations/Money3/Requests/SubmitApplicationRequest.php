@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\Money3\Requests;
 use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Money3\Connectors\Money3Connector;
+use App\Lenders\Integrations\Money3\Credentials\Money3;
 use App\Lenders\Integrations\Money3\DataTransferObjects\Response\SubmitLoanApplication;
 use App\Lenders\Integrations\Money3\DataTransferObjects\SubmitApplication;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
@@ -23,7 +24,7 @@ final class SubmitApplicationRequest extends AuthenticatedLenderRequest implemen
 
     protected ?string $connector = Money3Connector::class;
 
-    /** @var \App\Lenders\Integrations\Money3\Credentials\Money3 */
+    /** @var Money3 */
     protected Credentials $credentials;
 
     protected Method $method = Method::POST;

@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Database\Factories\Application;
 
 use App\Models\Application\EquifaxReport;
+use App\Models\Application\PpsrDetail;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Tests\Concerns\HasPayloads;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\PpsrDetail>
+ * @extends Factory<PpsrDetail>
  */
 class PpsrDetailFactory extends Factory
 {

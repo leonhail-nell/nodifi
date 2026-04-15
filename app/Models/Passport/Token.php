@@ -2,13 +2,14 @@
 
 namespace App\Models\Passport;
 
+use App\User;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Laravel\Passport\Token as PassportToken;
 
 class Token extends PassportToken
 {
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Passport\Client>
+     * @return BelongsTo<Client>
      */
     public function client(): BelongsTo
     {
@@ -16,7 +17,7 @@ class Token extends PassportToken
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\User>
+     * @return BelongsTo<User>
      */
     public function user(): BelongsTo
     {

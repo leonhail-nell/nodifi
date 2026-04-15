@@ -35,7 +35,7 @@ final readonly class AttachMarketingTagController
             replace: false
         );
 
-        /** @var \App\Models\Crm\MarketingTag $firstTag */
+        /** @var MarketingTag $firstTag */
         $firstTag = $tags->first();
 
         return response()->json(MarketingTagData::fromMarketingTag($firstTag));

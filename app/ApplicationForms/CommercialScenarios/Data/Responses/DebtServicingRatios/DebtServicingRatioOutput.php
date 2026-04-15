@@ -31,13 +31,13 @@ class DebtServicingRatioOutput extends Data
     {
         $years = $debtServicingRatio->years->toCollection()->pluck('year')->toArray();
 
-        /** @var \Illuminate\Support\Collection<int, \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\Period> $debtServicingPeriods */
+        /** @var Collection<int, Period> $debtServicingPeriods */
         $debtServicingPeriods = $debtServicingRatio
             ->years->toCollection();
 
         $availableServicingByBusiness = $debtServicingPeriods
             ->flatMap(function (Period $period, int $key) {
-                /** @var \Illuminate\Support\Collection */
+                /** @var Collection */
                 $result = $period->availableServicings->toCollection();
 
                 return $result;

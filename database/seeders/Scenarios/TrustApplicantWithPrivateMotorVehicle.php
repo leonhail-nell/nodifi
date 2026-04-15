@@ -16,6 +16,12 @@ use App\Lenders\Integrations\Westpac\Enum\PaymentPeriod\RepaymentIn;
 use App\Lenders\Integrations\Westpac\Enum\TrustApplicant\TrustType;
 use App\Models\Application\Address;
 use App\Models\Application as Models;
+use App\Models\Application\Asset;
+use App\Models\Application\Business;
+use App\Models\Application\Expense;
+use App\Models\Application\Income;
+use App\Models\Application\Liability;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -137,9 +143,9 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ->save();
     }
 
-    private function scaffoldTrust(): Models\Business
+    private function scaffoldTrust(): Business
     {
-        /** @var \App\Models\Application\Business */
+        /** @var Business */
         $trust = $this->application->businesses()->create([
             'kind_id' => (string) Kinds\Business::trust(),
             'business_legal_name' => 'D & N Taula Family Trust',
@@ -173,7 +179,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ],
         ]));
 
-        $trust->incomes()->save(Models\Income::make([
+        $trust->incomes()->save(Income::make([
             'application_id' => $this->application->id,
             'kind_id' => (string) Kinds\Income::businessIncome(),
             'depreciation' => 0,
@@ -187,13 +193,13 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
         ]));
 
         $trust->assets()->saveMany([
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::businessAccount(),
                 'asset_value' => 18_000,
                 'financial_institution' => (string) Values\FinancialInstitution::CBA(),
             ]),
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::otherNotListed(),
                 'asset_value' => 14_000,
@@ -201,9 +207,9 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
         ]);
 
-        /** @var \App\Models\Application\Liability */
+        /** @var Liability */
         [$liability, $loan] = $trust->liabilities()->saveMany([
-            Models\Liability::make([
+            Liability::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Liability::otherLiability(),
                 'amount_owing' => 7_000,
@@ -212,7 +218,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
                 'other_institution' => 'ATO',
                 'to_be_paid_out' => YesNo::No->value,
             ]),
-            Models\Liability::make([
+            Liability::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Liability::otherLoan(),
                 'amount_financed' => 25_000,
@@ -224,7 +230,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
         ]);
 
-        $trust->expenses()->attach($liability->expenses()->save(Models\Expense::make([
+        $trust->expenses()->attach($liability->expenses()->save(Expense::make([
             'application_id' => $this->application->id,
             'kind_id' => (string) Kinds\Expense::otherExpense(),
             'payment_amount' => 0,
@@ -234,7 +240,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             'to_be_paid_out' => YesNo::No->value,
         ])));
 
-        $trust->expenses()->attach($loan->expenses()->save(Models\Expense::make([
+        $trust->expenses()->attach($loan->expenses()->save(Expense::make([
             'application_id' => $this->application->id,
             'kind_id' => (string) Kinds\Expense::otherLoan(),
             'payment_amount' => 0,
@@ -247,9 +253,9 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
         return $trust;
     }
 
-    private function scaffoldTrustee(): Models\Business
+    private function scaffoldTrustee(): Business
     {
-        /** @var \App\Models\Application\Business */
+        /** @var Business */
         $trustee = $this->application->businesses()->create([
             'kind_id' => (string) Kinds\Business::company(),
             'business_legal_name' => 'Steelgood Fixing Pty Ltd',
@@ -267,9 +273,9 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
         return $trustee;
     }
 
-    private function scaffoldDirector(): Models\Person
+    private function scaffoldDirector(): Person
     {
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $director = $this->application->people()->create([
             'kind_id' => (string) Kinds\Person::individual(),
             'first_name' => 'Reuben',
@@ -299,10 +305,10 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             'comprehensive_credit_score' => 1100,
         ]);
 
-        /** @var \App\Models\Application\Asset[] */
+        /** @var Asset[] */
         $assets = $director->assets()->saveMany([
             // 0
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::motorVehicle(),
                 'asset_description' => '2008 Kia Grand Carnivale',
@@ -312,7 +318,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 1
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::motorVehicle(),
                 'asset_description' => '1998 Ford Ute (Large)',
@@ -322,7 +328,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 2
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::personalAccount(),
                 'asset_description' => 'ING Account 1',
@@ -335,7 +341,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 3
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::personalAccount(),
                 'asset_description' => 'ME Bank Account 1',
@@ -349,7 +355,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 4
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::personalAccount(),
                 'asset_description' => 'ME Bank Account 2',
@@ -363,7 +369,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 5
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::personalAccount(),
                 'asset_description' => 'ME Bank Account 3',
@@ -377,7 +383,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 6
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::personalAccount(),
                 'asset_description' => 'Commonwealth Bank Account 1',
@@ -390,7 +396,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 7
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::personalAccount(),
                 'asset_description' => 'ME Bank Account 4',
@@ -404,7 +410,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 8
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::personalAccount(),
                 'asset_description' => 'ME Bank Account 5',
@@ -418,7 +424,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 9
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::personalAccount(),
                 'asset_description' => 'ME Bank Account 6',
@@ -432,7 +438,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 10
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::personalAccount(),
                 'asset_description' => 'ME Bank Account 7',
@@ -446,7 +452,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 11
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::personalAccount(),
                 'asset_description' => 'ME Bank Account 8',
@@ -460,7 +466,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 12
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::personalAccount(),
                 'asset_description' => 'ING Account 2',
@@ -473,7 +479,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 13
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::personalAccount(),
                 'asset_description' => 'NAB Account 1',
@@ -486,7 +492,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 14
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::superannuation(),
                 'asset_description' => 'Superannuation',
@@ -497,7 +503,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 15
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::homeContents(),
                 'asset_value' => 100_000.00,
@@ -505,7 +511,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 16
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::investmentProperty(),
                 'asset_value' => 150_000.00,
@@ -514,7 +520,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 17
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::investmentProperty(),
                 'asset_value' => 600_000.00,
@@ -523,10 +529,10 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
         ]);
 
-        /** @var \App\Models\Application\Income[] */
+        /** @var Income[] */
         [$selfEmployed, $rental1, $rental2] = $director->incomes()->saveMany([
             // 0
-            Models\Income::make([
+            Income::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Income::selfEmployed(),
                 'employment_job_status' => (string) Values\EmploymentJobStatus::selfEmployedSoleTrader(),
@@ -545,7 +551,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 1
-            Models\Income::make([
+            Income::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Income::rentalIncome(),
                 'address_id' => Address::create([
@@ -573,7 +579,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 2
-            Models\Income::make([
+            Income::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Income::rentalIncome(),
                 'address_id' => Address::create([
@@ -601,10 +607,10 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
         ]);
 
-        /** @var \App\Models\Application\Income $rental1 */
+        /** @var Income $rental1 */
         $assets[16]->incomes()->save($rental1);
 
-        /** @var \App\Models\Application\Income $rental2 */
+        /** @var Income $rental2 */
         $assets[17]->incomes()->save($rental2);
 
         $director->occupancies()->saveMany([
@@ -653,10 +659,10 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
         ]);
 
-        /** @var \App\Models\Application\Liability[] */
+        /** @var Liability[] */
         $liabilities = $director->liabilities()->saveMany([
             // 0
-            Models\Liability::make([
+            Liability::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Liability::mortgageInvestment(),
                 'amount_financed' => 160_000,
@@ -667,7 +673,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 1
-            Models\Liability::make([
+            Liability::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Liability::mortgageInvestment(),
                 'amount_financed' => 210_000,
@@ -678,7 +684,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 2
-            Models\Liability::make([
+            Liability::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Liability::storeCard(),
                 'amount_owing' => 0,
@@ -690,10 +696,10 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
         $assets[16]->liabilities()->save($liabilities[0]);
         $assets[17]->liabilities()->save($liabilities[1]);
 
-        /** @var \App\Models\Application\Expense[] */
+        /** @var Expense[] */
         $expenses = $director->expenses()->saveMany([
             // 0
-            Models\Expense::make([
+            Expense::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Expense::mortgageInvestment(),
                 'payment_amount' => 1_000,
@@ -702,7 +708,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 1
-            Models\Expense::make([
+            Expense::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Expense::mortgageInvestment(),
                 'payment_amount' => 300,
@@ -711,7 +717,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 2
-            Models\Expense::make([
+            Expense::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Expense::livingExpenses(),
                 'payment_amount' => 4_500,
@@ -725,7 +731,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 3
-            Models\Expense::make([
+            Expense::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Expense::renterAgent(),
                 'payment_amount' => 3_900,
@@ -733,7 +739,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ]),
 
             // 4
-            Models\Expense::make([
+            Expense::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Expense::storeCard(),
                 'payment_amount' => 100,

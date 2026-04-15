@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators\FinancialScorecards\Data;
 
+use App\Calculators\Data\FinancialScorecardImportData;
 use App\Calculators\Enums\FinancialScorecardImportCategory;
 use App\Calculators\FinancialScorecards\Enums\DataType;
 use App\Data\Data;
@@ -214,7 +215,7 @@ class Period extends Data
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Calculators\Data\FinancialScorecardImportData>  $data
+     * @param  Collection<array-key, FinancialScorecardImportData>  $data
      */
     public function applyImported(Collection $data): self
     {

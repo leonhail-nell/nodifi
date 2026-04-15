@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Crm\Dashboard\Actions;
 
 use App\Crm\Dashboard\Contracts\PipelineIntroducerAggregateFilter;
+use App\Crm\Dashboard\Data\PipelineIntroducerAggregateResult;
 use App\Crm\Dashboard\Enums\IntroducerFilterType;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -20,8 +21,8 @@ final readonly class GetPipelineNotSettledIntroducerAggregate implements Pipelin
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<\App\Models\Application\Group>  $introducerGroups
-     * @return \Illuminate\Support\Collection<\App\Crm\Dashboard\Data\PipelineIntroducerAggregateResult>
+     * @param  Collection<Group>  $introducerGroups
+     * @return Collection<PipelineIntroducerAggregateResult>
      */
     public function __invoke(
         Group $inBrokerGroup,

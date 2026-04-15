@@ -16,8 +16,8 @@ use Illuminate\Support\Facades\Date;
 final readonly class GetPipelineSettlementsIntroducerExpanded
 {
     /**
-     * @param  \Illuminate\Support\Collection<\App\Models\Application\Group>  $introducerGroups
-     * @return \Illuminate\Support\Collection<\App\Crm\Dashboard\Data\Responses\PipelineIntroducerExpandedDealData>
+     * @param  Collection<Group>  $introducerGroups
+     * @return Collection<PipelineIntroducerExpandedDealData>
      */
     public function __invoke(
         Group $inBrokerGroup,

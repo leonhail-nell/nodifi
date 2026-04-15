@@ -7,6 +7,7 @@ namespace App\Jobs;
 use App\Equifax\Data\ScoreSeeker\ScoreSeekerData;
 use App\Equifax\Enums\Status;
 use App\Equifax\Exceptions\EquifaxClientException;
+use App\Equifax\Responses\EquifaxResponse;
 use App\Equifax\SaloonRequests\ScoreSeekerRequest;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\EquifaxReport;
@@ -36,7 +37,7 @@ class SubmitScoreSeeker implements ShouldQueue
         ]);
 
         try {
-            /** @var \App\Equifax\Responses\EquifaxResponse */
+            /** @var EquifaxResponse */
             $response = $request->send();
 
             $this->report->fill([
@@ -45,7 +46,7 @@ class SubmitScoreSeeker implements ShouldQueue
                 'response' => $response->body(),
             ]);
         } catch (RequestException $e) {
-            /** @var \App\Equifax\Responses\EquifaxResponse */
+            /** @var EquifaxResponse */
             $response = $e->getResponse();
 
             $this->report->fill([

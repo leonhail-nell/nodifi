@@ -175,7 +175,7 @@ describe(SendBidController::class, function () {
             'last_name' => 'Doe',
         ]);
 
-        /** @var \App\User $user */
+        /** @var User $user */
         Passport::actingAs($user = User::factory()->active()->create([
             'first_name' => 'Junior',
             'last_name' => 'Johns',
@@ -358,7 +358,7 @@ describe(SendBidController::class, function () {
             'mycrm_id' => '123456',
         ]);
 
-        /** @var \App\User $user */
+        /** @var User $user */
         Passport::actingAs($user);
 
         $application = Application::factory()

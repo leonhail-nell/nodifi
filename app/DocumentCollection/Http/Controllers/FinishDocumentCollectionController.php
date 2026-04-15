@@ -11,7 +11,7 @@ class FinishDocumentCollectionController
 {
     public function __invoke(string $hashId)
     {
-        /** @var \App\Models\Application\DocumentCollectionRequest $documentCollectionRequest */
+        /** @var DocumentCollectionRequest $documentCollectionRequest */
         $documentCollectionRequest = DocumentCollectionRequest::query()
             ->whereHashedId($hashId)
             ->firstOrFail();

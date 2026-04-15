@@ -34,7 +34,7 @@ uses(TenantedTestCase::class)
     ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Pepper', 'Lenders-Pepper-Mapping');
 
 it('omits nbs income from serviceability', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()
         ->consumerIndividualNbs()
         ->withLoanSelectedLenderPepperConsumer()
@@ -43,12 +43,12 @@ it('omits nbs income from serviceability', function () {
     $applicant = $application->primaryApplicant();
     $nbs = $application->people->firstWhere(fn ($person) => $person->parentParts->pluck('kind_id')->contains(Part::nonBorrowingSpouse()->value));
 
-    /** @var \App\Models\Application\Income */
+    /** @var Income */
     $applicantIncome = $applicant->incomes()->save(
         Income::factory()->currentPaygEmployment()->make()
     );
 
-    /** @var \App\Models\Application\Income */
+    /** @var Income */
     $nbsIncome = $nbs->incomes()->save(
         Income::factory()->currentPaygEmployment()->make()
     );
@@ -65,7 +65,7 @@ it('omits nbs income from serviceability', function () {
 });
 
 it('maps housing expenses', function (callable $kind) {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()
         ->consumerIndividual()
         ->withLoanSelectedLenderPepperConsumer()
@@ -106,7 +106,7 @@ dataset('housingExpenseProvider', function () {
 });
 
 it('maps education loan expenses', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()
         ->consumerIndividual()
         ->withLoanSelectedLenderPepperConsumer()
@@ -133,7 +133,7 @@ it('maps education loan expenses', function () {
 });
 
 it('maps private school fees', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()
         ->consumerIndividual()
         ->withLoanSelectedLenderPepperConsumer()
@@ -160,7 +160,7 @@ it('maps private school fees', function () {
 });
 
 it('maps new living expenses', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()
         ->consumerIndividual()
         ->withLoanSelectedLenderPepperConsumer()
@@ -246,40 +246,40 @@ it('maps living expenses', function () {
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::RecreationAndEntertainment,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::ClothingAndPersonalCare,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::Electricity,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::HomeAndContentsInsurance,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::MotorVehicleInsurance,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::EarlyChildhoodEducation,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::HolidaysAndTravel,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->create([
-            'kind_id' => (string) Kinds\Expense::livingExpenses(),
+            'kind_id' => (string) ExpenseKind::livingExpenses(),
         ])
     );
 
@@ -306,65 +306,65 @@ it('maps other expenses', function () {
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::OwnerOccupiedCouncilRates,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::InvestmentPropertyCouncilRates,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::PhoneAndInternet,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::HealthInsurance,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::SicknessAccidentIncomeLifeInsurance,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::MotorVehicleMaintenance,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::GroceriesFoodAndAlcohol,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::FamilyMaintenance,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->has(LivingExpense::factory()->state([
             'type' => LivingExpenseType::PrivateSchooling,
             'amount' => 100,
-            'frequency' => Values\Frequency::monthly(),
+            'frequency' => NodifiFrequency::monthly(),
         ]))
         ->create([
-            'kind_id' => (string) Kinds\Expense::livingExpenses(),
+            'kind_id' => (string) ExpenseKind::livingExpenses(),
         ])
     );
 
     $application->primaryApplicant()->expenses()->save(Expense::factory()->create([
         'application_id' => $application->id,
-        'kind_id' => Kinds\Expense::renterAgent(),
+        'kind_id' => ExpenseKind::renterAgent(),
         'payment_amount' => 100,
-        'payment_frequency' => Values\Frequency::monthly(),
+        'payment_frequency' => NodifiFrequency::monthly(),
     ]));
 
     $application->primaryApplicant()->expenses()->save(Expense::factory()->create([
         'application_id' => $application->id,
-        'kind_id' => Kinds\Expense::HECSHelp(),
+        'kind_id' => ExpenseKind::HECSHelp(),
         'payment_amount' => 100,
-        'payment_frequency' => Values\Frequency::monthly(),
+        'payment_frequency' => NodifiFrequency::monthly(),
     ]));
 
     $serviceability = Serviceability::fromModel($application->refresh());
@@ -395,7 +395,7 @@ it('maps incomes once, even if they are attached to multiple people', function (
             'application_id' => $application,
             'kind_id' => (string) Kinds\Income::rentalIncome(),
             'investment_income' => 1000,
-            'income_period' => (string) Values\Frequency::monthly(),
+            'income_period' => (string) NodifiFrequency::monthly(),
         ])
     );
 
@@ -422,9 +422,9 @@ it('maps liabilities, excuding HECS loans', function () {
                 'amount_owing' => 10_000,
             ]),
             Expense::factory()->create([
-                'kind_id' => Kinds\Expense::HECSHelp(),
+                'kind_id' => ExpenseKind::HECSHelp(),
                 'payment_amount' => 1_000,
-                'payment_frequency' => Values\Frequency::monthly(),
+                'payment_frequency' => NodifiFrequency::monthly(),
             ]),
         )
         ->attachApplication($application)
@@ -440,9 +440,9 @@ it('maps liabilities, excuding HECS loans', function () {
                 'other_institution' => 'Foo Bank',
             ]),
             Expense::factory()->create([
-                'kind_id' => Kinds\Expense::carLoan(),
+                'kind_id' => ExpenseKind::carLoan(),
                 'payment_amount' => 1_200,
-                'payment_frequency' => Values\Frequency::annual(),
+                'payment_frequency' => NodifiFrequency::annual(),
             ]),
         )
         ->attachApplication($application)
@@ -458,9 +458,9 @@ it('maps liabilities, excuding HECS loans', function () {
                 'financial_institution' => Values\FinancialInstitution::ANZ(),
             ]),
             Expense::factory()->create([
-                'kind_id' => Kinds\Expense::mortgageInvestment(),
+                'kind_id' => ExpenseKind::mortgageInvestment(),
                 'payment_amount' => 6_000,
-                'payment_frequency' => Values\Frequency::monthly(),
+                'payment_frequency' => NodifiFrequency::monthly(),
             ]),
         )
         ->attachApplication($application)

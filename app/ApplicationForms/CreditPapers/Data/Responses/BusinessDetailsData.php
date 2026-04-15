@@ -17,9 +17,9 @@ class BusinessDetailsData extends Data
         public bool $enabled,
         public bool $pageBreak,
         public bool $expanded,
-        /** @var \App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperContent\BusinessDetailsBusinessData[] $business */
+        /** @var BusinessDetailsBusinessData[] $business */
         public array $businesses,
-        /** @var \App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperContent\BusinessDetailsBusinessData[] $business */
+        /** @var BusinessDetailsBusinessData[] $business */
         public array $people,
     ) {}
 

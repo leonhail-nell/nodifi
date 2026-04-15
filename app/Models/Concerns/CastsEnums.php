@@ -10,7 +10,7 @@ trait CastsEnums
      * @template T
      *
      * @param  class-string<T>  $enumClass
-     * @param  \Spatie\Enum\Enum|string|null  $value
+     * @param  Enum|string|null  $value
      * @return T|null
      *
      * @throws \BadMethodCallException

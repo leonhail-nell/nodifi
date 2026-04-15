@@ -170,7 +170,7 @@ class EventLogController extends Controller
         }
 
         // client
-        /** @var \App\User|null $authUser */
+        /** @var User|null $authUser */
         $authUser = Auth::user();
 
         /** @var Token|null $passportToken */

@@ -8,6 +8,7 @@ use App\Documents\Documents;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\TaxInvoiceRequest;
 use App\Models\Application\Application;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use Tests\TenantedTestCase;
 
@@ -31,7 +32,7 @@ it('generates a document and returns download response', function () {
     $application = Application::factory()->create();
     $document = new TaxInvoiceRequest($application);
 
-    /** @var \Illuminate\Http\Response */
+    /** @var Response */
     $response = $this->documents->generatePdf($document)->download();
 
     $this->assertEquals($this->documents->content(), $response->content());
@@ -43,7 +44,7 @@ it('generates a document and returns inline response', function () {
     $application = Application::factory()->create();
     $document = new TaxInvoiceRequest($application);
 
-    /** @var \Illuminate\Http\Response */
+    /** @var Response */
     $response = $this->documents->generatePdf($document)->inline();
 
     $this->assertEquals($this->documents->content(), $response->content());

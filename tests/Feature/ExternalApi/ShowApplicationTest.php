@@ -50,20 +50,20 @@ describe(ShowApplicationController::class, function () {
             ExternalApiScopes::ApplicationsRead->value,
         ]);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()
             ->hasAttached($client)
             ->canOwnApplications()
             ->create();
 
-        /** @var \App\User */
+        /** @var User */
         $owner = User::factory()
             ->active()
             ->for($group, 'defaultGroup')
             ->hasAttached($group)
             ->create();
 
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = $group->applications()->save(
             Application::factory()->owned($owner)->has(Loan::factory())->create()
         );

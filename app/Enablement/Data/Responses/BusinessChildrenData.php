@@ -12,13 +12,13 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class BusinessChildrenData extends Data
 {
     public function __construct(
-        /** @var \App\Enablement\Data\Responses\BusinessPartData[] $partners */
+        /** @var BusinessPartData[] $partners */
         public array $partners,
-        /** @var \App\Enablement\Data\Responses\BusinessPartData[] $trustees */
+        /** @var BusinessPartData[] $trustees */
         public array $trustees,
-        /** @var \App\Enablement\Data\Responses\BusinessPartData[] $beneficialOwners */
+        /** @var BusinessPartData[] $beneficialOwners */
         public array $beneficialOwners,
-        /** @var \App\Enablement\Data\Responses\BusinessPartData[] $directors */
+        /** @var BusinessPartData[] $directors */
         public array $directors,
     ) {}
 

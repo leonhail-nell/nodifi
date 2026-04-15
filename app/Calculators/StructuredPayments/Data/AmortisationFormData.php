@@ -62,7 +62,7 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
         public string $monthlyFee,
         public FixedPayment $brokerage,
         public bool $itcApplies,
-        /** @var \App\Calculators\StructuredPayments\Data\Input\ScheduledPayment[] */
+        /** @var ScheduledPayment[] */
         public array $structuredPayments,
         public string $regularRepaymentAdjustment,
         public string $notes,
@@ -184,7 +184,7 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
             new NotFoundHttpException(),
         );
 
-        /** @var \App\Calculators\StructuredPayments\Data\AmortisationFormData $input */
+        /** @var AmortisationFormData $input */
         $input = $calculator->input;
 
         return $input;

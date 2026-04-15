@@ -1,6 +1,7 @@
 <?php
 
 use App\Box\Jobs\CreateFoldersForApplication;
+use App\Models\Application\Application;
 use App\Models\Application as Models;
 use App\Models\Application\Group;
 use App\MyCRM\Data\Engagements\CreateEngagementWithPersonData;
@@ -22,8 +23,8 @@ uses(
 
 describe('Create individual applicant engagement', function () {
     it('transforms an individual application to create engagement request', function () {
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()
+        /** @var Application */
+        $application = Application::factory()
             ->withPrimaryIndividualApplicant()
             ->create([
                 'id' => '880331743933931520',
@@ -65,7 +66,7 @@ describe('Create individual applicant engagement', function () {
             CreateEngagementWithPersonRequest::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement'),
         ]);
 
-        ($application = Models\Application::factory()->owned(
+        ($application = Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])
         )->withPrimaryIndividualApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
@@ -107,7 +108,7 @@ describe('Create individual applicant engagement', function () {
             ]),
         ]);
 
-        ($application = Models\Application::factory()->owned(
+        ($application = Application::factory()->owned(
             User::factory()->create([
                 'username' => 'test.broker',
                 'mycrm_id' => 'partner-reference',
@@ -127,8 +128,8 @@ describe('Create individual applicant engagement', function () {
     });
 
     it('transforms a sole trader application to create engagement request', function () {
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()->commercialIndividual()->create([
+        /** @var Application */
+        $application = Application::factory()->commercialIndividual()->create([
             'id' => '950197358750326784',
             'guid' => 'a96225ed-7042-4630-ad53-c7bebf4adb37',
         ]);
@@ -176,7 +177,7 @@ describe('Create individual applicant engagement', function () {
             CreateEngagementWithPersonRequest::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement_sole_trader'),
         ]);
 
-        ($application = Models\Application::factory()->owned(
+        ($application = Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])
         )->commercialIndividual()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
@@ -195,8 +196,8 @@ describe('Create individual applicant engagement', function () {
     });
 
     it('transforms a PAYG chattel mortgage application to create engagement request', function () {
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()->commercialPaygChattelMortgage()->create([
+        /** @var Application */
+        $application = Application::factory()->commercialPaygChattelMortgage()->create([
             'id' => '217478947179565056',
             'guid' => 'a96225ed-7042-4630-ad53-c7bebf4adb37',
         ]);
@@ -244,7 +245,7 @@ describe('Create individual applicant engagement', function () {
             CreateEngagementWithPersonRequest::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement_payg_chattel_mortgage'),
         ]);
 
-        ($application = Models\Application::factory()->owned(
+        ($application = Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])
         )->commercialPaygChattelMortgage()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()

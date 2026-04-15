@@ -1,9 +1,10 @@
 <?php
 
+use App\Lenders\Integrations\FinanceOne\Requests\Consumer\SubmitApplicationRequest;
 use App\Models\Application\Application;
 
 /**
- * @param  class-string<\App\Lenders\Integrations\FinanceOne\Requests\Consumer\SubmitApplicationRequest|\App\Lenders\Integrations\FinanceOne\Requests\Commercial\SubmitApplicationRequest>  $request
+ * @param  class-string<SubmitApplicationRequest|App\Lenders\Integrations\FinanceOne\Requests\Commercial\SubmitApplicationRequest>  $request
  */
 function financeOneApplicationRequestFromApplication(string $request, Application $application, string $documentId)
 {

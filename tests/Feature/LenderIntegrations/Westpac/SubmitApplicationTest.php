@@ -15,6 +15,7 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use Database\Seeders\Scenarios;
+use Database\Seeders\Tests\Lenders\SubmissionScenarioSeeder;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -61,7 +62,7 @@ class SubmitApplicationTest extends TenantedTestCase
     }
 
     /**
-     * @param  class-string<\Database\Seeders\Tests\Lenders\SubmissionScenarioSeeder>  $seeder
+     * @param  class-string<SubmissionScenarioSeeder>  $seeder
      */
     #[DataProvider('submissionScenarioProvider')]
     #[Test]

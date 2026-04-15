@@ -41,9 +41,9 @@ class GroupFactory extends Factory
     {
         return $this->state([
             'crm' => null,
-            'destination_group_id' => Models\Group::factory(filled($name) ? ['name' => $name] : []),
+            'destination_group_id' => Group::factory(filled($name) ? ['name' => $name] : []),
             'platform' => Platform::IntroducerPortal,
-        ])->afterCreating(function (Models\Group $group) use ($domain) {
+        ])->afterCreating(function (Group $group) use ($domain) {
             Models\PlatformDomain::firstWhere('domain', $domain)?->group()->associate($group->destination_group_id)->save();
         });
     }
@@ -69,7 +69,7 @@ class GroupFactory extends Factory
         return $this->state([
             'crm' => null,
             'platform' => Platform::CustomerPortal,
-        ])->afterCreating(function (Models\Group $group) use ($domain) {
+        ])->afterCreating(function (Group $group) use ($domain) {
             Models\PlatformDomain::firstWhere('domain', $domain)?->group()->associate($group->id)->save();
         });
     }
@@ -109,14 +109,14 @@ class GroupFactory extends Factory
 
     public function withGroupAppManager()
     {
-        return $this->afterCreating(fn (Models\Group $group) => $group->users()->save(
+        return $this->afterCreating(fn (Group $group) => $group->users()->save(
             User::factory()->groupAppManager()->active()->create(['default_group_id' => $group->id])
         ));
     }
 
     public function withReferralAgreementExecutor(array $attributes = [])
     {
-        return $this->afterCreating(fn (Models\Group $group) => $group->users()->save(
+        return $this->afterCreating(fn (Group $group) => $group->users()->save(
             tap(User::factory($attributes)->referralAgreementExecutor()->create(), function (User $user) use ($group) {
                 $user->defaultGroup()->associate($group);
             })
@@ -221,7 +221,7 @@ class GroupFactory extends Factory
 
     public function withTopSixLenders(): GroupFactory
     {
-        return $this->afterCreating(function (Models\Group $group) {
+        return $this->afterCreating(function (Group $group) {
             $group->settings->lenders->topSix = [
                 'Commonwealth Bank',
                 'ANZ Australia',
@@ -237,7 +237,7 @@ class GroupFactory extends Factory
 
     public function withLargeDarkLogo(string $path = ''): self
     {
-        return $this->afterCreating(function (Models\Group $group) use ($path) {
+        return $this->afterCreating(function (Group $group) use ($path) {
             $group->settings->theme->largeDarkLogo = $path ?: fake()->imageUrl();
             $group->save();
         });

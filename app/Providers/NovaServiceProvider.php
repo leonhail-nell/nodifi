@@ -26,6 +26,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Kaiserkiwi\NovaQueueManagement\Resources\FailedJob;
 use Kaiserkiwi\NovaQueueManagement\Resources\Job;
+use Kaiserkiwi\NovaQueueManagement\Tool;
 use Laravel\Nova\Menu\MenuItem;
 use Laravel\Nova\Menu\MenuSection;
 use Laravel\Nova\Nova;
@@ -120,7 +121,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     public function tools(): array
     {
         return [
-            new \Kaiserkiwi\NovaQueueManagement\Tool(),
+            new Tool(),
         ];
     }
 
@@ -178,7 +179,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     }
 
     /**
-     * @return \Laravel\Nova\Menu\MenuItem[]
+     * @return MenuItem[]
      */
     private function quoteLenderMenuItems(): array
     {

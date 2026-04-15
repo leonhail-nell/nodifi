@@ -10,6 +10,7 @@ use App\Http\Requests\Api\Integrations\ClientGroupFormRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
+use App\Models\Passport\Client;
 use App\Nodifi\Enum\Values\Form;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
@@ -50,7 +51,7 @@ describe(CreateLixiApplicationController::class, function () {
     it('allows access to accessible groups and their users', function () {
         Storage::fake();
 
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [
@@ -77,7 +78,7 @@ describe(CreateLixiApplicationController::class, function () {
     });
 
     it('requires a valid lixi package', function (array $data) {
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [
@@ -110,7 +111,7 @@ describe(CreateLixiApplicationController::class, function () {
     it('creates an application for a minimum set of lixi data', function () {
         Storage::fake();
 
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [
@@ -163,7 +164,7 @@ describe(CreateLixiApplicationController::class, function () {
             SyncTRODataToNodifiCrm::class,
         ]);
 
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [
@@ -213,7 +214,7 @@ describe(CreateLixiApplicationController::class, function () {
     it('handles introducer correctly', function () {
         Storage::fake();
 
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [

@@ -61,7 +61,7 @@ class Money3ActualApplicationSubmissionTest extends Seeder
         $saleType = 'Private Sale';
 
         // Application
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->withCommitments()->withFlowStatuses()->create([
             'owner_user_id' => $user->id,
         ]);
@@ -123,7 +123,7 @@ class Money3ActualApplicationSubmissionTest extends Seeder
             ])
         );
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $secondary = $application->people()->save(
             Person::factory()->consumerIndividual()->secondaryPerson()->create([
                 'kind_id' => '3-6',

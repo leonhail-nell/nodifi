@@ -54,7 +54,7 @@ class Application extends Resource
     /**
      * Get the fields displayed by the resource.
      *
-     * @param  \Laravel\Nova\Http\Requests\NovaRequest  $requests
+     * @param  NovaRequest  $requests
      */
     public function fields(NovaRequest $request): array
     {

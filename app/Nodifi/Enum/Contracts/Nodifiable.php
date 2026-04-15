@@ -15,7 +15,7 @@ interface Nodifiable
     public static function map(): array;
 
     /**
-     * @return class-string<\App\Nodifi\Enum\Enum|\UnitEnum>
+     * @return class-string<Enum|UnitEnum>
      */
     public function nodifiEnum(): string;
 

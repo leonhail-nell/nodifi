@@ -39,7 +39,7 @@ enum ConsentAndReport: string
     }
 
     /**
-     * @return \App\Equifax\Enums\InterfaceScoreCard[]
+     * @return InterfaceScoreCard[]
      */
     public function toCommercialScorecard(): array
     {

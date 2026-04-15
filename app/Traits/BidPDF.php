@@ -7,9 +7,11 @@ use App\Enums\YesNo;
 use App\Http\Helpers\BidPDFHelpers as Helpers;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
+use App\Models\Application\LivingExpense;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Collection;
 use RuntimeException;
 
 trait BidPDF
@@ -388,7 +390,7 @@ trait BidPDF
     }
 
     /**
-     * @return array{expenses: \Illuminate\Support\Collection<\App\Models\Application\Expense>, total: Money, total_living_expenses: Money}
+     * @return array{expenses: Collection<Expense>, total: Money, total_living_expenses: Money}
      */
     public static function getAllExpenses(Application $application): array
     {
@@ -413,7 +415,7 @@ trait BidPDF
     }
 
     /**
-     * @return array{expenses: \Illuminate\Support\Collection<\App\Models\Application\LivingExpense>, total: Money}
+     * @return array{expenses: Collection<LivingExpense>, total: Money}
      */
     public static function getLivingExpenses(Application $application): array
     {

@@ -9,6 +9,7 @@ use App\DocumentCollection\Actions\CreateDocumentCollectionFile;
 use App\DocumentCollection\Enums\DocumentType;
 use App\DocumentCollection\Http\Requests\UploadDocumentRequest;
 use App\Models\Application\DocumentCollectionRequest;
+use Illuminate\Http\UploadedFile;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class UploadDocumentController
@@ -19,12 +20,12 @@ class UploadDocumentController
         CreateDocumentCollectionFile $createDocumentCollectionFile,
         AcceptDocumentCollectionTerms $acceptDocumentCollectionTerms,
     ) {
-        /** @var \App\Models\Application\DocumentCollectionRequest $documentCollectionRequest */
+        /** @var DocumentCollectionRequest $documentCollectionRequest */
         $documentCollectionRequest = DocumentCollectionRequest::query()
             ->whereHashedId($hashId)
             ->firstOrFail();
 
-        /** @var \Illuminate\Http\UploadedFile $file */
+        /** @var UploadedFile $file */
         $file = $request->file('file');
 
         throw_if(

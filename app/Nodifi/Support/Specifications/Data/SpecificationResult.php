@@ -9,7 +9,7 @@ use Illuminate\Validation\ValidationException;
 class SpecificationResult
 {
     /**
-     * @param  \App\Nodifi\Support\Specifications\Data\SpecificationMessage[]  $messages
+     * @param  SpecificationMessage[]  $messages
      */
     public function __construct(
         private bool $passes,
@@ -37,7 +37,7 @@ class SpecificationResult
     }
 
     /**
-     * @return \App\Nodifi\Support\Specifications\Data\SpecificationMessage[]
+     * @return SpecificationMessage[]
      */
     public function messages(): array
     {
@@ -45,7 +45,7 @@ class SpecificationResult
     }
 
     /**
-     * @return \App\Nodifi\Support\Specifications\Data\SpecificationMessage[]
+     * @return SpecificationMessage[]
      */
     public function failures(): array
     {

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Lenders\Integrations\FinanceOne\Requests\Commercial\SubmitApplicationRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Part;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Business as BusinessKind;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
@@ -118,7 +119,7 @@ it('correctly gets x api key from default headers', function () {
 it('does not set applicant mapping in commercial application', function () {
     $application = Application::firstWhere('guid', FinanceOneCommercialApplicationTestSeeder::APPLICATION_SECURED_FINANCE_ONE);
 
-    /** @var \App\Models\Application\Person */
+    /** @var Person */
     $person = $application->getPrimaryPerson();
 
     $this->assertNull($person->lender->financeOne->driversLicenceHasSpecialRestriction);

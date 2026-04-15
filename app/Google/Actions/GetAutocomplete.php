@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Google\Actions;
 
+use App\Google\Data\SimpleAddress;
 use App\Google\SaloonRequests\AutocompleteRequest;
 use Illuminate\Cache\Repository as CacheRepository;
 use Illuminate\Config\Repository as ConfigRepository;
@@ -18,7 +19,7 @@ class GetAutocomplete
     ) {}
 
     /**
-     * @return \Spatie\LaravelData\DataCollection<array-key,\App\Google\Data\SimpleAddress>
+     * @return DataCollection<array-key,SimpleAddress>
      */
     public function __invoke(string $addressFragment): DataCollection
     {

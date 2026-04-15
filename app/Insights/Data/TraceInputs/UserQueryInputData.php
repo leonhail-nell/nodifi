@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace App\Insights\Data\TraceInputs;
 
 use App\Insights\Data\TraceInputData;
+use App\Insights\Pipelines\KnowledgeBaseMessage;
 use App\Insights\Pipelines\KnowledgeBaseRagContext;
 
 class UserQueryInputData extends TraceInputData
 {
     public function __construct(
         public ?string $userQuery,
-        /** @var \App\Insights\Pipelines\KnowledgeBaseMessage[]|null */
+        /** @var KnowledgeBaseMessage[]|null */
         public ?array $conversationHistory,
     ) {}
 

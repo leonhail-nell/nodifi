@@ -9,7 +9,7 @@ use App\MyCRM\Data;
 final class ServicePlanData extends Data
 {
     /**
-     * @param  \App\MyCRM\Data\Brokers\OrganisiationServicePlanData[]  $organisations
+     * @param  OrganisiationServicePlanData[]  $organisations
      */
     public function __construct(
         public array $organisations,

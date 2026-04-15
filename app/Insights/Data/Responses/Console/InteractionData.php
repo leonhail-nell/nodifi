@@ -22,7 +22,7 @@ final class InteractionData extends Data
         public bool $pinned,
         public LlmModel $llmModel,
         public KnowledgeBase $knowledgeBase,
-        /** @var \App\Insights\Data\Responses\Console\InteractionMessageData[] */
+        /** @var InteractionMessageData[] */
         public array $messages,
         public ?string $taskPrompt,
         public ?string $systemRole,

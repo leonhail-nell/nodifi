@@ -7,6 +7,7 @@ namespace App\Enablement\Http\Controllers;
 use App\Data\Applications\ApplicationData;
 use App\Enablement\Actions\SubmitCoPilot;
 use App\Models\Application\Application;
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
@@ -17,7 +18,7 @@ final readonly class SubmitCoPilotController
         Application $application,
         SubmitCoPilot $submitCoPilot,
     ) {
-        /** @var \App\User $referrer */
+        /** @var User $referrer */
         $referrer = $request->user();
 
         Gate::allowIf($referrer->canSubmitCoPilot());

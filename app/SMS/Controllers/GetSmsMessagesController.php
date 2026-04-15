@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\SMS\Controllers;
 
 use App\Models\Application\Application;
+use App\Models\Application\SmsMessage;
 use App\SMS\Data\Responses\SmsData;
 use App\SMS\Data\Responses\SmsListData;
 use App\SMS\Requests\GetSmsMessagesRequest;
@@ -31,8 +32,8 @@ class GetSmsMessagesController
     }
 
     /**
-     * @param  \Illuminate\Pagination\LengthAwarePaginator<array-key, \App\Models\Application\SmsMessage>  $smsMessages
-     * @return \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\SMS\Data\Responses\SmsData>
+     * @param  LengthAwarePaginator<array-key, SmsMessage>  $smsMessages
+     * @return PaginatedDataCollection<array-key, SmsData>
      */
     private function groupPaginatedSmsMessages(LengthAwarePaginator $smsMessages): PaginatedDataCollection
     {

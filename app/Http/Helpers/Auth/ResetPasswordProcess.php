@@ -51,7 +51,7 @@ class ResetPasswordProcess extends Password
     /**
      * Validate a password reset for the given credentials.
      *
-     * @return \App\User|string
+     * @return User|string
      */
     protected function validateReset(array $credentials)
     {

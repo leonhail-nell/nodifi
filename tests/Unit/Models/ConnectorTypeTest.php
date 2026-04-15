@@ -28,12 +28,12 @@ it('returns only active connector types', function () {
 });
 
 it('identifies a connector type from a lender quote algorithm', function () {
-    /** @var \App\Models\Application\ConnectorType $connectorType */
+    /** @var ConnectorType $connectorType */
     $connectorType = ConnectorType::factory()->active()->create([
         'name' => 'The LQA connector type',
     ]);
 
-    /** @var \App\Models\Application\LenderQuoteAlgorithm $lenderQuoteAlgorithm */
+    /** @var LenderQuoteAlgorithm $lenderQuoteAlgorithm */
     $lenderQuoteAlgorithm = LenderQuoteAlgorithm::factory()->create([
         'slug' => 'the-lender-quote-algorithm',
     ]);
@@ -45,7 +45,7 @@ it('identifies a connector type from a lender quote algorithm', function () {
 });
 
 it('identifies a connector type from a lender quote algorithm slug string', function () {
-    /** @var \App\Models\Application\ConnectorType $connectorType */
+    /** @var ConnectorType $connectorType */
     $connectorType = ConnectorType::factory()->active()->create([
         'name' => 'The LQA connector type',
     ]);

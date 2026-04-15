@@ -63,7 +63,7 @@ trait StoresFiles
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, string>
+     * @return Collection<array-key, string>
      */
     public function getFiles(): Collection
     {

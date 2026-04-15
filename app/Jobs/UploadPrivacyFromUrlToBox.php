@@ -7,6 +7,7 @@ namespace App\Jobs;
 use App\Box\Box;
 use App\Box\DataTransferObjects\File;
 use App\Models\Application as Models;
+use App\Models\Application\Person;
 use Illuminate\Support\Facades\Date;
 
 class UploadPrivacyFromUrlToBox extends UploadUrlToBox
@@ -43,7 +44,7 @@ class UploadPrivacyFromUrlToBox extends UploadUrlToBox
             return null;
         }
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $applicant = $this->application->primaryApplicant();
 
         $applicant->privacyDisclosures()->create([

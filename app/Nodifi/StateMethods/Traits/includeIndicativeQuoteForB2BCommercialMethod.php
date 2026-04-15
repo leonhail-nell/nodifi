@@ -2,13 +2,14 @@
 
 namespace App\Nodifi\StateMethods\Traits;
 
+use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\HybridOptionTenant;
 
 trait includeIndicativeQuoteForB2BCommercialMethod
 {
     protected function includeIndicativeQuoteForB2BCommercial()
     {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = $this->app;
 
         $tenant = getCurrentTenantSubDomain();

@@ -8,6 +8,7 @@ use App\Enums\AuState;
 use App\Models\Application\Group;
 use App\Rules\MobilePhone;
 use App\User;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
@@ -19,7 +20,7 @@ class UnbounceLeadProfile implements WebhookProfile
     /**
      * Determine if the webhook should be processed.
      *
-     * @throws \Illuminate\Http\Exceptions\HttpResponseException
+     * @throws HttpResponseException
      */
     public function shouldProcess(Request $request): bool
     {

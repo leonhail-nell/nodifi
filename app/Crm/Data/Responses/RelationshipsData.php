@@ -17,11 +17,11 @@ final class RelationshipsData extends Data
     use InteractsWithPartTree;
 
     public function __construct(
-        /** @var \App\Crm\Data\Responses\TreeData[] */
+        /** @var TreeData[] */
         public array $connectedOrganisations,
-        /** @var \App\Crm\Data\Responses\TreeData[] */
+        /** @var TreeData[] */
         public array $relatedEntities,
-        /** @var \App\Crm\Data\Responses\TreeData[] */
+        /** @var TreeData[] */
         public array $professionalContacts,
     ) {}
 

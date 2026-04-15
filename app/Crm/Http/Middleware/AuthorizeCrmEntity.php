@@ -16,8 +16,8 @@ use Symfony\Component\HttpFoundation\Response;
 class AuthorizeCrmEntity
 {
     /**
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
-     * @param  class-string<\App\Models\Crm\Individual|\App\Models\Crm\Organisation|\App\Models\Crm\Collection>  $entityClass
+     * @param  Closure(Request): (Response)  $next
+     * @param  class-string<Individual|Organisation|Collection>  $entityClass
      */
     public function handle(Request $request, Closure $next, string $entityClass): Response
     {

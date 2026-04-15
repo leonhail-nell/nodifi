@@ -39,7 +39,7 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
         private BrokerageAndOriginationInvoiceTarget $invoiceTo,
         private DateTimeInterface $invoiceDate,
         private string $invoiceReference,
-        /** @var \Illuminate\Support\Collection<array-key, \App\Documents\DataTransferObjects\BrokerageAndOriginationFeeInvoice\InvoiceItem> */
+        /** @var Collection<array-key, InvoiceItem> */
         private Collection $invoiceItems,
         private string $accountName,
         private string $accountBsb,

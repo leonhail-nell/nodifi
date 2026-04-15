@@ -6,6 +6,7 @@ namespace App\Calculators\Data\FinancialAnalysis;
 
 use App\Calculators\FinancialScorecards\Concerns\ValidatesConsecutiveYears;
 use App\Calculators\FinancialScorecards\Data\ServicingRatios;
+use App\Calculators\FinancialScorecards\Enums\FundingAndServicingChart;
 use App\Data\Data;
 use App\Models\Application\FinancialAnalysis;
 use Illuminate\Support\Collection;
@@ -19,8 +20,8 @@ class FundingAndServicingData extends Data
     use ValidatesConsecutiveYears;
 
     /**
-     * @param  \Illuminate\Support\Collection<\App\Calculators\FinancialScorecards\Enums\FundingAndServicingChart>  $charts
-     * @param  \Spatie\LaravelData\Attributes\DataCollectionOf<\App\Calculators\FinancialScorecards\Data\ServicingRatios>  $data
+     * @param  Collection<FundingAndServicingChart>  $charts
+     * @param  DataCollectionOf<ServicingRatios>  $data
      */
     public function __construct(
         public Collection $charts,
@@ -35,7 +36,7 @@ class FundingAndServicingData extends Data
     ): self {
         $periods = $analysis->calculator->input->periods->toCollection();
 
-        /** @var Collection<int, \App\Calculators\FinancialScorecards\Enums\FundingAndServicingChart> $charts */
+        /** @var Collection<int, FundingAndServicingChart> $charts */
         $charts = $analysis->funding_and_servicing_charts ?: collect();
 
         return new self(

@@ -8,6 +8,7 @@ use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Loan;
+use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\User;
 use Tests\TenantedTestCase;
@@ -204,7 +205,7 @@ it('returns the introducer contacts when they exist', function () {
             'introducer_category' => IntroducerCategory::Accountant,
         ]);
 
-    $individual = \App\Models\Crm\Individual::factory()
+    $individual = Individual::factory()
         ->ownedByBrokerGroup($user->defaultGroup)
         ->create();
 
@@ -255,7 +256,7 @@ it('return inactive users as they can still refere deals without a login', funct
             'introducer_category' => IntroducerCategory::Accountant,
         ]);
 
-    $individual = \App\Models\Crm\Individual::factory()
+    $individual = Individual::factory()
         ->ownedByBrokerGroup($user->defaultGroup)
         ->create();
 
@@ -300,7 +301,7 @@ it('does not return inactive introducer contacts', function () {
             'introducer_category' => IntroducerCategory::Accountant,
         ]);
 
-    $individual = \App\Models\Crm\Individual::factory()
+    $individual = Individual::factory()
         ->ownedByBrokerGroup($user->defaultGroup)
         ->create();
 

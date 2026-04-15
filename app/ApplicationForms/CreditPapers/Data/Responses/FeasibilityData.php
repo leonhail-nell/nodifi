@@ -20,9 +20,9 @@ class FeasibilityData extends Data
         public bool $enabled,
         public bool $pageBreak,
         public bool $expanded,
-        /** @var \App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperContent\FeasibilityBusinessData[] $businesses */
+        /** @var FeasibilityBusinessData[] $businesses */
         public array $businesses,
-        /** @var \App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperContent\FeasibilityPersonData[] $people */
+        /** @var FeasibilityPersonData[] $people */
         public array $people,
     ) {}
 

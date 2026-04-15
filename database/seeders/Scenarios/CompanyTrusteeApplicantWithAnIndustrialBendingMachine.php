@@ -5,6 +5,11 @@ namespace Database\Seeders\Scenarios;
 use App\Enums\LenderSlug;
 use App\Enums\YesNo;
 use App\Models\Application as Models;
+use App\Models\Application\Asset;
+use App\Models\Application\Business;
+use App\Models\Application\Expense;
+use App\Models\Application\Liability;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -112,10 +117,10 @@ class CompanyTrusteeApplicantWithAnIndustrialBendingMachine extends SubmissionSc
             ->save();
     }
 
-    private function scaffoldTrustee(): Models\Business
+    private function scaffoldTrustee(): Business
     {
-        /** @var \App\Models\Application\Business */
-        $business = tap(Models\Business::make([
+        /** @var Business */
+        $business = tap(Business::make([
             'kind_id' => (string) Kinds\Business::company(),
             'business_legal_name' => 'Tank Inspection and Maintenance services PTY LTD',
             'acn_number' => '627554947',
@@ -133,10 +138,10 @@ class CompanyTrusteeApplicantWithAnIndustrialBendingMachine extends SubmissionSc
         return $business;
     }
 
-    private function scaffoldTrust(): Models\Business
+    private function scaffoldTrust(): Business
     {
-        /** @var \App\Models\Application\Business */
-        $trust = tap(Models\Business::make([
+        /** @var Business */
+        $trust = tap(Business::make([
             'kind_id' => (string) Kinds\Business::trust(),
             'business_legal_name' => 'The Trustee for Tank Inspection and Maintenance Services Unit Trust',
             'abn_number' => '53464863211',
@@ -169,8 +174,8 @@ class CompanyTrusteeApplicantWithAnIndustrialBendingMachine extends SubmissionSc
             'depreciation' => 18_000,
         ])->application()->associate($this->application));
 
-        /** @var \App\Models\Application\Liability */
-        $carLoanLiability = $trust->liabilities()->save(Models\Liability::make([
+        /** @var Liability */
+        $carLoanLiability = $trust->liabilities()->save(Liability::make([
             'kind_id' => (string) Kinds\Liability::carLoan(),
             'amount_financed' => 40_000,
             'amount_owing' => 40_000,
@@ -178,8 +183,8 @@ class CompanyTrusteeApplicantWithAnIndustrialBendingMachine extends SubmissionSc
             'to_be_paid_out' => YesNo::No->value,
         ])->application()->associate($this->application));
 
-        /** @var \App\Models\Application\Expense */
-        $carLoanExpense = $trust->expenses()->save(Models\Expense::make([
+        /** @var Expense */
+        $carLoanExpense = $trust->expenses()->save(Expense::make([
             'kind_id' => (string) Kinds\Expense::carLoan(),
             'payment_amount' => 1_285,
             'payment_frequency' => (string) Values\Frequency::monthly(),
@@ -189,20 +194,20 @@ class CompanyTrusteeApplicantWithAnIndustrialBendingMachine extends SubmissionSc
 
         $carLoanExpense->liabilities()->attach($carLoanLiability);
 
-        /** @var \App\Models\Application\Asset */
+        /** @var Asset */
         [$businessAccount, $motorVehicle, $industrialPlantLathes] = $trust->assets()->saveMany([
-            Models\Asset::make([
+            Asset::make([
                 'kind_id' => (string) Kinds\Asset::businessAccount(),
                 'asset_value' => 100_000,
                 'financial_institution' => (string) Values\FinancialInstitution::CBA(),
             ]),
-            Models\Asset::make([
+            Asset::make([
                 'kind_id' => (string) Kinds\Asset::motorVehicle(),
                 'asset_value' => 40_000,
                 'make' => 'Mitsubishi',
                 'model' => 'Triton',
             ]),
-            Models\Asset::make([
+            Asset::make([
                 'kind_id' => (string) Kinds\Asset::industrialPlantLathesEtc(),
                 'asset_value' => 110_000,
             ]),
@@ -214,10 +219,10 @@ class CompanyTrusteeApplicantWithAnIndustrialBendingMachine extends SubmissionSc
         return $trust;
     }
 
-    private function scaffoldDirector(): Models\Person
+    private function scaffoldDirector(): Person
     {
-        /** @var \App\Models\Application\Person */
-        $director = tap(Models\Person::make([
+        /** @var Person */
+        $director = tap(Person::make([
             'kind_id' => (string) Kinds\Person::individual(),
             'first_name' => 'Terrill',
             'last_name' => 'Homenick',
@@ -270,25 +275,25 @@ class CompanyTrusteeApplicantWithAnIndustrialBendingMachine extends SubmissionSc
             'income_situation' => (string) Values\IncomeSituation::current(),
         ]));
 
-        /** @var \App\Models\Application\Asset */
+        /** @var Asset */
         [$investmentProperty1, $investmentProperty2, $ownerOccupied] = $director->assets()->saveMany([
-            Models\Asset::make([
+            Asset::make([
                 'kind_id' => (string) Kinds\Asset::investmentProperty(),
                 'asset_value' => 300_000,
             ])->application()->associate($this->application),
-            Models\Asset::make([
+            Asset::make([
                 'kind_id' => (string) Kinds\Asset::investmentProperty(),
                 'asset_value' => 200_000,
             ])->application()->associate($this->application),
-            Models\Asset::make([
+            Asset::make([
                 'kind_id' => (string) Kinds\Asset::ownerOccupied(),
                 'asset_value' => 1_000_000,
             ])->application()->associate($this->application),
         ]);
 
-        /** @var \App\Models\Application\Liability */
+        /** @var Liability */
         $director->liabilities()->attach($liability = $investmentProperty1->liabilities()->save(
-            Models\Liability::make([
+            Liability::make([
                 'kind_id' => (string) Kinds\Liability::mortgageInvestment(),
                 'amount_financed' => 300_000,
                 'amount_owing' => 300_000,
@@ -297,7 +302,7 @@ class CompanyTrusteeApplicantWithAnIndustrialBendingMachine extends SubmissionSc
             ])->application()->associate($this->application)
         ));
         $director->expenses()->attach($expense = $investmentProperty1->expenses()->save(
-            Models\Expense::make([
+            Expense::make([
                 'kind_id' => (string) Kinds\Expense::mortgageInvestment(),
                 'payment_amount' => 1_400,
                 'payment_frequency' => (string) Values\Frequency::monthly(),
@@ -308,9 +313,9 @@ class CompanyTrusteeApplicantWithAnIndustrialBendingMachine extends SubmissionSc
 
         $liability->expenses()->attach($expense);
 
-        /** @var \App\Models\Application\Liability */
+        /** @var Liability */
         $director->liabilities()->attach($liability = $investmentProperty2->liabilities()->save(
-            Models\Liability::make([
+            Liability::make([
                 'kind_id' => (string) Kinds\Liability::mortgageInvestment(),
                 'amount_financed' => 200_000,
                 'amount_owing' => 200_000,
@@ -319,7 +324,7 @@ class CompanyTrusteeApplicantWithAnIndustrialBendingMachine extends SubmissionSc
             ])->application()->associate($this->application)
         ));
         $director->expenses()->attach($expense = $investmentProperty2->expenses()->save(
-            Models\Expense::make([
+            Expense::make([
                 'kind_id' => (string) Kinds\Expense::mortgageInvestment(),
                 'payment_amount' => 380,
                 'payment_frequency' => (string) Values\Frequency::weekly(),
@@ -330,9 +335,9 @@ class CompanyTrusteeApplicantWithAnIndustrialBendingMachine extends SubmissionSc
 
         $liability->expenses()->attach($expense);
 
-        /** @var \App\Models\Application\Liability */
+        /** @var Liability */
         $director->liabilities()->attach($liability = $ownerOccupied->liabilities()->save(
-            Models\Liability::make([
+            Liability::make([
                 'kind_id' => (string) Kinds\Liability::mortgageOwnerOccupied(),
                 'amount_financed' => 1_000_000,
                 'amount_owing' => 1_000_000,
@@ -341,7 +346,7 @@ class CompanyTrusteeApplicantWithAnIndustrialBendingMachine extends SubmissionSc
             ])->application()->associate($this->application)
         ));
         $director->expenses()->attach($expense = $ownerOccupied->expenses()->save(
-            Models\Expense::make([
+            Expense::make([
                 'kind_id' => (string) Kinds\Expense::mortgageOwnerOccupied(),
                 'payment_amount' => 8_500,
                 'payment_frequency' => (string) Values\Frequency::monthly(),

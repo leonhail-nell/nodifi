@@ -82,6 +82,9 @@
     "trailing_comma_in_multiline": {
       "after_heredoc": false,
       "elements": ["arrays", "parameters"]
+    },
+    "fully_qualified_strict_types": {
+      "phpdoc_tags": ["param", "property", "return", "see", "throws", "type"]
     }
   }
 }

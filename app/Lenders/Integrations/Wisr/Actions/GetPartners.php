@@ -12,7 +12,7 @@ use Saloon\Http\Response;
 final readonly class GetPartners
 {
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Lenders\Integrations\Wisr\DataTransferObjects\Partner>
+     * @return Collection<array-key, Partner>
      */
     public function __invoke(string $email): Collection
     {

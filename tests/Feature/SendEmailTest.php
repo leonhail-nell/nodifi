@@ -164,13 +164,13 @@ class SendEmailTest extends TenantedTestCase
     #[Test]
     public function it_sends_correct_flow_completed_by_applicant_email(): void
     {
-        /** @var \App\User $applicant */
+        /** @var User $applicant */
         $applicant = User::factory()->make();
 
         /** $var \App\Models\Application\Person $person */
         $person = Person::factory()->make();
 
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->make();
 
         $data = (object) [
@@ -195,7 +195,7 @@ class SendEmailTest extends TenantedTestCase
     #[Test]
     public function it_sends_correct_flow_completed_by_guest_applicant_email(): void
     {
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->make();
 
         $data = (object) [

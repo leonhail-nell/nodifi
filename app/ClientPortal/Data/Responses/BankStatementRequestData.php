@@ -18,7 +18,7 @@ final class BankStatementRequestData extends Data
         public string $id,
         public StatementPeriod $statementPeriod,
         public bool $isCompleted,
-        /** @var \App\BankStatements\Data\SubjectData[] $subjects */
+        /** @var SubjectData[] $subjects */
         public array $subjects,
         public bool $updateRevokeStatus = false,
     ) {}
@@ -34,7 +34,7 @@ final class BankStatementRequestData extends Data
     }
 
     /**
-     * @return \App\BankStatements\Data\SubjectData[]
+     * @return SubjectData[]
      */
     private static function mapSubjects(BankStatementRequest $bankStatementRequest): array
     {

@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\Wisr\Requests;
 use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
+use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Response\StartLoanApplication;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
@@ -21,7 +22,7 @@ final class RequestRateEstimateRequest extends AuthenticatedLenderRequest implem
 
     protected ?string $connector = WisrConnector::class;
 
-    /** @var \App\Lenders\Integrations\Wisr\Credentials\Wisr */
+    /** @var Wisr */
     protected Credentials $credentials;
 
     protected Method $method = Method::POST;

@@ -5,6 +5,7 @@ namespace App\Nodifi\Initialisers;
 use App\Actions\Applications\ApplyTemplate;
 use App\Actions\Applications\CalculateApplication;
 use App\Events\Application\Created;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\Group;
@@ -173,10 +174,10 @@ abstract class ApplicationInitialiser
         }
 
         if (! empty($this->currentOccupancy)) {
-            /** @var \App\Models\Application\Address $address */
+            /** @var Address $address */
             $address = $this->application->addresses()->create($this->currentOccupancy);
 
-            /** @var \App\Models\Application\Occupancy $occupancy */
+            /** @var Occupancy $occupancy */
             $occupancy = $this->application->occupancies()->make([
                 'occupancy_situation' => Occupancy::OCCUPANCY_CURRENT,
             ]);

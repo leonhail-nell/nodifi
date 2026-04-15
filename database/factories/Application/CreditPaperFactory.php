@@ -6,12 +6,13 @@ namespace Database\Factories\Application;
 
 use App\Data\CreditPapers;
 use App\Models\Application\Application;
+use App\Models\Application\CreditPaper;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Spatie\LaravelData\DataCollection;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\CreditPaper>
+ * @extends Factory<CreditPaper>
  */
 class CreditPaperFactory extends Factory
 {

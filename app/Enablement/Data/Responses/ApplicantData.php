@@ -15,9 +15,9 @@ final class ApplicantData extends Data
     public function __construct(
         public string $id,
         public PersonDetailsData $personDetails,
-        /** @var \App\ApplicationForms\Incomes\Data\Responses\IncomeData[] $currentIncomes */
+        /** @var IncomeData[] $currentIncomes */
         public array $currentIncomes,
-        /** @var \App\ApplicationForms\Incomes\Data\Responses\IncomeData[] $previousIncomes */
+        /** @var IncomeData[] $previousIncomes */
         public array $previousIncomes,
     ) {}
 

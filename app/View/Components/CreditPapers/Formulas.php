@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\View\Components\CreditPapers;
 
 use App\Models\Application\CreditPaper;
+use App\Models\Application\Formula;
 use App\View\Components\CreditPapers\Concerns\InteractsWithCreditPaperReports;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
@@ -15,7 +16,7 @@ final class Formulas extends Component
     use InteractsWithCreditPaperReports;
 
     /**
-     * @param  \Illuminate\Support\Collection<\App\Models\Application\Formula>  $formulas
+     * @param  Collection<Formula>  $formulas
      */
     public function __construct(
         private readonly CreditPaper $creditPaper,

@@ -15,7 +15,7 @@ enum ContactType: string
     /**
      * @param  array<string, mixed>  $entity
      *
-     * @throws \InvalidArgumentException
+     * @throws InvalidArgumentException
      */
     public static function fromContact(array $entity): static
     {

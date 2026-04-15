@@ -2,6 +2,14 @@
 
 use App\Data\MoneyData;
 use App\Nodifi\Money\Money;
+use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
+use Spatie\LaravelData\Support\TypeScriptTransformer\DataTypeScriptTransformer;
+use Spatie\LaravelTypeScriptTransformer\Transformers\SpatieStateTransformer;
+use Spatie\TypeScriptTransformer\Collectors\DefaultCollector;
+use Spatie\TypeScriptTransformer\Transformers\DtoTransformer;
+use Spatie\TypeScriptTransformer\Transformers\EnumTransformer;
+use Spatie\TypeScriptTransformer\Transformers\SpatieEnumTransformer;
 
 return [
     /*
@@ -20,7 +28,7 @@ return [
      */
 
     'collectors' => [
-        Spatie\TypeScriptTransformer\Collectors\DefaultCollector::class,
+        DefaultCollector::class,
     ],
 
     /*
@@ -29,11 +37,11 @@ return [
      */
 
     'transformers' => [
-        Spatie\LaravelData\Support\TypeScriptTransformer\DataTypeScriptTransformer::class,
-        Spatie\LaravelTypeScriptTransformer\Transformers\SpatieStateTransformer::class,
-        Spatie\TypeScriptTransformer\Transformers\EnumTransformer::class,
-        Spatie\TypeScriptTransformer\Transformers\SpatieEnumTransformer::class,
-        Spatie\TypeScriptTransformer\Transformers\DtoTransformer::class,
+        DataTypeScriptTransformer::class,
+        SpatieStateTransformer::class,
+        EnumTransformer::class,
+        SpatieEnumTransformer::class,
+        DtoTransformer::class,
     ],
 
     /*
@@ -47,8 +55,8 @@ return [
         DateTime::class => 'string',
         DateTimeImmutable::class => 'string',
         DateTimeInterface::class => 'string',
-        Carbon\CarbonImmutable::class => 'string',
-        Carbon\CarbonInterface::class => 'string',
+        CarbonImmutable::class => 'string',
+        CarbonInterface::class => 'string',
         Carbon\Carbon::class => 'string',
     ],
 

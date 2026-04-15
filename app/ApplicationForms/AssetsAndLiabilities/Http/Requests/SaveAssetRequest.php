@@ -11,6 +11,7 @@ use App\ApplicationForms\Data\Models\UpdateAssetData;
 use App\ApplicationForms\Data\Models\UpdateExpenseData;
 use App\ApplicationForms\Data\Models\UpdateLiabilityData;
 use App\ApplicationForms\Rules\Ruleset;
+use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds;
@@ -24,7 +25,7 @@ class SaveAssetRequest extends FormRequest
 
     public function rules()
     {
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = $this->route('application');
 
         return [
@@ -51,10 +52,10 @@ class SaveAssetRequest extends FormRequest
         SaveAsset $saveAsset,
         SaveAssetWithLiability $saveAssetWithLiability,
     ): Asset {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = $this->route('application');
 
-        /** @var \App\Models\Application\Asset */
+        /** @var Asset */
         $asset = $this->route('asset');
 
         if ($this->filled('liability')) {

@@ -11,13 +11,13 @@ use Spatie\Enum\Enum;
 
 class AcceptedEnum implements ValidationRule
 {
-    /** @var class-string<\Spatie\Enum\Enum>|callable */
+    /** @var class-string<Enum>|callable */
     protected $enum;
 
     protected ?string $value;
 
     /**
-     * @param  class-string<\Spatie\Enum\Enum>|callable  $enum
+     * @param  class-string<Enum>|callable  $enum
      */
     public function __construct($enum)
     {
@@ -89,7 +89,7 @@ class AcceptedEnum implements ValidationRule
     }
 
     /**
-     * @throws \InvalidArgumentException
+     * @throws InvalidArgumentException
      */
     private function validateEnum(): bool
     {

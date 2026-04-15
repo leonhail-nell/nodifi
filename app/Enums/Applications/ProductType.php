@@ -91,7 +91,7 @@ enum ProductType: string
     }
 
     /**
-     * @return \App\Enums\Applications\ProductType[]
+     * @return ProductType[]
      */
     public static function validFor(?ApplicationFormType $applicationFormType, bool $isForBusinessUse): array
     {
@@ -113,7 +113,7 @@ enum ProductType: string
     }
 
     /**
-     * @return \App\Enums\Applications\ProductType[]
+     * @return ProductType[]
      */
     public static function validForApplication(Application $application): array
     {
@@ -185,7 +185,7 @@ enum ProductType: string
     }
 
     /**
-     * @return \App\Nodifi\Enum\Values\Frequency[]
+     * @return Frequency[]
      */
     public function supportedPaymentFrequencies(): array
     {

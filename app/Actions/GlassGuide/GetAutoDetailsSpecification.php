@@ -20,7 +20,7 @@ class GetAutoDetailsSpecification
     ) {}
 
     /**
-     * @return \App\Data\GlassGuide\AutoDetailsSpecificationData|null Car data.
+     * @return AutoDetailsSpecificationData|null Car data.
      */
     public function __invoke(GlassGuidePageRequest $request): ?AutoDetailsSpecificationData
     {

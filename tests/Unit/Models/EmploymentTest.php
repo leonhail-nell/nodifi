@@ -6,7 +6,8 @@ use App\Data\Address;
 use App\Data\Employer;
 use App\Data\PersonData;
 use App\Models\Application as Models;
-use App\Nodifi\Enum\Kinds;
+use App\Models\Application\Employment;
+use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Enum\Values;
 use App\Values\Abn;
 use Illuminate\Support\Facades\Date;
@@ -16,17 +17,17 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 it('identifies payg employment', function () {
-    Models\Employment::factory()->paygEmployment()->current()->create();
+    Employment::factory()->paygEmployment()->current()->create();
 
-    tap(Models\Employment::first(), function (Models\Employment $employment) {
-        EnumAssertions::assertSameEnumValue(Kinds\Income::PAYGEmployment(), $employment->kind_id);
+    tap(Employment::first(), function (Employment $employment) {
+        EnumAssertions::assertSameEnumValue(Income::PAYGEmployment(), $employment->kind_id);
         EnumAssertions::assertSameEnumValue(Values\IncomeSituation::current(), $employment->income_situation);
     });
 });
 
 it('can identify payg employer details', function () {
-    /** @var \App\Models\Application\Employment */
-    $employment = Models\Employment::factory()
+    /** @var Employment */
+    $employment = Employment::factory()
         ->for(Models\Address::factory([
             'street_number' => 'Level 1A, 262',
             'street_name' => 'Marion',
@@ -68,8 +69,8 @@ it('can identify payg employer details', function () {
 it('handles missing employer details', function () {
     // It is common that previous employment contact data is missing as we had
     // previously not captured this information, so account for it vs error.
-    /** @var \App\Models\Application\Employment */
-    $employment = Models\Employment::factory()
+    /** @var Employment */
+    $employment = Employment::factory()
         ->previous()
         ->paygEmployment()
         ->withPerson()
@@ -84,17 +85,17 @@ it('handles missing employer details', function () {
 });
 
 it('identifies self employed income', function () {
-    Models\Employment::factory()->selfEmployed()->current()->create();
+    Employment::factory()->selfEmployed()->current()->create();
 
-    tap(Models\Employment::first(), function (Models\Employment $employment) {
-        EnumAssertions::assertSameEnumValue(Kinds\Income::selfEmployed(), $employment->kind_id);
+    tap(Employment::first(), function (Employment $employment) {
+        EnumAssertions::assertSameEnumValue(Income::selfEmployed(), $employment->kind_id);
         EnumAssertions::assertSameEnumValue(Values\IncomeSituation::current(), $employment->income_situation);
     });
 });
 
 it('can identify self employment details', function () {
-    /** @var \App\Models\Application\Employment */
-    $employment = Models\Employment::factory()
+    /** @var Employment */
+    $employment = Employment::factory()
         ->for(Models\Address::factory([
             'street_number' => 'Level 1A, 262',
             'street_name' => 'Marion',
@@ -140,8 +141,8 @@ it('can identify self employment details', function () {
 it('handles missing self employment Details', function () {
     // It is common that previous employment contact data is missing as we had
     // previously not captured this information, so account for it vs error.
-    /** @var \App\Models\Application\Employment */
-    $employment = Models\Employment::factory()
+    /** @var Employment */
+    $employment = Employment::factory()
         ->previous()
         ->selfEmployed()
         ->withPerson()
@@ -156,83 +157,83 @@ it('handles missing self employment Details', function () {
 });
 
 it('identifies oldest current employment as primray', function () {
-    $resolved = Models\Employment::factory()->current()->paygEmployment()->create([
+    $resolved = Employment::factory()->current()->paygEmployment()->create([
         'start_date' => Date::today()->subYears(5),
     ]);
 
-    Models\Employment::factory()->current()->selfEmployed()->create([
+    Employment::factory()->current()->selfEmployed()->create([
         'start_date' => Date::today()->subYears(2),
     ]);
 
-    $this->assertSame(2, Models\Employment::count());
+    $this->assertSame(2, Employment::count());
 
-    $this->assertTrue(Models\Employment::primary()->first()->is($resolved));
-    $this->assertCount(1, Models\Employment::primary()->get());
+    $this->assertTrue(Employment::primary()->first()->is($resolved));
+    $this->assertCount(1, Employment::primary()->get());
 });
 
 it('identifies previous income as employment', function () {
-    Models\Employment::factory()->paygEmployment()->previous()->create();
+    Employment::factory()->paygEmployment()->previous()->create();
 
-    $this->assertTrue(Models\Employment::exists());
+    $this->assertTrue(Employment::exists());
 });
 
 /**
- * @param  (callable(): \App\Nodifi\Enum\Kinds\Income)  $kind
+ * @param  (callable(): Income)  $kind
  */
 it('does not identify other employment types', function (callable $kind) {
     Models\Income::factory()->current()->create([
         'kind_id' => $kind()->value,
     ]);
 
-    $this->assertTrue(Models\Employment::doesntExist());
+    $this->assertTrue(Employment::doesntExist());
 })->with('incomeProvider');
 
 dataset('incomeProvider', function () {
-    yield 'Age Pension' => [fn () => Kinds\Income::agePension()];
+    yield 'Age Pension' => [fn () => Income::agePension()];
 
-    yield 'Carer Allowance' => [fn () => Kinds\Income::carerAllowance()];
+    yield 'Carer Allowance' => [fn () => Income::carerAllowance()];
 
-    yield 'Child Care Benefit' => [fn () => Kinds\Income::childCareBenefit()];
+    yield 'Child Care Benefit' => [fn () => Income::childCareBenefit()];
 
-    yield 'Defence Service Pension' => [fn () => Kinds\Income::defenceServicePension()];
+    yield 'Defence Service Pension' => [fn () => Income::defenceServicePension()];
 
-    yield 'Disability Support Pension' => [fn () => Kinds\Income::disabilitySupportPension()];
+    yield 'Disability Support Pension' => [fn () => Income::disabilitySupportPension()];
 
-    yield 'Family Allowance' => [fn () => Kinds\Income::familyAllowance()];
+    yield 'Family Allowance' => [fn () => Income::familyAllowance()];
 
-    yield 'Family Tax Benefit' => [fn () => Kinds\Income::familyTaxBenefit()];
+    yield 'Family Tax Benefit' => [fn () => Income::familyTaxBenefit()];
 
-    yield 'Newstart' => [fn () => Kinds\Income::newstart()];
+    yield 'Newstart' => [fn () => Income::newstart()];
 
-    yield 'Other Benefits' => [fn () => Kinds\Income::otherBenefits()];
+    yield 'Other Benefits' => [fn () => Income::otherBenefits()];
 
-    yield 'Parenting Payments' => [fn () => Kinds\Income::parentingPayments()];
+    yield 'Parenting Payments' => [fn () => Income::parentingPayments()];
 
-    yield 'Widows Allowance' => [fn () => Kinds\Income::widowsAllowance()];
+    yield 'Widows Allowance' => [fn () => Income::widowsAllowance()];
 
-    yield 'Youth Allowance' => [fn () => Kinds\Income::youthAllowance()];
+    yield 'Youth Allowance' => [fn () => Income::youthAllowance()];
 
-    yield 'Child Support' => [fn () => Kinds\Income::childSupport()];
+    yield 'Child Support' => [fn () => Income::childSupport()];
 
-    yield 'Company Director' => [fn () => Kinds\Income::companyDirector()];
+    yield 'Company Director' => [fn () => Income::companyDirector()];
 
-    yield 'Dividends' => [fn () => Kinds\Income::dividends()];
+    yield 'Dividends' => [fn () => Income::dividends()];
 
-    yield 'Other Investment' => [fn () => Kinds\Income::otherInvestment()];
+    yield 'Other Investment' => [fn () => Income::otherInvestment()];
 
-    yield 'Private Pension' => [fn () => Kinds\Income::privatePension()];
+    yield 'Private Pension' => [fn () => Income::privatePension()];
 
-    yield 'Rental Income' => [fn () => Kinds\Income::rentalIncome()];
+    yield 'Rental Income' => [fn () => Income::rentalIncome()];
 
-    yield 'Superannuation' => [fn () => Kinds\Income::superannuation()];
+    yield 'Superannuation' => [fn () => Income::superannuation()];
 
-    yield 'No Income' => [fn () => Kinds\Income::noIncome()];
+    yield 'No Income' => [fn () => Income::noIncome()];
 
-    yield 'Income Protection Payment' => [fn () => Kinds\Income::incomeProtectionPayment()];
+    yield 'Income Protection Payment' => [fn () => Income::incomeProtectionPayment()];
 
-    yield 'Other Income' => [fn () => Kinds\Income::otherIncome()];
+    yield 'Other Income' => [fn () => Income::otherIncome()];
 
-    yield 'Workers Compensation' => [fn () => Kinds\Income::workersCompensation()];
+    yield 'Workers Compensation' => [fn () => Income::workersCompensation()];
 
-    yield 'Business Income' => [fn () => Kinds\Income::businessIncome()];
+    yield 'Business Income' => [fn () => Income::businessIncome()];
 });

@@ -26,7 +26,7 @@ class BusinessActivityStatement
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Calculators\BusinessActivityStatements\Data\Totals>  $quarterlyTotals
+     * @param  Collection<array-key, Totals>  $quarterlyTotals
      */
     private function totals(Collection $quarterlyTotals): Totals
     {
@@ -45,8 +45,8 @@ class BusinessActivityStatement
     }
 
     /**
-     * @param  \Spatie\LaravelData\DataCollection<array-key, \App\Calculators\BusinessActivityStatements\Data\FiscalQuarter>  $fiscalQuarters
-     * @return \Spatie\LaravelData\DataCollection<array-key, \App\Calculators\BusinessActivityStatements\Data\QuarterlyTotals>
+     * @param  DataCollection<array-key, FiscalQuarter>  $fiscalQuarters
+     * @return DataCollection<array-key, QuarterlyTotals>
      */
     private function calculateQuarterlyTotals(DataCollection $fiscalQuarters): DataCollection
     {

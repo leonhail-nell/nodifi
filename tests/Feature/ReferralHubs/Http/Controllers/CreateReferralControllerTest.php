@@ -11,6 +11,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
+use App\Models\Passport\Client;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Form;
@@ -50,7 +51,7 @@ describe(CreateReferralController::class, function () {
     });
 
     it('throws validation error if selected hub is does not have active agreement with users group', function () {
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [
@@ -84,7 +85,7 @@ describe(CreateReferralController::class, function () {
     });
 
     it('shows other validation errors if provided details are not valid', function () {
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [
@@ -125,7 +126,7 @@ describe(CreateReferralController::class, function () {
     });
 
     it('allows the submission of an AFX referral', function () {
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [

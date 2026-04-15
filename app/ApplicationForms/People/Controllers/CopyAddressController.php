@@ -24,7 +24,7 @@ class CopyAddressController
         Person $person,
         SaveOccupancyForPerson $saveOccupancy,
     ) {
-        /** @var \App\Models\Application\Occupancy $occupancyToCopy */
+        /** @var Occupancy $occupancyToCopy */
         $occupancyToCopy = Occupancy::findOrFail($request->addressId);
 
         throw_unless(

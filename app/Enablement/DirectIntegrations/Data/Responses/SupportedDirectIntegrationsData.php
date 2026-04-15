@@ -14,7 +14,7 @@ class SupportedDirectIntegrationsData extends Data
 {
     public function __construct(
         public string $applicationSetup,
-        /** @var \App\Enablement\DirectIntegrations\Data\Responses\SupportedLenderData[] $lenders */
+        /** @var SupportedLenderData[] $lenders */
         public array $supportedLenders,
     ) {}
 

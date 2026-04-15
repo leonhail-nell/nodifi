@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\FinanceOne\Actions\ApplicationSubmission;
 
 use App\Lenders\Integrations\FinanceOne\Actions\ApplicationSubmission;
+use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Response\Document;
 use App\Lenders\Integrations\FinanceOne\Exceptions\DocumentSubmissionException;
 use App\Lenders\Integrations\FinanceOne\Requests\SubmitDocumentRequest;
 use Illuminate\Support\Facades\Log;
@@ -18,7 +19,7 @@ final class SubmitDocument extends ApplicationSubmission
 
     private function makeRequest(): void
     {
-        /** @var \App\Lenders\Integrations\FinanceOne\DataTransferObjects\Response\Document */
+        /** @var Document */
         $response = $this->traveler->sendRequest(
             SubmitDocumentRequest::make($this->traveler->getLenderSubmission())
         );

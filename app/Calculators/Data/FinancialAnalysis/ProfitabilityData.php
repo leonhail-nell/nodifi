@@ -7,6 +7,7 @@ namespace App\Calculators\Data\FinancialAnalysis;
 use App\Calculators\FinancialScorecards\Concerns\ValidatesConsecutiveYears;
 use App\Calculators\FinancialScorecards\Data\FinancialAnalysisData;
 use App\Calculators\FinancialScorecards\Data\Profitability;
+use App\Calculators\FinancialScorecards\Enums\ProfitabilityChart;
 use App\Data\Data;
 use App\Models\Application\FinancialAnalysis;
 use Illuminate\Support\Collection;
@@ -20,8 +21,8 @@ class ProfitabilityData extends Data
     use ValidatesConsecutiveYears;
 
     /**
-     * @param  \Illuminate\Support\Collection<\App\Calculators\FinancialScorecards\Enums\ProfitabilityChart>  $charts
-     * @param  \Spatie\LaravelData\Attributes\DataCollectionOf<\App\Calculators\FinancialScorecards\Data\Profitability>  $data
+     * @param  Collection<ProfitabilityChart>  $charts
+     * @param  DataCollectionOf<Profitability>  $data
      */
     public function __construct(
         public Collection $charts,
@@ -35,7 +36,7 @@ class ProfitabilityData extends Data
         FinancialAnalysis $analysis,
         FinancialAnalysisData $data,
     ): self {
-        /** @var Collection<int, \App\Calculators\FinancialScorecards\Enums\ProfitabilityChart> $charts */
+        /** @var Collection<int, ProfitabilityChart> $charts */
         $charts = $analysis->profitability_charts ?: collect();
         $periods = $analysis->calculator?->input->periods->toCollection()->reject->isBlank() ?? collect();
 

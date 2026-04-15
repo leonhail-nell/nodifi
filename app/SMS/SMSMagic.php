@@ -47,7 +47,7 @@ class SMSMagic implements SMS
      * Check the status of SMS messages by their IDs.
      *
      * @param  array<int, string>  $ids
-     * @return Collection<array-key, \App\SMS\Data\SaloonResponses\SmsMagicStatus>
+     * @return Collection<array-key, SmsMagicStatus>
      */
     public function checkStatus(array $ids): Collection
     {

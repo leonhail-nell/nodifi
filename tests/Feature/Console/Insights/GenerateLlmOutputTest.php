@@ -13,6 +13,7 @@ use Aws\BedrockAgentRuntime\BedrockAgentRuntimeClient;
 use Aws\BedrockRuntime\BedrockRuntimeClient;
 use Aws\MockHandler;
 use Aws\Result;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -207,7 +208,7 @@ it('fails when dataset does not exist', function () {
     $this
         ->artisan('insights:generate-llm-output', ['dataset-id' => '999999'])
         ->assertFailed();
-})->throws(Illuminate\Database\Eloquent\ModelNotFoundException::class);
+})->throws(ModelNotFoundException::class);
 
 it('fails when dataset has no examples', function () {
     $dataset = Dataset::factory()->create();

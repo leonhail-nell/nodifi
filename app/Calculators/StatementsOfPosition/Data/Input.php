@@ -7,6 +7,7 @@ namespace App\Calculators\StatementsOfPosition\Data;
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\StatementsOfPosition\Requests\StatementOfPositionRequest;
 use App\Calculators\StatementsOfPosition\StatementOfPositionKindMap;
+use App\Models\Application\Asset;
 use App\Models\Application\Business;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
@@ -51,7 +52,7 @@ class Input extends CalculatorInput
     public static function fromBusiness(Business $business): self
     {
         /**
-         * @var \Illuminate\Support\Collection<array-key, \App\Models\Application\Asset|\App\Models\Application\Liability> $assetsLiabilities
+         * @var Collection<array-key, Asset|Liability> $assetsLiabilities
          */
         $assetsLiabilities = $business->assets
             ->concat($business->liabilities);

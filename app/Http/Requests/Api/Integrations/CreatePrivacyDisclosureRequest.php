@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Requests\Api\Integrations;
 
 use App\Enums\RequestHeader;
+use App\Models\Passport\Client;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Laravel\Passport\Guards\TokenGuard;
 
 class CreatePrivacyDisclosureRequest extends ClientGroupFormRequest
 {
@@ -66,10 +68,10 @@ class CreatePrivacyDisclosureRequest extends ClientGroupFormRequest
 
     protected function groupAndUserAccessible(): bool
     {
-        /** @var \Laravel\Passport\Guards\TokenGuard */
+        /** @var TokenGuard */
         $guard = Auth::guard('api');
 
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = $guard->client();
 
         return $client->groups()

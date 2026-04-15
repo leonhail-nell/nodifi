@@ -8,6 +8,7 @@ use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
 use App\Models\Application\Address;
 use App\Models\Application\Group;
+use App\Models\Crm\Individual;
 use App\User;
 use App\Values\AustralianPhoneNumber;
 use Faker\Generator;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Crm\Individual>
+ * @extends Factory<Individual>
  */
 class IndividualFactory extends Factory
 {

@@ -6,13 +6,14 @@ namespace App\DocumentCollection\Http\Requests;
 
 use App\DocumentCollection\Data\Requests\RecipientType;
 use App\DocumentCollection\Rules\Ruleset;
+use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Rules\AustralianPhone;
 use Illuminate\Validation\Rule;
 use RuntimeException;
 
 /**
- * @property-read \App\Models\Application\Application $application
+ * @property-read Application $application
  */
 final class CreateDocumentCollectionRequestsRequest extends PersistDocumentCollectionRequestsRequest
 {

@@ -24,6 +24,7 @@ use App\Insights\Data\EmploymentInsight;
 use App\Insights\Enums\CurrentPrevious;
 use App\Insights\Enums\InsightType;
 use App\Jobs\SubmitEquifaxApply;
+use App\Models\Application\Application;
 use App\Models\Application\EquifaxReport;
 use App\Models\Application\Insight;
 use App\Nodifi\Enum\Kinds\Liability;
@@ -33,8 +34,8 @@ use App\Nodifi\Money\Money;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
-use Saloon\Http\Faking\MockResponse;
 
+use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\AssertsInsightPublishers;
 use Tests\Fakes\Equifax\FakeEquifaxApplyRequest;
@@ -480,7 +481,7 @@ describe('insights', function () {
             PreviousEnquiryRequest::class => MockResponse::fixture('equifax/commercial-consumer-previous-enquiry-response'),
         ]);
 
-        $this->application = App\Models\Application\Application::factory()
+        $this->application = Application::factory()
             ->owned($this->user)
             ->consumerJoint()
             ->withPrimaryIndividualApplicant()

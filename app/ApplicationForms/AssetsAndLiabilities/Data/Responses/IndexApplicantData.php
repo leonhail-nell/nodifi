@@ -8,7 +8,9 @@ use App\ApplicationForms\AssetsAndLiabilities\AssetKindsMap;
 use App\ApplicationForms\AssetsAndLiabilities\LiabilityKindsMap;
 use App\Data\Data;
 use App\Data\KindData;
+use App\Models\Application\Asset;
 use App\Models\Application\Business;
+use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use Illuminate\Support\Collection;
@@ -70,7 +72,7 @@ class IndexApplicantData extends Data
         }
 
         /**
-         * @var \Illuminate\Support\Collection<array-key, \App\Models\Application\Asset|\App\Models\Application\Liability> $assetsLiabilities
+         * @var Collection<array-key, Asset|Liability> $assetsLiabilities
          */
         $assetsLiabilities = $person->assets
             ->concat($person->liabilities);
@@ -95,7 +97,7 @@ class IndexApplicantData extends Data
     public static function fromBusiness(Business $business): self
     {
         /**
-         * @var \Illuminate\Support\Collection<array-key, \App\Models\Application\Asset|\App\Models\Application\Liability> $assetsLiabilities
+         * @var Collection<array-key, Asset|Liability> $assetsLiabilities
          */
         $assetsLiabilities = $business->assets
             ->concat($business->liabilities);

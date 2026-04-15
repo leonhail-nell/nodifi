@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Crm\Dashboard\Actions;
 
+use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
@@ -13,8 +15,8 @@ use Illuminate\Support\Facades\Date;
 final readonly class GetPipelineNotSettled
 {
     /**
-     * @param  \Illuminate\Support\Collection<\App\User>  $forUsers
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Application>
+     * @param  Collection<User>  $forUsers
+     * @return Collection<Application>
      */
     public function __invoke(
         Group $inBrokerGroup,

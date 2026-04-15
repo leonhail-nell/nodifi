@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Crm\Individuals\Actions\CreateIndividual;
 use App\Crm\Individuals\Exceptions\UnacknowledgedDuplicateIndividualException;
+use App\Data\FullAddress;
 use App\Jobs\Crm\SyncIndividualWithMyCrmJob;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
@@ -188,7 +189,7 @@ it('creates an individual with residential address', function () {
         ->newcrm()
         ->create();
 
-    $residentialAddress = new \App\Data\FullAddress(
+    $residentialAddress = new FullAddress(
         suburb: 'Sydney',
         state: 'NSW',
         postcode: '2000',
@@ -223,7 +224,7 @@ it('creates an individual with postal address', function () {
         ->newcrm()
         ->create();
 
-    $postalAddress = new \App\Data\FullAddress(
+    $postalAddress = new FullAddress(
         suburb: 'Melbourne',
         state: 'VIC',
         postcode: '3000',
@@ -258,7 +259,7 @@ it('creates an individual with both residential and postal addresses', function 
         ->newcrm()
         ->create();
 
-    $residentialAddress = new \App\Data\FullAddress(
+    $residentialAddress = new FullAddress(
         suburb: 'Sydney',
         state: 'NSW',
         postcode: '2000',
@@ -266,7 +267,7 @@ it('creates an individual with both residential and postal addresses', function 
         fullAddress: '123 Main Street',
     );
 
-    $postalAddress = new \App\Data\FullAddress(
+    $postalAddress = new FullAddress(
         suburb: 'Melbourne',
         state: 'VIC',
         postcode: '3000',
@@ -304,7 +305,7 @@ it('creates a complete sole trader individual with all fields', function () {
         ->newcrm()
         ->create();
 
-    $residentialAddress = new \App\Data\FullAddress(
+    $residentialAddress = new FullAddress(
         suburb: 'Brisbane',
         state: 'QLD',
         postcode: '4000',
@@ -312,7 +313,7 @@ it('creates a complete sole trader individual with all fields', function () {
         fullAddress: '789 George Street',
     );
 
-    $postalAddress = new \App\Data\FullAddress(
+    $postalAddress = new FullAddress(
         suburb: 'Brisbane',
         state: 'QLD',
         postcode: '4001',

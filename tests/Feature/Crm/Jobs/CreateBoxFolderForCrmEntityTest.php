@@ -12,6 +12,8 @@ use Lcobucci\JWT\Signer\Blake2b;
 use Lcobucci\JWT\Signer\Key\InMemory;
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\Request;
+use Saloon\Http\Response;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -84,7 +86,7 @@ it('creates a nested box folder for an organisation', function () {
 
 function assertCreateFolderWithName(MockClient $mockClient, string $name): void
 {
-    $mockClient->assertSent(fn (\Saloon\Http\Request $request, \Saloon\Http\Response $response) => $request instanceof CreateFolder
+    $mockClient->assertSent(fn (Request $request, Response $response) => $request instanceof CreateFolder
         && $request->body()->get('name') === $name
     );
 }

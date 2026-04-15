@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class PepperBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\PepperBaseRate>
+     * @var class-string<Models\PepperBaseRate>
      */
     public static $model = Models\PepperBaseRate::class;
 

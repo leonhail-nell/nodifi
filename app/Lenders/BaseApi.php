@@ -148,7 +148,7 @@ abstract class BaseApi
     }
 
     /**
-     * @throws \RuntimeException
+     * @throws RuntimeException
      */
     protected function setApiUrl(): void
     {

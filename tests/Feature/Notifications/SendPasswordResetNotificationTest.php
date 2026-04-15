@@ -16,14 +16,14 @@ use function Pest\Laravel\postJson;
 uses(TenantedTestCase::class)->group('Platform');
 
 afterEach(function () {
-    Url::useOrigin(null);
+    URL::useOrigin(null);
 });
 
 describe(User::class, function () {
     it('sends reset password notification', function () {
         Notification::fake();
 
-        Url::useOrigin('http://nodifi-portal.test');
+        URL::useOrigin('http://nodifi-portal.test');
 
         /** @var User $user */
         $user = $this->resolveActor('user');
@@ -44,7 +44,7 @@ describe(User::class, function () {
     it('sends reset password notification if no password set', function () {
         Notification::fake();
 
-        Url::useOrigin('http://nodifi-portal.test');
+        URL::useOrigin('http://nodifi-portal.test');
 
         /** @var User $user */
         $user = $this->resolveActor('user');
@@ -67,7 +67,7 @@ describe(User::class, function () {
     it('sends afx reset password notification', function () {
         Notification::fake();
 
-        Url::useOrigin('http://asset-finance-exchange.test');
+        URL::useOrigin('http://asset-finance-exchange.test');
 
         /** @var User $user */
         $user = User::factory()->afx()->active()->create();
@@ -88,7 +88,7 @@ describe(User::class, function () {
     it('sends afx reset password notification if no password set', function () {
         Notification::fake();
 
-        Url::useOrigin('http://asset-finance-exchange.test');
+        URL::useOrigin('http://asset-finance-exchange.test');
 
         /** @var User $user */
         $user = User::factory()->afx()->active()->create([
@@ -111,7 +111,7 @@ describe(User::class, function () {
     it('sends introducer portal reset password notification', function () {
         Notification::fake();
 
-        Url::useOrigin('http://portal.introducer.test');
+        URL::useOrigin('http://portal.introducer.test');
 
         /** @var User $user */
         $user = User::factory()->introducer()->active()->create();
@@ -132,7 +132,7 @@ describe(User::class, function () {
     it('sends introducer portal account created notification if no password set', function () {
         Notification::fake();
 
-        Url::useOrigin('http://portal.introducer.test');
+        URL::useOrigin('http://portal.introducer.test');
 
         /** @var User $user */
         $user = User::factory()->introducer()->active()->create([

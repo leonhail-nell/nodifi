@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static void hasSent(array|\Closure $sendable)
  * @method static \Illuminate\Support\Collection smsOf(array|\Closure $sendable)
  *
- * @see \App\Nodifi\SMS\FakeSendSMS
+ * @see FakeSendSMS
  */
 class SmsSender extends Facade
 {

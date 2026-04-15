@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Http;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer;
 use Lcobucci\JWT\Signer\Key\InMemory;
+use PHPUnit\Framework\MockObject\MockObject;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\InvokesActions;
@@ -29,7 +30,7 @@ uses(
 describe(AssociateAttachments::class, function () {
     it('dispatches attachments to be fetched and stored in box', function () {
         app()->singleton(Configuration::class, function () {
-            /** @var \Lcobucci\JWT\Signer&\PHPUnit\Framework\MockObject\MockObject $signer */
+            /** @var Signer&MockObject $signer */
             $signer = spy(Signer::class);
             $key = InMemory::plainText('private');
 
@@ -84,7 +85,7 @@ describe(AssociateAttachments::class, function () {
         test()->freezeTime();
 
         app()->singleton(Configuration::class, function () {
-            /** @var \Lcobucci\JWT\Signer&\PHPUnit\Framework\MockObject\MockObject $signer */
+            /** @var Signer&MockObject $signer */
             $signer = spy(Signer::class);
             $key = InMemory::plainText('private');
 
@@ -107,7 +108,7 @@ describe(AssociateAttachments::class, function () {
             ]),
         ]);
 
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->withLoan()->withBox()->create()->load('box');
 
         $traveler = LixiTraveler::make()->setApplication(

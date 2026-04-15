@@ -30,12 +30,12 @@ final readonly class QuoteSettingData
         public string $creditDefaults,
         public string $previousBankrupt,
         public string $residentialStatus,
-        /** @param  \Illuminate\Support\Collection<array-key, \App\Documents\DataTransferObjects\Quotes\QuoteResultsData>  $selectedLenders */
+        /** @param  Collection<array-key, QuoteResultsData>  $selectedLenders */
         public Collection $selectedLenders,
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, string>  $selectedLenders
+     * @param  Collection<array-key, string>  $selectedLenders
      */
     public static function fromQuoteSettingAndLenders(QuoteSetting $quoteSetting, Collection $selectedLenders): static
     {

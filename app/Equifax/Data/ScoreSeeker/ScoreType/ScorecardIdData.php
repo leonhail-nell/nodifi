@@ -14,7 +14,7 @@ use Spatie\LaravelData\Attributes\MapOutputName;
 class ScorecardIdData extends Data
 {
     public function __construct(
-        /** @var \App\Equifax\Enums\ScoreCardId[] */
+        /** @var ScoreCardId[] */
         public array $scorecardId,
     ) {}
 

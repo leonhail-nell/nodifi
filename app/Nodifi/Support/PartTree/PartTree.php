@@ -13,6 +13,7 @@ use App\Models\Application\Reference;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPartException;
 use App\Nodifi\Support\PartTree\Concerns\InteractsWithPartTree;
 use App\Nodifi\Support\PartTree\Enums\CyclicDependencyStrategy;
 use Illuminate\Support\Arr;
@@ -73,9 +74,9 @@ final readonly class PartTree
     /**
      * Get all people attached to this part tree.
      *
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Person>
+     * @return Collection<Person>
      *
-     * @throws \App\Nodifi\Support\PartTree\PartTreeException If the tree has a cyclic dependency.
+     * @throws PartTreeException If the tree has a cyclic dependency.
      */
     public function people(): Collection
     {
@@ -88,9 +89,9 @@ final readonly class PartTree
     /**
      * Get all businesses attached to this part tree.
      *
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Business>
+     * @return Collection<Business>
      *
-     * @throws \App\Nodifi\Support\PartTree\PartTreeException If the tree has a cyclic dependency.
+     * @throws PartTreeException If the tree has a cyclic dependency.
      */
     public function businesses(): Collection
     {
@@ -103,9 +104,9 @@ final readonly class PartTree
     /**
      * Get all entities attached to this part tree.
      *
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Person|\App\Models\Application\Business|\App\Models\Application\Reference>
+     * @return Collection<Person|Business|Reference>
      *
-     * @throws \App\Nodifi\Support\PartTree\PartTreeException If the tree has a cyclic dependency.
+     * @throws PartTreeException If the tree has a cyclic dependency.
      */
     public function entities(): Collection
     {
@@ -127,9 +128,9 @@ final readonly class PartTree
      *
      * @template TReturnType
      *
-     * @param  callable(\App\Models\Application\Part $part): TReturnType  $mapFn
-     * @param  callable(TReturnType $parent, TReturnType $child, \App\Models\Application\Part $part): TReturnType  $reduceFn
-     * @return \Illuminate\Support\Collection<array-key, TReturnType>
+     * @param  callable(Part $part): TReturnType  $mapFn
+     * @param  callable(TReturnType $parent, TReturnType $child, Part $part): TReturnType  $reduceFn
+     * @return Collection<array-key, TReturnType>
      */
     public function mapAndReduce(callable $mapFn, callable $reduceFn): Collection
     {
@@ -150,7 +151,7 @@ final readonly class PartTree
      * @template TWhereInstanceOf
      *
      * @param  array<array-key, class-string<TWhereInstanceOf>>  $type
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Person|\App\Models\Application\Business>
+     * @return Collection<Person|Business>
      */
     public function applicants(array|string $type = []): Collection
     {
@@ -171,9 +172,9 @@ final readonly class PartTree
     /**
      * Get all parts currently used in this part tree.
      *
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Part>
+     * @return Collection<Part>
      *
-     * @throws \App\Nodifi\Support\PartTree\PartTreeException If the tree has a cyclic dependency.
+     * @throws PartTreeException If the tree has a cyclic dependency.
      */
     public function parts(): Collection
     {
@@ -191,7 +192,7 @@ final readonly class PartTree
     /**
      * Checks if a model is in the part tree.
      *
-     * @throws \App\Nodifi\Support\PartTree\PartTreeException If the tree has a cyclic dependency.
+     * @throws PartTreeException If the tree has a cyclic dependency.
      */
     public function has(Individual|Business|Person|Organisation|Reference|null $model): bool
     {
@@ -215,7 +216,7 @@ final readonly class PartTree
     /**
      * A builder for adding a part to the tree.
      *
-     * @throws \App\Nodifi\Support\AddApplicationPart\AddApplicationPartException If adding the entity would cause a cyclic dependency.
+     * @throws AddApplicationPartException If adding the entity would cause a cyclic dependency.
      */
     public function add(Person|Business|Reference $child): AddApplicationPart
     {
@@ -231,7 +232,7 @@ final readonly class PartTree
     /**
      * Removes a part from the tree.
      *
-     * @throws \App\Nodifi\Support\PartTree\PartTreeException If the part is not in the tree.
+     * @throws PartTreeException If the part is not in the tree.
      */
     public function remove(Part $part): void
     {
@@ -276,8 +277,8 @@ final readonly class PartTree
      *
      * @template TReturnType
      *
-     * @param  callable(\App\Models\Application\Part $part): TReturnType  $mapFn
-     * @param  callable(TReturnType $parent, TReturnType $child, \App\Models\Application\Part $part): TReturnType  $reduceFn
+     * @param  callable(Part $part): TReturnType  $mapFn
+     * @param  callable(TReturnType $parent, TReturnType $child, Part $part): TReturnType  $reduceFn
      * @return TReturnType
      */
     private function traverse(

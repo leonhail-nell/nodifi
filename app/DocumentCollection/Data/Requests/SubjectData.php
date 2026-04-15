@@ -8,7 +8,7 @@ final readonly class SubjectData
 {
     public function __construct(
         public string $id,
-        /** @var \App\DocumentCollection\Data\Requests\RequestedDocumentData[] $requestedDocuments */
+        /** @var RequestedDocumentData[] $requestedDocuments */
         public array $requestedDocuments,
     ) {}
 

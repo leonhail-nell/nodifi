@@ -88,7 +88,7 @@ it('can accept null primary applicant first name', function () {
     $application = Application::factory()->create();
 
     tap($application->people()->create(['last_name' => 'Doe']), function (Person $person) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 1]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
@@ -100,7 +100,7 @@ it('can accept null primary applicant last name', function () {
     $application = Application::factory()->create();
 
     tap($application->people()->create(['first_name' => 'John']), function (Person $person) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 1]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
@@ -112,7 +112,7 @@ it('can accept blank primary applicant last name and first name', function () {
     $application = Application::factory()->create();
 
     tap($application->people()->create(['first_name' => ' ', 'last_name' => ' ']), function (Person $person) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 1]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
@@ -123,7 +123,7 @@ it('can accept null primary applicant last name and first name', function () {
     $application = Application::factory()->create();
 
     tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 1]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
@@ -135,7 +135,7 @@ it('can accept primary applicant last name and first name', function () {
     $application = Application::factory()->create();
 
     tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 1]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
@@ -147,13 +147,13 @@ it('can accept primary applicant and non primary applicant', function () {
     $application = Application::factory()->create();
 
     tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 1]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
 
     tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 2]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
@@ -165,13 +165,13 @@ it('can accept null primary applicant name even with non primary applicant', fun
     $application = Application::factory()->create();
 
     tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 1]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
 
     tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 2]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
@@ -183,13 +183,13 @@ it('can accept primary applicant and non borrowing spouse', function () {
     $application = Application::factory()->create();
 
     tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 1]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
 
     tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 2]);
         $part->kind()->associate(Kind::make(['id' => '3-6']))->save();
     });
@@ -201,13 +201,13 @@ it('can accept null primary applicant name even with non borrowing spouse', func
     $application = Application::factory()->create();
 
     tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 1]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
 
     tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 2]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
@@ -219,7 +219,7 @@ it('can accept primary applicant business name', function () {
     $application = Application::factory()->create();
 
     tap($application->businesses()->create(['business_legal_name' => 'ABC Company']), function (Business $business) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $business->parentParts()->create(['priority' => 1]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
@@ -231,7 +231,7 @@ it('can accept null primary applicant business name', function () {
     $application = Application::factory()->create();
 
     tap($application->businesses()->create(['business_legal_name' => null]), function (Business $business) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $business->parentParts()->create(['priority' => 1]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
@@ -243,7 +243,7 @@ it('can accept blank primary applicant business name', function () {
     $application = Application::factory()->create();
 
     tap($application->businesses()->create(['business_legal_name' => ' ']), function (Business $business) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $business->parentParts()->create(['priority' => 1]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
@@ -252,7 +252,7 @@ it('can accept blank primary applicant business name', function () {
 });
 
 it('handles missing primary applicant when fetching name', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
 
     $this->assertNull($application->applicationName());
@@ -263,7 +263,7 @@ it('will return the correct value of app loan type', function (
     string $businessPurposes,
     string $expected,
 ) {
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->create();
     $application->loan()->create([
         'loan_type' => $loanType,
@@ -285,7 +285,7 @@ it('will return the correct primary applicant if the loan kind is sole trader', 
     $application->loan()->create(['loan_type' => 'Asset Finance', 'kind_id' => '2-6']);
 
     tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 1]);
         $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
     });
@@ -368,7 +368,7 @@ it('correctly gets selection lender quote algo relationship', function (
 })->with('selectionLenderProvider');
 
 it('determines consumer individual', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
     $applicant = Person::factory()->primaryPerson()->applicant()->create();
 
@@ -381,7 +381,7 @@ it('determines consumer individual', function () {
 });
 
 it('determines consumer joint app type', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
     $applicant = Person::factory()->primaryPerson()->applicant()->create();
     $secondary = Person::factory()->secondaryPerson()->applicant()->create();
@@ -401,7 +401,7 @@ it('handles consumer app type where no people are present', function () {
 });
 
 it('determines consumer individual nbs app type', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
     $applicant = Person::factory()->primaryPerson()->applicant()->create();
     $nbs = Person::factory()->nonBorrowingSpouse()->create();
@@ -420,7 +420,7 @@ it('determines consumer individual nbs app type', function () {
  * receive no part whatsoever. The app can be converted, if it can be loaded...
  */
 it('determines consumer individual nbs app type when there are more than two people', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
     [$applicant, $nbs, $party3, $party4] = [
         Person::factory()->primaryPerson()->applicant()->create(),
@@ -446,7 +446,7 @@ it('determines primary business', function () {
         Business::factory()->commercialCompany()->create()->isPrimaryBusiness()
     );
 
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
     $application->businesses()->save($primary);
 
@@ -456,7 +456,7 @@ it('determines primary business', function () {
 });
 
 it('identifies commercial application types', function (string $state, callable $type) {
-    /** @var \App\Models\Application\Loan */
+    /** @var Loan */
     $loan = Loan::factory()->states(['withApplication', $state])->create();
     $loan->load([
         'application.businesses.parentParts',
@@ -467,7 +467,7 @@ it('identifies commercial application types', function (string $state, callable 
 })->with('commercialApplicationTypeProvider');
 
 it('identifies a commercial application', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
     $application->loan()->create([
         'finance_for_business_purposes' => 'Yes',
@@ -478,7 +478,7 @@ it('identifies a commercial application', function () {
 });
 
 it('identifies a consumer application', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
     $application->loan()->create([
         'finance_for_business_purposes' => 'No',
@@ -489,7 +489,7 @@ it('identifies a consumer application', function () {
 });
 
 it('identifies consumer application when loan is missing', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
 
     $this->assertNull($application->loan);
@@ -498,7 +498,7 @@ it('identifies consumer application when loan is missing', function () {
 });
 
 it('defaults to company trustee application type when there is no trustee', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
     $application->loan()->save(Loan::factory()->commercial()->trust()->make());
     $trust = $application->businesses()->save(Business::factory()->trust()->make());
@@ -519,7 +519,7 @@ it('uses correct security type', function (string $kindId, string $securityType)
 })->with('purchaseKindProvider');
 
 it('identifies storage path for application files', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->make(['guid' => 'testing-app']);
 
     $this->assertSame('files/testing-app', $application->file_path);
@@ -553,7 +553,7 @@ it('identifies if the application is commercial individual', function (
     string $financeForBusinessPurposes,
     bool $expected,
 ) {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
 
     $application->loan()->save(
@@ -571,7 +571,7 @@ it('identifies if the application is not commercial individual', function (
     string $financeForBusinessPurposes,
     bool $expected,
 ) {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
 
     $application->loan()->save(
@@ -585,10 +585,10 @@ it('identifies if the application is not commercial individual', function (
 })->with('notCommercialIndividualProvider');
 
 it('determines user can access application', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->owned()->create();
 
-    /** @var \App\User */
+    /** @var User */
     $user = $application->users()->create(User::factory()->make()->toArray());
 
     $this->assertTrue($application->accessibleToUser($user));
@@ -596,10 +596,10 @@ it('determines user can access application', function () {
 });
 
 it('determines user cannot access application', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->owned()->create();
 
-    /** @var \App\User */
+    /** @var User */
     $user = User::factory()->create();
 
     $this->assertFalse($application->accessibleToUser($user));
@@ -607,10 +607,10 @@ it('determines user cannot access application', function () {
 });
 
 it('does not allow the user to access an application when they are only attached to other applications', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->owned()->create();
 
-    /** @var \App\User */
+    /** @var User */
     $user = User::factory()->create();
 
     Application::factory()
@@ -693,7 +693,7 @@ it('returns active lender submission', function () {
 });
 
 it('identifies employment linked to an application', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
 
     $application->incomes()->saveMany([

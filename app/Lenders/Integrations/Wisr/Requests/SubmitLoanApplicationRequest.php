@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\Wisr\Requests;
 use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
+use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Models\Application\LenderSubmission;
 use Saloon\Contracts\Body\HasBody;
@@ -19,7 +20,7 @@ final class SubmitLoanApplicationRequest extends AuthenticatedLenderRequest impl
 
     protected ?string $connector = WisrConnector::class;
 
-    /** @var \App\Lenders\Integrations\Wisr\Credentials\Wisr */
+    /** @var Wisr */
     protected Credentials $credentials;
 
     protected Method $method = Method::POST;

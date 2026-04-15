@@ -74,7 +74,7 @@ class MacquarieConsumerApplicationTestSeeder extends Seeder
         $saleType = 'Private Sale';
 
         // Application
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()
             ->withCommitments()
             ->withFlowStatuses()
@@ -164,7 +164,7 @@ class MacquarieConsumerApplicationTestSeeder extends Seeder
             ])
         );
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $secondary = $application->people()->save(
             Person::factory()->secondaryPerson()->create([
                 'middle_name' => 'FFFPPPFFFPFP RSONE', // Used for credit checks in the Plenti uat API.
@@ -188,7 +188,7 @@ class MacquarieConsumerApplicationTestSeeder extends Seeder
             ])
         );
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $nonBorrower = $application->people()->save(
             Person::factory()->nonBorrowingSpouse()->create([
                 'kind_id' => (string) PersonKind::individual(),

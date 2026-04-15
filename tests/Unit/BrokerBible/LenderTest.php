@@ -233,7 +233,7 @@ class LenderTest extends KnowledgeTestCase
     #[Test]
     public function it_scopes_for_appendices(): void
     {
-        /** @var \App\Models\Knowledge\Lender $lender */
+        /** @var Lender $lender */
         $lender = Lender::factory()->create();
 
         tap(Lender::forAppendices()->get(), function (Collection $queried) use ($lender) {
@@ -247,7 +247,7 @@ class LenderTest extends KnowledgeTestCase
     #[Test]
     public function it_scopes_for_other_income(): void
     {
-        /** @var \App\Models\Knowledge\Lender $lender */
+        /** @var Lender $lender */
         $lender = Lender::factory()->create();
         $lender->facets()->createMany([
             ['loan_type' => 'Other Income', 'type' => 'age-pension'],
@@ -267,7 +267,7 @@ class LenderTest extends KnowledgeTestCase
     #[Test]
     public function it_scopes_for_classification(): void
     {
-        /** @var \App\Models\Knowledge\Lender $lender */
+        /** @var Lender $lender */
         $lender = Lender::factory()->create();
         $lender->facets()->createMany([
             ['classification' => Category::Health],
@@ -287,7 +287,7 @@ class LenderTest extends KnowledgeTestCase
     #[Test]
     public function it_scopes_for_industry(): void
     {
-        /** @var \App\Models\Knowledge\Lender $lender */
+        /** @var Lender $lender */
         $lender = Lender::factory()->create();
         $lender->facets()->createMany([
             ['industry' => Industry::AlliedHealth],
@@ -308,7 +308,7 @@ class LenderTest extends KnowledgeTestCase
     #[Test]
     public function it_filters_for_knowledge(string $key, ?string $filter, bool $show, bool $expected): void
     {
-        /** @var \App\Models\Knowledge\Lender */
+        /** @var Lender */
         $lender = Lender::factory()->create([
             $key => $show,
         ]);

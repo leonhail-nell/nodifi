@@ -6,11 +6,12 @@ use App\Crm\Enums\TaggedRole;
 use App\Crm\Organisations\Http\Controllers\BulkEditOrganisationsController;
 use App\Models\Crm\Organisation;
 use App\User;
+use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\postJson;
 
-uses(Tests\TenantedTestCase::class);
+uses(TenantedTestCase::class);
 
 describe(BulkEditOrganisationsController::class, function () {
     it('returns zero affected as roles are computed from relationships', function () {

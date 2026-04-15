@@ -12,7 +12,7 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class)->group('Calculators', 'AmortisationCalculator');
 
 /**
- * @param  (callable(): \App\Nodifi\Enum\Values\LoanType)  $loanType
+ * @param  (callable(): LoanType)  $loanType
  */
 it('maps amortisation calculator type to loan type', function (
     ?ProductType $calculatorType,

@@ -15,7 +15,7 @@ class IntroducersData extends Data
 {
     public function __construct(
         public ?OrganisationIntroducerData $soleTraderIntroducerGroup,
-        /** @var \App\Crm\Individuals\Data\Responses\IndividualIntroducerData[] */
+        /** @var IndividualIntroducerData[] */
         public array $introducerUsers,
     ) {}
 

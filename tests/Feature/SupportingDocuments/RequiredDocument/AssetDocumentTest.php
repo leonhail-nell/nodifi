@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\SupportingDocuments\RequiredDocument;
 
+use App\Models\Application\Asset;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
@@ -10,7 +11,7 @@ use PHPUnit\Framework\Attributes\Test;
 abstract class AssetDocumentTest extends RequiredDocumentTest
 {
     /**
-     * @param  callable(): \App\Models\Application\Asset  $owner
+     * @param  callable(): Asset  $owner
      */
     #[DataProvider('requirementProvider')]
     #[Test]

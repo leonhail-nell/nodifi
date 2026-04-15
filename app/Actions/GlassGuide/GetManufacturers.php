@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\GlassGuide;
 
+use App\Data\GlassGuide\ManufacturerData;
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use App\Nodifi\GlassGuide\Contracts\Client;
 use Illuminate\Cache\Repository as CacheRepository;
@@ -19,7 +20,7 @@ class GetManufacturers
     ) {}
 
     /**
-     * @return \App\Data\GlassGuide\ManufacturerData[] Car manufacturers from Glass's Guide.
+     * @return ManufacturerData[] Car manufacturers from Glass's Guide.
      */
     public function __invoke(GlassGuidePageRequest $request): array
     {

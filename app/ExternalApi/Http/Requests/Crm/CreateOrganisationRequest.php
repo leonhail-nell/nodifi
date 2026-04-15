@@ -25,7 +25,7 @@ class CreateOrganisationRequest extends ClientTokenRequest
             /**
              * The organisation's entity type.
              *
-             * @var \App\ExternalApi\Enums\Business
+             * @var Business
              */
             'entityType' => [
                 'required',
@@ -35,7 +35,7 @@ class CreateOrganisationRequest extends ClientTokenRequest
             /**
              * The type of trust. Required if entityType is "Trust".
              *
-             * @var \App\Enums\TrustType|null
+             * @var TrustType|null
              */
             'trustType' => [
                 'nullable',

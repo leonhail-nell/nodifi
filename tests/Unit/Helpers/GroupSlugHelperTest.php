@@ -7,6 +7,7 @@ use App\Mail\SendMail;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Theme;
+use App\User;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
@@ -43,10 +44,10 @@ class GroupSlugHelperTest extends TenantedTestCase
     #[Test]
     public function should_return_a_valid_active_theme_slug_from_application(): void
     {
-        /** @var \App\Models\Application\Theme */
+        /** @var Theme */
         $emailTheme = Theme::factory()->create();
 
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->grouped()->create();
 
         $application->group->activeEmailTheme()->associate($emailTheme);
@@ -59,7 +60,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     #[Test]
     public function should_return_null_when_no_active_theme_slug_is_found_from_application(): void
     {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->grouped()->create();
 
         $this->assertNull(getGroupSlug([
@@ -70,10 +71,10 @@ class GroupSlugHelperTest extends TenantedTestCase
     #[Test]
     public function should_return_authenticated_users_group_active_email_theme_slug_when_application_is_not_present(): void
     {
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->withEmailTheme()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = $this->resolveActor('admin');
 
         $user->groups()->sync([$group->id]);
@@ -86,7 +87,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     #[Test]
     public function should_return_null_when_group_is_not_set_to_authenticated_user(): void
     {
-        /** @var \App\User */
+        /** @var User */
         $user = $this->resolveActor('admin');
 
         Auth::login($user);
@@ -99,7 +100,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     {
         $group = Group::factory()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = $this->resolveActor('admin');
 
         $user->groups()->sync([$group->id]);
@@ -118,18 +119,18 @@ class GroupSlugHelperTest extends TenantedTestCase
     #[Test]
     public function should_prioritise_application_group_slug_when_authenticated_user_and_application_are_present(): void
     {
-        /** @var \App\Models\Application\Theme */
+        /** @var Theme */
         $appEmailTheme = Theme::factory()->create();
 
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->grouped()->create();
 
         $application->group->activeEmailTheme()->associate($appEmailTheme);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->withEmailTheme()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = $this->resolveActor('admin');
 
         $user->groups()->sync([$group->id]);
@@ -144,13 +145,13 @@ class GroupSlugHelperTest extends TenantedTestCase
     #[Test]
     public function should_return_authenticated_users_first_group_active_email_theme_slug_when_application_is_not_present(): void
     {
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->withEmailTheme()->create();
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group2 = Group::factory()->withEmailTheme()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = $this->resolveActor('admin');
 
         $user->groups()->sync([$group->id, $group2->id]);
@@ -163,12 +164,12 @@ class GroupSlugHelperTest extends TenantedTestCase
     #[Test]
     public function should_have_mail_config_based_on_group_slug(): void
     {
-        /** @var \App\Models\Application\Theme */
+        /** @var Theme */
         $emailTheme = Theme::factory()->create([
             'mail_config' => 'mail.testing',
         ]);
 
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->grouped()->create();
 
         $application->group->activeEmailTheme()->associate($emailTheme);
@@ -182,12 +183,12 @@ class GroupSlugHelperTest extends TenantedTestCase
     #[Test]
     public function should_have_empty_mail_config_based_on_group_slug_when_mail_config_string_is_not_yet_configured(): void
     {
-        /** @var \App\Models\Application\Theme */
+        /** @var Theme */
         $emailTheme = Theme::factory()->create([
             'mail_config' => 'mail.ImAnInvalidConfigString',
         ]);
 
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->grouped()->create();
 
         $application->group->activeEmailTheme()->associate($emailTheme);
@@ -201,20 +202,20 @@ class GroupSlugHelperTest extends TenantedTestCase
     #[Test]
     public function should_have_mail_config_from_prioritised_application_group_slug_when_authenticated_user_and_application_are_present(): void
     {
-        /** @var \App\Models\Application\Theme */
+        /** @var Theme */
         $appEmailTheme = Theme::factory()->create([
             'mail_config' => 'mail.testing',
         ]);
 
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->grouped()->create();
 
         $application->group->activeEmailTheme()->associate($appEmailTheme);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->withEmailTheme()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = $this->resolveActor('admin');
 
         $user->groups()->sync([$group->id]);
@@ -230,19 +231,19 @@ class GroupSlugHelperTest extends TenantedTestCase
     #[Test]
     public function should_have_mail_config_from_authenticated_users_first_group_active_email_theme_slug_when_application_is_not_present(): void
     {
-        /** @var \App\Models\Application\Theme */
+        /** @var Theme */
         $theme = Theme::factory()->create([
             'mail_config' => 'mail.testing',
         ]);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->create();
         $group->activeEmailTheme()->associate($theme)->save();
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group2 = Group::factory()->withEmailTheme()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = $this->resolveActor('admin');
 
         $user->groups()->sync([$group->id, $group2->id]);
@@ -260,19 +261,19 @@ class GroupSlugHelperTest extends TenantedTestCase
     {
         Mail::fake();
 
-        /** @var \App\Models\Application\Theme */
+        /** @var Theme */
         $theme = Theme::factory()->create([
             'mail_config' => 'mail.testing',
         ]);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->create();
         $group->activeEmailTheme()->associate($theme)->save();
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group2 = Group::factory()->withEmailTheme()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = $this->resolveActor('admin');
 
         $user->groups()->sync([$group->id, $group2->id]);
@@ -304,20 +305,20 @@ class GroupSlugHelperTest extends TenantedTestCase
     {
         Mail::fake();
 
-        /** @var \App\Models\Application\Theme */
+        /** @var Theme */
         $appEmailTheme = Theme::factory()->create([
             'mail_config' => 'mail.testing',
         ]);
 
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->grouped()->create();
 
         $application->group->activeEmailTheme()->associate($appEmailTheme);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->withEmailTheme()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = $this->resolveActor('admin');
 
         $user->groups()->sync([$group->id]);
@@ -355,15 +356,15 @@ class GroupSlugHelperTest extends TenantedTestCase
             'mail.from.nodifi.name' => 'Nodifi Testing',
         ]);
 
-        /** @var \App\Models\Application\Theme */
+        /** @var Theme */
         $appEmailTheme = Theme::factory()->create();
 
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->grouped()->create();
 
         $application->group->activeEmailTheme()->associate($appEmailTheme);
 
-        /** @var \App\User */
+        /** @var User */
         $user = $this->resolveActor('admin');
 
         Auth::login($user);
@@ -397,17 +398,17 @@ class GroupSlugHelperTest extends TenantedTestCase
             'mail.from.nodifi.name' => 'Nodifi Testing',
         ]);
 
-        /** @var \App\Models\Application\Theme */
+        /** @var Theme */
         $theme = Theme::factory()->create();
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->create();
         $group->activeEmailTheme()->associate($theme)->save();
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group2 = Group::factory()->withEmailTheme()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = $this->resolveActor('admin');
 
         $user->groups()->sync([$group->id, $group2->id]);

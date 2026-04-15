@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class QuoteLender extends Model
 {
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Quotes\Models\QuoteLenderVariable, $this>
+     * @return HasMany<QuoteLenderVariable, $this>
      */
     public function quoteLenderVariables(): HasMany
     {

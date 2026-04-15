@@ -12,6 +12,7 @@ use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Models\Application\Reference;
+use Illuminate\Database\Eloquent\Model;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
@@ -45,7 +46,7 @@ class RelationshipsTest extends TenantedTestCase
     #[Test]
     public function it_correctly_relates_resources_and_kinds(string $relationship, string $kindId, string $model): void
     {
-        /** @var \Illuminate\Database\Eloquent\Model $related */
+        /** @var Model $related */
         $related = $model::factory()->create([
             'kind_id' => $kind = Kind::make()->forceFill(['id' => $kindId]),
         ]);
@@ -57,7 +58,7 @@ class RelationshipsTest extends TenantedTestCase
     #[Test]
     public function it_correctly_resolves_parent_and_child_relationships(): void
     {
-        /** @var \App\Models\Application\Kind $kind */
+        /** @var Kind $kind */
         $kind = Kind::factory()->create([
             'parent_kind_id' => ($kindParent = Kind::factory()->create())->id,
         ]);

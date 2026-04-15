@@ -9,6 +9,7 @@ use App\Models\Application\KycLookup;
 use App\Nodifi\Enum\Kyc\SimpleKyc\ReportType;
 use App\Nodifi\SimpleKyc\Verify\Contracts\Client;
 use App\Nodifi\SimpleKyc\Verify\Resources\GetReportResponse;
+use App\Nodifi\SimpleKyc\Verify\Resources\Report;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -31,7 +32,7 @@ class SimpleKycPdfReport
 
     private function report(KycLookup $lookup): GetReportResponse
     {
-        /** @var \App\Nodifi\SimpleKyc\Verify\Resources\Report|null */
+        /** @var Report|null */
         $report = collect(
             $this->client->getAllReports($lookup->external_reference)->data
         )->first->isMainReport();

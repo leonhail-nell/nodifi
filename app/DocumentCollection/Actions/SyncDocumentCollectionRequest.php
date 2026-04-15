@@ -17,8 +17,8 @@ use Illuminate\Support\Facades\DB;
 final readonly class SyncDocumentCollectionRequest
 {
     /**
-     * @param  \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>  $individuals
-     * @param  \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>  $entities
+     * @param  Collection<SubjectData>  $individuals
+     * @param  Collection<SubjectData>  $entities
      */
     public function __invoke(
         DocumentCollectionRequest $documentCollectionRequest,

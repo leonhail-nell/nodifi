@@ -26,7 +26,7 @@ class EquifaxApplyData extends Data
     }
 
     /**
-     * @throws \App\Equifax\Exceptions\EquifaxClientException
+     * @throws EquifaxClientException
      */
     private static function ensureValidResponse(string $xml)
     {

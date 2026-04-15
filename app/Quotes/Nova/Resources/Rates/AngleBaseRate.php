@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class AngleBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\AngleBaseRate>
+     * @var class-string<Models\AngleBaseRate>
      */
     public static $model = Models\AngleBaseRate::class;
 

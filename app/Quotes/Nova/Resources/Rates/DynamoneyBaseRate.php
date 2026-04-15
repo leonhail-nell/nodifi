@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class DynamoneyBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\DynamoneyBaseRate>
+     * @var class-string<Models\DynamoneyBaseRate>
      */
     public static $model = Models\DynamoneyBaseRate::class;
 

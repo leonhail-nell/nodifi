@@ -578,7 +578,7 @@ describe(CreateReferralController::class, function () {
         Storage::assertExists("/leads/{$lead->id}/photo.jpg");
 
         Bus::assertDispatched(UploadReferralFilesToBox::class, function (UploadReferralFilesToBox $job) use ($lead) {
-            return (new \ReflectionProperty($job, 'lead'))->getValue($job)->is($lead);
+            return (new ReflectionProperty($job, 'lead'))->getValue($job)->is($lead);
         });
     });
 
@@ -781,7 +781,7 @@ describe(CreateReferralController::class, function () {
         Storage::assertExists("/leads/{$lead->id}/document.pdf");
 
         Bus::assertDispatched(UploadReferralFilesToBox::class, function (UploadReferralFilesToBox $job) use ($lead) {
-            return (new \ReflectionProperty($job, 'lead'))->getValue($job)->is($lead);
+            return (new ReflectionProperty($job, 'lead'))->getValue($job)->is($lead);
         });
     });
 

@@ -15,6 +15,7 @@ use App\Models\Evaluations\Turn;
 use Aws\BedrockRuntime\BedrockRuntimeClient;
 use Aws\MockHandler;
 use Aws\Result;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -229,7 +230,7 @@ it('fails when evaluation run does not exist', function () {
     $this
         ->artisan('insights:run-evaluators', ['evaluation-run-id' => '999999'])
         ->assertFailed();
-})->throws(Illuminate\Database\Eloquent\ModelNotFoundException::class);
+})->throws(ModelNotFoundException::class);
 
 it('fails when evaluation run has no evaluators', function () {
     $dataset = Dataset::factory()->create();

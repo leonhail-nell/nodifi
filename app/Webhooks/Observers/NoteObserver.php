@@ -19,7 +19,7 @@ use Ramsey\Uuid\UuidInterface;
 final class NoteObserver extends ConditionalWebhookObserver
 {
     /**
-     * @use DispatchesWebhook<\App\Models\Application\Note>
+     * @use DispatchesWebhook<Note>
      */
     use DispatchesWebhook;
 

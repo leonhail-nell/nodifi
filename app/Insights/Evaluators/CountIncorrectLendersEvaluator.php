@@ -10,6 +10,7 @@ use App\Insights\Data\EvaluatorTurnData;
 use App\Insights\Enums\Evaluator;
 use App\Insights\Enums\LlmModel;
 use Aws\BedrockRuntime\BedrockRuntimeClient;
+use Aws\Result;
 use Illuminate\Support\Collection;
 
 final readonly class CountIncorrectLendersEvaluator implements EvaluatesExample
@@ -41,7 +42,7 @@ final readonly class CountIncorrectLendersEvaluator implements EvaluatesExample
     /**
      * @param  Collection<int, EvaluatorTurnData>  $turns
      */
-    private function runLlmJudge(Collection $turns): \Aws\Result
+    private function runLlmJudge(Collection $turns): Result
     {
         $prompt = $this->buildJudgePrompt($turns);
 

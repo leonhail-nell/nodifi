@@ -30,7 +30,7 @@ class EducationExpenseData extends Data
     }
 
     /**
-     * @param  Collection<string, \App\Nodifi\Money\Money>  $livingExpenses
+     * @param  Collection<string, Money>  $livingExpenses
      */
     public static function fromLivingExpenses(?Collection $livingExpenses): self
     {

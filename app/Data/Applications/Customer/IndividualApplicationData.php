@@ -9,6 +9,7 @@ use App\BankStatements\Data\Responses\ClientExistingRequestRowData;
 use App\Data\Data;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationUser;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use DateTimeImmutable;
@@ -21,9 +22,9 @@ final class IndividualApplicationData extends Data
         public string $id,
         public string $guid,
         public ApplicationStatus $status,
-        /** @var \App\ApplicationForms\RoleTree\Data\Responses\NodeData[] $nodeData */
+        /** @var NodeData[] $nodeData */
         public array $applicants,
-        /** @var \App\BankStatements\Data\Responses\ClientExistingRequestRowData[] $existingRequests */
+        /** @var ClientExistingRequestRowData[] $existingRequests */
         public array $bankStatementRequests,
         public bool $isSoleTrader,
         public bool $factFindLocked,
@@ -39,7 +40,7 @@ final class IndividualApplicationData extends Data
             Kinds\Part::nonBorrowingSpouse(),
         ])->get();
 
-        /** @var \App\Models\Application\Person|null $person */
+        /** @var Person|null $person */
         $person = $applicationUser->person;
 
         return new self(

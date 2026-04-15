@@ -15,7 +15,7 @@ use Illuminate\Support\Str;
 final class UploadMultipleDocument extends ApplicationSubmission
 {
     /**
-     * @throws \App\Lenders\Integrations\Money3\Exceptions\LoanApplicationException
+     * @throws LoanApplicationException
      */
     public function execute(): void
     {
@@ -23,7 +23,7 @@ final class UploadMultipleDocument extends ApplicationSubmission
     }
 
     /**
-     * @throws \App\Lenders\Integrations\Money3\Exceptions\LoanApplicationException
+     * @throws LoanApplicationException
      */
     public function ensureValidAction(): self
     {
@@ -41,7 +41,7 @@ final class UploadMultipleDocument extends ApplicationSubmission
     }
 
     /**
-     * @throws \App\Lenders\Integrations\Money3\Exceptions\LoanApplicationException
+     * @throws LoanApplicationException
      */
     private function makeRequest(): void
     {

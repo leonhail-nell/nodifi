@@ -13,15 +13,15 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 it('identifies the bid filename', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
 
-    /** @var \App\Models\Application\Person $primaryPerson */
+    /** @var Person $primaryPerson */
     $primaryPerson = $application->people()->save(
         Person::factory()->primaryPerson()->make()
     );
 
-    /** @var \App\Models\Application\Part $partPriorityOne */
+    /** @var Part $partPriorityOne */
     $partPriorityOne = $application->parts()->save(
         Part::factory()->individualPriority1()->make()
     );
@@ -40,10 +40,10 @@ it('identifies the bid filename', function () {
 });
 
 it('identifies bid borrowers', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->create();
 
-    /** @var \App\Models\Application\Person $primaryPerson */
+    /** @var Person $primaryPerson */
     $primaryPerson = $application->people()->save(
         Person::factory()->primaryPerson()->make([
             'first_name' => 'Jane',
@@ -52,7 +52,7 @@ it('identifies bid borrowers', function () {
         ])
     );
 
-    /** @var \App\Models\Application\Part $part */
+    /** @var Part $part */
     $part = $application->parts()->save(
         Part::factory()->individualPriority1()->make()
     );

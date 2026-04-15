@@ -21,7 +21,7 @@ abstract class ApplicationSubmission extends TenantedTestCase
         MoneyPlaceSeeder::class,
     ];
 
-    /** @var \App\Lenders\Integrations\MoneyPlace\Travelers\SubmissionTraveler */
+    /** @var SubmissionTraveler */
     protected $traveler;
 
     protected function setUp(): void

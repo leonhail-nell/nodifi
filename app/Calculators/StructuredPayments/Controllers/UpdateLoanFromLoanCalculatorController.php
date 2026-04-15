@@ -7,6 +7,7 @@ namespace App\Calculators\StructuredPayments\Controllers;
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\StructuredPayments\Actions\UpdateLoanFromLoanCalculator;
+use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\StructuredPayments\Requests\CalculateStructuredPaymentsRequest;
 use App\Models;
 use Illuminate\Http\Response;
@@ -22,7 +23,7 @@ class UpdateLoanFromLoanCalculatorController
             return response(status: Response::HTTP_NOT_FOUND);
         }
 
-        /** @var \App\Calculators\StructuredPayments\Data\AmortisationFormData */
+        /** @var AmortisationFormData */
         $data = CalculatorInput::fromCalculatorInputRequest(
             $request->all(),
             CalculatorType::AmortisationCalculator,

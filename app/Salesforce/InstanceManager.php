@@ -14,7 +14,7 @@ use RuntimeException;
 
 class InstanceManager
 {
-    /** @var array<string, \App\Salesforce\SalesforceApi> */
+    /** @var array<string, SalesforceApi> */
     private array $instances = [];
 
     public function __construct(
@@ -93,7 +93,7 @@ class InstanceManager
     }
 
     /**
-     * @throws \RuntimeException
+     * @throws RuntimeException
      */
     protected function ensureValidConfig(array $config): bool
     {

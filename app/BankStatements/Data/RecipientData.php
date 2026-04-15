@@ -13,7 +13,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 final class RecipientData extends Data
 {
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\BankStatements\Data\ExistingRequestData>  $existingRequests
+     * @param  Collection<array-key, ExistingRequestData>  $existingRequests
      */
     public function __construct(
         public string $id,
@@ -21,7 +21,7 @@ final class RecipientData extends Data
         public string $phone,
         public string $email,
         public bool $hasValidPrivacyStatement,
-        /** @var \Illuminate\Support\Collection<array-key, \App\BankStatements\Data\ExistingRequestData> $existingRequests */
+        /** @var Collection<array-key, ExistingRequestData> $existingRequests */
         public Collection $existingRequests,
     ) {}
 

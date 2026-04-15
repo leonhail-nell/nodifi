@@ -1,6 +1,10 @@
 <?php
 
+use App\Http\Helpers\JsonApi\Resources;
+use App\Nodifi\Facades\NodifiData;
+use Barryvdh\Snappy\Facades\SnappyPdf;
 use Illuminate\Support\Facades\Facade;
+use Illuminate\Support\Facades\Redis;
 
 return [
     'timezone' => env('APP_TIMEZONE', 'Australia/Adelaide'),
@@ -34,9 +38,9 @@ return [
     'external_api_domain' => env('EXTERNAL_API_DOMAIN', 'nodifi.test'),
 
     'aliases' => Facade::defaultAliases()->merge([
-        'NodifiData' => App\Nodifi\Facades\NodifiData::class,
-        'PDF' => Barryvdh\Snappy\Facades\SnappyPdf::class,
-        'Redis' => Illuminate\Support\Facades\Redis::class,
-        'Resources' => App\Http\Helpers\JsonApi\Resources::class,
+        'NodifiData' => NodifiData::class,
+        'PDF' => SnappyPdf::class,
+        'Redis' => Redis::class,
+        'Resources' => Resources::class,
     ])->toArray(),
 ];

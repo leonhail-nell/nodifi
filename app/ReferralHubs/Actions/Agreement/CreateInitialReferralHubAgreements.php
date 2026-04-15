@@ -45,7 +45,7 @@ class CreateInitialReferralHubAgreements
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\ReferralHub>  $referralHubs
+     * @param  Collection<array-key, ReferralHub>  $referralHubs
      */
     private function createDefaultAgreements(Collection $referralHubs, Group $group, User $executor): void
     {

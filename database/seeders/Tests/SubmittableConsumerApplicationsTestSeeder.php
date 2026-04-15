@@ -127,7 +127,7 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
         $secondaryMaritalStatus = null;
 
         // Application
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()
             ->withCommitments()
             ->withFlowStatuses()
@@ -333,7 +333,7 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
             ])
         );
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $secondary = $application->people()->save(
             Person::factory()->consumerIndividual()->secondaryPerson()->create([
                 'kind_id' => '3-6',

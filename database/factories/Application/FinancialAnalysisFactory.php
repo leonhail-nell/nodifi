@@ -3,10 +3,11 @@
 namespace Database\Factories\Application;
 
 use App\Models\Application\Calculator;
+use App\Models\Application\FinancialAnalysis;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\FinancialAnalysis>
+ * @extends Factory<FinancialAnalysis>
  */
 class FinancialAnalysisFactory extends Factory
 {

@@ -6,10 +6,14 @@ use App\Crm\Enums\ListViewOption;
 use App\Enums\Applications\ApplicationList;
 use App\Enums\Applications\ListProduct;
 use App\Enums\Applications\ProductType;
+use App\Enums\Leads\Purpose;
 use App\Enums\LenderSlug;
 use App\Http\Controllers\Api\Application\GetApplicationsController;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\Lender;
+use App\Models\Application\Occupancy;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Date;
@@ -138,7 +142,7 @@ describe(GetApplicationsController::class, function () {
 
         // Create a lead with purpose, contact attempts and enquiry amount
         $application->leads()->create([
-            'purpose' => \App\Enums\Leads\Purpose::MotorVehicle,
+            'purpose' => Purpose::MotorVehicle,
             'contact_attempts' => 3,
             'purchase_1_purchase_price' => 50000.00,
         ]);
@@ -161,11 +165,11 @@ describe(GetApplicationsController::class, function () {
 
         // Set up address with state on primary applicant
         $primaryApplicant = $application->primaryApplicant();
-        $address = \App\Models\Application\Address::factory()->create([
+        $address = Address::factory()->create([
             'state' => 'New South Wales',
         ]);
         $occupancy = $primaryApplicant->occupancies()->create([
-            'occupancy_situation' => \App\Models\Application\Occupancy::OCCUPANCY_CURRENT,
+            'occupancy_situation' => Occupancy::OCCUPANCY_CURRENT,
         ]);
         $occupancy->address()->associate($address);
         $occupancy->save();
@@ -181,7 +185,7 @@ describe(GetApplicationsController::class, function () {
             ->latestNote->author->toBe($this->actor->name)
             ->numberOfAttempts->toBe(3)
             ->enquiryAmount->value->toBe('50000.00')
-            ->leadPurpose->toBe(\App\Enums\Leads\Purpose::MotorVehicle->value)
+            ->leadPurpose->toBe(Purpose::MotorVehicle->value)
             ->totalCommissionExGst->value->toBe('600.00')
             ->settlementDate->not->toBeNull()
             ->state->toBe('NSW');
@@ -748,7 +752,7 @@ describe(GetApplicationsController::class, function () {
     it('sorts recently viewed applications when explicit sort is provided', function () {
         $this->actor = $this->resolveActor('user');
 
-        $group = \App\Models\Application\Group::factory()->newcrm()->create();
+        $group = Group::factory()->newcrm()->create();
         $this->actor->groups()->attach($group);
         $this->actor->defaultGroup()->associate($group);
         $this->actor->save();
@@ -999,13 +1003,13 @@ describe(GetApplicationsController::class, function () {
             'owner_user_id' => $this->actor->id,
             'guid' => 'unsecured-app',
         ]);
-        $app1->leads()->create(['purpose' => \App\Enums\Leads\Purpose::Unsecured]);
+        $app1->leads()->create(['purpose' => Purpose::Unsecured]);
 
         $app2 = Application::factory()->withLoan()->draft()->create([
             'owner_user_id' => $this->actor->id,
             'guid' => 'caravan-app',
         ]);
-        $app2->leads()->create(['purpose' => \App\Enums\Leads\Purpose::Caravan]);
+        $app2->leads()->create(['purpose' => Purpose::Caravan]);
 
         getJson(
             uri: route('api.v2.applications.index', [
@@ -1030,13 +1034,13 @@ describe(GetApplicationsController::class, function () {
             'owner_user_id' => $this->actor->id,
             'guid' => 'caravan-app',
         ]);
-        $app1->leads()->create(['purpose' => \App\Enums\Leads\Purpose::Caravan]);
+        $app1->leads()->create(['purpose' => Purpose::Caravan]);
 
         $app2 = Application::factory()->withLoan()->draft()->create([
             'owner_user_id' => $this->actor->id,
             'guid' => 'unsecured-app',
         ]);
-        $app2->leads()->create(['purpose' => \App\Enums\Leads\Purpose::Unsecured]);
+        $app2->leads()->create(['purpose' => Purpose::Unsecured]);
 
         getJson(
             uri: route('api.v2.applications.index', [
@@ -1407,7 +1411,7 @@ describe(GetApplicationsController::class, function () {
     it('preserves FIELD ordering for recently viewed when no sort param', function () {
         $this->actor = $this->resolveActor('user');
 
-        $group = \App\Models\Application\Group::factory()->newcrm()->create();
+        $group = Group::factory()->newcrm()->create();
         $this->actor->groups()->attach($group);
         $this->actor->defaultGroup()->associate($group);
         $this->actor->save();

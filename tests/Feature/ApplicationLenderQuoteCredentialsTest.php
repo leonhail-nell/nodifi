@@ -7,6 +7,7 @@ use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
 use App\Models\Application\Application;
+use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\User;
 use Tests\TenantedTestCase;
@@ -23,10 +24,10 @@ it('correctly gets default lender quote credentials', function (
 ): void {
     config(["services.{$lender}" => $defaults]);
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->create();
 
-    /** @var \App\Lenders\Credentials\Credentials $credentials */
+    /** @var Credentials $credentials */
     $credentials = Credentials::forApplicationQuote(
         $application,
         ConnectorType::firstWhere('slug', $connectorSlug)
@@ -45,25 +46,25 @@ it('correctly gets app owner lender quote credentials', function (
     array $resolved,
     string $connectorSlug,
 ): void {
-    /** @var \App\User $owner */
+    /** @var User $owner */
     $owner = User::factory()->create();
 
-    /** @var \App\Models\Application\ConnectorType $connectorType */
+    /** @var ConnectorType $connectorType */
     $connectorType = ConnectorType::firstWhere('slug', $connectorSlug);
 
-    /** @var \App\Models\Application\Connector $connector */
+    /** @var Connector $connector */
     $connector = $owner->ownedConnectors()->create([
         'settings' => call_user_func_array([$credentialsClass, 'make'], [$defaults]),
     ]);
 
     $connector->type()->associate($connectorType)->save();
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->create();
 
     $application->owner()->associate($owner)->save();
 
-    /** @var \App\Lenders\Credentials\Credentials $credentials */
+    /** @var Credentials $credentials */
     $credentials = Credentials::forApplicationQuote(
         $application,
         $connectorType
@@ -84,25 +85,25 @@ it('correctly gets app credit officer lender quote credentials', function (
     array $resolved,
     string $connectorSlug,
 ): void {
-    /** @var \App\User $creditOfficer */
+    /** @var User $creditOfficer */
     $creditOfficer = User::factory()->create();
 
-    /** @var \App\Models\Application\ConnectorType $connectorType */
+    /** @var ConnectorType $connectorType */
     $connectorType = ConnectorType::firstWhere('slug', $connectorSlug);
 
-    /** @var \App\Models\Application\Connector $connector */
+    /** @var Connector $connector */
     $connector = $creditOfficer->ownedConnectors()->create([
         'settings' => call_user_func_array([$credentialsClass, 'make'], [$defaults]),
     ]);
 
     $connector->type()->associate($connectorType)->save();
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->targetAssister()->create();
 
     $application->creditOfficer()->associate($creditOfficer)->save();
 
-    /** @var \App\Lenders\Credentials\Credentials $credentials */
+    /** @var Credentials $credentials */
     $credentials = Credentials::forApplicationQuote(
         $application,
         $connectorType

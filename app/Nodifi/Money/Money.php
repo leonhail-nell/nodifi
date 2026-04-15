@@ -19,7 +19,7 @@ use InvalidArgumentException;
 use RuntimeException;
 
 /**
- * @mixin \Brick\Money\Money
+ * @mixin BaseMoney
  *
  * @method static \App\Nodifi\Money\Money make(\App\Nodifi\Money\Money|\Brick\Money\Money|string|int|float|null $amount, \Brick\Math\RoundingMode $roundingMode = RoundingMode::HALF_EVEN)
  */
@@ -31,7 +31,7 @@ class Money extends AbstractMoney
     private BaseMoney $money;
 
     /**
-     * @param  \App\Nodifi\Money\Money|\Brick\Money\Money|array{amount: string, currency: string}|int|float|null  $amount
+     * @param  Money|BaseMoney|array{amount: string, currency: string}|int|float|null  $amount
      */
     public function __construct(
         Money|BaseMoney|array|string|int|float|null $amount = 0,

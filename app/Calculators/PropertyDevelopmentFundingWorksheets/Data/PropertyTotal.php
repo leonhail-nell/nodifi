@@ -22,7 +22,7 @@ class PropertyTotal extends Data
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Calculators\PropertyDevelopmentFundingWorksheets\Data\PropertyData>  $properties
+     * @param  Collection<array-key, PropertyData>  $properties
      */
     public static function fromPropertyDataCollection(Collection $properties): self
     {

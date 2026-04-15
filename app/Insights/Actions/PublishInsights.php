@@ -16,7 +16,7 @@ use InvalidArgumentException;
 final readonly class PublishInsights
 {
     /**
-     * @param \Illuminate\Support\Collection<array-key, covariant \App\Insights\Enums\InsightType> $for
+     * @param  Collection<array-key, covariant \App\Insights\Enums\InsightType>  $for
      */
     public function __invoke(
         CanHaveInsights&FamResource $to,

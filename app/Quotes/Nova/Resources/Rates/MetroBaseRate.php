@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class MetroBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\MetroBaseRate>
+     * @var class-string<Models\MetroBaseRate>
      */
     public static $model = Models\MetroBaseRate::class;
 

@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Enablement\Http\Controllers\GetServicingDetailsController;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
-use App\Models\Application as Models;
 use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
@@ -24,7 +23,7 @@ uses(TenantedTestCase::class);
 
 describe(GetServicingDetailsController::class, function () {
     it('authorises the endpoint', function () {
-        $application = Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create();
+        $application = Application::factory()->owned()->withPrimaryIndividualApplicant()->create();
 
         getJson(route('api.v2.applications.enablement.servicing-details', [
             'application' => $application->guid,

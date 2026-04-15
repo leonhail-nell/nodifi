@@ -6,6 +6,7 @@ namespace App\Enablement\Http\Controllers;
 
 use App\Data\Applications\LenderSubmissionData;
 use App\Models\Application\Application;
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
@@ -15,7 +16,7 @@ final readonly class GetLenderSubmissionsController
         Request $request,
         Application $application,
     ) {
-        /** @var \App\User $user */
+        /** @var User $user */
         $user = $request->user();
 
         Gate::denyIf($application->isCoPilotReferredBy($user));

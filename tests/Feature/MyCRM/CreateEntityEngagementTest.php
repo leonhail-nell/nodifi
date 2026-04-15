@@ -2,6 +2,7 @@
 
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\Enums\MyCRM\Engagement\EntityPartyType;
+use App\Models\Application\Application;
 use App\Models\Application as Models;
 use App\Models\Application\Group;
 use App\MyCRM\Data\Engagements\CreateEngagementWithEntityData;
@@ -25,8 +26,8 @@ uses(
 
 describe('Create entity applicant engagement', function () {
     it('transforms a company application to create engagement request', function () {
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()->withCompanyApplicant()->create([
+        /** @var Application */
+        $application = Application::factory()->withCompanyApplicant()->create([
             'id' => '882774021928599552',
             'guid' => 'a7058e15-674b-439f-ad34-c675c622fd6a',
         ]);
@@ -46,8 +47,8 @@ describe('Create entity applicant engagement', function () {
     });
 
     it('transforms a trust application to create engagement request', function () {
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()->withTrustApplicant()->create([
+        /** @var Application */
+        $application = Application::factory()->withTrustApplicant()->create([
             'id' => '882832184190124032',
             'guid' => '88abbbcb-f40f-4375-8e0e-c93f03ca0955',
         ]);
@@ -67,8 +68,8 @@ describe('Create entity applicant engagement', function () {
     });
 
     it('transforms a partner application to create engagement request', function () {
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()->withPartnershipApplicant()->create([
+        /** @var Application */
+        $application = Application::factory()->withPartnershipApplicant()->create([
             'id' => '882832186572488704',
             'guid' => '8c743a8b-d9c5-4535-a901-4ccd0ad34272',
         ]);
@@ -93,7 +94,7 @@ describe('Create entity applicant engagement', function () {
             CreateEngagementWithEntityRequest::class => MockResponse::fixture('mycrm/nodifi/create_company_engagement'),
         ]);
 
-        ($application = Models\Application::factory()->owned(
+        ($application = Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])
         )->withCompanyLead()->withCompanyApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
@@ -119,7 +120,7 @@ describe('Create entity applicant engagement', function () {
             CreateEngagementWithEntityRequest::class => MockResponse::fixture('mycrm/nodifi/create_trust_engagement'),
         ]);
 
-        ($application = Models\Application::factory()->owned(
+        ($application = Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])
         )->withTrustLead()->withTrustApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
@@ -145,7 +146,7 @@ describe('Create entity applicant engagement', function () {
             CreateEngagementWithEntityRequest::class => MockResponse::fixture('mycrm/nodifi/create_partner_engagement'),
         ]);
 
-        ($application = Models\Application::factory()->owned(
+        ($application = Application::factory()->owned(
             User::factory()->create([
                 'username' => 'test.broker',
                 'mycrm_id' => 'partner-reference',
@@ -188,7 +189,7 @@ describe('Create entity applicant engagement', function () {
             ]),
         ]);
 
-        ($application = Models\Application::factory()->owned(
+        ($application = Application::factory()->owned(
             User::factory()->create([
                 'username' => 'test.broker',
                 'mycrm_id' => 'partner-reference',
@@ -228,7 +229,7 @@ describe('Create entity applicant engagement', function () {
             ]),
         ]);
 
-        ($application = Models\Application::factory()->owned(
+        ($application = Application::factory()->owned(
             User::factory()->create([
                 'username' => 'test.broker',
                 'mycrm_id' => 'partner-reference',
@@ -267,7 +268,7 @@ describe('Create entity applicant engagement', function () {
             ]),
         ]);
 
-        ($application = Models\Application::factory()->owned(
+        ($application = Application::factory()->owned(
             User::factory()->create([
                 'username' => 'test.broker',
                 'mycrm_id' => 'partner-reference',
@@ -291,7 +292,7 @@ describe('Create entity applicant engagement', function () {
             '*' => MockResponse::make(status: 500),
         ]);
 
-        ($application = Models\Application::factory()->owned(
+        ($application = Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])
         )->withCompanyLead()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
@@ -305,8 +306,8 @@ describe('Create entity applicant engagement', function () {
     });
 
     it('handles an application being created without a company applicant', function () {
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()->create([
+        /** @var Application */
+        $application = Application::factory()->create([
             'id' => '882774021928599552',
             'guid' => 'a7058e15-674b-439f-ad34-c675c622fd6a',
         ]);
@@ -326,7 +327,7 @@ describe('Create entity applicant engagement', function () {
     });
 
     it('maps the title of entity data correctly', function () {
-        $application = Models\Application::factory()->withCompanyApplicant()->create([
+        $application = Application::factory()->withCompanyApplicant()->create([
             'id' => '882774021928599552',
             'guid' => 'a7058e15-674b-439f-ad34-c675c622fd6a',
         ]);

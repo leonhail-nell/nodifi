@@ -2,12 +2,15 @@
 
 namespace Tests\Feature\SupportingDocuments\RequiredDocument;
 
+use App\Models\Application\Asset;
+use App\Models\Application\Person;
+use App\SupportingDocuments\RequiredDocument;
 use RuntimeException;
 use Tests\TenantedTestCase;
 
 abstract class RequiredDocumentTest extends TenantedTestCase
 {
-    /** @var class-string<\App\SupportingDocuments\RequiredDocument> */
+    /** @var class-string<RequiredDocument> */
     protected static string $document;
 
     public static function setUpBeforeClass(): void
@@ -18,7 +21,7 @@ abstract class RequiredDocumentTest extends TenantedTestCase
     }
 
     /**
-     * @return array<string, array<callable(): \App\Models\Application\Person|\App\Models\Application\Asset, bool>>
+     * @return array<string, array<callable(): Person|Asset, bool>>
      */
     abstract public static function requirementProvider(): array;
 

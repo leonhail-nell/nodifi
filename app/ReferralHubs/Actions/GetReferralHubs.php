@@ -19,7 +19,7 @@ class GetReferralHubs
         ?ReferralHubLoanType $loanType = null,
         ?AuState $state = null,
         bool $hasAgreement = false,
-        /** @var \App\Enums\ReferralHubs\ReferralHubLoanType[]|null */
+        /** @var ReferralHubLoanType[]|null */
         ?array $loanTypes = null,
         ?string $name = null,
         ?bool $supportsCoPilot = null,

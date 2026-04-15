@@ -5,6 +5,7 @@ namespace Tests;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\ExpectationFailedException;
 
 class AssertApplication
 {
@@ -18,7 +19,7 @@ class AssertApplication
     /**
      * Test whether the application has a matchind ID in the given HasMany relationship.
      *
-     * @throws \PHPUnit\Framework\ExpectationFailedException
+     * @throws ExpectationFailedException
      */
     public function hasRelationship(int $id, string $relation)
     {
@@ -36,7 +37,7 @@ class AssertApplication
      *
      * @param  int[]  $related
      *
-     * @throws \PHPUnit\Framework\ExpectationFailedException
+     * @throws ExpectationFailedException
      */
     public function hasRelated(array $related, string $relation)
     {
@@ -53,7 +54,7 @@ class AssertApplication
     /**
      * Test whether or not the given application relationship exists.
      *
-     * @throws \PHPUnit\Framework\ExpectationFailedException
+     * @throws ExpectationFailedException
      */
     public function hasRelation(string $relation)
     {
@@ -67,7 +68,7 @@ class AssertApplication
     /**
      * Test whether the application has the corresponding number of related resources.
      *
-     * @throws \PHPUnit\Framework\ExpectationFailedException
+     * @throws ExpectationFailedException
      */
     public function hasRelatedCount(int $count, string $relationship)
     {
@@ -82,7 +83,7 @@ class AssertApplication
     /**
      * Test whether the application has a matching related HasOne relationship.
      *
-     * @throws \PHPUnit\Framework\ExpectationFailedException
+     * @throws ExpectationFailedException
      */
     public function relationIs(int $id, string $relation)
     {

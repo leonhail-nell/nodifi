@@ -16,9 +16,9 @@ class BusinessStructureTreeData extends Data
         public bool $enabled,
         public bool $pageBreak,
         public bool $expanded,
-        /** @var \App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperContent\BusinessStructureTreeNodeData[] $structures */
+        /** @var BusinessStructureTreeNodeData[] $structures */
         public array $structures,
-        /** @var \App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperContent\BusinessStructureTreeNodeData[] $structures */
+        /** @var BusinessStructureTreeNodeData[] $structures */
         public array $personStructures,
     ) {}
 

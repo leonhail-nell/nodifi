@@ -72,8 +72,8 @@ class Contact extends LixiDataTransferObject
             'kind_id' => Person::individual()->value,
             'first_name' => $this->contactPerson?->firstName,
             'last_name' => $this->contactPerson?->surname,
-            'mobile_phone' => $this->officeMobile,
-            'other_phone' => $this->officePhone,
+            'mobile_phone' => $this->officeMobile?->number,
+            'other_phone' => $this->officePhone?->number,
             'email' => $this->email,
         ];
     }

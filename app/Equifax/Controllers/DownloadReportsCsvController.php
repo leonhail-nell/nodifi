@@ -8,13 +8,14 @@ use App\Equifax\Enums\Status;
 use App\Equifax\Requests\EquifaxDownloadReportsCsvRequest;
 use App\Exceptions\UserException;
 use App\Nodifi\Money\Money;
+use App\User;
 use Illuminate\Support\Facades\Date;
 
 class DownloadReportsCsvController
 {
     public function __invoke(EquifaxDownloadReportsCsvRequest $request)
     {
-        /** @var \App\User $user */
+        /** @var User $user */
         $user = $request->user();
 
         throw_unless(

@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class PlentiAutoMortgageBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\PlentiAutoMortgageBaseRate>
+     * @var class-string<Models\PlentiAutoMortgageBaseRate>
      */
     public static $model = Models\PlentiAutoMortgageBaseRate::class;
 

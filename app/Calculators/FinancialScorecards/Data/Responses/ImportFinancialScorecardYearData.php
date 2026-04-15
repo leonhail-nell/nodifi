@@ -13,7 +13,7 @@ final class ImportFinancialScorecardYearData extends Data
 {
     public function __construct(
         public readonly string $year,
-        /** @param  \App\Calculators\FinancialScorecards\Data\Responses\ImportFinancialScorecardCategoryData[]  $categories */
+        /** @param  ImportFinancialScorecardCategoryData[]  $categories */
         public readonly array $categories,
     ) {}
 

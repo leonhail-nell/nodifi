@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace App\ReferralHubs\Http\Responses;
 
 use App\Enums\ReferralHubs\ReferralHubLoanType;
+use App\Models\Application\ReferralHub;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \App\Models\Application\ReferralHub
+ * @mixin ReferralHub
  */
 final class GetHubsResponse extends JsonResource
 {

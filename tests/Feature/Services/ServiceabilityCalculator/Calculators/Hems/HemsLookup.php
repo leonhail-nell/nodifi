@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems;
 
+use App\Nodifi\Serviceability\Calculator\Calculator;
 use Illuminate\Support\Facades\App;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -15,7 +16,7 @@ abstract class HemsLookup extends KnowledgeTestCase
     use HasServiceabilityInput;
 
     /**
-     * @return class-string<\App\Nodifi\Serviceability\Calculator\Calculator>
+     * @return class-string<Calculator>
      */
     abstract protected function calculator(): string;
 

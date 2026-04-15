@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\View\Components\Calculators\Data;
 
+use App\Calculators\StructuredPayments\Data\ScheduledPayment;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Collection;
 
@@ -17,7 +18,7 @@ final readonly class AmortisationFiscalYearRow
     ) {}
 
     /**
-     * @param  Collection<array-key, \App\Calculators\StructuredPayments\Data\ScheduledPayment>  $scheduledPaymentCollection
+     * @param  Collection<array-key, ScheduledPayment>  $scheduledPaymentCollection
      */
     public static function fromScheduledPaymentCollection(Collection $scheduledPaymentCollection, int $fiscalPeriod = 1): self
     {

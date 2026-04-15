@@ -12,6 +12,7 @@ use App\Lenders\Integrations\Wisr\Requests as WisrRequests;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -62,7 +63,7 @@ beforeEach(function () {
 });
 
 /**
- * @param  (callable(): \App\Nodifi\Enum\Values\ApplicationTarget)  $target
+ * @param  (callable(): ApplicationTarget)  $target
  */
 it('submits a consumer application', function (
     string $applicationGuid,
@@ -92,7 +93,7 @@ it('submits a consumer application', function (
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create("{$fileName}.pdf", $fileName), "{$fileName}.pdf");
     }
 
-    /** @var \App\Models\Application\LenderSubmission */
+    /** @var LenderSubmission */
     $submission = null;
 
     // For direct submissions the owner is the submitter; for assister submissions the credit officer is.
@@ -153,7 +154,7 @@ it('fails with invalid request', function (string $applicationGuid, string $vali
 })->with('invalidConsumerLenderProvider');
 
 /**
- * @param  (callable(): \App\Nodifi\Enum\Values\ApplicationTarget)  $target
+ * @param  (callable(): ApplicationTarget)  $target
  */
 it('fails and save failure message when sent with invalid request', function (
     string $applicationGuid,

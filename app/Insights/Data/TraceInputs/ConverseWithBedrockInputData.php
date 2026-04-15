@@ -4,17 +4,19 @@ declare(strict_types=1);
 
 namespace App\Insights\Data\TraceInputs;
 
+use App\Insights\Data\BedrockRetrieveResult;
 use App\Insights\Data\TraceInputData;
 use App\Insights\Enums\LlmModel;
+use App\Insights\Pipelines\KnowledgeBaseMessage;
 use App\Insights\Pipelines\KnowledgeBaseRagContext;
 
 class ConverseWithBedrockInputData extends TraceInputData
 {
     public function __construct(
         public ?string $userQuery,
-        /** @var \App\Insights\Pipelines\KnowledgeBaseMessage[]|null */
+        /** @var KnowledgeBaseMessage[]|null */
         public ?array $conversationHistory,
-        /** @var \App\Insights\Data\BedrockRetrieveResult[]|null */
+        /** @var BedrockRetrieveResult[]|null */
         public ?array $retrievalResults,
         public ?LlmModel $llmModel,
         public ?float $temperature,

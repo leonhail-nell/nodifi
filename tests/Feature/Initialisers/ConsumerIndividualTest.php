@@ -4,6 +4,7 @@ namespace Tests\Feature\Initialisers;
 
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
 use App\Nodifi\Initialisers\ConsumerIndividual;
 use Illuminate\Support\Facades\Auth;
@@ -18,7 +19,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     #[Test]
     public function it_can_initialise_a_new_consumer_individual_application(): void
     {
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->ungrouped()->create();
 
         $application = ConsumerIndividual::make($application)->handle();
@@ -43,7 +44,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     #[Test]
     public function it_can_specify_primary_applicant_details_when_intialising_an_application(): void
     {
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->create();
 
         ConsumerIndividual::make($application)->withApplicant([
@@ -62,7 +63,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     #[Test]
     public function it_can_specify_loan_details_when_initialising_an_application(): void
     {
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->create();
 
         ConsumerIndividual::make($application)->withLoan([
@@ -77,7 +78,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     #[Test]
     public function it_can_specify_sub_details_when_initialising_an_application(): void
     {
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->create();
 
         ConsumerIndividual::make($application)->withAssisterSub([
@@ -93,10 +94,10 @@ class ConsumerIndividualTest extends TenantedTestCase
     #[Test]
     public function it_can_specify_current_occupancy_details_when_initialising_an_application(): void
     {
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->create();
 
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = ConsumerIndividual::make($application)->withCurrentOccupancy([
             'street_name' => 'Marion Road',
             'suburb' => 'Netley',
@@ -105,7 +106,7 @@ class ConsumerIndividualTest extends TenantedTestCase
             'country' => 'Australia',
         ])->handle();
 
-        /** @var \App\Models\Application\Occupancy $occupancy */
+        /** @var Occupancy $occupancy */
         $occupancy = $application->occupancies->filter->isCurrent()->first();
 
         $this->assertTrue($application->primaryApplicant()->is($occupancy->person));
@@ -120,7 +121,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     #[Test]
     public function it_associates_the_request_user_if_set(): void
     {
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->create();
 
         Auth::login($user = $this->resolveActor('admin'));
@@ -134,7 +135,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     #[Test]
     public function it_can_associate_an_application_with_a_group(): void
     {
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->ungrouped()->create();
 
         Auth::login($user = $this->resolveActor('user'));
@@ -149,7 +150,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     #[Test]
     public function it_accounts_for_missing_group(): void
     {
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->ungrouped()->create();
 
         Auth::login($this->resolveActor('user'));
@@ -164,10 +165,10 @@ class ConsumerIndividualTest extends TenantedTestCase
     #[Test]
     public function it_prevents_using_groups_that_cannot_own_applications(): void
     {
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->ungrouped()->create();
 
-        /** @var \App\Models\Application\Group $group */
+        /** @var Group $group */
         $group = Group::factory()->cannotOwnApplications()->create();
 
         Auth::login($this->resolveActor('user'));

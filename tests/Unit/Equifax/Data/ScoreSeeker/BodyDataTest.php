@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Equifax\Data\ScoreSeeker\BodyData;
 use App\Equifax\Data\ScoreSeeker\ScoreType\BehaviouralData;
+use App\Equifax\Data\ScoreSeeker\ScoreType\ScoreTypeData;
 use App\Equifax\Data\ScoreSeeker\ScoreType\WhatIfData;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use Spatie\LaravelData\Optional;
@@ -14,7 +15,7 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
 /**
- * @param  class-string<\App\Equifax\Data\ScoreSeeker\ScoreType\ScoreTypeData>  $scoreType
+ * @param  class-string<ScoreTypeData>  $scoreType
  */
 it('maps body data correctly', function (string $scoreType, ScoreSeekerReportType $reportType) {
     $request = new FakeScoreSeekerRequest([

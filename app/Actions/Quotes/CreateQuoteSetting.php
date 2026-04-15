@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace App\Actions\Quotes;
 
 use App\Data\Quotes\QuoteSettingData;
+use App\Data\Quotes\ResultData;
 use App\Enums\YesNo;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
 use App\Http\Requests\Contracts\CanRunQuotes;
 use App\Models\Application\QuoteSetting;
+use Spatie\LaravelData\DataCollection;
 
 class CreateQuoteSetting
 {
@@ -17,7 +19,7 @@ class CreateQuoteSetting
     ) {}
 
     /**
-     * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\Quotes\ResultData>
+     * @return DataCollection<array-key, ResultData>
      */
     public function __invoke(
         CanRunQuotes $request,

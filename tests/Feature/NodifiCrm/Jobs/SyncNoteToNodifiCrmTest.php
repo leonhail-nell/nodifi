@@ -54,7 +54,7 @@ it('throws if no nodifiCrmId is present', function () {
             'instance_url' => 'https://fake.salesforce.com',
         ]),
         ExecuteQuery::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $query = $request->defaultQuery()['q'] ?? null;
@@ -93,7 +93,7 @@ it('syncs note with various subject/content', function (string $subject, string 
             'instance_url' => 'https://fake.salesforce.com',
         ]),
         ExecuteQuery::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $query = $request->defaultQuery()['q'] ?? null;

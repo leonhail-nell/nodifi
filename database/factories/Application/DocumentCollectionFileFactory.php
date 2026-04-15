@@ -4,13 +4,14 @@ namespace Database\Factories\Application;
 
 use App\DocumentCollection\Enums\DocumentType;
 use App\Models\Application\Business;
+use App\Models\Application\DocumentCollectionFile;
 use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\Person;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Http\UploadedFile;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\DocumentCollectionFile>
+ * @extends Factory<DocumentCollectionFile>
  */
 class DocumentCollectionFileFactory extends Factory
 {

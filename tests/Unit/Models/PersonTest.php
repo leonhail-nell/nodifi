@@ -23,6 +23,7 @@ use App\Models\Application\Income;
 use App\Models\Application\Kind;
 use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
+use App\Models\Application\Part;
 use App\Models\Application\Part as PartModel;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
@@ -43,19 +44,19 @@ uses(
 );
 
 it('identifies the primary applicant', function (): void {
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->create();
 
     $kind = Kind::make()->forceFill(['id' => (string) Kinds\Part::applicant()]);
 
     $primary = tap($application->people()->create(['first_name' => 'John']), function (Person $person) use ($kind) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 1]);
         $part->kind()->associate($kind)->save();
     });
 
     tap($application->people()->create(['last_name' => 'Jane']), function (Person $person) use ($kind) {
-        /** @var \App\Models\Application\Part $part */
+        /** @var Part $part */
         $part = $person->parentParts()->create(['priority' => 2]);
         $part->kind()->associate($kind)->save();
     });
@@ -67,10 +68,10 @@ it('identifies the primary applicant', function (): void {
 });
 
 it('identifies the current occupancy', function (): void {
-    /** @var \App\Models\Application\Person */
+    /** @var Person */
     $person = Person::factory()->create();
 
-    /** @var \App\Models\Application\Occupancy */
+    /** @var Occupancy */
     $occupancy = Occupancy::factory()->current()->create();
 
     $person->occupancies()->save($occupancy);
@@ -79,12 +80,12 @@ it('identifies the current occupancy', function (): void {
 });
 
 it('identifies the previous occupancy', function (): void {
-    /** @var \App\Models\Application\Person */
+    /** @var Person */
     $person = Person::factory()->create();
 
     Occupancy::factory()->current()->create();
 
-    /** @var \App\Models\Application\Occupancy */
+    /** @var Occupancy */
     $occupancy = Occupancy::factory()->previous()->create();
 
     $person->occupancies()->save($occupancy);
@@ -93,18 +94,18 @@ it('identifies the previous occupancy', function (): void {
 });
 
 it('identifies the correct previous occupancy', function (): void {
-    /** @var \App\Models\Application\Person */
+    /** @var Person */
     $person = Person::factory()->create();
 
     Occupancy::factory()->current()->create();
 
-    /** @var \App\Models\Application\Occupancy */
+    /** @var Occupancy */
     $occupancy = Occupancy::factory()->previous()->create([
         'start_date' => '2021-10-28',
         'end_date' => '2022-11-28',
     ]);
 
-    /** @var \App\Models\Application\Occupancy */
+    /** @var Occupancy */
     $other = Occupancy::factory()->previous()->create([
         'start_date' => '2018-10-28',
         'end_date' => '2021-10-27',
@@ -217,7 +218,7 @@ it('identifies if its borrower and no parent parts', function (): void {
 });
 
 it('identifies applicant type false when part kind is null', function (string $assertion): void {
-    /** @var \App\Models\Application\Person */
+    /** @var Person */
     $person = Person::factory()->create();
     $person->parentParts()->save(
         PartModel::factory()->make([
@@ -301,7 +302,7 @@ it('identifies an orphaned person', function () {
 });
 
 it('voids current privacy disclosure if details change', function (array $changes) {
-    /** @var \App\Models\Application\Person */
+    /** @var Person */
     $person = Person::factory()->has(PrivacyDisclosure::factory()->current())->create();
 
     $person->update($changes);
@@ -401,7 +402,7 @@ it('identifies a person does not own property', function () {
 });
 
 it('identifies a persons employment', function () {
-    /** @var \App\Models\Application\Person */
+    /** @var Person */
     $person = Person::factory()->create();
 
     $person->incomes()->saveMany([
@@ -606,7 +607,7 @@ it('handles null date of birth for adult check', function () {
 it('computes total employment history', function (array $employments, CarbonInterval $expected) {
     Date::setTestNow('2020-01-01');
 
-    /** @var \App\Models\Application\Person $person */
+    /** @var Person $person */
     $person = Person::factory()->create();
 
     $person->employments()->saveMany($employments);
@@ -806,7 +807,7 @@ it('computes total employment history', function (array $employments, CarbonInte
 it('computes total occupancy duration', function (callable $occupancies, CarbonInterval $expected) {
     Date::setTestNow('2024-06-25');
 
-    /** @var \App\Models\Application\Person $person */
+    /** @var Person $person */
     $person = Person::factory()->create();
 
     $person->occupancies()->saveMany($occupancies());
@@ -914,7 +915,7 @@ it('computes total occupancy duration', function (callable $occupancies, CarbonI
 ]);
 
 it('computes total monthly income', function () {
-    /** @var \App\Models\Application\Person $person */
+    /** @var Person $person */
     $person = Person::factory()->create();
 
     $person->incomes()->saveMany([
@@ -1486,7 +1487,7 @@ it('falls back to the applications bid status if the person has not manually sig
 });
 
 it('returns the latest non-void document collection request', function () {
-    /** @var \App\Models\Application\Person $person */
+    /** @var Person $person */
     $person = Person::factory()->create();
 
     // Create a non-void request

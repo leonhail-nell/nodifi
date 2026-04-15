@@ -47,7 +47,7 @@ it('saves a reference to the file in box on the model', function () {
         MockResponse::fixture('upload_testfile'),
     ]);
 
-    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    /** @var DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
         ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson()
@@ -70,7 +70,7 @@ it('saves a reference to the file in box on the model', function () {
 it('handles when there is no stored file attached to the model', function () {
     Queue::fake(CreateFoldersForApplication::class);
 
-    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    /** @var DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
         ->withPerson()
         ->create();
@@ -90,7 +90,7 @@ it('handles when there is no stored file attached to the model', function () {
 it('handles when there is no subject attached to the model', function () {
     Queue::fake(CreateFoldersForApplication::class);
 
-    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    /** @var DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
         ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->create();
@@ -118,7 +118,7 @@ it('creates folders for application if they do not exist', function () {
         MockResponse::fixture('upload_testfile'),
     ]);
 
-    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    /** @var DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
         ->withPerson()
         ->create();
@@ -145,7 +145,7 @@ it('fails if a folder was unable to be created', function () {
         MockResponse::fixture('box-response-error'),
     ]);
 
-    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    /** @var DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
         ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson()
@@ -171,7 +171,7 @@ it('fails when the file is not uploaded', function () {
         MockResponse::fixture('box-response-error'),
     ]);
 
-    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    /** @var DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
         ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson()
@@ -198,7 +198,7 @@ it('names the files that are uploaded to box', function () {
         MockResponse::fixture('create_box_folder_client'),
     ]);
 
-    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    /** @var DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
         ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson(Person::factory()->create([
@@ -241,7 +241,7 @@ it('names files with no extension', function () {
         MockResponse::fixture('create_box_folder_client'),
     ]);
 
-    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    /** @var DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
         ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson(Person::factory()->create([
@@ -284,7 +284,7 @@ it('names files with multiple extensions', function () {
         MockResponse::fixture('create_box_folder_client'),
     ]);
 
-    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    /** @var DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
         ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson(Person::factory()->create([
@@ -327,7 +327,7 @@ it('names files with subjects with no name', function () {
         MockResponse::fixture('create_box_folder_client'),
     ]);
 
-    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    /** @var DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
         ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson(Person::factory()->create([
@@ -371,7 +371,7 @@ it('names files with subjects with long names', function () {
         MockResponse::fixture('create_box_folder_client'),
     ]);
 
-    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    /** @var DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
         ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson(Person::factory()->create([
@@ -416,7 +416,7 @@ it('names files with subjects with problematic names', function () {
         MockResponse::fixture('create_box_folder_client'),
     ]);
 
-    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    /** @var DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
         ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson(Person::factory()->create([
@@ -460,7 +460,7 @@ it('names the custom files that are uploaded to box', function () {
         MockResponse::fixture('create_box_folder_client'),
     ]);
 
-    /** @var \App\Models\Application\DocumentCollectionFile $file */
+    /** @var DocumentCollectionFile $file */
     $file = DocumentCollectionFile::factory()
         ->for(DocumentCollectionRequest::factory()->for(Application::factory()->withBox()))
         ->withPerson(Person::factory()->create([

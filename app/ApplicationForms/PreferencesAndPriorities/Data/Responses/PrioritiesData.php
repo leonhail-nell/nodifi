@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\PreferencesAndPriorities\Data\Responses;
 
 use App\Data\Data;
+use App\Enums\ConsumerAsset\CustomerPriority;
 use App\Models\Application\Application;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -12,7 +13,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class PrioritiesData extends Data
 {
     public function __construct(
-        /** @var array<\App\Enums\ConsumerAsset\CustomerPriority> */
+        /** @var array<CustomerPriority> */
         public array $customerPriorities,
         public string $otherCustomerPriorities,
     ) {}

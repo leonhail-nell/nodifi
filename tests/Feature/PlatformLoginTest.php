@@ -82,7 +82,7 @@ describe('Platform authentication', function () {
     });
 
     it('can login to introducer portal', function () {
-        /** @var \App\User */
+        /** @var User */
         $user = User::factory()->active()->introducer()->create([
             'email' => 'introducer@nodifi.test',
         ]);
@@ -99,7 +99,7 @@ describe('Platform authentication', function () {
     });
 
     it('can login to customer portal', function () {
-        /** @var \App\User */
+        /** @var User */
         $user = User::factory()->active()->customer()->create([
             'email' => 'customer@nodifi.test',
         ]);

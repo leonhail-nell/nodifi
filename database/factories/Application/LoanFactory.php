@@ -409,7 +409,7 @@ class LoanFactory extends Factory
             'actual_total_amount_financed' => 39000,
             'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
         ])->afterCreating(function (Loan $loan) {
-            /** @var \App\Models\Application\Business */
+            /** @var Business */
             $business = $loan->application->businesses()->save(
                 Business::factory()->primaryCompanyBusiness()->create()
             );
@@ -420,7 +420,7 @@ class LoanFactory extends Factory
                 'parent_partable_type' => 'loans',
             ]);
 
-            /** @var \App\Models\Application\Part */
+            /** @var Part */
             $part = $business->childParts()->save(
                 Part::factory()->trustee()->create([
                     'application_id' => $loan->application->id,
@@ -467,7 +467,7 @@ class LoanFactory extends Factory
             'actual_total_amount_financed' => 39000,
             'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
         ])->afterCreating(function (Loan $loan) {
-            /** @var \App\Models\Application\Business */
+            /** @var Business */
             $business = $loan->application->businesses()->save(
                 Business::factory()->primaryCompanyBusiness()->create()
             );
@@ -478,7 +478,7 @@ class LoanFactory extends Factory
                 'parent_partable_type' => 'loans',
             ]);
 
-            /** @var \App\Models\Application\Part */
+            /** @var Part */
             $part = $business->childParts()->save(
                 Part::factory()->trustee()->create([
                     'application_id' => $loan->application->id,

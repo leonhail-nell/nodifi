@@ -18,7 +18,7 @@ enum Owner: string
     case Primary = 'Primary';
 
     /**
-     * @throws \InvalidArgumentException
+     * @throws InvalidArgumentException
      */
     public static function fromModel(Asset|Liability $entity): self
     {

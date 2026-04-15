@@ -36,7 +36,7 @@ final readonly class ApplyFormInput implements Arrayable
         public ?AddressFormInput $previousAddress,
         public PermissionType $permissionType,
         public ConsumerAccountTypeCode|CommercialAccountTypeCode|null $accountCode,
-        /** @var array<int, \App\Equifax\Enums\InterfaceScoreCard> */
+        /** @var array<int, InterfaceScoreCard> */
         public array $scorecards,
         public array $consentAndReport,
     ) {}

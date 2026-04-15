@@ -2,6 +2,7 @@
 
 namespace App\Http\Helpers;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
 class CommonHelpers
@@ -174,7 +175,7 @@ class CommonHelpers
         // Truncate validation tables.
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
-        /** @var class-string<\Illuminate\Database\Eloquent\Model> */
+        /** @var class-string<Model> */
         $modelClass = config("models.tenants.{$name}.class");
 
         DB::table((new $modelClass())->getTable())->truncate();

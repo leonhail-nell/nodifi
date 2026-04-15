@@ -7,6 +7,7 @@ namespace App\ApplicationForms\RoleTree\Controllers;
 use App\ApplicationForms\RoleTree\Data\Responses\BusinessEntityData;
 use App\ApplicationForms\RoleTree\Requests\GetBusinessesRequest;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Models\Application\Loan;
 use App\Models\Application\Part;
 use Illuminate\Database\Eloquent\Collection;
@@ -35,8 +36,8 @@ final readonly class GetBusinessesController
     }
 
     /**
-     * @param  \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\Business>  $businesses
-     * @return \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\Business>
+     * @param  Collection<int, Business>  $businesses
+     * @return Collection<int, Business>
      */
     private function rejectRootBusinesses(Loan $loan, Collection $businesses): Collection
     {

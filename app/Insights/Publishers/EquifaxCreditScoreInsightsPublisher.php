@@ -21,7 +21,7 @@ use RuntimeException;
 use Saloon\XmlWrangler\Data\Element;
 use Saloon\XmlWrangler\XmlReader;
 
-/** @implements \App\Insights\Contracts\InsightPublisher<EquifaxReport, CreditScoreInsight> */
+/** @implements InsightPublisher<EquifaxReport, CreditScoreInsight> */
 final class EquifaxCreditScoreInsightsPublisher implements InsightPublisher
 {
     use TriesFromXmlElement;

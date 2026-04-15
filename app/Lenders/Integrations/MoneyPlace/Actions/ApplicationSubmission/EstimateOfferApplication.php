@@ -16,7 +16,7 @@ use Illuminate\Support\Str;
 final class EstimateOfferApplication extends ApplicationSubmission
 {
     /**
-     * @throws \App\Lenders\Integrations\MoneyPlace\Exceptions\EstimateOfferException
+     * @throws EstimateOfferException
      */
     public function execute(): void
     {
@@ -58,12 +58,12 @@ final class EstimateOfferApplication extends ApplicationSubmission
     }
 
     /**
-     * @throws \App\Lenders\Integrations\MoneyPlace\Exceptions\EstimateOfferException
+     * @throws EstimateOfferException
      */
     private function makeRequest(): void
     {
         if (is_null($estimateId = $this->traveler->getApplication()->lender->moneyPlace->estimateId)) {
-            /** @var \App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateOfferApplication */
+            /** @var EstimateOfferApplicationResponse */
             $response = $this->traveler->sendRequest(
                 EstimateOfferApplicationRequest::make($this->traveler->getLenderSubmission())
             );

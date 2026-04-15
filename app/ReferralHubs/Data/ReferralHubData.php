@@ -6,6 +6,7 @@ namespace App\ReferralHubs\Data;
 
 use App\Data\Data;
 use App\Enums\ReferralHubs\ReferralHubAgreementStatus;
+use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\ReferralHubs\Data\ReferralFees\ReferralFeeData;
@@ -22,7 +23,7 @@ class ReferralHubData extends Data
         public readonly string $id,
         public readonly string $name,
         public readonly ?string $logoPath,
-        /** @var \App\Enums\ReferralHubs\ReferralHubLoanType[] $loanTypes */
+        /** @var ReferralHubLoanType[] $loanTypes */
         public readonly array $loanTypes,
         public readonly string $description,
         public readonly bool $available,
@@ -30,7 +31,7 @@ class ReferralHubData extends Data
         public readonly bool $supportsCoPilot,
         public readonly CarbonInterface $createdAt,
         public readonly ReferralHubAgreementStatus|Optional $agreementStatus,
-        /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\ReferralFees\ReferralFeeData> $fees */
+        /** @var Collection<ReferralFeeData> $fees */
         public readonly Collection $fees,
         public readonly ?string $email,
         public readonly ?string $phone,

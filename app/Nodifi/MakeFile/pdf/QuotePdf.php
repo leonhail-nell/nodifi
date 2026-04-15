@@ -19,7 +19,7 @@ class QuotePdf
         $file = $request['file'];
         $selectedLenders = $request['selected-lenders'];
 
-        /** @var \App\Models\Application\QuoteSetting */
+        /** @var QuoteSetting */
         $qs = QuoteSetting::findOrFail($id);
 
         // * get the quote result

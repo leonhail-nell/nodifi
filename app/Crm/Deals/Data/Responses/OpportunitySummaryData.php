@@ -44,9 +44,9 @@ final class OpportunitySummaryData extends Data
         public readonly ?NoteData $latestNote,
         #[TypeScriptType('(\App\Crm\Deals\Data\Responses\PersonData|\App\Crm\Deals\Data\Responses\BusinessData)[]')]
         public readonly array $unlinkedApplicants,
-        /** @var array<\App\Crm\Deals\Data\Responses\InvolvedPartyRowData> $involvedParties */
+        /** @var array<InvolvedPartyRowData> $involvedParties */
         public readonly array $involvedParties,
-        /** @var array<\App\Crm\Deals\Data\Responses\RelatedContactRowData> $relatedContacts */
+        /** @var array<RelatedContactRowData> $relatedContacts */
         public readonly array $relatedContacts,
         public readonly ?string $approvalConditions,
         public readonly ?string $settlementConditions,

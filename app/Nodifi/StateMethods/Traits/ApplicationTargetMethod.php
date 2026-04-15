@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\StateMethods\Traits;
 
+use App\Models\Application\Application;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
@@ -13,7 +14,7 @@ trait ApplicationTargetMethod
      */
     protected function applicationTarget(array $args): bool
     {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = $this->app;
         $targetArgument = data_get($args, 'target');
 

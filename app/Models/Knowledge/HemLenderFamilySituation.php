@@ -12,7 +12,7 @@ class HemLenderFamilySituation extends Model
     use HasFactory;
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Knowledge\Lender, $this>
+     * @return BelongsTo<Lender, $this>
      */
     public function lender(): BelongsTo
     {
@@ -20,7 +20,7 @@ class HemLenderFamilySituation extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Knowledge\HemFamilySituation, $this>
+     * @return BelongsTo<HemFamilySituation, $this>
      */
     public function hemFamilySituation(): BelongsTo
     {

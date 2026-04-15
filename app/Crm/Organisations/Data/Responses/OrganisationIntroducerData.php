@@ -45,12 +45,12 @@ class OrganisationIntroducerData extends Data
         public string $introducerBankAccountNumber,
         public string $introducerBankAccountBsb,
         public string $introducerBankAccountName,
-        /** @var \App\Crm\Organisations\Data\Responses\OrganisationIntroducerContactRowData[] */
+        /** @var OrganisationIntroducerContactRowData[] */
         public array $introducerContacts,
-        /** @var \App\Crm\Data\Responses\ApplicationRowData[] */
+        /** @var ApplicationRowData[] */
         public array $applications,
         public int $totalApplications,
-        /** @var \App\Crm\Organisations\Data\Responses\LoanRowData[] */
+        /** @var LoanRowData[] */
         public array $loans,
         public int $totalLoans,
         public CarbonInterface $createdAt,

@@ -78,7 +78,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
     #[Test]
     public function it_ensures_application_and_person_are_related(): void
     {
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = Person::factory()->for(Application::factory())->create();
 
         Passport::actingAs($this->resolveActor('admin'));
@@ -102,7 +102,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
     {
         Queue::fake();
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = $this->createPersonWithParts();
 
         Passport::actingAs($this->resolveActor($user));
@@ -127,7 +127,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
 
         Passport::actingAs($actor = $this->resolveActor('group_app_manager'));
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = $this->createPersonWithParts();
         $person->application->forceFill([
             'group_id' => $actor->groups->first()->id,
@@ -155,7 +155,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
 
         Passport::actingAs($actor = $this->resolveActor('user'));
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = $this->createPersonWithParts();
         $person->application->forceFill([
             'group_id' => $actor->groups->first()->id,
@@ -183,7 +183,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
 
         Passport::actingAs($actor = $this->resolveActor('user'));
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = $this->createPersonWithParts();
         $person->application->forceFill([
             'owner_user_id' => $actor->id,
@@ -211,7 +211,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
 
         Passport::actingAs($actor = $this->resolveActor('user'));
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = $this->createPersonWithParts();
         $person->application->users()->attach($actor);
 
@@ -235,7 +235,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = Person::factory()->for(Application::factory()->owned())->create();
 
         $this
@@ -263,7 +263,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
 
         Passport::actingAs($this->resolveActor('admin'));
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = Person::factory()->for(Application::factory()->owned())->create();
         $person->application->people()->save($person);
         $person->parentParts()->forceCreate([
@@ -271,7 +271,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
             'priority' => 1,
         ]);
 
-        /** @var \App\Models\Application\PrivacyDisclosure */
+        /** @var PrivacyDisclosure */
         $disclosure = $person->privacyDisclosures()->save(
             PrivacyDisclosure::factory()->current()->make([
                 'application_id' => $person->application_id,
@@ -322,10 +322,10 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
 
         Passport::actingAs($this->resolveActor('admin'));
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $person = Person::factory()->for(Application::factory()->owned())->create();
 
-        /** @var \App\Models\Application\PrivacyDisclosure */
+        /** @var PrivacyDisclosure */
         $disclosure = $person->privacyDisclosures()->save(
             PrivacyDisclosure::factory()->current()->make([
                 'application_id' => $person->application_id,

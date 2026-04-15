@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Actions\Fortify\Data\Responses;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Pipeline;
 use Laravel\Fortify\Contracts\PasswordResetResponse as PasswordResetResponseContract;
 use Laravel\Fortify\Fortify;
+use Symfony\Component\HttpFoundation\Response;
 
 final class PasswordResetResponse implements PasswordResetResponseContract
 {
@@ -31,8 +33,8 @@ final class PasswordResetResponse implements PasswordResetResponseContract
     /**
      * Create an HTTP response that represents the object.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Symfony\Component\HttpFoundation\Response
+     * @param  Request  $request
+     * @return Response
      */
     public function toResponse($request)
     {

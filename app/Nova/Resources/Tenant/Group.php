@@ -19,6 +19,7 @@ use App\Models\Application\PlatformDomain;
 use App\Nova\Actions\Tenants\CreateDefaultAgreements;
 use App\Nova\Resource;
 use App\Rules\Abn;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\File;
@@ -38,7 +39,7 @@ use Laravel\Nova\Http\Requests\UpdateResourceRequest;
 use Laravel\Nova\Panel;
 
 /**
- * @mixin \App\Models\Application\Group
+ * @mixin Models\Group
  */
 class Group extends Resource
 {
@@ -51,7 +52,7 @@ class Group extends Resource
     ];
 
     /**
-     * @param  \App\Models\Application\Group  $model
+     * @param  Models\Group  $model
      */
     public static function afterCreate(NovaRequest $request, $model): void
     {
@@ -59,7 +60,7 @@ class Group extends Resource
     }
 
     /**
-     * @param  \App\Models\Application\Group  $model
+     * @param  Models\Group  $model
      */
     public static function afterUpdate(NovaRequest $request, $model): void
     {
@@ -73,7 +74,7 @@ class Group extends Resource
     }
 
     /**
-     * @param  \Illuminate\Database\Eloquent\Builder<\App\Models\Application\Group>  $query
+     * @param  Builder<Models\Group>  $query
      */
     public static function indexQuery(NovaRequest $request, $query)
     {

@@ -11,7 +11,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class MappedLivingExpensesData extends Data
 {
     public function __construct(
-        /** @var \App\BankStatements\Data\Responses\MappableBankStatementRequestData[] */
+        /** @var MappableBankStatementRequestData[] */
         public array $mappableRequests,
         public MappedLivingExpenseData $mappedLivingExpenses,
     ) {}

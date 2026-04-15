@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Kind;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
+use Illuminate\Database\Eloquent\Collection;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
@@ -16,7 +17,7 @@ class PrimaryApplicantTest extends TenantedTestCase
     #[Test]
     public function it_identifies_the_primary_applicant_of_a_consumer_application(): void
     {
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->create();
 
         $kind = Kind::firstWhere([
@@ -24,14 +25,14 @@ class PrimaryApplicantTest extends TenantedTestCase
             'name' => 'Applicant',
         ]);
 
-        /** @var \Illuminate\Database\Eloquent\Collection $people */
+        /** @var Collection $people */
         $people = Person::factory()->count(3)->create();
 
-        /** @var \App\Models\Application\Person $person */
+        /** @var Person $person */
         $primaryApplicant = $people->first();
 
         foreach ($people as $priority => $person) {
-            /** @var \App\Models\Application\Part $part */
+            /** @var Part $part */
             $part = Part::factory()->make([
                 'priority' => ++$priority,
             ]);

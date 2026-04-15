@@ -8,6 +8,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\Calculators\FinancialScorecards\Enums\CashFlowChart;
 use App\Calculators\FinancialScorecards\Enums\FundingAndServicingChart;
 use App\Calculators\FinancialScorecards\Enums\ProfitabilityChart;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -17,7 +18,7 @@ class UpdateFinancialAnalysisRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array|string>
+     * @return array<string, ValidationRule|array|string>
      */
     public function rules(): array
     {

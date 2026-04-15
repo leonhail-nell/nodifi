@@ -23,13 +23,13 @@ it('associates liabilities with an application', function () {
 
     $traveler->setFamResource(
         'Family_5163091',
-        /** @var \App\Models\Application\Person $person */
+        /** @var Person $person */
         ($personOne = Person::factory()->create())->getKey()
     );
 
     $traveler->setFamResource(
         'Family_5163092',
-        /** @var \App\Models\Application\Person $person */
+        /** @var Person $person */
         ($personTwo = Person::factory()->create())->getKey()
     );
 
@@ -128,7 +128,7 @@ it('does not associate mortgage liabilities', function () {
 
     $traveler->setFamResource(
         'Family_5163101',
-        /** @var \App\Models\Application\Person $person */
+        /** @var Person $person */
         ($person = Person::factory()->create())->getKey()
     );
 
@@ -145,7 +145,7 @@ it('associates other liability types', function () {
 
     $traveler->setFamResource(
         'Family_5163101',
-        /** @var \App\Models\Application\Person $person */
+        /** @var Person $person */
         ($person = Person::factory()->create())->getKey()
     );
 
@@ -163,19 +163,19 @@ it('correctly associates company liabilities', function () {
 
     $traveler->setFamResource(
         'Family_300624',
-        /** @var \App\Models\Application\Business $business */
+        /** @var Business $business */
         ($business = Business::factory()->create())->getKey()
     );
 
     $traveler->setFamResource(
         'Family_7635048',
-        /** @var \App\Models\Application\Person $person1 */
+        /** @var Person $person1 */
         ($person1 = Person::factory()->create())->getKey()
     );
 
     $traveler->setFamResource(
         'Family_7642234',
-        /** @var \App\Models\Application\Person $person2 */
+        /** @var Person $person2 */
         ($person2 = Person::factory()->create())->getKey()
     );
 
@@ -206,7 +206,7 @@ it('correctly associates company liabilities', function () {
 
 it('does not associate liabilities without kind', function () {
     $traveler = LixiTraveler::make()->setApplication(
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->create()
     )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-liability-no-kind')));
 
@@ -235,7 +235,7 @@ it('associates liability and expense with kind Buy Now Pay Later', function () {
 
     $traveler->setFamResource(
         'Family_9188120',
-        /** @var \App\Models\Application\Person $person */
+        /** @var Person $person */
         ($person = Person::factory()->create())->getKey()
     );
 

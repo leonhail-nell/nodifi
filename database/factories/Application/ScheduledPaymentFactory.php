@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Database\Factories\Application;
 
 use App\Models\Application\Loan;
+use App\Models\Application\ScheduledPayment;
 use App\Nodifi\Money\Money;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\ScheduledPayment>
+ * @extends Factory<ScheduledPayment>
  */
 class ScheduledPaymentFactory extends Factory
 {

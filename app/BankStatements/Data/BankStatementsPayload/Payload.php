@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
 class Payload
 {
     /**
-     * @param  \Illuminate\Support\Collection<\App\BankStatements\Data\BankStatementsPayload\DecisionMetric>  $decisionMetrics
+     * @param  Collection<DecisionMetric>  $decisionMetrics
      */
     public function __construct(
         public string $reference,
@@ -80,7 +80,7 @@ class Payload
     }
 
     /**
-     * @return array<\App\BankStatements\Data\BankStatementsPayload\KeyValue>
+     * @return array<KeyValue>
      */
     public function findMetricAsKeyValuePairs(DecisionMetricId $id): array
     {

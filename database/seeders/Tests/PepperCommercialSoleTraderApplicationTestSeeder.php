@@ -57,7 +57,7 @@ class PepperCommercialSoleTraderApplicationTestSeeder extends Seeder
         $loanType ??= LoanType::assetFinance();
 
         // Application
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->targetLender()->withCommitments()->withFlowStatuses()->create([
             'guid' => $guid,
             'owner_user_id' => $user->id,

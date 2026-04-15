@@ -32,7 +32,7 @@ uses(
 
 describe(AppPDF::class, function () {
     it('should only include fields starts with living', function () {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->consumerIndividual()->create();
 
         $appPDFResult = self::getExpenses($application->expenses);
@@ -95,7 +95,7 @@ describe(AppPDF::class, function () {
     });
 
     it('includes drivers license details', function () {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->consumerIndividual()->create();
         $application->primaryApplicant()->update([
             'drivers_licence_state' => 'South Australia',
@@ -113,7 +113,7 @@ describe(AppPDF::class, function () {
     });
 
     it('includes medicare details', function () {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->consumerIndividual()->create();
         $application->primaryApplicant()->update([
             'medicare_number' => '1029384756',
@@ -129,7 +129,7 @@ describe(AppPDF::class, function () {
     });
 
     it('correctly computes expenses based on frequency', function () {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->consumerIndividual()->create();
         $application->primaryApplicant()->update([
             'medicare_number' => '1029384756',
@@ -174,7 +174,7 @@ describe(AppPDF::class, function () {
     });
 
     it('correctly pull out loan actual fields data', function () {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->consumerIndividual()->create();
         $application->loan->update([
             'kind_id' => (string) LoanKind::individual(),
@@ -205,7 +205,7 @@ describe(AppPDF::class, function () {
     });
 
     it('correctly display loan specific details', function () {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->consumerIndividual()->create();
         $application->loan->update([
             'kind_id' => (string) LoanKind::individual(),
@@ -248,7 +248,7 @@ describe(AppPDF::class, function () {
     });
 
     it('correctly display funding requirements', function () {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->consumerIndividual()->create();
 
         $application->loan->update([
@@ -276,7 +276,7 @@ describe(AppPDF::class, function () {
     });
 
     it('correctly display funding requirements with multiple purchases', function () {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->consumerIndividual()->create();
 
         $application->loan->update([
@@ -311,7 +311,7 @@ describe(AppPDF::class, function () {
     });
 
     it('correctly display funding fees and insurance', function () {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->consumerIndividual()->create();
 
         $application->loan->update([
@@ -357,7 +357,7 @@ describe(AppPDF::class, function () {
     });
 
     it('will load the business applicant details data correctly', function () {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->commercialEntity()->create();
         $business = $application->primaryBusiness();
 

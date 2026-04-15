@@ -236,7 +236,7 @@ class UpdateLivingExpenseRequest extends FormRequest
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\ApplicationForms\Expenses\Data\LivingExpense>
+     * @return Collection<array-key, LivingExpense>
      */
     public function toLivingExpenses(): Collection
     {

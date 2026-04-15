@@ -15,6 +15,7 @@ use App\AccountSettings\Integrations\CredentialsAdapters\PlentiCredentialsAdapte
 use App\AccountSettings\Integrations\CredentialsAdapters\SocietyOneCredentialsAdapter;
 use App\AccountSettings\Integrations\CredentialsAdapters\WestpacCredentialsAdapter;
 use App\AccountSettings\Integrations\CredentialsAdapters\WisrCredentialsAdapter;
+use App\Lenders\Credentials\Credentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Lenders\Integrations\FinanceOne\Credentials\FinanceOne;
 use App\Lenders\Integrations\Money3\Credentials\Money3;
@@ -43,7 +44,7 @@ final readonly class ResolveCredentialsAdapter
     ) {}
 
     /**
-     * @param  class-string<\App\Lenders\Credentials\Credentials>  $class
+     * @param  class-string<Credentials>  $class
      */
     public function __invoke(string $class): AdaptsCredentials
     {

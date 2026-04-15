@@ -12,6 +12,8 @@ use App\Lenders\Integrations\Pepper\Credentials\Pepper;
 use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
+use App\Lenders\Integrations\Wisr\Credentials\Secured;
+use App\Lenders\Integrations\Wisr\Credentials\Unsecured;
 use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Nodifi\Encryption\Encrypter;
 use Illuminate\Encryption\Encrypter as IlluminateEncrypter;
@@ -33,7 +35,7 @@ trait SecuresCredentials
     }
 
     /**
-     * @throws \RuntimeException
+     * @throws RuntimeException
      */
     public static function unlock(string $credentials)
     {
@@ -84,8 +86,8 @@ trait SecuresCredentials
                 'App\Lenders\SocietyOne\Credentials\Unsecured' => SocietyOne::make($credentials),
                 'App\Nodifi\Lenders\Credentials\SocietyOne\Personal' => SocietyOne::make($credentials),
 
-                \App\Lenders\Integrations\Wisr\Credentials\Secured::class => Wisr::make($credentials),
-                \App\Lenders\Integrations\Wisr\Credentials\Unsecured::class => Wisr::make($credentials),
+                Secured::class => Wisr::make($credentials),
+                Unsecured::class => Wisr::make($credentials),
                 'App\Lenders\Wisr\Credentials\Secured' => Wisr::make($credentials),
                 'App\Lenders\Wisr\Credentials\Unsecured' => Wisr::make($credentials),
 

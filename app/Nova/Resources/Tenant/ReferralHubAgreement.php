@@ -31,7 +31,7 @@ class ReferralHubAgreement extends Resource
     /**
      * The model the resource corresponds to.
      *
-     * @var class-string<\App\Models\Application\ReferralHubAgreement>
+     * @var class-string<ReferralHubAgreementModel>
      */
     public static $model = ReferralHubAgreementModel::class;
 

@@ -62,7 +62,7 @@ it('identifies consumer loans', function (): void {
 });
 
 it('correctly identifies quote fields for assister submission', function (): void {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->targetAssister()->consumerIndividual()->create();
 
     tap($application->loan->lender_submission_fields, function (LenderSubmissionFields $fields) {
@@ -83,7 +83,7 @@ it('correctly identifies quote fields for assister submission', function (): voi
 });
 
 it('correctly identifies quote fields for direct submission', function (): void {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->targetLender()->consumerIndividual()->create();
 
     tap($application->loan->lender_submission_fields, function (LenderSubmissionFields $fields) {
@@ -104,7 +104,7 @@ it('correctly identifies quote fields for direct submission', function (): void 
 });
 
 it('sets default value for payment terms', function (): void {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->targetLender()->consumerIndividual()->create();
 
     $application->loan()->update([
@@ -119,7 +119,7 @@ it('sets default value for payment terms', function (): void {
 });
 
 it('handles fallback of total amount financed', function (?int $actualTotalAmountFinanced, int $expected): void {
-    /** @var \App\Models\Application\Loan */
+    /** @var Loan */
     $loan = Loan::factory()->withApplication()->createQuietly([
         'actual_total_amount_financed' => $actualTotalAmountFinanced,
         'actual_required_loan_amount' => 1000,
@@ -592,7 +592,7 @@ it('calculates brokerage from brokerage fields', function (
     float $expectedBrokerageAmountIncGst,
     float $expectedBrokeragePercentageIncGst,
 ) {
-    /** @var \App\Models\Application\Loan $loan */
+    /** @var Loan $loan */
     $loan = Loan::factory()->withApplication()->create([
         'product_type' => ProductType::PersonalLoan,
         'actual_required_loan_amount' => $loanAmount,
@@ -705,7 +705,7 @@ it('identifies the product type supported by policy purchases', function (
 ]);
 
 it('calculates a maturity date', function () {
-    /** @var \App\Models\Application\Loan $loan */
+    /** @var Loan $loan */
     $loan = Loan::factory()->withApplication(
         Application::create([
             'settlement_date' => '2025-04-14',
@@ -725,7 +725,7 @@ it('calculates a maturity date', function () {
 });
 
 it('calculates a final date when early payout is not set', function () {
-    /** @var \App\Models\Application\Loan $loan */
+    /** @var Loan $loan */
     $loan = Loan::factory()->withApplication(Application::create())->create([
         'estimated_settlement' => '2025-04-14',
         'actual_payment_frequency' => Frequency::monthly(),
@@ -738,7 +738,7 @@ it('calculates a final date when early payout is not set', function () {
 });
 
 it('calculates a final date when early payout is set', function () {
-    /** @var \App\Models\Application\Loan $loan */
+    /** @var Loan $loan */
     $loan = Loan::factory()->withApplication(Application::create([
         'actual_early_payout_date' => '2026-11-28',
     ]))->create([
@@ -753,7 +753,7 @@ it('calculates a final date when early payout is set', function () {
 });
 
 it('defaults the payment terms if not set', function (YesNo $financeForBusinessPurposes, PaymentTerm $expectedPaymentTerm) {
-    /** @var \App\Models\Application\Loan $loan */
+    /** @var Loan $loan */
     $loan = Loan::factory()->create([
         'actual_payment_terms' => null,
         'finance_for_business_purposes' => $financeForBusinessPurposes->value,
@@ -766,7 +766,7 @@ it('defaults the payment terms if not set', function (YesNo $financeForBusinessP
 ]);
 
 it('formats a loan term', function (?Frequency $frequency, int $termMonths, int $termPayments, string $expected) {
-    /** @var \App\Models\Application\Loan $loan */
+    /** @var Loan $loan */
     $loan = Loan::factory()->create([
         'actual_payment_frequency' => $frequency?->value,
         'actual_term_months' => $termMonths,
@@ -802,7 +802,7 @@ it('formats a loan term', function (?Frequency $frequency, int $termMonths, int 
 ]);
 
 it('formats secured loan description correctly', function (?array $purchases, string $description) {
-    /** @var \App\Models\Application\Loan $loan */
+    /** @var Loan $loan */
     $loan = Loan::factory()
         ->secured()
         ->withApplication($application = Application::create())
@@ -856,7 +856,7 @@ it('formats secured loan description correctly', function (?array $purchases, st
 ]);
 
 it('formats unsecured loan description correctly', function (?PersonalLoanReason $personalLoanReason, string $description) {
-    /** @var \App\Models\Application\Loan $loan */
+    /** @var Loan $loan */
     $loan = Loan::factory()
         ->unsecured()
         ->withApplication(Application::create())

@@ -66,7 +66,7 @@ final class CreateEngagementForApplication implements ShouldQueue
     }
 
     /**
-     * @throws \RuntimeException
+     * @throws RuntimeException
      */
     private function createAssetFinanceEngagement(): string
     {

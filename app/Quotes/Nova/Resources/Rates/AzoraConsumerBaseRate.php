@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class AzoraConsumerBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\AzoraConsumerBaseRate>
+     * @var class-string<Models\AzoraConsumerBaseRate>
      */
     public static $model = Models\AzoraConsumerBaseRate::class;
 

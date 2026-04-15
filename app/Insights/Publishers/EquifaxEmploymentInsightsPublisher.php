@@ -18,7 +18,7 @@ use RuntimeException;
 use Saloon\XmlWrangler\Data\Element;
 use Saloon\XmlWrangler\XmlReader;
 
-/** @implements \App\Insights\Contracts\InsightPublisher<EquifaxReport, EmploymentInsight> */
+/** @implements InsightPublisher<EquifaxReport, EmploymentInsight> */
 final class EquifaxEmploymentInsightsPublisher implements InsightPublisher
 {
     use DefaultApplyInsight;

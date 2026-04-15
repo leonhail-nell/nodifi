@@ -10,7 +10,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
 
 /**
- * @property-read  \App\Lenders\Integrations\FinanceOne\Enum\Aggregator  $aggregator
+ * @property-read  Aggregator  $aggregator
  * @property-read  string  $brokerId
  */
 class FinanceOne extends Credentials

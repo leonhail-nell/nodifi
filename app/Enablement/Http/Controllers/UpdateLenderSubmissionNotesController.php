@@ -6,6 +6,7 @@ namespace App\Enablement\Http\Controllers;
 
 use App\Enablement\Data\Responses\LenderSubmissionNotesData;
 use App\Models\Application\Application;
+use App\Models\Application\Loan;
 use Illuminate\Http\Request;
 
 class UpdateLenderSubmissionNotesController
@@ -14,7 +15,7 @@ class UpdateLenderSubmissionNotesController
         Request $request,
         Application $application,
     ): LenderSubmissionNotesData {
-        /** @var \App\Models\Application\Loan $loan */
+        /** @var Loan $loan */
         $loan = $application->loan()->firstOrFail();
         $loan->update([
             'submission_comments' => $request->input('lenderNotes'),

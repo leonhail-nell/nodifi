@@ -79,7 +79,7 @@ expect()->extend('toOnlyHaveKeys', function (array|string $keys) {
     return $this;
 });
 
-expect()->extend('toHaveHeader', function (\BackedEnum|string $name, mixed $expected) {
+expect()->extend('toHaveHeader', function (BackedEnum|string $name, mixed $expected) {
     $name = enum_value($name);
     $class = is_object($this->value) ? $this->value::class : null;
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Nodifi\Lixi\Enum\FeeType;
 use App\Nodifi\Lixi\Exceptions\PackageValidationException;
 use App\Nodifi\Lixi\LixiPackage;
+use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package;
 use App\Nodifi\Lixi\Resources\Package\Attachment;
 use App\Nodifi\Lixi\Resources\Package\Content;
@@ -142,7 +143,7 @@ describe(LixiPackage::class, function () {
     });
 
     /**
-     * @param  class-string<\App\Nodifi\Lixi\Resources\Contracts\Applicant>  $applicantType
+     * @param  class-string<Applicant>  $applicantType
      */
     it('determines the correct applicant', function (string $fixture, string $applicantType, string $identifier) {
         expect(new LixiPackage($this->fixture($fixture)))

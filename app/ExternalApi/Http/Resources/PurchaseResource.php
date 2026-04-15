@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\ExternalApi\Http\Resources;
 
+use App\Models\Application\Purchase;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \App\Models\Application\Purchase
+ * @mixin Purchase
  */
 class PurchaseResource extends JsonResource
 {

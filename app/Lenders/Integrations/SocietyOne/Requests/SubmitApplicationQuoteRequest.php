@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\SocietyOne\Requests;
 use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\SocietyOne\Connectors\SocietyOneConnector;
+use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
 use App\Lenders\Integrations\SocietyOne\DataTransferObjects\SubmitApplicationQuote;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 use Saloon\Contracts\Body\HasBody;
@@ -19,7 +20,7 @@ class SubmitApplicationQuoteRequest extends AuthenticatedLenderRequest implement
 
     protected ?string $connector = SocietyOneConnector::class;
 
-    /** @var \App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne */
+    /** @var SocietyOne */
     protected Credentials $credentials;
 
     protected Method $method = Method::POST;

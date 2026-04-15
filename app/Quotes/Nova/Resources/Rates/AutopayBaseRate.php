@@ -13,7 +13,7 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 class AutopayBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\AutopayBaseRate>
+     * @var class-string<Models\AutopayBaseRate>
      */
     public static $model = Models\AutopayBaseRate::class;
 

@@ -17,7 +17,7 @@ it('handles null lender field', function () {
 });
 
 it('can access lender field data', function () {
-    /** @var \App\Models\Application\Purchase */
+    /** @var Purchase */
     $purchase = Purchase::factory()->make([
         'lender' => [
             'moneyPlace' => [

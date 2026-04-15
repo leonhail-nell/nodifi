@@ -22,7 +22,7 @@ final class InsightData extends Data
         public InsightType $type,
         public bool $isHidden,
         public bool $isApplied,
-        /** @var array<\App\Insights\Data\Responses\InsightFieldData> */
+        /** @var array<InsightFieldData> */
         public array $data,
     ) {}
 

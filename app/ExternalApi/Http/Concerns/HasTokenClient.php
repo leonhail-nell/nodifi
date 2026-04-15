@@ -12,7 +12,7 @@ trait HasTokenClient
 {
     public function client(): Client
     {
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = $this->guard()->client();
 
         return $client;

@@ -15,7 +15,7 @@ use Illuminate\Support\Collection;
 class GetSubmissions
 {
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Data\Applications\ApplicationListData>
+     * @return Collection<array-key, ApplicationListData>
      */
     public function __invoke(Request&HasSorting&HasApplicationFilters $request, ApplicationStatus $status, int $limit): Collection
     {

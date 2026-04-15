@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class ResimacBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\ResimacBaseRate>
+     * @var class-string<Models\ResimacBaseRate>
      */
     public static $model = Models\ResimacBaseRate::class;
 

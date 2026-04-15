@@ -29,7 +29,7 @@ final class CommercialScenarioFacilityRowData extends Data
         public readonly RepaymentType $repaymentType,
         public readonly Money $monthlyRepayment,
         public readonly Money $bufferedRepayment,
-        /** @var \App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioSecurityData[] */
+        /** @var CommercialScenarioSecurityData[] */
         public readonly array $securedBy = [],
     ) {}
 

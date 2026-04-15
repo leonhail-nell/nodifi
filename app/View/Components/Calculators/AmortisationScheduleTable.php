@@ -35,8 +35,8 @@ class AmortisationScheduleTable extends Component
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Calculators\StructuredPayments\Data\ScheduledPayment>  $schedule
-     * @return \Illuminate\Support\Collection<array-key, \App\View\Components\Calculators\Data\AmortisationFiscalYearRow>
+     * @param  Collection<array-key, ScheduledPayment>  $schedule
+     * @return Collection<array-key, AmortisationFiscalYearRow>
      */
     private function getFiscalYearRows(Collection $schedule, bool $shouldShowTotals): Collection
     {

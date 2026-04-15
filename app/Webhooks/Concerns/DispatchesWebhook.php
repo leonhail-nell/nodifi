@@ -10,6 +10,7 @@ use App\Webhooks\Observers\ConditionalWebhookObserver;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Ramsey\Uuid\UuidInterface;
 use Spatie\WebhookServer\WebhookCall;
 
 /**
@@ -18,7 +19,7 @@ use Spatie\WebhookServer\WebhookCall;
 trait DispatchesWebhook
 {
     /**
-     * @param  callable(\Ramsey\Uuid\UuidInterface): Arrayable  $payloadFactory
+     * @param  callable(UuidInterface): Arrayable  $payloadFactory
      * @param  T|null  $model
      */
     private function dispatchWebhook(WebhookSubscription $subscription, callable $payloadFactory, ?Model $model = null): void

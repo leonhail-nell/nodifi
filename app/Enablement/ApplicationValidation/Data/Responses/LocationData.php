@@ -6,6 +6,7 @@ namespace App\Enablement\ApplicationValidation\Data\Responses;
 
 use App\Data\Data;
 use App\Enablement\ApplicationValidation\Enums\Location;
+use App\Enablement\ApplicationValidation\Support\ValidationGroups;
 use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -14,12 +15,12 @@ class LocationData extends Data
 {
     public function __construct(
         public Location $location,
-        /** @var \App\Enablement\ApplicationValidation\Data\Responses\SectionData[] $sections */
+        /** @var SectionData[] $sections */
         public array $sections,
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Enablement\ApplicationValidation\Support\ValidationGroups>  $groups
+     * @param  Collection<array-key, ValidationGroups>  $groups
      */
     public static function fromValidationGroups(
         Location $location,

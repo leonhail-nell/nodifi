@@ -10,6 +10,7 @@ use App\Lenders\Integrations\Pepper\Specifications\ConsumerLenderSpecific\Primar
 use App\Lenders\Integrations\Pepper\Specifications\ConsumerLenderSpecific\SecondaryPersonSpecification;
 use App\Lenders\Integrations\Pepper\Support as Pepper;
 use App\Models\Application\Application;
+use App\Models\Application\Person;
 use App\Nodifi\Support\Specifications\Specification;
 
 class PepperConsumerLenderSpecificSpecification extends Specification
@@ -24,7 +25,7 @@ class PepperConsumerLenderSpecificSpecification extends Specification
 
         return (new LoanSpecification($this->application))
             ->if(filled($primaryPerson), function () use ($primaryPerson) {
-                /** @var \App\Models\Application\Person $primaryPerson */
+                /** @var Person $primaryPerson */
                 return new PrimaryApplicantSpecification($primaryPerson)
                     ->and(new Pepper\Person($primaryPerson)
                         ->employments()
@@ -33,7 +34,7 @@ class PepperConsumerLenderSpecificSpecification extends Specification
                     );
             })
             ->if(filled($secondaryPerson) && $secondaryPerson->isApplicant(), function () use ($secondaryPerson) {
-                /** @var \App\Models\Application\Person $secondaryPerson */
+                /** @var Person $secondaryPerson */
                 return new SecondaryPersonSpecification($secondaryPerson)
                     ->and(new Pepper\Person($secondaryPerson)
                         ->employments()

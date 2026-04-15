@@ -18,7 +18,7 @@ class AssetLiabilityTotal extends Data
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Calculators\StatementsOfPosition\Data\AssetLiability>  $assetLiabilities
+     * @param  Collection<array-key, AssetLiability>  $assetLiabilities
      */
     public static function fromCollection(Collection $assetLiabilities): self
     {

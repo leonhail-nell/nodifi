@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Deals\Data\Responses;
 
+use App\Crm\Deals\Enum\DealRole;
 use App\Data\Data;
 use App\Models\Crm\RelatedContact;
 use App\Nodifi\Enum\ApplicantType;
@@ -16,7 +17,7 @@ final class RelatedContactRowData extends Data
         public readonly string $id,
         public readonly ApplicantType $partyType,
         public readonly string $name,
-        /** @var \App\Crm\Deals\Enum\DealRole[] $roles */
+        /** @var DealRole[] $roles */
         public readonly array $roles,
         public readonly ?string $phone,
         public readonly ?string $email,

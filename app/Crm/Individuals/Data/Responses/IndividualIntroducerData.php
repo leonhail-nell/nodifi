@@ -36,10 +36,10 @@ class IndividualIntroducerData extends Data
         public string $organisationName,
         public string $introducerEmail,
         public string $introducerPhone,
-        /** @var \App\Crm\Data\Responses\ApplicationRowData[] */
+        /** @var ApplicationRowData[] */
         public array $applications,
         public int $applicationsCount,
-        /** @var \App\Crm\Individuals\Data\Responses\LoanRowData[] */
+        /** @var LoanRowData[] */
         public array $loans,
         public CarbonInterface $createdAt,
     ) {}

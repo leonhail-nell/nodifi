@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BankStatements\Data\Responses;
 
+use App\BankStatements\Data\BankStatementsPayload\KeyValue;
 use App\BankStatements\Enums\DecisionMetricId;
 use App\Data\Data;
 use App\Models\Application\BankStatementRequest;
@@ -27,7 +28,7 @@ class InsightsData extends Data
         public Money $monthlyDiscretionarySpendingTotal,
         public Money $monthlyExpensesSummaryLiving,
         public Money $totalLivingExpensesMonthly,
-        /** @var array<\App\BankStatements\Data\BankStatementsPayload\KeyValue> */
+        /** @var array<KeyValue> */
         public array $saccLoansCountBy30DayPeriods,
         public int $numberOfNonSACCLoans,
         public int $numberOfBNPLProviders,

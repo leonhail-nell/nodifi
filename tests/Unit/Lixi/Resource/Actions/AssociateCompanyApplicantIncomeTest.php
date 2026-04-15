@@ -18,13 +18,13 @@ uses(
 
 it('associates company applicant income', function () {
     $traveler = LixiTraveler::make()->setApplication(
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->withLoan()->create()
     )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-16247-commercial-finance')));
 
     $traveler->setFamResource(
         'Family_394526',
-        /** @var \App\Models\Application\Business $business */
+        /** @var Business $business */
         ($business = $application->businesses()->save(Business::factory()->make()))->getKey()
     );
 

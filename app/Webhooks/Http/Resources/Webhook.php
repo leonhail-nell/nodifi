@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\Webhooks\Http\Resources;
 
+use App\Models\Webhooks\WebhookSubscription;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \App\Models\Webhooks\WebhookSubscription
+ * @mixin WebhookSubscription
  */
 class Webhook extends JsonResource
 {

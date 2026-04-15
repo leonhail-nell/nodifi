@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class AnzEdgeBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\AnzEdgeBaseRate>
+     * @var class-string<Models\AnzEdgeBaseRate>
      */
     public static $model = Models\AnzEdgeBaseRate::class;
 

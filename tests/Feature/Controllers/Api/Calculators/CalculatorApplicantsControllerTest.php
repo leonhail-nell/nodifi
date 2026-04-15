@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Calculators\Controllers\CalculatorApplicantsController;
 use App\Calculators\Data\CalculatorApplicantsData;
 use App\Calculators\Enums\CalculatorType;
+use App\Enums\Kind;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Business;
@@ -215,29 +216,29 @@ describe(CalculatorApplicantsController::class, function () {
                     ->availableApplicants->toHaveCount(11)
                     // Individuals
                     ->availableApplicants->{0}->name->toBe($this->partnerIndividual->display_name)
-                    ->availableApplicants->{0}->kind->id->toBe(\App\Enums\Kind::Person->value)
+                    ->availableApplicants->{0}->kind->id->toBe(Kind::Person->value)
                     ->availableApplicants->{1}->name->toBe($this->directorOfTrustee->display_name)
-                    ->availableApplicants->{1}->kind->id->toBe(\App\Enums\Kind::Person->value)
+                    ->availableApplicants->{1}->kind->id->toBe(Kind::Person->value)
                     ->availableApplicants->{2}->name->toBe($this->director1OfPartnerTrust2->display_name)
-                    ->availableApplicants->{2}->kind->id->toBe(\App\Enums\Kind::Person->value)
+                    ->availableApplicants->{2}->kind->id->toBe(Kind::Person->value)
                     ->availableApplicants->{3}->name->toBe($this->director2OfPartnerTrust2->display_name)
-                    ->availableApplicants->{3}->kind->id->toBe(\App\Enums\Kind::Person->value)
+                    ->availableApplicants->{3}->kind->id->toBe(Kind::Person->value)
                     ->availableApplicants->{4}->name->toBe($this->keyContact->display_name)
-                    ->availableApplicants->{4}->kind->id->toBe(\App\Enums\Kind::Person->value)
+                    ->availableApplicants->{4}->kind->id->toBe(Kind::Person->value)
 
                     // Businesses
                     ->availableApplicants->{5}->name->toBe($this->applicant->display_name)
-                    ->availableApplicants->{5}->kind->id->toBe(\App\Enums\Kind::Business->value)
+                    ->availableApplicants->{5}->kind->id->toBe(Kind::Business->value)
                     ->availableApplicants->{6}->name->toBe($this->partnerTrust1->display_name)
-                    ->availableApplicants->{6}->kind->id->toBe(\App\Enums\Kind::Business->value)
+                    ->availableApplicants->{6}->kind->id->toBe(Kind::Business->value)
                     ->availableApplicants->{7}->name->toBe($this->partnerTrust2->display_name)
-                    ->availableApplicants->{7}->kind->id->toBe(\App\Enums\Kind::Business->value)
+                    ->availableApplicants->{7}->kind->id->toBe(Kind::Business->value)
                     ->availableApplicants->{8}->name->toBe($this->trustee->display_name)
-                    ->availableApplicants->{8}->kind->id->toBe(\App\Enums\Kind::Business->value)
+                    ->availableApplicants->{8}->kind->id->toBe(Kind::Business->value)
                     ->availableApplicants->{9}->name->toBe($this->spv1->display_name)
-                    ->availableApplicants->{9}->kind->id->toBe(\App\Enums\Kind::Business->value)
+                    ->availableApplicants->{9}->kind->id->toBe(Kind::Business->value)
                     ->availableApplicants->{10}->name->toBe($this->spv2->display_name)
-                    ->availableApplicants->{10}->kind->id->toBe(\App\Enums\Kind::Business->value);
+                    ->availableApplicants->{10}->kind->id->toBe(Kind::Business->value);
             });
     });
 });

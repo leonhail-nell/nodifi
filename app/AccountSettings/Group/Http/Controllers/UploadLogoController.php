@@ -7,6 +7,7 @@ namespace App\AccountSettings\Group\Http\Controllers;
 use App\AccountSettings\Group\Http\Requests\UploadLogoRequest;
 use App\Actions\Group\UpdateGroupLogo;
 use App\Exceptions\UserException;
+use App\User;
 
 class UploadLogoController
 {
@@ -14,7 +15,7 @@ class UploadLogoController
         UploadLogoRequest $request,
         UpdateGroupLogo $updateGroupLogo,
     ) {
-        /** @var \App\User $user */
+        /** @var User $user */
         $user = $request->user();
 
         throw_unless(

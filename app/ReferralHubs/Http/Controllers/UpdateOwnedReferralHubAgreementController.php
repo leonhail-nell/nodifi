@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ReferralHubs\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Application\Group;
 use App\Models\Application\ReferralHubAgreement;
 use App\ReferralHubs\Actions\Agreement\CreatePendingReferralHubAgreement;
 use App\ReferralHubs\Actions\Agreement\SendUpdatedReferralHubAgreement;
@@ -25,7 +26,7 @@ class UpdateOwnedReferralHubAgreementController extends Controller
     ): ReferralHubAgreementMetaData {
         $hubOwner = $request->user();
 
-        /** @var \App\Models\Application\Group $existingGroup */
+        /** @var Group $existingGroup */
         $existingGroup = $referralHubAgreement->group;
         $referralHub = $referralHubAgreement->referralHub;
 

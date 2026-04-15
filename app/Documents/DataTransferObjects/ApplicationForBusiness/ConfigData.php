@@ -12,9 +12,9 @@ use Illuminate\Support\Collection;
 final readonly class ConfigData
 {
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Documents\DataTransferObjects\ApplicationForBusiness\StructureConfigData>  $structures
-     * @param  \Illuminate\Support\Collection<array-key, \App\Documents\DataTransferObjects\ApplicationForBusiness\BusinessConfigData>  $businesses
-     * @param  \Illuminate\Support\Collection<array-key, \App\Documents\DataTransferObjects\ApplicationForBusiness\PersonConfigData>  $people
+     * @param  Collection<array-key, StructureConfigData>  $structures
+     * @param  Collection<array-key, BusinessConfigData>  $businesses
+     * @param  Collection<array-key, PersonConfigData>  $people
      */
     public function __construct(
         public bool $applicationSummary,

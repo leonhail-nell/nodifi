@@ -26,7 +26,7 @@ final class ExistingRequestData extends Data
         public bool $isRevoked,
         public bool $isExpired,
         public bool $isCompleted,
-        /** @var \Illuminate\Support\Collection<array-key, \App\BankStatements\Data\SubjectData> $subjects */
+        /** @var Collection<array-key, SubjectData> $subjects */
         public Collection $subjects,
         #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
         public ?DateTimeImmutable $createdAt,
@@ -49,7 +49,7 @@ final class ExistingRequestData extends Data
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, SubjectData>
+     * @return Collection<int, SubjectData>
      */
     private static function mapSubjects(BankStatementRequest $bankStatementRequest): Collection
     {

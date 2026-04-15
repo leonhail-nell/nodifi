@@ -11,7 +11,7 @@ use Illuminate\Support\Collection;
 class ProposedCommitment extends Data
 {
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\CommittedRepayment>  $repayments
+     * @param  Collection<array-key, CommittedRepayment>  $repayments
      */
     public function __construct(
         public string $name,

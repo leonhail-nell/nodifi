@@ -151,7 +151,7 @@ it('pushes a co-pilot application into NodifiCRM', function () {
     Saloon::fake([
         LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
         ExecuteQuery::class => function (PendingRequest $pendingRequest) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $pendingRequest = $pendingRequest->getRequest();
 
             $query = $pendingRequest->defaultQuery()['q'] ?? null;
@@ -375,7 +375,7 @@ it('creates a co-pilot application into the hubs NodifiCRM and creates a assiste
     Saloon::fake([
         LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
         ExecuteQuery::class => function (PendingRequest $pendingRequest) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $pendingRequest = $pendingRequest->getRequest();
 
             $query = $pendingRequest->defaultQuery()['q'] ?? null;
@@ -604,7 +604,7 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM consumer t
     Saloon::fake([
         LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
         ExecuteQuery::class => function (PendingRequest $pendingRequest) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $pendingRequest = $pendingRequest->getRequest();
 
             $query = $pendingRequest->defaultQuery()['q'] ?? null;

@@ -2,10 +2,11 @@
 
 namespace Database\Factories\Application;
 
+use App\Models\Application\CommercialScenarioSecurity;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\CommercialScenarioSecurity>
+ * @extends Factory<CommercialScenarioSecurity>
  */
 class CommercialScenarioSecurityFactory extends Factory
 {

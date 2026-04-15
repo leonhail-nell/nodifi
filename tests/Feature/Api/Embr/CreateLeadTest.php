@@ -194,7 +194,7 @@ it('can create a lead with owner user not found in SF', function (array $query, 
             'instance_url' => 'https://fake.salesforce.com',
         ]),
         ExecuteQuery::class => function (PendingRequest $request) use ($query) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $requestQuery = $request->defaultQuery()['q'] ?? null;
@@ -205,7 +205,7 @@ it('can create a lead with owner user not found in SF', function (array $query, 
             };
         },
         CreateRecord::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord */
+            /** @var CreateRecord */
             $request = $request->getRequest();
 
             return match ($request->resolveEndpoint()) {

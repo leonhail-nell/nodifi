@@ -7,6 +7,7 @@ namespace App\SMS\Controllers\Individual;
 use App\Models\Crm\Individual;
 use App\SMS\Data\Responses\Template;
 use App\SMS\Data\Responses\TemplateCategory;
+use App\User;
 use Illuminate\Http\Request;
 use Spatie\LaravelData\DataCollection;
 
@@ -16,7 +17,7 @@ final class GetIndividualTemplatesController
         Request $request,
         Individual $individual,
     ) {
-        /** @var \App\User $user */
+        /** @var User $user */
         $user = $request->authenticatedUser();
 
         return TemplateCategory::collect(collect(__('sms.templates', [

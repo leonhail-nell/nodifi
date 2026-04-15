@@ -8,7 +8,6 @@ use App\Crm\Organisations\Actions\CreateOrganisation;
 use App\Crm\Organisations\Actions\UpdateOrganisation;
 use App\Models\Application\Group;
 use App\Models\Crm\Organisation;
-use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Business;
 use App\Salesforce\Data\AccountData;
 use App\User;
@@ -34,8 +33,8 @@ final readonly class SyncOrganisationFromNodifiCrmAccount
             return null;
         }
 
-        /** @var \App\Nodifi\Enum\Kinds\Business */
-        $entityType = Kinds\Business::tryFromNull($account->entityType, Kinds\Business::company());
+        /** @var Business */
+        $entityType = Business::tryFromNull($account->entityType, Business::company());
 
         $existing = $brokerGroup->organisations()->firstWhere('external_id', $account->id);
 

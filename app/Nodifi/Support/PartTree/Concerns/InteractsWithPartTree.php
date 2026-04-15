@@ -33,7 +33,7 @@ trait InteractsWithPartTree
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Models\Application\Part>
+     * @return Collection<array-key, Part>
      */
     private static function parentPartsForModel(?Model $entity): Collection
     {
@@ -51,7 +51,7 @@ trait InteractsWithPartTree
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Models\Application\Part>
+     * @return Collection<array-key, Part>
      */
     private static function childPartsForModel(?Model $entity): Collection
     {

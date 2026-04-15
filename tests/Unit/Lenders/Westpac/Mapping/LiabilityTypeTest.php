@@ -8,6 +8,7 @@ use App\Lenders\Integrations\Westpac\DataTransferObjects\LiabilityType;
 use App\Lenders\Integrations\Westpac\Enum;
 use App\Models\Application as Model;
 use App\Models\Application\Liability;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds as Enums;
 use App\Nodifi\ModelStore;
 use App\Nodifi\Money\Money;
@@ -48,7 +49,7 @@ it('correctly maps a liability', function () {
 it('filters empty expenses', function () {
     $application = $this->seedScenario(IndividualTrusteeWithYellowGoods::class, LenderSlug::Westpac);
 
-    /** @var \App\Models\Application\Person $trustee */
+    /** @var Person $trustee */
     $trustee = $application->trustees->first()->child;
 
     $ownedHouse = $trustee->liabilities->filter(

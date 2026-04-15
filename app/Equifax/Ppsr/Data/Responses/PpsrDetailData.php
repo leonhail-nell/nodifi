@@ -13,7 +13,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 final class PpsrDetailData extends EquifaxResponseData
 {
     public function __construct(
-        /** @var \Illuminate\Support\Collection<\App\Equifax\Ppsr\Data\Responses\PpsrAttachmentData> */
+        /** @var Collection<PpsrAttachmentData> */
         public Collection $ppsrAttachments,
     ) {}
 

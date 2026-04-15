@@ -45,7 +45,7 @@ final readonly class Term
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, \Carbon\CarbonInterface>
+     * @return Collection<int, CarbonInterface>
      */
     public function periods(): Collection
     {

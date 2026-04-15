@@ -45,10 +45,10 @@ describe(CreateOrganisationController::class, function () {
             ExternalApiScopes::OrganisationsCreate->value,
         ]);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->hasAttached($client)->newcrm()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = User::factory()
             ->active()
             ->for($group, 'defaultGroup')
@@ -93,10 +93,10 @@ describe(CreateOrganisationController::class, function () {
             ExternalApiScopes::OrganisationsCreate->value,
         ]);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->hasAttached($client)->newcrm()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = User::factory()
             ->active()
             ->for($group, 'defaultGroup')
@@ -129,10 +129,10 @@ describe(CreateOrganisationController::class, function () {
             ExternalApiScopes::OrganisationsCreate->value,
         ]);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->hasAttached($client)->newcrm()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = User::factory()
             ->active()
             ->for($group, 'defaultGroup')
@@ -207,10 +207,10 @@ describe(CreateOrganisationController::class, function () {
             ExternalApiScopes::OrganisationsCreate->value,
         ]);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->hasAttached($client)->create(['crm' => $crm]);
 
-        /** @var \App\User */
+        /** @var User */
         $user = User::factory()
             ->active()
             ->for($group, 'defaultGroup')
@@ -240,10 +240,10 @@ describe(CreateOrganisationController::class, function () {
             ExternalApiScopes::OrganisationsCreate->value,
         ]);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->hasAttached($client)->newcrm()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = User::factory()
             ->active()
             ->for($group, 'defaultGroup')
@@ -266,10 +266,10 @@ describe(CreateOrganisationController::class, function () {
             ExternalApiScopes::OrganisationsCreate->value,
         ]);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->hasAttached($client)->newcrm()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = User::factory()
             ->active()
             ->for($group, 'defaultGroup')

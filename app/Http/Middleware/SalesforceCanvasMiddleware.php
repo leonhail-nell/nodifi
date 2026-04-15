@@ -9,7 +9,9 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class SalesforceCanvasMiddleware
 {
@@ -27,7 +29,7 @@ class SalesforceCanvasMiddleware
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
@@ -58,7 +60,7 @@ class SalesforceCanvasMiddleware
     }
 
     /**
-     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     * @throws HttpException
      */
     private function ensureSecretConfigured(): void
     {
@@ -72,7 +74,7 @@ class SalesforceCanvasMiddleware
     }
 
     /**
-     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     * @throws HttpException
      */
     private function ensureContextPresent(): void
     {
@@ -84,7 +86,7 @@ class SalesforceCanvasMiddleware
     }
 
     /**
-     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     * @throws HttpException
      */
     private function ensureSignatureValid(): void
     {
@@ -95,7 +97,7 @@ class SalesforceCanvasMiddleware
     }
 
     /**
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
     private function ensureValidContext(): void
     {
@@ -108,7 +110,7 @@ class SalesforceCanvasMiddleware
     }
 
     /**
-     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     * @throws HttpException
      */
     private function ensureUserExists(): void
     {

@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\FinanceOne\Requests;
 
 use App\Lenders\Credentials\Credentials;
+use App\Lenders\Integrations\FinanceOne\Credentials\FinanceOne;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 
 abstract class FinanceOneRequest extends AuthenticatedLenderRequest
 {
-    /** @var \App\Lenders\Integrations\FinanceOne\Credentials\FinanceOne */
+    /** @var FinanceOne */
     protected Credentials $credentials;
 
     public function defaultHeaders(): array

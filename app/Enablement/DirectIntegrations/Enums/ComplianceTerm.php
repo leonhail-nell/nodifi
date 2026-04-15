@@ -21,7 +21,7 @@ enum ComplianceTerm: string
     case PrivacyAndCreditGuideQuote = 'Privacy and Credit Guide Quote';
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, covariant self>
+     * @return Collection<array-key, covariant self>
      */
     public function termsToUpdate(bool $accepted): Collection
     {

@@ -35,7 +35,7 @@ describe(AMMF::class, function () {
     });
 
     it('correctly identifies the criteria rate', function (?int $creditScoreRange, string $criteria) {
-        $ammf = new Ammf(Input::fromArray([
+        $ammf = new AMMF(Input::fromArray([
             'has_credit_score' => true,
             'credit_score_range' => $creditScoreRange,
         ]));
@@ -51,7 +51,7 @@ describe(AMMF::class, function () {
     ]);
 
     it('correctly identifies criteria rate for jetski and new vehicle', function () {
-        $ammf = new Ammf(Input::fromArray([
+        $ammf = new AMMF(Input::fromArray([
             'vehicle_condition' => 'New',
             'credit_score_range' => null,
             'asset_type' => 'Leisure Goods',
@@ -71,7 +71,7 @@ describe(AMMF::class, function () {
         int $naf,
         int $expected,
     ) {
-        $ammf = new Ammf(Input::fromArray([
+        $ammf = new AMMF(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
             'term_requested' => $termRequested,

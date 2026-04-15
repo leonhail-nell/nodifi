@@ -44,7 +44,7 @@ class MacroServiceProvider extends ServiceProvider
     private function bootTestMacros()
     {
         TestResponse::macro('assertValidationFields', function (string ...$fields) {
-            /** @var \Illuminate\Testing\TestResponse $this */
+            /** @var TestResponse $this */
             TestCase::assertEqualsCanonicalizing($fields, array_keys($this->json()['errors']));
         });
     }
@@ -52,7 +52,7 @@ class MacroServiceProvider extends ServiceProvider
     private function bootRequestMacros()
     {
         Request::macro('optional', function (string $key, ?callable $mappingFn = null, $default = null) {
-            /** @var \Illuminate\Http\Request $this */
+            /** @var Request $this */
             if ($this->has($key) && is_null($this->input($key))) {
                 return $default;
             }
@@ -63,12 +63,12 @@ class MacroServiceProvider extends ServiceProvider
         });
 
         Request::macro('money', function (string $key): Money {
-            /** @var \Illuminate\Http\Request $this */
+            /** @var Request $this */
             return Money::make($this->input($key));
         });
 
         Request::macro('authenticatedUser', function (): User {
-            /** @var \Illuminate\Http\Request $this */
+            /** @var Request $this */
             throw_unless(
                 filled($user = $this->user()),
                 new RuntimeException('Request is missing an authenticated user.')
@@ -78,7 +78,7 @@ class MacroServiceProvider extends ServiceProvider
         });
 
         Request::macro('localDate', function (string $key): ?CarbonInterface {
-            /** @var \Illuminate\Http\Request $this */
+            /** @var Request $this */
             return $this
                 ->date($key)
                 ?->shiftTimezone(config('app.timezone') ?: 'UTC')
@@ -86,7 +86,7 @@ class MacroServiceProvider extends ServiceProvider
         });
 
         Request::macro('dateOrFail', function (string $key): CarbonInterface {
-            /** @var \Illuminate\Http\Request $this */
+            /** @var Request $this */
             return $this->date($key) ?: throw new RuntimeException("Request is missing date for key `{$key}`.");
         });
     }
@@ -131,7 +131,7 @@ class MacroServiceProvider extends ServiceProvider
          * @return array<string, mixed>
          */
         FormRequest::macro('safeSnake', function () {
-            /** @var \Illuminate\Foundation\Http\FormRequest $this */
+            /** @var FormRequest $this */
             return $this->safe()->collect()->mapWithKeys(fn (mixed $value, string $key) => [
                 Str::of($key)->snake()->toString() => is_array($value) ? Arr::snakeCaseKey($value) : $value,
             ])->all();

@@ -21,7 +21,7 @@ abstract class ApplicationSubmission extends Action
     ) {}
 
     /**
-     * @param  (callable(\App\Lenders\Integrations\Money3\Travelers\SubmissionTraveler): mixed)  $next
+     * @param  (callable(SubmissionTraveler): mixed)  $next
      */
     public function __invoke(SubmissionTraveler $traveler, callable $next)
     {

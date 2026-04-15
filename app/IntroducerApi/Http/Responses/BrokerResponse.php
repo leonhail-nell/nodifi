@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\IntroducerApi\Http\Responses;
 
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \App\User
+ * @mixin User
  */
 final class BrokerResponse extends JsonResource
 {

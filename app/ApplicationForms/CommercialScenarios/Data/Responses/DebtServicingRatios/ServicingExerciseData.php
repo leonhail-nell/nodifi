@@ -33,7 +33,7 @@ class ServicingExerciseData extends Data
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Nodifi\Money\Money>  $values
+     * @param  Collection<array-key, Money>  $values
      * @param  string[]  $years
      */
     public static function fromMoneyCollection(Collection $values, array $years, string $label): self

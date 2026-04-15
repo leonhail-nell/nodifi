@@ -8,6 +8,7 @@ use App\ApplicationForms\AssetsAndLiabilities\AssetKindsMap;
 use App\Data\Data;
 use App\Enums\LivingExpenseType;
 use App\Models\Application\Application;
+use App\Models\Application\Asset;
 use App\Models\Application\Expense;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
@@ -79,7 +80,7 @@ final class LivingExpenseData extends Data
         $expense = $person->expenses->first->isLivingExpenses();
 
         /**
-         * @var Collection<string, \App\Nodifi\Money\Money>|null $livingExpenses
+         * @var Collection<string, Money>|null $livingExpenses
          */
         $livingExpenses = $expense?->livingExpenses
             ->keyBy('type.value')
@@ -183,7 +184,7 @@ final class LivingExpenseData extends Data
     }
 
     /**
-     * @param  Collection<array-key, \App\Models\Application\Asset>  $assets
+     * @param  Collection<array-key, Asset>  $assets
      */
     public function withDisplayableExpenses(Collection $assets, Collection $purchases, bool $hasDependents): self
     {

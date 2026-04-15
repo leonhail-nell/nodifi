@@ -7,6 +7,7 @@ namespace App\BankStatements\Data\Responses;
 use App\ApplicationForms\Expenses\Data\LivingExpense;
 use App\Data\Data;
 use App\Enums\LivingExpenseType;
+use App\Models\Application\BankStatementRequest;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -35,7 +36,7 @@ final class MappedLivingExpenseData extends Data
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\BankStatementRequest>  $requests
+     * @param  Collection<array-key, BankStatementRequest>  $requests
      */
     public static function fromBankStatementRequests(Collection $requests): self
     {

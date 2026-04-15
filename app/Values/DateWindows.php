@@ -12,14 +12,14 @@ use LogicException;
 final readonly class DateWindows
 {
     public function __construct(
-        /** @param  Collection<array-key, \App\Data\DateTuple>  $tuples */
+        /** @param  Collection<array-key, DateTuple>  $tuples */
         private Collection $tuples,
         private ?CarbonInterface $start = null,
         private ?CarbonInterface $end = null,
     ) {}
 
     /**
-     * @param  Collection<array-key, \App\Data\DateTuple>  $tuples
+     * @param  Collection<array-key, DateTuple>  $tuples
      */
     public static function collect(Collection $tuples): self
     {
@@ -77,7 +77,7 @@ final readonly class DateWindows
      * Returns any missing date tuples between the set start and end dates
      *
      * @param  bool  $includeLatest  Whether to include the latest missing period up to now (eg. may separate current from previous)
-     * @return Collection<array-key, \App\Data\DateTuple>
+     * @return Collection<array-key, DateTuple>
      */
     public function missing(bool $includeLatest = true): Collection
     {
@@ -115,10 +115,10 @@ final readonly class DateWindows
         }
 
         $activeTuples->tuples->sliding(2)->each(function ($pair) use (&$missingTuples) {
-            /** @var \App\Data\DateTuple $firstTuple */
+            /** @var DateTuple $firstTuple */
             $firstTuple = $pair->first();
 
-            /** @var \App\Data\DateTuple $secondTuple */
+            /** @var DateTuple $secondTuple */
             $secondTuple = $pair->last();
 
             $missingTuples->push(
@@ -167,7 +167,7 @@ final readonly class DateWindows
     /**
      * Applies any start/end filters to the tuples if they are set
      *
-     * @return Collection<array-key, \App\Data\DateTuple>
+     * @return Collection<array-key, DateTuple>
      */
     private function filteredTuples(): Collection
     {

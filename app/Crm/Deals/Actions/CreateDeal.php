@@ -28,6 +28,7 @@ use App\Nodifi\Support\PartTree\Enums\CyclicDependencyStrategy;
 use App\Nodifi\Support\PartTree\PartGroup;
 use App\Nodifi\Support\PartTree\PartTree;
 use App\User;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Mews\Purifier\Facades\Purifier;
 
@@ -255,7 +256,7 @@ final readonly class CreateDeal
             ->withCyclicDependencyStrategy(CyclicDependencyStrategy::Stop)
             ->withTraversalOfParts(PartGroup::entityStructure());
 
-        /** @var \Illuminate\Support\Collection<array-key, \App\Models\Application\Business|\App\Models\Application\Person> */
+        /** @var Collection<array-key, Business|Person> */
         $entities = collect();
 
         $crmTree->mapAndReduce(

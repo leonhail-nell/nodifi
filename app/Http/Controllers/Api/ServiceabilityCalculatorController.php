@@ -7,6 +7,7 @@ use App\Models\Application\EventLog;
 use App\Nodifi\Serviceability\Calculator\Acl;
 use App\Nodifi\Serviceability\Calculator\Afs;
 use App\Nodifi\Serviceability\Calculator\Ammf;
+use App\Nodifi\Serviceability\Calculator\Calculator;
 use App\Nodifi\Serviceability\Calculator\Finance1;
 use App\Nodifi\Serviceability\Calculator\FirstMac;
 use App\Nodifi\Serviceability\Calculator\Latitude;
@@ -23,7 +24,7 @@ use Illuminate\Http\JsonResponse;
 
 class ServiceabilityCalculatorController
 {
-    /** @var array<class-string<\App\Nodifi\Serviceability\Calculator\Calculator>> */
+    /** @var array<class-string<Calculator>> */
     private array $calculators = [
         Acl::class,
         Afs::class,

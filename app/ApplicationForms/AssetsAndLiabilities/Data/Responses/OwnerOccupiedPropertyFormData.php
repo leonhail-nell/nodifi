@@ -23,7 +23,7 @@ final class OwnerOccupiedPropertyFormData extends Data
         public Money $value,
         public bool $isOwnedOutright,
         public ?AddressData $address,
-        /** @var array<\App\ApplicationForms\AssetsAndLiabilities\Data\Responses\PropertyLiabilityData> */
+        /** @var array<PropertyLiabilityData> */
         public array $liabilities,
         /** @var array<string> $assignedTo */
         public array $assignedTo,

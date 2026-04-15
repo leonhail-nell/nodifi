@@ -14,7 +14,7 @@ trait HasUncommittedMonthlyIncome
     abstract public function uncommittedMonthlyIncomeWithNonBorrowingSpouse(): Money;
 
     /**
-     * @throws \RuntimeException
+     * @throws RuntimeException
      */
     public function uncommittedMonthlyIncomeBeforeNewCommitment(): Money
     {

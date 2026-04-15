@@ -9,8 +9,12 @@ use App\Http\Helpers\DataHelpers;
 use App\Lenders\CommonHelper;
 use App\Lenders\Contracts\SubmitsApplications;
 use App\Lenders\Credentials\Credentials;
+use App\Lenders\Integrations\Morris\Credentials\Morris;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
+use App\Models\Application\Business;
 use App\Models\Application\Lender;
+use App\Models\Application\Person;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\MakeFile\pdf\ApplicationPdf;
 use Exception;
@@ -29,7 +33,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
 
     protected array $request = [];
 
-    /** @var \App\Lenders\Integrations\Morris\Credentials\Morris */
+    /** @var Morris */
     protected Credentials $credentials;
 
     /**
@@ -79,7 +83,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
      */
     protected function setPayload(): void
     {
-        /** @var \App\Models\Application\Purchase */
+        /** @var Purchase */
         $asset = $this->application->purchases->first();
 
         $applicant = $this->getApplicant();
@@ -148,7 +152,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
 
     protected function uploadToBox(Collection $files): void
     {
-        /** @var \App\Box\Box $box */
+        /** @var Box $box */
         $box = App::make(Box::class);
 
         $files->each(function (string $path) use ($box) {
@@ -178,7 +182,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
     /**
      * Determine the Applicant based on the primary applicant type.
      *
-     * @return \App\Models\Application\Business|\App\Models\Application\Person|null
+     * @return Business|Person|null
      */
     private function getApplicant()
     {

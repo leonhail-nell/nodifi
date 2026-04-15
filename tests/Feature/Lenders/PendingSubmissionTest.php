@@ -13,6 +13,7 @@ use App\Lenders\Integrations\Pepper\Consumer\SubmitApplication as SubmitPepperCo
 use App\Lenders\Integrations\Plenti\SubmitApplication as SubmitPlenti;
 use App\Lenders\Integrations\SocietyOne\SubmitApplicationFactory as SubmitSocietyOne;
 use App\Lenders\Integrations\Wisr\SubmitApplication as SubmitWisr;
+use App\Lenders\SubmitsApplications;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
@@ -104,7 +105,7 @@ class PendingSubmissionTest extends TenantedTestCase
     }
 
     /**
-     * @param  class-string<\App\Lenders\SubmitsApplications>  $loanType
+     * @param  class-string<SubmitsApplications>  $loanType
      */
     #[DataProvider('submissionClassProvider')]
     #[Test]

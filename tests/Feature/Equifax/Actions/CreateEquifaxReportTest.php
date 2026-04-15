@@ -11,6 +11,7 @@ use App\Equifax\Enums\SerialNumberType;
 use App\Equifax\Enums\Status;
 use App\Jobs\SubmitPpsr;
 use App\Models\Application\Business;
+use App\Models\Application\EquifaxReport;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use Illuminate\Support\Facades\Queue;
@@ -46,7 +47,7 @@ describe(CreateEquifaxReport::class, function () {
         );
 
         expect($report)
-            ->toBeInstanceOf(\App\Models\Application\EquifaxReport::class)
+            ->toBeInstanceOf(EquifaxReport::class)
             ->id->not->toBeNull()
             ->user_id->toBe($user->id)
             ->group_id->toBe($user->default_group_id)

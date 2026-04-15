@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\Insight>
+ * @extends Factory<Insight>
  */
 class InsightFactory extends Factory
 {

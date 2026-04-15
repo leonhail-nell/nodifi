@@ -21,7 +21,7 @@ uses(
 describe(AssociateCompanyApplicants::class, function () {
     it('associates company applicants', function () {
         $traveler = LixiTraveler::make()->setApplication(
-            /** @var \App\Models\Application\Application */
+            /** @var Application */
             $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-company-asset-association')));
 
@@ -56,7 +56,7 @@ describe(AssociateCompanyApplicants::class, function () {
 
     it('creates scorecards for the businesses', function () {
         $traveler = LixiTraveler::make()->setApplication(
-            /** @var \App\Models\Application\Application */
+            /** @var Application */
             $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-company-asset-association')));
 
@@ -72,7 +72,7 @@ describe(AssociateCompanyApplicants::class, function () {
         $fixture['Package']['Content']['Application']['CompanyApplicant'][0]['@GSTRegisteredDate'] = '2000-07-01';
 
         $traveler = LixiTraveler::make()->setApplication(
-            /** @var \App\Models\Application\Application */
+            /** @var Application */
             $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($fixture));
 

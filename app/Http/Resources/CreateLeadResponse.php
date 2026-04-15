@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace App\Http\Resources;
 
 use App\Enums\Crm;
+use App\Models\Application\Lead;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \App\Models\Application\Lead
+ * @mixin Lead
  */
 class CreateLeadResponse extends JsonResource
 {

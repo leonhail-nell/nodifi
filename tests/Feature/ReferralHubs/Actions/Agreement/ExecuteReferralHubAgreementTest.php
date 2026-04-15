@@ -463,7 +463,7 @@ describe(ExecuteReferralHubAgreement::class, function () {
             ->executed_by_id->toBe($this->user->id)
             ->executed_at->toBeInstanceOf(CarbonInterface::class);
 
-        Queue::assertPushed(PspSyncIntroducer::class, function (PspSyncIntroducer $job) {
+        Queue::assertPushed(PSPSyncIntroducer::class, function (PSPSyncIntroducer $job) {
             return $job->introducer->is($this->user);
         });
     })->skip(

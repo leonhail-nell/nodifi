@@ -24,7 +24,7 @@ class CreateSalesforceApplicationRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        /** @var \App\User|null */
+        /** @var User|null */
         $user = User::with([
             'groups' => fn ($query) => $query->where('id', $this->string('groupId')),
         ])->find($this->string('userId'));

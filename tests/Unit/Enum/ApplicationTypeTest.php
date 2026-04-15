@@ -11,7 +11,7 @@ uses(TestCase::class);
 
 describe('Application Type enum', function () {
     /**
-     * @param (callable(): \App\Nodifi\Enum\Values\ApplicationType)
+     * @param (callable(): ApplicationType)
      */
     it('correctly identifies lead application type', function (
         callable $type,

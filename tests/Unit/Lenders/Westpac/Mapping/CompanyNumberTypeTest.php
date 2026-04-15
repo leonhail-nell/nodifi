@@ -31,7 +31,7 @@ it('correctly maps company number', function () {
 });
 
 it('correctly serialises company name', function () {
-    /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\CompanyApplicantType */
+    /** @var CompanyApplicantType */
     $dto = tap(CompanyApplicantType::fromBusiness(Business::first()), function (CompanyApplicantType $dto) {
         $dto = $dto->toArray();
 

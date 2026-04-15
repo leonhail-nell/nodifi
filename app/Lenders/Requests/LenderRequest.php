@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Saloon\Http\PendingRequest;
 use Saloon\Http\Request;
 use Saloon\Repositories\Body\JsonBodyRepository;
@@ -78,7 +79,7 @@ abstract class LenderRequest extends Request
     }
 
     /**
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
     protected function validate(): void
     {

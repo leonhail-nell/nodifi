@@ -27,7 +27,7 @@ class CalculateEffectiveRate
     protected Money $actualPaymentDelta;
 
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>  $schedule
+     * @param  Collection<int, ScheduledPayment>  $schedule
      */
     public function __construct(
         public Collection $schedule,

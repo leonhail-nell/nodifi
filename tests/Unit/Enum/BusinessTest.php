@@ -3,30 +3,30 @@
 declare(strict_types=1);
 
 use App\MyCRM\Enums\PartyType;
-use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Kinds\Business;
 use Tests\TestCase;
 
 uses(TestCase::class);
 
 /**
- * @param  (callable(): \App\Nodifi\Enum\Kinds\Business)  $kind
+ * @param  (callable(): Business)  $kind
  */
 it('correctly maps nodifi business to MyCRM entity party type', function (
-    Kinds\Business $kind,
+    Business $kind,
     PartyType $partyType,
 ) {
     expect($kind->toMyCRM())->toBe($partyType);
 })->with([
     'Company' => [
-        fn () => Kinds\Business::company(),
+        fn () => Business::company(),
         PartyType::Company,
     ],
     'Trust' => [
-        fn () => Kinds\Business::trust(),
+        fn () => Business::trust(),
         PartyType::Trust,
     ],
     'Partnership' => [
-        fn () => Kinds\Business::partnership(),
+        fn () => Business::partnership(),
         PartyType::Partnership,
     ],
 ]);

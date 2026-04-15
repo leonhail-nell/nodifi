@@ -21,7 +21,7 @@ use Spatie\LaravelData\PaginatedDataCollection;
 class CalculatorController
 {
     /**
-     * @return \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\Calculators\Data\CalculatorData>
+     * @return PaginatedDataCollection<array-key, CalculatorData>
      */
     public function index(
         Request $request,

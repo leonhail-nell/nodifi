@@ -9,6 +9,7 @@ use App\BankStatements\Data\Responses\ClientExistingRequestRowData;
 use App\Data\Data;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationUser;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use DateTimeImmutable;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -21,7 +22,7 @@ final class BusinessApplicationData extends Data
         public string $guid,
         public ApplicationStatus $status,
         public RoleTreeData $roleTree,
-        /** @var \App\BankStatements\Data\Responses\ClientExistingRequestRowData[] $existingRequests */
+        /** @var ClientExistingRequestRowData[] $existingRequests */
         public array $bankStatementRequests,
         public bool $factFindLocked,
         public bool $showFactFind,
@@ -31,7 +32,7 @@ final class BusinessApplicationData extends Data
 
     public static function fromApplicationAndUserPivot(Application $application, ApplicationUser $applicationUser): self
     {
-        /** @var \App\Models\Application\Person|null $person */
+        /** @var Person|null $person */
         $person = $applicationUser->person;
 
         return new self(

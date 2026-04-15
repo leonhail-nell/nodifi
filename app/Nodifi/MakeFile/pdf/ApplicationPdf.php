@@ -21,7 +21,7 @@ class ApplicationPdf
         $id = $request['application-id'];
         $file = $request['file'];
 
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::findOrFail($id);
 
         // * check if application is existing

@@ -23,7 +23,7 @@ final class IntegrationData extends Data
         public bool $isLenderIntegration,
         /** @var string[] */
         public array $features,
-        /** @var array<\App\AccountSettings\Integrations\Data\Responses\FieldData> */
+        /** @var array<FieldData> */
         public array $fields,
     ) {}
 

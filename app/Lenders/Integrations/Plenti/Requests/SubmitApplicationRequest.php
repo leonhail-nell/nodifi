@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\Plenti\Requests;
 use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Plenti\Connectors\PlentiConnector;
+use App\Lenders\Integrations\Plenti\Credentials\Plenti;
 use App\Lenders\Integrations\Plenti\DataTransferObjects\PlentiSecured;
 use App\Lenders\Integrations\Plenti\DataTransferObjects\PlentiUnsecured;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
@@ -20,7 +21,7 @@ class SubmitApplicationRequest extends AuthenticatedLenderRequest implements Has
 
     protected ?string $connector = PlentiConnector::class;
 
-    /** @var \App\Lenders\Integrations\Plenti\Credentials\Plenti */
+    /** @var Plenti */
     protected Credentials $credentials;
 
     protected Method $method = Method::POST;

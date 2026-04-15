@@ -43,7 +43,7 @@ class CalculateServiceability
     ];
 
     /**
-     * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\ServicingCalculator\LenderData>
+     * @return DataCollection<array-key, LenderData>
      */
     public function __invoke(LoanServiceabilityRequest $request)
     {

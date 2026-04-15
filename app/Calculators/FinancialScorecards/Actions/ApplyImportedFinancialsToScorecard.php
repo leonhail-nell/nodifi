@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators\FinancialScorecards\Actions;
 
+use App\Calculators\Data\FinancialScorecardImportData;
 use App\Calculators\FinancialScorecards\Data\Period;
 use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Calculators\FinancialScorecards\Enums\PeriodType;
@@ -18,7 +19,7 @@ final readonly class ApplyImportedFinancialsToScorecard
     use FinancialYears;
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Calculators\Data\FinancialScorecardImportData>  $data
+     * @param  Collection<array-key, FinancialScorecardImportData>  $data
      */
     public function __invoke(
         Calculator $financialScorecard,
@@ -29,7 +30,7 @@ final readonly class ApplyImportedFinancialsToScorecard
             exception: 'Calculator must be a financial scorecard.',
         );
 
-        /** @var \App\Calculators\FinancialScorecards\Data\Scorecard $existing */
+        /** @var Scorecard $existing */
         $existing = $financialScorecard->input;
 
         // The new data will be for a number of financial periods (i.e.

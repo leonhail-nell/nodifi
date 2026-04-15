@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\AssetsAndLiabilities\Actions;
 
+use App\ApplicationForms\AssetsAndLiabilities\Data\LiabilityWithData;
 use App\ApplicationForms\Data\Models\UpdateAddressData;
 use App\ApplicationForms\Data\Models\UpdateAssetData;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Business;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\FinancialObjects\AssetOwnership;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
@@ -22,8 +25,8 @@ class SaveOwnerOccupiedProperty
     ) {}
 
     /**
-     * @param  iterable<\App\ApplicationForms\AssetsAndLiabilities\Data\LiabilityWithData>  $liabilityData
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Person>|\Illuminate\Support\Collection<array-key, \App\Models\Application\Business>  $parties
+     * @param  iterable<LiabilityWithData>  $liabilityData
+     * @param  Collection<array-key, Person>|Collection<array-key, Business>  $parties
      */
     public function __invoke(
         UpdateAssetData $assetData,

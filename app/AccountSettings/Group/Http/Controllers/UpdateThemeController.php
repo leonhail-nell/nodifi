@@ -10,6 +10,7 @@ use App\Actions\Group\UpdateGroupImages;
 use App\Actions\Group\UpdateGroupTheme;
 use App\Enums\BrandLogoPreference;
 use App\Exceptions\UserException;
+use App\User;
 use Gate;
 
 class UpdateThemeController
@@ -19,7 +20,7 @@ class UpdateThemeController
         UpdateGroupTheme $updateGroupTheme,
         UpdateGroupImages $updateGroupImages,
     ) {
-        /** @var \App\User $user */
+        /** @var User $user */
         $user = $request->user();
 
         throw_if(

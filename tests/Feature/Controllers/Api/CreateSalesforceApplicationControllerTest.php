@@ -104,7 +104,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => false,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::consumerIndividual()->value,
+            'applicationType' => ApplicationType::consumerIndividual()->value,
             'people' => [
                 [
                     'firstName' => 'Testy',
@@ -146,7 +146,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect(Application::with('loan', 'addresses', 'occupancies', 'people.occupancies.address', 'parts')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::consumerIndividual())
+            ->type->toBe(ApplicationType::consumerIndividual())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -185,7 +185,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => false,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::consumerJoint()->value,
+            'applicationType' => ApplicationType::consumerJoint()->value,
             'people' => [
                 [
                     'firstName' => 'Testy',
@@ -237,7 +237,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect(Application::with('loan', 'addresses', 'occupancies', 'people.occupancies.address', 'parts')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::consumerIndividual())
+            ->type->toBe(ApplicationType::consumerIndividual())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -268,7 +268,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => false,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::consumerJoint()->value,
+            'applicationType' => ApplicationType::consumerJoint()->value,
             'people' => [
                 [
                     'firstName' => 'Testy',
@@ -304,7 +304,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect(Application::with('loan', 'addresses', 'occupancies', 'people.occupancies.address', 'parts')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::consumerIndividual())
+            ->type->toBe(ApplicationType::consumerIndividual())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -330,7 +330,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => false,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::consumerIndividualNonBorrowingSpouse()->value,
+            'applicationType' => ApplicationType::consumerIndividualNonBorrowingSpouse()->value,
             'people' => [
                 [
                     'firstName' => 'Testy',
@@ -382,7 +382,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect(Application::with('loan', 'addresses', 'occupancies', 'people.occupancies.address', 'parts')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::consumerIndividual())
+            ->type->toBe(ApplicationType::consumerIndividual())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -413,7 +413,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => false,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::consumerIndividualNonBorrowingSpouse()->value,
+            'applicationType' => ApplicationType::consumerIndividualNonBorrowingSpouse()->value,
             'people' => [
                 [
                     'firstName' => 'Testy',
@@ -449,7 +449,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect(Application::with('loan', 'addresses', 'occupancies', 'people.occupancies.address', 'parts')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::consumerIndividual())
+            ->type->toBe(ApplicationType::consumerIndividual())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -480,7 +480,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => true,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::commercialCompany()->value,
+            'applicationType' => ApplicationType::commercialCompany()->value,
             'businesses' => [
                 [
                     'kind' => Kinds\Business::company()->label,
@@ -521,7 +521,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect(Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->withCount('people')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::commercialCompany())
+            ->type->toBe(ApplicationType::commercialCompany())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -554,7 +554,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => true,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::commercialCompany()->value,
+            'applicationType' => ApplicationType::commercialCompany()->value,
             'businesses' => [
                 [
                     'businessLegalName' => 'Testing Widgets Pty Ltd',
@@ -627,7 +627,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect($application = Application::with('loan')->withCount('businesses', 'people', 'parts')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::commercialCompany())
+            ->type->toBe(ApplicationType::commercialCompany())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -650,7 +650,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => true,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::commercialPartnership()->value,
+            'applicationType' => ApplicationType::commercialPartnership()->value,
             'businesses' => [
                 [
                     'kind' => Kinds\Business::partnership()->label,
@@ -690,7 +690,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect($application = Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->withCount('people')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::commercialPartnership())
+            ->type->toBe(ApplicationType::commercialPartnership())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -724,7 +724,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => true,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::commercialTrustIndividualTrustee()->value,
+            'applicationType' => ApplicationType::commercialTrustIndividualTrustee()->value,
             'businesses' => [
                 [
                     'kind' => Kinds\Business::trust()->label,
@@ -816,7 +816,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => true,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::commercialTrustIndividualTrustee()->value,
+            'applicationType' => ApplicationType::commercialTrustIndividualTrustee()->value,
             'businesses' => [
                 [
                     'kind' => Kinds\Business::trust()->label,
@@ -890,7 +890,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => true,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::commercialTrustCompanyTrustee()->value,
+            'applicationType' => ApplicationType::commercialTrustCompanyTrustee()->value,
             'businesses' => [
                 [
                     'kind' => Kinds\Business::trust()->label,
@@ -985,7 +985,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => true,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::commercialTrustCompanyTrustee()->value,
+            'applicationType' => ApplicationType::commercialTrustCompanyTrustee()->value,
             'businesses' => [
                 [
                     'kind' => Kinds\Business::trust()->label,
@@ -1057,7 +1057,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => true,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::commercialSoleTrader()->value,
+            'applicationType' => ApplicationType::commercialSoleTrader()->value,
             'people' => [
                 [
                     'firstName' => 'Sole',
@@ -1093,7 +1093,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect(Application::with('loan', 'addresses', 'parts')->withCount('businesses')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::commercialSoleTrader())
+            ->type->toBe(ApplicationType::commercialSoleTrader())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -1123,7 +1123,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => true,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::commercialLending()->value,
+            'applicationType' => ApplicationType::commercialLending()->value,
             'businesses' => [
                 [
                     'businessLegalName' => 'Inject The Cash',
@@ -1162,7 +1162,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect($application = Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->withCount('people')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::commercialLending())
+            ->type->toBe(ApplicationType::commercialLending())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -1197,7 +1197,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => true,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::commercialLending()->value,
+            'applicationType' => ApplicationType::commercialLending()->value,
             'businesses' => [
                 [
                     'businessLegalName' => 'Inject The Cash',
@@ -1270,7 +1270,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect($application = Application::with('loan')->withCount('businesses', 'people')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::commercialLending())
+            ->type->toBe(ApplicationType::commercialLending())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -1288,7 +1288,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => true,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::commercialCompany()->value,
+            'applicationType' => ApplicationType::commercialCompany()->value,
             'businesses' => [
                 [
                     'businessLegalName' => 'Testing Widgets Pty Ltd',
@@ -1358,7 +1358,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => true,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::commercialPAYGChattelMortgage()->value,
+            'applicationType' => ApplicationType::commercialPAYGChattelMortgage()->value,
             'people' => [
                 [
                     'firstName' => 'Chattel',
@@ -1424,7 +1424,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
             'financeForBusinessPurposes' => false,
             'opportunityId' => 'abc123def456',
-            'applicationType' => Values\ApplicationType::consumerIndividual()->value,
+            'applicationType' => ApplicationType::consumerIndividual()->value,
             'status' => 'Review',
             'stage' => 'Application Review',
             'people' => [

@@ -45,10 +45,10 @@ describe(CreateIndividualController::class, function () {
             ExternalApiScopes::IndividualsCreate->value,
         ]);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->hasAttached($client)->create(['crm' => Crm::NewCRM]);
 
-        /** @var \App\User */
+        /** @var User */
         $user = User::factory()
             ->active()
             ->for($group, 'defaultGroup')
@@ -85,10 +85,10 @@ describe(CreateIndividualController::class, function () {
             ExternalApiScopes::IndividualsCreate->value,
         ]);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->hasAttached($client)->newcrm()->create();
 
-        /** @var \App\User */
+        /** @var User */
         $user = User::factory()
             ->active()
             ->for($group, 'defaultGroup')
@@ -127,10 +127,10 @@ describe(CreateIndividualController::class, function () {
             ExternalApiScopes::IndividualsCreate->value,
         ]);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->hasAttached($client)->create(['crm' => Crm::NewCRM]);
 
-        /** @var \App\User */
+        /** @var User */
         $user = User::factory()
             ->active()
             ->for($group, 'defaultGroup')
@@ -161,10 +161,10 @@ describe(CreateIndividualController::class, function () {
             ExternalApiScopes::IndividualsCreate->value,
         ]);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->hasAttached($client)->create(['crm' => Crm::NewCRM]);
 
-        /** @var \App\User */
+        /** @var User */
         $user = User::factory()
             ->active()
             ->for($group, 'defaultGroup')
@@ -235,10 +235,10 @@ describe(CreateIndividualController::class, function () {
             ExternalApiScopes::IndividualsCreate->value,
         ]);
 
-        /** @var \App\Models\Application\Group */
+        /** @var Group */
         $group = Group::factory()->hasAttached($client)->create(['crm' => $crm]);
 
-        /** @var \App\User */
+        /** @var User */
         $user = User::factory()
             ->active()
             ->for($group, 'defaultGroup')

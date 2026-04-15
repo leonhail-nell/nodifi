@@ -136,7 +136,7 @@ it('pushes a lead with no found owner user from SF', function (array $response) 
     Saloon::fake([
         LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
         ExecuteQuery::class => function (PendingRequest $request) use ($response) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $query = $request->defaultQuery()['q'] ?? null;
@@ -286,7 +286,7 @@ it('will set the state value from the introducer for both the Account & Contact 
     Saloon::fake([
         LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
         ExecuteQuery::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $query = $request->defaultQuery()['q'] ?? null;
@@ -300,7 +300,7 @@ it('will set the state value from the introducer for both the Account & Contact 
             };
         },
         UpdateRecord::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\SObjects\UpdateRecord */
+            /** @var UpdateRecord */
             $request = $request->getRequest();
 
             return match ($request->resolveEndpoint()) {
@@ -310,7 +310,7 @@ it('will set the state value from the introducer for both the Account & Contact 
             };
         },
         CreateRecord::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord */
+            /** @var CreateRecord */
             $request = $request->getRequest();
 
             return match ($request->resolveEndpoint()) {
@@ -401,7 +401,7 @@ it('will append the purchase kind to the notes if the notes do not exists', func
     Saloon::fake([
         LoginApiUser::class => new SalesforceFixture('salesforce/user/auth'),
         ExecuteQuery::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $query = $request->defaultQuery()['q'] ?? null;
@@ -509,7 +509,7 @@ it('will not throw an undefined error if introducer default group has no referra
             'instance_url' => 'https://fake.salesforce.com',
         ]),
         ExecuteQuery::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $query = $request->defaultQuery()['q'] ?? null;
@@ -561,7 +561,7 @@ it('will not throw an undefined error if introducer default group has no referra
             str_contains($request->getRequest()->resolveEndpoint(), 'sobjects/Contact') => 'salesforce/contact/update_success',
         }),
         CreateRecord::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord */
+            /** @var CreateRecord */
             $request = $request->getRequest();
 
             return match ($request->resolveEndpoint()) {
@@ -750,7 +750,7 @@ it('will map the introducer contact details correctly', function (
             'instance_url' => 'https://fake.salesforce.com',
         ]),
         ExecuteQuery::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\Query\ExecuteQuery */
+            /** @var ExecuteQuery */
             $request = $request->getRequest();
 
             $query = $request->defaultQuery()['q'] ?? null;
@@ -800,7 +800,7 @@ it('will map the introducer contact details correctly', function (
         'salesforce.test/services/data/v*/sobjects/Account*' => MockResponse::fixture('salesforce/account/update_success'),
         'salesforce.test/services/data/v*/sobjects/Contact*' => MockResponse::fixture('salesforce/contact/update_success'),
         CreateRecord::class => function (PendingRequest $request) {
-            /** @var \myoutdeskllc\SalesforcePhp\Requests\SObjects\CreateRecord */
+            /** @var CreateRecord */
             $requestData = $request->getRequest();
 
             return match ($requestData->resolveEndpoint()) {

@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace Database\Factories\Crm;
 
 use App\Models\Application\Group;
+use App\Models\Crm\MarketingTag;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Crm\MarketingTag>
+ * @extends Factory<MarketingTag>
  */
 final class MarketingTagFactory extends Factory
 {

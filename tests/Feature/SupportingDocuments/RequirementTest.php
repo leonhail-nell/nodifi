@@ -383,7 +383,7 @@ class RequirementTest extends TenantedTestCase
     }
 
     /**
-     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     * @param  class-string<Requirement>  $requirement
      */
     #[DataProvider('personRequirementCategoryProvider')]
     #[Test]
@@ -405,7 +405,7 @@ class RequirementTest extends TenantedTestCase
     }
 
     /**
-     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     * @param  class-string<Requirement>  $requirement
      */
     #[DataProvider('assetRequirementCategoryProvider')]
     #[Test]
@@ -424,7 +424,7 @@ class RequirementTest extends TenantedTestCase
     }
 
     /**
-     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     * @param  class-string<Requirement>  $requirement
      */
     #[DataProvider('requiredPersonProvider')]
     #[Test]
@@ -456,7 +456,7 @@ class RequirementTest extends TenantedTestCase
     }
 
     /**
-     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     * @param  class-string<Requirement>  $requirement
      */
     #[DataProvider('requiredAssetProvider')]
     #[Test]
@@ -486,7 +486,7 @@ class RequirementTest extends TenantedTestCase
     }
 
     /**
-     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     * @param  class-string<Requirement>  $requirement
      */
     #[DataProvider('omissionPersonProvider')]
     #[Test]
@@ -505,7 +505,7 @@ class RequirementTest extends TenantedTestCase
     }
 
     /**
-     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     * @param  class-string<Requirement>  $requirement
      */
     #[DataProvider('omissionAssetProvider')]
     #[Test]

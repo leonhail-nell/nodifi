@@ -8,6 +8,7 @@ use App\Enums\TermSlug;
 use App\Http\Controllers\Auth\Request\AccountSetupRequest;
 use App\Models\Application\Commitment;
 use App\Models\Application\Term;
+use App\User;
 use Illuminate\Contracts\Auth\StatefulGuard;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Password;
@@ -50,7 +51,7 @@ class AccountSetupController extends AuthenticatedSessionController
             ])
         );
 
-        /** @var \App\User $user */
+        /** @var User $user */
         $user = Auth::getProvider()->retrieveByCredentials([
             'email' => $request->input('email'),
         ]);

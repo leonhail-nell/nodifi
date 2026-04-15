@@ -15,7 +15,7 @@ final class SubmitLoanApplication extends ApplicationSubmission
     protected LoanApplicationStatus $status;
 
     /**
-     * @throws \App\Lenders\Integrations\Wisr\Exceptions\LoanApplicationException
+     * @throws LoanApplicationException
      */
     public function execute(): void
     {
@@ -27,7 +27,7 @@ final class SubmitLoanApplication extends ApplicationSubmission
     }
 
     /**
-     * @throws \App\Lenders\Integrations\Wisr\Exceptions\LoanApplicationException
+     * @throws LoanApplicationException
      */
     public function ensureValidAction(): self
     {
@@ -39,7 +39,7 @@ final class SubmitLoanApplication extends ApplicationSubmission
     }
 
     /**
-     * @throws \App\Lenders\Integrations\Wisr\Exceptions\LoanApplicationException
+     * @throws LoanApplicationException
      */
     private function makeRequest(): void
     {

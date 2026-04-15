@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\MoneyPlace\Requests;
 use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
+use App\Lenders\Integrations\MoneyPlace\Credentials\MoneyPlace;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\EstimateOffer;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateOfferApplication as EstimateOfferApplicationResponse;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
@@ -21,7 +22,7 @@ final class EstimateOfferApplication extends AuthenticatedLenderRequest implemen
 
     protected ?string $connector = MoneyPlaceConnector::class;
 
-    /** @var \App\Lenders\Integrations\MoneyPlace\Credentials\MoneyPlace */
+    /** @var MoneyPlace */
     protected Credentials $credentials;
 
     protected Method $method = Method::POST;

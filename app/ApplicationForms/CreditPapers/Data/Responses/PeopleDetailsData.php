@@ -16,7 +16,7 @@ class PeopleDetailsData extends Data
         public bool $enabled,
         public bool $pageBreak,
         public bool $expanded,
-        /** @var \App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperContent\PeopleDetailsUserData[] $people */
+        /** @var PeopleDetailsUserData[] $people */
         public array $people,
     ) {}
 

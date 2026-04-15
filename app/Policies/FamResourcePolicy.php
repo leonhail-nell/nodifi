@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Policies;
 
 use App\Models\Application\Application;
+use App\Models\Application\Contracts\FamResource;
 use App\User;
 
 /**
@@ -29,7 +30,7 @@ abstract class FamResourcePolicy
     }
 
     /**
-     * @param  \App\Models\Application\Contracts\FamResource|TFamResource  $resource
+     * @param  FamResource|TFamResource  $resource
      */
     public function view(User $user, $resource): bool
     {
@@ -42,7 +43,7 @@ abstract class FamResourcePolicy
     }
 
     /**
-     * @param  \App\Models\Application\Contracts\FamResource|TFamResource  $resource
+     * @param  FamResource|TFamResource  $resource
      */
     public function update(User $user, $resource): bool
     {
@@ -50,7 +51,7 @@ abstract class FamResourcePolicy
     }
 
     /**
-     * @param  \App\Models\Application\Contracts\FamResource|TFamResource  $resource
+     * @param  FamResource|TFamResource  $resource
      */
     public function delete(User $user, $resource): bool
     {
@@ -58,7 +59,7 @@ abstract class FamResourcePolicy
     }
 
     /**
-     * @param  \App\Models\Application\Contracts\FamResource|TFamResource  $resource
+     * @param  FamResource|TFamResource  $resource
      */
     public function restore(User $user, $resource): bool
     {
@@ -66,7 +67,7 @@ abstract class FamResourcePolicy
     }
 
     /**
-     * @param  \App\Models\Application\Contracts\FamResource|TFamResource  $resource
+     * @param  FamResource|TFamResource  $resource
      */
     public function forceDelete(User $user, $resource): bool
     {

@@ -9,7 +9,7 @@ use Illuminate\Support\Collection;
 final readonly class MappedScorecardOutputCategoryData
 {
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\Ai\Data\ScorecardCategoriesMapper\MappedScorecardInputCategoryData>  $inputCategories
+     * @param  Collection<int, MappedScorecardInputCategoryData>  $inputCategories
      */
     public function __construct(
         public string $title,

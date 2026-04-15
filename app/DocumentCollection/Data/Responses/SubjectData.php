@@ -15,7 +15,7 @@ class SubjectData extends Data
         public string $id,
         public bool $isForBusiness,
         public string $name,
-        /** @var \App\DocumentCollection\Data\Responses\RequestedDocument[] $requestedDocuments */
+        /** @var RequestedDocument[] $requestedDocuments */
         public array $requestedDocuments,
     ) {}
 

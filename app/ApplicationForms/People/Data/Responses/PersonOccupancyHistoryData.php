@@ -6,7 +6,9 @@ namespace App\ApplicationForms\People\Data\Responses;
 
 use App\Concerns\FormatsIntervals;
 use App\Data\Data;
+use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
+use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -25,7 +27,7 @@ class PersonOccupancyHistoryData extends Data
     public static function fromPerson(Person $person): self
     {
         /**
-         * @var \Illuminate\Support\Collection<array-key, \App\Models\Application\Occupancy> $occupancies
+         * @var Collection<array-key, Occupancy> $occupancies
          */
         $occupancies = $person->occupancies
             ->sortByDesc->start_date

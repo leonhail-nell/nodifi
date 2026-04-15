@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace App\DocumentCollection\Http\Requests;
 
 use App\DocumentCollection\Rules\Ruleset;
+use App\Models\Application\Application;
 
 /**
- * @property-read \App\Models\Application\Application $application
+ * @property-read Application $application
  */
 final class UpdateDocumentCollectionRequestsRequest extends PersistDocumentCollectionRequestsRequest
 {

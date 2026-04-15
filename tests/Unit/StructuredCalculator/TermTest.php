@@ -12,7 +12,7 @@ uses(TestCase::class)->group('Calculators', 'AmortisationCalculator');
 
 describe(Term::class, function () {
     /**
-     * @var (callable(): \App\Nodifi\Enum\Values\PaymentTerm) $paymentTerm
+     * @var (callable(): PaymentTerm) $paymentTerm
      */
     it('resolves term from periods', function (
         int $periods,

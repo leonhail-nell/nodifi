@@ -18,7 +18,7 @@ class IndexGroupedRowData extends Data
         public Money $borrowed,
         public Money $owing,
         public Money $monthlyExpense,
-        /** @var \App\ApplicationForms\AssetsAndLiabilities\Data\Responses\IndexRowData[] */
+        /** @var IndexRowData[] */
         public array $rows,
         public bool $hasUnmappedLiability,
     ) {}

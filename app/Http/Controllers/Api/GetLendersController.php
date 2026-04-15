@@ -13,7 +13,7 @@ use Spatie\LaravelData\DataCollection;
 final readonly class GetLendersController
 {
     /**
-     * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\LenderData>
+     * @return DataCollection<array-key, LenderData>
      */
     public function __invoke(
         Request $request,

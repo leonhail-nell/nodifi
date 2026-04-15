@@ -21,10 +21,11 @@ use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
 use App\User;
 use DateTimeInterface;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 
 /**
- * @mixin \Illuminate\Http\Request
+ * @mixin Request
  */
 trait RunsQuotesFromWidget
 {

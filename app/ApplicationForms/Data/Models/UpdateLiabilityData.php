@@ -99,7 +99,7 @@ final class UpdateLiabilityData extends Data
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\ApplicationForms\Data\Models\UpdateLiabilityData> $request
+     * @return Collection<array-key, UpdateLiabilityData> $request
      */
     public static function fromSavePropertyRequest(
         SaveOwnerOccupiedPropertyRequest

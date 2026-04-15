@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Crm\Individuals\Actions;
 
 use App\Models\Application\Group;
+use App\Models\Crm\Individual;
 use App\Values\AustralianPhoneNumber;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -12,7 +13,7 @@ use Illuminate\Support\Collection;
 final readonly class CheckForDuplicates
 {
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Crm\Individual>
+     * @return Collection<Individual>
      */
     public function __invoke(
         Group $ownedByBrokerGroup,

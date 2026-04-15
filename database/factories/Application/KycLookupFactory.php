@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories\Application;
 
+use App\Models\KycLookup;
 use App\Nodifi\Enum\Kyc\LookupStatus;
 use App\Nodifi\Enum\Kyc\Source;
 use App\User;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\KycLookup>
+ * @extends Factory<KycLookup>
  */
 class KycLookupFactory extends Factory
 {

@@ -192,7 +192,7 @@ abstract class BaseLoanDetailsSummary extends Component
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\ScheduledPayment>  $scheduledPayments
+     * @param  Collection<array-key, ScheduledPayment>  $scheduledPayments
      */
     protected function formatStructuredPayments(Collection $scheduledPayments): Collection
     {

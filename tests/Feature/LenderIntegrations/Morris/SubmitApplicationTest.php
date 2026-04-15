@@ -12,6 +12,7 @@ use App\Mail\SendMail;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\Lender;
+use App\User;
 use Closure;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Config;
@@ -39,14 +40,14 @@ beforeEach(function () {
 it('should be able to send email with correct contents when submitting morris lender', function () {
     mockBox();
 
-    /** @var \App\User */
+    /** @var User */
     $user = $this->resolveActor('user');
 
-    /** @var \App\Models\Application\Connector */
+    /** @var Connector */
     $connector = Connector::factory()->active()->morrisAssister()->create();
     $connector->owner()->associate($user)->save();
 
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()
         ->targetAssister()
         ->withFlowStatuses()
@@ -95,14 +96,14 @@ it('should be able to send email with correct contents when submitting morris le
 it('should have correct lender submission external reference after successful submission morris lender', function () {
     mockBox();
 
-    /** @var \App\User */
+    /** @var User */
     $user = $this->resolveActor('user');
 
-    /** @var \App\Models\Application\Connector */
+    /** @var Connector */
     $connector = Connector::factory()->active()->morrisAssister()->create();
     $connector->owner()->associate($user)->save();
 
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create(['owner_user_id' => $user]);
 
     $application->creditOfficer()->associate($user)->save();
@@ -119,14 +120,14 @@ it('should have correct lender submission external reference after successful su
 it('should be able to have external data after successful submission morris lender', function () {
     mockBox();
 
-    /** @var \App\User */
+    /** @var User */
     $user = $this->resolveActor('user');
 
-    /** @var \App\Models\Application\Connector */
+    /** @var Connector */
     $connector = Connector::factory()->active()->morrisAssister()->create();
     $connector->owner()->associate($user)->save();
 
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create(['owner_user_id' => $user]);
 
     $application->creditOfficer()->associate($user)->save();
@@ -143,14 +144,14 @@ it('should be able to have external data after successful submission morris lend
 it('should be able to delete uploaded files to box when submitting morris lender', function () {
     mockBox();
 
-    /** @var \App\User */
+    /** @var User */
     $user = $this->resolveActor('user');
 
-    /** @var \App\Models\Application\Connector */
+    /** @var Connector */
     $connector = Connector::factory()->active()->morrisAssister()->create();
     $connector->owner()->associate($user)->save();
 
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create(['owner_user_id' => $user]);
 
     $application->creditOfficer()->associate($user)->save();
@@ -190,14 +191,14 @@ it('should not delete uploaded files when uploading is incomplete when submittin
         '*' => MockResponse::make([], 400),
     ]);
 
-    /** @var \App\User */
+    /** @var User */
     $user = $this->resolveActor('user');
 
-    /** @var \App\Models\Application\Connector */
+    /** @var Connector */
     $connector = Connector::factory()->active()->morrisAssister()->create();
     $connector->owner()->associate($user)->save();
 
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create(['owner_user_id' => $user]);
 
     $application->creditOfficer()->associate($user)->save();
@@ -236,7 +237,7 @@ it('should be able to submit morris lender with application target', function (
 ) {
     mockBox();
 
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = $prepareApplication();
 
     $this->partialMock(Box::class, function (MockInterface $mock) {
@@ -271,7 +272,7 @@ it('should be able to submit morris lender with application target', function (
         function () {
             $user = test()->resolveActor('user');
 
-            /** @var \App\Models\Application\Connector */
+            /** @var Connector */
             $connector = Connector::factory()->active()->morrisDirect()->create();
             $connector->owner()->associate($user)->save();
 
@@ -292,7 +293,7 @@ it('should be able to submit morris lender with application target', function (
         function () {
             $user = test()->resolveActor('user');
 
-            /** @var \App\Models\Application\Connector */
+            /** @var Connector */
             $connector = Connector::factory()->active()->morrisAssister()->create();
             $connector->owner()->associate($user)->save();
 
@@ -314,7 +315,7 @@ it('should be able to submit morris lender with application target', function (
         function () {
             $user = test()->resolveActor('user');
 
-            /** @var \App\Models\Application\Connector */
+            /** @var Connector */
             $connector = Connector::factory()->active()->morrisDirect()->create();
             $connector->owner()->associate($user)->save();
 
@@ -337,14 +338,14 @@ it('should not request from box when box folder is blank upon submitting morris 
 
     $this->travelTo('2022-12-02 10:00:00');
 
-    /** @var \App\User */
+    /** @var User */
     $user = $this->resolveActor('user');
 
-    /** @var \App\Models\Application\Connector */
+    /** @var Connector */
     $connector = Connector::factory()->active()->morrisAssister()->create();
     $connector->owner()->associate($user)->save();
 
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create([
         'owner_user_id' => $user,
     ]);
@@ -385,10 +386,10 @@ it('should not request from box when box folder is blank upon submitting morris 
 it('should handle no default credentials for Morris', function () {
     mockBox();
 
-    /** @var \App\User */
+    /** @var User */
     $user = $this->resolveActor('user');
 
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create([
         'owner_user_id' => $user,
     ]);

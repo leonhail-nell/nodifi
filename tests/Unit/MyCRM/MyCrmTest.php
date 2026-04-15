@@ -92,7 +92,7 @@ describe(MyCrm::class, function () {
     });
 
     it('presents standardised errors from mycrm', function () {
-        /** @var \App\MyCRM\MyCrm */
+        /** @var MyCrm */
         $client = test()->mycrmClient([
             GetClientCredentialsTokenRequest::class => MockResponse::make([
                 'access_token' => 'test_access_token',

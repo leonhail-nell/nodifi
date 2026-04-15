@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Documents\Exceptions;
 
+use App\Documents\Document\Document;
 use App\Models\Application as Models;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -51,7 +52,7 @@ final class DocumentGenerationFailed extends RuntimeException
     }
 
     /**
-     * @param  class-string<\App\Documents\Document\Document>  $document
+     * @param  class-string<Document>  $document
      */
     public static function noDocument(string $document, Models\Application $application): static
     {

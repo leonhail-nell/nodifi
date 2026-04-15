@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\ApplicationValidation\Data\Responses;
 
 use App\Data\Data;
+use App\Enablement\ApplicationValidation\Support\ValidationGroups;
 use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -15,14 +16,14 @@ class SectionData extends Data
         public string $title,
         /** @var string[] $requiredData */
         public array $requiredData,
-        /** @var \App\Enablement\ApplicationValidation\Data\Responses\MessageData[] $messages */
+        /** @var MessageData[] $messages */
         public array $messages,
-        /** @var \App\Enablement\ApplicationValidation\Data\Responses\SectionData[] $sections */
+        /** @var SectionData[] $sections */
         public array $sections = [],
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Enablement\ApplicationValidation\Support\ValidationGroups>  $groups
+     * @param  Collection<array-key, ValidationGroups>  $groups
      */
     public static function fromPrimaryGroups(
         Collection $groups,
@@ -39,7 +40,7 @@ class SectionData extends Data
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Enablement\ApplicationValidation\Support\ValidationGroups>  $groups
+     * @param  Collection<array-key, ValidationGroups>  $groups
      */
     private static function fromSecondaryGroups(
         Collection $groups,
@@ -51,7 +52,7 @@ class SectionData extends Data
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Enablement\ApplicationValidation\Support\ValidationGroups>  $groups
+     * @param  Collection<array-key, ValidationGroups>  $groups
      */
     private static function fromMessages(
         string $title,
@@ -76,7 +77,7 @@ class SectionData extends Data
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Enablement\ApplicationValidation\Data\Responses\SectionData>  $sections
+     * @param  Collection<array-key, SectionData>  $sections
      */
     private function withSections(
         Collection $sections,

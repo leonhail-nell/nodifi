@@ -19,7 +19,7 @@ final class PipelineExpandedData extends Data
         public readonly Money $totalBrokerage,
         public readonly Money $totalCommission,
         public readonly Money $totalNaf,
-        /** @var array<\App\Crm\Dashboard\Data\Responses\PipelineExpandedBrokerData> $brokers */
+        /** @var array<PipelineExpandedBrokerData> $brokers */
         public readonly array $brokers,
     ) {}
 
@@ -57,8 +57,8 @@ final class PipelineExpandedData extends Data
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<\App\Crm\Dashboard\Data\Responses\PipelineExpandedDealData>  $deals
-     * @param  callable(\App\Crm\Dashboard\Data\Responses\PipelineExpandedDealData): \App\Nodifi\Money\Money  $callback
+     * @param  Collection<PipelineExpandedDealData>  $deals
+     * @param  callable(PipelineExpandedDealData): Money  $callback
      */
     private static function total(Collection $deals, callable $callback): Money
     {

@@ -16,7 +16,7 @@ class CalculatorApplicantsData extends Data
     public function __construct(
         public string $applicationId,
         public CalculatorType $type,
-        /** @var \App\Calculators\Data\PartyData[] $availableApplicants */
+        /** @var PartyData[] $availableApplicants */
         public array $availableApplicants,
     ) {}
 

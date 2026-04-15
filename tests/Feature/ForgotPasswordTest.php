@@ -17,7 +17,7 @@ it('can request a forgot password flow', function (): void {
 
     config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = User::factory()->active()->create();
 
     DB::table('password_resets')->insert(['email' => $user->email]);
@@ -53,7 +53,7 @@ it('can request a forgot password flow with a path', function (): void {
 
     config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = User::factory()->active()->create();
 
     $this
@@ -82,7 +82,7 @@ it('can request a forgot password flow with a query string', function (): void {
 
     config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = User::factory()->active()->create();
 
     $this
@@ -113,7 +113,7 @@ it('can request a forgot password flow with a path and query string', function (
 
     config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = User::factory()->active()->create();
 
     $this
@@ -186,7 +186,7 @@ it('requires an active email address for the current tenant', function (): void 
 it('disallows poisoning of the reset url', function (): void {
     Mail::fake();
 
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = User::factory()->active()->create();
 
     config(['app.nodifi_cloud_domain' => 'nodificloud.test']);

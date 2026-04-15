@@ -2,12 +2,14 @@
 
 namespace Tests\Concerns;
 
+use App\Contracts\Action;
+
 trait InvokesActions
 {
     protected $traveler;
 
     /**
-     * @param  class-string<\App\Contracts\Action>  $action
+     * @param  class-string<Action>  $action
      */
     public function invokeAction(string $action, $traveler = null, array $request = []): void
     {

@@ -24,7 +24,7 @@ class CopyAddressHistoryController
         Application $application,
         Person $person,
     ) {
-        /** @var \App\Models\Application\Person $personToCopy */
+        /** @var Person $personToCopy */
         $personToCopy = Person::findOrFail($request->personId);
 
         throw_unless(

@@ -13,7 +13,7 @@ use Brick\Money\AbstractMoney;
 use Brick\Money\RationalMoney as BaseRationalMoney;
 
 /**
- * @mixin \Brick\Money\RationalMoney
+ * @mixin BaseRationalMoney
  *
  * @method static \App\Nodifi\Money\Money make(\App\Nodifi\Money\Money|\Brick\Money\RationalMoney|string|int|float|null $amount, \Brick\Math\RoundingMode $roundingMode = RoundingMode::HALF_EVEN)
  */

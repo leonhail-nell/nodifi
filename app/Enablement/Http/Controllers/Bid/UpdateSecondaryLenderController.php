@@ -7,6 +7,7 @@ namespace App\Enablement\Http\Controllers\Bid;
 use App\ApplicationForms\Data\Models\UpdateBidLenderData;
 use App\Enablement\Http\Requests\Bid\UpdateSecondaryLenderRequest;
 use App\Models\Application\Application;
+use App\Models\Application\Bid;
 use App\Models\Application\BidLender;
 use Gate;
 
@@ -19,7 +20,7 @@ class UpdateSecondaryLenderController
             message: 'Application does not require a bid document.'
         );
 
-        /** @var \App\Models\Application\Bid $bid */
+        /** @var Bid $bid */
         $bid = $application->bid ?: $application->bid()->create();
 
         $data = UpdateBidLenderData::fromSecondaryLenderRequest($request)->toArray();

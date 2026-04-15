@@ -9,7 +9,7 @@ use Illuminate\Support\Collection;
 final readonly class MappedScorecardYearData
 {
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\Ai\Data\ScorecardCategoriesMapper\MappedScorecardOutputCategoryData>  $outputCategories
+     * @param  Collection<int, MappedScorecardOutputCategoryData>  $outputCategories
      */
     public function __construct(
         public string $year,

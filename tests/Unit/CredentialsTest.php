@@ -305,7 +305,7 @@ class CredentialsTest extends TenantedTestCase
         array $settings,
         array $expected,
     ): void {
-        /** @var \App\Models\Application\Connector $connector */
+        /** @var Connector $connector */
         $connector = Connector::factory()->create([
             'settings' => call_user_func_array([$credentialClass, 'make'], [$settings]),
         ]);
@@ -321,7 +321,7 @@ class CredentialsTest extends TenantedTestCase
     #[Test]
     public function it_handles_a_connector_without_settings(): void
     {
-        /** @var \App\Models\Application\Connector $connector */
+        /** @var Connector $connector */
         $connector = Connector::factory()->create();
 
         $this->assertNull($connector->settings);
@@ -438,7 +438,7 @@ class CredentialsTest extends TenantedTestCase
     }
 
     /**
-     * @param  callable(): \App\Models\Application\Application  $application
+     * @param  callable(): Application  $application
      */
     #[DataProvider('defaultCredentialsProvider')]
     #[Test]
@@ -505,7 +505,7 @@ class CredentialsTest extends TenantedTestCase
     {
         $this->expectException(RuntimeException::class);
 
-        /** @var \App\Lenders\Integrations\Plenti\Credentials\Plenti */
+        /** @var Plenti */
         $credentials = PlentiUnsetExperienceCredentials::default();
 
         $credentials->experience();
@@ -521,7 +521,7 @@ class CredentialsTest extends TenantedTestCase
     ): void {
         $user = User::firstWhere('username', 'testing.admin');
 
-        /** @var \App\Models\Application\Connector */
+        /** @var Connector */
         $user->ownedConnectors()->save(
             Connector::factory()->active()->{$state}()->make()
         );
@@ -547,7 +547,7 @@ class CredentialsTest extends TenantedTestCase
     {
         $user = User::firstWhere('username', 'testing.admin');
 
-        /** @var \App\Models\Application\Connector $connector */
+        /** @var Connector $connector */
         $user->ownedConnectors()->save(
             Connector::factory()->active()->simpleKyc()->make()
         );

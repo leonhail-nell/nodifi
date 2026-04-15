@@ -16,6 +16,7 @@ use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Employment;
 use App\Models\Application\Occupancy;
+use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\FuelType;
 use App\Nodifi\Enum\Kinds;
@@ -229,7 +230,7 @@ final class UpdateQuoteSettingData extends Data
     {
         $business = $application->primaryBusiness();
 
-        /** @var \App\Models\Application\Person|null $person */
+        /** @var Person|null $person */
         $person = $business?->directors->first()?->child;
 
         $purchase = $application->purchases

@@ -71,7 +71,7 @@ trait InteractsWithCreditPaperReports
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Data\CreditPapers\BusinessData>
+     * @return Collection<array-key, BusinessData>
      */
     protected function displayableDetails(CreditPaper $creditPaper): Collection
     {
@@ -81,7 +81,7 @@ trait InteractsWithCreditPaperReports
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Models\Application\Person|\App\Models\Application\Business>
+     * @return Collection<array-key, Person|Business>
      */
     protected function entitiesWithScorecards(CreditPaper $creditPaper): Collection
     {
@@ -100,7 +100,7 @@ trait InteractsWithCreditPaperReports
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Models\Application\Part>
+     * @return Collection<array-key, Part>
      */
     protected function primaryPartStructures(CreditPaper $creditPaper): Collection
     {
@@ -126,7 +126,7 @@ trait InteractsWithCreditPaperReports
 
     protected function displayableScenario(CreditPaper $creditPaper): ?CommercialScenario
     {
-        /** @var \App\Models\Application\CommercialScenario|null $scenario */
+        /** @var CommercialScenario|null $scenario */
         $scenario = $creditPaper->application->commercialScenarios->find(
             $creditPaper->report_data->proposedScenario->id
         );

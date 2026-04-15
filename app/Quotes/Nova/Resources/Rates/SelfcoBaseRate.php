@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class SelfcoBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\SelfcoBaseRate>
+     * @var class-string<Models\SelfcoBaseRate>
      */
     public static $model = Models\SelfcoBaseRate::class;
 

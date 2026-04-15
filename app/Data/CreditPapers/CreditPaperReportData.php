@@ -34,7 +34,7 @@ class CreditPaperReportData extends Data
         public ConsolidatedGroupData $consolidatedGroup = new ConsolidatedGroupData(),
         public BusinessStructureTreeData $businessStructureTree = new BusinessStructureTreeData(),
         public BusinessStructureTreeData $peopleStructureTree = new BusinessStructureTreeData(),
-        /** @param \App\Data\CreditPapers\BusinessData[] */
+        /** @param BusinessData[] */
         public array $spvDetails = [],
     ) {}
 

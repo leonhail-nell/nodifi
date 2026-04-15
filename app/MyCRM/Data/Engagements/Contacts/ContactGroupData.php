@@ -9,7 +9,7 @@ use App\MyCRM\Data;
 final class ContactGroupData extends Data
 {
     /**
-     * @param  \App\MyCRM\Data\Engagements\Contacts\CreatedClientData[]  $people
+     * @param  CreatedClientData[]  $people
      */
     public function __construct(
         public int $familyId,

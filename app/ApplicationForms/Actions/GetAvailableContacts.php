@@ -19,7 +19,7 @@ final readonly class GetAvailableContacts
     private const int LIMIT = 100;
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \stdClass>|\Illuminate\Support\Collection<array-key, Person>
+     * @return Collection<array-key, \stdClass>|Collection<array-key, Person>
      */
     public function __invoke(
         Application $application,
@@ -74,7 +74,7 @@ final readonly class GetAvailableContacts
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \stdClass>
+     * @return Collection<array-key, \stdClass>
      */
     private function getNewCrmContacts(
         Application $application,

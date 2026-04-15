@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Crm\Actions\SaveBusinessFromOrganisation;
+use App\Enums\TrustType;
 use App\Enums\YesNo;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
@@ -98,7 +99,7 @@ it('can handle organisation with trust type', function () {
         ->trust()
         ->create([
             'legal_name' => 'Test Trust',
-            'trust_type' => \App\Enums\TrustType::DiscretionaryTrust,
+            'trust_type' => TrustType::DiscretionaryTrust,
         ]);
 
     $business = app(SaveBusinessFromOrganisation::class)->__invoke(
@@ -107,7 +108,7 @@ it('can handle organisation with trust type', function () {
     );
 
     expect($business)
-        ->trust_type->toBe(\App\Enums\TrustType::DiscretionaryTrust);
+        ->trust_type->toBe(TrustType::DiscretionaryTrust);
 });
 
 it('can handle organisation without phone number', function () {

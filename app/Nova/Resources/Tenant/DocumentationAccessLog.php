@@ -18,7 +18,7 @@ class DocumentationAccessLog extends Resource
     /**
      * The model the resource corresponds to.
      *
-     * @var class-string<\App\Models\Application\DocumentationAccessLog>
+     * @var class-string<Models\DocumentationAccessLog>
      */
     public static $model = Models\DocumentationAccessLog::class;
 

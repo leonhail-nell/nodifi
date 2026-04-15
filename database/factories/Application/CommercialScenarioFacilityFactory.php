@@ -6,10 +6,11 @@ use App\Enums\CommercialLending\FacilityType;
 use App\Enums\CommercialLending\Product;
 use App\Enums\CommercialLending\RepaymentType;
 use App\Enums\LoanTerm;
+use App\Models\Application\CommercialScenarioFacility;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\CommercialScenarioFacility>
+ * @extends Factory<CommercialScenarioFacility>
  */
 class CommercialScenarioFacilityFactory extends Factory
 {

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\SupportingDocuments\RequiredDocument;
 
+use App\Models\Application\Person;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
@@ -10,7 +11,7 @@ use PHPUnit\Framework\Attributes\Test;
 abstract class IndividualDocumentTest extends RequiredDocumentTest
 {
     /**
-     * @param  callable(): \App\Models\Application\Person  $owner
+     * @param  callable(): Person  $owner
      */
     #[DataProvider('requirementProvider')]
     #[Test]

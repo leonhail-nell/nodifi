@@ -30,7 +30,7 @@ enum Product: string
     case CompanyBeneficialOwnership = 'Company Beneficial Ownership';
 
     /**
-     * @return \App\Equifax\Enums\Product[]
+     * @return Product[]
      */
     public static function availableProductsForApplication(Application $application, bool $isPerson = false): array
     {

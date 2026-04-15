@@ -21,7 +21,7 @@ interface InsightPublisher
      * however, these are not yet persisted to the database.
      *
      * @param  TModel  $model
-     * @return \Illuminate\Support\Collection<TInsight>
+     * @return Collection<TInsight>
      */
     public function extract(Model $model): Collection;
 

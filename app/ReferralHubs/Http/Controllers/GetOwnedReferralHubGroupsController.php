@@ -13,7 +13,7 @@ use Spatie\LaravelData\DataCollection;
 class GetOwnedReferralHubGroupsController extends Controller
 {
     /**
-     * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\Groups\GroupListData>
+     * @return DataCollection<array-key, GroupListData>
      */
     public function __invoke(
         Request $request,

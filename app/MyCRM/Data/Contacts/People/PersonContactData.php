@@ -11,7 +11,7 @@ use App\MyCRM\Enums\Gender;
 final class PersonContactData extends Data
 {
     /**
-     * @param  \App\MyCRM\Data\AddressData[]  $addresses
+     * @param  AddressData[]  $addresses
      */
     public function __construct(
         public string $firstName,

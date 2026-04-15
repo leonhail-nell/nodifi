@@ -32,7 +32,7 @@ it('can request in new endpoint', function () {
 });
 
 it('returns dashboard metrics correctly', function () {
-    /** @var \App\User */
+    /** @var User */
     $user = User::factory()->registered()->active()->create([
         'username' => 'testing.transfer.registered',
         'preferred_name' => 'Testy Test',

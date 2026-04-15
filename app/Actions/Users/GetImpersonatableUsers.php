@@ -12,7 +12,7 @@ use Illuminate\Support\Collection;
 final readonly class GetImpersonatableUsers
 {
     /**
-     * @return \Illuminate\Support\Collection<int, User>
+     * @return Collection<int, User>
      */
     public function __invoke(?string $nameFilter = null, ?Platform $platform = null): Collection
     {

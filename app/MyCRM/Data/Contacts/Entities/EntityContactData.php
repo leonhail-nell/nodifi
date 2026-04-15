@@ -13,7 +13,7 @@ use Carbon\CarbonInterface;
 final class EntityContactData extends Data
 {
     /**
-     * @param  \App\MyCRM\Data\AddressData[]  $addresses
+     * @param  AddressData[]  $addresses
      */
     public function __construct(
         public int $id,

@@ -8,6 +8,7 @@ use App\Equifax\Data\Requests\ApplyFormInput;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\CommercialAccountTypeCode;
 use App\Equifax\Enums\ConsentAndReport;
+use App\Equifax\Enums\ConsumerAccountTypeCode;
 use App\Equifax\Enums\FormRequest\CountryCodeType;
 use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ReportMethod;
@@ -74,12 +75,12 @@ it('creates the standardised form input structure from an Equifax apply form req
         ->dateOfBirth->toBe('1970-01-26')
         ->driversLicenceNumber->toBe('758811G')
         ->employerName->toBe('DATA FISH PTY LTD')
-        ->scorecards->toBe([\App\Equifax\Enums\InterfaceScoreCard::Comprehensive->value])
-        ->permissionType->toBe(\App\Equifax\Enums\FormRequest\PermissionType::Consumer)
-        ->consentAndReport->toBe([\App\Equifax\Enums\ConsentAndReport::Default->value])
+        ->scorecards->toBe([InterfaceScoreCard::Comprehensive->value])
+        ->permissionType->toBe(PermissionType::Consumer)
+        ->consentAndReport->toBe([ConsentAndReport::Default->value])
         ->enquiryAmount->toBe(1500)
-        ->reportMethod->toBe(\App\Equifax\Enums\FormRequest\ReportMethod::PersonalDetails)
-        ->accountCode->toBe(\App\Equifax\Enums\ConsumerAccountTypeCode::BuyNowPayLaterFacility)
+        ->reportMethod->toBe(ReportMethod::PersonalDetails)
+        ->accountCode->toBe(ConsumerAccountTypeCode::BuyNowPayLaterFacility)
         ->and($input->currentAddress)
         ->unitNumber->toBe('12')
         ->streetNumber->toBe('4')

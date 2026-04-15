@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Actions;
 
 use App\Enablement\Data\CreditGuideData;
+use App\Models\Application\Group;
 use App\MyCRM\Data\Brokers\BrokerLicenseData;
 use App\MyCRM\MyCrm;
 use App\User;
@@ -43,7 +44,7 @@ class GetCreditGuideData
 
         $this->validate($creditLicense, $licenseTopLenders, $loanWriter);
 
-        /** @var \App\Models\Application\Group $group */
+        /** @var Group $group */
         $group = $loanWriter->defaultGroup;
         $groupTopSix = $group->settings->lenders->topSix;
 

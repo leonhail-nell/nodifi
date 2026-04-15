@@ -39,7 +39,7 @@ class RoleData extends Data
 
     public static function fromPersonPart(Part $part): self
     {
-        /** @var \Spatie\LaravelData\DataCollection<\App\Data\Applications\RoleData> */
+        /** @var DataCollection<RoleData> */
         $children = RoleData::collect($part->child->childParts, DataCollection::class);
 
         return new static(
@@ -56,7 +56,7 @@ class RoleData extends Data
 
     public static function fromBusinessPart(Part $part): self
     {
-        /** @var \Spatie\LaravelData\DataCollection<\App\Data\Applications\RoleData> */
+        /** @var DataCollection<RoleData> */
         $children = RoleData::collect($part->child->childParts, DataCollection::class);
 
         return new static(

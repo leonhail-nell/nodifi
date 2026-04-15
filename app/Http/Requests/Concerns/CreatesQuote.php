@@ -24,10 +24,11 @@ use App\Nodifi\Support\FixedPayment;
 use App\User;
 use Brick\Math\BigDecimal;
 use DateTimeInterface;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 
 /**
- * @mixin \Illuminate\Http\Request
+ * @mixin Request
  */
 trait CreatesQuote
 {

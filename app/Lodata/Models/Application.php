@@ -258,7 +258,7 @@ class Application extends NodifiApplication
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     * @return Attribute<string, never>
      */
     protected function description(): Attribute
     {

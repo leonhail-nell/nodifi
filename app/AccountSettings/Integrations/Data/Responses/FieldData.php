@@ -16,7 +16,7 @@ final class FieldData extends Data
         public readonly FieldType $type,
         public readonly string $label,
         public readonly string $name,
-        /** @var \App\AccountSettings\Integrations\Data\Responses\FieldOptionData[] */
+        /** @var FieldOptionData[] */
         public readonly array $options = [],
         public readonly string $value = '',
         public readonly bool $isMaskingInput = false,

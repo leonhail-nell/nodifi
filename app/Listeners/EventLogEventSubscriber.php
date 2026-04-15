@@ -13,6 +13,9 @@ use App\Events\Calculation\Calculate as ApplicationCalculated;
 use App\Events\EquifaxEnabled;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use App\Events\FlowStatus\Created as FlowStatusCreated;
+use App\Events\Group\Created;
+use App\Events\Group\Deleted;
+use App\Events\Group\Updated;
 use App\Events\Lead\Created as LeadCreated;
 use App\Events\Lead\Expand as LeadExpanded;
 use App\Events\Services\TriggeredService;
@@ -57,8 +60,8 @@ class EventLogEventSubscriber
 
         // Groups
         // temporarilly disabled. We need to fix the foreign key / COD so groups can be deleted
-        $events->listen(\App\Events\Group\Created::class, $logFunction);
-        $events->listen(\App\Events\Group\Updated::class, $logFunction);
-        $events->listen(\App\Events\Group\Deleted::class, $logFunction);
+        $events->listen(Created::class, $logFunction);
+        $events->listen(Updated::class, $logFunction);
+        $events->listen(Deleted::class, $logFunction);
     }
 }

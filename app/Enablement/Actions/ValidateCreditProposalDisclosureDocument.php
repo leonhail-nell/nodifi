@@ -6,12 +6,13 @@ namespace App\Enablement\Actions;
 
 use App\Documents\CreditProposalDisclosureDocument;
 use App\Enablement\Rules\Ruleset;
+use Illuminate\Validation\ValidationException;
 use Validator;
 
 class ValidateCreditProposalDisclosureDocument
 {
     /**
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
     public function __invoke(CreditProposalDisclosureDocument $creditProposalDisclosureDocument): true
     {

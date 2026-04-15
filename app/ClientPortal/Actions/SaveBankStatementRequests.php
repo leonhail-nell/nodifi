@@ -16,7 +16,7 @@ use RuntimeException;
 final readonly class SaveBankStatementRequests
 {
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\ClientPortal\Data\BankStatementInput>  $bankStatementRequests
+     * @param  Collection<int, BankStatementInput>  $bankStatementRequests
      */
     public function __invoke(Application $application, Person $person, Collection $bankStatementRequests): Person
     {
@@ -52,7 +52,7 @@ final readonly class SaveBankStatementRequests
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\Models\Application\Person>  $individuals
+     * @param  Collection<int, Person>  $individuals
      */
     private function handleCreateBankStatementRequestForIndividuals(Application $application, Person $person, Collection $individuals, StatementPeriod $statementPeriod): void
     {

@@ -10,7 +10,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 final readonly class GetAccessibleUsers
 {
     /**
-     * @return \Illuminate\Pagination\LengthAwarePaginator<array-key, \App\User>
+     * @return LengthAwarePaginator<array-key, User>
      */
     public function __invoke(
         User $user,

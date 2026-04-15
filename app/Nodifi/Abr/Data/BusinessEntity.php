@@ -17,39 +17,39 @@ class BusinessEntity extends Data
     #[WithCast(AbrDateCast::class)]
     public CarbonInterface $recordLastUpdatedDate;
 
-    /** @var \App\Nodifi\Abr\Data\Identifier[] */
+    /** @var Identifier[] */
     public DataCollection $ABN;
 
-    /** @var \App\Nodifi\Abr\Data\EntityStatus[] */
+    /** @var EntityStatus[] */
     public DataCollection $entityStatus;
 
     public ?string $ASICNumber;
 
     public ?EntityType $entityType;
 
-    /** @var \App\Nodifi\Abr\Data\GoodsAndServicesTax[] */
+    /** @var GoodsAndServicesTax[] */
     public DataCollection $goodsAndServicesTax;
 
-    /** @var \App\Nodifi\Abr\Data\IndividualName[] */
+    /** @var IndividualName[] */
     public DataCollection $legalName;
 
-    /** @var \App\Nodifi\Abr\Data\OrganisationName[] */
+    /** @var OrganisationName[] */
     public DataCollection $mainName;
 
-    /** @var \App\Nodifi\Abr\Data\OrganisationName[] */
+    /** @var OrganisationName[] */
     public DataCollection $mainTradingName;
 
-    /** @var \App\Nodifi\Abr\Data\OrganisationName[] */
+    /** @var OrganisationName[] */
     public DataCollection $otherTradingName;
 
-    /** @var \App\Nodifi\Abr\Data\AddressDetails[] */
+    /** @var AddressDetails[] */
     public DataCollection $mainBusinessPhysicalAddress;
 
     public ?AddressFull $mainPostalPhysicalAddress;
 
-    /** @var \App\Nodifi\Abr\Data\OrganisationName[] */
+    /** @var OrganisationName[] */
     public DataCollection $businessName;
 
-    /** @var \App\Nodifi\Abr\Data\Registration[] */
+    /** @var Registration[] */
     public DataCollection $ACNCRegistration;
 }

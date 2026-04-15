@@ -27,7 +27,7 @@ describe('resovles calculator from input', function () {
 
 describe('calculate amortisation rates', function () {
     /**
-     * @param  (callable(): \App\Nodifi\Enum\Values\PaymentTerm)  $paymentTerm
+     * @param  (callable(): PaymentTerm)  $paymentTerm
      */
     it('can calculate the standard payment amount', function (callable $paymentTerm, float $payment) {
         $input = standardAmortisationInput(
@@ -47,7 +47,7 @@ describe('calculate amortisation rates', function () {
     ]);
 
     /**
-     * @param  (callable(): \App\Nodifi\Enum\Values\PaymentTerm)  $paymentTerm
+     * @param  (callable(): PaymentTerm)  $paymentTerm
      */
     it('can calculate the effective rate', function (callable $paymentTerm, float $effectiveRate) {
         $input = standardAmortisationInput(
@@ -101,7 +101,7 @@ describe('calculate amortisation rates', function () {
 
 describe('schedule term resolution', function () {
     /**
-     * @param  (callable(): \App\Nodifi\Enum\Values\PaymentTerm)  $paymentTerm
+     * @param  (callable(): PaymentTerm)  $paymentTerm
      */
     it('correctly identifies the first and last payment dates', function (
         callable $paymentTerm,
@@ -125,7 +125,7 @@ describe('schedule term resolution', function () {
     ]);
 
     /**
-     * @param  (callable(): \App\Nodifi\Enum\Values\PaymentTerm)  $paymentTerm
+     * @param  (callable(): PaymentTerm)  $paymentTerm
      */
     it('correctly resolves a term', function (
         PaymentFrequency $frequency,

@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class LatitudeBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\LatitudeBaseRate>
+     * @var class-string<Models\LatitudeBaseRate>
      */
     public static $model = Models\LatitudeBaseRate::class;
 

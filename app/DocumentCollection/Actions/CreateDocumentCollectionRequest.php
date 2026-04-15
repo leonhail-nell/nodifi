@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\DocumentCollection\Actions;
 
 use App\DocumentCollection\Data\Requests\RecipientType;
+use App\DocumentCollection\Data\Requests\SubjectData;
 use App\Models\Application\Application;
 use App\Models\Application\DocumentCollectionRequest;
 use Illuminate\Support\Collection;
@@ -17,8 +18,8 @@ final readonly class CreateDocumentCollectionRequest
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>  $individuals
-     * @param  \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>  $entities
+     * @param  Collection<SubjectData>  $individuals
+     * @param  Collection<SubjectData>  $entities
      */
     public function __invoke(
         Application $application,

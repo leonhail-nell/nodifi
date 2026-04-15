@@ -127,7 +127,7 @@ it('returns the correct scorecard id of consumer apply', function (
 
 it('returns the correct scorecard id of commercial apply', function (
     ConsentAndReport $consentAndReport,
-    /** @var \App\Equifax\Enums\EquifaxApplyScorecardId[] */
+    /** @var EquifaxApplyScorecardId[] */
     array $expected,
 ) {
     $collection = collect([

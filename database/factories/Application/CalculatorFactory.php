@@ -32,7 +32,7 @@ use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\DataCollection;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\Calculator>
+ * @extends Factory<Calculator>
  */
 class CalculatorFactory extends Factory
 {

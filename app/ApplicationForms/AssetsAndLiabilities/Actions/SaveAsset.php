@@ -7,6 +7,8 @@ namespace App\ApplicationForms\AssetsAndLiabilities\Actions;
 use App\ApplicationForms\Data\Models\UpdateAssetData;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Business;
+use App\Models\Application\Person;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use Illuminate\Support\Collection;
 
@@ -16,7 +18,7 @@ use Illuminate\Support\Collection;
 class SaveAsset
 {
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Person>|\Illuminate\Support\Collection<array-key, \App\Models\Application\Business>  $parties
+     * @param  Collection<array-key, Person>|Collection<array-key, Business>  $parties
      */
     public function __invoke(
         UpdateAssetData $assetData,

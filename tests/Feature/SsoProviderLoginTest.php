@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\ProviderLoginController;
 use App\User;
 use Laravel\Socialite\Facades\Socialite;
 use Mockery as m;
+use Mockery\MockInterface;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\get;
@@ -41,7 +42,7 @@ it('works for valid sso providers for redirect', function (string $provider): vo
 it('works with okta for callback', function (): void {
     $user = User::factory()->active()->create();
 
-    /** @var \Mockery\MockInterface $socialiteUser */
+    /** @var MockInterface $socialiteUser */
     $socialiteUser = m::mock('Laravel\Socialite\Two\User');
     $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
 
@@ -53,7 +54,7 @@ it('works with okta for callback', function (): void {
 });
 
 it('handles missing local user', function (): void {
-    /** @var \Mockery\MockInterface $socialiteUser */
+    /** @var MockInterface $socialiteUser */
     $socialiteUser = m::mock('Laravel\Socialite\Two\User');
     $socialiteUser->shouldReceive('getEmail')->andReturn('missing@user.com');
 
@@ -67,7 +68,7 @@ it('handles missing local user', function (): void {
 it('handles inactive local user', function (): void {
     $user = User::factory()->inactive()->create();
 
-    /** @var \Mockery\MockInterface $socialiteUser */
+    /** @var MockInterface $socialiteUser */
     $socialiteUser = m::mock('Laravel\Socialite\Two\User');
     $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
 
@@ -81,7 +82,7 @@ it('handles inactive local user', function (): void {
 it('handles inactive/non-provisioned local user when authenticating from MyCRM embedded', function (): void {
     $user = User::factory()->inactive()->create();
 
-    /** @var \Mockery\MockInterface $socialiteUser */
+    /** @var MockInterface $socialiteUser */
     $socialiteUser = m::mock('Laravel\Socialite\Two\User');
     $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
 
@@ -97,7 +98,7 @@ it('handles inactive/non-provisioned local user when authenticating from MyCRM e
 it('redirects to intended url when provided', function (): void {
     $user = User::factory()->active()->create();
 
-    /** @var \Mockery\MockInterface $socialiteUser */
+    /** @var MockInterface $socialiteUser */
     $socialiteUser = m::mock('Laravel\Socialite\Two\User');
     $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
 
@@ -113,7 +114,7 @@ it('redirects to intended url when provided', function (): void {
 it('throws auth exception when redirect url provided on failure', function (): void {
     $user = User::factory()->inactive()->create();
 
-    /** @var \Mockery\MockInterface $socialiteUser */
+    /** @var MockInterface $socialiteUser */
     $socialiteUser = m::mock('Laravel\Socialite\Two\User');
     $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
 

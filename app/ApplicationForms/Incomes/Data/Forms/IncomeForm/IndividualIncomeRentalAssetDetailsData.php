@@ -20,7 +20,7 @@ class IndividualIncomeRentalAssetDetailsData extends Data
         public array $assignedTo,
         public ?Money $assetValue,
         public ?bool $ownedOutright,
-        /** @var array<\App\ApplicationForms\Incomes\Data\Forms\IncomeForm\LiabilityDetailsData> $liabilityDetails */
+        /** @var array<LiabilityDetailsData> $liabilityDetails */
         public array $liabilityDetails,
     ) {}
 

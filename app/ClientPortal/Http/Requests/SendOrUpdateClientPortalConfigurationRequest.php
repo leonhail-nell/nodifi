@@ -65,7 +65,7 @@ final class SendOrUpdateClientPortalConfigurationRequest extends FormRequest
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, \App\ClientPortal\Data\BankStatementInput>
+     * @return Collection<int, BankStatementInput>
      */
     public function bankStatementRequests(): Collection
     {
@@ -74,7 +74,7 @@ final class SendOrUpdateClientPortalConfigurationRequest extends FormRequest
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>
+     * @return Collection<SubjectData>
      */
     public function individuals(): Collection
     {
@@ -82,7 +82,7 @@ final class SendOrUpdateClientPortalConfigurationRequest extends FormRequest
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>
+     * @return Collection<SubjectData>
      */
     public function entities(): Collection
     {
@@ -96,7 +96,7 @@ final class SendOrUpdateClientPortalConfigurationRequest extends FormRequest
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>
+     * @return Collection<SubjectData>
      */
     protected function subjects(string $key): Collection
     {

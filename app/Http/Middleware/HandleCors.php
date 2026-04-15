@@ -7,13 +7,14 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Middleware\HandleCors as BaseHandleCors;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class HandleCors extends BaseHandleCors
 {
     public function handle($request, Closure $next)
     {
         if ($this->inExceptedArray($request)) {
-            /** @var \Illuminate\Http\Response $response */
+            /** @var Response $response */
             $response = $next($request);
 
             $response->headers->set('Access-Control-Allow-Origin', (string) $request->headers->get('Origin'));

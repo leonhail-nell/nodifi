@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\CreditProposalDisclosureStatus;
+use App\Models\Application\Application;
 use App\Models\Application as Models;
 use App\Models\Application\CreditProposalDisclosure;
 use Illuminate\Http\Response;
@@ -16,7 +17,7 @@ uses(TenantedTestCase::class)
 it('can create a credit proposal disclosure for a person', function () {
     Queue::fake();
 
-    $application = Models\Application::factory()
+    $application = Application::factory()
         ->has(Models\Loan::factory())
         ->create();
 
@@ -56,8 +57,8 @@ it('can create a credit proposal disclosure for a person', function () {
 });
 
 it('ensures user has access to create disclosure', function (string $user, int $expected) {
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->has(Models\Loan::factory())->create();
+    /** @var Application */
+    $application = Application::factory()->has(Models\Loan::factory())->create();
 
     Passport::actingAs($this->resolveActor($user));
 
@@ -80,8 +81,8 @@ it('ensures user has access to create disclosure', function (string $user, int $
 it('allows group app manager with access', function () {
     Passport::actingAs($actor = $this->resolveActor('group_app_manager'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->has(Models\Loan::factory())->create([
+    /** @var Application */
+    $application = Application::factory()->has(Models\Loan::factory())->create([
         'group_id' => $actor->groups->first()->id,
     ]);
 
@@ -106,8 +107,8 @@ it('allows group app manager with access', function () {
 it('disallows regular group user', function () {
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->has(Models\Loan::factory())->create([
+    /** @var Application */
+    $application = Application::factory()->has(Models\Loan::factory())->create([
         'group_id' => $actor->groups->first()->id,
     ]);
 
@@ -132,8 +133,8 @@ it('disallows regular group user', function () {
 it('allows application owner to create credit proposal disclosure', function () {
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->has(Models\Loan::factory())->create([
+    /** @var Application */
+    $application = Application::factory()->has(Models\Loan::factory())->create([
         'owner_user_id' => $actor->id,
     ]);
 
@@ -158,8 +159,8 @@ it('allows application owner to create credit proposal disclosure', function () 
 it('allows creation of cpdd with very long input', function () {
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->has(Models\Loan::factory())->create([
+    /** @var Application */
+    $application = Application::factory()->has(Models\Loan::factory())->create([
         'owner_user_id' => $actor->id,
     ]);
 
@@ -184,8 +185,8 @@ it('allows creation of cpdd with very long input', function () {
 it('allows application user to create credit proposal disclosure', function () {
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->has(Models\Loan::factory())->owned()->create();
+    /** @var Application */
+    $application = Application::factory()->has(Models\Loan::factory())->owned()->create();
     $application->users()->attach($actor);
 
     $this
@@ -209,8 +210,8 @@ it('allows application user to create credit proposal disclosure', function () {
 test('a user cannot create credit proposal disclosure for another application', function () {
     Passport::actingAs($this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->has(Models\Loan::factory())->owned()->create();
+    /** @var Application */
+    $application = Application::factory()->has(Models\Loan::factory())->owned()->create();
 
     $this
         ->postJson(route('applications.credit-proposal-disclosures.store', [
@@ -231,8 +232,8 @@ test('a user cannot create credit proposal disclosure for another application', 
 });
 
 it('does not duplicate a current credit disclosure', function () {
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->owned()
         ->has(Models\Loan::factory()->pepper())
         ->create();
@@ -270,8 +271,8 @@ it('does not duplicate a current credit disclosure', function () {
 });
 
 it('voids existing and creates new credit proposal disclosure if details change', function (array $changes) {
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->targetAssister()
         ->has(Models\Loan::factory()->pepper())
         ->has(CreditProposalDisclosure::factory([

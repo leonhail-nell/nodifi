@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission;
 
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission;
+use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateOfferApplication;
 use App\Lenders\Integrations\MoneyPlace\Exceptions\EstimateOfferException;
 use App\Lenders\Integrations\MoneyPlace\Requests\UpdateEstimateOfferApplication as UpdateEstimateOfferApplicationRequest;
 use Illuminate\Support\Facades\Log;
@@ -24,11 +25,11 @@ final class UpdateEstimateOfferApplication extends ApplicationSubmission
     }
 
     /**
-     * @throws \App\Lenders\Integrations\MoneyPlace\Exceptions\EstimateOfferException
+     * @throws EstimateOfferException
      */
     public function execute(): void
     {
-        /** @var \App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateOfferApplication */
+        /** @var EstimateOfferApplication */
         $response = $this->traveler->sendRequest(
             UpdateEstimateOfferApplicationRequest::make(
                 $this->traveler->getLenderSubmission(),

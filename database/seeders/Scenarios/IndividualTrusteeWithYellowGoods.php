@@ -4,7 +4,14 @@ namespace Database\Seeders\Scenarios;
 
 use App\Enums\LenderSlug;
 use App\Enums\YesNo;
+use App\Models\Application\Address;
 use App\Models\Application as Models;
+use App\Models\Application\Asset;
+use App\Models\Application\Business;
+use App\Models\Application\Expense;
+use App\Models\Application\Income;
+use App\Models\Application\Liability;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -84,7 +91,7 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
             'phone' => '0261596106',
         ]), function (Models\Reference $reference) {
             $reference->application()->associate($this->application);
-            $reference->address()->associate(Models\Address::create([
+            $reference->address()->associate(Address::create([
                 'street_number' => '1C, 262',
                 'street_name' => 'Marion',
                 'street_type' => 'Road',
@@ -105,7 +112,7 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
             'phone' => '0433106268',
         ]), function (Models\Reference $reference) {
             $reference->application()->associate($this->application);
-            $reference->address()->associate(Models\Address::create([
+            $reference->address()->associate(Address::create([
                 'application_id' => $this->application->id,
                 'street_number' => '1D, 262',
                 'street_name' => 'Marion',
@@ -130,10 +137,10 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
             ->save();
     }
 
-    private function scaffoldTrust(): Models\Business
+    private function scaffoldTrust(): Business
     {
-        /** @var \App\Models\Application\Business */
-        $trust = Models\Business::create([
+        /** @var Business */
+        $trust = Business::create([
             'kind_id' => (string) Kinds\Business::trust(),
             'business_legal_name' => 'The Trustee for T & N CURTIS FAMILY TRUST',
             'abn_number' => '26577365221',
@@ -146,7 +153,7 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
 
         $trust->application()->associate($this->application);
 
-        $trust->addresses()->attach(Models\Address::create([
+        $trust->addresses()->attach(Address::create([
             'application_id' => $this->application->id,
             'street_number' => 'Level 1A, 262',
             'street_name' => 'Marion',
@@ -156,7 +163,7 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
             'postcode' => '5037',
         ]));
 
-        $trust->incomes()->attach(Models\Income::create([
+        $trust->incomes()->attach(Income::create([
             'application_id' => $this->application->id,
             'kind_id' => (string) Kinds\Income::businessIncome(),
             'income_verification_method' => (string) Values\IncomeVerificationMethod::selfDeclaration(),
@@ -170,8 +177,8 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
             'depreciation' => 280_000,
         ]));
 
-        /** @var \App\Models\Application\Liability */
-        $trust->liabilities()->save($liability = Models\Liability::make([
+        /** @var Liability */
+        $trust->liabilities()->save($liability = Liability::make([
             'application_id' => $this->application->id,
             'kind_id' => (string) Kinds\Liability::carLoan(),
             'liability_description' => 'A simple car loan',
@@ -181,8 +188,8 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
             'to_be_paid_out' => YesNo::No->value,
         ]));
 
-        /** @var \App\Models\Application\Expense */
-        $expense = $trust->expenses()->save(Models\Expense::make([
+        /** @var Expense */
+        $expense = $trust->expenses()->save(Expense::make([
             'application_id' => $this->application->id,
             'kind_id' => (string) Kinds\Expense::carLoan(),
             'payment_amount' => 545,
@@ -194,14 +201,14 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
         $liability->expenses()->attach($expense);
 
         [$businessAccount, $motorVehicle, $lightTrailer] = $trust->assets()->saveMany([
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::businessAccount(),
                 'asset_value' => 15_000,
                 'financial_institution' => null,
                 'asset_description' => 'Business savings',
             ]),
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::motorVehicle(),
                 'asset_value' => 33_500,
@@ -210,7 +217,7 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
                 'year_of_manufacture' => '2018',
                 'asset_description' => '2018 Ford Ranger',
             ]),
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::lightTrailer(),
                 'asset_value' => 10_000,
@@ -227,10 +234,10 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
         return $trust;
     }
 
-    private function scaffoldTrustee(): Models\Person
+    private function scaffoldTrustee(): Person
     {
-        /** @var \App\Models\Application\Address */
-        $home = tap(Models\Address::make([
+        /** @var Address */
+        $home = tap(Address::make([
             'street_number' => 'Level 1B, 262',
             'street_name' => 'Marion',
             'street_type' => 'Road',
@@ -239,8 +246,8 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
             'postcode' => '5037',
         ])->application()->associate($this->application))->save();
 
-        /** @var \App\Models\Application\Person */
-        $trustee = tap(Models\Person::make([
+        /** @var Person */
+        $trustee = tap(Person::make([
             'kind_id' => (string) Kinds\Person::individual(),
             'first_name' => 'Veronica',
             'middle_name' => 'Bonita',
@@ -284,19 +291,19 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
             })
         );
 
-        /** @var \App\Models\Application\Asset */
+        /** @var Asset */
         [$homeAsset, $investmentAsset] = $trustee->assets()->saveMany([
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'address_id' => $home->id,
                 'kind_id' => (string) Kinds\Asset::ownerOccupied(),
                 'asset_value' => 850_000,
             ]),
-            Models\Asset::make([
+            Asset::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::investmentProperty(),
                 'asset_value' => 385_000,
-            ])->address()->associate(Models\Address::create([
+            ])->address()->associate(Address::create([
                 'application_id' => $this->application->id,
                 'street_number' => '1E, 262',
                 'street_name' => 'Marion',
@@ -307,9 +314,9 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
             ])),
         ]);
 
-        /** @var \App\Models\Application\Liability */
+        /** @var Liability */
         $trustee->liabilities()->attach($liability = $homeAsset->liabilities()->save(
-            Models\Liability::make([
+            Liability::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Liability::mortgageOwnerOccupied(),
                 'amount_financed' => 390_000,
@@ -318,9 +325,9 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
             ])
         ));
 
-        /** @var \App\Models\Application\Expense */
+        /** @var Expense */
         $trustee->expenses()->attach($expense = $homeAsset->expenses()->save(
-            Models\Expense::make([
+            Expense::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Expense::mortgageOwnerOccupied(),
                 'payment_amount' => 1_952,
@@ -331,9 +338,9 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
 
         $liability->expenses()->attach($expense);
 
-        /** @var \App\Models\Application\Liability */
+        /** @var Liability */
         $trustee->liabilities()->attach($liability = $investmentAsset->liabilities()->save(
-            Models\Liability::make([
+            Liability::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Liability::mortgageInvestment(),
                 'amount_financed' => 405_000,
@@ -343,9 +350,9 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
             ])
         ));
 
-        /** @var \App\Models\Application\Expense */
+        /** @var Expense */
         $trustee->expenses()->attach($expense = $investmentAsset->expenses()->save(
-            Models\Expense::make([
+            Expense::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Expense::mortgageInvestment(),
                 'payment_amount' => 1_800,
@@ -356,9 +363,9 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
 
         $liability->expenses()->attach($expense);
 
-        /** @var \App\Models\Application\Income */
+        /** @var Income */
         [$selfEmployed, $rentalIncome] = $trustee->incomes()->saveMany([
-            Models\Income::make([
+            Income::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Income::selfEmployed(),
                 'address_id' => $home->id,
@@ -375,7 +382,7 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
                 'end_date' => null,
             ]),
 
-            Models\Income::make([
+            Income::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Income::rentalIncome(),
                 'address_id' => $investmentAsset->address_id,

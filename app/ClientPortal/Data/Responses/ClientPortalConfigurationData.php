@@ -20,9 +20,9 @@ final class ClientPortalConfigurationData extends Data
         public bool $factFindEnabled,
         public bool $documentCollectionEnabled,
         public ?ExistingRequestData $existingDocumentCollectionRequest,
-        /** @var \App\ClientPortal\Data\Responses\BankStatementRequestData[] $existingRequests */
+        /** @var BankStatementRequestData[] $existingRequests */
         public array $existingRequests,
-        /** @var \App\BankStatements\Data\SubjectData[] $entities */
+        /** @var SubjectData[] $entities */
         public array $entities,
     ) {}
 

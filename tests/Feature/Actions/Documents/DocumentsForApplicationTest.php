@@ -54,7 +54,7 @@ it('returns cppd if available', function (): void {
         'bid' => 0,
     ]);
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()
         ->consumerIndividual()
         ->has(CreditProposalDisclosure::factory([

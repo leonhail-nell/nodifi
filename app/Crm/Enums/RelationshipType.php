@@ -6,6 +6,7 @@ namespace App\Crm\Enums;
 
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Support\PartTree\PartGroup;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -22,7 +23,7 @@ enum RelationshipType: string
     case ProfessionalContact = 'ProfessionalContact';
 
     /**
-     * @return \App\Nodifi\Enum\Kinds\Part[]
+     * @return Part[]
      */
     public function toValidKinds(Individual|Organisation $root, Individual|Organisation $related): array
     {

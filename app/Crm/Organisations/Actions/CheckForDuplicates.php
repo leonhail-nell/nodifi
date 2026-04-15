@@ -14,7 +14,7 @@ class CheckForDuplicates
     use MocksAction;
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Crm\Organisation>
+     * @return Collection<Organisation>
      */
     public function __invoke(
         Group $ownedByBrokerGroup,

@@ -18,6 +18,7 @@ use App\Lenders\Integrations\Plenti\SubmitApplication as SubmitPlenti;
 use App\Lenders\Integrations\SocietyOne\SubmitApplicationFactory as SubmitSocietyOne;
 use App\Lenders\Integrations\Westpac\SubmitApplication as SubmitWestpac;
 use App\Lenders\Integrations\Wisr\SubmitApplication as SubmitWisr;
+use App\Lenders\SubmitsApplications;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
@@ -35,7 +36,7 @@ class PendingSubmission
 
     public readonly Loan $loan;
 
-    /** @var class-string<\App\Lenders\SubmitsApplications> */
+    /** @var class-string<SubmitsApplications> */
     public readonly string $submissionClass;
 
     protected ?LenderSubmission $lenderSubmission;
@@ -82,9 +83,9 @@ class PendingSubmission
     }
 
     /**
-     * @return class-string<\App\Lenders\SubmitsApplications>
+     * @return class-string<SubmitsApplications>
      *
-     * @throws \InvalidArgumentException
+     * @throws InvalidArgumentException
      */
     protected function resolveSubmissionClass(): string
     {
@@ -96,9 +97,9 @@ class PendingSubmission
     }
 
     /**
-     * @return class-string<\App\Lenders\SubmitsApplications>
+     * @return class-string<SubmitsApplications>
      *
-     * @throws \App\Lenders\Exceptions\LenderSubmissionException
+     * @throws LenderSubmissionException
      */
     protected function resolveSecuredSubmissionClass(): string
     {
@@ -117,9 +118,9 @@ class PendingSubmission
     }
 
     /**
-     * @return class-string<\App\Lenders\SubmitsApplications>
+     * @return class-string<SubmitsApplications>
      *
-     * @throws \App\Lenders\Exceptions\LenderSubmissionException
+     * @throws LenderSubmissionException
      */
     protected function resolveUnsecuredSubmissionClass(): string
     {
@@ -136,7 +137,7 @@ class PendingSubmission
     }
 
     /**
-     * @throws \InvalidArgumentException
+     * @throws InvalidArgumentException
      */
     protected function validLenderSubmission()
     {

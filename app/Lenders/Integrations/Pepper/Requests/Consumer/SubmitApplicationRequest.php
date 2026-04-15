@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\Pepper\Requests\Consumer;
 use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Pepper\Connectors\PepperConnector;
+use App\Lenders\Integrations\Pepper\Credentials\Pepper;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\SubmitApplication;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 use Saloon\Contracts\Authenticator;
@@ -21,7 +22,7 @@ final class SubmitApplicationRequest extends AuthenticatedLenderRequest implemen
 
     protected ?string $connector = PepperConnector::class;
 
-    /** @var \App\Lenders\Integrations\Pepper\Credentials\Pepper */
+    /** @var Pepper */
     protected Credentials $credentials;
 
     protected Method $method = Method::POST;

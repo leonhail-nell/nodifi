@@ -10,6 +10,7 @@ use App\Crm\Dashboard\Enums\IntroducerFilterType;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Nodifi\Money\Money;
+use App\User;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Collection;
@@ -19,8 +20,8 @@ use stdClass;
 final readonly class GetPipelineIntroducerAggregate
 {
     /**
-     * @param  \Illuminate\Support\Collection<\App\Models\Application\Group>  $introducerGroups
-     * @return \Illuminate\Support\Collection<\App\Crm\Dashboard\Data\PipelineIntroducerAggregateResult>
+     * @param  Collection<Group>  $introducerGroups
+     * @return Collection<PipelineIntroducerAggregateResult>
      */
     public function __invoke(
         Group $inBrokerGroup,
@@ -53,16 +54,16 @@ final readonly class GetPipelineIntroducerAggregate
             ->get()
             ->filter(fn (Application $application) => filled($application->referredBy))
             ->groupBy(function (Application $application): string {
-                /** @var \App\User $referredBy */
+                /** @var User $referredBy */
                 $referredBy = $application->referredBy;
 
                 return $referredBy->defaultGroupOrFail()->id;
             })
             ->map(function (Collection $applications): PipelineIntroducerAggregateResult {
-                /** @var \App\Models\Application\Application $application */
+                /** @var Application $application */
                 $application = $applications->first();
 
-                /** @var \App\User $referredBy */
+                /** @var User $referredBy */
                 $referredBy = $application->referredBy;
                 $introducerGroup = $referredBy->defaultGroupOrFail();
 

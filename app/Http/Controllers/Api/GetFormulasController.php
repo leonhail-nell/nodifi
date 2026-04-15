@@ -11,7 +11,7 @@ use Illuminate\Support\Collection;
 class GetFormulasController
 {
     /**
-     * @return \Illuminate\Support\Collection<\App\Data\FormulaData>
+     * @return Collection<FormulaData>
      */
     public function __invoke(): Collection
     {

@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\Integrations\CreateCreditGuideAndQuoteController;
 use App\Http\Requests\Api\Integrations\ClientGroupFormRequest;
 use App\Http\Requests\Api\Integrations\CreateCreditGuideAndQuoteRequest;
 use App\Models\Application\Group;
+use App\Models\Passport\Client;
 use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use App\MyCRM\Requests\Brokers\GetBrokerTopLendersRequest;
 use App\User;
@@ -63,7 +64,7 @@ describe(CreateCreditGuideAndQuoteController::class, function () {
             GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/brokers/top-lenders-response'),
         ]);
 
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [
@@ -110,7 +111,7 @@ describe(CreateCreditGuideAndQuoteController::class, function () {
             GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/brokers/top-lenders-response'),
         ]);
 
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [

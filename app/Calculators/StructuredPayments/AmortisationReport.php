@@ -24,10 +24,10 @@ final readonly class AmortisationReport
 
     public Money $remainingBalance;
 
-    /** @var \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment> */
+    /** @var Collection<int, ScheduledPayment> */
     public Collection $schedule;
 
-    /** @var \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\AdditionalPayment> */
+    /** @var Collection<int, AdditionalPayment> */
     public Collection $scheduledPayments;
 
     private AmortisationCalculator $calculator;

@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 final class DraftLoanApplication extends ApplicationSubmission
 {
     /**
-     * @throws \App\Lenders\Integrations\Wisr\Exceptions\LoanApplicationException
+     * @throws LoanApplicationException
      */
     public function execute(): void
     {
@@ -20,7 +20,7 @@ final class DraftLoanApplication extends ApplicationSubmission
     }
 
     /**
-     * @throws \App\Lenders\Integrations\Wisr\Exceptions\LoanApplicationException
+     * @throws LoanApplicationException
      */
     public function ensureValidAction(): self
     {
@@ -36,7 +36,7 @@ final class DraftLoanApplication extends ApplicationSubmission
     }
 
     /**
-     * @throws \App\Lenders\Integrations\Wisr\Exceptions\LoanApplicationException
+     * @throws LoanApplicationException
      */
     private function makeRequest(): void
     {

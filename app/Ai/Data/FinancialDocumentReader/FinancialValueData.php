@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 final readonly class FinancialValueData
 {
     /**
-     * @param  \Illuminate\Support\Collection<int, string>  $scorecardCategories
+     * @param  Collection<int, string>  $scorecardCategories
      */
     public function __construct(
         public string $id,

@@ -20,7 +20,7 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 use Storage;
 
 /**
- * @mixin \App\Models\Application\LenderSubmission
+ * @mixin LenderSubmissionModel
  */
 class LenderSubmission extends Resource
 {
@@ -57,7 +57,7 @@ class LenderSubmission extends Resource
     /**
      * Get the fields displayed by the resource.
      *
-     * @param  \Laravel\Nova\Http\Requests\NovaRequest  $requests
+     * @param  NovaRequest  $requests
      */
     public function fields(NovaRequest $request): array
     {

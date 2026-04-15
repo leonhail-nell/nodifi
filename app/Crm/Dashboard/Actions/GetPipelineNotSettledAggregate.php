@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Crm\Dashboard\Actions;
 
 use App\Crm\Dashboard\Contracts\PipelineAggregateFilter;
+use App\Crm\Dashboard\Data\PipelineAggregateResult;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\User;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
@@ -18,8 +20,8 @@ final readonly class GetPipelineNotSettledAggregate implements PipelineAggregate
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<\App\User>  $forUsers
-     * @return \Illuminate\Support\Collection<\App\Crm\Dashboard\Data\PipelineAggregateResult>
+     * @param  Collection<User>  $forUsers
+     * @return Collection<PipelineAggregateResult>
      */
     public function __invoke(
         Group $inBrokerGroup,

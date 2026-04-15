@@ -19,7 +19,7 @@ class ContactInformationData extends Data
         public ?string $lastName,
         public ?string $email,
         public ?string $mobile,
-        /** @var \Illuminate\Support\Collection<\App\Enablement\Data\Responses\CurrentDocument> $currentDocuments */
+        /** @var Collection<CurrentDocument> $currentDocuments */
         public Collection $currentDocuments,
     ) {}
 

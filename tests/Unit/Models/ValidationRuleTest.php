@@ -24,7 +24,7 @@ class ValidationRuleTest extends TenantedTestCase
     #[Test]
     public function it_identifies_the_field_rule_name(): void
     {
-        /** @var \App\Models\Application\ValidationRule $rule */
+        /** @var ValidationRule $rule */
         $rule = ValidationRule::factory()->create([
             'field_id' => Field::factory()->create([
                 'name' => 'some_kind_of_rule',

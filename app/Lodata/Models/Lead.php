@@ -70,7 +70,7 @@ class Lead extends Models\Lead
     ];
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Lodata\Models\Application, $this>
+     * @return BelongsTo<Application, $this>
      */
     #[LodataRelationship(name: 'Application')]
     public function application(): BelongsTo

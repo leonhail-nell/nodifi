@@ -12,7 +12,7 @@ use Illuminate\Support\Collection;
 final readonly class GetBankStatementRequestsController
 {
     /**
-     * @return \Illuminate\Support\Collection<\App\BankStatements\Data\RecipientData>
+     * @return Collection<RecipientData>
      */
     public function __invoke(
         Application $application,

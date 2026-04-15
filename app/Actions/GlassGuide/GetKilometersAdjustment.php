@@ -20,7 +20,7 @@ class GetKilometersAdjustment
     ) {}
 
     /**
-     * @return \App\Data\GlassGuide\KilometersAdjustmentData|null Kilometers adjustment data.
+     * @return KilometersAdjustmentData|null Kilometers adjustment data.
      */
     public function __invoke(GlassGuidePageRequest $request): ?KilometersAdjustmentData
     {

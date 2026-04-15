@@ -12,6 +12,7 @@ use App\Enums\Applications\ApplicationFormType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
+use App\Models\Application\Lender;
 use App\Models\Application\Person;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
@@ -23,7 +24,7 @@ class PrivacyDisclosure implements CanGeneratePdf, Document
     public ?string $logoUrl = null;
 
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\Models\Application\Lender>  $lenders
+     * @param  Collection<int, Lender>  $lenders
      */
     public function __construct(
         private readonly string $applicantName,

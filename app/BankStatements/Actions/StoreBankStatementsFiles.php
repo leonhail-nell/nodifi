@@ -6,6 +6,7 @@ namespace App\BankStatements\Actions;
 
 use App\BankStatements\Jobs\UploadBankStatementsFilesToBox;
 use App\Models\Application\BankStatementCallback;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -13,7 +14,7 @@ use Illuminate\Support\Facades\Storage;
 class StoreBankStatementsFiles
 {
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \Illuminate\Http\UploadedFile>  $files
+     * @param  Collection<array-key, UploadedFile>  $files
      */
     public function __invoke(
         BankStatementCallback $callback,

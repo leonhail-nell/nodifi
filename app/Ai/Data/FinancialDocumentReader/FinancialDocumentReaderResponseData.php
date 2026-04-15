@@ -14,7 +14,7 @@ final readonly class FinancialDocumentReaderResponseData
     use StructuredResponses;
 
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\Ai\Data\FinancialDocumentReader\FinancialYearData>  $years
+     * @param  Collection<int, FinancialYearData>  $years
      */
     public function __construct(
         public Collection $years,

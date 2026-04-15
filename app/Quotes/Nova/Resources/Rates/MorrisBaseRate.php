@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class MorrisBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\MorrisBaseRate>
+     * @var class-string<Models\MorrisBaseRate>
      */
     public static $model = Models\MorrisBaseRate::class;
 

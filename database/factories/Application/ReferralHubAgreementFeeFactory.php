@@ -5,13 +5,14 @@ namespace Database\Factories\Application;
 use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\ReferralHubAgreement;
+use App\Models\Application\ReferralHubAgreementFee;
 use App\Nodifi\Money\Money;
 use App\ReferralHubs\Data\ReferralFees\FlatFeeData;
 use App\ReferralHubs\Data\ReferralFees\PercentageFeeData;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\ReferralHubAgreementFee>
+ * @extends Factory<ReferralHubAgreementFee>
  */
 class ReferralHubAgreementFeeFactory extends Factory
 {

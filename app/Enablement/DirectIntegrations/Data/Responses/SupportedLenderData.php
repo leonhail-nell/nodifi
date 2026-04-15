@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\DirectIntegrations\Data\Responses;
 
 use App\Data\Data;
+use App\Enablement\DirectIntegrations\Support\SupportedDirectIntegration;
 use App\Enums\LenderFeature;
 use App\Enums\LenderSlug;
 use App\Models\Application\Lender;
@@ -23,7 +24,7 @@ class SupportedLenderData extends Data
     ) {}
 
     /**
-     * @param  \App\Enablement\DirectIntegrations\Support\SupportedDirectIntegration[]  $supportedDirectIntegrations
+     * @param  SupportedDirectIntegration[]  $supportedDirectIntegrations
      */
     public static function fromSupportedDirectIntegrations(array $supportedDirectIntegrations): array
     {

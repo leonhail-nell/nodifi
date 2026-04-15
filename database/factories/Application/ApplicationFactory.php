@@ -716,7 +716,7 @@ class ApplicationFactory extends Factory
     public function withPrimaryIndividualApplicant(array $person = [])
     {
         return $this->afterCreating(function (Application $application) use ($person) {
-            /** @var \App\Models\Application\Person */
+            /** @var Person */
             $person = $application->people()->create([
                 'email' => $person['email'] ?? 'leo.mcgarry@westwing.test',
                 'gender' => $person['gender'] ?? 'Male',
@@ -741,7 +741,7 @@ class ApplicationFactory extends Factory
     public function withApplicantCreatedFromIndividual(Individual $individual)
     {
         return $this->afterCreating(function (Application $application) use ($individual) {
-            /** @var \App\Models\Application\Person */
+            /** @var Person */
             $person = $application->people()->create([
                 'email' => $individual->email,
                 'first_name' => $individual->first_name,
@@ -782,7 +782,7 @@ class ApplicationFactory extends Factory
     public function withCommercialApplicant(Kinds\Business $kind, array $business = [])
     {
         return $this->afterCreating(function (Application $application) use ($kind, $business) {
-            /** @var \App\Models\Application\Business */
+            /** @var Business */
             $business = $application->businesses()->create([
                 'kind_id' => $kind->value,
                 'business_legal_name' => $business['business_legal_name'] ?? 'Collier Mills',
@@ -837,12 +837,12 @@ class ApplicationFactory extends Factory
     public function consumerIndividual()
     {
         return $this->afterCreating(function (Application $application) {
-            /** @var \App\Models\Application\Loan $loan */
+            /** @var Loan $loan */
             $loan = $application->loan()->save(
                 Loan::factory()->consumerIndividual()->make()
             );
 
-            /** @var \App\Models\Application\Person $person */
+            /** @var Person $person */
             $person = $application->people()->save(
                 Person::factory()->consumerIndividual()->make()
             );
@@ -855,12 +855,12 @@ class ApplicationFactory extends Factory
             $part->child()->associate($person);
             $part->save();
 
-            /** @var \App\Models\Application\Address $address */
+            /** @var Address $address */
             $address = $application->addresses()->save(
                 Address::factory()->make()
             );
 
-            /** @var \App\Models\Application\Occupancy $occupancy */
+            /** @var Occupancy $occupancy */
             $occupancy = $application->occupancies()->save(
                 Occupancy::factory()->current()->make([
                     'start_date' => Date::now()->subDays(30),
@@ -871,12 +871,12 @@ class ApplicationFactory extends Factory
             $occupancy->person()->associate($person);
             $occupancy->save();
 
-            /** @var \App\Models\Application\Address $address2 */
+            /** @var Address $address2 */
             $address2 = $application->addresses()->save(
                 Address::factory()->make()
             );
 
-            /** @var \App\Models\Application\Occupancy $occupancy2 */
+            /** @var Occupancy $occupancy2 */
             $occupancy2 = $application->occupancies()->save(
                 Occupancy::factory()->previous()->make([
                     'start_date' => Date::now()->subDays(31)->subYears(3),
@@ -888,7 +888,7 @@ class ApplicationFactory extends Factory
             $occupancy2->person()->associate($person);
             $occupancy2->save();
 
-            /** @var \App\Models\Application\Income $income */
+            /** @var Income $income */
             $income = $application->incomes()->save(
                 Income::factory()->consumerIndividual()->make()
             );
@@ -896,7 +896,7 @@ class ApplicationFactory extends Factory
             $income->people()->attach($person);
             $income->save();
 
-            /** @var \App\Models\Application\Expense $expense3 */
+            /** @var Expense $expense3 */
             $expense = $application->expenses()->save(
                 Expense::factory()->livingExpenses()->make()
             );
@@ -919,17 +919,17 @@ class ApplicationFactory extends Factory
     public function consumerJoint()
     {
         return $this->afterCreating(function (Application $application) {
-            /** @var \App\Models\Application\Loan $loan */
+            /** @var Loan $loan */
             $loan = $application->loan()->save(
                 Loan::factory()->consumerJoint()->make()
             );
 
-            /** @var \App\Models\Application\Person $primaryPerson */
+            /** @var Person $primaryPerson */
             $primaryPerson = $application->people()->save(
                 Person::factory()->primaryPerson()->make()
             );
 
-            /** @var \App\Models\Application\Part $partPriorityOne */
+            /** @var Part $partPriorityOne */
             $partPriorityOne = $application->parts()->save(
                 Part::factory()->individualPriority1()->make()
             );
@@ -938,12 +938,12 @@ class ApplicationFactory extends Factory
             $partPriorityOne->child()->associate($primaryPerson);
             $partPriorityOne->save();
 
-            /** @var \App\Models\Application\Person $secondaryPerson */
+            /** @var Person $secondaryPerson */
             $secondaryPerson = $application->people()->save(
                 Person::factory()->secondaryPerson()->make()
             );
 
-            /** @var \App\Models\Application\Part $partPriorityTwo */
+            /** @var Part $partPriorityTwo */
             $partPriorityTwo = $application->parts()->save(
                 Part::factory()->individualPriority2()->make()
             );
@@ -952,7 +952,7 @@ class ApplicationFactory extends Factory
             $partPriorityTwo->child()->associate($secondaryPerson);
             $partPriorityTwo->save();
 
-            /** @var \App\Models\Application\Income $income1 */
+            /** @var Income $income1 */
             $income1 = $application->incomes()->save(
                 Income::factory()->currentPaygEmployment()->make()
             );
@@ -960,7 +960,7 @@ class ApplicationFactory extends Factory
             $income1->people()->attach($primaryPerson);
             $income1->save();
 
-            /** @var \App\Models\Application\Income $income2 */
+            /** @var Income $income2 */
             $income2 = $application->incomes()->save(
                 Income::factory()->secondarySuperannuation()->make()
             );
@@ -968,7 +968,7 @@ class ApplicationFactory extends Factory
             $income2->people()->attach($primaryPerson);
             $income2->save();
 
-            /** @var \App\Models\Application\Income $income3 */
+            /** @var Income $income3 */
             $income3 = $application->incomes()->save(
                 Income::factory()->currentSelfEmployed()->make()
             );
@@ -976,7 +976,7 @@ class ApplicationFactory extends Factory
             $income3->people()->attach($secondaryPerson);
             $income3->save();
 
-            /** @var \App\Models\Application\Income $income4 */
+            /** @var Income $income4 */
             $income4 = $application->incomes()->save(
                 Income::factory()->secondaryAgePension()->make()
             );
@@ -984,7 +984,7 @@ class ApplicationFactory extends Factory
             $income4->people()->attach($secondaryPerson);
             $income4->save();
 
-            /** @var \App\Models\Application\Income $income5 */
+            /** @var Income $income5 */
             $income5 = $application->incomes()->save(
                 Income::factory()->secondaryWorkersCompensations()->make()
             );
@@ -992,7 +992,7 @@ class ApplicationFactory extends Factory
             $income5->people()->attach($secondaryPerson);
             $income5->save();
 
-            /** @var \App\Models\Application\Asset $asset1 */
+            /** @var Asset $asset1 */
             $asset1 = $application->assets()->save(
                 Asset::factory()->investmentProperty()->make()
             );
@@ -1000,7 +1000,7 @@ class ApplicationFactory extends Factory
             $asset1->people()->attach($primaryPerson);
             $asset1->save();
 
-            /** @var \App\Models\Application\Asset $asset2 */
+            /** @var Asset $asset2 */
             $asset2 = $application->assets()->save(
                 Asset::factory()->personalAccount()->make()
             );
@@ -1008,7 +1008,7 @@ class ApplicationFactory extends Factory
             $asset2->people()->attach($primaryPerson);
             $asset2->save();
 
-            /** @var \App\Models\Application\Asset $asset3 */
+            /** @var Asset $asset3 */
             $asset3 = $application->assets()->save(
                 Asset::factory()->ownerOccupied()->make()
             );
@@ -1016,7 +1016,7 @@ class ApplicationFactory extends Factory
             $asset3->people()->attach($primaryPerson);
             $asset3->save();
 
-            /** @var \App\Models\Application\Liability $liability1 */
+            /** @var Liability $liability1 */
             $liability1 = $application->liabilities()->save(
                 Liability::factory()->mortgageInvestment()->make()
             );
@@ -1026,7 +1026,7 @@ class ApplicationFactory extends Factory
             $liability1->people()->attach($secondaryPerson);
             $liability1->save();
 
-            /** @var \App\Models\Application\Liability $liability2 */
+            /** @var Liability $liability2 */
             $liability2 = $application->liabilities()->save(
                 Liability::factory()->creditCard()->make()
             );
@@ -1034,7 +1034,7 @@ class ApplicationFactory extends Factory
             $liability2->people()->attach($primaryPerson);
             $liability2->save();
 
-            /** @var \App\Models\Application\Expense $expense1 */
+            /** @var Expense $expense1 */
             $expense1 = $application->expenses()->save(
                 Expense::factory()->mortgageInvestment()->make()
             );
@@ -1045,7 +1045,7 @@ class ApplicationFactory extends Factory
             $expense1->liabilities()->attach($liability1);
             $expense1->save();
 
-            /** @var \App\Models\Application\Expense $expense2 */
+            /** @var Expense $expense2 */
             $expense2 = $application->expenses()->save(
                 Expense::factory()->creditCard()->make()
             );
@@ -1054,7 +1054,7 @@ class ApplicationFactory extends Factory
             $expense2->liabilities()->attach($liability2);
             $expense2->save();
 
-            /** @var \App\Models\Application\Expense $expense3 */
+            /** @var Expense $expense3 */
             $expense3 = $application->expenses()->save(
                 Expense::factory()->livingExpenses()->make()
             );
@@ -1063,7 +1063,7 @@ class ApplicationFactory extends Factory
             $expense3->people()->attach($secondaryPerson);
             $expense3->save();
 
-            /** @var \App\Models\Application\Expense $expense4 */
+            /** @var Expense $expense4 */
             $expense4 = $application->expenses()->save(
                 Expense::factory()->fuelCard()->make()
             );
@@ -1086,12 +1086,12 @@ class ApplicationFactory extends Factory
     public function commercialEntity()
     {
         return $this->afterCreating(function (Application $application) {
-            /** @var \App\Models\Application\Loan $loan */
+            /** @var Loan $loan */
             $loan = $application->loan()->save(
                 Loan::factory()->commercialEntity()->make()
             );
 
-            /** @var \App\Models\Application\Business $business1 */
+            /** @var Business $business1 */
             $business1 = $application->businesses()->save(
                 Business::factory()->primaryCompanyBusiness()->make()
             );
@@ -1104,7 +1104,7 @@ class ApplicationFactory extends Factory
             $part1->child()->associate($business1);
             $part1->save();
 
-            /** @var \App\Models\Application\Person $person1 */
+            /** @var Person $person1 */
             $person1 = $application->people()->save(
                 Person::factory()->make()
             );
@@ -1135,7 +1135,7 @@ class ApplicationFactory extends Factory
             $part2->child()->associate($person1);
             $part2->save();
 
-            /** @var \App\Models\Application\Person $person2 */
+            /** @var Person $person2 */
             $person2 = $application->people()->save(
                 Person::factory()->make()
             );
@@ -1148,7 +1148,7 @@ class ApplicationFactory extends Factory
             $part3->child()->associate($person2);
             $part3->save();
 
-            /** @var \App\Models\Application\Person $person3 */
+            /** @var Person $person3 */
             $person3 = $application->people()->save(
                 Person::factory()->make()
             );
@@ -1161,7 +1161,7 @@ class ApplicationFactory extends Factory
             $part4->child()->associate($person3);
             $part4->save();
 
-            /** @var \App\Models\Application\Income $income */
+            /** @var Income $income */
             $income = $application->incomes()->save(
                 Income::factory()->currentPaygEmployment()->make()
             );
@@ -1184,12 +1184,12 @@ class ApplicationFactory extends Factory
     public function commercialIndividual()
     {
         return $this->afterCreating(function (Application $application) {
-            /** @var \App\Models\Application\Loan $loan */
+            /** @var Loan $loan */
             $loan = $application->loan()->save(
                 Loan::factory()->commercialSoleTrader()->make()
             );
 
-            /** @var \App\Models\Application\Person $person1 */
+            /** @var Person $person1 */
             $person = $application->people()->save(
                 Person::factory()->primaryPerson()->make()
             );
@@ -1217,17 +1217,17 @@ class ApplicationFactory extends Factory
     public function consumerIndividualNbs()
     {
         return $this->afterCreating(function (Application $application) {
-            /** @var \App\Models\Application\Loan $loan */
+            /** @var Loan $loan */
             $loan = $application->loan()->save(
                 Loan::factory()->consumerIndividual()->make()
             );
 
-            /** @var \App\Models\Application\Person $primaryPerson */
+            /** @var Person $primaryPerson */
             $primaryPerson = $application->people()->save(
                 Person::factory()->primaryPerson()->make()
             );
 
-            /** @var \App\Models\Application\Part $partPriorityOne */
+            /** @var Part $partPriorityOne */
             $partPriorityOne = $application->parts()->save(
                 Part::factory()->individualPriority1()->make()
             );
@@ -1236,12 +1236,12 @@ class ApplicationFactory extends Factory
             $partPriorityOne->child()->associate($primaryPerson);
             $partPriorityOne->save();
 
-            /** @var \App\Models\Application\Person $secondaryPerson */
+            /** @var Person $secondaryPerson */
             $secondaryPerson = $application->people()->save(
                 Person::factory()->secondaryPerson()->make()
             );
 
-            /** @var \App\Models\Application\Part $partPriorityTwo */
+            /** @var Part $partPriorityTwo */
             $partPriorityTwo = $application->parts()->save(
                 Part::factory()->nonBorrowingSpouse()->make([
                     'priority' => 2,
@@ -1259,12 +1259,12 @@ class ApplicationFactory extends Factory
     public function commercialPartnership()
     {
         return $this->afterCreating(function (Application $application) {
-            /** @var \App\Models\Application\Loan $loan */
+            /** @var Loan $loan */
             $loan = $application->loan()->save(
                 Loan::factory()->commercialPartnership()->make()
             );
 
-            /** @var \App\Models\Application\Business $business1 */
+            /** @var Business $business1 */
             $business1 = $application->businesses()->save(
                 Business::factory()->primaryCompanyBusiness()->make()
             );
@@ -1277,7 +1277,7 @@ class ApplicationFactory extends Factory
             $part1->child()->associate($business1);
             $part1->save();
 
-            /** @var \App\Models\Application\Business $business1 */
+            /** @var Business $business1 */
             $business2 = $application->businesses()->save(
                 Business::factory()->commercialCompany()->make()
             );
@@ -1290,7 +1290,7 @@ class ApplicationFactory extends Factory
             $part2->child()->associate($business2);
             $part2->save();
 
-            /** @var \App\Models\Application\Person $person1 */
+            /** @var Person $person1 */
             $person1 = $application->people()->save(
                 Person::factory()->make()
             );
@@ -1310,14 +1310,14 @@ class ApplicationFactory extends Factory
     public function withFinancialObjectsWithoutRelatedKinds()
     {
         return $this->afterCreating(function (Application $application) {
-            /** @var \App\Models\Application\Loan $loan */
+            /** @var Loan $loan */
             $loan = $application->loan()->save(
                 Loan::factory()->consumerIndividual()->make([
                     'kind_id' => null,
                 ])
             );
 
-            /** @var \App\Models\Application\Person $person */
+            /** @var Person $person */
             $person = $application->people()->save(
                 Person::factory()->primaryPerson()->make()
             );
@@ -1330,7 +1330,7 @@ class ApplicationFactory extends Factory
             $part->child()->associate($person);
             $part->save();
 
-            /** @var \App\Models\Application\Income $income */
+            /** @var Income $income */
             $income = $application->incomes()->save(
                 Income::factory()->make([
                     'kind_id' => null,
@@ -1342,7 +1342,7 @@ class ApplicationFactory extends Factory
             $income->people()->attach($person);
             $income->save();
 
-            /** @var \App\Models\Application\Asset $asset */
+            /** @var Asset $asset */
             $asset = $application->assets()->save(
                 Asset::factory()->make([
                     'kind_id' => null,
@@ -1353,7 +1353,7 @@ class ApplicationFactory extends Factory
             $asset->people()->attach($person);
             $asset->save();
 
-            /** @var \App\Models\Application\Liability $liability1 */
+            /** @var Liability $liability1 */
             $liability = $application->liabilities()->save(
                 Liability::factory()->make([
                     'kind_id' => null,
@@ -1365,7 +1365,7 @@ class ApplicationFactory extends Factory
             $liability->people()->attach($person);
             $liability->save();
 
-            /** @var \App\Models\Application\Expense $expense1 */
+            /** @var Expense $expense1 */
             $expense1 = $application->expenses()->save(
                 Expense::factory()->make([
                     'kind_id' => null,
@@ -1387,7 +1387,7 @@ class ApplicationFactory extends Factory
             $expense1->people()->attach($person);
             $expense1->save();
 
-            /** @var \App\Models\Application\Expense $expense2 */
+            /** @var Expense $expense2 */
             $expense2 = $application->expenses()->save(
                 Expense::factory()->make([
                     'kind_id' => '11-11',
@@ -1415,14 +1415,14 @@ class ApplicationFactory extends Factory
     public function commercialPaygChattelMortgage()
     {
         return $this->afterCreating(function (Application $application) {
-            /** @var \App\Models\Application\Loan $loan */
+            /** @var Loan $loan */
             $loan = $application->loan()->save(
                 Loan::factory()->commercialEntity()->make([
                     'kind_id' => Kinds\Loan::individual(),
                 ])
             );
 
-            /** @var \App\Models\Application\Person $person */
+            /** @var Person $person */
             $person = $application->people()->save(
                 Person::factory()->consumerIndividual()->make()
             );
@@ -1442,12 +1442,12 @@ class ApplicationFactory extends Factory
     public function commercialTrustIndividualTrustee()
     {
         return $this->afterCreating(function (Application $application) {
-            /** @var \App\Models\Application\Loan $loan */
+            /** @var Loan $loan */
             $loan = $application->loan()->save(
                 Loan::factory()->commercialTrust()->make()
             );
 
-            /** @var \App\Models\Application\Business $business1 */
+            /** @var Business $business1 */
             $business1 = $application->businesses()->save(
                 Business::factory()->commercialCompany()->make()
             );
@@ -1460,7 +1460,7 @@ class ApplicationFactory extends Factory
             $part1->child()->associate($business1);
             $part1->save();
 
-            /** @var \App\Models\Application\Person $person1 */
+            /** @var Person $person1 */
             $person1 = $application->people()->save(
                 Person::factory()->make()
             );
@@ -1473,7 +1473,7 @@ class ApplicationFactory extends Factory
             $part2->child()->associate($person1);
             $part2->save();
 
-            /** @var \App\Models\Application\Person $person2 */
+            /** @var Person $person2 */
             $person2 = $application->people()->save(
                 Person::factory()->make()
             );
@@ -1486,7 +1486,7 @@ class ApplicationFactory extends Factory
             $part3->child()->associate($person2);
             $part3->save();
 
-            /** @var \App\Models\Application\Person $person3 */
+            /** @var Person $person3 */
             $person3 = $application->people()->save(
                 Person::factory()->make()
             );
@@ -1499,7 +1499,7 @@ class ApplicationFactory extends Factory
             $part4->child()->associate($person3);
             $part4->save();
 
-            /** @var \App\Models\Application\Income $income */
+            /** @var Income $income */
             $income = $application->incomes()->save(
                 Income::factory()->currentPaygEmployment()->make()
             );
@@ -1518,12 +1518,12 @@ class ApplicationFactory extends Factory
     public function commercialSoleTrader()
     {
         return $this->afterCreating(function (Application $application) {
-            /** @var \App\Models\Application\Loan $loan */
+            /** @var Loan $loan */
             $loan = $application->loan()->save(
                 Loan::factory()->commercialSoleTrader()->make()
             );
 
-            /** @var \App\Models\Application\Person $person */
+            /** @var Person $person */
             $person = $application->people()->save(
                 Person::factory()->consumerIndividual()->make()
             );
@@ -1543,12 +1543,12 @@ class ApplicationFactory extends Factory
     public function commercialTrustCompanyTrustee()
     {
         return $this->afterCreating(function (Application $application) {
-            /** @var \App\Models\Application\Loan $loan */
+            /** @var Loan $loan */
             $loan = $application->loan()->save(
                 Loan::factory()->commercialTrust()->make()
             );
 
-            /** @var \App\Models\Application\Business $business1 */
+            /** @var Business $business1 */
             $business1 = $application->businesses()->save(
                 Business::factory()->commercialCompany()->make()
             );
@@ -1561,7 +1561,7 @@ class ApplicationFactory extends Factory
             $part1->child()->associate($business1);
             $part1->save();
 
-            /** @var \App\Models\Application\Person $person1 */
+            /** @var Person $person1 */
             $person1 = $application->people()->save(
                 Person::factory()->make()
             );
@@ -1574,7 +1574,7 @@ class ApplicationFactory extends Factory
             $part2->child()->associate($person1);
             $part2->save();
 
-            /** @var \App\Models\Application\Person $person2 */
+            /** @var Person $person2 */
             $person2 = $application->people()->save(
                 Person::factory()->make()
             );
@@ -1587,7 +1587,7 @@ class ApplicationFactory extends Factory
             $part3->child()->associate($person2);
             $part3->save();
 
-            /** @var \App\Models\Application\Person $person3 */
+            /** @var Person $person3 */
             $person3 = $application->people()->save(
                 Person::factory()->make()
             );
@@ -1600,7 +1600,7 @@ class ApplicationFactory extends Factory
             $part4->child()->associate($person3);
             $part4->save();
 
-            /** @var \App\Models\Application\Income $income */
+            /** @var Income $income */
             $income = $application->incomes()->save(
                 Income::factory()->currentPaygEmployment()->make()
             );
@@ -1619,17 +1619,17 @@ class ApplicationFactory extends Factory
     public function consumerNonBorrowingSpouse()
     {
         return $this->afterCreating(function (Application $application) {
-            /** @var \App\Models\Application\Loan $loan */
+            /** @var Loan $loan */
             $loan = $application->loan()->save(
                 Loan::factory()->consumerJoint()->make()
             );
 
-            /** @var \App\Models\Application\Person $primaryPerson */
+            /** @var Person $primaryPerson */
             $primaryPerson = $application->people()->save(
                 Person::factory()->primaryPerson()->make()
             );
 
-            /** @var \App\Models\Application\Part $partPriorityOne */
+            /** @var Part $partPriorityOne */
             $partPriorityOne = $application->parts()->save(
                 Part::factory()->individualPriority1()->make()
             );
@@ -1638,12 +1638,12 @@ class ApplicationFactory extends Factory
             $partPriorityOne->child()->associate($primaryPerson);
             $partPriorityOne->save();
 
-            /** @var \App\Models\Application\Person $secondaryPerson */
+            /** @var Person $secondaryPerson */
             $secondaryPerson = $application->people()->save(
                 Person::factory()->secondaryPerson()->make()
             );
 
-            /** @var \App\Models\Application\Part $partPriorityTwo */
+            /** @var Part $partPriorityTwo */
             $partPriorityTwo = $application->parts()->save(
                 Part::factory()->nonBorrowingSpouse()->make()
             );
@@ -1652,7 +1652,7 @@ class ApplicationFactory extends Factory
             $partPriorityTwo->child()->associate($secondaryPerson);
             $partPriorityTwo->save();
 
-            /** @var \App\Models\Application\Income $income1 */
+            /** @var Income $income1 */
             $income1 = $application->incomes()->save(
                 Income::factory()->currentPaygEmployment()->make()
             );
@@ -1660,7 +1660,7 @@ class ApplicationFactory extends Factory
             $income1->people()->attach($primaryPerson);
             $income1->save();
 
-            /** @var \App\Models\Application\Income $income2 */
+            /** @var Income $income2 */
             $income2 = $application->incomes()->save(
                 Income::factory()->secondarySuperannuation()->make()
             );
@@ -1668,7 +1668,7 @@ class ApplicationFactory extends Factory
             $income2->people()->attach($primaryPerson);
             $income2->save();
 
-            /** @var \App\Models\Application\Income $income3 */
+            /** @var Income $income3 */
             $income3 = $application->incomes()->save(
                 Income::factory()->currentSelfEmployed()->make()
             );
@@ -1676,7 +1676,7 @@ class ApplicationFactory extends Factory
             $income3->people()->attach($secondaryPerson);
             $income3->save();
 
-            /** @var \App\Models\Application\Income $income4 */
+            /** @var Income $income4 */
             $income4 = $application->incomes()->save(
                 Income::factory()->secondaryAgePension()->make()
             );
@@ -1684,7 +1684,7 @@ class ApplicationFactory extends Factory
             $income4->people()->attach($secondaryPerson);
             $income4->save();
 
-            /** @var \App\Models\Application\Income $income5 */
+            /** @var Income $income5 */
             $income5 = $application->incomes()->save(
                 Income::factory()->secondaryWorkersCompensations()->make()
             );
@@ -1692,7 +1692,7 @@ class ApplicationFactory extends Factory
             $income5->people()->attach($secondaryPerson);
             $income5->save();
 
-            /** @var \App\Models\Application\Asset $asset1 */
+            /** @var Asset $asset1 */
             $asset1 = $application->assets()->save(
                 Asset::factory()->investmentProperty()->make()
             );
@@ -1700,7 +1700,7 @@ class ApplicationFactory extends Factory
             $asset1->people()->attach($primaryPerson);
             $asset1->save();
 
-            /** @var \App\Models\Application\Asset $asset2 */
+            /** @var Asset $asset2 */
             $asset2 = $application->assets()->save(
                 Asset::factory()->personalAccount()->make()
             );
@@ -1708,7 +1708,7 @@ class ApplicationFactory extends Factory
             $asset2->people()->attach($primaryPerson);
             $asset2->save();
 
-            /** @var \App\Models\Application\Asset $asset3 */
+            /** @var Asset $asset3 */
             $asset3 = $application->assets()->save(
                 Asset::factory()->ownerOccupied()->make()
             );
@@ -1716,7 +1716,7 @@ class ApplicationFactory extends Factory
             $asset3->people()->attach($primaryPerson);
             $asset3->save();
 
-            /** @var \App\Models\Application\Liability $liability1 */
+            /** @var Liability $liability1 */
             $liability1 = $application->liabilities()->save(
                 Liability::factory()->mortgageInvestment()->make()
             );
@@ -1725,7 +1725,7 @@ class ApplicationFactory extends Factory
             $liability1->people()->attach($secondaryPerson);
             $liability1->save();
 
-            /** @var \App\Models\Application\Liability $liability2 */
+            /** @var Liability $liability2 */
             $liability2 = $application->liabilities()->save(
                 Liability::factory()->creditCard()->make()
             );
@@ -1733,7 +1733,7 @@ class ApplicationFactory extends Factory
             $liability2->people()->attach($primaryPerson);
             $liability2->save();
 
-            /** @var \App\Models\Application\Expense $expense1 */
+            /** @var Expense $expense1 */
             $expense1 = $application->expenses()->save(
                 Expense::factory()->mortgageInvestment()->make()
             );
@@ -1743,7 +1743,7 @@ class ApplicationFactory extends Factory
             $expense1->liabilities()->attach($liability1);
             $expense1->save();
 
-            /** @var \App\Models\Application\Expense $expense2 */
+            /** @var Expense $expense2 */
             $expense2 = $application->expenses()->save(
                 Expense::factory()->creditCard()->make()
             );
@@ -1752,7 +1752,7 @@ class ApplicationFactory extends Factory
             $expense2->liabilities()->attach($liability2);
             $expense2->save();
 
-            /** @var \App\Models\Application\Expense $expense3 */
+            /** @var Expense $expense3 */
             $expense3 = $application->expenses()->save(
                 Expense::factory()->livingExpenses()->make()
             );
@@ -1761,7 +1761,7 @@ class ApplicationFactory extends Factory
             $expense3->people()->attach($secondaryPerson);
             $expense3->save();
 
-            /** @var \App\Models\Application\Expense $expense4 */
+            /** @var Expense $expense4 */
             $expense4 = $application->expenses()->save(
                 Expense::factory()->fuelCard()->make()
             );

@@ -13,7 +13,7 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 class LibertyBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\LibertyBaseRate>
+     * @var class-string<Models\LibertyBaseRate>
      */
     public static $model = Models\LibertyBaseRate::class;
 

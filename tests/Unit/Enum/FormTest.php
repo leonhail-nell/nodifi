@@ -8,7 +8,7 @@ uses(TestCase::class);
 
 describe(Form::class, function () {
     /**
-     * @param  (callable(): \App\Nodifi\Enum\Values\Form)  $form
+     * @param  (callable(): Form)  $form
      */
     it('correctly maps form type to lead source', function (callable $form, Source $source) {
         expect($form()->toLeadSource())->toBe($source);

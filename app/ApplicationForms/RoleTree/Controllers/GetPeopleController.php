@@ -9,6 +9,7 @@ use App\ApplicationForms\RoleTree\Requests\GetPeopleRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Models\Application\Part;
+use App\Models\Application\Person;
 use Illuminate\Database\Eloquent\Collection;
 
 final readonly class GetPeopleController
@@ -32,8 +33,8 @@ final readonly class GetPeopleController
     }
 
     /**
-     * @param  \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\Person>  $people
-     * @return \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\Person>
+     * @param  Collection<int, Person>  $people
+     * @return Collection<int, Person>
      */
     private function rejectRootPeople(Loan $loan, Collection $people): Collection
     {

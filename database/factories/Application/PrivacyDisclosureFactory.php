@@ -5,12 +5,13 @@ namespace Database\Factories\Application;
 use App\Enums\PrivacyDisclosureStatus;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
+use App\Models\Application\PrivacyDisclosure;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\PrivacyDisclosure>
+ * @extends Factory<PrivacyDisclosure>
  */
 class PrivacyDisclosureFactory extends Factory
 {

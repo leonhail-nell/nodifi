@@ -8,6 +8,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Calculators\StructuredPayments\Actions\CalculateStructuredPayments;
+use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use Brick\Math\Exception\NumberFormatException;
 use Illuminate\Support\Facades\DB;
 
@@ -23,7 +24,7 @@ class PersistAmortisationSchedule
             return;
         }
 
-        /** @var \App\Calculators\StructuredPayments\Data\AmortisationFormData */
+        /** @var AmortisationFormData */
         $input = $event->calculator->input;
 
         if (! $input->type->supportsStructuredPayments()) {

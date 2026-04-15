@@ -16,7 +16,7 @@ class ApplicationData extends Data
 {
     public function __construct(
         public int $validationIssues,
-        /** @var \App\Enablement\ApplicationValidation\Data\Responses\LocationData[] $locations */
+        /** @var LocationData[] $locations */
         public array $locations,
     ) {}
 

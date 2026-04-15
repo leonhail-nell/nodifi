@@ -5,10 +5,12 @@ declare(strict_types=1);
 use App\Attributes\Webhook;
 use App\Data\Data;
 use App\Enums\Platform;
+use App\Models\Application\PlatformDomain;
 use App\Webhooks\Services\WebhookDiscoveryService;
 use App\Webhooks\Services\WebhookOpenApiFormatter;
 use App\Webhooks\Services\WebhookSchemaExtractor;
 use Carbon\Carbon;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Attributes\WithTransformer;
 use Spatie\LaravelData\Mappers\SnakeCaseMapper;
@@ -266,7 +268,7 @@ test('scramble api documentation endpoint works with webhooks', function () {
     // Create a test platform domain that will work in any environment
     // The PlatformsSeeder is already run by the TestingSeeder in the test setup
     $testDomain = 'test-webhook-docs.test';
-    \App\Models\Application\PlatformDomain::create([
+    PlatformDomain::create([
         'domain' => $testDomain,
         'platform_id' => Platform::Afx->id(),
         'group_id' => null,
@@ -743,9 +745,9 @@ class TestWebhookWithJsonResource extends Data
 /**
  * Test JsonResource with PHPDoc comments
  *
- * @mixin \stdClass
+ * @mixin stdClass
  */
-class TestJsonResourceResponse extends \Illuminate\Http\Resources\Json\JsonResource
+class TestJsonResourceResponse extends JsonResource
 {
     public function toArray($request): array
     {

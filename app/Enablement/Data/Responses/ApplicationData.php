@@ -17,11 +17,11 @@ final class ApplicationData extends Data
 {
     public function __construct(
         public string $id,
-        /** @var \App\Enablement\Data\Responses\ApplicantData[] $applicants */
+        /** @var ApplicantData[] $applicants */
         public array $applicants,
         public GeneralExpenseData $generalExpenses,
         public IndexData $assetsLiabilities,
-        /** @var \App\ApplicationForms\References\Data\Responses\ReferenceData[] $references */
+        /** @var ReferenceData[] $references */
         public array $references,
     ) {}
 

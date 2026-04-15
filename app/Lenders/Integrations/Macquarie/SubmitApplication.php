@@ -29,7 +29,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
         $traveler = SubmissionTraveler::make($this->lenderSubmission);
 
         try {
-            /** @var \App\Lenders\Integrations\Macquarie\Travelers\SubmissionTraveler */
+            /** @var SubmissionTraveler */
             $traveler = App::make(Pipeline::class)
                 ->send($traveler)
                 ->through([

@@ -26,7 +26,7 @@ final readonly class EquifaxApplyPersonData implements Arrayable
         public Money $loanAmount,
         public ConsentAndReport $consentAndReport,
         public PermissionType $permissionType,
-        /** @var \Illuminate\Support\Collection<int, \App\Equifax\Enums\InterfaceScoreCard> */
+        /** @var Collection<int, InterfaceScoreCard> */
         public Collection $scorecardIds,
         public IndividualData $individual,
     ) {}

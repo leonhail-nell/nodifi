@@ -8,6 +8,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Str;
 use Schema;
 
@@ -368,7 +369,7 @@ trait AppPDF
     }
 
     /**
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
+     * @throws ModelNotFoundException
      */
     public static function getRoleName($resource, $id): string
     {

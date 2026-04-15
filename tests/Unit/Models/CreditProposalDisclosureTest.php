@@ -6,6 +6,7 @@ use App\Documents\DataTransferObjects\Loan;
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Enums\LenderSlug;
 use App\Enums\ReferralHubs\ReferralHubFeeType;
+use App\Models\Application\Application;
 use App\Models\Application as Models;
 use Tests\TenantedTestCase;
 
@@ -98,7 +99,7 @@ it('determines record will be void if lender changes', function () {
 });
 
 /**
- * @param  (callable(\App\Documents\DataTransferObject\Loan): \App\Documents\DataTransferObjects\Loan)  $newLoan
+ * @param  (callable(App\Documents\DataTransferObject\Loan): Loan)  $newLoan
  */
 it('determines record will be void if loan changes', function (callable $newLoan) {
     $lender = Models\Lender::firstWhere('slug', LenderSlug::Pepper);
@@ -131,8 +132,8 @@ it('determines record will be void if loan changes', function (callable $newLoan
  * @param  array<string, mixed>  $changes
  */
 it('determines record will be void if credit proposal disclosure changes', function (array $changes) {
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->has(Models\Loan::factory()->pepper())->create();
+    /** @var Application */
+    $application = Application::factory()->has(Models\Loan::factory()->pepper())->create();
 
     $disclosure = $application->creditProposalDisclosures()->save(
         Models\CreditProposalDisclosure::factory()->current()->make([
@@ -152,8 +153,8 @@ it('determines record will be void if credit proposal disclosure changes', funct
 })->with('creditProposalDisclosureChangeProvider');
 
 it('determines record will not be void if credit proposal disclosure has no changes', function () {
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->has(Models\Loan::factory()->pepper())->create();
+    /** @var Application */
+    $application = Application::factory()->has(Models\Loan::factory()->pepper())->create();
 
     $disclosure = $application->creditProposalDisclosures()->save(
         Models\CreditProposalDisclosure::factory()->current()->make([
@@ -184,8 +185,8 @@ it('handles the rendering for different estimate fee types', function (
     ?float $estimate,
     ?string $expected,
 ) {
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->has(Models\Loan::factory()->pepper())->create();
+    /** @var Application */
+    $application = Application::factory()->has(Models\Loan::factory()->pepper())->create();
 
     $disclosure = $application->creditProposalDisclosures()->save(
         Models\CreditProposalDisclosure::factory()->current()->make([

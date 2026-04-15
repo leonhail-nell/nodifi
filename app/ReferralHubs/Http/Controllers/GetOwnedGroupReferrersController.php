@@ -15,7 +15,7 @@ use Spatie\LaravelData\DataCollection;
 class GetOwnedGroupReferrersController extends Controller
 {
     /**
-     * @return \Spatie\LaravelData\DataCollection<array-key, \App\ReferralHubs\Data\Responses\ReferrerData>
+     * @return DataCollection<array-key, ReferrerData>
      */
     public function __invoke(
         Request $request,

@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class WisrPlBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\WisrPlBaseRate>
+     * @var class-string<Models\WisrPlBaseRate>
      */
     public static $model = Models\WisrPlBaseRate::class;
 

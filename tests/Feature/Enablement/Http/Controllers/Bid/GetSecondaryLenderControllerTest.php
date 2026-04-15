@@ -67,7 +67,7 @@ describe(GetSecondaryLenderController::class, function () {
             ->owned($actor)
             ->create();
 
-        /** @var \App\Models\Application\Bid $bid */
+        /** @var Bid $bid */
         $bid = $application->bid()->save(
             Bid::factory()->make()
         );

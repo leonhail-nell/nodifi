@@ -75,7 +75,7 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
         $saleType = 'Private Sale';
 
         // Application
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()
             ->withCommitments()
             ->withFlowStatuses()
@@ -157,7 +157,7 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
             ])
         );
 
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         $secondary = $application->people()->save(
             Person::factory()->consumerIndividual()->secondaryPerson()->create([
                 'kind_id' => '3-6',
@@ -296,7 +296,7 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
         $currentAddress->incomes()->save($income4);
 
         // Expenses
-        /** @var \App\Models\Application\Expense $expense1 */
+        /** @var Expense $expense1 */
         $expense1 = $primary->expenses()->save(
             Expense::factory()->livingExpenses()->create()
         );

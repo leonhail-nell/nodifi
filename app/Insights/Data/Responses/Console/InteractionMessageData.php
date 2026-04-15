@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Insights\Data\Responses\Console;
 
 use App\Data\Data;
+use App\Insights\Data\BedrockRetrieveResult;
 use App\Insights\Data\Responses\InteractionMessageMetadataData;
 use App\Insights\Enums\Role;
 use App\Models\Application\InsightsInteractionMessage;
@@ -21,7 +22,7 @@ final class InteractionMessageData extends Data
         public Role $role,
         public string $content,
         public InteractionMessageMetadataData $metadata,
-        /** @var \App\Insights\Data\BedrockRetrieveResult[]|null */
+        /** @var BedrockRetrieveResult[]|null */
         public ?array $retrievalResults,
         public ?string $queryDecomposition,
         public ?string $scratchpadContent,

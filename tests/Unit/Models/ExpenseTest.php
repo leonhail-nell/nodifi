@@ -15,10 +15,10 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 it('identifies if an expense is related to a person', function (): void {
-    /** @var \App\Models\Application\Expense $expense */
+    /** @var Expense $expense */
     $expense = Expense::factory()->create();
 
-    /** @var \App\Models\Application\Person $person */
+    /** @var Person $person */
     $person = $expense->people()->save(
         Person::factory()->make()
     );
@@ -28,7 +28,7 @@ it('identifies if an expense is related to a person', function (): void {
 });
 
 it('identifies rental expenses', function (?callable $kind, bool $result): void {
-    /** @var \App\Models\Application\Expense */
+    /** @var Expense */
     $expense = Expense::factory()->create([
         'kind_id' => $kind(),
     ]);
@@ -41,7 +41,7 @@ it('identifies living expenses', function (callable $kind, bool $assertion): voi
 })->with('livingExpensesProvider');
 
 it('gets people expense shared payment amount', function (?int $amount, float $expected) {
-    /** @var \App\Models\Application\Expense $expense */
+    /** @var Expense $expense */
     $expense = Expense::factory()->creditCard()->create([
         'payment_amount' => $amount,
     ]);
@@ -64,7 +64,7 @@ it('gets people expense shared payment amount', function (?int $amount, float $e
 ]);
 
 it('identifies if an expense has no related liability', function (): void {
-    /** @var \App\Models\Application\Expense $expense */
+    /** @var Expense $expense */
     $expense = Expense::factory()->create();
 
     $expense->liabilities()->save(
@@ -75,7 +75,7 @@ it('identifies if an expense has no related liability', function (): void {
 });
 
 it('gets people expense without shared payment amount', function (?int $amount, float $expected) {
-    /** @var \App\Models\Application\Expense $expense */
+    /** @var Expense $expense */
     $expense = Expense::factory()->creditCard()->create([
         'payment_amount' => $amount,
     ]);
@@ -94,7 +94,7 @@ it('gets people expense without shared payment amount', function (?int $amount, 
 ]);
 
 it('gets business expense shared payment amount', function (?int $amount, float $expected) {
-    /** @var \App\Models\Application\Expense $expense */
+    /** @var Expense $expense */
     $expense = Expense::factory()->creditCard()->create([
         'payment_amount' => $amount,
     ]);
@@ -117,7 +117,7 @@ it('gets business expense shared payment amount', function (?int $amount, float 
 ]);
 
 it('gets business expense without shared payment amount', function (?int $amount, float $expected) {
-    /** @var \App\Models\Application\Expense $expense */
+    /** @var Expense $expense */
     $expense = Expense::factory()->creditCard()->create([
         'payment_amount' => $amount,
     ]);
@@ -136,7 +136,7 @@ it('gets business expense without shared payment amount', function (?int $amount
 ]);
 
 it('does split shared payment amount to the sum of related businesses and people', function (?int $amount, float $expected) {
-    /** @var \App\Models\Application\Expense $expense */
+    /** @var Expense $expense */
     $expense = Expense::factory()->creditCard()->create([
         'payment_amount' => $amount,
     ]);

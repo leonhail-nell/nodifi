@@ -12,7 +12,7 @@ trait ValidatesConsecutiveYears
      * Determine if a collection of items contains at least the given number
      * of consecutive years when plucking the year from each item.
      *
-     * @param  \Illuminate\Support\Collection<array-key, mixed>  $items
+     * @param  Collection<array-key, mixed>  $items
      * @param  int<1, max>  $requiredConsecutive
      */
     protected static function hasMinimumConsecutiveYears(Collection $items, int $requiredConsecutive, string $yearKey = 'year'): bool

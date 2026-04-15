@@ -8,6 +8,7 @@ use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Insights\Http\Controllers\GetInteractionsController;
 use App\Models\Application\InsightsInteraction;
+use App\User;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -58,7 +59,7 @@ describe(GetInteractionsController::class, function () {
                 'created_at' => now(),
             ]);
 
-        $otherUser = \App\User::factory()->create();
+        $otherUser = User::factory()->create();
         InsightsInteraction::factory()
             ->create([
                 'user_id' => $otherUser->id,
@@ -170,7 +171,7 @@ describe(GetInteractionsController::class, function () {
 
     it('only returns interactions for the authenticated user', function () {
         $user = $this->resolveActor('user');
-        $otherUser = \App\User::factory()->create();
+        $otherUser = User::factory()->create();
 
         Passport::actingAs($user);
 

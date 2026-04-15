@@ -22,9 +22,9 @@ final class CollectionData extends Data
         public readonly Money $totalLending,
         public readonly Money $totalCommission,
         public readonly int $activeLoans,
-        /** @var \App\Crm\Collections\Data\Responses\ApplicationRowData[] $applications */
+        /** @var ApplicationRowData[] $applications */
         public readonly array $applications,
-        /** @var \App\Crm\Collections\Data\Responses\LoanRowData[] $loans */
+        /** @var LoanRowData[] $loans */
         public readonly array $loans,
     ) {}
 

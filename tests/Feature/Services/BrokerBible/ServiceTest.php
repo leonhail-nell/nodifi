@@ -262,7 +262,7 @@ it('returns loan types alphabetically', function () {
 });
 
 it('returns facets alphabetically', function () {
-    /** @var \App\Models\Knowledge\Lender $lender */
+    /** @var Lender $lender */
     $lender = Lender::factory()->active()->create();
     $lender->facets()->createMany([
         ['type' => 'pay-day-lender', 'applicant_type' => 'Consumer'],

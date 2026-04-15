@@ -7,13 +7,14 @@ namespace App\Quotes\Data;
 use App\Data\Data;
 use App\Data\Mappers\KebabCaseMapper;
 use App\Http\Helpers\DataHelpers;
+use App\Quotes\Data\Output\Lenders\Lender;
 use Spatie\LaravelData\Attributes\MapOutputName;
 
 #[MapOutputName(KebabCaseMapper::class)]
 final class Output extends Data
 {
     /**
-     * @param  \App\Quotes\Data\Output\Lenders\Lender[]  $lenders
+     * @param  Lender[]  $lenders
      */
     public function __construct(
         public array $lenders,
@@ -28,7 +29,7 @@ final class Output extends Data
     public static function fromArray(array $input): static
     {
         return new self(
-            lenders: array_map(Output\Lenders\Lender::fromArray(...), $input['lenders'] ?? []),
+            lenders: array_map(Lender::fromArray(...), $input['lenders'] ?? []),
             requiredAmount: (string) ($input['required_amount'] ?? 0),
             termYears: (string) ($input['term_years'] ?? 0),
             interestRate: (float) ($input['interest_rate'] ?? 0),

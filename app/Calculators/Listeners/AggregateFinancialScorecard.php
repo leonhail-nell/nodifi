@@ -44,7 +44,7 @@ class AggregateFinancialScorecard
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Calculator>
+     * @return Collection<Calculator>
      */
     private function childScorecards(): Collection
     {

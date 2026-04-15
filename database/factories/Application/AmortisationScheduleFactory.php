@@ -2,12 +2,13 @@
 
 namespace Database\Factories\Application;
 
+use App\Models\Application\AmortisationSchedule;
 use App\Models\Application\Calculator;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\AmortisationSchedule>
+ * @extends Factory<AmortisationSchedule>
  */
 class AmortisationScheduleFactory extends Factory
 {

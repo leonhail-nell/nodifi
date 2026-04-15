@@ -12,7 +12,7 @@ uses(TenantedTestCase::class)
     ->group('Services', 'Lixi');
 
 it('handles applicant income', function (string $package, string $kind, string $resource, int $count) {
-    /** @var \App\User $actor */
+    /** @var User $actor */
     $actor = tap($this->resolveActor('admin'), function (User $actor) {
         Passport::actingAs($actor);
 
@@ -49,7 +49,7 @@ it('handles applicant income', function (string $package, string $kind, string $
 })->with('applicationIncomeProvider');
 
 it('handles real estate income', function () {
-    /** @var \App\User $actor */
+    /** @var User $actor */
     $actor = tap($this->resolveActor('admin'), function (User $actor) {
         Passport::actingAs($actor);
 
@@ -81,7 +81,7 @@ it('handles real estate income', function () {
 });
 
 it('handles payg employer details', function () {
-    /** @var \App\User $actor */
+    /** @var User $actor */
     $actor = tap($this->resolveActor('admin'), function (User $actor) {
         Passport::actingAs($actor);
 

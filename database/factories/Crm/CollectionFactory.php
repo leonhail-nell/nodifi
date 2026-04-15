@@ -12,7 +12,7 @@ use Faker\Generator;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Crm\Collection>
+ * @extends Factory<Collection>
  */
 class CollectionFactory extends Factory
 {

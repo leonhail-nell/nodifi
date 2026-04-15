@@ -6,13 +6,14 @@ namespace App\MyCRM\Data\Contacts\Entities;
 
 use App\Models\Crm\Organisation;
 use App\MyCRM\Data;
+use App\MyCRM\Data\AddressData;
 use App\MyCRM\Enums\EntityType;
 use App\Salesforce\Data\AccountData;
 
 final class CreateEntityData extends Data
 {
     /**
-     * @param  \App\MyCRM\Data\AddressData[]  $addresses
+     * @param  AddressData[]  $addresses
      */
     public function __construct(
         public EntityType $type,

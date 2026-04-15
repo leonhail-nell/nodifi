@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace Database\Factories\Application;
 
 use App\Insights\Enums\Role;
+use App\Models\Application\InsightsInteractionMessage;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\InsightsInteractionMessage>
+ * @extends Factory<InsightsInteractionMessage>
  */
 class InsightsInteractionMessageFactory extends Factory
 {

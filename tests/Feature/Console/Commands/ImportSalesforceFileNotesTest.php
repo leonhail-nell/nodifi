@@ -10,7 +10,10 @@ use App\Models\Application\Lead;
 use App\Models\Application\Note;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
+use App\Models\Webhooks\WebhookSubscription;
 use App\User;
+use App\Webhooks\Enums\WebhookEvent;
+use Illuminate\Support\Facades\Queue;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
@@ -823,10 +826,10 @@ describe(ImportSalesforceFileNotes::class, function () {
             $manager->update(['nodificrm_id' => $nodifiCrmId]);
 
             // Create an active webhook subscription so the observer would fire if not suppressed.
-            \App\Models\Webhooks\WebhookSubscription::factory()->create([
+            WebhookSubscription::factory()->create([
                 'group_id' => $group->id,
                 'active' => true,
-                'events' => [\App\Webhooks\Enums\WebhookEvent::NoteCreated->value],
+                'events' => [WebhookEvent::NoteCreated->value],
             ]);
 
             Saloon::fake(sfApplicationOnlySequence(
@@ -838,7 +841,7 @@ describe(ImportSalesforceFileNotes::class, function () {
                 userQueryResponse: sfUserQueryResponse([['sfId' => 'SF_USER_001', 'nodifiUserId' => $nodifiCrmId]]),
             ));
 
-            \Illuminate\Support\Facades\Queue::fake();
+            Queue::fake();
 
             artisan('app:import-salesforce-file-notes', [
                 'groupId' => $group->id,
@@ -849,7 +852,7 @@ describe(ImportSalesforceFileNotes::class, function () {
             expect(Note::where('external_id', 'SF_NOTE_WH_001')->exists())->toBeTrue();
 
             // No webhook dispatch jobs were queued — the observer was suppressed via withoutEvents().
-            \Illuminate\Support\Facades\Queue::assertNothingPushed();
+            Queue::assertNothingPushed();
         });
     });
 

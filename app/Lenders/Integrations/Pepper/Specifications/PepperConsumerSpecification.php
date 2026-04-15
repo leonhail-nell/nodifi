@@ -17,6 +17,8 @@ use App\Lenders\Integrations\Pepper\Specifications\Consumer\OccupancySpecificati
 use App\Lenders\Integrations\Pepper\Specifications\Consumer\PurchaseSpecification;
 use App\Lenders\Integrations\Pepper\Support as Pepper;
 use App\Models\Application\Application;
+use App\Models\Application\Person;
+use App\Models\Application\Purchase;
 use App\Nodifi\Support\Specifications\Specification;
 
 class PepperConsumerSpecification extends Specification
@@ -48,11 +50,11 @@ class PepperConsumerSpecification extends Specification
                 ->map(fn ($expense) => new ExpenseSpecification($expense))
             )
             ->if(filled($purchase), function () use ($purchase) {
-                /** @var \App\Models\Application\Purchase $purchase */
+                /** @var Purchase $purchase */
                 return new PurchaseSpecification($purchase);
             })
             ->if(filled($primaryApplicant), function () use ($primaryApplicant) {
-                /** @var \App\Models\Application\Person $primaryApplicant */
+                /** @var Person $primaryApplicant */
                 return new ApplicantSpecification($primaryApplicant)
                     ->and($primaryApplicant
                         ->occupancies
@@ -77,7 +79,7 @@ class PepperConsumerSpecification extends Specification
                     );
             })
             ->if(filled($secondaryPerson) && $secondaryPerson->isApplicant(), function () use ($secondaryPerson) {
-                /** @var \App\Models\Application\Person $secondaryPerson */
+                /** @var Person $secondaryPerson */
                 return (new ApplicantSpecification($secondaryPerson))
                     ->and($secondaryPerson
                         ->occupancies
@@ -102,7 +104,7 @@ class PepperConsumerSpecification extends Specification
                     );
             })
             ->if(filled($secondaryPerson) && $secondaryPerson->isNonBorrower(), function () use ($secondaryPerson) {
-                /** @var \App\Models\Application\Person $secondaryPerson */
+                /** @var Person $secondaryPerson */
                 return new NonBorrowerSpecification($secondaryPerson)
                     ->and($secondaryPerson
                         ->incomes

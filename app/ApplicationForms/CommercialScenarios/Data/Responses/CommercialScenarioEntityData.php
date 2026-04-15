@@ -16,9 +16,9 @@ class CommercialScenarioEntityData extends Data
     public function __construct(
         public string $id,
         public BorrowerData $borrower,
-        /** @var \App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioFacilityRowData[] */
+        /** @var CommercialScenarioFacilityRowData[] */
         public array $existingFacilities,
-        /** @var \App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioFacilityRowData[] */
+        /** @var CommercialScenarioFacilityRowData[] */
         public array $proposedFacilities,
         public Money $existingAmountFinanced,
         public Money $existingMonthlyRepayment,

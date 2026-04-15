@@ -135,7 +135,7 @@ class CompanyFileCurrentData extends EquifaxResponseData
     }
 
     /**
-     * @throws \App\Equifax\Exceptions\CompanyFileCurrentException
+     * @throws CompanyFileCurrentException
      */
     public static function ensureValidResponse(string $xml)
     {

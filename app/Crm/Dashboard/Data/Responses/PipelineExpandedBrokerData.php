@@ -20,7 +20,7 @@ final class PipelineExpandedBrokerData extends Data
         public readonly Money $totalBrokerage,
         public readonly Money $totalCommission,
         public readonly Money $totalNaf,
-        /** @var array<\App\Crm\Dashboard\Data\Responses\PipelineExpandedDealData> */
+        /** @var array<PipelineExpandedDealData> */
         public readonly array $deals,
     ) {}
 }

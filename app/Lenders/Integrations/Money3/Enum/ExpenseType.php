@@ -85,7 +85,7 @@ class ExpenseType extends BaseEnum implements Nodifiable
     }
 
     /**
-     * @return array<array-key, array<\App\Enums\LivingExpenseType>>
+     * @return array<array-key, array<LivingExpenseType>>
      */
     public static function mapToNodifiLivingExpenseTypes(): array
     {

@@ -75,7 +75,7 @@ class MyCrm extends Connector
             return;
         }
 
-        /** @var \Saloon\Http\Auth\AccessTokenAuthenticator */
+        /** @var AccessTokenAuthenticator */
         $token = $this->getAccessToken();
 
         cache()->remember('mycrm:access_token', $token->expiresAt, fn () => [

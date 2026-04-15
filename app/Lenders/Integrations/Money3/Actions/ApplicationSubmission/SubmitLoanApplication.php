@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 final class SubmitLoanApplication extends ApplicationSubmission
 {
     /**
-     * @throws \App\Lenders\Integrations\Money3\Exceptions\LoanApplicationException
+     * @throws LoanApplicationException
      */
     public function execute(): void
     {
@@ -20,7 +20,7 @@ final class SubmitLoanApplication extends ApplicationSubmission
     }
 
     /**
-     * @throws \App\Lenders\Integrations\Money3\Exceptions\LoanApplicationException
+     * @throws LoanApplicationException
      */
     private function makeRequest(): void
     {

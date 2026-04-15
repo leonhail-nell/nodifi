@@ -8,10 +8,11 @@ use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Models\Application\InsightsInteraction;
+use App\Nodifi\BrokerBible\Enums\ApplicationType;
 use App\User;
 
 /**
- * @param  array<\App\Nodifi\BrokerBible\Enums\ApplicationType>  $applicationTypes
+ * @param  array<ApplicationType>  $applicationTypes
  */
 final readonly class CreateInteraction
 {

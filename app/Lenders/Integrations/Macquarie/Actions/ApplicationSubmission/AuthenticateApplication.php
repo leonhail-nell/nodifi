@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Macquarie\Actions\ApplicationSubmission;
 
 use App\Lenders\Integrations\Macquarie\Actions\ApplicationSubmission;
+use App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Authenticate;
 use App\Lenders\Integrations\Macquarie\Exceptions\AuthenticationException;
 use App\Lenders\Integrations\Macquarie\Requests\AuthenticateRequest;
 use Illuminate\Support\Facades\Log;
@@ -13,7 +14,7 @@ final class AuthenticateApplication extends ApplicationSubmission
 {
     public function execute(): void
     {
-        /** @var \App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Authenticate */
+        /** @var Authenticate */
         $response = $this->traveler->sendRequest(AuthenticateRequest::make());
 
         $error = $this->traveler->getLastResponse();

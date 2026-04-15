@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class PlentiBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\PlentiBaseRate>
+     * @var class-string<Models\PlentiBaseRate>
      */
     public static $model = Models\PlentiBaseRate::class;
 

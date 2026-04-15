@@ -80,7 +80,7 @@ it('identifies if employed', function (callable $kind, bool $assertion) {
 })->with('paygEmploymentProvider');
 
 it('sets contact phone correctly', function (callable $incomeKind, string $expected) {
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->consumerIndividual()->create();
 
     $application->incomes->first->isCurrent()->forceFill([
@@ -207,7 +207,7 @@ it('returns zero if benefit and net are null', function () {
 });
 
 it('sets contact phone correctly for secondary applicant', function (callable $incomeKind, string $expected) {
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->consumerJoint()->create();
 
     ($secondaryPerson = $application->people->first->isNonPrimaryApplicant())

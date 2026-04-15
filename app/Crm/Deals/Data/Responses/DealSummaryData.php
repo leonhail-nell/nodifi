@@ -42,16 +42,16 @@ final class DealSummaryData extends Data
         public readonly int $paymentTerm,
         public readonly ?int $paymentTermInMonths,
         public readonly ?Frequency $paymentFrequency,
-        /** @var array<\App\Crm\Deals\Data\Responses\PurchaseRowData> $purchasesSummary */
+        /** @var array<PurchaseRowData> $purchasesSummary */
         public readonly array $purchasesSummary,
         public readonly Money $totalPurchasePrice,
         public readonly Money $totalDepositTrade,
         public readonly Money $totalAmountRequired,
         #[TypeScriptType('(\App\Crm\Deals\Data\Responses\PersonData|\App\Crm\Deals\Data\Responses\BusinessData)[]')]
         public readonly array $unlinkedApplicants,
-        /** @var array<\App\Crm\Deals\Data\Responses\InvolvedPartyRowData> $involvedParties */
+        /** @var array<InvolvedPartyRowData> $involvedParties */
         public readonly array $involvedParties,
-        /** @var array<\App\Crm\Deals\Data\Responses\RelatedContactRowData> $relatedContacts */
+        /** @var array<RelatedContactRowData> $relatedContacts */
         public readonly array $relatedContacts,
     ) {}
 

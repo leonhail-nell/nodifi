@@ -7,6 +7,7 @@ namespace App\Enablement\Data;
 use App\Calculators\StructuredPayments\Actions\CalculateStructuredPayments;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\StructuredPayments\Data\Input\ScheduledPayment;
+use App\Calculators\StructuredPayments\Data\Output;
 use App\Enablement\Enums\BrokerageMethod;
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\Applications\ProductType;
@@ -15,6 +16,7 @@ use App\Enums\GstMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\Lender;
+use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
@@ -30,7 +32,7 @@ use RuntimeException;
 use Throwable;
 
 /**
- * @property \Illuminate\Support\Collection<array-key, \App\Enablement\Data\ScheduledPaymentData> $scheduledPayments
+ * @property Collection<array-key, ScheduledPaymentData> $scheduledPayments
  */
 final class UpdateLoanDetailsData
 {
@@ -145,7 +147,7 @@ final class UpdateLoanDetailsData
 
     public static function fromApplication(Application $application): self
     {
-        /** @var \App\Models\Application\Loan $loan */
+        /** @var Loan $loan */
         $loan = $application->loan()->firstOrFail();
 
         return new self(
@@ -208,7 +210,7 @@ final class UpdateLoanDetailsData
         Application $application,
         CalculateStructuredPayments $calculateStructuredPayments,
     ): self {
-        /** @var \App\Calculators\StructuredPayments\Data\Output|null $amortisationOutput */
+        /** @var Output|null $amortisationOutput */
         $amortisationOutput = ! $application->loan?->product_type?->supportsStructuredPayments() ? null : rescue(
             callback: fn () => $calculateStructuredPayments->__invoke(
                 input: AmortisationFormData::fromApplication($application)->toInput(),
@@ -236,7 +238,7 @@ final class UpdateLoanDetailsData
             new InvalidArgumentException("Invalid calculator type `{$calculator->type->value}`."),
         );
 
-        /** @var \App\Calculators\StructuredPayments\Data\AmortisationFormData $form */
+        /** @var AmortisationFormData $form */
         $form = $calculator->input;
         $input = $form->toInput();
         $output = $calculateStructuredPayments->__invoke($input);

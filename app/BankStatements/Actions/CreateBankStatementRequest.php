@@ -16,7 +16,7 @@ use Illuminate\Support\Collection;
 class CreateBankStatementRequest
 {
     /**
-     * @param  \Illuminate\Support\Collection<\App\Models\Application\Person>  $individuals
+     * @param  Collection<Person>  $individuals
      */
     public function __invoke(
         Person $recipient,

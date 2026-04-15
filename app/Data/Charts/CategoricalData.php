@@ -11,7 +11,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class CategoricalData extends Data
 {
     public function __construct(
-        /** @var \App\Data\Charts\CategoricalSeriesData[] $series */
+        /** @var CategoricalSeriesData[] $series */
         public array $series,
         /** @var string[] $categories */
         public array $categories,

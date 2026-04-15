@@ -6,6 +6,7 @@ namespace App\Equifax\Data\PreviousEnquiry\Responses;
 
 use App\Data\Data;
 use App\Equifax\Exceptions\EquifaxClientException;
+use App\Equifax\Exceptions\ScoreSeekerClientException;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -31,7 +32,7 @@ class PdfData extends Data
     }
 
     /**
-     * @throws \App\Equifax\Exceptions\ScoreSeekerClientException
+     * @throws ScoreSeekerClientException
      */
     private static function ensureValidResponse(array $result)
     {

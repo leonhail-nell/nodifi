@@ -30,7 +30,7 @@ class CommercialScenarioData extends Data
         public bool $hasSummarisedFinancials,
         public Money $proposedLending,
         public DebtServicingMethod $debtServicingMethod,
-        /** @var \App\Calculators\FinancialScorecards\Data\Responses\ScorecardData[] */
+        /** @var ScorecardData[] */
         public array $debtServicingScorecards,
         #[DataCollectionOf(CommercialScenarioEntityData::class)]
         public DataCollection $entities,

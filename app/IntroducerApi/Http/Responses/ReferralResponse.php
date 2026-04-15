@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\IntroducerApi\Http\Responses;
 
+use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \App\Models\Application\Application
+ * @mixin Application
  */
 final class ReferralResponse extends JsonResource
 {

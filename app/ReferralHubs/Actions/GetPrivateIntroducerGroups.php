@@ -13,7 +13,7 @@ use Illuminate\Support\Collection;
 class GetPrivateIntroducerGroups
 {
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Data\Groups\GroupListData>
+     * @return Collection<array-key, GroupListData>
      */
     public function __invoke(User $user): Collection
     {

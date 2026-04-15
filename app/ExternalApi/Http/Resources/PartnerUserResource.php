@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\ExternalApi\Http\Resources;
 
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \App\User
+ * @mixin User
  */
 class PartnerUserResource extends JsonResource
 {

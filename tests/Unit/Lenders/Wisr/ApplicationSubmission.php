@@ -20,7 +20,7 @@ abstract class ApplicationSubmission extends TenantedTestCase
         WisrSeeder::class,
     ];
 
-    /** @var \App\Lenders\Integrations\Wisr\Travelers\SubmissionTraveler */
+    /** @var SubmissionTraveler */
     protected $traveler;
 
     protected function setUp(): void

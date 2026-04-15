@@ -39,7 +39,7 @@ class ResultData extends Data
     ) {}
 
     /**
-     * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\Quotes\ResultData>
+     * @return DataCollection<array-key, ResultData>
      */
     public static function fromQuoteSetting(QuoteSetting $quoteSetting): DataCollection
     {

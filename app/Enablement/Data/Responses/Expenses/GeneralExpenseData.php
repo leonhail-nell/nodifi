@@ -53,7 +53,7 @@ class GeneralExpenseData extends Data
         $accommodationExpenses = $person->expenses->filter(fn ($expense) => $expense->isAccommodationExpense());
 
         /**
-         * @var Collection<string, \App\Nodifi\Money\Money> $livingExpenses
+         * @var Collection<string, Money> $livingExpenses
          */
         $livingExpenses = $livingExpense?->livingExpenses
             ->keyBy('type.value')
@@ -76,7 +76,7 @@ class GeneralExpenseData extends Data
         $accommodationExpenses = $application->expenses->filter(fn ($expense) => $expense->isAccommodationExpense());
 
         /**
-         * @var Collection<string, \App\Nodifi\Money\Money> $livingExpenses
+         * @var Collection<string, Money> $livingExpenses
          */
         $livingExpenses = $livingExpense?->livingExpenses
             ->keyBy('type.value')

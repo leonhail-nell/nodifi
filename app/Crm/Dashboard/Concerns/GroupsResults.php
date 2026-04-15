@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 trait GroupsResults
 {
     /**
-     * @param  \Illuminate\Support\Collection<int, \stdClass>  $result
+     * @param  Collection<int, \stdClass>  $result
      * @return array<array{0: string, 1: int}>
      */
     public function resultsByIntroducer(Collection $result)
@@ -27,7 +27,7 @@ trait GroupsResults
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<int, \stdClass>  $result
+     * @param  Collection<int, \stdClass>  $result
      * @return array<array{0: string, 1: int}>
      */
     public function resultsByLeadSource(Collection $result)

@@ -15,7 +15,7 @@ trait ResolvesEnum
      * its tryFrom method, PHP-native enums offer no such affordance, and will instead
      * throw an exception. We need to account for this in our enum resolution logic.
      *
-     * @param  class-string<\BackedEnum|UnitEnum|\Spatie\Enum\Enum>  $type
+     * @param  class-string<BackedEnum|UnitEnum|Enum>  $type
      */
     public function toEnum(
         BackedEnum|UnitEnum|Enum|string|null $enum,
@@ -28,7 +28,7 @@ trait ResolvesEnum
     }
 
     /**
-     * @param  class-string<\BackedEnum|UnitEnum|\Spatie\Enum\Enum>  $type
+     * @param  class-string<BackedEnum|UnitEnum|Enum>  $type
      */
     protected function toEnumOfType(string $value, string $type)
     {

@@ -5,6 +5,8 @@ namespace Database\Seeders\Scenarios;
 use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Westpac\Enum\Industry;
 use App\Models\Application as Models;
+use App\Models\Application\Asset;
+use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values;
 use App\Nodifi\Enum\Values\Frequency;
@@ -83,7 +85,7 @@ class SoleTraderWithDealerMotorVehicleSale extends SubmissionScenarioSeeder
                 'parentParts'
             )
             ->has(
-                Models\Asset::factory([
+                Asset::factory([
                     'kind_id' => Kinds\Asset::personalAccount(),
                     'asset_value' => 50_000,
                     'asset_description' => 'Personal Account - NAB',
@@ -156,8 +158,8 @@ class SoleTraderWithDealerMotorVehicleSale extends SubmissionScenarioSeeder
                 'gender' => Values\Gender::male(),
             ]);
 
-        /** @var \App\Models\Application\Asset */
-        Models\Asset::factory([
+        /** @var Asset */
+        Asset::factory([
             'kind_id' => Kinds\Asset::ownerOccupied(),
             'asset_value' => 500_000,
             'asset_description' => 'Owner Occupied',
@@ -165,7 +167,7 @@ class SoleTraderWithDealerMotorVehicleSale extends SubmissionScenarioSeeder
             ->hasAttached($person)
             ->for($this->application)
             ->hasAttached(
-                Models\Liability::factory([
+                Liability::factory([
                     'kind_id' => Kinds\Liability::mortgageOwnerOccupied(),
                     'liability_description' => null,
                     'financial_institution' => Values\FinancialInstitution::ANZ(),
@@ -188,8 +190,8 @@ class SoleTraderWithDealerMotorVehicleSale extends SubmissionScenarioSeeder
             )
             ->create();
 
-        /** @var \App\Models\Application\Liability */
-        $personalLoan = Models\Liability::factory([
+        /** @var Liability */
+        $personalLoan = Liability::factory([
             'kind_id' => Kinds\Liability::unsecuredPersonalLoan(),
             'liability_description' => null,
             'financial_institution' => Values\FinancialInstitution::NAB(),

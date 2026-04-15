@@ -30,7 +30,7 @@ final class PpsrEquifaxReportData extends Data
         public SerialNumberType $numberType,
         public bool $validateVin,
         public string $requestedBy,
-        /** @var \Illuminate\Support\Collection<\App\Equifax\Ppsr\Data\Responses\PpsrAttachmentData> */
+        /** @var Collection<PpsrAttachmentData> */
         public Collection $attachments,
         public ?FailedEquifaxData $failedResponse,
         #[WithTransformer(DateTimeInterfaceTransformer::class, format: 'Y-m-d H:i:s')]

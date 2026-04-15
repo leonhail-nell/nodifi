@@ -20,7 +20,7 @@ abstract class PersistDocumentCollectionRequestsRequest extends FormRequest
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>
+     * @return Collection<SubjectData>
      */
     public function individuals(): Collection
     {
@@ -28,7 +28,7 @@ abstract class PersistDocumentCollectionRequestsRequest extends FormRequest
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>
+     * @return Collection<SubjectData>
      */
     public function entities(): Collection
     {
@@ -43,7 +43,7 @@ abstract class PersistDocumentCollectionRequestsRequest extends FormRequest
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>
+     * @return Collection<SubjectData>
      */
     protected function subjects(string $key): Collection
     {

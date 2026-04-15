@@ -20,7 +20,7 @@ class UpdateLivingExpenseForPersonController
         Person $person,
         UpdateLivingExpenses $updateLivingExpenses,
     ) {
-        /** @var \App\Models\Application\Expense $expense */
+        /** @var Expense $expense */
         $expense = $person->expenses->first->isLivingExpense() ?: $person->expenses()->save(Expense::make([
             'kind_id' => (string) Kinds\Expense::livingExpenses(),
         ]));

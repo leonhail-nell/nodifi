@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Insights\Jobs;
 
-use App\Insights\Data;
+use App\Insights\Contracts\InsightPublisher;
+use App\Insights\Data\Insight;
 use App\Insights\Enums\DataSource;
 use App\Insights\Enums\InsightType;
 use App\Jobs\Concerns\TagsJobs;
@@ -33,7 +34,7 @@ final class PublishInsight implements ShouldQueue
         private readonly BaseModel $withDataFrom,
     ) {}
 
-    /** @param iterable<\App\Insights\Contracts\InsightPublisher> $processors */
+    /** @param iterable<InsightPublisher> $processors */
     public function handle(
         #[Tag(InsightsServiceProvider::INSIGHT_PUBLISHERS_TAG)] iterable $processors,
     ): void {
@@ -50,8 +51,8 @@ final class PublishInsight implements ShouldQueue
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<\App\Insights\Data\Insight>  $insights
-     * @return \Illuminate\Support\Collection<\App\Models\Application\Insight>
+     * @param  Collection<Insight>  $insights
+     * @return Collection<Models\Insight>
      */
     private function createOrReplaceInsights(Collection $insights): Collection
     {
@@ -68,10 +69,10 @@ final class PublishInsight implements ShouldQueue
             /**
              * Create new insights
              *
-             * @var \Illuminate\Support\Collection<\App\Models\Application\Insight>
+             * @var Collection<Models\Insight>
              */
             return $insights
-                ->map(fn (Data\Insight $insight) => $this
+                ->map(fn (Insight $insight) => $this
                     ->to
                     ->insights()
                     ->create([

@@ -239,10 +239,10 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
                 ]),
             ]);
 
-        /** @var \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\DebtServicingRatios $result */
+        /** @var DebtServicingRatios $result */
         $result = $this->action->__invoke($scenario->refresh(), collect([$scorecard->input]));
 
-        /** @var \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\Period $period */
+        /** @var App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\Period $period */
         $period = $result->years->first();
 
         expect($period->year)->toBe('2022');
@@ -426,13 +426,13 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
                 ]),
             ]);
 
-        /** @var \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\DebtServicingRatios $result */
+        /** @var DebtServicingRatios $result */
         $result = $this->action->__invoke($scenario->refresh(), collect([
             $scorecard1->input,
             $scorecard2->input,
         ]));
 
-        /** @var \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\Period $period */
+        /** @var App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\Period $period */
         $period = $result->years->first();
 
         expect($period->year)->toBe('2022');
@@ -575,10 +575,10 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
                 ]),
             ]);
 
-        /** @var \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\DebtServicingRatios $result */
+        /** @var DebtServicingRatios $result */
         $result = $this->action->__invoke($scenario->refresh(), collect([$scorecard->input]));
 
-        /** @var \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\Period $period */
+        /** @var App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\Period $period */
         $period = $result->years->first();
 
         expect($period->year)->toBe('2022');
@@ -688,10 +688,10 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
                 ]),
             ]);
 
-        /** @var \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\DebtServicingRatios $result */
+        /** @var DebtServicingRatios $result */
         $result = $this->action->__invoke($scenario->refresh(), collect([$scorecard->input]));
 
-        /** @var \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\Period $period */
+        /** @var App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\Period $period */
         $period = $result->years->first();
 
         expect($period->existingServicingRatio->debtToEbitda)->toBe('0');

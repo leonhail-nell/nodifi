@@ -11,13 +11,15 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\AsEnumCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 
 /**
  * @property NotificationType $severity
- * @property \Illuminate\Support\Collection<array-key, Platform> $platforms
- * @property \Illuminate\Support\Collection<array-key, Crm> $crms
- * @property \Illuminate\Support\Carbon $start_date
- * @property \Illuminate\Support\Carbon|null $end_date
+ * @property Collection<array-key, Platform> $platforms
+ * @property Collection<array-key, Crm> $crms
+ * @property Carbon $start_date
+ * @property Carbon|null $end_date
  */
 class SystemNotification extends Model
 {

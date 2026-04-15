@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Insights\Data\TraceOutputs;
 
+use App\Insights\Data\BedrockRetrieveResult;
 use App\Insights\Data\TraceOutputData;
 use App\Insights\Pipelines\KnowledgeBaseRagContext;
 
 class RetrieveQueriesOutputData extends TraceOutputData
 {
     public function __construct(
-        /** @var \App\Insights\Data\BedrockRetrieveResult[]|null */
+        /** @var BedrockRetrieveResult[]|null */
         public ?array $retrievalResults,
     ) {}
 

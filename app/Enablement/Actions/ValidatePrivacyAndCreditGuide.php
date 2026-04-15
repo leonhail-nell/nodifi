@@ -18,7 +18,7 @@ class ValidatePrivacyAndCreditGuide
     ) {}
 
     /**
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
     public function __invoke(Application $application, Person $person): true
     {

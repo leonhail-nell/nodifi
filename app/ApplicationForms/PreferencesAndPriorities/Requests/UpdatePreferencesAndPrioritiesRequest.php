@@ -8,6 +8,7 @@ use App\ApplicationForms\Concerns\ValidatesApplicationRequests;
 use App\Enums\ConsumerAsset\CustomerPriority;
 use App\Enums\LoanTerm;
 use App\Enums\Settlement;
+use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Rules\AcceptedEnum;
@@ -87,7 +88,7 @@ class UpdatePreferencesAndPrioritiesRequest extends FormRequest
 
     protected function passedValidation()
     {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = $this->route('application');
 
         $this->ensureApplicationHasLoan($application);

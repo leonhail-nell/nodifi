@@ -30,7 +30,7 @@ abstract class CreateApplication
 
     protected function createApplication(
         CreateSalesforceApplicationRequest $request,
-        ?Values\ApplicationType $type = null,
+        ?ApplicationType $type = null,
     ): Application {
         return $this->application = tap(Application::forceCreate([
             'type' => $type?->value,
@@ -51,7 +51,7 @@ abstract class CreateApplication
     {
         $data ??= [];
 
-        /** @var \App\Models\Application\Business */
+        /** @var Business */
         $business = $this->application->businesses()->create([
             'kind_id' => (Kinds\Business::tryFromNull($data['kind'] ?? null) ?: Kinds\Business::company())->value,
             'business_legal_name' => $data['businessLegalName'] ?? null,
@@ -74,7 +74,7 @@ abstract class CreateApplication
         Kinds\Loan $kind,
         Values\LoanType $type,
     ): Loan {
-        /** @var \App\Models\Application\Loan */
+        /** @var Loan */
         $loan = $this->application->loan()->forceCreate([
             'kind_id' => $kind->value,
             'loan_type' => $type->value,

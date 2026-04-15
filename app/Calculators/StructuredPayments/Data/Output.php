@@ -23,7 +23,7 @@ final class Output extends CalculatorOutput
     public readonly Money $totalInterestPayable;
 
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>  $schedule
+     * @param  Collection<int, ScheduledPayment>  $schedule
      */
     public function __construct(
         public readonly float $effectiveRate,
@@ -34,7 +34,7 @@ final class Output extends CalculatorOutput
         public readonly Money $regularPayment,
         public readonly Money $totalAmountFinancedExBrokerage,
         public readonly Money $totalAmountFinancedIncBrokerage,
-        /** @var \Illuminate\Support\Collection<\App\Calculators\StructuredPayments\Data\ScheduledPayment> */
+        /** @var Collection<ScheduledPayment> */
         public readonly Collection $schedule,
         public readonly Money $repaymentExGst = new Money(0),
         public readonly Money $repaymentGstAmount = new Money(0),
@@ -66,7 +66,7 @@ final class Output extends CalculatorOutput
             return null;
         }
 
-        /** @var \App\Calculators\StructuredPayments\Data\AmortisationFormData $form */
+        /** @var AmortisationFormData $form */
         $form = $calculator->input;
 
         return app(CalculateStructuredPayments::class)->__invoke(

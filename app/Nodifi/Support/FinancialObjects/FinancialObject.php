@@ -17,8 +17,8 @@ use Illuminate\Support\HigherOrderTapProxy;
 use Illuminate\Support\Traits\Tappable;
 
 /**
- * @property \Illuminate\Support\Collection<array-key, \App\Models\Application\Liability> $liabilities
- * @property \Illuminate\Support\Collection<array-key, \App\Models\Application\Expense> $expenses
+ * @property Collection<array-key, Liability> $liabilities
+ * @property Collection<array-key, Expense> $expenses
  */
 final readonly class FinancialObject
 {
@@ -56,7 +56,7 @@ final readonly class FinancialObject
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, self>
+     * @return Collection<array-key, self>
      */
     public static function collection(Asset|Liability|Expense|Income ...$entities): Collection
     {
@@ -162,7 +162,7 @@ final readonly class FinancialObject
     }
 
     /**
-     * @param  array<\App\Models\Application\Business|\App\Models\Application\Person>  $parties
+     * @param  array<Business|Person>  $parties
      */
     public function attachParties(iterable $parties): self
     {

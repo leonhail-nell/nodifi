@@ -38,7 +38,7 @@ final readonly class DiscoverHiddenDocumentationGroups
      */
     public function __invoke(): Collection
     {
-        /** @var \Illuminate\Support\Collection<int, string> */
+        /** @var Collection<int, string> */
         return once(fn () => collect($this->getControllerPaths())
             ->map($this->extractGroupsFromController(...))
             ->flatten()

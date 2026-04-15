@@ -7,6 +7,7 @@ namespace App\Leads\Webhooks\Profile;
 use App\Models\Application\Group;
 use App\Rules\MobilePhone;
 use App\User;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Spatie\WebhookClient\WebhookProfile\WebhookProfile;
@@ -16,7 +17,7 @@ class GravityLeadProfile implements WebhookProfile
     /**
      * Determine if the webhook should be processed.
      *
-     * @throws \Illuminate\Http\Exceptions\HttpResponseException
+     * @throws HttpResponseException
      */
     public function shouldProcess(Request $request): bool
     {

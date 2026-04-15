@@ -28,7 +28,7 @@ abstract class ApplicationSubmission extends TenantedTestCase
 
     protected LenderSubmission $submission;
 
-    /** @var \App\Lenders\Integrations\Macquarie\Travelers\SubmissionTraveler */
+    /** @var SubmissionTraveler */
     protected $traveler;
 
     protected function setUp(): void

@@ -24,7 +24,7 @@ final class InvolvedPartyRowData extends Data
         public readonly ?string $individualId,
         public readonly ?string $organisationId,
         public readonly string $name,
-        /** @var \App\Crm\Deals\Enum\KeyPartyRole[] */
+        /** @var KeyPartyRole[] */
         public readonly array $roles,
         public readonly ?string $purpose,
         public readonly ?string $phone,

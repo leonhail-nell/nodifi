@@ -268,7 +268,7 @@ it('associates multiple living expense records for business applications', funct
 });
 
 /**
- * @param  array{type: \App\Enums\LivingExpenseType, amount: float, frequency: \App\Nodifi\Enum\Values\Frequency}  $expectations
+ * @param  array{type: LivingExpenseType, amount: float, frequency: Frequency}  $expectations
  */
 function expectLivingExpenseMatch(Collection $expenses, array $expectations): void
 {

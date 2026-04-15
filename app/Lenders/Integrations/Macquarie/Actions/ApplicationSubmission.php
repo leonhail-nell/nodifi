@@ -14,7 +14,7 @@ abstract class ApplicationSubmission extends Action
     protected SubmissionTraveler $traveler;
 
     /**
-     * @param  (callable(\App\Lenders\Integrations\Macquarie\Travelers\SubmissionTraveler): mixed)  $next
+     * @param  (callable(SubmissionTraveler): mixed)  $next
      */
     public function __invoke(SubmissionTraveler $traveler, callable $next)
     {

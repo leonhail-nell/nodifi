@@ -7,6 +7,7 @@ namespace App\Calculators\StructuredPayments\Amortisation\Standard;
 use App\Calculators\StructuredPayments\Amortise;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
 use App\Nodifi\Money\Money;
+use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Carbon\CarbonInterface;
 
@@ -17,7 +18,7 @@ class InArrears extends Amortise
      * To account for rounding errors we calculate the difference between each,
      * subtracting the delta from final principal and adding it to interest.
      *
-     * @return array{\Brick\Math\BigDecimal, \Brick\Math\BigDecimal}
+     * @return array{BigDecimal, BigDecimal}
      */
     protected function balanceLastPayment(): array
     {

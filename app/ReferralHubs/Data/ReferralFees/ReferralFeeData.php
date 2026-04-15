@@ -30,7 +30,7 @@ class ReferralFeeData extends Data
         public readonly string $description,
         #[TypeScriptType('(\App\ReferralHubs\Data\Responses\ReferralFees\FlatFeeData|\App\ReferralHubs\Data\Responses\ReferralFees\PercentageFeeData)[]')]
         public readonly array $fees,
-        /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\Responses\ReferralFees\AdditionalFeeData> $additionalFees */
+        /** @var Collection<AdditionalFeeData> $additionalFees */
         public readonly Collection $additionalFees = new Collection(),
     ) {}
 
@@ -100,7 +100,7 @@ class ReferralFeeData extends Data
 
     private static function describeFlatFee(DataCollection $fees): string
     {
-        /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\ReferralFees\FlatFeeData> */
+        /** @var Collection<FlatFeeData> */
         $fees = $fees->toCollection();
 
         [$minFeePaid, $maxFeePaid] = [$fees->min('feePaid'), $fees->max('feePaid')];
@@ -117,7 +117,7 @@ class ReferralFeeData extends Data
 
     private static function describePercentage(DataCollection $fees): string
     {
-        /** @var \App\ReferralHubs\Data\ReferralFees\PercentageFeeData */
+        /** @var PercentageFeeData */
         $fees = $fees->first();
 
         if (is_null($fees->maximum)) {

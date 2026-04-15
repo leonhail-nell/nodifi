@@ -5,10 +5,12 @@ declare(strict_types=1);
 use App\Documents\Jobs\SendBrokerAcknowledgementNotification;
 use App\Models\Application\BrokerAcknowledgement;
 use App\Models\Application\Person;
+use App\SMS\SMS;
 use Illuminate\Foundation\Testing\WithFaker;
+use Tests\TenantedTestCase;
 use Vinkla\Hashids\Facades\Hashids;
 
-uses(Tests\TenantedTestCase::class, WithFaker::class)
+uses(TenantedTestCase::class, WithFaker::class)
     ->group('DocumentGeneration', 'DocumentGeneration-BrokerAcknowledgement');
 
 it('sends a notification to an applicant', function () {
@@ -18,7 +20,7 @@ it('sends a notification to an applicant', function () {
         ])->current()->generated())
         ->create();
 
-    $this->mock(App\SMS\SMS::class)
+    $this->mock(SMS::class)
         ->shouldReceive('send')
         ->withSomeOfArgs('0400000000', __('sms.broker_acknowledgement', [
             'name' => $person->brokerAcknowledgement->name,

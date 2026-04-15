@@ -9,6 +9,7 @@ use App\Box\DataTransferObjects\File;
 use App\Box\DataTransferObjects\SignRequest;
 use App\Documents\Exceptions\SendBoxSignFailed;
 use App\Documents\Jobs\SendBidDocumentToSign;
+use App\Models\Application\Application;
 use App\Models\Application as Models;
 use App\Models\Application\Bid;
 use App\User;
@@ -27,8 +28,8 @@ uses(
 it('sends bid pdf to sign by the applicant and broker', function () {
     $this->freezeTime();
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory([
+    /** @var Application */
+    $application = Application::factory([
         'guid' => 'test-guid',
     ])->owned()->consumerIndividual()->create();
 
@@ -100,7 +101,7 @@ it('sends bid pdf to sign by the applicant and broker', function () {
 it('will error if there is no box folder attached to application', function () {
     $this->expectException(SendBoxSignFailed::class);
 
-    $application = Models\Application::factory()->owned()->consumerIndividual()->create();
+    $application = Application::factory()->owned()->consumerIndividual()->create();
     $application->bid()->save(
         Bid::factory()->make()
     );
@@ -114,7 +115,7 @@ it('will error if there is no box folder attached to application', function () {
 it('will throw an error if app has no owner', function () {
     $this->expectException(SendBoxSignFailed::class);
 
-    $application = Models\Application::factory()->consumerIndividual()->create();
+    $application = Application::factory()->consumerIndividual()->create();
 
     $this->assertNull($application->owner);
 
@@ -124,7 +125,7 @@ it('will throw an error if app has no owner', function () {
 it('will throw an error if app has no document', function () {
     $this->expectException(SendBoxSignFailed::class);
 
-    $application = Models\Application::factory()->owned()->consumerIndividual()->create();
+    $application = Application::factory()->owned()->consumerIndividual()->create();
     $application->bid()->save(
         Bid::factory()->make()
     );
@@ -137,7 +138,7 @@ it('will throw an error if app has no document', function () {
 it('will throw an error if app has no bid', function () {
     $this->expectException(SendBoxSignFailed::class);
 
-    $application = Models\Application::factory()->owned()->consumerIndividual()->create();
+    $application = Application::factory()->owned()->consumerIndividual()->create();
 
     SendBidDocumentToSign::dispatch($application);
 });
@@ -145,7 +146,7 @@ it('will throw an error if app has no bid', function () {
 it('will throw an error if there are no valid recipients', function () {
     $this->expectException(SendBoxSignFailed::class);
 
-    $application = Models\Application::factory()
+    $application = Application::factory()
         ->consumerIndividual()
         ->for(User::factory([
             'email' => 'invalid.email',
@@ -162,7 +163,7 @@ it('will throw an error if there are no valid recipients', function () {
 it('will throw an error if first recipient as owner is missing', function () {
     $this->expectException(SendBoxSignFailed::class);
 
-    $application = Models\Application::factory()
+    $application = Application::factory()
         ->for(User::factory([
             'email' => 'invalid.owner.email',
         ]), 'owner')
@@ -178,8 +179,8 @@ it('sends the bid document to unique emails', function () {
     Storage::fake();
     Date::setTestNow('2025-01-01 00:00:00');
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory([
+    /** @var Application */
+    $application = Application::factory([
         'guid' => 'test-guid',
     ])->owned()->consumerJoint()->create();
 
@@ -250,8 +251,8 @@ it('does not send the bid document to empty emails', function () {
     Storage::fake();
     Date::setTestNow('2025-01-01 00:00:00');
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory([
+    /** @var Application */
+    $application = Application::factory([
         'guid' => 'test-guid',
     ])->owned()->consumerJoint()->create();
 
@@ -322,8 +323,8 @@ it('handles a lack of applicants', function () {
     Storage::fake();
     Date::setTestNow('2025-01-01 00:00:00');
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory([
+    /** @var Application */
+    $application = Application::factory([
         'guid' => 'test-guid',
     ])->owned()->consumerJoint()->create();
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\User;
+use Illuminate\Auth\Passwords\TokenRepositoryInterface;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Password;
@@ -16,13 +17,13 @@ uses(TenantedTestCase::class)
 const PASSWORD = 'ze9hie0Cuw6eiw5i*';
 
 test('an applicant can reset their password', function () {
-    /** @var \Illuminate\Auth\Passwords\TokenRepositoryInterface $repository */
+    /** @var TokenRepositoryInterface $repository */
     $repository = Password::broker()->getRepository();
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->guest()->consumerIndividual()->create();
 
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = $application->users()->save(
         User::factory()->active()->create()
     );
@@ -51,7 +52,7 @@ test('an applicant can reset their password', function () {
 });
 
 test('an applicant must provide their password', function () {
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = User::factory()->active()->create();
 
     $this
@@ -72,13 +73,13 @@ test('an applicant must provide their password', function () {
 });
 
 test('an applicant must confirm their password', function () {
-    /** @var \Illuminate\Auth\Passwords\TokenRepositoryInterface $repository */
+    /** @var TokenRepositoryInterface $repository */
     $repository = Password::broker()->getRepository();
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->guest()->consumerIndividual()->create();
 
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = $application->users()->save(
         User::factory()->active()->create()
     );
@@ -107,10 +108,10 @@ test('an applicant must confirm their password', function () {
 });
 
 it('requires a valid password reset token', function () {
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->guest()->consumerIndividual()->create();
 
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = $application->users()->save(
         User::factory()->active()->create()
     );
@@ -134,10 +135,10 @@ it('requires a valid password reset token', function () {
 });
 
 it('requires a password reset token', function () {
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->guest()->consumerIndividual()->create();
 
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = $application->users()->save(
         User::factory()->active()->create()
     );
@@ -160,10 +161,10 @@ it('requires a password reset token', function () {
 });
 
 it('requires a non empty password reset token', function (?string $token) {
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->guest()->consumerIndividual()->create();
 
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = $application->users()->save(
         User::factory()->active()->create()
     );
@@ -204,10 +205,10 @@ it('requires an active password reset token', function () {
 
     Carbon::setTestNow(Date::now()->startOfSecond());
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->guest()->consumerIndividual()->create();
 
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = $application->users()->save(
         User::factory()->active()->create()
     );
@@ -243,7 +244,7 @@ it('requires an active password reset token', function () {
 });
 
 it('requires an active user to reset password', function () {
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = User::factory()->inactive()->create();
 
     $this

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Data\FeatureStatusData;
 use App\Events\EquifaxEnabled;
+use App\User;
 use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
 
@@ -35,7 +36,7 @@ it('disallows a group user to enable equifax setting of a group', function () {
 });
 
 it('disallows access if the user does not have a default group', function () {
-    /** @var \App\User */
+    /** @var User */
     $actor = $this->resolveActor('group_app_manager');
     $actor->defaultGroup()->dissociate()->save();
 

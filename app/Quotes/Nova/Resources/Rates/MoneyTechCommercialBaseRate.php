@@ -12,7 +12,7 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 class MoneyTechCommercialBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\MoneyTechCommercialBaseRate>
+     * @var class-string<Models\MoneyTechCommercialBaseRate>
      */
     public static $model = Models\MoneyTechCommercialBaseRate::class;
 

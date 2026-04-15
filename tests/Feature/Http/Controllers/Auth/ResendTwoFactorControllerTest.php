@@ -7,6 +7,7 @@ use App\Notifications\TwoFactorCodeNotification;
 use App\User;
 use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\Notification;
+use Laravel\Fortify\Actions\EnableTwoFactorAuthentication;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use Tests\TenantedTestCase;
 
@@ -59,7 +60,7 @@ it('successfully resends two factor code for app-based user', function () {
         $mock->shouldReceive('generateSecretKey')->andReturn('test-secret');
     });
 
-    app(\Laravel\Fortify\Actions\EnableTwoFactorAuthentication::class)->__invoke($user);
+    app(EnableTwoFactorAuthentication::class)->__invoke($user);
 
     withSession(['login.id' => $user->id])
         ->postJson(

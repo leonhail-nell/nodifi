@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Concerns;
 
+use App\Models\Application\Group;
 use App\Role;
 use App\User;
 use Illuminate\Support\Collection;
@@ -30,8 +31,8 @@ trait AuthorizesUsers
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Group>|\App\Models\Application\Group|null  $groups  The groups the entities being checked belong to.
-     * @param  \Illuminate\Support\Collection<array-key, \App\User>|\App\User|null  $users  The users the entities being checked belong to.
+     * @param  Collection<array-key, Group>|Group|null  $groups  The groups the entities being checked belong to.
+     * @param  Collection<array-key, User>|User|null  $users  The users the entities being checked belong to.
      */
     protected function check($groups, $users = null, ?User $authorizingUser = null): bool
     {

@@ -12,9 +12,9 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 final class PurchasesIndexData extends Data
 {
     public function __construct(
-        /** @var \App\Enablement\Data\Responses\SecurityIndexData[] $assets */
+        /** @var SecurityIndexData[] $assets */
         public array $assets,
-        /** @var \App\Enablement\Data\Responses\PolicyData[] $policies */
+        /** @var PolicyData[] $policies */
         public array $policies,
         public PurchasesSummaryData $summary,
     ) {}

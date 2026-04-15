@@ -4,11 +4,12 @@ namespace Database\Factories\Application;
 
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Models\Application\Application;
+use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Lender;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\CreditProposalDisclosure>
+ * @extends Factory<CreditProposalDisclosure>
  */
 class CreditProposalDisclosureFactory extends Factory
 {

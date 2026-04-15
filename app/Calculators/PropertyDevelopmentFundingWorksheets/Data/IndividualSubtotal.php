@@ -20,7 +20,7 @@ class IndividualSubtotal extends Data
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Calculators\PropertyDevelopmentFundingWorksheets\Data\IndividualCost>  $costs
+     * @param  Collection<array-key, IndividualCost>  $costs
      */
     public static function fromIndividualCost(Collection $costs, int $propertiesTotal): self
     {

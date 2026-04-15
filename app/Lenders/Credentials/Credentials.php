@@ -70,7 +70,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     }
 
     /**
-     * @throws \App\Lenders\Credentials\Exceptions\CredentialsException
+     * @throws CredentialsException
      */
     public static function defaultFor(LenderSlug|string $lender, bool $secured = true): self
     {
@@ -126,9 +126,9 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     }
 
     /**
-     * @return class-string<\App\Lenders\Credentials\Credentials>
+     * @return class-string<Credentials>
      *
-     * @throws \App\Lenders\Credentials\Exceptions\CredentialsException
+     * @throws CredentialsException
      */
     public static function forConnectorType(ConnectorType $connectorType): string
     {
@@ -159,7 +159,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     }
 
     /**
-     * @throws \App\Lenders\Credentials\Exceptions\CredentialsException
+     * @throws CredentialsException
      */
     private static function forAssisterApplication(Application $application): self
     {
@@ -178,7 +178,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     }
 
     /**
-     * @throws \App\Lenders\Credentials\Exceptions\CredentialsException
+     * @throws CredentialsException
      */
     private static function forLenderApplication(Application $application): self
     {
@@ -246,7 +246,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     }
 
     /**
-     * @throws \App\Lenders\Credentials\Exceptions\CredentialsException
+     * @throws CredentialsException
      */
     private function setCredentials(array $credentials)
     {
@@ -273,7 +273,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     }
 
     /**
-     * @throws \App\Lenders\Credentials\Exceptions\CredentialsException
+     * @throws CredentialsException
      */
     public function __get($name)
     {
@@ -291,7 +291,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     }
 
     /**
-     * @throws \App\Lenders\Credentials\Exceptions\CredentialsException
+     * @throws CredentialsException
      */
     public function __set($name, $value)
     {

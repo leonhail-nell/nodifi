@@ -6,13 +6,14 @@ namespace App\AccountSettings\Group\Http\Controllers;
 
 use App\AccountSettings\Group\Http\Responses\GroupThemeData;
 use App\Exceptions\UserException;
+use App\User;
 use Illuminate\Http\Request;
 
 class GetThemeController
 {
     public function __invoke(Request $request): GroupThemeData
     {
-        /** @var \App\User $user */
+        /** @var User $user */
         $user = $request->user();
 
         throw_if(

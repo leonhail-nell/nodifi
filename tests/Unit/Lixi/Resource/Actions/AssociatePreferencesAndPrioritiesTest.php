@@ -17,7 +17,7 @@ uses(
 describe(AssociatePreferencesAndPriorities::class, function () {
     it('maps preferences and priorties when present for bid broker', function () {
         $traveler = LixiTraveler::make()->setApplication(
-            /** @var \App\Models\Application\Application */
+            /** @var Application */
             $application = Application::factory()
                 ->owned(User::factory()->bid()->create())
                 ->withLoan()
@@ -40,7 +40,7 @@ describe(AssociatePreferencesAndPriorities::class, function () {
 
     it('maps preferences and priorties when present for b2b broker', function () {
         $traveler = LixiTraveler::make()->setApplication(
-            /** @var \App\Models\Application\Application */
+            /** @var Application */
             $application = Application::factory()
                 ->owned(User::factory()->b2b()->create())
                 ->withLoan()

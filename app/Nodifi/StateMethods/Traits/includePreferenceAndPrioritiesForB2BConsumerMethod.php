@@ -2,13 +2,14 @@
 
 namespace App\Nodifi\StateMethods\Traits;
 
+use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\HybridOptionTenant;
 
 trait includePreferenceAndPrioritiesForB2BConsumerMethod
 {
     protected function includePreferenceAndPrioritiesForB2BConsumer()
     {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = $this->app;
 
         $tenant = getCurrentTenantSubDomain();

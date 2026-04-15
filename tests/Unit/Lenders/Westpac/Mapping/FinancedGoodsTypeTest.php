@@ -13,6 +13,7 @@ use App\Lenders\Integrations\Westpac\DataTransferObjects\MedicalFinancedGoodType
 use App\Lenders\Integrations\Westpac\DataTransferObjects\MotorVehicleType;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\OfficeEquipmentFinancedGoodType;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\OtherFinancedGoodType;
+use App\Models\Application\Application;
 use App\Models\Application as Models;
 use App\Nodifi\ModelStore;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
@@ -40,8 +41,8 @@ it('correctly maps financed goods', function () {
 });
 
 it('maps supported financed good types', function (callable $factory, string $group, string $key, string $financedGoodType) {
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->has(Models\Loan::factory())
         ->has($factory())
         ->create();

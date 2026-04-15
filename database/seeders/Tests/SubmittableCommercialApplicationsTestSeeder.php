@@ -64,7 +64,7 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
         $abn = '41581139213';
 
         // Application
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = Application::factory()->targetLender()->withCommitments()->withFlowStatuses()->create([
             'guid' => $guid,
             'owner_user_id' => $this->user->id,

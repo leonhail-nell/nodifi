@@ -29,7 +29,7 @@ class BeneficialOwnerData extends EquifaxResponseData
     }
 
     /**
-     * @throws \App\Equifax\Exceptions\BeneficialOwnerException
+     * @throws BeneficialOwnerException
      */
     public static function ensureValidResponse(string $xml)
     {

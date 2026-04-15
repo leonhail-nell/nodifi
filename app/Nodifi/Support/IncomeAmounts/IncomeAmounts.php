@@ -26,7 +26,7 @@ final readonly class IncomeAmounts
     public function __construct(private Income $income) {}
 
     /**
-     * @return \App\Nodifi\Money\Money The net income amount based on income kind.
+     * @return Money The net income amount based on income kind.
      */
     public function amount(): Money
     {
@@ -42,7 +42,7 @@ final readonly class IncomeAmounts
     }
 
     /**
-     * @return \App\Nodifi\Enum\Values\Frequency The frequency/period/interval of the net income amount.
+     * @return Frequency The frequency/period/interval of the net income amount.
      */
     public function frequency(): ?Frequency
     {
@@ -58,7 +58,7 @@ final readonly class IncomeAmounts
     }
 
     /**
-     * @return \App\Nodifi\Money\Money The net monthly income amount based on income kind.
+     * @return Money The net monthly income amount based on income kind.
      */
     public function monthlyAmount(): Money
     {
@@ -82,7 +82,7 @@ final readonly class IncomeAmounts
      *
      * @return string The name of the column the net income amount is saved in.
      *
-     * @throws \App\Nodifi\Support\IncomeAmounts\IncomeAmountsException If the income cannot have an amount.
+     * @throws IncomeAmountsException If the income cannot have an amount.
      */
     public function column(): string
     {

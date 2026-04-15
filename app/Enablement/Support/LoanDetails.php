@@ -26,7 +26,7 @@ use Illuminate\Support\Collection;
 use RuntimeException;
 
 /**
- * @property \Illuminate\Support\Collection<array-key, \App\Enablement\Data\ScheduledPaymentData> $scheduledPayments
+ * @property Collection<array-key, ScheduledPaymentData> $scheduledPayments
  */
 final class LoanDetails
 {

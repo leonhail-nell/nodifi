@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Concerns;
 
+use App\Insights\Contracts\InsightPublisher;
 use App\Insights\Data\AccountInsight;
 use App\Insights\Data\AddressInsight;
 use App\Insights\Data\CreditScoreInsight;
@@ -15,7 +16,7 @@ use App\Providers\InsightsServiceProvider;
 trait AssertsInsightPublishers
 {
     /**
-     * @param  class-string<\App\Insights\Contracts\InsightPublisher>  $insightPublisher
+     * @param  class-string<InsightPublisher>  $insightPublisher
      */
     public function availableInsightPublisher(string $insightPublisher): void
     {

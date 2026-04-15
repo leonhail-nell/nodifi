@@ -4,13 +4,14 @@ namespace Database\Factories\Application;
 
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
+use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\User;
 use Date;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\ReferralHubAgreement>
+ * @extends Factory<ReferralHubAgreement>
  */
 class ReferralHubAgreementFactory extends Factory
 {

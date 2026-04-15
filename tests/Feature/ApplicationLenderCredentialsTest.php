@@ -10,6 +10,7 @@ use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
 use App\Models\Application\Application;
+use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\Loan;
 use App\User;
@@ -28,14 +29,14 @@ it('can resolve default credentials for an assister application', function (
 ): void {
     config(["services.{$lender}" => $defaults]);
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()
         ->targetAssister()
         ->withCreditOfficer()
         ->{$applicationState}()
         ->create();
 
-    /** @var \App\Lenders\Credentials\Credentials $credentials */
+    /** @var Credentials $credentials */
     $credentials = Credentials::forApplication($application);
 
     $this->assertInstanceOf($credentialsClass, $credentials);
@@ -53,19 +54,19 @@ it('can resolve the connector credentials for a lender application', function (
     array $resolved,
     string $connectorSlug,
 ): void {
-    /** @var \App\User $owner */
+    /** @var User $owner */
     $owner = User::factory()->create();
     $owner->ownedConnectors()->forceCreate([
         'connector_type_id' => ConnectorType::where('slug', $connectorSlug)->value('id'),
         'settings' => call_user_func_array([$credentialsClass, 'make'], [$defaults]),
     ]);
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->targetLender()->{$applicationState}()->create();
 
     $application->owner()->associate($owner)->save();
 
-    /** @var \App\Lenders\Credentials\Credentials $credentials */
+    /** @var Credentials $credentials */
     $credentials = Credentials::forApplication($application);
 
     $this->assertInstanceOf($credentialsClass, $credentials);
@@ -83,17 +84,17 @@ it('errors when there are no active connectors for the selected lender', functio
     array $resolved,
     string $connectorSlug,
 ): void {
-    /** @var \App\User $owner */
+    /** @var User $owner */
     $owner = User::factory()->create();
 
-    /** @var \App\Models\Application\Connector $connector */
+    /** @var Connector $connector */
     $connector = $owner->ownedConnectors()->forceCreate([
         'deleted_at' => Date::now(),
     ]);
 
     $connector->type()->associate(ConnectorType::firstWhere('slug', $connectorSlug))->save();
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->targetLender()->{$applicationState}()->withOwner()->create();
 
     $application->owner()->associate($owner)->save();
@@ -104,7 +105,7 @@ it('errors when there are no active connectors for the selected lender', functio
 })->with('lenderSubmissionProvider');
 
 it('errors when there is no selected lender', function (): void {
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->targetLender()->withOwner()->create();
 
     $application->loan()->save(

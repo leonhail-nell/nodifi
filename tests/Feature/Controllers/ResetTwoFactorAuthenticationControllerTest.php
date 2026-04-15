@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Actions\Fortify\ConfirmTwoFactor;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Laravel\Fortify\Actions\EnableTwoFactorAuthentication;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
@@ -62,7 +63,7 @@ it('successfully reset users 2fa', function () {
             'login.remember' => true,
         ]);
 
-    $this->mock(\Illuminate\Http\Request::class, function ($mock) use ($sessionMock) {
+    $this->mock(Request::class, function ($mock) use ($sessionMock) {
         $mock->shouldReceive('session')->andReturn($sessionMock);
         $mock->shouldReceive('authenticatedUser')->andReturn($this->user);
         $mock->shouldReceive('boolean')->with('remember')->andReturn(true);

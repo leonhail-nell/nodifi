@@ -9,7 +9,7 @@ use App\MyCRM\Data;
 final class ContactSearchData extends Data
 {
     /**
-     * @param  \App\MyCRM\Data\Contacts\ContactResultData[]  $results
+     * @param  ContactResultData[]  $results
      */
     public function __construct(
         public int $totalCount,

@@ -64,7 +64,7 @@ it('returns lenders with only other income facets', function () {
 it('only returns lenders that have other income facets', function () {
     $this->seed(BrokerBibleLowDocTestSeeder::class);
 
-    /** @var \App\Models\Central\Lender $omitted */
+    /** @var App\Models\Central\Lender $omitted */
     $omitted = Lender::factory()->active()->create();
     $omitted->facets()->create([
         'applicant_type' => 'Consumer',

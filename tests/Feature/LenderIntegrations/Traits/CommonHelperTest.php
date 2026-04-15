@@ -57,7 +57,7 @@ class CommonHelperTest extends TenantedTestCase
     #[Test]
     public function it_can_get_person_title_correctly(string $expected, ?string $gender, ?string $maritalStatus): void
     {
-        /** @var \App\Models\Application\Person $person */
+        /** @var Person $person */
         $person = Person::factory()->make([
             'gender' => $gender,
             'marital_status' => $maritalStatus,

@@ -5,11 +5,12 @@ declare(strict_types=1);
 use App\Crm\Organisations\Http\Controllers\BulkArchiveOrganisationsController;
 use App\Models\Crm\Organisation;
 use App\User;
+use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\postJson;
 
-uses(Tests\TenantedTestCase::class);
+uses(TenantedTestCase::class);
 
 describe(BulkArchiveOrganisationsController::class, function () {
     it('archives multiple organisations', function () {

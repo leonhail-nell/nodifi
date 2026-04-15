@@ -38,18 +38,18 @@ uses(
 )->group('Services', 'Lixi');
 
 it('can ingest a lixi package', function () {
-    /** @var \App\User $actor */
+    /** @var User $actor */
     Passport::actingAs($actor = $this->resolveActor('admin'));
     $actor->userSetting->update([
         'introducer_support' => 1,
     ]);
     $actor->load('groups');
 
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = User::factory()->active()->create();
     $user->groups()->attach($actor->groups->first()->getKey());
 
-    /** @var \App\User $owner */
+    /** @var User $owner */
     $owner = User::factory()->active()->create([
         'email' => 'chris.sims@nodifi.test',
     ]);
@@ -128,12 +128,12 @@ it('sets the target correctly', function (
 })->with('sourceExternalReferenceProvider');
 
 it('only attaches the request user if the setting is enabled', function () {
-    /** @var \App\User $actor */
+    /** @var User $actor */
     Passport::actingAs($actor = $this->resolveActor('admin'));
     $actor->userSetting->update(['attach_to_users_on_applications_created' => 0]);
     $actor->load('groups');
 
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = User::factory()->active()->create();
     $user->groups()->attach($actor->groups->first()->getKey());
 
@@ -162,7 +162,7 @@ it('only attaches the request user if the setting is enabled', function () {
 });
 
 it('defaults to consumer asset finance when loan type is not specified', function () {
-    /** @var \App\User $actor */
+    /** @var User $actor */
     $actor = tap($this->resolveActor('admin'), function (User $actor) {
         Passport::actingAs($actor);
 
@@ -236,7 +236,7 @@ it('returns the nodifi cloud url for a valid package on creation', function () {
 });
 
 it('creates an empty people record if no person applicant resources exist', function () {
-    /** @var \App\User $actor */
+    /** @var User $actor */
     $actor = tap($this->resolveActor('admin'), function (User $actor) {
         Passport::actingAs($actor);
 
@@ -305,7 +305,7 @@ it('creates an application resource for a valid package', function () {
         ])
         ->assertCreated();
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::with([
         'owner',
         'users',
@@ -390,7 +390,7 @@ it('identifies a tick n flick application', function () {
         ])
         ->assertCreated();
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::query()
         ->with('owner', 'users', 'group', 'loan', 'calculation', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
         ->firstWhere('guid', $response->json('application.guid'));
@@ -472,7 +472,7 @@ it('identifies a tick n flick company application', function () {
         ])
         ->assertCreated();
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::query()
         ->with('owner', 'users', 'group', 'loan', 'calculation', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
         ->firstWhere('guid', $response->json('application.guid'));
@@ -570,7 +570,7 @@ it('preferences tick n flick when introducer and loan writer are present', funct
         ])
         ->assertCreated();
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::query()
         ->with('owner', 'users', 'group', 'loan', 'calculation', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
         ->firstWhere('guid', $response->json('application.guid'));
@@ -790,7 +790,7 @@ it('correctly sets the part when application is company', function () {
         ])
         ->assertCreated();
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::query()
         ->with('owner', 'users', 'group', 'loan', 'calculation', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
         ->firstWhere('guid', $response->json('application.guid'));
@@ -989,7 +989,7 @@ it('will create a commercial lending application', function () {
         ],
     )->assertCreated();
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::with([
         'owner',
         'users',

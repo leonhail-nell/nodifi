@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Insights\Enums\Role;
 use App\Insights\Http\Controllers\KnowledgeBaseChatController;
 use App\Models\Application\InsightsInteraction;
 use App\User;
@@ -200,13 +201,13 @@ describe(KnowledgeBaseChatController::class, function () {
             ->create();
 
         $interaction->messages()->create([
-            'role' => \App\Insights\Enums\Role::User,
+            'role' => Role::User,
             'content' => 'What are my options?',
             'llm_input' => 'Enhanced prompt: What are my options? [Context: Previous RAG results...]',
         ]);
 
         $interaction->messages()->create([
-            'role' => \App\Insights\Enums\Role::Assistant,
+            'role' => Role::Assistant,
             'content' => 'Here are some options for you.',
         ]);
 

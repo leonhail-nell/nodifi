@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\StateMethods\Traits;
 
+use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\HybridOptionTenant;
 
@@ -11,7 +12,7 @@ trait B2bEnableSubmitMethod
 
     protected function b2bEnableSubmit()
     {
-        /** @var \App\Models\Application\Application */
+        /** @var Application */
         $application = $this->app;
 
         $allPreviousStepsAreValid = $this->allPreviousStepsAreValid();

@@ -30,7 +30,7 @@ final class GetPipelineRequest extends FormRequest
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\User>
+     * @return Collection<User>
      */
     public function users(): Collection
     {

@@ -15,7 +15,7 @@ use Laravel\Passport\Client as PassportClient;
 class Client extends PassportClient
 {
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Application\Group, $this>
+     * @return BelongsToMany<Group, $this>
      */
     public function groups(): BelongsToMany
     {

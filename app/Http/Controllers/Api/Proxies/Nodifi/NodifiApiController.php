@@ -99,7 +99,7 @@ abstract class NodifiApiController extends Controller
 
     public function nodAPICall()
     {
-        /** @var \GuzzleHttp\Client $client */
+        /** @var Client $client */
         $client = App::make(Client::class);
         $url = $this->nodifi_api_url.'/v1/'.$this->apiRouteNOD;
 

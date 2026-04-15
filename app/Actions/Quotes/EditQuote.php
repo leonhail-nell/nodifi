@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Quotes;
 
+use App\Data\Quotes\ResultData;
 use App\Enums\FinancialMethod;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\ElectricVehicle;
@@ -19,11 +20,12 @@ use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
 use DateTimeInterface;
+use Spatie\LaravelData\DataCollection;
 
 class EditQuote
 {
     /**
-     * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\Quotes\ResultData>
+     * @return DataCollection<array-key, ResultData>
      */
     public function __invoke(
         QuoteSetting $quoteSetting,

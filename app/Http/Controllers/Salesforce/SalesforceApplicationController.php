@@ -9,6 +9,7 @@ use App\Models\Application\Application;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class SalesforceApplicationController extends Controller
 {
@@ -27,7 +28,7 @@ class SalesforceApplicationController extends Controller
     }
 
     /**
-     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     * @throws HttpException
      */
     private function ensureApplicationExists(): void
     {
@@ -46,7 +47,7 @@ class SalesforceApplicationController extends Controller
     }
 
     /**
-     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     * @throws HttpException
      */
     private function ensureUserCanAccessApplication(): void
     {

@@ -6,6 +6,7 @@ namespace Tests\Unit\Documents;
 
 use App\Documents\DataTransferObjects\Loan;
 use App\Enums\LenderSlug;
+use App\Models\Application\Application;
 use App\Models\Application as Models;
 use App\Models\Application\Lender;
 use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
@@ -36,8 +37,8 @@ it('can download a credit proposal disclosure', function () {
     $this->freezeTime();
     Date::setTestNow('2023-11-01 09:30:11');
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->consumerIndividual()->owned()->targetAssister()->create();
+    /** @var Application */
+    $application = Application::factory()->consumerIndividual()->owned()->targetAssister()->create();
     $owner = $application->owner;
     $owner->update([
         'username' => 'LMAF.070572',

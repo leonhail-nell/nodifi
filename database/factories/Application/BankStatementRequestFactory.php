@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace Database\Factories\Application;
 
 use App\Models\Application\Application;
+use App\Models\Application\BankStatementRequest;
 use App\Models\Application\Person;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\BankStatementRequest>
+ * @extends Factory<BankStatementRequest>
  */
 class BankStatementRequestFactory extends Factory
 {

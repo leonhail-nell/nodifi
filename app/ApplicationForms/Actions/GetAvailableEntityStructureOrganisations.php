@@ -22,7 +22,7 @@ final readonly class GetAvailableEntityStructureOrganisations
     private const int LIMIT = 100;
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \stdClass>|\Illuminate\Support\Collection<array-key, Business>
+     * @return Collection<array-key, \stdClass>|Collection<array-key, Business>
      */
     public function __invoke(
         Application $application,
@@ -101,8 +101,8 @@ final readonly class GetAvailableEntityStructureOrganisations
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, int>  $excludedBusinessIds
-     * @return \Illuminate\Support\Collection<array-key, \stdClass>
+     * @param  Collection<array-key, int>  $excludedBusinessIds
+     * @return Collection<array-key, \stdClass>
      */
     private function getNewCrmOrganisations(
         Application $application,
@@ -223,7 +223,7 @@ final readonly class GetAvailableEntityStructureOrganisations
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, int>
+     * @return Collection<array-key, int>
      */
     private function getExcludedBusinessIds(Application $application, ?Part $parentPart, ?string $partKindId = null): Collection
     {

@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class NowFinanceBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\NowFinanceBaseRate>
+     * @var class-string<Models\NowFinanceBaseRate>
      */
     public static $model = Models\NowFinanceBaseRate::class;
 

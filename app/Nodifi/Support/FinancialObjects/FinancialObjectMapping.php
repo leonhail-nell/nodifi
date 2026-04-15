@@ -9,6 +9,7 @@ use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Kinds\Kind;
 use Illuminate\Support\Collection;
 
 final readonly class FinancialObjectMapping
@@ -57,7 +58,7 @@ final readonly class FinancialObjectMapping
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Nodifi\Enum\Kinds\Kind>
+     * @return Collection<array-key, Kind>
      */
     public function validKinds(): Collection
     {
@@ -66,7 +67,7 @@ final readonly class FinancialObjectMapping
             ->map($this->stringToKind(...));
     }
 
-    private function stringToKind(string $kindId): Kinds\Kind
+    private function stringToKind(string $kindId): Kind
     {
         return Kinds\Asset::tryFrom($kindId)
             ?: Kinds\Expense::tryFrom($kindId)

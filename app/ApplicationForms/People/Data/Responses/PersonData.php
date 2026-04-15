@@ -21,7 +21,7 @@ class PersonData extends Data
         public CitizenshipInformationData $citizenshipInformation,
         public IdInformationData $idInformation,
         public CreditInformationData $creditInformation,
-        /** @var \App\Equifax\Data\ProductData[] $availableReports */
+        /** @var ProductData[] $availableReports */
         public array $availableReports = [],
         public ?LinkedIndividualData $linkedIndividual = null,
     ) {}

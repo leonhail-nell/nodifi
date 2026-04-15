@@ -9,7 +9,7 @@ use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
-#[Typescript]
+#[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum FinancialMethod: string
 {

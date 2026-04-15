@@ -15,7 +15,7 @@ class UpdateReferralFee
     public function __invoke(
         ReferralHub $referralHub,
         User $user,
-        /** @var array<\App\ReferralHubs\Data\ReferralFees\ReferralFeeData> $referralFees */
+        /** @var array<ReferralFeeData> $referralFees */
         array $referralFees,
     ): ReferralHub {
         Gate::forUser($user)

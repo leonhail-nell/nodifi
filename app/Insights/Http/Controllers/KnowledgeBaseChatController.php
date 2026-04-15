@@ -49,7 +49,7 @@ final readonly class KnowledgeBaseChatController
 
         $queries = $this->decomposeQuery->__invoke($request->input('content'), $interaction);
 
-        /** @var \App\Nodifi\BrokerBible\Enums\ApplicationType $applicationType */
+        /** @var ApplicationType $applicationType */
         $applicationType = $interaction->application_types?->first() ?? ApplicationType::ConsumerAsset;
 
         $retrieveResults = $this->retrieveQueries->__invoke(

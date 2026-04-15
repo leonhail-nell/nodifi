@@ -44,7 +44,7 @@ class SMSStatusRequest extends Request implements HasBody
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\SMS\Data\SaloonResponses\SmsMagicStatus>
+     * @return Collection<array-key, SmsMagicStatus>
      */
     public function createDtoFromResponse(SaloonResponse $response): Collection
     {

@@ -10,6 +10,7 @@ use App\IntroducerApi\Http\Controllers\CreateIntroducerReferralController;
 use App\Leads\Enum\State;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Passport\Client;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Form;
@@ -49,7 +50,7 @@ describe(CreateIntroducerReferralController::class, function () {
     });
 
     it('shows validation errors if provided details are not valid', function () {
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [
@@ -90,7 +91,7 @@ describe(CreateIntroducerReferralController::class, function () {
     });
 
     it('rejects a referral when the introducer group has no destination group configured', function () {
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [
@@ -126,7 +127,7 @@ describe(CreateIntroducerReferralController::class, function () {
     });
 
     it('allows the submission of an introducer referral', function () {
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = test()->createClient();
 
         Passport::actingAsClient(client: $client, scopes: [

@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 trait HasFinancedGoods
 {
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Purchase>  $purchases
+     * @param  Collection<array-key, Purchase>  $purchases
      */
     public static function fromPurchases(Collection $purchases): static
     {

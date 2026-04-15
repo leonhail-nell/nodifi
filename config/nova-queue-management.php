@@ -1,20 +1,23 @@
 <?php
 
+use Kaiserkiwi\NovaQueueManagement\Models\FailedJob;
+use Kaiserkiwi\NovaQueueManagement\Models\Job;
+
 return [
     /**
      * Used models.
      */
     'models' => [
-        'job' => \Kaiserkiwi\NovaQueueManagement\Models\Job::class,
-        'failed_job' => \Kaiserkiwi\NovaQueueManagement\Models\FailedJob::class,
+        'job' => Job::class,
+        'failed_job' => FailedJob::class,
     ],
 
     /**
      * Resources used by Nova.
      */
     'resources' => [
-        'job' => \Kaiserkiwi\NovaQueueManagement\Resources\Job::class,
-        'failed_job' => \Kaiserkiwi\NovaQueueManagement\Resources\FailedJob::class,
+        'job' => Kaiserkiwi\NovaQueueManagement\Resources\Job::class,
+        'failed_job' => Kaiserkiwi\NovaQueueManagement\Resources\FailedJob::class,
     ],
 
     /**

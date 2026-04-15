@@ -7,6 +7,7 @@ namespace App\Enablement\Http\Controllers;
 use App\Actions\Applications\SubmitToLender;
 use App\Data\Applications\LenderSubmissionData;
 use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
@@ -24,7 +25,7 @@ class SubmitToLenderController
             user: $request->authenticatedUser(),
         );
 
-        /** @var \App\Models\Application\LenderSubmission $lenderSubmission */
+        /** @var LenderSubmission $lenderSubmission */
         $lenderSubmission = $application->lenderSubmission;
 
         return LenderSubmissionData::fromLenderSubmission($lenderSubmission);

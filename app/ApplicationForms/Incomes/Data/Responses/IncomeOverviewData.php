@@ -27,9 +27,9 @@ final class IncomeOverviewData extends Data
         public readonly string $totalEmploymentHistory,
         public readonly bool $hasSufficientEmploymentHistory,
         public readonly Money $totalMonthlyIncome,
-        /** @var \App\ApplicationForms\Incomes\Data\Responses\IncomeData[] $currentIncomes */
+        /** @var IncomeData[] $currentIncomes */
         public readonly array $currentIncomes,
-        /** @var \App\ApplicationForms\Incomes\Data\Responses\IncomeData[] $previousIncomes */
+        /** @var IncomeData[] $previousIncomes */
         public readonly array $previousIncomes,
     ) {}
 
@@ -47,7 +47,7 @@ final class IncomeOverviewData extends Data
     }
 
     /**
-     * @return \App\ApplicationForms\Incomes\Data\Responses\IncomeData[]
+     * @return IncomeData[]
      */
     private static function currentIncomeData(Person $person): array
     {
@@ -92,7 +92,7 @@ final class IncomeOverviewData extends Data
     }
 
     /**
-     * @return \App\ApplicationForms\Incomes\Data\Responses\IncomeData[]
+     * @return IncomeData[]
      */
     private static function previousIncomeData(Person $person): array
     {

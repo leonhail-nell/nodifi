@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Calculators\Data\FinancialAnalysis;
 
 use App\Calculators\FinancialScorecards\Concerns\ValidatesConsecutiveYears;
+use App\Calculators\FinancialScorecards\Data\BusinessValuation;
 use App\Calculators\FinancialScorecards\Data\BusinessValuationData;
 use App\Calculators\FinancialScorecards\Data\Period;
 use App\Data\Data;
@@ -22,7 +23,7 @@ class BusinessValueData extends Data
     public readonly Money $indicativeValuationAveEbitda;
 
     /**
-     * @param  \Spatie\LaravelData\Attributes\DataCollectionOf<\App\Calculators\FinancialScorecards\Data\BusinessValuation>  $data
+     * @param  DataCollectionOf<BusinessValuation>  $data
      */
     public function __construct(
         public string $comments,

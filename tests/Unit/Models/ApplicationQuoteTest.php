@@ -16,7 +16,7 @@ uses(TenantedTestCase::class);
 
 describe(ApplicationQuote::class, function () {
     it('does not load standalone lender comparison', function () {
-        /** @var \App\Models\Application\ApplicationQuote */
+        /** @var ApplicationQuote */
         $quote = ApplicationQuote::factory()
             ->for(QuoteSetting::factory()->standalone(), 'lenderComparison')
             ->createOne();

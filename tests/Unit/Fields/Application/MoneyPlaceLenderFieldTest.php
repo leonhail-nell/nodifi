@@ -18,7 +18,7 @@ it('handles null lender field', function () {
 });
 
 it('can access lender field data', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->make([
         'lender' => [
             'moneyPlace' => [

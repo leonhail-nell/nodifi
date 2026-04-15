@@ -13,6 +13,8 @@ use Dedoc\Scramble\Support\Generator\Types\IntegerType;
 use Dedoc\Scramble\Support\Generator\Types\ObjectType;
 use Dedoc\Scramble\Support\Generator\Types\StringType;
 use Dedoc\Scramble\Support\RouteInfo;
+use GuzzleHttp\Psr7\ServerRequest;
+use League\OAuth2\Server\Exception\OAuthServerException;
 
 class LaravelPassportOperationExtension extends OperationExtension
 {
@@ -56,8 +58,8 @@ class LaravelPassportOperationExtension extends OperationExtension
             );
 
             $passportExceptions = [
-                \League\OAuth2\Server\Exception\OAuthServerException::invalidClient(new \GuzzleHttp\Psr7\ServerRequest($operation->method, $operation->path)),
-                \League\OAuth2\Server\Exception\OAuthServerException::invalidCredentials(),
+                OAuthServerException::invalidClient(new ServerRequest($operation->method, $operation->path)),
+                OAuthServerException::invalidCredentials(),
             ];
 
             foreach ($passportExceptions as $passportException) {

@@ -21,7 +21,7 @@ class MockGatewayServiceProvider extends ServiceProvider
         collect(config('mock-gateways.integrations', []))
             ->filter(fn (array $config) => $config['enabled'] ?? false)
             ->each(function (array $config, string $integrationName) {
-                /** @var array{'enabled': bool, 'log_requests'?: bool, 'strict_mode'?: bool, 'handlers'?: array<class-string<\App\Gateways\Contracts\MockHandlerInterface>>}  $config */
+                /** @var array{'enabled': bool, 'log_requests'?: bool, 'strict_mode'?: bool, 'handlers'?: array<class-string<MockHandlerInterface>>}  $config */
                 $this->registerHandlersForIntegration($integrationName, $config);
             });
     }
@@ -29,7 +29,7 @@ class MockGatewayServiceProvider extends ServiceProvider
     /**
      * Register mock handlers for a specific integration.
      *
-     * @param  array{'enabled': bool, 'log_requests'?: bool, 'strict_mode'?: bool, 'handlers'?: array<class-string<\App\Gateways\Contracts\MockHandlerInterface>>}  $config  The integration configuration array
+     * @param  array{'enabled': bool, 'log_requests'?: bool, 'strict_mode'?: bool, 'handlers'?: array<class-string<MockHandlerInterface>>}  $config  The integration configuration array
      */
     private function registerHandlersForIntegration(string $integrationName, array $config): void
     {

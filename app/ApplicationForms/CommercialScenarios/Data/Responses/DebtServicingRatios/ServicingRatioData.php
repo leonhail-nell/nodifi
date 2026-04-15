@@ -26,7 +26,7 @@ class ServicingRatioData extends Data
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, string>  $values
+     * @param  Collection<array-key, string>  $values
      * @param  string[]  $years
      */
     public static function fromServicingRatios(Collection $values, array $years, string $type): self

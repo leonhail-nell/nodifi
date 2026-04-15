@@ -22,7 +22,7 @@ class ScoreData extends Data
     ) {}
 
     /**
-     * @return \Spatie\LaravelData\DataCollection<array-key, \App\Equifax\Data\ScoreSeeker\Responses\ScoreData>
+     * @return DataCollection<array-key, ScoreData>
      */
     public static function fromArray(array $result): DataCollection
     {
@@ -46,7 +46,7 @@ class ScoreData extends Data
     }
 
     /**
-     * @throws \App\Equifax\Exceptions\EquifaxClientException
+     * @throws EquifaxClientException
      */
     private static function ensureValidResponse(array $result)
     {

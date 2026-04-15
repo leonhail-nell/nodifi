@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\Wisr\Requests;
 
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
+use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Models\Application\LenderSubmission;
@@ -19,7 +20,7 @@ final class DraftLoanApplicationRequest extends AuthenticatedLenderRequest imple
 
     protected ?string $connector = WisrConnector::class;
 
-    /** @var \App\Lenders\Integrations\Wisr\Credentials\Wisr */
+    /** @var Wisr */
     protected Credentials $credentials;
 
     protected Method $method = Method::PUT;

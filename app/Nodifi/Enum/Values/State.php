@@ -35,7 +35,7 @@ class State extends Value
     use MakeWhenFilled;
 
     /**
-     * @throws \InvalidArgumentException
+     * @throws InvalidArgumentException
      */
     public static function fromAbbreviation(?string $state): ?self
     {

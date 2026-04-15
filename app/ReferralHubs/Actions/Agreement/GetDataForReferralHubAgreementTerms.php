@@ -9,6 +9,7 @@ use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\MyCRM\MyCrm;
 use App\ReferralHubs\Rules\Ruleset;
+use App\User;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Validator;
 use RuntimeException;
@@ -18,12 +19,12 @@ class GetDataForReferralHubAgreementTerms
     public function __construct(protected MyCrm $mycrm) {}
 
     /**
-     * @throws \RuntimeException
+     * @throws RuntimeException
      */
     public function __invoke(ReferralHub $broker, Group $referrer): array
     {
         throw_if(
-            /** @var \App\User|null $primaryBroker */
+            /** @var User|null $primaryBroker */
             is_null($primaryBroker = $broker->group->referralAgreementExecutors()->first()),
             new RuntimeException(sprintf('Referral Hub Group `%s` does not have a primary broker to look up credit license information', $broker->id))
         );

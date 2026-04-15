@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 use App\Enums\CreditProposalDisclosureStatus;
+use App\Models\Application\Application;
 use App\Models\Application as Models;
 use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use Illuminate\Http\Response;
@@ -9,8 +10,8 @@ use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
-use Saloon\Laravel\Facades\Saloon;
 
+use Saloon\Laravel\Facades\Saloon;
 use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
@@ -26,7 +27,7 @@ it('can generate a credit proposal disclosure for a person', function () {
 
     Queue::fake();
 
-    $application = Models\Application::factory()
+    $application = Application::factory()
         ->consumerIndividual()
         ->owned()
         ->has(Models\Loan::factory()->pepper())
@@ -74,8 +75,8 @@ it('ensures user has access to generate disclosure', function (string $user, int
 
     Queue::fake();
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->consumerIndividual()
         ->owned()
         ->has(Models\CreditProposalDisclosure::factory()->current())
@@ -114,8 +115,8 @@ it('allows group app manager with access', function () {
 
     Passport::actingAs($actor = $this->resolveActor('group_app_manager'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->consumerIndividual()
         ->owned()
         ->has(Models\CreditProposalDisclosure::factory()->current())
@@ -144,8 +145,8 @@ it('allows group app manager with access', function () {
 it('disallows regular group user', function () {
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->owned()
         ->has(Models\CreditProposalDisclosure::factory()->current())
         ->has(Models\Loan::factory()->pepper())
@@ -178,8 +179,8 @@ it('allows application owner to update credit proposal disclosure', function () 
 
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->consumerIndividual()
         ->owned()
         ->has(Models\CreditProposalDisclosure::factory()->current())
@@ -215,8 +216,8 @@ it('allows application user to update credit proposal disclosure', function () {
 
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->consumerIndividual()
         ->has(Models\CreditProposalDisclosure::factory()->current())
         ->has(Models\Loan::factory()->pepper())
@@ -244,8 +245,8 @@ it('allows application user to update credit proposal disclosure', function () {
 test('a user cannot update credit proposal disclosure for another application', function () {
     Passport::actingAs($this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->has(Models\CreditProposalDisclosure::factory())
         ->has(Models\Loan::factory()->pepper())
         ->owned()
@@ -270,8 +271,8 @@ it('does not duplicate a current credit disclosure', function () {
 
     Queue::fake();
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->consumerIndividual()
         ->has(Models\CreditProposalDisclosure::factory([
             'tmd_client_fit' => null,

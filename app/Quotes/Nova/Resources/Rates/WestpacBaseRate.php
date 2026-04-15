@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class WestpacBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\WestpacBaseRate>
+     * @var class-string<Models\WestpacBaseRate>
      */
     public static $model = Models\WestpacBaseRate::class;
 

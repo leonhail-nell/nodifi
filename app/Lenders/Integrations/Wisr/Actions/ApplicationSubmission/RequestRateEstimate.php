@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission;
 
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\Response\StartLoanApplication;
 use App\Lenders\Integrations\Wisr\Exceptions\RateEstimateException;
 use App\Lenders\Integrations\Wisr\Requests\RequestRateEstimateRequest;
 use Illuminate\Support\Facades\Log;
@@ -12,11 +13,11 @@ use Illuminate\Support\Facades\Log;
 final class RequestRateEstimate extends ApplicationSubmission
 {
     /**
-     * @throws \App\Lenders\Integrations\Wisr\Exceptions\RateEstimateException
+     * @throws RateEstimateException
      */
     public function execute(): void
     {
-        /** @var \App\Lenders\Integrations\Wisr\DataTransferObjects\Response\StartLoanApplication */
+        /** @var StartLoanApplication */
         $response = $this->traveler->sendRequest(
             RequestRateEstimateRequest::make($this->traveler->getLenderSubmission())
         );

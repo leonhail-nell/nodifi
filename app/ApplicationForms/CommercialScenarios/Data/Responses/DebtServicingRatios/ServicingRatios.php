@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\CommercialScenarios\Data\Responses\DebtServicingRatios;
 
+use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ExistingServicingRatios;
+use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ProposedServicingRatios;
 use App\Data\Data;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
@@ -21,7 +23,7 @@ class ServicingRatios extends Data
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ExistingServicingRatios>  $existingServicingRatios
+     * @param  Collection<array-key, ExistingServicingRatios>  $existingServicingRatios
      * @param  string[]  $years
      */
     public static function fromExistingServicingRatios(Collection $existingServicingRatios, array $years): self
@@ -49,7 +51,7 @@ class ServicingRatios extends Data
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ProposedServicingRatios>  $proposedServicingRatios
+     * @param  Collection<array-key, ProposedServicingRatios>  $proposedServicingRatios
      * @param  string[]  $years
      */
     public static function fromProposedServicingRatios(Collection $proposedServicingRatios, array $years): self

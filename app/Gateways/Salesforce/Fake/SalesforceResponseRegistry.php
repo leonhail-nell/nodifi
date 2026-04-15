@@ -12,7 +12,7 @@ use Saloon\Http\PendingRequest;
 
 class SalesforceResponseRegistry implements ResponseRegistryInterface
 {
-    /** @var array<class-string<\App\Gateways\Contracts\MockResponseInterface>> */
+    /** @var array<class-string<MockResponseInterface>> */
     private array $responses = [
         // Auth responses (highest priority for specific cases)
         Responses\AuthExpiredResponse::class,

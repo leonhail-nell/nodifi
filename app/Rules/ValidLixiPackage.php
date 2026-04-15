@@ -15,7 +15,7 @@ class ValidLixiPackage implements ValidationRule, ValidatorAwareRule
     /**
      * The validator instance.
      *
-     * @var \Illuminate\Validation\Validator
+     * @var Validator
      */
     protected $validator;
 

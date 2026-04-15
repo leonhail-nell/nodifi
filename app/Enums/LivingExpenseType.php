@@ -104,7 +104,7 @@ enum LivingExpenseType: string
         };
     }
 
-    /** @return \Illuminate\Support\Collection<self> */
+    /** @return Collection<self> */
     public static function propertyExpenses(): Collection
     {
         return collect([
@@ -116,7 +116,7 @@ enum LivingExpenseType: string
         ]);
     }
 
-    /** @return \Illuminate\Support\Collection<self> */
+    /** @return Collection<self> */
     public static function utilitiesAndCommunications(): Collection
     {
         return collect([
@@ -128,7 +128,7 @@ enum LivingExpenseType: string
         ]);
     }
 
-    /** @return \Illuminate\Support\Collection<self> */
+    /** @return Collection<self> */
     public static function insurances(): Collection
     {
         return collect([
@@ -141,7 +141,7 @@ enum LivingExpenseType: string
         ]);
     }
 
-    /** @return \Illuminate\Support\Collection<self> */
+    /** @return Collection<self> */
     public static function education(): Collection
     {
         return collect([
@@ -152,7 +152,7 @@ enum LivingExpenseType: string
         ]);
     }
 
-    /** @return \Illuminate\Support\Collection<self> */
+    /** @return Collection<self> */
     public static function vehicleRunningCosts(): Collection
     {
         return collect([
@@ -165,7 +165,7 @@ enum LivingExpenseType: string
         ]);
     }
 
-    /** @return \Illuminate\Support\Collection<self> */
+    /** @return Collection<self> */
     public static function otherGeneralLiving(): Collection
     {
         return collect([

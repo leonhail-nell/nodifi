@@ -24,13 +24,13 @@ it('associates occupancies with an application', function () {
 
     $traveler->setFamResource(
         'Address_3726633',
-        /** @var \App\Models\Application\Address $address */
+        /** @var Address $address */
         ($address = $application->addresses()->save(Address::factory()->make()))->getKey()
     );
 
     $traveler->setFamResource(
         'Family_5163105',
-        /** @var \App\Models\Application\Person $person */
+        /** @var Person $person */
         ($person = $application->people()->save(Person::factory()->make()))->getKey()
     );
 
@@ -54,13 +54,13 @@ it('associates previous occupancies with an application', function () {
 
     $traveler->setFamResource(
         'x8248da319c2',
-        /** @var \App\Models\Application\Address $address */
+        /** @var Address $address */
         ($address = $application->addresses()->save(Address::factory()->make()))->getKey()
     );
 
     $traveler->setFamResource(
         'x509c626a1c2811ecaaea0242a',
-        /** @var \App\Models\Application\Person $person */
+        /** @var Person $person */
         ($person = $application->people()->save(Person::factory()->make()))->getKey()
     );
 
@@ -84,13 +84,13 @@ it('associates prior occupancies with an application', function () {
 
     $traveler->setFamResource(
         'x8248da319c3',
-        /** @var \App\Models\Application\Address $address */
+        /** @var Address $address */
         ($address = $application->addresses()->save(Address::factory()->make()))->getKey()
     );
 
     $traveler->setFamResource(
         'x509c626a1c2811ecaaea0242a',
-        /** @var \App\Models\Application\Person $person */
+        /** @var Person $person */
         ($person = $application->people()->save(Person::factory()->make()))->getKey()
     );
 
@@ -115,14 +115,14 @@ it('does not duplicate previous addresses', function () {
     foreach (['Address_6460461', 'Address_6460323', 'Address_6460461', 'Address_6460323'] as $addressId) {
         $traveler->setFamResource(
             $addressId,
-            /** @var \App\Models\Application\Address $address */
+            /** @var Address $address */
             ($address = $application->addresses()->save(Address::factory()->make()))->getKey()
         );
     }
 
     $traveler->setFamResource(
         'Family_5163101',
-        /** @var \App\Models\Application\Person $person */
+        /** @var Person $person */
         ($person = $application->people()->save(Person::factory()->make()))->getKey()
     );
 

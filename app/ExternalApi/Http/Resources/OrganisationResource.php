@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\ExternalApi\Http\Resources;
 
+use App\Enums\TrustType;
+use App\ExternalApi\Enums\Business;
 use App\Models\Application\Group;
 use App\Models\Crm\Organisation;
 use App\Salesforce\Data\AccountData;
@@ -16,7 +18,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * Represents an organisation in the CRM system, either from CRM or Salesforce.
  *
- * @mixin \App\Models\Crm\Organisation
+ * @mixin Organisation
  */
 class OrganisationResource extends JsonResource
 {
@@ -78,14 +80,14 @@ class OrganisationResource extends JsonResource
             /**
              * The organisation's entity type.
              *
-             * @var \App\ExternalApi\Enums\Business
+             * @var Business
              */
             'entityType' => $this->organisation_type->label,
 
             /**
              * The type of trust (if entityType is Trust).
              *
-             * @var \App\Enums\TrustType
+             * @var TrustType
              */
             'trustType' => $this->trust_type?->value,
 

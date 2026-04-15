@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Date;
 final readonly class ContactData
 {
     /**
-     * @param  \App\Salesforce\Data\CampaignData[]  $campaigns
+     * @param  CampaignData[]  $campaigns
      */
     public function __construct(
         public string $id,

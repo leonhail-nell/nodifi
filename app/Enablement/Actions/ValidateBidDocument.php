@@ -11,11 +11,13 @@ use App\Enums\Settlement;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
+use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\PartTree\PartTree;
+use Illuminate\Validation\ValidationException;
 use Validator;
 
 class ValidateBidDocument
@@ -23,11 +25,11 @@ class ValidateBidDocument
     public function __construct(private GetBrokerDetails $getBrokerDetails) {}
 
     /**
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
     public function __invoke(Application $application): void
     {
-        /** @var \App\Models\Application\Loan $loan */
+        /** @var Loan $loan */
         $loan = $application->loan()->firstOrFail();
         $secondaryLender = $application->bid?->alternative_lender;
         $bid = $application->bid;

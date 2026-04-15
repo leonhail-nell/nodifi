@@ -17,7 +17,7 @@ uses(TenantedTestCase::class);
 it('returns the applications structures, businesses, and people', function () {
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()
         ->owned($actor)
         ->commercialEntity()

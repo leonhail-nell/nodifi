@@ -19,6 +19,7 @@ use App\Nodifi\Enum\Values\AppLoanType;
 use App\User;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
+use Spatie\Activitylog\Models\Activity;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\actingAs;
@@ -644,7 +645,7 @@ describe('activity log view tracking', function () {
             ]))
             ->assertOk();
 
-        $activity = \Spatie\Activitylog\Models\Activity::query()
+        $activity = Activity::query()
             ->where('event', 'viewed')
             ->where('subject_type', $application->getMorphClass())
             ->where('subject_id', $application->id)
@@ -668,7 +669,7 @@ describe('activity log view tracking', function () {
         ]))
             ->assertOk();
 
-        $activity = \Spatie\Activitylog\Models\Activity::query()
+        $activity = Activity::query()
             ->where('event', 'viewed')
             ->where('subject_type', $application->getMorphClass())
             ->where('subject_id', $application->id)
@@ -699,7 +700,7 @@ describe('activity log view tracking', function () {
             ->getJson(route('api.v2.applications.show', ['application' => $application->guid]))
             ->assertOk();
 
-        $activities = \Spatie\Activitylog\Models\Activity::query()
+        $activities = Activity::query()
             ->where('event', 'viewed')
             ->where('subject_type', $application->getMorphClass())
             ->where('subject_id', $application->id)

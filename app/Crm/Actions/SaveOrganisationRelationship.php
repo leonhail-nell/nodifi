@@ -15,7 +15,7 @@ use Illuminate\Support\Collection;
 class SaveOrganisationRelationship
 {
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Crm\Individual>  $keyIndividuals
+     * @param  Collection<array-key, Individual>  $keyIndividuals
      */
     public function __invoke(
         Organisation $organisation,
@@ -67,7 +67,7 @@ class SaveOrganisationRelationship
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Crm\Individual>  $keyIndividuals
+     * @param  Collection<array-key, Individual>  $keyIndividuals
      */
     public function asRelatedEntity(
         Organisation $organisation,
@@ -85,7 +85,7 @@ class SaveOrganisationRelationship
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Crm\Individual>  $keyIndividuals
+     * @param  Collection<array-key, Individual>  $keyIndividuals
      */
     public function asProfessionalContact(
         Organisation $organisation,
@@ -123,7 +123,7 @@ class SaveOrganisationRelationship
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Crm\Individual>  $keyIndividuals
+     * @param  Collection<array-key, Individual>  $keyIndividuals
      */
     private function saveRelatedEntity(
         Organisation $organisation,
@@ -162,7 +162,7 @@ class SaveOrganisationRelationship
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Crm\Individual>  $keyIndividuals
+     * @param  Collection<array-key, Individual>  $keyIndividuals
      */
     private function saveProfessionalContact(
         Organisation $organisation,
@@ -201,7 +201,7 @@ class SaveOrganisationRelationship
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Crm\Individual>  $keyIndividuals
+     * @param  Collection<array-key, Individual>  $keyIndividuals
      */
     private function ensureKeyIndividualsAreAttachedToOrganisation(
         Organisation $organisation,

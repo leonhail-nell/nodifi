@@ -9,73 +9,74 @@ use App\Models\Application\Person;
 use App\Models\Crm\Individual;
 use App\Models\Crm\Organisation;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Kinds\Part;
 
 abstract class PartGroup
 {
     /**
-     * @return \App\Nodifi\Enum\Kinds\Part[]
+     * @return Part[]
      */
     public static function entityStructure(): array
     {
         return [
-            Kinds\Part::applicant(),
-            Kinds\Part::beneficialOwner(),
-            Kinds\Part::director(),
-            Kinds\Part::guarantor(),
-            Kinds\Part::nonBorrowingSpouse(),
-            Kinds\Part::partner(),
-            Kinds\Part::trustee(),
+            Part::applicant(),
+            Part::beneficialOwner(),
+            Part::director(),
+            Part::guarantor(),
+            Part::nonBorrowingSpouse(),
+            Part::partner(),
+            Part::trustee(),
         ];
     }
 
     /**
-     * @return \App\Nodifi\Enum\Kinds\Part[]
+     * @return Part[]
      */
     public static function connectedOrganisations(): array
     {
         return [
-            Kinds\Part::beneficialOwner(),
-            Kinds\Part::partner(),
-            Kinds\Part::trustee(),
-            Kinds\Part::director(),
+            Part::beneficialOwner(),
+            Part::partner(),
+            Part::trustee(),
+            Part::director(),
         ];
     }
 
     /**
-     * @return \App\Nodifi\Enum\Kinds\Part[]
+     * @return Part[]
      */
     public static function relatedEntities(): array
     {
         return [
-            Kinds\Part::solicitor(),
-            Kinds\Part::accountant(),
-            Kinds\Part::guarantor(),
+            Part::solicitor(),
+            Part::accountant(),
+            Part::guarantor(),
         ];
     }
 
     /**
-     * @return \App\Nodifi\Enum\Kinds\Part[]
+     * @return Part[]
      */
     public static function primaryContacts(): array
     {
         return [
-            Kinds\Part::keyContact(),
+            Part::keyContact(),
         ];
     }
 
     /**
-     * @return \App\Nodifi\Enum\Kinds\Part[]
+     * @return Part[]
      */
     public static function professionalContacts(): array
     {
         return [
-            Kinds\Part::solicitor(),
-            Kinds\Part::accountant(),
+            Part::solicitor(),
+            Part::accountant(),
         ];
     }
 
     /**
-     * @return \App\Nodifi\Enum\Kinds\Part[]
+     * @return Part[]
      */
     public static function validKindsFor(
         Individual|Organisation|Person|Business $parent,
@@ -92,29 +93,29 @@ abstract class PartGroup
         };
 
         $common = [
-            Kinds\Part::solicitor(),
-            Kinds\Part::accountant(),
-            Kinds\Part::guarantor(),
+            Part::solicitor(),
+            Part::accountant(),
+            Part::guarantor(),
         ];
 
         $parentToChildMap = match ($parentKind) {
             Kinds\Business::company()->value => match ($childKind) {
                 Kinds\Person::individual()->value => [
-                    Kinds\Part::director(),
-                    Kinds\Part::beneficialOwner(),
+                    Part::director(),
+                    Part::beneficialOwner(),
                 ],
                 default => [
-                    Kinds\Part::beneficialOwner(),
+                    Part::beneficialOwner(),
                 ],
             },
             Kinds\Business::trust()->value => match ($childKind) {
                 default => [
-                    Kinds\Part::trustee(),
-                    Kinds\Part::beneficialOwner(),
+                    Part::trustee(),
+                    Part::beneficialOwner(),
                 ],
             },
             Kinds\Business::partnership()->value => [
-                Kinds\Part::partner(),
+                Part::partner(),
             ],
             default => [],
         };

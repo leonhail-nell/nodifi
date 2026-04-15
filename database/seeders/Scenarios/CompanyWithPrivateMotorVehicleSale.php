@@ -7,6 +7,8 @@ use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum\CompanyType\CompanyTypeName;
 use App\Lenders\Integrations\Westpac\Enum\Industry;
 use App\Models\Application as Models;
+use App\Models\Application\Business;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -92,10 +94,10 @@ class CompanyWithPrivateMotorVehicleSale extends SubmissionScenarioSeeder
             ->save();
     }
 
-    private function scaffoldCompany(): Models\Business
+    private function scaffoldCompany(): Business
     {
-        /** @var \App\Models\Application\Business */
-        $company = tap(Models\Business::make([
+        /** @var Business */
+        $company = tap(Business::make([
             'kind_id' => (string) Kinds\Business::company(),
             'business_legal_name' => "John's Construction",
             'abn_number' => '19619419028',
@@ -136,10 +138,10 @@ class CompanyWithPrivateMotorVehicleSale extends SubmissionScenarioSeeder
         return $company;
     }
 
-    private function scaffoldDirector(): Models\Person
+    private function scaffoldDirector(): Person
     {
-        /** @var \App\Models\Application\Person */
-        $person = tap(Models\Person::make([
+        /** @var Person */
+        $person = tap(Person::make([
             'kind_id' => (string) Kinds\Person::individual(),
             'first_name' => 'John',
             'other_first_name' => 'Johns',

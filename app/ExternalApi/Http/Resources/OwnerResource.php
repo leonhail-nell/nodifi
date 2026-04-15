@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\ExternalApi\Http\Resources;
 
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * Owner resource for External API.
  *
- * @mixin \App\User
+ * @mixin User
  */
 class OwnerResource extends JsonResource
 {

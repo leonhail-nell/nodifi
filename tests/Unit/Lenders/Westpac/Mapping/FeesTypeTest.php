@@ -16,7 +16,7 @@ uses(
 )->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
 it('correctly maps fee type', function (Enum\FeesType $type, string $method) {
-    /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\FeesType */
+    /** @var FeesType */
     $dto = FeesType::$method(100);
 
     expect($dto->feesType)->toBe($type);

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Deals\Data\Responses;
 
+use App\Crm\Deals\Enum\DealRole;
 use App\Crm\Deals\Enum\RelatedContactType;
 use App\Data\Data;
 use App\Models\Crm\Individual;
@@ -19,9 +20,9 @@ final class RelatedContactData extends Data
         public readonly string $id,
         public readonly string $relatedContactId,
         public readonly RelatedContactType $relatedContactType,
-        /** @var \App\Crm\Deals\Data\Responses\IndividualData|\App\Crm\Deals\Data\Responses\OrganisationData $relatedContact */
+        /** @var IndividualData|OrganisationData $relatedContact */
         public readonly Data $relatedContact,
-        /** @var \App\Crm\Deals\Enum\DealRole[] $dealRoles */
+        /** @var DealRole[] $dealRoles */
         public readonly array $dealRoles = [],
     ) {}
 

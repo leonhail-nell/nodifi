@@ -54,7 +54,7 @@ class SearchResultData extends Data
     }
 
     /**
-     * @throws \App\Equifax\Ppsr\Exceptions\PpsrException
+     * @throws PpsrException
      */
     private static function ensureValidResponse(array $result, string $xml)
     {

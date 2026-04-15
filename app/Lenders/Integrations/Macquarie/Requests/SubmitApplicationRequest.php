@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\Macquarie\Requests;
 use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Macquarie\Connectors\MacquarieConnector;
+use App\Lenders\Integrations\Macquarie\Credentials\Macquarie;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Commercial\SubmitApplication as CommercialSubmitApplication;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Consumer\SubmitApplication as ConsumerSubmitApplication;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Quote;
@@ -22,7 +23,7 @@ final class SubmitApplicationRequest extends AuthenticatedLenderRequest implemen
 
     protected ?string $connector = MacquarieConnector::class;
 
-    /** @var \App\Lenders\Integrations\Macquarie\Credentials\Macquarie */
+    /** @var Macquarie */
     protected Credentials $credentials;
 
     protected Method $method = Method::POST;

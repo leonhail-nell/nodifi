@@ -21,7 +21,7 @@ final class LiabilityWithData extends Data
     ) {}
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\ApplicationForms\AssetsAndLiabilities\Data\LiabilityWithData>
+     * @return Collection<array-key, LiabilityWithData>
      */
     public static function fromSavePropertyRequest(
         SaveOwnerOccupiedPropertyRequest

@@ -12,7 +12,7 @@ use Throwable;
 final class SendLlmSpansRequestData
 {
     /**
-     * @param  \App\Integrations\Datadog\Data\Traces\SpanData[]  $spans
+     * @param  SpanData[]  $spans
      * @param  string[]|null  $tags
      */
     public function __construct(

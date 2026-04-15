@@ -9,7 +9,7 @@ class BrokerBibleOtherIncomeTestSeeder extends Seeder
 {
     public function run(): void
     {
-        /** @var \App\Models\Knowledge\Lender $lender */
+        /** @var Lender $lender */
         $lender = Lender::factory()->prime()->active()->create([
             'name' => 'The Prime Lender',
             'logo' => 'lender-logo-theprimelender',

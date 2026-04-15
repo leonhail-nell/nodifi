@@ -17,7 +17,7 @@ use Symfony\Component\HttpFoundation\Response;
 class ResolveLenderSpecifics
 {
     /**
-     * @param  iterable<\App\Enablement\DirectIntegrations\Contracts\LenderSpecifics>  $lenderSpecifics
+     * @param  iterable<LenderSpecifics>  $lenderSpecifics
      */
     public function __construct(
         private SupportedDirectIntegration $supportedDirectIntegration,
@@ -26,7 +26,7 @@ class ResolveLenderSpecifics
     ) {}
 
     /**
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(
         Request $request,

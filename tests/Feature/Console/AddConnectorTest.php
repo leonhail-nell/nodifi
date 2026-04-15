@@ -15,7 +15,7 @@ uses(
 )->group('Slow', 'Lenders', 'LenderConnectors');
 
 it('can add a new connector by user id', function (): void {
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = User::factory()->active()->create();
 
     $this
@@ -38,7 +38,7 @@ it('can add a new connector by user id', function (): void {
 });
 
 it('can add a new connector by user email', function (): void {
-    /** @var \App\User $user */
+    /** @var User $user */
     $user = User::factory()->active()->create([
         'email' => 'user@connector.test',
     ]);

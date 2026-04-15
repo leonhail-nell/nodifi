@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Documents\DataTransferObjects\Loan;
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Enums\LenderSlug;
+use App\Models\Application\Application;
 use App\Models\Application as Models;
 use Illuminate\Http\Response;
 use Laravel\Passport\Passport;
@@ -14,8 +15,8 @@ uses(TenantedTestCase::class)
     ->group('DocumentGeneration', 'DocumentGeneration-CreditProposalDisclosure');
 
 it('lists all credit proposal disclosures for an application', function () {
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->has(Models\Loan::factory()->pepper())->create();
+    /** @var Application */
+    $application = Application::factory()->has(Models\Loan::factory()->pepper())->create();
 
     $application
         ->creditProposalDisclosures()
@@ -57,8 +58,8 @@ it('lists all credit proposal disclosures for an application', function () {
 });
 
 it('ensures user has access to application', function (string $user, int $expected) {
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->create();
+    /** @var Application */
+    $application = Application::factory()->create();
 
     Passport::actingAs($this->resolveActor($user));
 
@@ -70,8 +71,8 @@ it('ensures user has access to application', function (string $user, int $expect
 it('allows group access manager with access', function () {
     Passport::actingAs($actor = $this->resolveActor('group_app_manager'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->create([
+    /** @var Application */
+    $application = Application::factory()->create([
         'group_id' => $actor->groups->first()->id,
     ]);
 
@@ -87,8 +88,8 @@ it('allows group access manager with access', function () {
 it('disallows regular group user', function () {
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->create([
+    /** @var Application */
+    $application = Application::factory()->create([
         'group_id' => $actor->groups->first()->id,
     ]);
 
@@ -104,8 +105,8 @@ it('disallows regular group user', function () {
 it('allows application owner to view', function () {
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->create([
+    /** @var Application */
+    $application = Application::factory()->create([
         'owner_user_id' => $actor->id,
     ]);
 
@@ -121,8 +122,8 @@ it('allows application owner to view', function () {
 it('allows application user to view', function () {
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->create([
+    /** @var Application */
+    $application = Application::factory()->create([
         'owner_user_id' => $actor->id,
     ]);
     $application->users()->attach($actor);
@@ -139,8 +140,8 @@ it('allows application user to view', function () {
 it('populates the lender name', function () {
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()->has(Models\Loan::factory()->pepper())->create();
+    /** @var Application */
+    $application = Application::factory()->has(Models\Loan::factory()->pepper())->create();
 
     $application->users()->attach($actor);
 

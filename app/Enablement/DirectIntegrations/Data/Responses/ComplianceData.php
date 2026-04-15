@@ -13,7 +13,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class ComplianceData extends Data
 {
     public function __construct(
-        /** @var \App\Enablement\Data\IndividualDetailsData[] $individuals */
+        /** @var IndividualDetailsData[] $individuals */
         public array $individuals,
     ) {}
 

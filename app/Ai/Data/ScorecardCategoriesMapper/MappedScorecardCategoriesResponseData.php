@@ -13,7 +13,7 @@ final readonly class MappedScorecardCategoriesResponseData
     use StructuredResponses;
 
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\Ai\Data\ScorecardCategoriesMapper\MappedScorecardYearData>  $data
+     * @param  Collection<int, MappedScorecardYearData>  $data
      */
     public function __construct(
         public Collection $data,

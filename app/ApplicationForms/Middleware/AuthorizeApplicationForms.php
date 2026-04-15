@@ -27,7 +27,7 @@ class AuthorizeApplicationForms
 
     public function handle(Request $request, Closure $next)
     {
-        /** @var \App\Models\Application\Application|null $application */
+        /** @var Application|null $application */
         $application = $request->route('application');
 
         throw_if(is_null($application), 'No application in context!');

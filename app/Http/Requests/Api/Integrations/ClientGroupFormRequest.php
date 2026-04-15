@@ -7,14 +7,16 @@ namespace App\Http\Requests\Api\Integrations;
 use App\Enums\RequestHeader;
 use App\Exceptions\ClientAuthorizationException;
 use App\Models\Application\Group;
+use App\Models\Passport\Client;
 use App\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
+use Laravel\Passport\Guards\TokenGuard;
 
 abstract class ClientGroupFormRequest extends FormRequest
 {
     /**
-     * @throws \App\Exceptions\ClientAuthorizationException
+     * @throws ClientAuthorizationException
      */
     public function authorize(): bool
     {
@@ -42,10 +44,10 @@ abstract class ClientGroupFormRequest extends FormRequest
 
     protected function groupAndUserAccessible(): bool
     {
-        /** @var \Laravel\Passport\Guards\TokenGuard */
+        /** @var TokenGuard */
         $guard = Auth::guard('api');
 
-        /** @var \App\Models\Passport\Client */
+        /** @var Client */
         $client = $guard->client();
 
         return $client->groups()

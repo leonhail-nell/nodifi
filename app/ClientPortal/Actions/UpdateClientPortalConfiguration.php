@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\ClientPortal\Actions;
 
+use App\ClientPortal\Data\BankStatementInput;
+use App\DocumentCollection\Data\Requests\SubjectData;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationUser;
 use App\Models\Application\Person;
@@ -17,9 +19,9 @@ final readonly class UpdateClientPortalConfiguration
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\ClientPortal\Data\BankStatementInput>  $bankStatementRequests
-     * @param  \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>  $individuals
-     * @param  \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>  $entities
+     * @param  Collection<int, BankStatementInput>  $bankStatementRequests
+     * @param  Collection<SubjectData>  $individuals
+     * @param  Collection<SubjectData>  $entities
      */
     public function __invoke(
         Application $application,

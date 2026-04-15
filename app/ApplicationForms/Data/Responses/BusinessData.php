@@ -33,7 +33,7 @@ class BusinessData extends Data
         public string $businessNotes,
         public ?AddressData $address,
         public string $financialScorecardId,
-        /** @var \App\Equifax\Data\ProductData[] $availableReports */
+        /** @var ProductData[] $availableReports */
         public array $availableReports = [],
         public ?LinkedOrganisationData $linkedOrganisation = null,
     ) {}

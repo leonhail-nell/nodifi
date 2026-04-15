@@ -26,7 +26,7 @@ class ProviderLoginController
     /**
      * Redirect the user to the Okta authentication page.
      *
-     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     * @throws HttpException
      */
     public function redirectToProvider(string $provider): RedirectResponse
     {
@@ -40,7 +40,7 @@ class ProviderLoginController
     /**
      * Obtain the user information from Okta.
      *
-     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     * @throws HttpException
      */
     public function handleProviderCallback(string $provider): RedirectResponse
     {
@@ -60,7 +60,7 @@ class ProviderLoginController
      *
      * This is a simple in_array check, where we currently only support one provider (Okta).
      *
-     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     * @throws HttpException
      */
     private function ensureValidProvider(string $provider): void
     {

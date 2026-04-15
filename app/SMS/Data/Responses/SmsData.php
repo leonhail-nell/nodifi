@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\SMS\Data\Responses;
 
 use App\Data\Data;
+use App\Models\Application\SmsMessage;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
@@ -23,7 +24,7 @@ class SmsData extends Data
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\SmsMessage>  $smsCollection
+     * @param  Collection<array-key, SmsMessage>  $smsCollection
      */
     public static function fromSmsMessages(Collection $smsCollection): self
     {
@@ -37,7 +38,7 @@ class SmsData extends Data
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\SmsMessage>  $smsCollection
+     * @param  Collection<array-key, SmsMessage>  $smsCollection
      */
     public static function fromIndividualSmsMessages(Collection $smsCollection): self
     {

@@ -23,7 +23,7 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Panel;
 
 /**
- * @mixin \App\Models\Application\Group
+ * @mixin Models\Group
  */
 class IntroducerGroup extends Resource
 {
@@ -36,7 +36,7 @@ class IntroducerGroup extends Resource
     ];
 
     /**
-     * @param  \Illuminate\Database\Eloquent\Builder<\App\Models\Application\Group>  $query
+     * @param  \Illuminate\Database\Eloquent\Builder<Models\Group>  $query
      */
     public static function indexQuery(NovaRequest $request, $query)
     {

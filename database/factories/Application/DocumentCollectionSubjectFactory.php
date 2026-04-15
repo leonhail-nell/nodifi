@@ -5,11 +5,12 @@ namespace Database\Factories\Application;
 use App\Models\Application\Business;
 use App\Models\Application\DocumentCollectionDocument;
 use App\Models\Application\DocumentCollectionRequest;
+use App\Models\Application\DocumentCollectionSubject;
 use App\Models\Application\Person;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\DocumentCollectionSubject>
+ * @extends Factory<DocumentCollectionSubject>
  */
 class DocumentCollectionSubjectFactory extends Factory
 {

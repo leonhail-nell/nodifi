@@ -257,7 +257,7 @@ it('can identify the type of a document collection document', function () {
 it('can check when a user should be notified of new document uploads', function () {
     $owner = User::factory()->active()->create();
 
-    /** @var \App\Models\Application\DocumentCollectionRequest $request */
+    /** @var DocumentCollectionRequest $request */
     $request1 = DocumentCollectionRequest::factory()
         ->withApplication(Application::factory()->owned($owner)->create())
         ->withSubject(DocumentCollectionSubject::factory()->withPerson()->withDocument()->create())

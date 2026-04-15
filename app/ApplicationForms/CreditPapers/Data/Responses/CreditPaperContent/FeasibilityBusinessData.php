@@ -16,7 +16,7 @@ class FeasibilityBusinessData extends Data
     public function __construct(
         public string $id,
         public string $name,
-        /** @var \App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperContent\FeasibilityCalculatorData[] $tools */
+        /** @var FeasibilityCalculatorData[] $tools */
         public array $tools,
         public bool $pageBreak = false,
     ) {}

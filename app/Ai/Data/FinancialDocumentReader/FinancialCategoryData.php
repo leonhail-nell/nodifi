@@ -10,8 +10,8 @@ use Illuminate\Support\Collection;
 final readonly class FinancialCategoryData
 {
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\Ai\Data\FinancialDocumentReader\FinancialCategoryData>|null  $categories
-     * @param  \Illuminate\Support\Collection<int, \App\Ai\Data\FinancialDocumentReader\FinancialValueData>  $values
+     * @param  Collection<int, FinancialCategoryData>|null  $categories
+     * @param  Collection<int, FinancialValueData>  $values
      */
     public function __construct(
         public string $title,

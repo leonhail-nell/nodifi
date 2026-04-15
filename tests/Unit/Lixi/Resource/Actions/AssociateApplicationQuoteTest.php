@@ -27,7 +27,7 @@ describe(AssociateApplicationQuote::class, function () {
         Arr::forget($fixture, 'Package.Content.Application.LoanDetails');
 
         $traveler = LixiTraveler::make()->setApplication(
-            /** @var \App\Models\Application\Application */
+            /** @var Application */
             $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($fixture));
 
@@ -44,7 +44,7 @@ describe(AssociateApplicationQuote::class, function () {
         $fixture = $this->fixture('lixi/package/loan-options-app-cctj0xq1ofa');
 
         $traveler = LixiTraveler::make()->setApplication(
-            /** @var \App\Models\Application\Application */
+            /** @var Application */
             $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($fixture));
 
@@ -75,7 +75,7 @@ describe(AssociateApplicationQuote::class, function () {
         $fixture = $this->fixture('lixi/package/loan-options-app-33lwzu6sxlk');
 
         $traveler = LixiTraveler::make()->setApplication(
-            /** @var \App\Models\Application\Application */
+            /** @var Application */
             $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($fixture));
 

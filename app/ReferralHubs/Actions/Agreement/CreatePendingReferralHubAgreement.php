@@ -19,7 +19,7 @@ class CreatePendingReferralHubAgreement
         User $user,
         Group $group,
         ReferralHub $referralHub,
-        /** @var \Spatie\LaravelData\DataCollection<\App\ReferralHubs\Data\ReferralFees\ReferralFeeData> $referralFees */
+        /** @var DataCollection<ReferralFeeData> $referralFees */
         DataCollection $referralFees,
     ): ReferralHubAgreement {
         $terms = $referralHub->terms()->mostRecent()->first() ?: ReferralHubAgreementTerms::default()->first();

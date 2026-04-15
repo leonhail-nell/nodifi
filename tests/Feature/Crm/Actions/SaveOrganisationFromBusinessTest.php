@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Crm\Actions\SaveOrganisationFromBusiness;
 use App\Crm\Organisations\Exceptions\UnacknowledgedDuplicateOrganisationException;
+use App\Enums\TrustType;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -18,7 +19,7 @@ it('can create a new organisation from a business', function () {
     $brokerGroup = Group::factory()->newcrm()->create();
     $application = Application::factory()->create();
 
-    $organisationKindId = \App\Nodifi\Enum\Kinds\Business::company()->value;
+    $organisationKindId = App\Nodifi\Enum\Kinds\Business::company()->value;
 
     $business = Business::factory()
         ->for($application)
@@ -69,7 +70,7 @@ it('throws when strict duplicates exist regardless of acknowledgement', function
     $business = Business::factory()
         ->for($application)
         ->create([
-            'kind_id' => \App\Nodifi\Enum\Kinds\Business::company()->value,
+            'kind_id' => App\Nodifi\Enum\Kinds\Business::company()->value,
             'business_legal_name' => 'Different Name Pty Ltd',
             'abn_number' => '12345678901',
             'business_phone_number' => null,
@@ -96,7 +97,7 @@ it('throws when allowable duplicates exist and not acknowledged', function () {
     $business = Business::factory()
         ->for($application)
         ->create([
-            'kind_id' => \App\Nodifi\Enum\Kinds\Business::company()->value,
+            'kind_id' => App\Nodifi\Enum\Kinds\Business::company()->value,
             'business_legal_name' => 'Acme Corporation Pty Ltd',
             'abn_number' => null,
             'acn_number' => null,
@@ -126,7 +127,7 @@ it('allows creation when allowable duplicates are acknowledged', function () {
     $business = Business::factory()
         ->for($application)
         ->create([
-            'kind_id' => \App\Nodifi\Enum\Kinds\Business::company()->value,
+            'kind_id' => App\Nodifi\Enum\Kinds\Business::company()->value,
             'business_legal_name' => 'Acme Corporation Pty Ltd',
             'abn_number' => null,
             'acn_number' => null,
@@ -151,7 +152,7 @@ it('creates address from business current address', function () {
     $business = Business::factory()
         ->for($application)
         ->create([
-            'kind_id' => \App\Nodifi\Enum\Kinds\Business::company()->value,
+            'kind_id' => App\Nodifi\Enum\Kinds\Business::company()->value,
             'business_legal_name' => 'Melbourne Business Pty Ltd',
             'business_phone_number' => null,
         ]);
@@ -194,7 +195,7 @@ it('handles business without current address', function () {
     $business = Business::factory()
         ->for($application)
         ->create([
-            'kind_id' => \App\Nodifi\Enum\Kinds\Business::company()->value,
+            'kind_id' => App\Nodifi\Enum\Kinds\Business::company()->value,
             'business_legal_name' => 'Virtual Business Pty Ltd',
             'business_phone_number' => null,
         ]);
@@ -218,7 +219,7 @@ it('handles business without phone number', function () {
     $business = Business::factory()
         ->for($application)
         ->create([
-            'kind_id' => \App\Nodifi\Enum\Kinds\Business::company()->value,
+            'kind_id' => App\Nodifi\Enum\Kinds\Business::company()->value,
             'business_legal_name' => 'Test Company',
             'business_phone_number' => null,
         ]);
@@ -241,9 +242,9 @@ it('handles trust type', function () {
     $business = Business::factory()
         ->for($application)
         ->create([
-            'kind_id' => \App\Nodifi\Enum\Kinds\Business::trust()->value,
+            'kind_id' => App\Nodifi\Enum\Kinds\Business::trust()->value,
             'business_legal_name' => 'Smith Family Trust',
-            'trust_type' => \App\Enums\TrustType::DiscretionaryTrust,
+            'trust_type' => TrustType::DiscretionaryTrust,
             'business_phone_number' => null,
         ]);
 
@@ -255,7 +256,7 @@ it('handles trust type', function () {
     );
 
     expect($organisation)
-        ->trust_type->toBe(\App\Enums\TrustType::DiscretionaryTrust);
+        ->trust_type->toBe(TrustType::DiscretionaryTrust);
 });
 
 it('handles nullable fields', function () {
@@ -265,7 +266,7 @@ it('handles nullable fields', function () {
     $business = Business::factory()
         ->for($application)
         ->create([
-            'kind_id' => \App\Nodifi\Enum\Kinds\Business::company()->value,
+            'kind_id' => App\Nodifi\Enum\Kinds\Business::company()->value,
             'business_legal_name' => 'Minimal Business Pty Ltd',
             'registered_business_name' => null,
             'abn_number' => null,
@@ -305,7 +306,7 @@ it('links business back to organisation', function () {
     $business = Business::factory()
         ->for($application)
         ->create([
-            'kind_id' => \App\Nodifi\Enum\Kinds\Business::company()->value,
+            'kind_id' => App\Nodifi\Enum\Kinds\Business::company()->value,
             'business_legal_name' => 'Test Pty Ltd',
             'organisation_id' => null,
             'business_phone_number' => null,

@@ -28,16 +28,16 @@ class HomeData extends Data
         public ?CarbonInterface $gstRegistrationDate,
         public string $businessBackground,
 
-        /** @var \App\Crm\Organisations\Data\Responses\KeyContactRowData[] $keyContacts */
+        /** @var KeyContactRowData[] $keyContacts */
         public array $keyContacts,
 
-        /** @var \App\Crm\Data\Responses\ApplicationRowData[] $applications */
+        /** @var ApplicationRowData[] $applications */
         public array $applications,
         public int $applicationsCount,
-        /** @var \App\Crm\Organisations\Data\Responses\LoanRowData[] $loans */
+        /** @var LoanRowData[] $loans */
         public array $loans,
 
-        /** @var \App\Crm\Data\Responses\RelatedApplicationRowData[] $relatedApplications */
+        /** @var RelatedApplicationRowData[] $relatedApplications */
         public array $relatedApplications,
         public int $relatedApplicationsCount,
     ) {}

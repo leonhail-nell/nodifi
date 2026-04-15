@@ -30,7 +30,7 @@ class ReferralHubAgreementData extends Data
         public readonly ReferralHubAgreementStatus $status,
         public readonly ?string $documentPath,
         public readonly ?string $documentUrl,
-        /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\ReferralFees\ReferralFeeData> $fees */
+        /** @var Collection<ReferralFeeData> $fees */
         public readonly Collection $fees,
     ) {}
 

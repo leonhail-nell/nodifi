@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Actions\Notifications\ResolveNotificationThemeAction;
 use App\Data\Groups\GroupThemeData;
+use App\Data\NotificationThemeData;
 use App\Enums;
 use App\Models\Application\Group;
 use App\Models\Application\Platform;
@@ -55,7 +56,7 @@ describe(class_basename(ResolveNotificationThemeAction::class), function () {
 
         $theme = app(ResolveNotificationThemeAction::class)->forCurrentContext();
 
-        assert($theme instanceof \App\Data\NotificationThemeData);
+        assert($theme instanceof NotificationThemeData);
         expect($theme->primaryColour)->toBe('#ABC123');
         expect($theme->accentColour)->toBe('#DEF456');
         expect($theme->logo)->toContain('large-dark-logo.png');
@@ -79,7 +80,7 @@ describe(class_basename(ResolveNotificationThemeAction::class), function () {
 
         $theme = app(ResolveNotificationThemeAction::class)->forCurrentContext();
 
-        assert($theme instanceof \App\Data\NotificationThemeData);
+        assert($theme instanceof NotificationThemeData);
         expect($theme->primaryColour)->toBe('#ABC123');
         expect($theme->accentColour)->toBe('#DEF456');
         expect($theme->logo)->toContain('large-dark-logo.png');
@@ -94,7 +95,7 @@ describe(class_basename(ResolveNotificationThemeAction::class), function () {
 
         $theme = app(ResolveNotificationThemeAction::class)->forCurrentContext();
 
-        assert($theme instanceof \App\Data\NotificationThemeData);
+        assert($theme instanceof NotificationThemeData);
         expect($theme->primaryColour)->toBe('#201547');
         expect($theme->accentColour)->toBe('#009CDE');
         expect($theme->logo)->toContain('nodifi-logo-dark.svg');
@@ -109,7 +110,7 @@ describe(class_basename(ResolveNotificationThemeAction::class), function () {
 
         $theme = app(ResolveNotificationThemeAction::class)->forCurrentContext();
 
-        assert($theme instanceof \App\Data\NotificationThemeData);
+        assert($theme instanceof NotificationThemeData);
 
         expect($theme->primaryColour)->toBe('#52BC77');
         expect($theme->accentColour)->toBe('#52BC77');

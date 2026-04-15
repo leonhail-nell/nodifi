@@ -7,6 +7,7 @@ namespace App\ClientPortal\Actions;
 use App\DocumentCollection\Actions\CreateDocumentCollectionRequest;
 use App\DocumentCollection\Actions\SyncDocumentCollectionRequest;
 use App\DocumentCollection\Data\Requests\RecipientType;
+use App\DocumentCollection\Data\Requests\SubjectData;
 use App\Models\Application\Application;
 use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\Person;
@@ -20,8 +21,8 @@ final readonly class CreateOrSyncDocumentCollectionRequest
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>  $individuals
-     * @param  \Illuminate\Support\Collection<\App\DocumentCollection\Data\Requests\SubjectData>  $entities
+     * @param  Collection<SubjectData>  $individuals
+     * @param  Collection<SubjectData>  $entities
      */
     public function __invoke(
         Application $application,

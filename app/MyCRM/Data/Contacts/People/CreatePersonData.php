@@ -24,7 +24,7 @@ final class CreatePersonData extends Data
     public const string FALLBACK_MOBILE_PHONE = '0400000000';
 
     /**
-     * @param  \App\MyCRM\Data\AddressData[]  $addresses
+     * @param  AddressData[]  $addresses
      */
     public function __construct(
         public string $email,

@@ -21,9 +21,9 @@ class IndexRowData extends Data
         public string $details1,
         public string $details2,
         public string $details3,
-        /** @var \App\ApplicationForms\AssetsAndLiabilities\Data\Responses\IndexOwnerData[] $owners */
+        /** @var IndexOwnerData[] $owners */
         public array $owners,
-        /** @var \App\ApplicationForms\AssetsAndLiabilities\Data\Responses\IndexSplitData[] $splits */
+        /** @var IndexSplitData[] $splits */
         public array $splits,
         public Money $assetValue,
         public Money $borrowed,

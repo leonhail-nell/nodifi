@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Factories\Application;
 
 use App\Insights\Enums\FeedbackRating;
+use App\Models\Application\InsightsInteraction;
 use App\Models\Application\InsightsInteractionMessage;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -16,7 +17,7 @@ class InsightsInteractionMessageFeedbackFactory extends Factory
         return [
             'user_id' => User::factory(),
             'insights_interaction_message_id' => InsightsInteractionMessage::factory()
-                ->for(\App\Models\Application\InsightsInteraction::factory()),
+                ->for(InsightsInteraction::factory()),
             'rating' => $this->faker->randomElement(FeedbackRating::cases()),
             'comment' => $this->faker->optional()->sentence(),
         ];

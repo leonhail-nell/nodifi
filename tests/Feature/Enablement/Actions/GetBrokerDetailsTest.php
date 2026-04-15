@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enablement\Actions\GetBrokerDetails;
+use App\Enablement\Data\BrokerDetailsData;
 use App\Models\Application\Application;
 use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use App\MyCRM\Requests\Brokers\GetBrokerTopLendersRequest;
@@ -24,7 +25,7 @@ describe(GetBrokerDetails::class, function () {
             GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
         ]);
 
-        /** @var \App\User $user */
+        /** @var User $user */
         Passport::actingAs($user = User::factory()->active()->create([
             'first_name' => 'Junior',
             'last_name' => 'Johns',
@@ -32,7 +33,7 @@ describe(GetBrokerDetails::class, function () {
             'mycrm_id' => '123456',
         ]));
 
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->consumerIndividual()->create([
             'owner_user_id' => $user->id,
         ]);
@@ -46,7 +47,7 @@ describe(GetBrokerDetails::class, function () {
             'abn' => '63605295234',
         ]);
 
-        /** @var \App\Enablement\Data\BrokerDetailsData */
+        /** @var BrokerDetailsData */
         $brokerDetails = app(GetBrokerDetails::class)->__invoke(
             application: $application
         );
@@ -66,12 +67,12 @@ describe(GetBrokerDetails::class, function () {
     });
 
     it('throws if broker data is not returned from mycrm', function () {
-        /** @var \App\User $user */
+        /** @var User $user */
         Passport::actingAs($user = User::factory()->active()->create([
             'username' => 'testing.bidbroker.065099',
         ]));
 
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->consumerIndividual()->create([
             'owner_user_id' => $user->id,
         ]);

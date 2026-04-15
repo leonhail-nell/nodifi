@@ -22,7 +22,7 @@ class AmortisationCalculator
 {
     public Money $actualPaymentAmount;
 
-    /** @var \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\AdditionalPayment> */
+    /** @var Collection<int, AdditionalPayment> */
     public Collection $additionalPayments;
 
     public BigDecimal $effectiveRate;
@@ -35,10 +35,10 @@ class AmortisationCalculator
 
     public int $periodCount;
 
-    /** @var \Illuminate\Support\Collection<int, \Carbon\CarbonInterface> */
+    /** @var Collection<int, CarbonInterface> */
     public Collection $periods;
 
-    /** @var \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment> */
+    /** @var Collection<int, ScheduledPayment> */
     public Collection $schedule;
 
     public Money $standardPayment;

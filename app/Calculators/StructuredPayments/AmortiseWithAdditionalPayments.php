@@ -6,6 +6,7 @@ namespace App\Calculators\StructuredPayments;
 
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
+use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
@@ -14,8 +15,8 @@ use MathPHP\Finance;
 abstract class AmortiseWithAdditionalPayments extends Amortise
 {
     /**
-     * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>  $schedule
-     * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\AdditionalPayment>  $additionalPayments
+     * @param  Collection<int, ScheduledPayment>  $schedule
+     * @param  Collection<int, AdditionalPayment>  $additionalPayments
      */
     public function __construct(
         protected AmortisationCalculator $calculator,
@@ -28,7 +29,7 @@ abstract class AmortiseWithAdditionalPayments extends Amortise
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>
+     * @return Collection<int, ScheduledPayment>
      */
     public function calculate(): Collection
     {
@@ -65,7 +66,7 @@ abstract class AmortiseWithAdditionalPayments extends Amortise
     }
 
     /**
-     * @return array{\App\Calculators\StructuredPayments\Data\AdditionalPayment, \App\Nodifi\Money\Money}
+     * @return array{AdditionalPayment, Money}
      */
     protected function calculatePaymentAmounts(CarbonInterface $date): array
     {

@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\CommercialScenarios\Data\Responses\DebtServicingRatios;
 
+use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\AvailableServicing;
 use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\CommittedRepayment;
 use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ProposedCommitment;
 use App\Data\Data;
+use App\Nodifi\Money\Money;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
@@ -30,7 +32,7 @@ class ServicingExercise extends Data
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\AvailableServicing>  $availableServicings
+     * @param  Collection<array-key, AvailableServicing>  $availableServicings
      * @param  string[]  $years
      */
     public static function fromAvailableServicing(Collection $availableServicings, array $years): self
@@ -95,7 +97,7 @@ class ServicingExercise extends Data
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Nodifi\Money\Money>  $calculations
+     * @param  Collection<array-key, Money>  $calculations
      * @param  string[]  $years
      */
     public static function fromTotalCalculations(Collection $calculations, array $years, string $label): self

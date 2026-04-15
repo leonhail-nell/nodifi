@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\GlassGuide;
 
+use App\Data\GlassGuide\AutoDetailsData;
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use App\Nodifi\GlassGuide\Contracts\Client;
 use Illuminate\Cache\Repository as CacheRepository;
@@ -19,7 +20,7 @@ class GetAutoDetails
     ) {}
 
     /**
-     * @return \App\Data\GlassGuide\AutoDetailsData[] Car variants from Glass's Guide.
+     * @return AutoDetailsData[] Car variants from Glass's Guide.
      */
     public function __invoke(GlassGuidePageRequest $request)
     {

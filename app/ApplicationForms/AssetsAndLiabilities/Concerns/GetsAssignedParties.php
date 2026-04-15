@@ -12,7 +12,7 @@ use Illuminate\Support\Collection;
 trait GetsAssignedParties
 {
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Models\Application\Person>|\Illuminate\Support\Collection<array-key, \App\Models\Application\Business>
+     * @return Collection<array-key, Person>|Collection<array-key, Business>
      */
     public function parties(string $assignedToKind, ?array $assignedTo = []): Collection
     {

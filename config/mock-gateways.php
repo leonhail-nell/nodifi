@@ -1,5 +1,8 @@
 <?php
 
+use App\Autograb\Gateways\Fake\AutograbMockHandler;
+use App\Gateways\Salesforce\Fake\SalesforceMockHandler;
+
 return [
     /*
     |--------------------------------------------------------------------------
@@ -18,7 +21,7 @@ return [
             'log_requests' => env('SF_MOCK_GATEWAY_LOG_REQUESTS', false),
             'strict_mode' => env('SF_MOCK_GATEWAY_STRICT_MODE', false),
             'handlers' => [
-                \App\Gateways\Salesforce\Fake\SalesforceMockHandler::class,
+                SalesforceMockHandler::class,
             ],
         ],
 
@@ -27,7 +30,7 @@ return [
             'log_requests' => env('AUTOGRAB_MOCK_GATEWAY_LOG_REQUESTS', false),
             'strict_mode' => env('AUTOGRAB_MOCK_GATEWAY_STRICT_MODE', false),
             'handlers' => [
-                \App\Autograb\Gateways\Fake\AutograbMockHandler::class,
+                AutograbMockHandler::class,
             ],
         ],
     ],

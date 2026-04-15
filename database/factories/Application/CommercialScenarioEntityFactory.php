@@ -13,7 +13,7 @@ use App\Nodifi\Money\Money;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\CommercialScenarioEntity>
+ * @extends Factory<CommercialScenarioEntity>
  */
 class CommercialScenarioEntityFactory extends Factory
 {

@@ -11953,54 +11953,6 @@ parameters:
 			path: app/Nodifi/Abr/Responses/SearchApiResponse.php
 
 		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$first_name\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Nodifi/ApplicationInfoService.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$last_name\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Nodifi/ApplicationInfoService.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:incomes\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Nodifi/ApplicationInfoService.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/ApplicationInfoService.php
-
-		-
-			message: '#^PHPDoc tag @var above assignment does not specify variable name\.$#'
-			identifier: varTag.noVariable
-			count: 1
-			path: app/Nodifi/ApplicationInfoService.php
-
-		-
-			message: '#^Parameter \#1 \$loan of method App\\Nodifi\\ApplicationInfoService\:\:getTotalCommission\(\) expects App\\Models\\Application\\Loan, App\\Models\\Application\\Loan\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Nodifi/ApplicationInfoService.php
-
-		-
-			message: '#^Parameter \#1 \$num1 of function bcmul expects numeric\-string, 1 given\.$#'
-			identifier: argument.type
-			count: 9
-			path: app/Nodifi/ApplicationInfoService.php
-
-		-
-			message: '#^Parameter \#2 \$num2 of function bcmul expects numeric\-string, float given\.$#'
-			identifier: argument.type
-			count: 8
-			path: app/Nodifi/ApplicationInfoService.php
-
-		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
 			identifier: ergebnis.declareStrictTypes
 			count: 1
@@ -12817,12 +12769,6 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociateOtherCommitments.php
 
 		-
-			message: '#^Call to an undefined method App\\Nodifi\\Lixi\\LixiDataTransferObject\:\:isValid\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociatePersonApplicantIncome.php
-
-		-
 			message: '#^Cannot access property \$contactPerson on App\\Nodifi\\Lixi\\Resources\\Package\\Content\\Application\\RelatedCompany\\Contact\|null\.$#'
 			identifier: property.nonObject
 			count: 1
@@ -12837,12 +12783,6 @@ parameters:
 		-
 			message: '#^Method App\\Nodifi\\Lixi\\Actions\\AssociatePersonApplicantIncome\:\:employer\(\) should return App\\Nodifi\\Lixi\\Resources\\Package\\Content\\Application\\RelatedCompany\|null but returns App\\Nodifi\\Lixi\\LixiDataTransferObject\|null\.$#'
 			identifier: return.type
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociatePersonApplicantIncome.php
-
-		-
-			message: '#^PHPDoc tag @var has invalid value \(\\App\\Nodifi\\Lixi\\Resources\\Types\\Address\\AddressDetails&\\App\\Nodifi\\Lixi\\Resources\\Contracts\\UniquelyIdentifiable\|null\)\: Unexpected token "\|", expected TOKEN_OTHER at offset 122 on line 1$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociatePersonApplicantIncome.php
 
@@ -13583,30 +13523,6 @@ parameters:
 			identifier: ergebnis.declareStrictTypes
 			count: 1
 			path: app/Nodifi/SMS/SendSMS.php
-
-		-
-			message: '#^Cannot call method getActionMethod\(\) on Illuminate\\Routing\\Route\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Nodifi/Service.php
-
-		-
-			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'
-			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: app/Nodifi/Service.php
-
-		-
-			message: '#^Method App\\Nodifi\\Service\:\:requestId\(\) should return string but returns string\|null\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Nodifi/Service.php
-
-		-
-			message: '#^Property App\\Nodifi\\Service\:\:\$name \(string\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: app/Nodifi/Service.php
 
 		-
 			message: '#^File is missing a "declare\(strict_types\=1\)" declaration\.$#'

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions\Fortify;
 
 use App\Auth\Concerns\ConfiguresTwoFactorAuthentication;
+use App\User;
 use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
 use Laravel\Fortify\Fortify;
@@ -15,7 +16,7 @@ class PreventLoginIfMyCrmUser extends RedirectIfTwoFactorAuthenticatable
 
     public function handle($request, $next)
     {
-        /** @var \App\User $user */
+        /** @var User $user */
         $user = $this->validateCredentials($request);
 
         if ($user->isCustomerPortalUser()) {

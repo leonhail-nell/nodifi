@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Models\Application\Contracts;
 
+use App\Models\Application\Application;
+use App\Models\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property-read \App\Models\Application\Application|null $application
+ * @property-read Application|null $application
  *
- * @phpstan-require-extends \App\Models\Model
+ * @phpstan-require-extends Model
  */
 interface FamResource
 {

@@ -17,8 +17,8 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
  * get a little murky when working with employment-specific instances for lender
  * submission. This model extends Income and scopes model results accordingly.
  *
- * @property-read \App\Data\Employer $employer
- * @property-read \App\Models\Application\Person $person
+ * @property-read Employer $employer
+ * @property-read Person $person
  */
 class Employment extends Income
 {
@@ -38,7 +38,7 @@ class Employment extends Income
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Application\Person, $this>
+     * @return MorphToMany<Person, $this>
      */
     public function people(): MorphToMany
     {

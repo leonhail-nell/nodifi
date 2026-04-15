@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 class SpecificationMessage
 {
     /**
-     * @param  class-string<\App\Nodifi\Support\Specifications\Contracts\Specification>  $specification
+     * @param  class-string<Specification>  $specification
      */
     public function __construct(
         public string $specification,

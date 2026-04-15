@@ -10,13 +10,13 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 it('identifies the application for a bid lender', function (): void {
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->create();
 
-    /** @var \App\Models\Application\Bid $bid */
+    /** @var Bid $bid */
     $bid = Bid::factory()->create();
 
-    /** @var \App\Models\Application\BidLender $bidLender */
+    /** @var BidLender $bidLender */
     $bidLender = BidLender::factory()->create();
 
     $bid->application()->associate($application)->save();

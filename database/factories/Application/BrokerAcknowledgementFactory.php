@@ -4,13 +4,14 @@ namespace Database\Factories\Application;
 
 use App\Enums\BrokerAcknowledgementStatus;
 use App\Models\Application\Application;
+use App\Models\Application\BrokerAcknowledgement;
 use App\Models\Application\Person;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\BrokerAcknowledgement>
+ * @extends Factory<BrokerAcknowledgement>
  */
 class BrokerAcknowledgementFactory extends Factory
 {

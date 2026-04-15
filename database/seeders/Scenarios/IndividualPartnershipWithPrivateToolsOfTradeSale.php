@@ -6,6 +6,10 @@ use App\Enums\LenderSlug;
 use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum\Industry;
 use App\Models\Application as Models;
+use App\Models\Application\Business;
+use App\Models\Application\Expense;
+use App\Models\Application\Liability;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -94,10 +98,10 @@ class IndividualPartnershipWithPrivateToolsOfTradeSale extends SubmissionScenari
             ->save();
     }
 
-    private function scaffoldPartnership(): Models\Business
+    private function scaffoldPartnership(): Business
     {
-        /** @var \App\Models\Application\Business */
-        $partnership = Models\Business::create([
+        /** @var Business */
+        $partnership = Business::create([
             'application_id' => $this->application->id,
             'kind_id' => (string) Kinds\Business::partnership(),
             'business_legal_name' => 'Jane Doe and John Doe',
@@ -129,10 +133,10 @@ class IndividualPartnershipWithPrivateToolsOfTradeSale extends SubmissionScenari
         return $partnership;
     }
 
-    private function scaffoldPartner1(): Models\Person
+    private function scaffoldPartner1(): Person
     {
-        /** @var \App\Models\Application\Person */
-        $partner = Models\Person::create([
+        /** @var Person */
+        $partner = Person::create([
             'application_id' => $this->application->id,
             'kind_id' => (string) Kinds\Person::individual(),
             'first_name' => 'Jane',
@@ -219,8 +223,8 @@ class IndividualPartnershipWithPrivateToolsOfTradeSale extends SubmissionScenari
             'country' => 'Australia',
         ])));
 
-        /** @var \App\Models\Application\Liability */
-        $partner->liabilities()->attach($liability = Models\Liability::create([
+        /** @var Liability */
+        $partner->liabilities()->attach($liability = Liability::create([
             'application_id' => $this->application->id,
             'kind_id' => (string) Kinds\Liability::creditCard(),
             'to_be_paid_out' => 'No',
@@ -230,8 +234,8 @@ class IndividualPartnershipWithPrivateToolsOfTradeSale extends SubmissionScenari
             'credit_limit' => null,
         ]));
 
-        /** @var \App\Models\Application\Expense */
-        $partner->expenses()->attach($expense = Models\Expense::create([
+        /** @var Expense */
+        $partner->expenses()->attach($expense = Expense::create([
             'application_id' => $this->application->id,
             'kind_id' => (string) Kinds\Expense::creditCard(),
             'financial_institution' => (string) Values\FinancialInstitution::NAB(),
@@ -244,9 +248,9 @@ class IndividualPartnershipWithPrivateToolsOfTradeSale extends SubmissionScenari
         return $partner;
     }
 
-    private function scaffoldPartner2(): Models\Person
+    private function scaffoldPartner2(): Person
     {
-        $partner = Models\Person::create([
+        $partner = Person::create([
             'application_id' => $this->application->id,
             'kind_id' => (string) Kinds\Person::individual(),
             'first_name' => 'John',

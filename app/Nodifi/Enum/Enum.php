@@ -44,7 +44,7 @@ abstract class Enum extends BaseEnum
     }
 
     /**
-     * @return \App\Nodifi\Enum\EnumDefinition[]
+     * @return EnumDefinition[]
      */
     private static function resolveDefinition(): array
     {

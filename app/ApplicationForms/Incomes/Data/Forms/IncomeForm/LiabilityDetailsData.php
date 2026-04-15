@@ -32,7 +32,7 @@ class LiabilityDetailsData extends Data
     ) {}
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, App\ApplicationForms\Incomes\Data\Forms\IncomeForm\LiabilityDetailsData>
+     * @return Collection<array-key, App\ApplicationForms\Incomes\Data\Forms\IncomeForm\LiabilityDetailsData>
      */
     public static function fromRequest(Request $request): Collection
     {
@@ -50,7 +50,7 @@ class LiabilityDetailsData extends Data
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, App\ApplicationForms\Incomes\Data\Forms\IncomeForm\LiabilityDetailsData>
+     * @return Collection<array-key, App\ApplicationForms\Incomes\Data\Forms\IncomeForm\LiabilityDetailsData>
      */
     public static function fromIncome(Income $income): Collection
     {

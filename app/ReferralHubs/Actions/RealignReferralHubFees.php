@@ -14,7 +14,7 @@ class RealignReferralHubFees
     public function __invoke(ReferralHub $referralHub, ?Collection $loanTypes = null): void
     {
         /**
-         * @var \Illuminate\Support\Collection<array-key, \App\Enums\ReferralHubs\ReferralHubLoanType> $nonExistingFees
+         * @var Collection<array-key, ReferralHubLoanType> $nonExistingFees
          */
         $nonExistingFees = $loanTypes?->diff($referralHub->fees->pluck('loan_type.value'))->map(ReferralHubLoanType::from(...)) ?: $referralHub->loan_types;
         $nonExistingFees->each(fn ($loanType) => $referralHub->fees()->create([

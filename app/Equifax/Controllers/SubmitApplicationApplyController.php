@@ -69,7 +69,7 @@ final class SubmitApplicationApplyController extends Controller
 
     private function getPreviousAddress(Person $person): ?Address
     {
-        /** @var \App\Models\Application\Address|null */
+        /** @var Address|null */
         $previousAddress = $person->occupancies
             ->where('occupancy_situation', OccupancySituation::previous()->value)
             ->sortByDesc->end_date

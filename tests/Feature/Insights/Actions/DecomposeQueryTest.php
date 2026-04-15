@@ -164,7 +164,7 @@ describe(DecomposeQuery::class, function () {
 
     it('handles Bedrock API exceptions gracefully', function () {
         $bedrockClient = createBedrockClient([
-            new \Exception('Bedrock API error'),
+            new Exception('Bedrock API error'),
         ]);
 
         $interaction = InsightsInteraction::factory()

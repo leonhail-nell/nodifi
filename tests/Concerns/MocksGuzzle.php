@@ -5,12 +5,14 @@ namespace Tests\Concerns;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Middleware;
+use GuzzleHttp\Psr7\Response;
 
 trait MocksGuzzle
 {
     /**
-     * @param  \GuzzleHttp\Psr7\Response[]  $responses
-     * @param  \GuzzleHttp\Middleware[]  $middleware
+     * @param  Response[]  $responses
+     * @param  Middleware[]  $middleware
      */
     public function mockGuzzle(array $responses = [], array $middleware = []): void
     {

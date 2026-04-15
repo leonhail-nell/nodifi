@@ -240,7 +240,7 @@ it('requires a user be present', function () {
 });
 
 it('requires a valid group that can own applications is present', function () {
-    /** @var \App\User $actor */
+    /** @var User $actor */
     Passport::actingAs($actor = $this->resolveActor('admin'));
 
     $this
@@ -258,7 +258,7 @@ it('requires a valid group that can own applications is present', function () {
 });
 
 it('requires that the group id is an integer', function () {
-    /** @var \App\User $actor */
+    /** @var User $actor */
     Passport::actingAs($actor = $this->resolveActor('admin'));
 
     $this
@@ -276,10 +276,10 @@ it('requires that the group id is an integer', function () {
 });
 
 it('requires a group that can own applications', function () {
-    /** @var \App\Models\Application\Group $group */
+    /** @var Group $group */
     $group = Group::factory()->cannotOwnApplications()->create();
 
-    /** @var \App\User $actor */
+    /** @var User $actor */
     $actor = tap($this->resolveActor('admin'), fn (User $user) => $user->groups()->attach($group));
 
     Passport::actingAs($actor);
@@ -299,10 +299,10 @@ it('requires a group that can own applications', function () {
 });
 
 it('disallows a group the request user cannot access', function () {
-    /** @var \App\Models\Application\Group $group */
+    /** @var Group $group */
     $group = Group::factory()->canOwnApplications()->create();
 
-    /** @var \App\User $actor */
+    /** @var User $actor */
     Passport::actingAs($actor = $this->resolveActor('group_app_manager'));
 
     $this
@@ -319,10 +319,10 @@ it('disallows a group the request user cannot access', function () {
 });
 
 it('allows a group the request user can access', function () {
-    /** @var \App\Models\Application\Group $group */
+    /** @var Group $group */
     $group = Group::factory()->canOwnApplications()->create();
 
-    /** @var \App\User $actor */
+    /** @var User $actor */
     $actor = tap($this->resolveActor('tenant_app_manager'), fn (User $actor) => $actor->groups()->attach($group));
 
     User::factory()->active()->create([

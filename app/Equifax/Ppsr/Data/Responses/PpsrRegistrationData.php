@@ -16,7 +16,7 @@ class PpsrRegistrationData extends Data
     ) {}
 
     /**
-     * @return \Spatie\LaravelData\DataCollection<array-key, \App\Equifax\Ppsr\Data\Responses\RestrictionDetailData>
+     * @return DataCollection<array-key, RestrictionDetailData>
      */
     public static function fromArray(?array $resultDetails): DataCollection
     {

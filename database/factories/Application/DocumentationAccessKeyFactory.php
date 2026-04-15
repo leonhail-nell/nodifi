@@ -2,12 +2,13 @@
 
 namespace Database\Factories\Application;
 
+use App\Models\Application\DocumentationAccessKey;
 use App\Models\Application\Group;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\DocumentationAccessKey>
+ * @extends Factory<DocumentationAccessKey>
  */
 class DocumentationAccessKeyFactory extends Factory
 {

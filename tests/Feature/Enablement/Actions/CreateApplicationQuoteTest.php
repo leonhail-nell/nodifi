@@ -294,7 +294,7 @@ it('correctly maps a quote setting from a commercial application', function (App
 })->with('applications');
 
 it('creates an application quote from multiple securities', function () {
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->consumerIndividual()->owned()->create();
     $application->purchases()->delete();
 
@@ -409,7 +409,7 @@ it('sets a default product type when the application product type is not set whe
 });
 
 it('maps different loan terms and payment frequencies to lender comparison terms', function () {
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()
         ->consumerIndividual()
         ->owned()
@@ -428,7 +428,7 @@ it('maps different loan terms and payment frequencies to lender comparison terms
 });
 
 it('will default loan term if unable to map to valid term', function () {
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()
         ->consumerIndividual()
         ->owned()
@@ -452,7 +452,7 @@ it('maps the lender when creating a loan calculator quote', function () {
         SyncTRODataToNodifiCrm::class,
     ]);
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()
         ->consumerIndividual()
         ->owned()

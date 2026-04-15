@@ -14,7 +14,7 @@ use Spatie\LaravelData\PaginatedDataCollection;
 class ListApplications
 {
     /**
-     * @return \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\Data\Applications\ApplicationListData>
+     * @return PaginatedDataCollection<array-key, ApplicationListData>
      */
     public function __invoke(ListApplicationsRequest $request, ?ApplicationList $list = null)
     {

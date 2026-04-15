@@ -104,7 +104,7 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>
+     * @return Collection<int, ScheduledPayment>
      */
     private function balanceLastPaymentInAdvance(ScheduledPayment $finalPayment): Collection
     {
@@ -131,7 +131,7 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>
+     * @return Collection<int, ScheduledPayment>
      */
     private function balanceLastPaymentInArrears(ScheduledPayment $finalPayment): Collection
     {
@@ -152,7 +152,7 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
     }
 
     /**
-     * @return \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>
+     * @return Collection<int, ScheduledPayment>
      */
     private function balanceLastPaymentInAdvanceWithBalloon(ScheduledPayment $finalPayment): Collection
     {

@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\User;
+
 return [
     'guards' => [
         'api' => [
@@ -16,7 +18,7 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'nodifi',
-            'model' => env('AUTH_MODEL', \App\Models\User::class),
+            'model' => env('AUTH_MODEL', User::class),
         ],
     ],
 

@@ -9,6 +9,7 @@ use App\Enums\Platform;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\User;
+use Illuminate\Auth\Passwords\PasswordBroker;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
@@ -83,7 +84,7 @@ class ProvisionClientPortalUser
 
     private function sendWelcomeNotification(User $user, User $brokerUser, Person $person): void
     {
-        /** @var \Illuminate\Auth\Passwords\PasswordBroker $broker */
+        /** @var PasswordBroker $broker */
         $broker = Password::broker(config('fortify.passwords'));
 
         $token = $broker->createToken($user);

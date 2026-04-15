@@ -6,6 +6,7 @@ namespace App\Enablement\Data\Responses;
 
 use App\Calculators\StructuredPayments\Actions\CalculateStructuredPayments;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
+use App\Calculators\StructuredPayments\Data\Input\ScheduledPayment;
 use App\Calculators\StructuredPayments\Data\Output;
 use App\Data\Data;
 use App\Enablement\Data\ScheduledPaymentData;
@@ -38,7 +39,7 @@ final class LoanDetailsData extends Data
         public LenderDetailsData $lenderDetailsData,
         public FundingInsuranceData $fundingInsuranceData,
         public ?FundingRequirementsData $fundingRequirementsData,
-        /** @var \App\Calculators\StructuredPayments\Data\Input\ScheduledPayment[] */
+        /** @var ScheduledPayment[] */
         public array $scheduledPayments,
 
         public readonly bool $isAmortisationSuccessful,

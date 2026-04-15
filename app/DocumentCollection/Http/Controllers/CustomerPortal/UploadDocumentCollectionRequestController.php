@@ -11,6 +11,7 @@ use App\DocumentCollection\Http\Requests\UploadDocumentRequest;
 use App\Models\Application\Application;
 use App\Models\Application\DocumentCollectionRequest;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Http\UploadedFile;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 final readonly class UploadDocumentCollectionRequestController
@@ -32,7 +33,7 @@ final readonly class UploadDocumentCollectionRequestController
             throw new AuthorizationException();
         }
 
-        /** @var \Illuminate\Http\UploadedFile $file */
+        /** @var UploadedFile $file */
         $file = $request->file('file');
 
         throw_if(

@@ -26,7 +26,7 @@ class GenerateCpddController
             message: 'Application does not require a credit proposal disclosure document.'
         );
 
-        /** @var \App\Models\Application\CreditProposalDisclosure $creditProposalDisclosure */
+        /** @var CreditProposalDisclosure $creditProposalDisclosure */
         $creditProposalDisclosure = CreditProposalDisclosure::updateOrCreate(
             ['application_id' => $application->id],
             [

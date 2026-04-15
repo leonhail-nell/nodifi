@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Insights\Pipelines;
 
+use App\Insights\Data\BedrockRetrieveResult;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Nodifi\BrokerBible\Enums\ApplicationType;
@@ -17,7 +18,7 @@ class KnowledgeBaseRagContext
         public ?string $turnId = null,
         // Decomposition specific fields
         public ?string $userQuery = null,
-        /** @var \Illuminate\Support\Collection<array-key, \App\Insights\Pipelines\KnowledgeBaseMessage>|null */
+        /** @var Collection<array-key, KnowledgeBaseMessage>|null */
         public ?Collection $conversationHistory = null,
         public ?array $decomposedQueries = null,
         public int $decomposeQueryInputTokens = 0,
@@ -26,7 +27,7 @@ class KnowledgeBaseRagContext
         public ?int $numberOfRetrievalResults = null,
         public ?KnowledgeBase $knowledgeBase = null,
         public ?ApplicationType $applicationType = null,
-        /** @var \Illuminate\Support\Collection<array-key, \App\Insights\Data\BedrockRetrieveResult>|null */
+        /** @var Collection<array-key, BedrockRetrieveResult>|null */
         public ?Collection $retrievalResults = null,
         // Llm generation specific fields
         public ?LlmModel $llmModel = null,

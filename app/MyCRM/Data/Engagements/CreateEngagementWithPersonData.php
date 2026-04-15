@@ -13,7 +13,7 @@ use Symfony\Component\Serializer\Attribute\SerializedPath;
 final class CreateEngagementWithPersonData extends Data
 {
     /**
-     * @param  \App\MyCRM\Data\Engagements\Contacts\CreatePersonData[]  $people
+     * @param  CreatePersonData[]  $people
      */
     public function __construct(
         public string $title,

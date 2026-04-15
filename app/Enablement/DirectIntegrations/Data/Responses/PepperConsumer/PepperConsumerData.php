@@ -41,7 +41,7 @@ class PepperConsumerData extends LenderSpecificFormData
         public PurposeOfApplication $whatIsThePurposeOfThisApplication,
         public ?LoanTermSuitability $whyDoesThisLoanTermSuitYourRequirements,
         public string $whyDoesThisLoanTermSuitYourRequirementsOther,
-        /** @var \App\Lenders\Integrations\Pepper\Enum\ApplicantNccp\LoanRequirement[] $whatAreYouLookingForInYourLoan */
+        /** @var LoanRequirement[] $whatAreYouLookingForInYourLoan */
         public array $whatAreYouLookingForInYourLoan,
         public ?bool $anyForeseeableChangesImpactingLoanRepayment,
         public ?RepaymentImpact $whatTypeOfChangeIsExpectedWhichMayAdverselyImpactYourAbilityToRepayTheLoan,
@@ -61,7 +61,7 @@ class PepperConsumerData extends LenderSpecificFormData
 
         public bool $hasAcceptedTerms,
 
-        /** @var \App\Enablement\DirectIntegrations\Data\Responses\PepperConsumer\PepperConsumerPersonData[] $people */
+        /** @var PepperConsumerPersonData[] $people */
         public array $people,
 
         #[LiteralTypeScriptType('"'.LenderSpecificForm::PepperConsumer->value.'"')]

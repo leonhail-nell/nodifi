@@ -2,8 +2,10 @@
 
 namespace Tests\Unit\Fields;
 
+use App\DataTransferObjects\Lender;
 use App\DataTransferObjects\Lender as Fields;
 use App\Models\Application as Models;
+use App\Models\Model;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
@@ -39,8 +41,8 @@ class LenderFieldTest extends TenantedTestCase
     }
 
     /**
-     * @param  class-string<\App\Models\Model>  $model
-     * @param  class-string<\App\DataTransferObjects\Lender>  $lender
+     * @param  class-string<Model>  $model
+     * @param  class-string<Lender>  $lender
      */
     #[DataProvider('lenderFieldsProvider')]
     #[Test]
@@ -52,8 +54,8 @@ class LenderFieldTest extends TenantedTestCase
     }
 
     /**
-     * @param  class-string<\App\Models\Model>  $model
-     * @param  class-string<\App\DataTransferObjects\Lender>  $lender
+     * @param  class-string<Model>  $model
+     * @param  class-string<Lender>  $lender
      */
     #[DataProvider('lenderFieldsProvider')]
     #[Test]

@@ -2,11 +2,12 @@
 
 namespace Database\Factories\Application;
 
+use App\Models\Application\BankStatementCallback;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Tests\Concerns\HasPayloads;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\BankStatementCallback>
+ * @extends Factory<BankStatementCallback>
  */
 class BankStatementCallbackFactory extends Factory
 {

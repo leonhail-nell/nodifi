@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Data\Applications;
 
 use App\Data\MoneyData;
+use App\Models\Application\Expenses;
 use App\Nodifi\Support\SumOfExpenses;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Data;
@@ -37,7 +38,7 @@ class TotalExpensesData extends Data
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Expenses>  $expenses
+     * @param  Collection<array-key, Expenses>  $expenses
      */
     public static function fromExpenses(Collection $expenses): self
     {

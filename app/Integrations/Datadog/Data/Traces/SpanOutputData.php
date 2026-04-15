@@ -9,7 +9,7 @@ use Laravel\Ai\Responses\AgentResponse;
 final class SpanOutputData
 {
     /**
-     * @param  \App\Integrations\Datadog\Data\Traces\SpanMessageData[]  $messages
+     * @param  SpanMessageData[]  $messages
      */
     public function __construct(
         public readonly array $messages,

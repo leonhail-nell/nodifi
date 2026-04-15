@@ -28,9 +28,9 @@ class ApplicableRelationshipData extends Data
         public array $roles,
         public EntityType $entityType,
         public ?Kinds\Business $businessKind,
-        /** @var \App\Crm\Data\Responses\TreeData[] */
+        /** @var TreeData[] */
         public array $applicableIndividuals = [],
-        /** @var \App\Crm\Data\Responses\TreeData[] */
+        /** @var TreeData[] */
         public array $applicableOrganisations = [],
     ) {}
 

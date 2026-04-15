@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\FinanceOne\Requests;
 
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\FinanceOne\Connectors\FinanceOneConnector;
+use App\Lenders\Integrations\FinanceOne\Credentials\FinanceOne;
 use App\Lenders\Requests\TestCredentialsRequest;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
@@ -15,7 +16,7 @@ final class GetBrokerPermissionRequest extends TestCredentialsRequest implements
 {
     use HasJsonBody;
 
-    /** @var \App\Lenders\Integrations\FinanceOne\Credentials\FinanceOne */
+    /** @var FinanceOne */
     protected Credentials $credentials;
 
     protected ?string $connector = FinanceOneConnector::class;

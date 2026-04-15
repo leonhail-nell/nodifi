@@ -9,7 +9,7 @@ use App\MyCRM\Data;
 final class LicenseeInfoData extends Data
 {
     /**
-     * @param  \App\MyCRM\Data\Brokers\LenderListData[]  $topLenderList
+     * @param  LenderListData[]  $topLenderList
      */
     public function __construct(
         public array $topLenderList,

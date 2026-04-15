@@ -9,6 +9,7 @@ use App\Enums\ClientApi\Scope;
 use App\Enums\RequestHeader;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Passport\Client;
 use App\User;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Testing\Fluent\AssertableJson;
@@ -184,7 +185,7 @@ it('can create a lead using a PAT with request headers', function () {
 it('can create a lead using client credentials with a scope and headers', function () {
     Queue::fake();
 
-    /** @var \App\Models\Passport\Client */
+    /** @var Client */
     $client = test()->createClient();
 
     Passport::actingAsClient(client: $client, scopes: [
@@ -228,7 +229,7 @@ it('can create a lead using client credentials with a scope and headers', functi
 });
 
 it('requires request headers when using client credentials', function () {
-    /** @var \App\Models\Passport\Client */
+    /** @var Client */
     $client = test()->createClient();
 
     Passport::actingAsClient(client: $client, scopes: [
@@ -255,7 +256,7 @@ it('requires request headers when using client credentials', function () {
 it('requires that user is active', function () {
     Queue::fake();
 
-    /** @var \App\Models\Passport\Client */
+    /** @var Client */
     $client = test()->createClient();
 
     Passport::actingAsClient(client: $client, scopes: [
@@ -294,7 +295,7 @@ it('requires that user is active', function () {
 it('requires that user is in the specified group', function () {
     Queue::fake();
 
-    /** @var \App\Models\Passport\Client */
+    /** @var Client */
     $client = test()->createClient();
 
     Passport::actingAsClient(client: $client, scopes: [
@@ -333,7 +334,7 @@ it('requires that user is in the specified group', function () {
 it('requires that client credentials have access to group and user', function () {
     Queue::fake();
 
-    /** @var \App\Models\Passport\Client */
+    /** @var Client */
     $client = test()->createClient();
 
     Passport::actingAsClient(client: $client, scopes: [

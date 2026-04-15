@@ -12,7 +12,7 @@ class PepperConsumerIndividualTestSeeder extends Seeder
     {
         Carbon::setTestNow('2022-12-01');
 
-        /** @var \App\Models\Application\Application $application */
+        /** @var Application $application */
         $application = Application::factory()->consumerIndividual()->create();
 
         $application->incomes()->current()->update([

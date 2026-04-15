@@ -79,7 +79,7 @@ test('submit is sync when target is assister', function (): void {
         return new FakeSubmitApplication($parameters['application']);
     });
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
     app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
@@ -102,7 +102,7 @@ test('submit is async when target is lender', function (): void {
     Bus::fake(LenderSubmitApplication::class);
     $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->targetLender()->withLoanSelectedLenderNowFinance()->create();
 
     $application->owner->ownedConnectors()->save(
@@ -135,7 +135,7 @@ it('can submit lender application when selected lender is inactive in lender sub
     Bus::fake(LenderSubmitApplication::class);
     $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->withInactiveLenderSubmissionsNowFinance()->create();
 
     $application->owner->ownedConnectors()->save(
@@ -166,7 +166,7 @@ it('does create a new lender submission', function (): void {
     Bus::fake(LenderSubmitApplication::class);
     $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->create();
 
     $application->owner->ownedConnectors()->save(
@@ -189,7 +189,7 @@ it('does create a new lender submission', function (): void {
 it('does update stage of the application upon submission when target is lender', function (): void {
     Bus::fake(LenderSubmitApplication::class);
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->create([
         'status' => null,
         'stage' => null,
@@ -224,7 +224,7 @@ it('will update external reference when lender submission succeeded', function (
         return new FakeSubmitApplication($parameters['application'], true);
     });
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->create();
 
     $application->owner->ownedConnectors()->save(
@@ -244,7 +244,7 @@ it('will update application target to lender when target is null', function (): 
     Bus::fake(LenderSubmitApplication::class);
     $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->create([
         'target' => null,
     ]);
@@ -272,7 +272,7 @@ it('will update application target to lender when target is null', function (): 
 it('disallows submitting a lender application when the user cannot access', function (): void {
     Bus::fake(LenderSubmitApplication::class);
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->create();
 
     $application->owner->ownedConnectors()->save(
@@ -295,7 +295,7 @@ it('restores application on failed submission', function (): void {
         return new FakeSubmitApplication($parameters['application'], false);
     });
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->withFlowStatuses()
         ->create();
 
@@ -318,7 +318,7 @@ it('restores application on failed submission', function (): void {
 it('marks active lender submission into inactive when submitting to different lender', function (): void {
     Bus::fake(LenderSubmitApplication::class);
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->withLoanSelectedLenderSocietyOne()->withActiveLenderSubmissionsNowFinance()->create();
 
     $application->owner->ownedConnectors()->save(
@@ -361,7 +361,7 @@ it('does not update application target status stage when target is assister', fu
         return new FakeSubmitApplication($parameters['application']);
     });
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
     app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
@@ -393,7 +393,7 @@ it('restore lender submission state on successful and return data when submissio
         return new FakeSubmitApplication($parameters['application']);
     });
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->approved()->create();
 
     app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
@@ -422,7 +422,7 @@ it('restore lender submission state and return message on failed when submission
         return new FakeSubmitApplication($parameters['application'], false);
     });
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->targetAssister()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->submitted()->create();
 
     app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
@@ -444,7 +444,7 @@ it('restore lender submission state on dispatched when submission is async', fun
 
     $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->targetLender()->withLoanSelectedLenderNowFinance()->create();
 
     $application->owner->ownedConnectors()->save(
@@ -480,7 +480,7 @@ it('does not reset active to zero on failed submission', function (): void {
         return new FakeSubmitApplication($parameters['application'], false);
     });
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->targetAssister()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
     app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);
@@ -508,10 +508,10 @@ it('allows to resubmit same lender when the previous lender submission is failed
         return new FakeSubmitApplication($parameters['application']);
     });
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
-    /** @var \App\Models\Application\LenderSubmission $previousLenderSubmission */
+    /** @var LenderSubmission $previousLenderSubmission */
     $previousLenderSubmission = LenderSubmission::factory()->submissionFailedActiveLenderNowFinance()->create();
     $previousLenderSubmission->application()->associate($application)->save();
 
@@ -557,7 +557,7 @@ it('will send an email if has an error in pre load api', function (
         array_push($states, $applicationType);
     }
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->states($states)->create();
 
     $application->loan->update(['selected_lender_quote_algorithm_slug' => $lender]);
@@ -595,7 +595,7 @@ it('should display external message when error encountered using society one', f
         'withLoanSelectedLenderSocietyOne',
     ];
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->states($states)->create();
 
     $application->loan->update(['selected_lender_quote_algorithm_slug' => 'api-personal-society-one']);
@@ -624,10 +624,10 @@ it('allows to resubmit a lender when the previous lender submission is failed', 
         return new FakeSubmitApplication($parameters['application']);
     });
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
-    /** @var \App\Models\Application\LenderSubmission $previousLenderSubmission */
+    /** @var LenderSubmission $previousLenderSubmission */
     $previousLenderSubmission = LenderSubmission::factory()->submissionFailedActiveLenderNowFinance()->create();
     $previousLenderSubmission->application()->associate($application)->save();
 
@@ -649,10 +649,10 @@ it('allows to resubmit even with existing successful submission', function (): v
         return new FakeSubmitApplication($parameters['application']);
     });
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
-    /** @var \App\Models\Application\LenderSubmission $previousLenderSubmission */
+    /** @var LenderSubmission $previousLenderSubmission */
     $previousLenderSubmission = LenderSubmission::factory()->activeLender(LenderSlug::NowFinance)->create();
     $previousLenderSubmission->application()->associate($application)->save();
 
@@ -672,7 +672,7 @@ it('resets application status on failed submission', function (): void {
         return new FakeSubmitApplication($parameters['application'], false);
     });
 
-    /** @var \App\Models\Application\Application $application */
+    /** @var Application $application */
     $application = Application::factory()->owned()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
     app(SubmitToLender::class)->__invoke(application: $application, user: $application->owner);

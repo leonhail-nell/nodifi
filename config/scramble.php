@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\AddWebhooksToOpenApiResponse;
+use App\Http\Middleware\ResolvePlatformContext;
 use App\Scramble\ExternalApiErrorResponseExtension;
 use App\Scramble\HiddenFromPublicDocsOperationExtension;
 use App\Scramble\LaravelPassportOperationExtension;
@@ -83,9 +85,9 @@ return [
     'servers' => null,
 
     'middleware' => [
-        \App\Http\Middleware\ResolvePlatformContext::class,
+        ResolvePlatformContext::class,
         'web',
-        \App\Http\Middleware\AddWebhooksToOpenApiResponse::class,
+        AddWebhooksToOpenApiResponse::class,
     ],
 
     'extensions' => [

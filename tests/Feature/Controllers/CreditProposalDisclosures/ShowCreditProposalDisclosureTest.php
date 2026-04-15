@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Enums\LenderSlug;
+use App\Models\Application\Application;
 use App\Models\Application as Models;
 use App\Models\Application\CreditProposalDisclosure;
 use Illuminate\Http\Response;
@@ -18,8 +19,8 @@ uses(TenantedTestCase::class)
 it('shows the current credit proposal disclosure for a person', function () {
     Date::setTestNow('2023-08-11 16:15:00');
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->has(CreditProposalDisclosure::factory([
             'lender_id' => Models\Lender::where('slug', LenderSlug::Pepper)->value('id'),
             'tmd_client_fit' => false,
@@ -48,8 +49,8 @@ it('shows the current credit proposal disclosure for a person', function () {
 });
 
 it('ommits referral if not present', function () {
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->has(CreditProposalDisclosure::factory([
             'referral_payment' => false,
             'referral_partner_name' => "Sam's Loans",
@@ -68,8 +69,8 @@ it('ommits referral if not present', function () {
 });
 
 it('returns not found if there is no current credit proposal disclosure', function () {
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->has(CreditProposalDisclosure::factory()->void())
         ->create();
 
@@ -83,8 +84,8 @@ it('returns not found if there is no current credit proposal disclosure', functi
 });
 
 it('ensures user has access to application', function (string $user, int $expected) {
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->has(CreditProposalDisclosure::factory()->current())
         ->create();
 
@@ -100,8 +101,8 @@ it('ensures user has access to application', function (string $user, int $expect
 it('allows group app manager with access', function () {
     Passport::actingAs($actor = $this->resolveActor('group_app_manager'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->has(CreditProposalDisclosure::factory()->current())
         ->create([
             'group_id' => $actor->groups->first()->id,
@@ -115,8 +116,8 @@ it('allows group app manager with access', function () {
 it('disallows regular group user', function () {
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->has(CreditProposalDisclosure::factory()->current())
         ->create([
             'group_id' => $actor->groups->first()->id,
@@ -130,8 +131,8 @@ it('disallows regular group user', function () {
 it('allows application owner to view', function () {
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->has(CreditProposalDisclosure::factory()->current())
         ->create([
             'owner_user_id' => $actor->id,
@@ -145,8 +146,8 @@ it('allows application owner to view', function () {
 it('allows application user to view', function () {
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    /** @var \App\Models\Application\Application */
-    $application = Models\Application::factory()
+    /** @var Application */
+    $application = Application::factory()
         ->has(CreditProposalDisclosure::factory()->current())
         ->create([
             'owner_user_id' => $actor->id,

@@ -25,7 +25,7 @@ uses(
 );
 
 it('identifies primary business', function (): void {
-    /** @var \App\Models\Application\Business */
+    /** @var Business */
     $business = Business::factory()->primaryCompanyBusiness()->create();
 
     $this->assertTrue($business->isPrimaryBusiness());
@@ -36,7 +36,7 @@ it('identifies primary business', function (): void {
 });
 
 it('identifies non primary business', function (): void {
-    /** @var \App\Models\Application\Business */
+    /** @var Business */
     $business = Business::factory()->companyTrustee()->create();
 
     $this->assertFalse($business->isPrimaryBusiness());
@@ -125,13 +125,13 @@ it('determines a business is a trust', function () {
 it('determines a business is an applicant', function () {
     $this->assertTrue(Business::make()->setRelation('parentParts', collect([
         Part::make()->forceFill([
-            'kind_id' => (string) Kinds\Part::applicant(),
+            'kind_id' => (string) PartKind::applicant(),
         ]),
     ]))->isApplicant());
 
     $this->assertFalse(Business::make()->setRelation('parentParts', collect([
         Part::make()->forceFill([
-            'kind_id' => (string) Kinds\Part::trustee(),
+            'kind_id' => (string) PartKind::trustee(),
         ]),
     ]))->isApplicant());
 });
@@ -139,13 +139,13 @@ it('determines a business is an applicant', function () {
 it('determines a business is a trustee', function () {
     $this->assertTrue(Business::make()->setRelation('parentParts', collect([
         Part::make()->forceFill([
-            'kind_id' => (string) Kinds\Part::trustee(),
+            'kind_id' => (string) PartKind::trustee(),
         ]),
     ]))->isTrustee());
 
     $this->assertFalse(Business::make()->setRelation('parentParts', collect([
         Part::make()->forceFill([
-            'kind_id' => (string) Kinds\Part::applicant(),
+            'kind_id' => (string) PartKind::applicant(),
         ]),
     ]))->isTrustee());
 });
@@ -165,7 +165,7 @@ it('determines a business is a company applicant', function () {
         'kind_id' => (string) Kinds\Business::company(),
     ])->setRelation('parentParts', collect([
         Part::make()->forceFill([
-            'kind_id' => (string) Kinds\Part::applicant(),
+            'kind_id' => (string) PartKind::applicant(),
         ]),
     ]))->isCompanyApplicant());
 
@@ -173,7 +173,7 @@ it('determines a business is a company applicant', function () {
         'kind_id' => (string) Kinds\Business::trust(),
     ])->setRelation('parentParts', collect([
         Part::make()->forceFill([
-            'kind_id' => (string) Kinds\Part::applicant(),
+            'kind_id' => (string) PartKind::applicant(),
         ]),
     ]))->isCompanyApplicant());
 });
@@ -183,7 +183,7 @@ it('determines a business is a trust applicant', function () {
         'kind_id' => (string) Kinds\Business::trust(),
     ])->setRelation('parentParts', collect([
         Part::make()->forceFill([
-            'kind_id' => (string) Kinds\Part::applicant(),
+            'kind_id' => (string) PartKind::applicant(),
         ]),
     ]))->isTrustApplicant());
 
@@ -191,7 +191,7 @@ it('determines a business is a trust applicant', function () {
         'kind_id' => (string) Kinds\Business::company(),
     ])->setRelation('parentParts', collect([
         Part::make()->forceFill([
-            'kind_id' => (string) Kinds\Part::applicant(),
+            'kind_id' => (string) PartKind::applicant(),
         ]),
     ]))->isTrustApplicant());
 });
@@ -398,7 +398,7 @@ it('can play multiple roles on the part tree', function () {
     );
 
     expect($business->roles->toArray())
-        ->toEqualCanonicalizing([Kinds\Part::applicant(), Kinds\Part::specialPurposeVehicle()]);
+        ->toEqualCanonicalizing([PartKind::applicant(), PartKind::specialPurposeVehicle()]);
 });
 
 it('identifies an orphaned business', function () {

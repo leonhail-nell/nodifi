@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Crm\Organisation>
+ * @extends Factory<Organisation>
  */
 class OrganisationFactory extends Factory
 {

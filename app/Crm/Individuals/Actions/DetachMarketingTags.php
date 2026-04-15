@@ -11,7 +11,7 @@ use Illuminate\Support\Collection;
 final readonly class DetachMarketingTags
 {
     /**
-     * @param  \Illuminate\Support\Collection<\App\Models\Crm\MarketingTag>  $tags
+     * @param  Collection<MarketingTag>  $tags
      */
     public function __invoke(
         Individual $individual,

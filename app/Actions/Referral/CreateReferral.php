@@ -23,7 +23,7 @@ final readonly class CreateReferral
     ) {}
 
     /**
-     * @param  array<int, \Illuminate\Http\UploadedFile>|null  $files
+     * @param  array<int, UploadedFile>|null  $files
      */
     public function __invoke(ReferralData $referralData, ?array $files = null): Application
     {
@@ -34,7 +34,7 @@ final readonly class CreateReferral
             'referred_to_id' => $referralData->referredToId,
         ]);
 
-        /** @var \App\Models\Application\Lead */
+        /** @var Lead */
         $lead = $application->leads()->forceCreate([
             'application_id' => $application->id,
             'application_type' => $referralData->applicationType,
@@ -71,7 +71,7 @@ final readonly class CreateReferral
     }
 
     /**
-     * @param  array<int, \Illuminate\Http\UploadedFile>|null  $files
+     * @param  array<int, UploadedFile>|null  $files
      */
     private function buildNotes(string $notes, ?array $files): string
     {
@@ -90,7 +90,7 @@ final readonly class CreateReferral
     }
 
     /**
-     * @param  array<int, \Illuminate\Http\UploadedFile>|null  $files
+     * @param  array<int, UploadedFile>|null  $files
      */
     private function processFiles(?array $files, Lead $lead): void
     {

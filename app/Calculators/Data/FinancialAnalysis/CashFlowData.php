@@ -8,6 +8,7 @@ use App\Calculators\FinancialScorecards\Concerns\ValidatesConsecutiveYears;
 use App\Calculators\FinancialScorecards\Data\CashFlow;
 use App\Calculators\FinancialScorecards\Data\FinancialAnalysisCashRatio;
 use App\Calculators\FinancialScorecards\Data\FinancialAnalysisData;
+use App\Calculators\FinancialScorecards\Enums\CashFlowChart;
 use App\Data\Data;
 use App\Models\Application\FinancialAnalysis;
 use Illuminate\Support\Collection;
@@ -21,8 +22,8 @@ class CashFlowData extends Data
     use ValidatesConsecutiveYears;
 
     /**
-     * @param  \Illuminate\Support\Collection<\App\Calculators\FinancialScorecards\Enums\CashFlowChart>  $charts
-     * @param  \Spatie\LaravelData\DataCollection<\App\Calculators\FinancialScorecards\Data\FinancialAnalysisCashRatio>  $data
+     * @param  Collection<CashFlowChart>  $charts
+     * @param  DataCollection<FinancialAnalysisCashRatio>  $data
      */
     public function __construct(
         public Collection $charts,
@@ -38,7 +39,7 @@ class CashFlowData extends Data
         FinancialAnalysis $analysis,
         FinancialAnalysisData $data,
     ): self {
-        /** @var Collection<int, \App\Calculators\FinancialScorecards\Enums\CashFlowChart> $charts */
+        /** @var Collection<int, CashFlowChart> $charts */
         $charts = $analysis->cash_flow_charts ?: collect();
         $periods = $analysis->calculator?->input->periods->toCollection()->reject->isBlank() ?? collect();
 

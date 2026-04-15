@@ -17,7 +17,7 @@ beforeEach(function () {
 });
 
 it('handles applicant with drivers licence details', function () {
-    /** @var \App\Models\Application\Person */
+    /** @var Person */
     $person = Person::factory()->withDriversLicence()->make();
 
     expect($dto = DriverLicence::fromModel($person)->toArray())->toMatchSnapshot();
@@ -28,13 +28,13 @@ it('handles applicant with drivers licence details', function () {
 
 it('handles applicant without drivers licence details', function () {
     expect(DriverLicence::fromModel(
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         Person::factory()->withoutDriversLicence()->make()
     ))->toBeNull();
 });
 
 it('handles applicant with medicare details', function () {
-    /** @var \App\Models\Application\Person */
+    /** @var Person */
     $person = Person::factory()->withMedicare()->make([
         'middle_name' => 'drake',
     ]);
@@ -50,13 +50,13 @@ it('handles applicant with medicare details', function () {
 
 it('handles without medicare details', function () {
     expect(Medicare::fromModel(
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         Person::factory()->withoutMedicare()->make()
     ))->toBeNull();
 });
 
 it('handles applicant middle name for medicare', function (?string $middleName, ?string $expected) {
-    /** @var \App\Models\Application\Person */
+    /** @var Person */
     $person = Person::factory()->withMedicare()->make([
         'middle_name' => $middleName,
     ]);
@@ -71,7 +71,7 @@ it('handles applicant middle name for medicare', function (?string $middleName, 
 })->with('middleNameProvider');
 
 it('handles applicant with passport details', function () {
-    /** @var \App\Models\Application\Person */
+    /** @var Person */
     $person = Person::factory()->withPassport()->make();
 
     expect(
@@ -83,7 +83,7 @@ it('handles applicant with passport details', function () {
 
 it('handles without passport details', function () {
     expect(Passport::fromModel(
-        /** @var \App\Models\Application\Person */
+        /** @var Person */
         Person::factory()->withoutPassport()->make()
     ))->toBeNull();
 });

@@ -6,6 +6,7 @@ namespace App\Calculators\StructuredPayments\Actions;
 
 use App\ApplicationForms\Data\Models\UpdateLoanData;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
+use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use InvalidArgumentException;
 
@@ -29,7 +30,7 @@ class UpdateLoanFromLoanCalculator
                 $this->calculator->__invoke($input)
             )->toArray());
 
-            /** @var \App\Models\Application\Application */
+            /** @var Application */
             $application = $loan->application;
 
             $this->ensureCalculatorExists->__invoke($application, $data->toArray());

@@ -62,7 +62,7 @@ it('removes non borrowing spouse', function () {
 });
 
 it('removes a person from the loan and makes the applicant primary', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->consumerJoint()->create();
 
     $primaryApplicant = $application->primaryApplicant();
@@ -76,7 +76,7 @@ it('removes a person from the loan and makes the applicant primary', function ()
 });
 
 it('removes a correct person from the application', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->consumerJoint()->create();
 
     $primaryApplicant = $application->primaryApplicant();
@@ -92,7 +92,7 @@ it('removes a correct person from the application', function () {
 });
 
 it('can remove a NBS from a sole trader application', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->commercialSoleTrader()->create();
 
     $primaryApplicant = $application->primaryApplicant();
@@ -110,7 +110,7 @@ it('can remove a NBS from a sole trader application', function () {
 });
 
 it('cannot remove a person from a business application', function () {
-    /** @var \App\Models\Application\Application */
+    /** @var Application */
     $application = Application::factory()->commercialEntity()->create();
 
     AddApplicationPart::make($application)

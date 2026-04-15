@@ -13,8 +13,8 @@ use Illuminate\Support\Collection;
 class CollectInsights
 {
     /**
-     * @param  \Illuminate\Support\Collection<\App\Models\Application\Person>  $people
-     * @return \Illuminate\Support\Collection<\App\BankStatements\Data\Responses\InsightsData>
+     * @param  Collection<Person>  $people
+     * @return Collection<InsightsData>
      */
     public function __invoke(
         Collection $people,
@@ -34,7 +34,7 @@ class CollectInsights
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\BankStatements\Data\Responses\InsightsData>
+     * @return Collection<InsightsData>
      */
     public function forPerson(Person $person): Collection
     {
@@ -45,7 +45,7 @@ class CollectInsights
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\BankStatements\Data\Responses\InsightsData>
+     * @return Collection<InsightsData>
      */
     public function forApplication(Application $application): Collection
     {

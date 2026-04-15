@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\CommercialScenarios\Requests\Securities;
 
+use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * @property-read \App\Models\Application\Application $application
+ * @property-read Application $application
  */
 class CreateOrUpdateScenarioSecurityRequest extends FormRequest
 {

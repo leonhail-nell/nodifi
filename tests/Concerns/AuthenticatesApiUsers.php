@@ -32,7 +32,7 @@ trait AuthenticatesApiUsers
     /**
      * Generate a guest access token and return relevant authorisation header.
      *
-     * @param  \App\Models\Passport\Client  $client  If no client provided, a new one will be created
+     * @param  Client  $client  If no client provided, a new one will be created
      * @return array<string, string>
      */
     public function authenticateAsGuest(?Client $client = null, ?Scope $scope = null): array
@@ -96,7 +96,7 @@ trait AuthenticatesApiUsers
     /**
      * Create a new client credentials OAuth Client.
      *
-     * @param  \App\User|null  $user  When supplied, returns a password grant client, else return a client credentials client.
+     * @param  User|null  $user  When supplied, returns a password grant client, else return a client credentials client.
      * @param  bool  $personal  Whether or not to create a personal access client.
      */
     public function createClient(?User $user = null, bool $personal = false): Client

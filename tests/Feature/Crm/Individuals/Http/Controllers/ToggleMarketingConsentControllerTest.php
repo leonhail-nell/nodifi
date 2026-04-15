@@ -7,10 +7,11 @@ use App\Models\Application\Group;
 use App\Models\Crm\Individual;
 use App\User;
 use Laravel\Passport\Passport;
+use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
 
-uses(Tests\TenantedTestCase::class);
+uses(TenantedTestCase::class);
 
 beforeEach(function () {
     $this->actor = User::factory()->newcrm()->create();

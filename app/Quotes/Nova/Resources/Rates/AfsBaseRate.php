@@ -10,7 +10,7 @@ use App\Quotes\Nova\Resources\QuoteLenderResource;
 class AfsBaseRate extends QuoteLenderResource
 {
     /**
-     * @var class-string<\App\Quotes\Models\Rates\AfsBaseRate>
+     * @var class-string<Models\AfsBaseRate>
      */
     public static $model = Models\AfsBaseRate::class;
 

@@ -22,7 +22,7 @@ class DocumentationAccessKey extends Resource
     /**
      * The model the resource corresponds to.
      *
-     * @var class-string<\App\Models\Application\DocumentationAccessKey>
+     * @var class-string<Models\DocumentationAccessKey>
      */
     public static $model = Models\DocumentationAccessKey::class;
 

@@ -8,7 +8,6 @@ use App\Enums\Purchases\VendorType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\BodyType;
 use App\Nodifi\Enum\FuelType;
-use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\Condition;
@@ -27,7 +26,7 @@ beforeEach(function () {
     ]);
 
     $this->data = [
-        'kindId' => Kinds\Purchase::motorVehicle()->value,
+        'kindId' => PurchaseKind::motorVehicle()->value,
         'vendorDetails' => [
             'isVendorFound' => true,
             'type' => VendorType::Dealer->value,
@@ -192,7 +191,7 @@ describe(CreateSecurityController::class, function () {
                 ]
             ),
             data: [
-                'kindId' => Kinds\Purchase::motorVehicle()->value,
+                'kindId' => PurchaseKind::motorVehicle()->value,
                 'vendorDetails' => null,
                 'securityDetails' => null,
                 'priceDetails' => null,
