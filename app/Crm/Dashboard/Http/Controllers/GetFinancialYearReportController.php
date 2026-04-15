@@ -12,7 +12,6 @@ use App\Crm\Dashboard\Data\Responses\FinancialYearReportData;
 use App\Crm\Dashboard\Enums\IntroducerFilterType;
 use App\Crm\Dashboard\Http\Requests\GetFinancialYearReportRequest;
 use App\Data\Charts\CategoricalData;
-use App\User;
 
 final readonly class GetFinancialYearReportController
 {
@@ -24,20 +23,18 @@ final readonly class GetFinancialYearReportController
         FinancialYearCommissionReport $financialYearCommission,
     ) {
         $user = $request->authenticatedUser();
+        $introducerFilterType = IntroducerFilterType::tryFromNull($request->input('introducerType'));
 
-        $brokers = $request->filled('userIds')
-            ? User::query()
-                ->accessible($user)
-                ->whereIn('id', $request->input('userIds'))
-                ->get()
-            : null;
-
+        $brokers = $request->brokers(
+            user: $user,
+            userIds: $request->collect('userIds'),
+            introducerFilterType: $introducerFilterType,
+        );
         $introducerGroups = $request->introducerGroups(
             user: $user,
-            introducerType: IntroducerFilterType::tryFromNull($request->input('introducerType')),
-            introducerGroupIds: $request->collect('introducerGroupIds')
+            introducerType: $introducerFilterType,
+            introducerGroupIds: $request->collect('introducerGroupIds'),
         );
-
         $groupByIntroducer = $request->boolean('groupByIntroducer');
 
         return new FinancialYearReportData(

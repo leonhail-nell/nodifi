@@ -200,6 +200,54 @@ it('excludes applications from other broker groups', function () {
     ]);
 });
 
+it('filters new deals by broker when used with introducer groups', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create();
+
+    $brokerGroup = $user->defaultGroup;
+    $otherUser = User::factory()->create(['default_group_id' => $brokerGroup->id]);
+
+    $introducerGroup = Group::factory()->create(['name' => 'Introducer A']);
+    $introducerUser = User::factory()->create(['default_group_id' => $introducerGroup->id]);
+
+    $from = Date::parse('2024-02-01');
+    $to = Date::parse('2024-02-28');
+
+    // user's deals via introducer.
+    Application::factory()
+        ->consumerIndividual()
+        ->times(3)
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $introducerUser->id,
+            'created_at' => Date::parse('2024-02-15'),
+        ]);
+
+    // otherUser's deals via same introducer — should be excluded.
+    Application::factory()
+        ->consumerIndividual()
+        ->times(2)
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $otherUser->id,
+            'referred_by_id' => $introducerUser->id,
+            'created_at' => Date::parse('2024-02-15'),
+        ]);
+
+    $report = app(NewDealsReport::class)->__invoke(
+        $brokerGroup, $from, $to,
+        brokers: collect([$user]),
+        introducerGroups: collect([$introducerGroup]),
+        groupByIntroducer: true,
+    );
+
+    expect($report)->toEqual([
+        ['Introducer A', 3],
+    ]);
+});
+
 it('groups new deals by introducer', function () {
     $user = User::factory()
         ->newcrm()

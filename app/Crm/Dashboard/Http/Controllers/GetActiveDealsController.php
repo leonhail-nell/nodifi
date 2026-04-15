@@ -8,7 +8,6 @@ use App\Crm\Actions\Reports\ActiveDealsReport;
 use App\Crm\Dashboard\Enums\IntroducerFilterType;
 use App\Crm\Dashboard\Http\Requests\GetActiveDealsRequest;
 use App\Data\Charts\CategoricalData;
-use App\User;
 
 final readonly class GetActiveDealsController
 {
@@ -16,19 +15,19 @@ final readonly class GetActiveDealsController
         GetActiveDealsRequest $request,
         ActiveDealsReport $activeDealsReport,
     ) {
-        $brokers = $request->filled('userIds')
-            ? User::query()
-                ->accessible($request->authenticatedUser())
-                ->whereIn('id', $request->input('userIds'))
-                ->get()
-            : null;
+        $user = $request->authenticatedUser();
+        $introducerFilterType = IntroducerFilterType::tryFromNull($request->input('introducerType'));
 
         return CategoricalData::fromTuples($activeDealsReport->__invoke(
-            brokerGroup: $request->authenticatedUser()->defaultGroupOrFail(),
-            brokers: $brokers,
+            brokerGroup: $user->defaultGroupOrFail(),
+            brokers: $request->brokers(
+                user: $user,
+                userIds: $request->collect('userIds'),
+                introducerFilterType: $introducerFilterType
+            ),
             introducerGroups: $request->introducerGroups(
-                user: $request->authenticatedUser(),
-                introducerType: IntroducerFilterType::tryFromNull($request->input('introducerType')),
+                user: $user,
+                introducerType: $introducerFilterType,
                 introducerGroupIds: $request->collect('introducerGroupIds')
             ),
             groupByIntroducer: $request->boolean('groupByIntroducer'),

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Crm\Dashboard\Enums\IntroducerFilterType;
+use App\Enums\Platform;
+use App\Models\Application\Application;
+use App\Models\Application\Group;
+use App\Models\Crm\Organisation;
 use App\User;
 use Tests\TenantedTestCase;
 
@@ -93,4 +98,64 @@ it('rejects userIds when it is not an array', function () {
         ]))
         ->assertUnprocessable()
         ->assertJsonValidationErrors(['userIds']);
+});
+
+it('restricts non group app manager to their own deals when on the introducer dashboard', function () {
+    Date::setTestNow('2026-03-11');
+
+    $user = User::factory()
+        ->newcrm()
+        ->create();
+
+    $brokerGroup = $user->defaultGroup;
+
+    $otherBroker = User::factory()->create([
+        'default_group_id' => $brokerGroup->id,
+    ]);
+    $otherBroker->groups()->attach($brokerGroup);
+
+    $partnerGroup = Group::factory()->create([
+        'name' => 'Partner Group',
+        'destination_group_id' => $brokerGroup->id,
+        'platform' => Platform::IntroducerPortal,
+    ]);
+
+    Organisation::factory()
+        ->ownedByBrokerGroup($brokerGroup)
+        ->create(['introducer_group_id' => $partnerGroup->id]);
+
+    $partnerUser = User::factory()
+        ->create(['default_group_id' => $partnerGroup->id]);
+
+    // 2 applications owned by the authenticated user.
+    Application::factory()
+        ->consumerIndividual()
+        ->submitted()
+        ->times(2)
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $partnerUser->id,
+        ]);
+
+    // 3 applications owned by another broker — should be excluded.
+    Application::factory()
+        ->consumerIndividual()
+        ->submitted()
+        ->times(3)
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $otherBroker->id,
+            'referred_by_id' => $partnerUser->id,
+        ]);
+
+    actingAs($user)
+        ->getJson(route('api.v2.crm-dashboard.business.financial-year', [
+            'introducerType' => IntroducerFilterType::PrivateIntroducer->value,
+            'groupByIntroducer' => true,
+        ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->newDeals->series->{0}->total->toBe(2)
+        );
 });

@@ -383,6 +383,56 @@ it('returns all months as empty arrays when no applications exist', function () 
     ]);
 });
 
+it('filters results by broker when used with introducer groups', function () {
+    Date::setTestNow('2026-03-11');
+
+    $brokerUser = User::factory()
+        ->newcrm()
+        ->create();
+
+    $brokerGroup = $brokerUser->defaultGroup;
+    $otherBrokerUser = User::factory()->create(['default_group_id' => $brokerGroup->id]);
+
+    $introducerGroup = Group::factory()
+        ->introducer()
+        ->create(['name' => 'Finance Co']);
+
+    $introducerUser = User::factory()
+        ->active()
+        ->create(['default_group_id' => $introducerGroup->id]);
+
+    // brokerUser's deals via introducer.
+    Application::factory()
+        ->times(3)
+        ->state([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $brokerUser->id,
+            'referred_by_id' => $introducerUser->id,
+        ])
+        ->create();
+
+    // otherBrokerUser's deals via same introducer — should be excluded.
+    Application::factory()
+        ->times(2)
+        ->state([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $otherBrokerUser->id,
+            'referred_by_id' => $introducerUser->id,
+        ])
+        ->create();
+
+    $result = app(FinancialYearNewDealsReport::class)->__invoke(
+        brokerGroup: $brokerGroup,
+        brokers: collect([$brokerUser]),
+        introducerGroups: collect([$introducerGroup]),
+        groupByIntroducer: true,
+    );
+
+    expect($result[8])->toBe(['Mar', [
+        ['Finance Co', 3],
+    ]]);
+});
+
 it('groups results by introducer name', function () {
     Date::setTestNow('2026-03-11');
 

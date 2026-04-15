@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Crm\Dashboard\Http\Requests;
 
+use App\Crm\Dashboard\Concerns\FiltersBrokers;
 use App\Crm\Dashboard\Concerns\FiltersIntroducerGroups;
 use App\Rules\Ruleset;
 use App\Rules\UserAccessible;
@@ -11,6 +12,7 @@ use Illuminate\Foundation\Http\FormRequest;
 
 final class GetConversionRatesRequest extends FormRequest
 {
+    use FiltersBrokers;
     use FiltersIntroducerGroups;
 
     public function __construct(private UserAccessible $userAccessible) {}

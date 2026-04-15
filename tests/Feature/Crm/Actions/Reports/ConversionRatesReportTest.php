@@ -424,6 +424,46 @@ it('excludes applications from other groups', function () {
         ->{0}->toBe(['New to Settled', 0.5]);
 });
 
+it('filters results by broker when used with introducer groups', function () {
+    $brokerUser = User::factory()
+        ->newcrm()
+        ->create();
+
+    $brokerGroup = $brokerUser->defaultGroup;
+    $otherBrokerUser = User::factory()->create(['default_group_id' => $brokerGroup->id]);
+
+    $introducerGroup = Group::factory()->create();
+    $introducerUser = User::factory()->create(['default_group_id' => $introducerGroup->id]);
+
+    // brokerUser's settled deal via introducer.
+    $settledByBroker = Application::factory()
+        ->consumerIndividual()
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $brokerUser->id,
+            'referred_by_id' => $introducerUser->id,
+        ]);
+    $settledByBroker->update(['status' => ApplicationStatus::closedWon()]);
+
+    // otherBrokerUser's lost deal via same introducer — should be excluded.
+    $lostByOther = Application::factory()
+        ->consumerIndividual()
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $otherBrokerUser->id,
+            'referred_by_id' => $introducerUser->id,
+        ]);
+    $lostByOther->update(['status' => ApplicationStatus::closedLost()]);
+
+    expect(app(ConversionRatesReport::class)->__invoke(
+        brokerGroup: $brokerGroup,
+        brokers: collect([$brokerUser]),
+        introducerGroups: collect([$introducerGroup]),
+    ))
+        // Only brokerUser's 1 deal: 1 settled of 1 — 100%.
+        ->{0}->toBe(['New to Settled', 1.0]);
+});
+
 it('filters results by introducer group', function () {
     $brokerUser = User::factory()
         ->newcrm()

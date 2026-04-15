@@ -215,6 +215,52 @@ it('filters settled applications by broker', function () {
         ->{0}->toBe(['Settled', 2.0]);
 });
 
+it('filters settled applications by broker when used with introducer groups', function () {
+    $user = User::factory()
+        ->newcrm()
+        ->create();
+
+    $brokerGroup = $user->defaultGroup;
+    $otherUser = User::factory()->create(['default_group_id' => $brokerGroup->id]);
+
+    $introducerGroup = Group::factory()->create();
+    $introducerUser = User::factory()->create(['default_group_id' => $introducerGroup->id]);
+
+    $from = Carbon::parse('2024-09-01');
+    $to = Carbon::parse('2024-09-30');
+
+    // user's settled deal via introducer.
+    Application::factory()
+        ->times(2)
+        ->settled()
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $user->id,
+            'referred_by_id' => $introducerUser->id,
+            'settlement_date' => '2024-09-15',
+        ]);
+
+    // otherUser's settled deal via same introducer — should be excluded.
+    Application::factory()
+        ->times(3)
+        ->settled()
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $otherUser->id,
+            'referred_by_id' => $introducerUser->id,
+            'settlement_date' => '2024-09-15',
+        ]);
+
+    $report = app(DealOverviewReport::class)->__invoke(
+        $brokerGroup, $from, $to,
+        brokers: collect([$user]),
+        introducerGroups: collect([$introducerGroup]),
+    );
+
+    expect($report)
+        ->{0}->toBe(['Settled', 2.0]);
+});
+
 it('filters settled applications by introducer group', function () {
     $user = User::factory()->newcrm()->create();
 

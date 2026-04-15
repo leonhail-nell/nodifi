@@ -90,6 +90,51 @@ it('filters active deals by broker', function () {
     ]);
 });
 
+it('filters active deals by broker when used with introducer groups', function () {
+    $brokerUser = User::factory()
+        ->newcrm()
+        ->create();
+
+    $brokerGroup = $brokerUser->defaultGroup;
+    $otherBrokerUser = User::factory()->create(['default_group_id' => $brokerGroup->id]);
+
+    $introducerGroup = Group::factory()->create(['name' => 'Introducer A']);
+    $introducerUser = User::factory()->create(['default_group_id' => $introducerGroup->id]);
+
+    // 3 applications owned by brokerUser, referred by introducer.
+    Application::factory()
+        ->consumerIndividual()
+        ->submitted()
+        ->times(3)
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $brokerUser->id,
+            'referred_by_id' => $introducerUser->id,
+        ]);
+
+    // 2 applications owned by otherBrokerUser, referred by the same introducer — should be excluded.
+    Application::factory()
+        ->consumerIndividual()
+        ->submitted()
+        ->times(2)
+        ->create([
+            'group_id' => $brokerGroup->id,
+            'owner_user_id' => $otherBrokerUser->id,
+            'referred_by_id' => $introducerUser->id,
+        ]);
+
+    $report = app(ActiveDealsReport::class)->__invoke(
+        $brokerGroup,
+        collect([$brokerUser]),
+        collect([$introducerGroup]),
+        groupByIntroducer: true,
+    );
+
+    expect($report)->toEqual([
+        ['Introducer A', 3],
+    ]);
+});
+
 it('filters active deals by introducer group, not grouped by introducer', function () {
     $brokerUser = User::factory()->newcrm()->create();
     $brokerGroup = $brokerUser->defaultGroup;
