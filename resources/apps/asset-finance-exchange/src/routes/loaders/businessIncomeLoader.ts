@@ -18,24 +18,13 @@ export const businessIncomeLoader = async ({
   structure,
   node,
 }: BusinessIncomeLoaderProps) => {
-  const { isCommercial, isIndividualForBusiness } = await fetchApplicationType({ queryClient, application });
+  const { isIndividualForBusiness } = await fetchApplicationType({ queryClient, application });
   const nodeData = await queryClient.fetchQuery<App.ApplicationForms.RoleTree.Data.Responses.NodeData>({
     queryKey: queryKeys.applications.forms.roleTree.node.show(application ?? '', node ?? ''),
     queryFn: () => clientApi.get(`applications/${application}/forms/role-tree/${node}`),
   });
 
   if (nodeData?.entity.kind.id === NodifiEnumKindsPerson.Individual) {
-    if (isCommercial) {
-      return redirect(
-        paths.applications.application.commercial.discovery.roleTree.structure.node.income.person.href(
-          application,
-          structure,
-          node,
-          nodeData.entity.id
-        )
-      );
-    }
-
     if (isIndividualForBusiness) {
       return redirect(
         paths.applications.application.individual.guarantor.roleTree.structure.node.income.person.href(
@@ -53,16 +42,6 @@ export const businessIncomeLoader = async ({
         structure,
         node,
         nodeData.entity.id
-      )
-    );
-  }
-
-  if (isCommercial) {
-    return redirect(
-      paths.applications.application.commercial.discovery.roleTree.structure.node.income.business.href(
-        application,
-        structure,
-        node
       )
     );
   }

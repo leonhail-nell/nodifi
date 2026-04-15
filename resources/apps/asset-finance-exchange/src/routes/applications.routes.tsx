@@ -2,11 +2,9 @@ import { afxPaths as paths } from '@nodifi/paths/apps/afx.paths';
 import { ApplicationNavigationProvider, BrokerHubProvider } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
-import { LoaderFunctionArgs, RouteObject } from 'react-router';
+import { LoaderFunctionArgs, redirect, RouteObject } from 'react-router';
 import { businessRoutes } from './business.routes';
-import { commercialRoutes } from './commercial.routes';
 import { individualRoutes } from './individual.routes';
-import { applicationLoader } from './loaders/applicationLoader';
 import { applicationQuoteLoader } from './loaders/applicationQuoteLoader';
 import { entitiesLoader } from './loaders/entitiesLoader';
 
@@ -17,16 +15,13 @@ export const applicationsRoutes = ({ queryClient }: { queryClient: QueryClient }
     children: [
       {
         index: true,
-        loader: async ({ params: { application } }) => await applicationLoader({ queryClient, application }),
+        loader: async ({ params: { application } }) =>
+          redirect(paths.applications.application.loanDetails.href(application)),
       },
       {
         handle: { showApplicationBar: false },
         element: <ApplicationNavigationProvider />,
-        children: [
-          ...commercialRoutes({ queryClient }),
-          ...individualRoutes({ queryClient }),
-          ...businessRoutes({ queryClient }),
-        ],
+        children: [...individualRoutes({ queryClient }), ...businessRoutes({ queryClient })],
       },
       {
         lazy: async () => await import('@nodifi/pages/DetailsLayout.page').then(convertModule()),

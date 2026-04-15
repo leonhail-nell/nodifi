@@ -18,23 +18,13 @@ export const roleTreeEditDetailsLoader = async ({
   structure,
   node,
 }: RoleTreeEditDetailsLoaderProps) => {
-  const { isCommercial, isIndividualForBusiness } = await fetchApplicationType({ queryClient, application });
+  const { isIndividualForBusiness } = await fetchApplicationType({ queryClient, application });
   const nodeData = await queryClient.fetchQuery<App.ApplicationForms.RoleTree.Data.Responses.NodeData>({
     queryKey: queryKeys.applications.forms.roleTree.node.show(application ?? '', node ?? ''),
     queryFn: () => clientApi.get(`applications/${application}/forms/role-tree/${node}`),
   });
 
   if (nodeData?.entity.kind.id === NodifiEnumKindsPerson.Individual) {
-    if (isCommercial) {
-      return redirect(
-        paths.applications.application.commercial.discovery.roleTree.structure.node.details.person.href(
-          application,
-          structure,
-          node
-        )
-      );
-    }
-
     if (isIndividualForBusiness) {
       return redirect(
         paths.applications.application.individual.guarantor.roleTree.structure.node.details.person.href(
@@ -47,16 +37,6 @@ export const roleTreeEditDetailsLoader = async ({
 
     return redirect(
       paths.applications.application.business.entityStructure.roleTree.structure.node.details.person.href(
-        application,
-        structure,
-        node
-      )
-    );
-  }
-
-  if (isCommercial) {
-    return redirect(
-      paths.applications.application.commercial.discovery.roleTree.structure.node.details.business.href(
         application,
         structure,
         node
