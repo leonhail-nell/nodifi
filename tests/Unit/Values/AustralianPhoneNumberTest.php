@@ -40,6 +40,20 @@ it('handles casting empty phone number', function (?string $phone) {
     'empty-like' => ['     '],
 ]);
 
+it('handles casting an invalid phone number', function (string $phone) {
+    $class = new class(['phone' => AustralianPhoneNumber::make($phone)]) extends Model
+    {
+        protected $guarded = [];
+
+        protected function casts(): array
+        {
+            return [
+                'phone' => AustralianPhoneNumber::class,
+            ];
+        }
+    };
+})->throwsNoExceptions()->with('invalidNumbers');
+
 dataset('invalidNumbers', [
     'letters' => ['asdf'],
     'too short' => ['1234'],

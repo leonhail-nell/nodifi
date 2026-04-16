@@ -41,13 +41,13 @@ final readonly class AustralianPhoneNumber implements Castable
 
             public function set(Model $model, string $key, mixed $value, array $attributes): array
             {
-                if (blank($value)) {
-                    return [$key => null];
-                }
-
                 $phoneValue = $value instanceof AustralianPhoneNumber
                     ? $value->value()
                     : (string) $value;
+
+                if (blank($phoneValue)) {
+                    return [$key => null];
+                }
 
                 Validator::make(
                     ['value' => $phoneValue],

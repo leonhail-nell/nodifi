@@ -66,8 +66,8 @@ class ContactMultipleResponse extends SalesforceResponse
                 ]),
                 'FirstName' => Str::of($firstName)->title()->value(),
                 'LastName' => $lastName,
-                'Phone' => $this->faker->e164PhoneNumber(),
-                'MobilePhone' => $this->faker->e164PhoneNumber(),
+                'Phone' => $this->faker->numerify('+614########'),
+                'MobilePhone' => $this->faker->numerify('+614########'),
                 'MyCRMID__c' => 'MOCK_CRM_'.$this->faker->numberBetween(1000, 9999),
                 'NodifiID__c' => 'MOCK_NODIFI_'.$this->faker->numberBetween(1000, 9999),
             ];

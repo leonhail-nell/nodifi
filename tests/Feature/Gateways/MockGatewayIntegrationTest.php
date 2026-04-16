@@ -101,12 +101,12 @@ it('query with single contact pattern', function () {
             'FirstName' => 'Michael',
             'LastName' => 'Dyrynda',
             'Email' => 'michael.dyrynda@example.com',
-            'Phone' => '+17479087122',
-            'MobilePhone' => '+12317482622',
-            'MyCRMID__c' => 'MOCK_CRM_7087',
-            'NodifiID__c' => 'MOCK_NODIFI_5631',
+            'Phone' => '+61437067453',
+            'MobilePhone' => '+61426746533',
+            'MyCRMID__c' => 'MOCK_CRM_3608',
+            'NodifiID__c' => 'MOCK_NODIFI_3886',
             'Owner' => [
-                'NodifiUserId__c' => 'MOCK_USER_184',
+                'NodifiUserId__c' => 'MOCK_USER_833',
             ],
         ]);
 });
