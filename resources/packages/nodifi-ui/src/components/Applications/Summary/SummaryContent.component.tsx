@@ -3,22 +3,19 @@ import MonetizationOnOutlined from '@mui/icons-material/MonetizationOnOutlined';
 import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import { IconButton, Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { NodifiEnumApplicantType, NodifiEnumValuesFrequency } from '@nodifi/types';
+import { NodifiEnumValuesFrequency } from '@nodifi/types';
 import { fromIsoDate } from '@nodifi/utils';
-import { CrmSummaryPageUnlinkedApplicantExpansion } from '@nodifi/utils/src/storageKeys';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { format } from 'date-fns';
 import { useCallback, useMemo } from 'react';
 import { DateFormat } from '../../../constants';
-import { useLocalStorage } from '../../../hooks/useLocalStorage';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LenderLogo } from '../../common/LenderLogo.component';
 import { NodifiTable } from '../../common/NodifiTable/NodifiTable.component';
 import { PageAlert } from '../../common/Page/PageAlert.component';
-import { ContentSection } from '../ContentSection.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
-import { UnlinkedApplicantList } from './UnlinkedApplicantList.component';
+import { UnlinkedApplicantsSection } from './UnlinkedApplicantsSection.component';
 
 interface SummaryContentProps {
   summary?: App.Crm.Deals.Data.Responses.DealSummaryData;
@@ -26,8 +23,6 @@ interface SummaryContentProps {
 }
 
 export const SummaryContent = ({ summary, application }: SummaryContentProps) => {
-  const [expanded, setExpanded] = useLocalStorage<boolean>(CrmSummaryPageUnlinkedApplicantExpansion(application), true);
-
   const formatDate = useCallback((date: string | null | undefined) => {
     const parsed = fromIsoDate(date ?? null);
     return parsed ? format(parsed, DateFormat.HR_DAY_MONTH_YEAR) : null;
@@ -175,23 +170,7 @@ export const SummaryContent = ({ summary, application }: SummaryContentProps) =>
       <NodifiTable data={summary?.purchasesSummary ?? []} columns={columns} showFooter fillHeight={false} />
 
       <Typography variant={'h4'}>Parties</Typography>
-      {summary?.unlinkedApplicants?.length ? (
-        <ContentSection
-          heading={`${summary.unlinkedApplicants.length} Unlinked Applicants`}
-          expanded={expanded}
-          onExpanded={() => setExpanded(!expanded)}
-        >
-          <Typography color={'textSecondary'}>
-            We recommend linking these applicants to a contact record, this allows you to keep your data organised and
-            view all associated applications in one place.
-          </Typography>
-          {summary.unlinkedApplicants.map((applicant) => {
-            const isBusiness = applicant.applicantType === NodifiEnumApplicantType.Business;
-
-            return <UnlinkedApplicantList key={applicant.id} applicant={applicant} isBusiness={isBusiness} />;
-          })}
-        </ContentSection>
-      ) : null}
+      <UnlinkedApplicantsSection application={application} unlinkedApplicants={summary?.unlinkedApplicants ?? []} />
       <SummaryContactsTable
         involvedParties={summary?.involvedParties ?? []}
         relatedContacts={summary?.relatedContacts ?? []}

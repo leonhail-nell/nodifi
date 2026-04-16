@@ -5,24 +5,20 @@ import BeachAccessOutlined from '@mui/icons-material/BeachAccessOutlined';
 import RemoveOutlined from '@mui/icons-material/RemoveOutlined';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
 import { Box, IconButton, Stack, Typography } from '@mui/material';
-import { NodifiEnumApplicantType, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
-import { CrmSummaryPageUnlinkedApplicantExpansion } from '@nodifi/utils/src/storageKeys';
+import { NodifiEnumValuesApplicationStatus } from '@nodifi/types';
 import { format } from 'date-fns';
 import { marked } from 'marked';
-import { useCallback, useMemo, useState } from 'react';
-import { DateFormat, Modal } from '../../../constants';
-import { useBusiness, useCurrentUser, useLocalStorage, useModal, usePerson, useThrottle } from '../../../hooks';
+import { useCallback, useMemo } from 'react';
+import { DateFormat } from '../../../constants';
+import { useThrottle } from '../../../hooks';
 import { useDecrementContactAttempts } from '../../../hooks/useDecrementContactAttempts';
 import { useIncrementContactAttempts } from '../../../hooks/useIncrementContactAttempts';
 import { IconTile } from '../../common/IconTile.component';
 import { KeyValue } from '../../common/KeyValue.component';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { PageAlert } from '../../common/Page/PageAlert.component';
-import { ApplicationBusinessLinkDrawerContainer } from '../ApplicationBusinessLinkDrawerContainer.component';
-import { ApplicationIndividualLinkDrawerContainer } from '../ApplicationIndividualLinkDrawerContainer.component';
-import { ContentSection } from '../ContentSection.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
-import { UnlinkedApplicantList } from './UnlinkedApplicantList.component';
+import { UnlinkedApplicantsSection } from './UnlinkedApplicantsSection.component';
 
 const attemptAction = {
   increment: 'Increment',
@@ -37,9 +33,6 @@ interface EnquirySummaryContentProps {
 }
 
 export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryContentProps) => {
-  const { isNewCrm } = useCurrentUser();
-  const [expanded, setExpanded] = useLocalStorage<boolean>(CrmSummaryPageUnlinkedApplicantExpansion(application), true);
-
   const increment = useIncrementContactAttempts();
   const decrement = useDecrementContactAttempts();
 
@@ -56,69 +49,10 @@ export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryCo
 
   const [handleContactAttempt, isThrottled] = useThrottle(handleContactAttemptChange, 30000);
 
-  const [selectedApplicant, setSelectedApplicant] = useState<{ id: string; isBusiness: boolean } | null>(null);
-
-  const [openBusinessDrawer, closeBusinessDrawer, isBusinessDrawerOpen] = useModal(Modal.ApplicationBusinessLinkDrawer);
-  const [openIndividualDrawer, closeIndividualDrawer, isIndividualDrawerOpen] = useModal(
-    Modal.ApplicationPersonLinkDrawer
-  );
-
-  const { data: personData } = usePerson(
-    application,
-    !selectedApplicant?.isBusiness ? selectedApplicant?.id : undefined
-  );
-  const { data: businessData } = useBusiness(
-    application,
-    selectedApplicant?.isBusiness ? selectedApplicant?.id : undefined
-  );
-
-  const defaultBusinessSearchValues = useMemo(() => {
-    if (!businessData) return undefined;
-    return {
-      entityName: businessData.legalEntityName ?? undefined,
-      abn: businessData.abn ?? undefined,
-      acn: businessData.acn ?? undefined,
-      entityType: businessData.entityType ?? undefined,
-      trustType: businessData.trustType ?? undefined,
-    };
-  }, [businessData]);
-
-  const defaultIndividualSearchValues = useMemo(() => {
-    if (!personData) return undefined;
-    return {
-      firstName: personData.personalDetails.firstName ?? undefined,
-      lastName: personData.personalDetails.lastName ?? undefined,
-      phone: personData.personalDetails.phone ?? undefined,
-      email: personData.personalDetails.email ?? undefined,
-    };
-  }, [personData]);
-
   const closedLostReason = useMemo(
     () => (summary.closedReason ? `Closed Lost. ${summary.closedReason}` : `Closed Lost`),
     [summary.closedReason]
   );
-
-  const handleLinkClick = useCallback(
-    (applicant: { id: string; isBusiness: boolean }) => {
-      setSelectedApplicant(applicant);
-      if (applicant.isBusiness) {
-        openBusinessDrawer();
-      } else {
-        openIndividualDrawer();
-      }
-    },
-    [openBusinessDrawer, openIndividualDrawer]
-  );
-
-  const handleBusinessDrawerClose = useCallback(() => {
-    closeBusinessDrawer();
-    setSelectedApplicant(null);
-  }, [closeBusinessDrawer]);
-
-  const handleIndividualDrawerClose = useCallback(() => {
-    closeIndividualDrawer();
-    setSelectedApplicant(null);
-  }, [closeIndividualDrawer]);
 
   return (
     <Stack spacing={2}>
@@ -255,54 +189,11 @@ export const EnquirySummaryContent = ({ summary, application }: EnquirySummaryCo
       )}
 
       <Typography variant={'h4'}>Parties</Typography>
-      {summary?.unlinkedApplicants.length ? (
-        <ContentSection
-          heading={`${summary?.unlinkedApplicants.length} Unlinked Applicants`}
-          expanded={expanded}
-          onExpanded={() => setExpanded(!expanded)}
-        >
-          <Typography color={'textSecondary'}>
-            We recommend linking these applicants to a contact record, this allows you to keep your data organised and
-            view all associated applications in one place.
-          </Typography>
-          {summary?.unlinkedApplicants.map((applicant) => {
-            const isBusiness = applicant.applicantType === NodifiEnumApplicantType.Business;
-
-            return (
-              <UnlinkedApplicantList
-                key={applicant.id}
-                applicant={applicant}
-                isBusiness={isBusiness}
-                onLinkClick={() => handleLinkClick({ id: applicant.id, isBusiness })}
-              />
-            );
-          })}
-        </ContentSection>
-      ) : null}
+      <UnlinkedApplicantsSection application={application} unlinkedApplicants={summary?.unlinkedApplicants ?? []} />
       <SummaryContactsTable
         involvedParties={summary?.involvedParties ?? []}
         relatedContacts={summary?.relatedContacts ?? []}
       />
-      {isBusinessDrawerOpen && defaultBusinessSearchValues && (
-        <ApplicationBusinessLinkDrawerContainer
-          open
-          onClose={handleBusinessDrawerClose}
-          application={application}
-          businessId={selectedApplicant?.isBusiness ? selectedApplicant.id : ''}
-          defaultSearchValues={defaultBusinessSearchValues}
-          canAccessNewCRM={isNewCrm}
-        />
-      )}
-      {isIndividualDrawerOpen && defaultIndividualSearchValues && (
-        <ApplicationIndividualLinkDrawerContainer
-          open
-          onClose={handleIndividualDrawerClose}
-          application={application}
-          personId={!selectedApplicant?.isBusiness ? (selectedApplicant?.id ?? '') : ''}
-          defaultSearchValues={defaultIndividualSearchValues}
-          canAccessNewCRM={isNewCrm}
-        />
-      )}
     </Stack>
   );
 };

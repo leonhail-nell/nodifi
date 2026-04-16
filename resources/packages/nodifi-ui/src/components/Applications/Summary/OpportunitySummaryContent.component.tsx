@@ -9,19 +9,16 @@ import { Box, Button, IconButton, Popover, Stack, Typography } from '@mui/materi
 import { t } from '@nodifi/i18n';
 import {
   EnumsApplicationsProductType,
-  NodifiEnumApplicantType,
   NodifiEnumValuesApplicationStatus,
   NodifiEnumValuesFrequency,
 } from '@nodifi/types';
 import { fromIsoDate } from '@nodifi/utils';
-import { CrmSummaryPageUnlinkedApplicantExpansion } from '@nodifi/utils/src/storageKeys';
 import { format } from 'date-fns';
 import { marked } from 'marked';
 import { MouseEvent, useCallback, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { DateFormat, Modal } from '../../../constants';
 import { useModal, useUpdateOpportunitySummary } from '../../../hooks';
-import { useLocalStorage } from '../../../hooks/useLocalStorage';
 import { useNotifications } from '../../../providers';
 import { editOpportunitySummarySchema, EditOpportunitySummarySchemaType } from '../../../schemas';
 import { IconTile } from '../../common/IconTile.component';
@@ -31,10 +28,9 @@ import { LenderLogo } from '../../common/LenderLogo.component';
 import { PageAlert } from '../../common/Page/PageAlert.component';
 import { DatePickerField } from '../../Forms/DatePickerField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
-import { ContentSection } from '../ContentSection.component';
 import { EditConditionsDrawer } from './EditConditionsDrawer.component';
 import { SummaryContactsTable } from './SummaryContactsTable.component';
-import { UnlinkedApplicantList } from './UnlinkedApplicantList.component';
+import { UnlinkedApplicantsSection } from './UnlinkedApplicantsSection.component';
 
 interface OpportunitySummaryContentProps {
   application: string;
@@ -44,7 +40,6 @@ interface OpportunitySummaryContentProps {
 export const OpportunitySummaryContent = ({ application, summary }: OpportunitySummaryContentProps) => {
   const { addNotification } = useNotifications();
   const [openEditConditionsDrawer, closeEditConditionsDrawer] = useModal(Modal.EditConditionsDrawer);
-  const [expanded, setExpanded] = useLocalStorage<boolean>(CrmSummaryPageUnlinkedApplicantExpansion(application), true);
   const { mutate: updateOpportunitySummary, isPending: isSavingOpportunity } = useUpdateOpportunitySummary();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const showEditApprovalDate = useRef(false);
@@ -290,23 +285,7 @@ export const OpportunitySummaryContent = ({ application, summary }: OpportunityS
       )}
 
       <Typography variant={'h4'}>Parties</Typography>
-      {summary.unlinkedApplicants.length ? (
-        <ContentSection
-          heading={`${summary.unlinkedApplicants.length} Unlinked Applicants`}
-          expanded={expanded}
-          onExpanded={() => setExpanded(!expanded)}
-        >
-          <Typography color={'textSecondary'}>
-            We recommend linking these applicants to a contact record, this allows you to keep your data organised and
-            view all associated applications in one place.
-          </Typography>
-          {summary.unlinkedApplicants.map((applicant) => {
-            const isBusiness = applicant.applicantType === NodifiEnumApplicantType.Business;
-
-            return <UnlinkedApplicantList key={applicant.id} applicant={applicant} isBusiness={isBusiness} />;
-          })}
-        </ContentSection>
-      ) : null}
+      <UnlinkedApplicantsSection application={application} unlinkedApplicants={summary.unlinkedApplicants} />
       <SummaryContactsTable involvedParties={summary.involvedParties} relatedContacts={summary.relatedContacts} />
 
       <Stack direction={'row'} alignContent={'center'} justifyContent={'space-between'}>

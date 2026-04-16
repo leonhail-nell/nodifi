@@ -19,7 +19,7 @@ export const UnlinkedApplicantList = ({
 }: {
   applicant: App.Crm.Deals.Data.Responses.PersonData | App.Crm.Deals.Data.Responses.BusinessData;
   isBusiness: boolean;
-  onLinkClick?: () => void;
+  onLinkClick: () => void;
 }) => {
   const getBusinessDisplayTitle = (business: App.Crm.Deals.Data.Responses.BusinessData) => {
     return business.businessType || business.abn
