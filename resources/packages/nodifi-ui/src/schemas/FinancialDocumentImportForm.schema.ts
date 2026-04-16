@@ -11,7 +11,7 @@ const categorySchema = z.object({
       id: z.string(),
       title: z.string(),
       value: z.number(),
-      scorecardCategories: z.array(z.enum(CalculatorsEnumsFinancialScorecardImportCategory)),
+      scorecardCategory: z.enum(CalculatorsEnumsFinancialScorecardImportCategory).nullable(),
     })
   ),
 });

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Ai\Actions\ExtractFromFinancialDocument;
 use App\Ai\Agents\FinancialDocumentToScorecardCategoriesMapper;
+use App\Calculators\Enums\FinancialScorecardImportCategory;
 use App\Insights\Enums\TraceStepType;
 use App\Models\Evaluations\TraceRun;
 use Illuminate\Http\UploadedFile;
@@ -28,18 +29,18 @@ it('runs the extraction', function () {
     $data = app(ExtractFromFinancialDocument::class)->__invoke(UploadedFile::fake()->create('Foo.pdf'));
 
     expect($data)
-        ->years->first()->categories->get(0)->values->get(0)->scorecardCategories->all()->toEqual([
-            'Operating Revenue',
-        ])
-        ->years->first()->categories->get(0)->values->get(9)->scorecardCategories->all()->toEqual([
-            'Depreciation & Amortisation',
-        ])
-        ->years->first()->categories->get(0)->values->get(12)->scorecardCategories->all()->toEqual([
-            'Interest Paid',
-        ])
-        ->years->first()->categories->get(0)->values->get(29)->scorecardCategories->all()->toEqual([
-            'Net Profit Before Tax',
-        ]);
+        ->years->first()->categories->get(0)->values->get(0)->scorecardCategory->toBe(
+            FinancialScorecardImportCategory::OperatingRevenue,
+        )
+        ->years->first()->categories->get(0)->values->get(9)->scorecardCategory->toBe(
+            FinancialScorecardImportCategory::DepreciationAndAmortisation,
+        )
+        ->years->first()->categories->get(0)->values->get(12)->scorecardCategory->toBe(
+            FinancialScorecardImportCategory::InterestPaid,
+        )
+        ->years->first()->categories->get(0)->values->get(29)->scorecardCategory->toBe(
+            FinancialScorecardImportCategory::NetProfitBeforeTax,
+        );
 });
 
 it('traces the agent calls in the database', function () {

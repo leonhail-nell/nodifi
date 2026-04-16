@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Calculators\FinancialScorecards\Data\Responses;
 
 use App\Ai\Data\FinancialDocumentReader\FinancialValueData;
+use App\Calculators\Enums\FinancialScorecardImportCategory;
 use App\Data\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -15,8 +16,7 @@ final class ImportFinancialScorecardValueData extends Data
         public readonly string $id,
         public readonly string $title,
         public readonly float $value,
-        /** @var string[] $scorecardCategories */
-        public readonly array $scorecardCategories,
+        public readonly ?FinancialScorecardImportCategory $scorecardCategory,
     ) {}
 
     public static function fromFinancialValueData(FinancialValueData $data): self
@@ -25,7 +25,7 @@ final class ImportFinancialScorecardValueData extends Data
             id: $data->id,
             title: $data->title,
             value: $data->value,
-            scorecardCategories: $data->scorecardCategories->all(),
+            scorecardCategory: $data->scorecardCategory,
         );
     }
 }

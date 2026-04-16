@@ -234,7 +234,7 @@ const FinancialDocumentImport = () => {
                     onUpdateMapping={(id, scorecardCategory) => {
                       const path = findScorecardPathForValue(years, id);
 
-                      if (path) setValue(path, scorecardCategory ? [scorecardCategory] : []);
+                      if (path) setValue(path, scorecardCategory);
                     }}
                   />
                 )}

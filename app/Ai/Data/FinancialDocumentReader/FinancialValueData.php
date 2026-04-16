@@ -5,19 +5,16 @@ declare(strict_types=1);
 namespace App\Ai\Data\FinancialDocumentReader;
 
 use App\Ai\Data\ScorecardCategoriesMapper\MappedScorecardYearData;
-use Illuminate\Support\Collection;
+use App\Calculators\Enums\FinancialScorecardImportCategory;
 use Illuminate\Support\Str;
 
 final readonly class FinancialValueData
 {
-    /**
-     * @param  Collection<int, string>  $scorecardCategories
-     */
     public function __construct(
         public string $id,
         public string $title,
         public float $value,
-        public Collection $scorecardCategories = new Collection(),
+        public ?FinancialScorecardImportCategory $scorecardCategory = null,
     ) {}
 
     public static function fromFinancialDocumentReaderResponse(array $data): self
@@ -35,7 +32,7 @@ final readonly class FinancialValueData
             id: (string) Str::uuid(),
             title: $data['title'],
             value: $data['value'],
-            scorecardCategories: collect($data['scorecardCategories']),
+            scorecardCategory: FinancialScorecardImportCategory::tryFromNull($data['scorecardCategory']),
         );
     }
 
@@ -45,11 +42,11 @@ final readonly class FinancialValueData
             id: $this->id,
             title: $this->title,
             value: $this->value,
-            scorecardCategories: $data
+            scorecardCategory: FinancialScorecardImportCategory::tryFromNull($data
                 ->outputCategories
                 ->filter(fn ($category) => $category->inputCategories->contains('id', $this->id))
                 ->map->title
-                ->values(),
+                ->first()),
         );
     }
 

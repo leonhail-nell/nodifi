@@ -83,7 +83,7 @@ it('returns extracted financial scorecard data for a PDF', function () {
             ->years->{0}->categories->{0}->values->{0}->id->not->toBeNull()
             ->years->{0}->categories->{0}->values->{0}->title->not->toBeNull()
             ->years->{0}->categories->{0}->values->{0}->value->not->toBeNull()
-            ->years->{0}->categories->{0}->values->{0}->scorecardCategories->toBeArray()
+            ->years->{0}->categories->{0}->values->{0}->scorecardCategory->not->toBeNull()
         );
 });
 

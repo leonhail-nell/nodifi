@@ -110,14 +110,9 @@ export const FinancialScorecardMappingTable = ({ year, onUpdateMapping }: Financ
                           <Autocomplete
                             size="small"
                             fullWidth
-                            value={value.scorecardCategories[0] ?? null}
+                            value={value.scorecardCategory}
                             options={Object.values(CalculatorsEnumsFinancialScorecardImportCategory)}
-                            onChange={(_, scorecardCategory) => {
-                              onUpdateMapping(
-                                value.id,
-                                scorecardCategory as TypeOfCalculatorsEnumsFinancialScorecardImportCategory | null
-                              );
-                            }}
+                            onChange={(_, scorecardCategory) => onUpdateMapping(value.id, scorecardCategory)}
                             renderInput={(params) => <TextField {...params} />}
                           />
                         </StyledValueTableCell>

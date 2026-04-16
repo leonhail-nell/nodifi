@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Ai\Agents;
 
 use App\Ai\Concerns\DefaultMiddleware;
+use App\Calculators\Enums\FinancialScorecardImportCategory;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Ai\Attributes\MaxSteps;
 use Laravel\Ai\Attributes\Provider;
@@ -35,6 +36,11 @@ class FinancialDocumentToScorecardCategoriesMapper implements Agent, HasMiddlewa
 
     public function schema(JsonSchema $schema): array
     {
+        $scorecardCategorySchema = $schema
+            ->string()
+            ->enum(['None', ...array_column(FinancialScorecardImportCategory::cases(), 'value')])
+            ->required();
+
         // This schema is recursive, but for simplicity it is hardcoded to a
         // maximum of four levels. This maximum depth matches the
         // agent's prompt.
@@ -52,33 +58,25 @@ class FinancialDocumentToScorecardCategoriesMapper implements Agent, HasMiddlewa
                                 'values' => $schema->array()->items($schema->object([
                                     'title' => $schema->string()->required(),
                                     'value' => $schema->number()->required(),
-                                    'scorecardCategories' => $schema->array()->items(
-                                        $schema->string()->required(),
-                                    )->required(),
+                                    'scorecardCategory' => $scorecardCategorySchema,
                                 ]))->required(),
                             ]))->required(),
                             'values' => $schema->array()->items($schema->object([
                                 'title' => $schema->string()->required(),
                                 'value' => $schema->number()->required(),
-                                'scorecardCategories' => $schema->array()->items(
-                                    $schema->string()->required(),
-                                )->required(),
+                                'scorecardCategory' => $scorecardCategorySchema,
                             ]))->required(),
                         ]))->required(),
                         'values' => $schema->array()->items($schema->object([
                             'title' => $schema->string()->required(),
                             'value' => $schema->number()->required(),
-                            'scorecardCategories' => $schema->array()->items(
-                                $schema->string()->required(),
-                            )->required(),
+                            'scorecardCategory' => $scorecardCategorySchema,
                         ]))->required(),
                     ]))->required(),
                     'values' => $schema->array()->items($schema->object([
                         'title' => $schema->string()->required(),
                         'value' => $schema->number()->required(),
-                        'scorecardCategories' => $schema->array()->items(
-                            $schema->string()->required(),
-                        )->required(),
+                        'scorecardCategory' => $scorecardCategorySchema,
                     ]))->required(),
                 ]))->required(),
             ]))->required(),

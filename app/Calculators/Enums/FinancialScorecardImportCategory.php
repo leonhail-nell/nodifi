@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators\Enums;
 
+use App\Enums\Concerns\TriesFromNull;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -12,6 +13,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum FinancialScorecardImportCategory: string
 {
+    use TriesFromNull;
+
     case AccountsPayable = 'Accounts Payable';
 
     case AccountsReceivable = 'Accounts Receivable';
