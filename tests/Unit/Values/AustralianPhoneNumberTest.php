@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\Model;
 use App\Values\AustralianPhoneNumber;
 use Tests\TestCase;
 
@@ -20,6 +21,24 @@ it('validates valid phone numbers', function (string $input, string $value, $for
         ->value()->toBe($value)
         ->formatted()->toBe($formatted);
 })->with('validNumbers');
+
+it('handles casting empty phone number', function (?string $phone) {
+    $class = new class(['phone' => $phone]) extends Model
+    {
+        protected $guarded = [];
+
+        protected function casts(): array
+        {
+            return [
+                'phone' => AustralianPhoneNumber::class,
+            ];
+        }
+    };
+})->throwsNoExceptions()->with([
+    'empty' => [''],
+    'null' => [null],
+    'empty-like' => ['     '],
+]);
 
 dataset('invalidNumbers', [
     'letters' => ['asdf'],

@@ -41,7 +41,7 @@ final readonly class AustralianPhoneNumber implements Castable
 
             public function set(Model $model, string $key, mixed $value, array $attributes): array
             {
-                if (is_null($value)) {
+                if (blank($value)) {
                     return [$key => null];
                 }
 
