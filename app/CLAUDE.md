@@ -1,93 +1,21 @@
 # Backend Architecture
 
-PHP 8.5 / Laravel 12 backend conventions for the Nodifi Data Platform.
+PHP 8.5 / Laravel 13 backend conventions for the Nodifi Data Platform.
 
 ## Domain-Driven Organisation
 
-The `app/` directory uses feature-based organisation:
-
-```
-app/
-├── ApplicationForms/       # Core business domain - loan applications
-│   ├── Actions/            # Single-purpose business logic
-│   ├── Data/               # Domain DTOs
-│   ├── Enums/              # Domain enumerations
-│   ├── People/             # Applicant management
-│   ├── Businesses/         # Business entity management
-│   └── CreditPapers/       # Credit documentation
-├── Lenders/                # Lender integration domain
-│   ├── Integrations/       # 12+ lender APIs (Pepper, Plenti, Westpac, etc.)
-│   ├── Contracts/          # Integration contracts (SubmitsApplications)
-│   └── Credentials/        # Lender credentials
-├── Data/                   # Global DTOs (Spatie Laravel Data)
-├── Models/                 # Eloquent models
-│   └── Application/        # 60+ application-related models
-├── Actions/                # Global actions
-├── Enums/                  # Platform enumerations
-├── Http/                   # Controllers, Middleware, Requests, Resources
-├── Jobs/                   # Queue jobs (60+ job classes)
-├── Events/                 # Domain events
-├── Listeners/              # Event subscribers
-├── Salesforce/             # Salesforce CRM integration
-├── MyCRM/                  # MyCRM integration
-├── Box/                    # Box.com document storage & e-signature
-├── Equifax/                # Credit bureau integration
-└── Insights/               # AWS Bedrock AI insights
-```
+- Feature-based `app/` layout. Domain directories (e.g. `ApplicationForms/`, `Lenders/`) contain their own `Actions/`, `Data/`, `Enums/` subdirectories
+- Global shared code lives in top-level `Actions/`, `Data/`, `Enums/`, `Models/`, `Http/`, `Jobs/`, `Events/`, `Listeners/`
+- External integrations: `Salesforce/`, `MyCRM/`, `Box/`, `Equifax/`, `Insights/`
 
 ## Key Patterns
-
-### Action Pattern
-
-Business logic in single-purpose, readonly invokable classes:
-
-```php
-final readonly class CreateReferral
-{
-    public function __invoke(ReferralData $referralData): Application
-    {
-        $application = Application::forceCreate([...]);
-        event(new Created($application));
-        return $application->refresh();
-    }
-}
-```
-
-### Data Transfer Objects (DTOs)
-
-Type-safe API contracts with automatic TypeScript generation:
-
-```php
-#[TypeScript]  // Auto-generates TypeScript types
-final readonly class ApplicationData extends Data
-{
-    public function __construct(
-        public int $id,
-        public string $status,
-        public PersonData $applicant,
-        public ?LoanData $loan,
-    ) {}
-}
-```
-
-### Lender Integration Contract
-
-Standardised interface for all lender APIs:
-
-```php
-// app/Lenders/Contracts/SubmitsApplications.php
-interface SubmitsApplications {}
-
-// Implemented by: Pepper, Plenti, SocietyOne, NowFinance, MoneyPlace,
-//                 Macquarie, Wisr, FinanceOne, Money3, Morris, Westpac
-```
 
 ## API Layer
 
 | API          | Route File                | URL Pattern            | Package        |
 | ------------ | ------------------------- | ---------------------- | -------------- |
 | **REST v2**  | `routes/api-v2.php`       | `/api/v2/{resource}`   | Native Laravel |
-| **External** | `routes/external-api.php` | `/external/{resource}` | Partner APIs   |
+| **External** | `routes/external-api.php` | `/external/{resource}` | Public APIs    |
 
 ## Authentication
 
@@ -105,176 +33,76 @@ Laravel Horizon manages background jobs:
 - **Key Jobs**: Lender submissions, credit checks, document uploads, email notifications
 - **Failure Handling**: Email notifications on job failures
 
-## Quick Reference Patterns
-
-### Controller Pattern
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace App\Http\Controllers\Api\Feature;
-
-use App\Actions\Feature\DoSomething;
-use App\Data\Feature\FeatureData;
-use App\Http\Requests\Api\Feature\FeatureRequest;
-use Illuminate\Support\Facades\Gate;
-
-final class FeatureController
-{
-    public function __invoke(
-        FeatureRequest $request,
-        DoSomething $action,
-    ) {
-        Gate::forUser($request->authenticatedUser())
-            ->authorize('action', [Model::class]);
-
-        return FeatureData::from(
-            $action->__invoke($request->validated())
-        );
-    }
-}
-```
-
-### Action Pattern
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace App\Actions\Feature;
-
-use App\Data\Feature\FeatureData;
-use App\Models\Feature;
-
-final readonly class DoSomething
-{
-    public function __invoke(FeatureData $data): Feature
-    {
-        return Feature::create($data->toArray());
-    }
-}
-```
-
-### FormRequest Pattern
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace App\Http\Requests\Api\Feature;
-
-use App\Enums\SomeEnum;
-use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
-
-final class FeatureRequest extends FormRequest
-{
-    public function rules(): array
-    {
-        return [
-            'field' => ['required', 'string'],
-            'enum_field' => ['required', Rule::enum(SomeEnum::class)],
-            'optional_field' => ['nullable', 'string'],
-        ];
-    }
-}
-```
-
-### DTO Pattern
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace App\Data\Feature;
-
-use Spatie\LaravelData\Data;
-use Spatie\TypeScriptTransformer\Attributes\TypeScript;
-
-#[TypeScript]
-final class FeatureData extends Data
-{
-    public function __construct(
-        public int $id,
-        public string $name,
-        public ?string $description,
-    ) {}
-}
-```
-
-## PHP Import Conventions
-
-```php
-declare(strict_types=1);
-
-// 1. App classes (alphabetical)
-use App\Actions\Feature\DoSomething;
-use App\Data\Feature\FeatureData;
-use App\Enums\SomeEnum;
-use App\Models\Feature;
-
-// 2. Laravel/Framework classes
-use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Gate;
-use Illuminate\Validation\Rule;
-
-// 3. Third-party packages
-use Spatie\LaravelData\Data;
-```
-
 ## PHP Code Quality Standards
 
 - **PHPStan Level 5**: Static analysis baseline
 - **Laravel Pint**: Code style enforcement
-- **Pest syntax**: For all new tests (not PHPUnit style)
-- **Readonly classes**: For Actions and DTOs
 - **Strict types**: Declared in all PHP files
 
-## Creating New Backend Features
+## Quick Reference Patterns
 
-1. **Create Action class** for business logic
-2. **Create DTO** with `#[TypeScript]` attribute
-3. **Run type generation**: `bun run generate`
-4. **Create/update tests** using Pest syntax (see `tests/CLAUDE.md`)
-5. **Run quality checks**: `composer fix-style && composer stan && composer test`
+### Controller Pattern
 
-## Backend Gotchas
+- Always return a Spatie Laravel Data DTO from controller methods (e.g. `return FeatureData::from(...)`)
+- Do **not** add explicit return types to controller methods
+- Use `$request->authenticatedUser()` not `Auth::user()` or `auth()->id()`
 
-### Route Naming Conventions
+### Action Pattern
 
-```php
-// v2 API routes follow this pattern:
-route('api.v2.{resource}.{action}')
+- Single-purpose classes with an `__invoke()` method
+- Accept a DTO or validated data, return a model or result
+- Place in `app/Actions/` or domain-specific `Actions/` directories
+- **Prefer HTTP-agnostic**: no `abort()`, no `ValidationException`, no HTTP responses
+- Should have explicit return types
 
-// Examples:
-route('api.v2.applications.index')
-route('api.v2.applications.show', $application)
-route('api.v2.applications.archive', ['application' => $guid])
-```
+### Domain Conventions
 
-### Enum Usage
+- Pass models into actions, not raw IDs
+- Use `Money` value object for dollar values; use `Money::makeWhen()` for nullable monetary values
+- **Must use enums** instead of magic strings
+- Enum cases should be **PascalCase**
+- Use `Relation::getMorphAlias()` not hardcoded morph strings
 
-```php
-// Validation: Use Rule::enum()
-'status' => ['required', Rule::enum(StatusEnum::class)]
+### FormRequest Pattern
 
-// Request: Use ->enum()
-$request->enum('status', StatusEnum::class)
-```
+- Each form request rule array item must be on its own line:
+    ```php
+    'field' => [
+        'required',
+        'string',
+    ],
+    ```
+- Prefer `Illuminate\Validation\Rule::` methods over string-based rules where available (e.g. `Rule::enum()`, `Rule::exists()`, `Rule::unique()`, `Rule::in()`)
+- Prefer typed request helpers when retrieving validated input: `$request->enum()`, `$request->boolean()`, `$request->integer()`, `$request->float()`, `$request->date()`, `$request->string()`
+- **Security**: all `Rule::exists()` for CRM entities must scope to `owning_broker_group_id` to prevent cross-tenant access
 
-### DTO TypeScript Attribute
+### DTO Pattern
 
-```php
-// Add #[TypeScript] to DTOs that need frontend types
-use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+- Extend `Spatie\LaravelData\Data`, mark the class `final`
+- Use promoted constructor properties with explicit types
+- Place in `app/Data/` or domain-specific `Data/` directories
+- Simple DTOs that don't need transformation/validation — use `final readonly class` without extending Laravel Data
+- Prefer explicit `fromFoo()` factory methods (e.g. `fromModel()`, `fromRequest()`) over Laravel Data's magic casting/creation
 
-#[TypeScript]
-final class FeatureData extends Data { }
-```
+### Eloquent Idioms
 
-After any DTO changes, regenerate types: `bun run generate`
+- Use `firstOrFail()` instead of manual null checks + `abort(404)`
+- Use `firstOrCreate()` / `syncWithoutDetaching()` instead of check-then-create
+- Use `->latest()` not `->orderByDesc('created_at')`
+- Use `filled()` helper for null/empty checks
+- Use `$model->loadMissing()` not `$model->load()` when relations may already be loaded
+- Use `decimal:2` cast for monetary model fields
+
+### Migration Conventions
+
+- **Never write `down()` methods** — forward-only migrations
+- Don't use migrations for data corrections — seeders run on every deploy
+- Use `timestampsTz()` for timezone-aware timestamps
+- Column types should match constraints
+- Foreign keys should cascade on delete for dependent-only records
+
+## TypeScript Type Generation
+
+- Add `#[TypeScript]` attribute to DTOs that need frontend types
+- Enums also need `#[TypeScriptTransformer(AsConstEnumTransformer::class)]` alongside `#[TypeScript]`
+- Run `bun run generate` after any DTO or enum changes to regenerate types
