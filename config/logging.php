@@ -6,6 +6,7 @@ use App\Logging\RequestTraceContextFormatter;
 use App\Logging\TenantContextFormatter;
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
+use Monolog\Processor\PsrLogMessageProcessor;
 
 return [
     'channels' => [
