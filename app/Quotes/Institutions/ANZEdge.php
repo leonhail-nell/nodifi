@@ -142,6 +142,8 @@ class ANZEdge extends Institution implements Definitions
             'setup_risk_fee' => self::RISK_FEE,
         ];
 
+        $output['quotable'] = 'No';
+
         // dd($output);
         return $output;
     }

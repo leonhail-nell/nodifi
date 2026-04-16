@@ -56,7 +56,7 @@ interface Definitions
 
     public const float RISK_FEE = 0.0;
 
-    public const float RATE_DISCOUNT_FULL_ELECTRIC = -1.0;
+    public const float RATE_DISCOUNT_FULL_ELECTRIC = -0.5;
 
     public const float RATE_LOADING_CASUAL = 1.0;
 

@@ -89,10 +89,15 @@ class Calculations implements Definitions
     public function getTotalActualFees()
     {
         if ($this->input['vendor_type'] == 'Dealer') {
-            return static::CONSUMER_FEE + static::PPSR;
+            return self::CONSUMER_FEE + self::PPSR;
         }
 
-        return static::CONSUMER_FEE + static::PPSR + static::PRIVATE_SALE_LEASE_BACK;
+        return self::CONSUMER_FEE + self::PPSR + $this->privateSaleLeaseBack();
+    }
+
+    public function privateSaleLeaseBack(): float
+    {
+        return $this->input->vendorType?->isDealer() ? self::DEALER_FEE : 0.0;
     }
 
     public function getRequestedAgeEOT()

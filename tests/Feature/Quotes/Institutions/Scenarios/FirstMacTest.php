@@ -62,10 +62,10 @@ describe('FirstMac consumer scenarios', function () {
                 'base-rate' => 8.09,
                 'customer-rate' => 9.59,
                 'term-in-months' => 84,
-                'monthly-payment' => 855.52,
-                'commission-inc-gst' => 2_612.43,
+                'monthly-payment' => 862.73,
+                'commission-inc-gst' => 2_634.66,
                 'bank-fees' => 499.0,
-                'broker-fee' => 1_210.0,
+                'broker-fee' => 1_650.0,
             ])->etc());
     });
 
@@ -80,10 +80,10 @@ describe('FirstMac consumer scenarios', function () {
                 'base-rate' => 7.09,
                 'customer-rate' => 8.09,
                 'term-in-months' => 60,
-                'monthly-payment' => 922.92,
-                'commission-inc-gst' => 1_466.17,
+                'monthly-payment' => 928.82,
+                'commission-inc-gst' => 1_473.36,
                 'bank-fees' => 499.0,
-                'broker-fee' => 1_210.0,
+                'broker-fee' => 1_500.0,
             ])->etc());
     });
 

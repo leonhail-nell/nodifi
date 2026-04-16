@@ -22,7 +22,7 @@ interface Definitions
 
     public const float RISK_FEE = 0.0;
 
-    public const float PRIVATE_SALE_LEASE_BACK = 200;
+    public const float DEALER_FEE = 200;
 
     /** @var array<string, float> */
     public const array RATE_DISCOUNTS = [

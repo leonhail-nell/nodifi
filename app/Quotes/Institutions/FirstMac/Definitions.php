@@ -12,7 +12,11 @@ interface Definitions
 
     public const float ELECTRIC_VEHICLE_DISCOUNT = -0.3;
 
-    public const float MAXIMUM_BROKER_FEE = 1210;
+    public const float MAXIMUM_BROKER_FEE_LOW = 1_210.0;
+
+    public const float MAXIMUM_BROKER_FEE_STANDARD = 1_650.0;
+
+    public const float MAXIMUM_BROKER_FEE_HIGH = 1_980.0;
 
     public const float MAX_ALLOWABLE_LTV = 1.3;
 

@@ -205,10 +205,19 @@ class Calculations implements Definitions
         return (count($result) > 0) ? true : false;
     }
 
+    public function maximumBrokerFee()
+    {
+        return match (true) {
+            $this->input->amountRequired < 50_000 => self::MAXIMUM_BROKER_FEE_LOW,
+            $this->input->amountRequired < 100_000 => self::MAXIMUM_BROKER_FEE_STANDARD,
+            default => self::MAXIMUM_BROKER_FEE_HIGH,
+        };
+    }
+
     // I37
     public function getActualBrokerFee()
     {
-        return min(static::MAXIMUM_BROKER_FEE, $this->input['requested_broker_fee']);
+        return min($this->maximumBrokerFee(), $this->input['requested_broker_fee']);
     }
 
     // I42

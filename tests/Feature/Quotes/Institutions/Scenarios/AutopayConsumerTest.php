@@ -90,10 +90,10 @@ describe('Autopay Consumer consumer scenarios', function () {
     it('returns correct data for scenario 7', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/consumer_7'))['lenders'])
             ->has('nod-asset-autopay-consumer.actual-payment', fn (AssertableJson $json) => $json->whereAll([
-                'base-rate' => 9.30,
-                'customer-rate' => 9.30,
+                'base-rate' => 9.80,
+                'customer-rate' => 9.80,
                 'term-in-months' => 36,
-                'monthly-payment' => 1_035.84,
+                'monthly-payment' => 1_043.33,
                 'commission-inc-gst' => 640.80,
                 'bank-fees' => 550.0,
                 'broker-fee' => 1_490.0,
