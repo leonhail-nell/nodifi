@@ -16,6 +16,7 @@ import {
   StatCard,
   introducerDashboardConfig,
   introducerDashboardSerializer,
+  useCurrentUser,
   useGetCrmDashboardActiveDeals,
   useGetCrmDashboardConversionRates,
   useGetCrmDashboardDealOverview,
@@ -32,8 +33,12 @@ import { useNavigate } from 'react-router';
 const IntroducerDashboard = () => {
   const navigate = useNavigate();
   const [filters, setFilters] = useQueryStates(introducerDashboardConfig);
+  const { data: currentUser } = useCurrentUser();
+  const isHubOwner = !!currentUser?.user?.defaultGroup?.isHubOwner;
 
-  const introducerType = filters.introducerType ?? CrmDashboardEnumsIntroducerFilterType.Both;
+  const introducerType =
+    filters.introducerType ??
+    (isHubOwner ? CrmDashboardEnumsIntroducerFilterType.Both : CrmDashboardEnumsIntroducerFilterType.PrivateIntroducer);
   const lastMonth = filters.lastMonth ?? false;
   const introducerGroupIds = useMemo(() => filters.introducerGroupIds ?? [], [filters.introducerGroupIds]);
 
@@ -119,14 +124,16 @@ const IntroducerDashboard = () => {
       <PageContent gap={4}>
         <Stack spacing={3}>
           <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
-            <ToggleButtonGroup fullWidth exclusive value={introducerType} onChange={handleIntroducerTypeChange}>
-              <ToggleButton value={CrmDashboardEnumsIntroducerFilterType.Afx}>AFX</ToggleButton>
-              <ToggleButton value={CrmDashboardEnumsIntroducerFilterType.PrivateIntroducer}>
-                Private Introducer
-              </ToggleButton>
-            </ToggleButtonGroup>
+            {isHubOwner && (
+              <ToggleButtonGroup fullWidth exclusive value={introducerType} onChange={handleIntroducerTypeChange}>
+                <ToggleButton value={CrmDashboardEnumsIntroducerFilterType.Afx}>AFX</ToggleButton>
+                <ToggleButton value={CrmDashboardEnumsIntroducerFilterType.PrivateIntroducer}>
+                  Private Introducer
+                </ToggleButton>
+              </ToggleButtonGroup>
+            )}
 
-            <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 9 }}>
+            <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: isHubOwner ? 9 : 12 }}>
               <Autocomplete
                 disabled={!introducerType || introducerType === CrmDashboardEnumsIntroducerFilterType.Both}
                 multiple
