@@ -3,11 +3,11 @@ import { Autocomplete, Button, Stack, TextField, ToggleButton } from '@mui/mater
 import { t } from '@nodifi/i18n';
 import { EnumsApplicationsApplicationFormType, TypeOfEnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { useIsFetching } from '@tanstack/react-query';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { productTypeOptionsForApplication } from '../../constants';
-import { useCreateApplication, useCurrentUser } from '../../hooks';
+import { useCreateApplication, useCurrentUser, useFeatureAccess } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { createApplicationSchema, CreateApplicationSchemaType } from '../../schemas';
 import { AccessibleUsersField } from '../Forms/AccessibleUsersField.component';
@@ -23,6 +23,7 @@ const CreateApplicationDefaultValues: CreateApplicationSchemaType = {
 
 export const CreateApplicationForm = () => {
   const { data: currentUser } = useCurrentUser();
+  const { isAccessible } = useFeatureAccess();
   const { mutate: createApplication, isPending } = useCreateApplication();
   const isFetchingAssignees = Boolean(
     useIsFetching({
@@ -49,6 +50,14 @@ export const CreateApplicationForm = () => {
     control,
     name: ['applicationType', 'isForBusiness'],
   });
+
+  const productTypeOptions = useMemo(
+    () =>
+      productTypeOptionsForApplication(applicationType, isForBusiness, {
+        commercialInvestmentEnabled: isAccessible('commercialInvestmentProduct'),
+      }),
+    [applicationType, isAccessible, isForBusiness]
+  );
 
   const handleSubmitForm = useCallback(async () => {
     handleSubmit((data) => {
@@ -138,12 +147,10 @@ export const CreateApplicationForm = () => {
             <Controller
               control={control}
               name={'productType'}
-              defaultValue={productTypeOptionsForApplication(applicationType, isForBusiness)?.[0]?.value || null}
+              defaultValue={productTypeOptions?.[0]?.value || null}
               render={({ field: { ref, onChange, value, ...field } }) => {
-                const options = productTypeOptionsForApplication(applicationType, isForBusiness);
-
-                if (!value && options?.length > 0) {
-                  onChange(options[0].value);
+                if (!value && productTypeOptions?.length > 0) {
+                  onChange(productTypeOptions[0].value);
                 }
 
                 return (
@@ -156,8 +163,8 @@ export const CreateApplicationForm = () => {
                     onChange={(_, data) => {
                       onChange(data?.value || null);
                     }}
-                    value={options?.find((option) => option.value === value) || null}
-                    options={productTypeOptionsForApplication(applicationType, isForBusiness)}
+                    value={productTypeOptions?.find((option) => option.value === value) || null}
+                    options={productTypeOptions}
                     renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                   />
                 );

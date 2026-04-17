@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import CheckCircleOutlineOutlined from '@mui/icons-material/CheckCircleOutlineOutlined';
 import ErrorOutline from '@mui/icons-material/ErrorOutline';
 import { Alert, AlertTitle, Button, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { TypeOfEnumsLenderSlug } from '@nodifi/types';
+import { EnumsApplicationsProductType, TypeOfEnumsLenderSlug } from '@nodifi/types';
 import {
   EnablementEnumsComplianceDocumentType,
   TypeOfEnablementEnumsComplianceDocumentType,
@@ -11,7 +11,7 @@ import { getServerError, itemDoesNotExist } from '@nodifi/utils';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router';
-import { Modal, ProductType } from '../../constants';
+import { Modal } from '../../constants';
 import { useModal, useSaveBidPreference, useSaveBidSecondaryPreference, useSaveCpddPreference } from '../../hooks';
 import { useNotifications } from '../../providers/NotificationsProvider';
 import {
@@ -137,7 +137,12 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
           },
           {
             onSuccess: () => {
-              if (itemDoesNotExist([ProductType.PersonalLoan, ProductType.InsurancePremiumFunding], productType)) {
+              if (
+                itemDoesNotExist(
+                  [EnumsApplicationsProductType.PersonalLoan, EnumsApplicationsProductType.InsurancePremiumFunding],
+                  productType
+                )
+              ) {
                 openEditPurchasesPromptDialog();
               }
             },
@@ -184,7 +189,12 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
           },
           {
             onSuccess: () => {
-              if (itemDoesNotExist([ProductType.PersonalLoan, ProductType.InsurancePremiumFunding], productType)) {
+              if (
+                itemDoesNotExist(
+                  [EnumsApplicationsProductType.PersonalLoan, EnumsApplicationsProductType.InsurancePremiumFunding],
+                  productType
+                )
+              ) {
                 openEditPurchasesPromptDialog();
               }
             },
@@ -232,7 +242,12 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
           },
           {
             onSuccess: () => {
-              if (itemDoesNotExist([ProductType.PersonalLoan, ProductType.InsurancePremiumFunding], productType)) {
+              if (
+                itemDoesNotExist(
+                  [EnumsApplicationsProductType.PersonalLoan, EnumsApplicationsProductType.InsurancePremiumFunding],
+                  productType
+                )
+              ) {
                 openEditPurchasesPromptDialog();
               }
             },

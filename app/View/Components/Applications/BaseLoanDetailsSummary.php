@@ -105,6 +105,11 @@ abstract class BaseLoanDetailsSummary extends Component
         return $this->application->loan?->brokerage_inc_gst->formatted(false) ?: '-';
     }
 
+    protected function repaymentType(): string
+    {
+        return $this->application->loan?->repayment_type->value ?? '-';
+    }
+
     protected function itcApplies(): string
     {
         return YesNo::fromBooleanValue($this->application->loan?->itc_applies ?: false)?->value ?: YesNo::No->value;

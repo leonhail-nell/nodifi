@@ -7,7 +7,7 @@ namespace App\ApplicationForms\CommercialScenarios\Data\Responses;
 use App\Data\Data;
 use App\Enums\CommercialLending\FacilityType;
 use App\Enums\CommercialLending\Product;
-use App\Enums\CommercialLending\RepaymentType;
+use App\Enums\RepaymentType;
 use App\Models\Application\CommercialScenarioFacility;
 use App\Nodifi\Money\Money;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;

@@ -4,8 +4,8 @@ namespace Database\Factories\Application;
 
 use App\Enums\CommercialLending\FacilityType;
 use App\Enums\CommercialLending\Product;
-use App\Enums\CommercialLending\RepaymentType;
 use App\Enums\LoanTerm;
+use App\Enums\RepaymentType;
 use App\Models\Application\CommercialScenarioFacility;
 use Illuminate\Database\Eloquent\Factories\Factory;
 

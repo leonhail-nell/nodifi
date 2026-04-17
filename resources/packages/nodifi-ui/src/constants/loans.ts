@@ -97,18 +97,20 @@ export const ProductTypeOptions: { label: string; value: TypeOfEnumsApplications
   { label: 'Rental / Operating Lease', value: 'rental-operating-lease' },
   { label: 'Insurance Premium Funding', value: 'insurance-premium-funding' },
   { label: 'Cashflow / Business Funding', value: 'business-funding' },
+  { label: 'Investment - Commercial Property', value: 'investment-commercial-property' },
 ] as const;
 
 export const productTypeOptionsForApplication = (
   applicationFormType?: TypeOfEnumsApplicationsApplicationFormType,
-  isForBusinessPurposes: boolean = false
+  isForBusinessPurposes: boolean = false,
+  options?: { commercialInvestmentEnabled?: boolean }
 ) => {
   if (applicationFormType === undefined) {
     return [];
   }
 
   return ProductTypeOptions.filter((o) =>
-    (validProductTypes(applicationFormType, isForBusinessPurposes) as string[]).includes(o.value)
+    (validProductTypes(applicationFormType, isForBusinessPurposes, options) as string[]).includes(o.value)
   );
 };
 
@@ -151,6 +153,13 @@ export const LoanPaymentFrequencyOptions = (
         { label: 'Weekly', value: NodifiEnumValuesFrequency.Weekly },
         { label: 'Fortnightly', value: NodifiEnumValuesFrequency.Fortnightly },
         { label: 'Monthly', value: NodifiEnumValuesFrequency.Monthly },
+      ];
+    case EnumsApplicationsProductType.InvestmentCommercialProperty:
+      return [
+        { label: 'Monthly', value: NodifiEnumValuesFrequency.Monthly },
+        { label: 'Quarterly', value: NodifiEnumValuesFrequency.Quarterly },
+        { label: 'Half Yearly', value: NodifiEnumValuesFrequency.HalfYearly },
+        { label: 'Yearly', value: NodifiEnumValuesFrequency.Annual },
       ];
   }
 };

@@ -1,11 +1,11 @@
 import CheckCircleOutlineOutlined from '@mui/icons-material/CheckCircleOutlineOutlined';
 import ErrorOutline from '@mui/icons-material/ErrorOutline';
 import { Alert, AlertTitle, Button, Stack, Typography } from '@mui/material';
-import { TypeOfEnumsLenderSlug } from '@nodifi/types';
+import { EnumsApplicationsProductType, TypeOfEnumsLenderSlug } from '@nodifi/types';
 import { itemDoesNotExist } from '@nodifi/utils';
 import { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router';
-import { Modal, ProductType } from '../../constants';
+import { Modal } from '../../constants';
 import { useModal, useSaveLoanDetails } from '../../hooks';
 import { useNotifications } from '../../providers/NotificationsProvider';
 import { SelectedApplicationQuote } from '../../types';
@@ -20,6 +20,7 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
   productType,
   selectedQuote,
   otherLenderName,
+  isSaving,
   onSave,
 }: {
   lender: TypeOfEnumsLenderSlug | null;
@@ -27,10 +28,11 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
   isApplicationInvalidForUpdate?: boolean;
   selectedQuote?: SelectedApplicationQuote | null;
   otherLenderName?: string;
+  isSaving?: boolean;
   onSave?: (onSuccess: () => void) => void;
 }) => {
   const { application, quote } = useParams();
-  const { mutate: saveLoanDetails, isPending, isSuccess, isError, reset } = useSaveLoanDetails();
+  const { mutate: saveLoanDetails, isPending: isSavingLoanDetails, isSuccess, isError, reset } = useSaveLoanDetails();
   const [, close, isOpen] = useModal(Modal.QuoteUpdateLoanDetailsDrawer);
   const { addNotification } = useNotifications();
   const [openUnableToSetLenderDialog] = useModal(Modal.UnableToSetLenderDialog);
@@ -62,7 +64,12 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
         { application, applicationQuote: quote, lender, otherLenderName },
         {
           onSuccess: () => {
-            if (itemDoesNotExist([ProductType.PersonalLoan, ProductType.InsurancePremiumFunding], productType)) {
+            if (
+              itemDoesNotExist(
+                [EnumsApplicationsProductType.PersonalLoan, EnumsApplicationsProductType.InsurancePremiumFunding],
+                productType
+              )
+            ) {
               openEditPurchasesPromptDialog();
             }
           },
@@ -88,6 +95,10 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
     reset();
     close();
   }, [close, reset]);
+
+  const isLoading = useMemo(() => {
+    return !!isSaving || isSavingLoanDetails;
+  }, [isSaving, isSavingLoanDetails]);
 
   const invalidLenderComparison = useMemo(() => {
     return Boolean(isApplicationInvalidForUpdate && selectedQuote);
@@ -153,7 +164,7 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
                   variant={'contained'}
                   color={'primary'}
                   onClick={handleSave}
-                  loading={isPending}
+                  loading={isLoading}
                   disabled={invalidLenderComparison}
                 >
                   Update Loan

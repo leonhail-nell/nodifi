@@ -11,6 +11,7 @@ use App\ApplicationForms\People\Actions\ReattachPersonToLoan;
 use App\ApplicationForms\People\Requests\CreatePersonRequest;
 use App\Crm\Actions\SaveIndividualFromPerson;
 use App\Crm\Actions\SavePersonFromIndividual;
+use App\Enums\Applications\ApplicationFormType;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Models\Crm\Individual;
@@ -38,9 +39,9 @@ final readonly class CreatePersonController
         );
 
         throw_if(
-            $application->isCommercial(),
+            in_array($application->application_form_type, [ApplicationFormType::Business, ApplicationFormType::Commercial]),
             ValidationException::withMessages([
-                'person' => 'An application for business purposes can only have a single applicant.',
+                'person' => 'Only individual applications can add people directly.',
             ])
         );
 

@@ -1,12 +1,15 @@
 import { Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
+import { EnumsApplicationsProductType, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
 import { booleanToYesNoString } from '@nodifi/utils';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
 interface FeesAndInsuranceTableProps {
   fundingInsurance?: App.Enablement.Data.Responses.FundingInsuranceData;
+  productType?: TypeOfEnumsApplicationsProductType | null;
 }
 
-export const FeesAndInsuranceTable = ({ fundingInsurance }: FeesAndInsuranceTableProps) => {
+export const FeesAndInsuranceTable = ({ fundingInsurance, productType }: FeesAndInsuranceTableProps) => {
+  const showAllFees = productType !== EnumsApplicationsProductType.InvestmentCommercialProperty;
   return (
     <TableContainer>
       <Table>
@@ -37,24 +40,38 @@ export const FeesAndInsuranceTable = ({ fundingInsurance }: FeesAndInsuranceTabl
             <TableCell>Establishment Fee</TableCell>
             <TableCell align={'right'}>{fundingInsurance?.establishmentFee.currency}</TableCell>
             <TableCell align={'right'}>{booleanToYesNoString(fundingInsurance?.establishmentFeeFinanced)}</TableCell>
-            <TableCell>Origination Fee</TableCell>
-            <TableCell align={'right'}>{fundingInsurance?.originationFee.currency}</TableCell>
-            <TableCell align={'right'}>{booleanToYesNoString(fundingInsurance?.originationFeeFinanced)}</TableCell>
+            {showAllFees ? (
+              <>
+                <TableCell>Origination Fee</TableCell>
+                <TableCell align={'right'}>{fundingInsurance?.originationFee.currency}</TableCell>
+                <TableCell align={'right'}>{booleanToYesNoString(fundingInsurance?.originationFeeFinanced)}</TableCell>
+              </>
+            ) : (
+              <>
+                <TableCell>Lender Rebate</TableCell>
+                <TableCell align={'right'}>{fundingInsurance?.lenderRebate.currency}</TableCell>
+                <TableCell />
+              </>
+            )}
           </StyledTableRow>
-          <StyledTableRow noCursor noHover>
-            <TableCell>Risk Fee</TableCell>
-            <TableCell align={'right'}>{fundingInsurance?.riskFee.currency}</TableCell>
-            <TableCell align={'right'}>{booleanToYesNoString(fundingInsurance?.riskFeeFinanced)}</TableCell>
-            <TableCell>Lender Rebate</TableCell>
-            <TableCell align={'right'}>{fundingInsurance?.lenderRebate.currency}</TableCell>
-            <TableCell />
-          </StyledTableRow>
-          <StyledTableRow noCursor noHover>
-            <TableCell>PPSR Fee</TableCell>
-            <TableCell align={'right'}>{fundingInsurance?.ppsrFee.currency}</TableCell>
-            <TableCell align={'right'}>{booleanToYesNoString(fundingInsurance?.ppsrFeeFinanced)}</TableCell>
-            <TableCell colSpan={3} />
-          </StyledTableRow>
+          {showAllFees && (
+            <StyledTableRow noCursor noHover>
+              <TableCell>Risk Fee</TableCell>
+              <TableCell align={'right'}>{fundingInsurance?.riskFee.currency}</TableCell>
+              <TableCell align={'right'}>{booleanToYesNoString(fundingInsurance?.riskFeeFinanced)}</TableCell>
+              <TableCell>Lender Rebate</TableCell>
+              <TableCell align={'right'}>{fundingInsurance?.lenderRebate.currency}</TableCell>
+              <TableCell />
+            </StyledTableRow>
+          )}
+          {showAllFees && (
+            <StyledTableRow noCursor noHover>
+              <TableCell>PPSR Fee</TableCell>
+              <TableCell align={'right'}>{fundingInsurance?.ppsrFee.currency}</TableCell>
+              <TableCell align={'right'}>{booleanToYesNoString(fundingInsurance?.ppsrFeeFinanced)}</TableCell>
+              <TableCell colSpan={3} />
+            </StyledTableRow>
+          )}
           <StyledTableRow noCursor noHover>
             <TableCell>Other Bank Fees</TableCell>
             <TableCell align={'right'}>{fundingInsurance?.otherBankFees.currency}</TableCell>

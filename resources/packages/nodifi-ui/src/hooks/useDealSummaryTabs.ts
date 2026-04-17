@@ -11,8 +11,12 @@ import RequestQuoteOutlined from '@mui/icons-material/RequestQuoteOutlined';
 import StickyNote2Outlined from '@mui/icons-material/StickyNote2Outlined';
 import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
 import WalletOutlined from '@mui/icons-material/WalletOutlined';
-import { NodifiEnumValuesApplicationStatus } from '@nodifi/types';
+import { EnumsApplicationsProductType, EnumsRepaymentType, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
+import { useMemo } from 'react';
 import { DetailsTab } from '../types';
+import { useGetLoanSpecificDetails } from './Applications/useGetLoanSpecificDetails';
+import { useApplication } from './useApplication';
+import { useValidatedParams } from './useValidatedParams';
 
 interface DealSummaryTabs {
   mainTabs: DetailsTab[];
@@ -116,8 +120,28 @@ const DealsSummaryTabs: DetailsTab[] = [
 ];
 
 export const useDealSummaryTabs = (): DealSummaryTabs => {
-  // TODO: this will be get on this hook useApplication
-  const applicationStatus = NodifiEnumValuesApplicationStatus.New;
+  const { application } = useValidatedParams(['application']);
+  const { data: applicationData } = useApplication(application);
+  const { data: loanDetails } = useGetLoanSpecificDetails(application);
+
+  const includesAmortisation = useMemo(
+    () =>
+      applicationData?.productType !== EnumsApplicationsProductType.BusinessFunding &&
+      applicationData?.productType !== EnumsApplicationsProductType.RentalOperatingLease &&
+      loanDetails?.repaymentType !== EnumsRepaymentType.InterestOnly,
+    [applicationData, loanDetails]
+  );
+
+  const mainTabs = useMemo(() => {
+    const tabs =
+      applicationData?.status === NodifiEnumValuesApplicationStatus.New ? DealsSummaryTabsForNewDeal : DealsSummaryTabs;
+
+    if (!includesAmortisation) {
+      return tabs.filter((tab) => tab.route !== 'amortisation');
+    }
+
+    return tabs;
+  }, [applicationData?.status, includesAmortisation]);
 
   const subTabs = [
     {
@@ -138,8 +162,7 @@ export const useDealSummaryTabs = (): DealSummaryTabs => {
   ];
 
   return {
-    mainTabs:
-      applicationStatus === NodifiEnumValuesApplicationStatus.New ? DealsSummaryTabsForNewDeal : DealsSummaryTabs,
-    subTabs: applicationStatus === NodifiEnumValuesApplicationStatus.New ? [] : subTabs,
+    mainTabs,
+    subTabs: applicationData?.status === NodifiEnumValuesApplicationStatus.New ? [] : subTabs,
   };
 };

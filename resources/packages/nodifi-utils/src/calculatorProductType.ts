@@ -15,6 +15,7 @@ export const calculatorProductType = (productType: TypeOfEnumsApplicationsProduc
     case EnumsApplicationsProductType.RentalOperatingLease:
     case EnumsApplicationsProductType.InsurancePremiumFunding:
     case EnumsApplicationsProductType.BusinessFunding:
+    case EnumsApplicationsProductType.InvestmentCommercialProperty:
       return CalculatorProductTypes.commercial;
   }
 };

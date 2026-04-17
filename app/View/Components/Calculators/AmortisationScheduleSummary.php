@@ -32,7 +32,10 @@ class AmortisationScheduleSummary extends Component
                 : '-',
             'product' => $input->type->toLabel(),
             'amountFinanced' => $input->financedAmountExBrokerage->toDollars(),
-            'showBalloon' => $input->type !== ProductType::InsurancePremiumFunding,
+            'showBalloon' => ! in_array($input->type, [
+                ProductType::InsurancePremiumFunding,
+                ProductType::InvestmentCommercialProperty,
+            ]),
             'balloon' => $input->balloonAmount->toDollars(),
             'clientName' => $this->application->name ?? '-',
             'clientAddress' => $this->getApplicationAddress(),

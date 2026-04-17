@@ -45,7 +45,8 @@ export const PrimaryLenderDetails = () => {
   const showBalloon = useMemo(
     () =>
       loanDetails?.productType !== EnumsApplicationsProductType.PersonalLoan &&
-      loanDetails?.productType !== EnumsApplicationsProductType.BusinessFunding,
+      loanDetails?.productType !== EnumsApplicationsProductType.BusinessFunding &&
+      loanDetails?.productType !== EnumsApplicationsProductType.InvestmentCommercialProperty,
     [loanDetails]
   );
 
@@ -53,6 +54,11 @@ export const PrimaryLenderDetails = () => {
     () =>
       `${loanDetails?.lenderDetailsData.balloon?.amount.currency} (${loanDetails?.lenderDetailsData.balloon?.percentage}%)`,
     [loanDetails?.lenderDetailsData.balloon]
+  );
+
+  const showRepaymentType = useMemo(
+    () => loanDetails?.productType === EnumsApplicationsProductType.InvestmentCommercialProperty,
+    [loanDetails]
   );
 
   const brokerageLabel = useMemo(
@@ -121,8 +127,12 @@ export const PrimaryLenderDetails = () => {
           keyText={'Finance for Business Purposes'}
           valueText={booleanToYesNoString(loanDetails?.lenderDetailsData.financeForBusinessPurpose)}
         />
-        <KeyValue keyText={'Loan Product'} valueText={loanDetails?.lenderDetailsData.loanProduct} />
-        <KeyValue keyText={'Loan Type'} valueText={loanDetails?.lenderDetailsData.loanType} />
+        {loanDetails?.productType && (
+          <KeyValue
+            keyText={'Product Type'}
+            valueText={t(loanDetails?.productType, { ns: 'applicationProductTypes' })}
+          />
+        )}
 
         {loanDetails?.lenderDetailsData.loanType === EnumsReferralHubsReferralHubLoanType.PersonalLoan && (
           <KeyValue keyText={'Personal Loan Reason'} valueText={loanDetails?.lenderDetailsData.personalLoanReason} />
@@ -209,6 +219,8 @@ export const PrimaryLenderDetails = () => {
         {!loanDetails?.isUnsecured && (
           <KeyValue keyText={'Payment Terms'} valueText={loanDetails?.lenderDetailsData.paymentTerms} />
         )}
+
+        {showRepaymentType && <KeyValue keyText={'Repayment Type'} valueText={loanDetails?.repaymentType} />}
 
         <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 4 }}>
           <KeyValue

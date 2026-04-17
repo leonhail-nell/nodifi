@@ -77,6 +77,7 @@ export const useCalculatedLoanFields = (
         'brokerage.amountIncGst',
         'brokerage.amountExGst',
         'brokerage.percentageExGst',
+        'repaymentType',
         'monthlyRepayment',
         'isMonthlyRepaymentAdjusted',
         'regularRepayment',

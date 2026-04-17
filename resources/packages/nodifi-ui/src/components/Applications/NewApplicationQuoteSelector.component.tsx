@@ -2,10 +2,15 @@ import Calculate from '@mui/icons-material/Calculate';
 import Compare from '@mui/icons-material/Compare';
 import { Stack, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
-import { EnumsQuoteSourceType, NodifiEnumValuesAppLoanType, TypeOfEnumsQuoteSourceType } from '@nodifi/types';
+import {
+  EnumsApplicationsProductType,
+  EnumsQuoteSourceType,
+  NodifiEnumValuesAppLoanType,
+  TypeOfEnumsQuoteSourceType,
+} from '@nodifi/types';
 import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { useApplication, useCreateApplicationQuote } from '../../hooks';
+import { useApplication, useCreateApplicationQuote, useFeatureAccess } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { NavigationCard } from '../Cards/NavigationCard.component';
 import { PageLoader } from '../common/Page/PageLoader';
@@ -14,6 +19,7 @@ import { UnorderedList, UnorderedListItem } from '../common/UnorderedList.compon
 export const NewApplicationQuoteSelector = () => {
   const { application } = useParams();
   const { data: applicationData } = useApplication(application);
+  const { isAccessible } = useFeatureAccess();
   const { mutate: createApplicationQuote, isPending } = useCreateApplicationQuote();
   const { addNotification } = useNotifications();
 
@@ -67,6 +73,9 @@ export const NewApplicationQuoteSelector = () => {
               <UnorderedListItem>Lease / Novated Lease</UnorderedListItem>
               <UnorderedListItem>Rental / Operating Lease</UnorderedListItem>
               <UnorderedListItem>Insurance Premium Funding</UnorderedListItem>
+              {isAccessible('commercialInvestmentProduct') && (
+                <UnorderedListItem>Investment - Commercial Property</UnorderedListItem>
+              )}
             </UnorderedList>
           </>
         }
@@ -75,7 +84,8 @@ export const NewApplicationQuoteSelector = () => {
       />
 
       {applicationData?.type !== NodifiEnumValuesAppLoanType.BusinessFunding &&
-        applicationData?.type !== NodifiEnumValuesAppLoanType.PersonalLoan && (
+        applicationData?.type !== NodifiEnumValuesAppLoanType.PersonalLoan &&
+        applicationData?.productType !== EnumsApplicationsProductType.InvestmentCommercialProperty && (
           <NavigationCard
             sx={{ position: 'relative' }}
             onClick={() => handleCreateApplicationQuote(EnumsQuoteSourceType.LenderComparison)}

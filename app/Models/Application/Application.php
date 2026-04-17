@@ -79,10 +79,16 @@ use Spatie\Activitylog\Traits\LogsActivity;
  * @property-read Money $purchase_deposit
  * @property-read Money $purchase_trade_in_amount
  * @property-read Money $purchase_payout_amount
+ * @property-read Money $purchase_gst
+ * @property-read Money $purchase_stamp_duty
  * @property-read Money $upfront_policies_amount
  * @property-read Money $financed_policies_amount
  * @property-read ApplicationFormType|null $application_form_type
  * @property-read Collection<array-key, Person> $fact_find_applicants
+ * @property-read IndividualDetailsStatus|null $bid_status
+ * @property-read IndividualDetailsStatus|null $cpd_status
+ * @property-read ApplicantType|null $applicant_type
+ * @property-read CarbonInterface|null $actual_early_payout_date
  * @property float $actual_partner_split
  * @property string|null $name
  * @property string $display_name
@@ -2056,6 +2062,20 @@ class Application extends Model
     {
         return Attribute::get(
             fn () => Money::make($this->purchases->sum->payout_amount)
+        );
+    }
+
+    protected function purchaseGst(): Attribute
+    {
+        return Attribute::get(
+            fn () => Money::make($this->purchases->sum->gst_on_property)
+        );
+    }
+
+    protected function purchaseStampDuty(): Attribute
+    {
+        return Attribute::get(
+            fn () => Money::make($this->purchases->sum->stamp_duty)
         );
     }
 

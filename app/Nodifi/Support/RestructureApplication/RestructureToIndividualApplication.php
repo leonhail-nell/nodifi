@@ -127,7 +127,7 @@ final class RestructureToIndividualApplication
             ->save();
 
         // Add second person.
-        if (filled($this->secondPerson) && ! $this->isCommercial) {
+        if (filled($this->secondPerson) && (! $this->isCommercial || $this->secondPersonRole->isApplicant())) {
             $this->secondPerson->update([
                 'kind_id' => Kinds\Person::individual(),
             ]);

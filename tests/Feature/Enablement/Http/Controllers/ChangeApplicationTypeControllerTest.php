@@ -336,6 +336,33 @@ it('can change application from individual to commercial application', function 
     assertEquals($application->refresh()->applicationType(), ApplicationType::commercialLending()->value);
 });
 
+it('prevents non-borrowing spouse role for commercial individual applications', function () {
+    $application = Application::factory()->consumerJoint()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    $primary = $application->primaryApplicant();
+    $secondary = $application->secondaryPerson();
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-application-type', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => ApplicationFormType::Individual,
+            'isForBusinessUse' => true,
+            'loanType' => LoanType::assetFinance(),
+            'primaryPerson' => $primary->id,
+            'secondaryPerson' => $secondary->id,
+            'secondaryPersonRole' => Part::nonBorrowingSpouse()->value,
+        ],
+    )
+        ->assertUnprocessable()
+        ->assertValidationFields('secondaryPersonRole');
+});
+
 it('requires to be an accepted business for individual co-pilot applications', function () {
     $application = Application::factory()->coPilotApplication()->create([
         'owner_user_id' => ($actor = $this->resolveActor('user'))->id,

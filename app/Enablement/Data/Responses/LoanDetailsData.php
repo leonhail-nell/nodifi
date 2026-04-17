@@ -12,6 +12,7 @@ use App\Data\Data;
 use App\Enablement\Data\ScheduledPaymentData;
 use App\Enablement\Support\LoanDetails;
 use App\Enums\Applications\ProductType;
+use App\Enums\RepaymentType;
 use App\Models\Application\Loan;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
@@ -33,6 +34,7 @@ final class LoanDetailsData extends Data
         public bool $isFuelEfficient,
         public bool $itcApplies,
         public ?ProductType $productType,
+        public ?RepaymentType $repaymentType,
         public ?CarbonInterface $settlementDate,
         public ?CarbonInterface $estimatedSettlement,
         public ?CarbonInterface $maturityDate,
@@ -69,6 +71,7 @@ final class LoanDetailsData extends Data
             isApplicationClosed: $loan->application?->isClosed() ?: false,
             isUnsecured: $isUnsecured,
             productType: $loan->product_type ?: ProductType::defaultForApplication($application),
+            repaymentType: $loan->repayment_type,
             settlementDate: $loan->application?->status?->isClosedWon() ? $application->settlement_date : null,
             estimatedSettlement: $loan->estimated_settlement,
             maturityDate: $loan->maturity_date,

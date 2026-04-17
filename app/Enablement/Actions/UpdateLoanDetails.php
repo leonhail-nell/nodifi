@@ -76,15 +76,27 @@ class UpdateLoanDetails
             'sale_type' => $isSecured
                 ? $data->saleType?->value
                 : null,
-            'actual_broker_fee' => $data->originationFee?->toDecimal(),
-            'origination_fee_financed' => $data->originationFeeFinanced ?: false,
+            'actual_broker_fee' => $data->productType->supportsOriginationFee()
+                ? $data->originationFee?->toDecimal()
+                : null,
+            'origination_fee_financed' => $data->productType->supportsOriginationFee()
+                ? ($data->originationFeeFinanced ?: false)
+                : false,
             'actual_lender_rebate' => $data->lenderRebate?->toDecimal(),
             'actual_bank_fees' => $data->establishmentFee?->toDecimal(),
             'bank_fees_financed' => $data->establishmentFeeFinanced ?: false,
-            'actual_risk_fee' => $data->riskFee?->toDecimal(),
-            'risk_fee_financed' => $data->riskFeeFinanced ?: false,
-            'actual_ppsr_fee' => $data->ppsrFee?->toDecimal(),
-            'ppsr_fee_financed' => $data->ppsrFeeFinanced ?: false,
+            'actual_risk_fee' => $data->productType->supportsRiskFee()
+                ? $data->riskFee?->toDecimal()
+                : null,
+            'risk_fee_financed' => $data->productType->supportsRiskFee()
+                ? ($data->riskFeeFinanced ?: false)
+                : false,
+            'actual_ppsr_fee' => $data->productType->supportsPpsrFee()
+                ? $data->ppsrFee?->toDecimal()
+                : null,
+            'ppsr_fee_financed' => $data->productType->supportsPpsrFee()
+                ? ($data->ppsrFeeFinanced ?: false)
+                : false,
             'actual_other_bank_fees' => $data->otherBankFees?->toDecimal(),
             'other_bank_fees_financed' => $data->otherBankFeesFinanced ?: false,
             'personal_loan_reason' => $isPersonalLoan
@@ -97,6 +109,9 @@ class UpdateLoanDetails
             'lct_applies' => $this->lctApplies($loan, $data),
             'is_fuel_efficient' => $this->isFuelEfficient($loan, $data),
             'estimated_settlement' => $data->estimatedSettlement,
+            'repayment_type' => $data->productType->supportsRepaymentType()
+                ? $data->repaymentType?->value
+                : null,
         ])->save();
 
         $application->update([
@@ -137,30 +152,21 @@ class UpdateLoanDetails
 
     private function balloonAmount(UpdateLoanDetailsData $data): ?float
     {
-        return ! in_array($data->productType, [
-            ProductType::PersonalLoan,
-            ProductType::BusinessFunding,
-        ])
+        return $data->productType->supportsBalloon()
             ? ($data->balloon->amount->toFloat() ?: null)
             : null;
     }
 
     private function balloonMethod(UpdateLoanDetailsData $data): FinancialMethod
     {
-        return ! in_array($data->productType, [
-            ProductType::PersonalLoan,
-            ProductType::BusinessFunding,
-        ])
+        return $data->productType->supportsBalloon()
             ? $data->balloon->method
             : FinancialMethod::Dollar;
     }
 
     private function balloonPercentage(UpdateLoanDetailsData $data): ?float
     {
-        return ! in_array($data->productType, [
-            ProductType::PersonalLoan,
-            ProductType::BusinessFunding,
-        ])
+        return $data->productType->supportsBalloon()
             ? ($data->balloon->asPercent()->toFloat() ?: null)
             : null;
     }

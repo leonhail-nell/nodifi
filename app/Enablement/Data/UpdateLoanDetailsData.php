@@ -13,6 +13,7 @@ use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Enums\GstMethod;
+use App\Enums\RepaymentType;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\Lender;
@@ -83,6 +84,7 @@ final class UpdateLoanDetailsData
         public ?Money $originationFee,
         public ?bool $originationFeeFinanced,
         public ?Money $lenderRebate,
+        public ?RepaymentType $repaymentType = null,
 
         public Collection $scheduledPayments = new Collection(),
     ) {}
@@ -138,6 +140,7 @@ final class UpdateLoanDetailsData
             originationFee: Money::make($request->input('feeRequirements.originationFee')),
             originationFeeFinanced: $request->boolean('feeRequirements.originationFeeFinanced'),
             lenderRebate: Money::make($request->input('feeRequirements.lenderRebate')),
+            repaymentType: RepaymentType::tryFromNull($request->input('repaymentType')),
 
             scheduledPayments: $request
                 ->collect('structuredPayments')
@@ -199,6 +202,7 @@ final class UpdateLoanDetailsData
             originationFee: Money::make($loan->actual_broker_fee),
             originationFeeFinanced: $loan->origination_fee_financed,
             lenderRebate: Money::make($loan->actual_lender_rebate),
+            repaymentType: $loan->repayment_type,
 
             scheduledPayments: $loan
                 ->scheduledPayments
@@ -291,6 +295,7 @@ final class UpdateLoanDetailsData
             otherBankFees: $input->otherBankFees,
             otherBankFeesFinanced: $input->otherBankFeesFinanced,
             lenderRebate: $input->lenderRebate,
+            repaymentType: $form->repaymentType,
             settlementDate: $input->settlementDate,
             estimatedSettlement: $input->settlementDate,
             isGstExempt: $input->isGstExempt,

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\CommercialLending\FacilityType;
-use App\Enums\CommercialLending\RepaymentType;
+use App\Enums\RepaymentType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialScenario;

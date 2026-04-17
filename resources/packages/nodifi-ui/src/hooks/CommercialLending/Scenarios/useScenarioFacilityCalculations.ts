@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { TypeOfEnumsCommercialLendingFacilityType, TypeOfEnumsCommercialLendingRepaymentType } from '@nodifi/types';
+import { TypeOfEnumsCommercialLendingFacilityType, TypeOfEnumsRepaymentType } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
 export interface ScenarioFacilityCalculationsParams {
@@ -11,14 +11,14 @@ export interface ScenarioFacilityCalculationsParams {
     existing: {
       amountFinanced: string;
       term: number;
-      repaymentType: TypeOfEnumsCommercialLendingRepaymentType;
+      repaymentType: TypeOfEnumsRepaymentType;
       interestRate: string;
       interestRateBuffer: string;
     };
     proposed: {
       amountFinanced: string;
       term: number;
-      repaymentType: TypeOfEnumsCommercialLendingRepaymentType;
+      repaymentType: TypeOfEnumsRepaymentType;
       interestRate: string;
       interestRateBuffer: string;
     };

@@ -5,7 +5,7 @@ import { t } from '@nodifi/i18n';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
 import {
   EnumsCommercialLendingFacilityType,
-  EnumsCommercialLendingRepaymentType,
+  EnumsRepaymentType,
   TypeOfEnumsCommercialLendingFacilityType,
 } from '@nodifi/types';
 import {
@@ -108,16 +108,14 @@ const SaveScenarioFacility = () => {
           existing: {
             amountFinanced: scenarioFacility?.existing?.amountFinanced ?? '0',
             term: scenarioFacility?.existing?.term ?? 0,
-            repaymentType:
-              scenarioFacility?.existing?.repaymentType ?? EnumsCommercialLendingRepaymentType.PrincipalAndInterest,
+            repaymentType: scenarioFacility?.existing?.repaymentType ?? EnumsRepaymentType.PrincipalAndInterest,
             interestRate: scenarioFacility?.existing?.interestRate ?? '0',
             interestRateBuffer: scenarioFacility?.existing?.interestRateBuffer ?? '0',
           },
           proposed: {
             amountFinanced: scenarioFacility?.proposed?.amountFinanced ?? '0',
             term: scenarioFacility?.proposed?.term ?? 0,
-            repaymentType:
-              scenarioFacility?.proposed?.repaymentType ?? EnumsCommercialLendingRepaymentType.PrincipalAndInterest,
+            repaymentType: scenarioFacility?.proposed?.repaymentType ?? EnumsRepaymentType.PrincipalAndInterest,
             interestRate: scenarioFacility?.proposed?.interestRate ?? '0',
             interestRateBuffer: scenarioFacility?.proposed?.interestRateBuffer ?? '0',
           },
@@ -266,14 +264,14 @@ const SaveScenarioFacility = () => {
         existing: {
           amountFinanced: values.existing?.amountFinanced || '0',
           term: values.existing?.term ?? 0,
-          repaymentType: values.existing?.repaymentType ?? EnumsCommercialLendingRepaymentType.PrincipalAndInterest,
+          repaymentType: values.existing?.repaymentType ?? EnumsRepaymentType.PrincipalAndInterest,
           interestRate: values.existing?.interestRate || '0',
           interestRateBuffer: values.existing?.interestRateBuffer || '0',
         },
         proposed: {
           amountFinanced: values.proposed?.amountFinanced || '0',
           term: values.proposed?.term ?? 0,
-          repaymentType: values.proposed?.repaymentType ?? EnumsCommercialLendingRepaymentType.PrincipalAndInterest,
+          repaymentType: values.proposed?.repaymentType ?? EnumsRepaymentType.PrincipalAndInterest,
           interestRate: values.proposed?.interestRate || '0',
           interestRateBuffer: values.proposed?.interestRateBuffer || '0',
         },

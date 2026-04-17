@@ -27,10 +27,11 @@ class CreatePersonRequest extends FormRequest
             ...Ruleset::person('personalDetails.', $requireNames),
             'partKind' => [
                 'required',
-                Rule::in([
-                    Part::applicant()->value,
-                    Part::nonBorrowingSpouse()->value,
-                ]),
+                Rule::in(
+                    $this->application->isCommercial()
+                        ? [Part::applicant()->value]
+                        : [Part::applicant()->value, Part::nonBorrowingSpouse()->value]
+                ),
             ],
             'selectExisting' => [
                 'boolean',

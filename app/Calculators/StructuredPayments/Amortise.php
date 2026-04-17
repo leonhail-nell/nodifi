@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Calculators\StructuredPayments;
 
 use App\Calculators\StructuredPayments\Amortisation\Balanced;
+use App\Calculators\StructuredPayments\Amortisation\InterestOnly;
 use App\Calculators\StructuredPayments\Amortisation\Standard;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -72,6 +73,10 @@ abstract class Amortise
 
     public static function forCalculator(AmortisationCalculator $calculator): self
     {
+        if ($calculator->input->isInterestOnly()) {
+            return new InterestOnly($calculator);
+        }
+
         if ($calculator->hasAdditionalPayments()) {
             return match (true) {
                 $calculator->input->paymentTerm->isInArrears() => new Balanced\InArrears(
@@ -198,7 +203,7 @@ abstract class Amortise
         );
     }
 
-    private function calculateRunningBalance(): void
+    protected function calculateRunningBalance(): void
     {
         $this->runningBalance = $this->runningBalance->minus($this->balancedPayment);
     }

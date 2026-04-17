@@ -218,19 +218,12 @@ it('restructures an existing application structure to a joint individual applica
         ->applicant_type->toBe($expectedApplicantType)
         ->loan->finance_for_business_purposes->toBe($expectedFinanceForBusinessPurposes->value)
         ->type->value->toBe($expectedStructure->value)
-        ->primaryApplicant()->id->toBe($primary->id);
-
-    if ($isConsumer) {
-        expect($application)->secondaryPerson()->id->toBe($secondary->id);
-    }
-
-    if (! $isConsumer) {
-        expect($application)->secondaryPerson()->id->toBeNull();
-    }
+        ->primaryApplicant()->id->toBe($primary->id)
+        ->secondaryPerson()->id->toBe($secondary->id);
 
     expect(PartTree::make($application))
-        ->parts()->toHaveCount($isConsumer ? 2 : 1)
-        ->people()->toHaveCount($isConsumer ? 2 : 1);
+        ->parts()->toHaveCount(2)
+        ->people()->toHaveCount(2);
 })->with([
     'business to individual secured commercial' => [
         'commercialTrustCompanyTrustee',

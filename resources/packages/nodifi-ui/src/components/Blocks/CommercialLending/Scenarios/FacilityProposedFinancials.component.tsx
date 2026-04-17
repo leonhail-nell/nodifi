@@ -1,9 +1,5 @@
 import { Autocomplete, FormControlLabel, InputAdornment, Stack, TextField, Typography } from '@mui/material';
-import {
-  EnumsCommercialLendingFacilityType,
-  EnumsCommercialLendingProduct,
-  EnumsCommercialLendingRepaymentType,
-} from '@nodifi/types';
+import { EnumsCommercialLendingFacilityType, EnumsCommercialLendingProduct, EnumsRepaymentType } from '@nodifi/types';
 import { removeNonNumeric } from '@nodifi/utils';
 import { useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -187,7 +183,7 @@ export const FacilityProposedFinancials = ({
                   }}
                   value={value ?? null}
                   isOptionEqualToValue={(option, value) => option === value}
-                  options={Object.values(EnumsCommercialLendingRepaymentType)}
+                  options={Object.values(EnumsRepaymentType)}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
               )}

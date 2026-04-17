@@ -12,7 +12,7 @@ use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Calculators\FinancialScorecards\Enums\DataType;
 use App\Calculators\FinancialScorecards\Enums\PeriodType;
 use App\Enums\CommercialLending\FacilityType;
-use App\Enums\CommercialLending\RepaymentType;
+use App\Enums\RepaymentType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Calculator;

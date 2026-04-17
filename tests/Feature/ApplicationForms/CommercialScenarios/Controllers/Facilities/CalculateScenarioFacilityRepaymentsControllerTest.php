@@ -6,7 +6,7 @@ namespace Tests\Feature\ApplicationForms\CommercialScenarios\Controllers\Facilit
 
 use App\ApplicationForms\CommercialScenarios\Controllers\Facilities\CalculateScenarioFacilityRepaymentsController;
 use App\Enums\CommercialLending\FacilityType;
-use App\Enums\CommercialLending\RepaymentType;
+use App\Enums\RepaymentType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialScenario;

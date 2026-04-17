@@ -12,6 +12,7 @@ use App\Data\LenderData;
 use App\Enablement\Quotes\Contracts\DetailsQuote;
 use App\Enablement\Support\LoanDetails;
 use App\Enums\Applications\ProductType;
+use App\Enums\RepaymentType;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\Lender;
@@ -68,6 +69,9 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
         public string $notes,
         public ?LenderData $lender = null,
         public ?string $otherLenderName = null,
+        public RepaymentType $repaymentType = RepaymentType::PrincipalAndInterest,
+        public string $gstOnProperty = '0.00',
+        public string $stampDuty = '0.00',
     ) {}
 
     public static function fromArray(array $input): static
@@ -125,6 +129,9 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
             structuredPayments: collect($input['structuredPayments'] ?? [])->map(ScheduledPayment::fromArray(...))->all(),
             regularRepaymentAdjustment: $input['regularRepaymentAdjustment'] ?? '0.00',
             notes: $input['notes'] ?? '',
+            repaymentType: RepaymentType::tryFrom($input['repaymentType'] ?? '') ?? RepaymentType::PrincipalAndInterest,
+            gstOnProperty: Money::make($input['gstOnProperty'] ?? null)->toDecimal(),
+            stampDuty: Money::make($input['stampDuty'] ?? null)->toDecimal(),
         );
     }
 
@@ -174,6 +181,9 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
             notes: '',
             lender: $details->lender ? LenderData::fromLender($details->lender) : null,
             otherLenderName: '',
+            repaymentType: $details->repaymentType ?? RepaymentType::PrincipalAndInterest,
+            gstOnProperty: $details->gstOfCommercialInvestmentProperties->toDecimal(),
+            stampDuty: $details->stampDutyOfCommercialInvestmentProperties->toDecimal(),
         );
     }
 
@@ -277,6 +287,9 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
             )),
             purchaseAmountExGst: Money::make($this->purchaseAmountExGst),
             isGstExempt: $this->isGstExempt,
+            repaymentType: $this->repaymentType,
+            gstOnProperty: Money::make($this->gstOnProperty),
+            stampDuty: Money::make($this->stampDuty),
         );
     }
 }

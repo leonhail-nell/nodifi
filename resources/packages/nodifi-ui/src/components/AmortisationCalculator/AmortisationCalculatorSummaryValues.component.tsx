@@ -1,8 +1,8 @@
 import { Box, Divider, Stack, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid';
-import { TypeOfEnumsApplicationsProductType } from '@nodifi/types';
+import { EnumsApplicationsProductType, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
 import { itemExists } from '@nodifi/utils';
-import { ProductType } from '../../constants';
+
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 
@@ -55,22 +55,28 @@ export const AmortisationCalculatorSummaryValues = ({
     <Box width={'100%'}>
       {itemExists(
         [
-          ProductType.ChattelMortgageSSA,
-          ProductType.ConsumerLoan,
-          ProductType.PersonalLoan,
-          ProductType.RentalOperatingLease,
-          ProductType.InsurancePremiumFunding,
+          EnumsApplicationsProductType.ChattelMortgageSSA,
+          EnumsApplicationsProductType.ConsumerLoan,
+          EnumsApplicationsProductType.PersonalLoan,
+          EnumsApplicationsProductType.RentalOperatingLease,
+          EnumsApplicationsProductType.InsurancePremiumFunding,
+          EnumsApplicationsProductType.InvestmentCommercialProperty,
         ],
         type
       ) ? (
         <Grid container columnSpacing={2} rowSpacing={2}>
-          {itemExists([ProductType.RentalOperatingLease], type) && (
+          {itemExists([EnumsApplicationsProductType.RentalOperatingLease], type) && (
             <Grid size={{ xs: 4 }}>
               <KeyValue keyText={'Regular Repayment (Inc GST)'} valueText={repaymentTotalIncGst} />
             </Grid>
           )}
           {itemExists(
-            [ProductType.ChattelMortgageSSA, ProductType.RentalOperatingLease, ProductType.InsurancePremiumFunding],
+            [
+              EnumsApplicationsProductType.ChattelMortgageSSA,
+              EnumsApplicationsProductType.RentalOperatingLease,
+              EnumsApplicationsProductType.InsurancePremiumFunding,
+              EnumsApplicationsProductType.InvestmentCommercialProperty,
+            ],
             type
           ) && (
             <Grid size={{ xs: 4 }}>
@@ -79,7 +85,12 @@ export const AmortisationCalculatorSummaryValues = ({
           )}
 
           {itemExists(
-            [ProductType.ChattelMortgageSSA, ProductType.RentalOperatingLease, ProductType.InsurancePremiumFunding],
+            [
+              EnumsApplicationsProductType.ChattelMortgageSSA,
+              EnumsApplicationsProductType.RentalOperatingLease,
+              EnumsApplicationsProductType.InsurancePremiumFunding,
+              EnumsApplicationsProductType.InvestmentCommercialProperty,
+            ],
             type
           ) && (
             <Grid size={{ xs: 4 }}>
@@ -87,7 +98,7 @@ export const AmortisationCalculatorSummaryValues = ({
             </Grid>
           )}
 
-          {itemExists([ProductType.ConsumerLoan, ProductType.PersonalLoan], type) && (
+          {itemExists([EnumsApplicationsProductType.ConsumerLoan, EnumsApplicationsProductType.PersonalLoan], type) && (
             <Grid size={{ xs: 4 }}>
               <KeyValue keyText={'Total Amount Financed'} valueText={totalAmountFinanced} />
             </Grid>
@@ -95,11 +106,12 @@ export const AmortisationCalculatorSummaryValues = ({
 
           {itemExists(
             [
-              ProductType.ChattelMortgageSSA,
-              ProductType.ConsumerLoan,
-              ProductType.PersonalLoan,
-              ProductType.RentalOperatingLease,
-              ProductType.InsurancePremiumFunding,
+              EnumsApplicationsProductType.ChattelMortgageSSA,
+              EnumsApplicationsProductType.ConsumerLoan,
+              EnumsApplicationsProductType.PersonalLoan,
+              EnumsApplicationsProductType.RentalOperatingLease,
+              EnumsApplicationsProductType.InsurancePremiumFunding,
+              EnumsApplicationsProductType.InvestmentCommercialProperty,
             ],
             type
           ) && (
@@ -109,14 +121,19 @@ export const AmortisationCalculatorSummaryValues = ({
           )}
 
           {itemExists(
-            [ProductType.ChattelMortgageSSA, ProductType.RentalOperatingLease, ProductType.InsurancePremiumFunding],
+            [
+              EnumsApplicationsProductType.ChattelMortgageSSA,
+              EnumsApplicationsProductType.RentalOperatingLease,
+              EnumsApplicationsProductType.InsurancePremiumFunding,
+              EnumsApplicationsProductType.InvestmentCommercialProperty,
+            ],
             type
           ) && (
             <Grid size={{ xs: 4 }}>
               <KeyValue keyText={'Total Interest Payable'} valueText={totalInterestPayable} />
             </Grid>
           )}
-          {itemExists([ProductType.RentalOperatingLease], type) && (
+          {itemExists([EnumsApplicationsProductType.RentalOperatingLease], type) && (
             <Grid size={{ xs: 4 }}>
               <KeyValue keyText={'Repayment ExGST'} valueText={repaymentExGst} />
             </Grid>

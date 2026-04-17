@@ -10,6 +10,7 @@ use App\Enablement\Enums\BrokerageMethod;
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Enums\RepaymentType;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
@@ -37,6 +38,8 @@ final class LoanDetails
         public Money $tradeInOfPurchases,
         public Money $payoutOfPurchases,
         public Money $priceOfFinancedPolicies,
+        public Money $gstOfCommercialInvestmentProperties,
+        public Money $stampDutyOfCommercialInvestmentProperties,
         public Money $requestedLoanAmount,
         public bool $ppsrFeeFinanced,
         public bool $riskFeeFinanced,
@@ -72,6 +75,7 @@ final class LoanDetails
         public bool $isEffectiveRateAdjusted,
         public ?Lender $lender,
         public Money $lenderRebate,
+        public ?RepaymentType $repaymentType = null,
         public Collection $scheduledPayments = new Collection(),
     ) {}
 
@@ -90,6 +94,8 @@ final class LoanDetails
                 ->policies
                 ->filter->is_financed
                 ->sum('purchase_price')),
+            gstOfCommercialInvestmentProperties: new Money($application->purchases->sum('gst_on_property')),
+            stampDutyOfCommercialInvestmentProperties: new Money($application->purchases->sum('stamp_duty')),
             requestedLoanAmount: new Money($request->input('requiredLoanAmount')),
             ppsrFeeFinanced: $request->boolean('feeRequirements.ppsrFeeFinanced'),
             riskFeeFinanced: $request->boolean('feeRequirements.riskFeeFinanced'),
@@ -130,6 +136,7 @@ final class LoanDetails
             isEffectiveRateAdjusted: $request->boolean('isEffectiveRateAdjusted'),
             lender: Lender::find($request->integer('lender')),
             lenderRebate: $request->money('feeRequirements.lenderRebate'),
+            repaymentType: RepaymentType::tryFromNull($request->input('repaymentType')),
             scheduledPayments: $request
                 ->collect('structuredPayments')
                 ->map(fn ($arr) => ScheduledPaymentData::fromRequestArray($arr)),
@@ -165,6 +172,8 @@ final class LoanDetails
                 ->policies
                 ->filter->is_financed
                 ->sum('purchase_price')),
+            gstOfCommercialInvestmentProperties: new Money($application->purchases->sum('gst_on_property')),
+            stampDutyOfCommercialInvestmentProperties: new Money($application->purchases->sum('stamp_duty')),
             requestedLoanAmount: new Money($loan->actual_required_loan_amount),
             ppsrFeeFinanced: $loan->ppsr_fee_financed,
             riskFeeFinanced: $loan->risk_fee_financed,
@@ -202,6 +211,7 @@ final class LoanDetails
             isEffectiveRateAdjusted: $loan->is_effective_rate_adjusted,
             lender: $loan->actualLender,
             lenderRebate: new Money($loan->actual_lender_rebate),
+            repaymentType: $loan->repayment_type,
             scheduledPayments: $loan->scheduledPayments->map(ScheduledPaymentData::fromScheduledPayment(...)),
         );
     }
@@ -241,6 +251,7 @@ final class LoanDetails
                 ->add($this->financedPolicies())
                 ->add($this->payoutOfPurchases)
                 ->minus($this->cashDepositOfPurchases->add($this->tradeInOfPurchases))
+                ->add($this->gstOfCommercialInvestmentProperties->add($this->stampDutyOfCommercialInvestmentProperties))
             : Money::make($this->requestedLoanAmount);
     }
 
@@ -328,6 +339,7 @@ final class LoanDetails
         if (! in_array($this->productType, [
             ProductType::ChattelMortgageSSA,
             ProductType::ConsumerLoan,
+            ProductType::InvestmentCommercialProperty,
         ])) {
             return new Money();
         }
@@ -340,6 +352,7 @@ final class LoanDetails
         if (! in_array($this->productType, [
             ProductType::ChattelMortgageSSA,
             ProductType::ConsumerLoan,
+            ProductType::InvestmentCommercialProperty,
         ])) {
             return new Money();
         }
@@ -352,6 +365,7 @@ final class LoanDetails
         if (! in_array($this->productType, [
             ProductType::ChattelMortgageSSA,
             ProductType::ConsumerLoan,
+            ProductType::InvestmentCommercialProperty,
         ])) {
             return new Money();
         }
@@ -387,6 +401,7 @@ final class LoanDetails
             ProductType::ConsumerLoan,
             ProductType::LeaseNovatedLease,
             ProductType::RentalOperatingLease,
+            ProductType::InvestmentCommercialProperty,
         ])) {
             return new Money();
         }
@@ -396,6 +411,7 @@ final class LoanDetails
 
     private function hasBalloon(): bool
     {
-        return $this->balloonAmount->isPositive();
+        return $this->productType->supportsBalloon() &&
+            $this->balloonAmount->isPositive();
     }
 }

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 use App\Enums\CommercialLending\FacilityType;
 use App\Enums\CommercialLending\Product;
-use App\Enums\CommercialLending\RepaymentType;
 use App\Enums\LenderSlug;
 use App\Enums\LoanTerm;
+use App\Enums\RepaymentType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

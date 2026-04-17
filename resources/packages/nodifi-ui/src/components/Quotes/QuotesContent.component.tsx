@@ -4,7 +4,7 @@ import Edit from '@mui/icons-material/Edit';
 import RuleOutlined from '@mui/icons-material/RuleOutlined';
 import { Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { EnumsQuoteSourceType } from '@nodifi/types';
+import { EnumsApplicationsProductType, EnumsQuoteSourceType } from '@nodifi/types';
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
@@ -137,6 +137,10 @@ export const QuotesContent = () => {
       }),
       columnHelper.accessor('balloon.currency', {
         header: 'Balloon',
+        cell: (context) =>
+          context.row.original.productType === EnumsApplicationsProductType.InvestmentCommercialProperty
+            ? '-'
+            : context.getValue(),
         size: 150,
         meta: {
           align: 'right',

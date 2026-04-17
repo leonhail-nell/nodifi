@@ -303,6 +303,8 @@ export default {
         "Cost of Goods Inc GST",
       [EnumsApplicationsProductType.ConsumerLoan]: "Cost of Goods Inc GST",
       [EnumsApplicationsProductType.PersonalLoan]: "Cost of Goods Inc GST",
+      [EnumsApplicationsProductType.InvestmentCommercialProperty]:
+        "Cost of Goods Inc GST",
     },
     regularRepaymentLabel: {
       [EnumsApplicationsProductType.RentalOperatingLease]:
@@ -317,6 +319,8 @@ export default {
         "Regular Repayment (Ex AKF)",
       [EnumsApplicationsProductType.ConsumerLoan]: "Regular Repayment (Ex AKF)",
       [EnumsApplicationsProductType.PersonalLoan]: "Regular Repayment (Ex AKF)",
+      [EnumsApplicationsProductType.InvestmentCommercialProperty]:
+        "Regular Repayment (Ex AKF)",
     },
     wholesaleRateLabel: {
       [EnumsApplicationsProductType.LeaseNovatedLease]: "Wholesale Rate",
@@ -326,6 +330,8 @@ export default {
       [EnumsApplicationsProductType.RentalOperatingLease]: "Wholesale Rate",
       [EnumsApplicationsProductType.ConsumerLoan]: "Customer Rate",
       [EnumsApplicationsProductType.PersonalLoan]: "Customer Rate",
+      [EnumsApplicationsProductType.InvestmentCommercialProperty]:
+        "Wholesale Rate",
     },
   },
   applicantType: {
@@ -476,6 +482,8 @@ export default {
       "Rental / Operating Lease",
     [EnumsApplicationsProductType.PersonalLoan]: "Consumer Personal Loan",
     [EnumsApplicationsProductType.BusinessFunding]: "Business Funding",
+    [EnumsApplicationsProductType.InvestmentCommercialProperty]:
+      "Investment - Commercial Property",
   },
   paymentTerms: {
     [NodifiEnumValuesPaymentTerm.InAdvance]: "Advance",

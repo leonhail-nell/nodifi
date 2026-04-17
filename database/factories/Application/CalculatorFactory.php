@@ -21,6 +21,7 @@ use App\Calculators\StructuredPayments\Data\Input\ScheduledPayment;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Enums\RepaymentType;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -406,6 +407,11 @@ class CalculatorFactory extends Factory
                 structuredPayments: [],
                 regularRepaymentAdjustment: '0.00',
                 notes: '',
+                lender: null,
+                otherLenderName: null,
+                repaymentType: RepaymentType::PrincipalAndInterest,
+                gstOnProperty: '0.00',
+                stampDuty: '0.00',
             ),
             'data_source' => null,
         ]);

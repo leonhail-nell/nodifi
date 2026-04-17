@@ -12,6 +12,7 @@ import { AddPersonConsumerDrawerContainer } from '../..';
 import { IdInformationDefaultValues, Modal } from '../../../constants';
 import {
   useApplicants,
+  useApplicationType,
   useChangePersonRole,
   useCurrentUser,
   useDeleteAddress,
@@ -102,6 +103,7 @@ export const PeopleContent = () => {
   const [, closeAddPersonDrawer, isAddPersonDrawerOpen] = useModal(Modal.AddPersonConsumerDrawer);
   const [editAddressId, setEditAddressId] = useState<string>();
   const { application: applicationId, person: personId } = useValidatedParams(['application', 'person']);
+  const { isIndividualForBusiness } = useApplicationType();
   const {
     data: person,
     isLoading: personIsLoading,
@@ -312,7 +314,8 @@ export const PeopleContent = () => {
 
   const canChangeToApplicant = applicants.isSuccess && greaterThanOneApplicant && applicantIsNonBorrowingSpouse;
 
-  const canChangeToNonBorrowingSpouse = applicants.isSuccess && greaterThanOneApplicant && allPeopleAreApplicants;
+  const canChangeToNonBorrowingSpouse =
+    applicants.isSuccess && greaterThanOneApplicant && allPeopleAreApplicants && !isIndividualForBusiness;
 
   const canRemoveFromApplication =
     applicants.isSuccess && greaterThanOneApplicant && allPeopleAreApplicants ? true : applicantIsNonBorrowingSpouse;

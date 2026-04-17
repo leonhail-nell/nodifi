@@ -58,7 +58,8 @@ export const LoanFundingForm = ({ control, watch, setValue }: LoanFundingFormPro
     () =>
       productType !== EnumsApplicationsProductType.PersonalLoan &&
       productType !== EnumsApplicationsProductType.InsurancePremiumFunding &&
-      productType !== EnumsApplicationsProductType.BusinessFunding,
+      productType !== EnumsApplicationsProductType.BusinessFunding &&
+      productType !== EnumsApplicationsProductType.InvestmentCommercialProperty,
     [productType]
   );
 

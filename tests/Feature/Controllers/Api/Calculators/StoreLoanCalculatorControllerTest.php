@@ -10,6 +10,7 @@ use App\Calculators\LoanCalculators\Controllers\StoreLoanCalculatorController;
 use App\Calculators\StructuredPayments\Listeners\PersistAmortisationSchedule;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Enums\RepaymentType;
 use App\Models\Application\Calculator;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -156,6 +157,28 @@ describe(StoreLoanCalculatorController::class, function () {
             ApplicationCalculatorWasCreated::class,
             PersistAmortisationSchedule::class,
         );
+    });
+
+    it('stores repayment type for investment commercial property', function () {
+        Event::fake(ApplicationCalculatorWasCreated::class);
+        Passport::actingAs($this->resolveActor('user'));
+
+        postJson(route('api.v2.loan-calculators.store'), [
+            ...$this->input,
+            'type' => ProductType::InvestmentCommercialProperty->value,
+            'repaymentType' => RepaymentType::InterestOnly->value,
+            'balloon' => [
+                'method' => FinancialMethod::Dollar->value,
+                'amount' => '0.00',
+                'percentage' => '0.00',
+            ],
+            'structuredPayments' => [],
+        ])
+            ->assertCreated()
+            ->tap(
+                fn (TestResponse $response) => expect($response->json())
+                    ->input->repaymentType->toBe(RepaymentType::InterestOnly->value)
+            );
     });
 
     it('validates input request payload', function () {

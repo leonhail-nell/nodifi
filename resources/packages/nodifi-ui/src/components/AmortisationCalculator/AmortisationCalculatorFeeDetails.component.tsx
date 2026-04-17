@@ -1,4 +1,5 @@
 import { Box, Divider, Stack } from '@mui/material';
+import { EnumsApplicationsProductType, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
 import { useEffect } from 'react';
 import { Control, UseFormSetValue, UseFormWatch, useFormState } from 'react-hook-form';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
@@ -11,12 +12,14 @@ type AmortisationCalculatorFeeDetailsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
   setValue: UseFormSetValue<AmortisationCalculatorFormSchemaType>;
   watch: UseFormWatch<AmortisationCalculatorFormSchemaType>;
+  type: TypeOfEnumsApplicationsProductType;
 };
 
 export const AmortisationCalculatorFeeDetails = ({
   control,
   setValue,
   watch,
+  type,
 }: AmortisationCalculatorFeeDetailsProps) => {
   const { errors } = useFormState({ control });
 
@@ -57,34 +60,36 @@ export const AmortisationCalculatorFeeDetails = ({
   return (
     <Box width={'100%'}>
       <Stack spacing={2} divider={<Divider />}>
-        <Stack spacing={2}>
-          <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, lg: 4 }}>
-            <FeeFinancedRow
-              control={control}
-              currencyFieldName={'originationFee'}
-              checkboxFieldName={'originationFeeFinanced'}
-              fieldId={'originationFee'}
-              label={'Origination Fee'}
-            />
+        {type !== EnumsApplicationsProductType.InvestmentCommercialProperty && (
+          <Stack spacing={2}>
+            <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, lg: 4 }}>
+              <FeeFinancedRow
+                control={control}
+                currencyFieldName={'originationFee'}
+                checkboxFieldName={'originationFeeFinanced'}
+                fieldId={'originationFee'}
+                label={'Origination Fee'}
+              />
 
-            <FieldWrapper
-              fieldId={'lenderRebate'}
-              label={'Lender Rebate'}
-              error={!!errors.lenderRebate}
-              errorMessage={errors.lenderRebate?.message}
-              renderField={(error, id) => (
-                <CurrencyField
-                  id={id}
-                  control={control}
-                  name={'lenderRebate'}
-                  error={error}
-                  decimalScale={2}
-                  placeholder={'0.00'}
-                />
-              )}
-            />
-          </LayoutGrid>
-        </Stack>
+              <FieldWrapper
+                fieldId={'lenderRebate'}
+                label={'Lender Rebate'}
+                error={!!errors.lenderRebate}
+                errorMessage={errors.lenderRebate?.message}
+                renderField={(error, id) => (
+                  <CurrencyField
+                    id={id}
+                    control={control}
+                    name={'lenderRebate'}
+                    error={error}
+                    decimalScale={2}
+                    placeholder={'0.00'}
+                  />
+                )}
+              />
+            </LayoutGrid>
+          </Stack>
+        )}
 
         <Stack spacing={2}>
           <LayoutGrid container rowSpacing={2} columnSpacing={3} breakPoints={{ xs: 12, sm: 6, lg: 4 }}>
@@ -96,21 +101,25 @@ export const AmortisationCalculatorFeeDetails = ({
               label={'Establishment Fee'}
             />
 
-            <FeeFinancedRow
-              control={control}
-              currencyFieldName={'riskFee'}
-              checkboxFieldName={'riskFeeFinanced'}
-              fieldId={'riskFee'}
-              label={'Risk Fee'}
-            />
+            {type !== EnumsApplicationsProductType.InvestmentCommercialProperty && (
+              <FeeFinancedRow
+                control={control}
+                currencyFieldName={'riskFee'}
+                checkboxFieldName={'riskFeeFinanced'}
+                fieldId={'riskFee'}
+                label={'Risk Fee'}
+              />
+            )}
 
-            <FeeFinancedRow
-              control={control}
-              currencyFieldName={'ppsrFee'}
-              checkboxFieldName={'ppsrFeeFinanced'}
-              fieldId={'ppsrFee'}
-              label={'PPSR Fee'}
-            />
+            {type !== EnumsApplicationsProductType.InvestmentCommercialProperty && (
+              <FeeFinancedRow
+                control={control}
+                currencyFieldName={'ppsrFee'}
+                checkboxFieldName={'ppsrFeeFinanced'}
+                fieldId={'ppsrFee'}
+                label={'PPSR Fee'}
+              />
+            )}
 
             <FeeFinancedRow
               control={control}

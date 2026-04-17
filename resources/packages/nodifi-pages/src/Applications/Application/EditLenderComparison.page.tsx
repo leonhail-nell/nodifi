@@ -388,6 +388,7 @@ const EditLenderComparison = () => {
         lender={lender}
         isApplicationInvalidForUpdate={isLenderComparisonInvalid}
         selectedQuote={selectedQuote}
+        isSaving={isEditQuoteLoading}
         onSave={handleDrawerSave}
       />
 

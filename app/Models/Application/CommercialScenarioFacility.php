@@ -7,7 +7,7 @@ namespace App\Models\Application;
 use App\Casts;
 use App\Enums\CommercialLending\FacilityType;
 use App\Enums\CommercialLending\Product;
-use App\Enums\CommercialLending\RepaymentType;
+use App\Enums\RepaymentType;
 use App\Models\Model;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\CommercialScenarioFacilityCalculation;

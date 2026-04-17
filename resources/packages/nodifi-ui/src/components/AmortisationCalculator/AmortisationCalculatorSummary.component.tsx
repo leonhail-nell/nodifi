@@ -10,7 +10,6 @@ import {
 import { itemExists } from '@nodifi/utils';
 import { useCallback, useMemo, useState } from 'react';
 import { Control, UseFormSetValue, useWatch } from 'react-hook-form';
-import { ProductType } from '../../constants';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { CurrencyField } from '../Forms/CurrencyField.component';
@@ -148,10 +147,10 @@ export const AmortisationCalculatorSummary = ({
         />
         {itemExists(
           [
-            ProductType.ChattelMortgageSSA,
-            ProductType.LeaseNovatedLease,
-            ProductType.RentalOperatingLease,
-            ProductType.InsurancePremiumFunding,
+            EnumsApplicationsProductType.ChattelMortgageSSA,
+            EnumsApplicationsProductType.LeaseNovatedLease,
+            EnumsApplicationsProductType.RentalOperatingLease,
+            EnumsApplicationsProductType.InsurancePremiumFunding,
           ],
           type
         ) && (

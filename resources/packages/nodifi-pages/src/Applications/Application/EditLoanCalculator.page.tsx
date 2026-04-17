@@ -65,7 +65,7 @@ const EditLoanCalculator = () => {
   const {
     data: storedCalculator,
     isSuccess: storedCalculatorIsSuccess,
-    isFetching: storedCalculatorIsFetching,
+    isPending: storedCalculatorIsFetching,
   } = useGetAmortisationCalculator(applicationId, applicationQuote?.loanCalculator?.id);
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
@@ -414,6 +414,7 @@ const EditLoanCalculator = () => {
         isApplicationInvalidForUpdate={isCalculatorInvalid}
         productType={productType}
         otherLenderName={otherLenderName}
+        isSaving={storeAmortisationCalculatorIsLoading}
         onSave={handleDrawerSave}
       />
 

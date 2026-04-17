@@ -1,6 +1,7 @@
 import {
   EnablementEnumsBrokerageMethod,
   EnumsApplicationsProductType,
+  EnumsRepaymentType,
   NodifiEnumValuesFrequency,
   NodifiEnumValuesPaymentTerm,
   NodifiEnumValuesPersonalLoanReason,
@@ -50,6 +51,7 @@ export const editLoanSpecificDetailsSchema = z.object({
     percentageExGst: z.string(),
   }),
   itcApplies: z.boolean(),
+  repaymentType: z.enum(EnumsRepaymentType).nullable(),
   paymentTerms: z.nativeEnum(NodifiEnumValuesPaymentTerm).nullable(),
   monthlyAccountFees: z.string(),
   regularRepayment: z.string(),

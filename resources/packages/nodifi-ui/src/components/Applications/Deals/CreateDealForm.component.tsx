@@ -14,7 +14,7 @@ import { useCallback, useEffect, useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useLocation } from 'react-router-dom';
 import { leadPurposeOptions, leadSourceOptions, productTypeOptionsForApplication } from '../../../constants';
-import { useCurrentUser, useIntroducerGroups, useIntroducerUsers } from '../../../hooks';
+import { useCurrentUser, useFeatureAccess, useIntroducerGroups, useIntroducerUsers } from '../../../hooks';
 import { createDealSchema, CreateDealSchemaType } from '../../../schemas/CreateDeal.schema';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
@@ -25,11 +25,15 @@ import { ApplicantForm } from './ApplicantForm.component';
 
 const defaultProductType = (
   applicationType?: TypeOfEnumsApplicationsApplicationFormType,
-  isForBusiness?: boolean
+  isForBusiness?: boolean,
+  options?: { commercialInvestmentEnabled?: boolean }
 ): TypeOfEnumsApplicationsProductType | null => {
   return (
-    validProductTypes(applicationType ?? EnumsApplicationsApplicationFormType.Individual, isForBusiness ?? false)[0] ??
-    null
+    validProductTypes(
+      applicationType ?? EnumsApplicationsApplicationFormType.Individual,
+      isForBusiness ?? false,
+      options
+    )[0] ?? null
   );
 };
 
@@ -40,6 +44,8 @@ export interface CreateDealFormProps {
 export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
   const { state } = useLocation();
   const { data: currentUserData } = useCurrentUser();
+  const { isAccessible } = useFeatureAccess();
+  const commercialInvestmentEnabled = isAccessible('commercialInvestmentProduct');
 
   const {
     control,
@@ -55,7 +61,7 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
       assignTo: '',
       applicationType: state?.applicationType ?? EnumsApplicationsApplicationFormType.Individual,
       isForBusiness: false,
-      productType: defaultProductType(state?.applicationType, false),
+      productType: defaultProductType(state?.applicationType, false, { commercialInvestmentEnabled }),
       applicant: {
         type: state?.applicantType ?? CrmEnumsEntityType.Individual,
         id: state?.applicantId ?? '',
@@ -83,7 +89,7 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
       assignTo: currentUserData ? currentUserData.user.id : '',
       applicationType: state?.applicationType ?? EnumsApplicationsApplicationFormType.Individual,
       isForBusiness: false,
-      productType: defaultProductType(state?.applicationType, false),
+      productType: defaultProductType(state?.applicationType, false, { commercialInvestmentEnabled }),
       applicant: {
         type: state?.applicantType ?? CrmEnumsEntityType.Individual,
         id: state?.applicantId ?? '',
@@ -134,8 +140,8 @@ export const CreateDealForm = ({ onSubmit }: CreateDealFormProps) => {
 
   // Get product type options based on application type and business use
   const productTypeOptions = useMemo(
-    () => productTypeOptionsForApplication(applicationType, isForBusiness ?? false),
-    [applicationType, isForBusiness]
+    () => productTypeOptionsForApplication(applicationType, isForBusiness ?? false, { commercialInvestmentEnabled }),
+    [applicationType, commercialInvestmentEnabled, isForBusiness]
   );
 
   // Automatically set the introducer user if there is only one.

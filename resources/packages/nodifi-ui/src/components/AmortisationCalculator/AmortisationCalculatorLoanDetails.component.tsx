@@ -1,21 +1,22 @@
-import { Autocomplete, Box, InputAdornment, TextField } from '@mui/material';
+import { Autocomplete, Box, InputAdornment, TextField, ToggleButton } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { NodifiEnumValuesFrequency, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
+import {
+  EnumsApplicationsProductType,
+  EnumsRepaymentType,
+  NodifiEnumValuesFrequency,
+  TypeOfEnumsApplicationsProductType,
+} from '@nodifi/types';
 import { calculateTermsInMonths, itemExists } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Control, Controller, useFormState, useWatch } from 'react-hook-form';
-import {
-  AmortisationCalculatorPaymentFrequencyOptions,
-  DateFormat,
-  PaymentTermsOptions,
-  ProductType,
-} from '../../constants';
+import { AmortisationCalculatorPaymentFrequencyOptions, DateFormat, PaymentTermsOptions } from '../../constants';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { DatePickerField } from '../Forms/DatePickerField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedNumberField } from '../Forms/MaskedNumberField.component';
 import { PercentageField } from '../Forms/PercentageField.component';
+import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
 type AmortisationCalculatorLoanDetailsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
@@ -51,7 +52,11 @@ export const AmortisationCalculatorLoanDetails = ({ control, type }: Amortisatio
     <Box width={'100%'}>
       <LayoutGrid container columnSpacing={2} breakPoints={{ xs: 4 }}>
         {itemExists(
-          [ProductType.ChattelMortgageSSA, ProductType.ConsumerLoan, ProductType.RentalOperatingLease],
+          [
+            EnumsApplicationsProductType.ChattelMortgageSSA,
+            EnumsApplicationsProductType.ConsumerLoan,
+            EnumsApplicationsProductType.RentalOperatingLease,
+          ],
           type
         ) && (
           <FieldWrapper
@@ -149,6 +154,19 @@ export const AmortisationCalculatorLoanDetails = ({ control, type }: Amortisatio
             />
           )}
         />
+
+        {type === EnumsApplicationsProductType.InvestmentCommercialProperty && (
+          <FieldWrapper
+            fieldId={'repaymentType'}
+            label={'Repayment Type'}
+            renderField={(_, id) => (
+              <ToggleButtonField control={control} name={'repaymentType'} id={id}>
+                <ToggleButton value={EnumsRepaymentType.PrincipalAndInterest}>Principal & Interest</ToggleButton>
+                <ToggleButton value={EnumsRepaymentType.InterestOnly}>Interest Only</ToggleButton>
+              </ToggleButtonField>
+            )}
+          />
+        )}
       </LayoutGrid>
     </Box>
   );

@@ -5,7 +5,6 @@ import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import Notes from '@mui/icons-material/Notes';
 import Tune from '@mui/icons-material/Tune';
 import {
-  Alert,
   Box,
   Button,
   Divider,
@@ -25,18 +24,20 @@ import {
 } from '@mui/material';
 import Grid from '@mui/material/Grid';
 import { t } from '@nodifi/i18n';
-import { EnumsFinancialMethod, EnumsLenderSlug, NodifiEnumValuesPaymentTerm } from '@nodifi/types';
+import {
+  EnumsApplicationsProductType,
+  EnumsFinancialMethod,
+  EnumsLenderSlug,
+  EnumsRepaymentType,
+  NodifiEnumValuesPaymentTerm,
+  TypeOfEnumsApplicationsProductType,
+} from '@nodifi/types';
 import { isNumber, itemExists } from '@nodifi/utils';
 import currency from 'currency.js';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { UseFormReturn, useFieldArray, useForm, useWatch } from 'react-hook-form';
-import {
-  AmortisationCalculatorPaymentFrequencyDefault,
-  DateFormat,
-  ProductType,
-  TypeOfProductType,
-} from '../../constants';
+import { AmortisationCalculatorPaymentFrequencyDefault, DateFormat } from '../../constants';
 import { useLenders } from '../../hooks';
 import { StructuredPaymentPeriodsRequest } from '../../hooks/AmortisationCalculator/useStructuredPaymentPeriods';
 import {
@@ -116,19 +117,28 @@ export const AmortisationCalculator = ({
     name: 'structuredPayments',
   });
 
-  const [type, wholesaleRate, paymentFrequency, brokerageAmount, estimatedSettlementDate, paymentTerms, term] =
-    useWatch({
-      control,
-      name: [
-        'type',
-        'wholesaleRate',
-        'paymentFrequency',
-        'brokerage.amount',
-        'estimatedSettlementDate',
-        'paymentTerms',
-        'term',
-      ],
-    });
+  const [
+    type,
+    wholesaleRate,
+    paymentFrequency,
+    brokerageAmount,
+    estimatedSettlementDate,
+    paymentTerms,
+    term,
+    repaymentType,
+  ] = useWatch({
+    control,
+    name: [
+      'type',
+      'wholesaleRate',
+      'paymentFrequency',
+      'brokerage.amount',
+      'estimatedSettlementDate',
+      'paymentTerms',
+      'term',
+      'repaymentType',
+    ],
+  });
 
   const handleLenderChange = useCallback(
     (slug: string) => {
@@ -140,8 +150,8 @@ export const AmortisationCalculator = ({
   );
 
   const handleChangeType = useCallback(
-    (type: TypeOfProductType) => {
-      if (type === ProductType.ChattelMortgageSSA) {
+    (type: TypeOfEnumsApplicationsProductType) => {
+      if (type === EnumsApplicationsProductType.ChattelMortgageSSA) {
         setValue('purchaseAmountExGst', '');
         setValue('isGstExempt', false);
         setValue('gstFreeAmount', '');
@@ -152,7 +162,7 @@ export const AmortisationCalculator = ({
         setValue('structuredPayments', []);
         setValue('paymentTerms', NodifiEnumValuesPaymentTerm.InAdvance);
         onSetStructuredPayments(undefined);
-      } else if (type === ProductType.ConsumerLoan) {
+      } else if (type === EnumsApplicationsProductType.ConsumerLoan) {
         setValue('purchaseAmountExGst', '');
         setValue('isGstExempt', false);
         setValue('gstFreeAmount', '');
@@ -167,7 +177,7 @@ export const AmortisationCalculator = ({
         setValue('structuredPayments', []);
         setValue('paymentTerms', NodifiEnumValuesPaymentTerm.InArrears);
         onSetStructuredPayments(undefined);
-      } else if (type === ProductType.PersonalLoan) {
+      } else if (type === EnumsApplicationsProductType.PersonalLoan) {
         setValue('purchaseAmountExGst', '');
         setValue('isGstExempt', false);
         setValue('gstFreeAmount', '');
@@ -185,7 +195,7 @@ export const AmortisationCalculator = ({
         setValue('structuredPayments', []);
         setValue('paymentTerms', NodifiEnumValuesPaymentTerm.InArrears);
         onSetStructuredPayments(undefined);
-      } else if (type === ProductType.LeaseNovatedLease) {
+      } else if (type === EnumsApplicationsProductType.LeaseNovatedLease) {
         setValue('purchaseAmountExGst', '');
         setValue('isGstExempt', false);
         setValue('cashDeposit', '');
@@ -197,7 +207,7 @@ export const AmortisationCalculator = ({
         setValue('structuredPayments', []);
         setValue('paymentTerms', NodifiEnumValuesPaymentTerm.InAdvance);
         onSetStructuredPayments(undefined);
-      } else if (type === ProductType.RentalOperatingLease) {
+      } else if (type === EnumsApplicationsProductType.RentalOperatingLease) {
         setValue('gstFreeAmount', '');
         setValue('isCarLoan', false);
         setValue('lctApplies', false);
@@ -207,7 +217,7 @@ export const AmortisationCalculator = ({
         setValue('structuredPayments', []);
         setValue('paymentTerms', NodifiEnumValuesPaymentTerm.InAdvance);
         onSetStructuredPayments(undefined);
-      } else if (type === ProductType.InsurancePremiumFunding) {
+      } else if (type === EnumsApplicationsProductType.InsurancePremiumFunding) {
         setValue('purchaseAmountExGst', '');
         setValue('isGstExempt', false);
         setValue('gstFreeAmount', '');
@@ -229,9 +239,38 @@ export const AmortisationCalculator = ({
         setValue('structuredPayments', []);
         setValue('paymentTerms', NodifiEnumValuesPaymentTerm.InAdvance);
         onSetStructuredPayments(undefined);
+      } else if (type === EnumsApplicationsProductType.InvestmentCommercialProperty) {
+        setValue('purchaseAmountExGst', '');
+        setValue('isGstExempt', false);
+        setValue('gstFreeAmount', '');
+        setValue('cashDeposit', '');
+        setValue('tradeInAmount', '');
+        setValue('payoutAmount', '');
+        setValue('financedPolicies', '');
+        setValue('isCarLoan', false);
+        setValue('lctApplies', false);
+        setValue('fuelEfficient', false);
+        setValue('loanReason', '');
+        setValue('balloon.method', EnumsFinancialMethod.Dollar);
+        setValue('balloon.amount', '');
+        setValue('balloon.percentage', '');
+        setValue('brokerage.method', EnumsFinancialMethod.Dollar);
+        setValue('brokerage.amount', '');
+        setValue('brokerage.percentage', '');
+        setValue('originationFee', '');
+        setValue('originationFeeFinanced', false);
+        setValue('riskFee', '');
+        setValue('riskFeeFinanced', false);
+        setValue('ppsrFee', '');
+        setValue('ppsrFeeFinanced', false);
+        setValue('itcApplies', false);
+        setValue('structuredPayments', []);
+        setValue('paymentTerms', NodifiEnumValuesPaymentTerm.InArrears);
+        onSetStructuredPayments(undefined);
       }
 
       setValue('paymentFrequency', AmortisationCalculatorPaymentFrequencyDefault.value);
+      setValue('repaymentType', EnumsRepaymentType.PrincipalAndInterest);
       clearErrors();
     },
     [clearErrors, onSetStructuredPayments, setValue]
@@ -264,8 +303,22 @@ export const AmortisationCalculator = ({
     [remove]
   );
 
+  const showRepaymentSchedule = useMemo(
+    () =>
+      type !== EnumsApplicationsProductType.RentalOperatingLease && repaymentType !== EnumsRepaymentType.InterestOnly,
+    [type, repaymentType]
+  );
+
+  useEffect(() => {
+    if (!showRepaymentSchedule && tab === 'repayment-schedule') {
+      setTab('configuration');
+    }
+  }, [showRepaymentSchedule, tab]);
+
   const regularRepayment = useMemo(() => {
-    return type === ProductType.LeaseNovatedLease ? results?.repaymentExGst.value : results?.regularPayment.value;
+    return type === EnumsApplicationsProductType.LeaseNovatedLease
+      ? results?.repaymentExGst.value
+      : results?.regularPayment.value;
   }, [results?.regularPayment.value, results?.repaymentExGst.value, type]);
 
   useEffect(() => {
@@ -385,13 +438,6 @@ export const AmortisationCalculator = ({
 
   return (
     <>
-      {!isStandalone && (
-        <Alert severity="info" sx={{ marginBottom: 2 }}>
-          Please note this tool is in pilot release, changes in the loan calculator below will not update the
-          application. For more information please reach out to your BSM.
-        </Alert>
-      )}
-
       <Stack
         direction="row"
         justifyContent="space-between"
@@ -403,12 +449,14 @@ export const AmortisationCalculator = ({
       >
         <Tabs value={tab} onChange={(_, v) => setTab(v)}>
           <Tab label={'Configuration'} icon={<Tune />} iconPosition={'start'} value={'configuration'} />
-          <Tab
-            label={isStandalone ? 'Amortisation Schedule' : 'Repayment Schedule'}
-            icon={<CalendarMonth />}
-            iconPosition={'start'}
-            value={'repayment-schedule'}
-          />
+          {showRepaymentSchedule && (
+            <Tab
+              label={isStandalone ? 'Amortisation Schedule' : 'Repayment Schedule'}
+              icon={<CalendarMonth />}
+              iconPosition={'start'}
+              value={'repayment-schedule'}
+            />
+          )}
           {isQuoteCalculator && !isStandalone && (
             <Tab label={'Notes'} icon={<Notes />} iconPosition={'start'} value={'notes'} />
           )}
@@ -461,10 +509,10 @@ export const AmortisationCalculator = ({
           {/* FUNDING REQUIREMENTS */}
           {itemExists(
             [
-              ProductType.ChattelMortgageSSA,
-              ProductType.ConsumerLoan,
-              ProductType.LeaseNovatedLease,
-              ProductType.RentalOperatingLease,
+              EnumsApplicationsProductType.ChattelMortgageSSA,
+              EnumsApplicationsProductType.ConsumerLoan,
+              EnumsApplicationsProductType.LeaseNovatedLease,
+              EnumsApplicationsProductType.RentalOperatingLease,
             ],
             type
           ) && (
@@ -488,7 +536,12 @@ export const AmortisationCalculator = ({
 
           {/* FUNDING DETAILS */}
           {itemExists(
-            [ProductType.PersonalLoan, ProductType.LeaseNovatedLease, ProductType.InsurancePremiumFunding],
+            [
+              EnumsApplicationsProductType.PersonalLoan,
+              EnumsApplicationsProductType.LeaseNovatedLease,
+              EnumsApplicationsProductType.InsurancePremiumFunding,
+              EnumsApplicationsProductType.InvestmentCommercialProperty,
+            ],
             type
           ) && (
             <Grid container spacing={2} marginY={1}>
@@ -519,10 +572,10 @@ export const AmortisationCalculator = ({
           {/* BALLOON DETAILS */}
           {itemExists(
             [
-              ProductType.ChattelMortgageSSA,
-              ProductType.ConsumerLoan,
-              ProductType.LeaseNovatedLease,
-              ProductType.RentalOperatingLease,
+              EnumsApplicationsProductType.ChattelMortgageSSA,
+              EnumsApplicationsProductType.ConsumerLoan,
+              EnumsApplicationsProductType.LeaseNovatedLease,
+              EnumsApplicationsProductType.RentalOperatingLease,
             ],
             type
           ) && (
@@ -542,10 +595,10 @@ export const AmortisationCalculator = ({
           {/* BROKERAGE */}
           {itemExists(
             [
-              ProductType.ChattelMortgageSSA,
-              ProductType.LeaseNovatedLease,
-              ProductType.RentalOperatingLease,
-              ProductType.InsurancePremiumFunding,
+              EnumsApplicationsProductType.ChattelMortgageSSA,
+              EnumsApplicationsProductType.LeaseNovatedLease,
+              EnumsApplicationsProductType.RentalOperatingLease,
+              EnumsApplicationsProductType.InsurancePremiumFunding,
             ],
             type
           ) && (
@@ -572,7 +625,7 @@ export const AmortisationCalculator = ({
             </Grid>
 
             <Grid size={{ xs: 12, md: 9 }}>
-              <AmortisationCalculatorFeeDetails control={control} setValue={setValue} watch={watch} />
+              <AmortisationCalculatorFeeDetails control={control} setValue={setValue} watch={watch} type={type} />
             </Grid>
           </Grid>
 

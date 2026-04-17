@@ -1,5 +1,6 @@
 import { PersonalDetails } from '@/components/Application/Individual/PersonalDetails.component';
 import { NavigationBack } from '@/components/common/NavigationBack.component';
+import { useCustomerIndividualApplication } from '@/hooks/useCustomerIndividualApplication';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Typography } from '@mui/material';
 import { customerPortalPaths as paths } from '@nodifi/paths/apps/customer-portal.paths';
@@ -42,6 +43,7 @@ const PersonDetails = () => {
   });
 
   const { addNotification } = useNotifications();
+  const { data: applicationData } = useCustomerIndividualApplication(application);
   const { data: personData, isSuccess, isFetching } = usePerson(application, person);
   const { mutate: updatePerson } = useUpdatePerson({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved person details' }),
@@ -232,14 +234,16 @@ const PersonDetails = () => {
             passportCountryOfIssue={personData?.idInformation.passport.countryOfIssue || undefined}
           />
 
-          <PeopleActions
-            onClickRemoveFromApplication={openRemoveFromApplication}
-            onClickChangeToApplicant={openApplicantDialog}
-            onClickChangeToNonBorrowingSpouse={openNonBorrowingSpouseDialog}
-            changeToApplicant={canChangeToApplicant}
-            changeToNonBorrowingSpouse={canChangeToNonBorrowingSpouse}
-            removeFromApplication={canRemoveFromApplication}
-          />
+          {applicationData && !applicationData.isSoleTrader && (
+            <PeopleActions
+              onClickRemoveFromApplication={openRemoveFromApplication}
+              onClickChangeToApplicant={openApplicantDialog}
+              onClickChangeToNonBorrowingSpouse={openNonBorrowingSpouseDialog}
+              changeToApplicant={canChangeToApplicant}
+              changeToNonBorrowingSpouse={canChangeToNonBorrowingSpouse}
+              removeFromApplication={canRemoveFromApplication}
+            />
+          )}
         </PageContent>
       </FormProvider>
 

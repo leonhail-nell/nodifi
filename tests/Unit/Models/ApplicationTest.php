@@ -1237,6 +1237,42 @@ it('calculates the purchase payout amount', function () {
     expect($applicationWithoutPurchases->purchase_payout_amount->toFloat())->toBe(0.0);
 });
 
+it('calculates the purchase gst', function () {
+    $applicationWithPurchases = Application::factory()->create();
+    $applicationWithoutPurchases = Application::factory()->create();
+
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'gst_on_property' => 100.1,
+    ]));
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'gst_on_property' => 200.2,
+    ]));
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'gst_on_property' => 300.3,
+    ]));
+
+    expect($applicationWithPurchases->purchase_gst->toFloat())->toBe(600.6);
+    expect($applicationWithoutPurchases->purchase_gst->toFloat())->toBe(0.0);
+});
+
+it('calculates the purchase stamp duty', function () {
+    $applicationWithPurchases = Application::factory()->create();
+    $applicationWithoutPurchases = Application::factory()->create();
+
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'stamp_duty' => 100.1,
+    ]));
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'stamp_duty' => 200.2,
+    ]));
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'stamp_duty' => 300.3,
+    ]));
+
+    expect($applicationWithPurchases->purchase_stamp_duty->toFloat())->toBe(600.6);
+    expect($applicationWithoutPurchases->purchase_stamp_duty->toFloat())->toBe(0.0);
+});
+
 it('calculates financed policies on the application', function () {
     $application = Application::factory()
         ->withLoan()

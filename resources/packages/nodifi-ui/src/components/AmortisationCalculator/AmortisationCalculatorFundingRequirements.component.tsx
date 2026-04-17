@@ -1,11 +1,10 @@
 import { Divider, FormHelperText, Stack, ToggleButton, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { TypeOfEnumsApplicationsProductType } from '@nodifi/types';
+import { EnumsApplicationsProductType, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
 import { itemExists } from '@nodifi/utils';
 import currency from 'currency.js';
 import { useCallback, useMemo } from 'react';
 import { Control, UseFormSetValue, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
-import { ProductType } from '../../constants';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
@@ -72,7 +71,7 @@ export const AmortisationCalculatorFundingRequirements = ({
 
   const handleCostOfGoodsIncGst = useCallback(
     (value: string) => {
-      if (itemExists([ProductType.RentalOperatingLease], type)) {
+      if (itemExists([EnumsApplicationsProductType.RentalOperatingLease], type)) {
         setValue('purchaseAmountExGst', ((Number(value || 0) / 11) * 10).toFixed(2));
       }
     },
@@ -81,7 +80,7 @@ export const AmortisationCalculatorFundingRequirements = ({
 
   return (
     <Stack divider={<Divider />} spacing={2}>
-      {itemExists([ProductType.RentalOperatingLease], type) && (
+      {itemExists([EnumsApplicationsProductType.RentalOperatingLease], type) && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'purchaseAmount'} variant="body2">
             Cost of Goods Ex GST
@@ -104,7 +103,7 @@ export const AmortisationCalculatorFundingRequirements = ({
         </LayoutGrid>
       )}
 
-      {itemExists([ProductType.RentalOperatingLease], type) && (
+      {itemExists([EnumsApplicationsProductType.RentalOperatingLease], type) && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'cashDeposit'} variant="body2">
             Is GST Exempt
@@ -139,7 +138,7 @@ export const AmortisationCalculatorFundingRequirements = ({
         </LayoutGridItem>
       </LayoutGrid>
 
-      {itemExists([ProductType.LeaseNovatedLease], type) && (
+      {itemExists([EnumsApplicationsProductType.LeaseNovatedLease], type) && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'gstFreeAmount'} variant="body2">
             GST Free Amount
@@ -160,7 +159,11 @@ export const AmortisationCalculatorFundingRequirements = ({
       )}
 
       {itemExists(
-        [ProductType.ChattelMortgageSSA, ProductType.ConsumerLoan, ProductType.RentalOperatingLease],
+        [
+          EnumsApplicationsProductType.ChattelMortgageSSA,
+          EnumsApplicationsProductType.ConsumerLoan,
+          EnumsApplicationsProductType.RentalOperatingLease,
+        ],
         type
       ) && (
         <LayoutGrid columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
@@ -183,7 +186,11 @@ export const AmortisationCalculatorFundingRequirements = ({
       )}
 
       {itemExists(
-        [ProductType.ChattelMortgageSSA, ProductType.ConsumerLoan, ProductType.RentalOperatingLease],
+        [
+          EnumsApplicationsProductType.ChattelMortgageSSA,
+          EnumsApplicationsProductType.ConsumerLoan,
+          EnumsApplicationsProductType.RentalOperatingLease,
+        ],
         type
       ) && (
         <LayoutGrid columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
@@ -206,7 +213,11 @@ export const AmortisationCalculatorFundingRequirements = ({
       )}
 
       {itemExists(
-        [ProductType.ChattelMortgageSSA, ProductType.ConsumerLoan, ProductType.RentalOperatingLease],
+        [
+          EnumsApplicationsProductType.ChattelMortgageSSA,
+          EnumsApplicationsProductType.ConsumerLoan,
+          EnumsApplicationsProductType.RentalOperatingLease,
+        ],
         type
       ) && (
         <LayoutGrid columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
@@ -230,10 +241,10 @@ export const AmortisationCalculatorFundingRequirements = ({
 
       {itemExists(
         [
-          ProductType.ChattelMortgageSSA,
-          ProductType.ConsumerLoan,
-          ProductType.LeaseNovatedLease,
-          ProductType.RentalOperatingLease,
+          EnumsApplicationsProductType.ChattelMortgageSSA,
+          EnumsApplicationsProductType.ConsumerLoan,
+          EnumsApplicationsProductType.LeaseNovatedLease,
+          EnumsApplicationsProductType.RentalOperatingLease,
         ],
         type
       ) && (
@@ -256,7 +267,7 @@ export const AmortisationCalculatorFundingRequirements = ({
         </LayoutGrid>
       )}
 
-      {itemExists([ProductType.LeaseNovatedLease], type) && (
+      {itemExists([EnumsApplicationsProductType.LeaseNovatedLease], type) && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'isCarLoan'} variant="body2">
             Is Car Loan?
@@ -271,7 +282,7 @@ export const AmortisationCalculatorFundingRequirements = ({
         </LayoutGrid>
       )}
 
-      {itemExists([ProductType.LeaseNovatedLease], type) && isCarLoan && (
+      {itemExists([EnumsApplicationsProductType.LeaseNovatedLease], type) && isCarLoan && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'lctApplies'} variant="body2">
             LCT Applies?
@@ -286,7 +297,7 @@ export const AmortisationCalculatorFundingRequirements = ({
         </LayoutGrid>
       )}
 
-      {itemExists([ProductType.LeaseNovatedLease], type) && isCarLoan && (
+      {itemExists([EnumsApplicationsProductType.LeaseNovatedLease], type) && isCarLoan && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'fuelEfficient'} variant="body2">
             Fuel Efficient?
@@ -302,7 +313,11 @@ export const AmortisationCalculatorFundingRequirements = ({
       )}
 
       {itemExists(
-        [ProductType.ChattelMortgageSSA, ProductType.ConsumerLoan, ProductType.RentalOperatingLease],
+        [
+          EnumsApplicationsProductType.ChattelMortgageSSA,
+          EnumsApplicationsProductType.ConsumerLoan,
+          EnumsApplicationsProductType.RentalOperatingLease,
+        ],
         type
       ) && (
         <Stack direction={'row-reverse'} justifyContent={'space-between'} alignItems={'center'}>

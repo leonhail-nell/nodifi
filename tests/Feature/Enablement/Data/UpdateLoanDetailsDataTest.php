@@ -13,6 +13,7 @@ use App\Enablement\Enums\BrokerageMethod;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Enums\GstMethod;
+use App\Enums\RepaymentType;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\Lender;
@@ -173,6 +174,11 @@ it('maps values from a loan calculator', function () {
                 ],
                 regularRepaymentAdjustment: '100.00',
                 notes: 'These are some notes',
+                lender: null,
+                otherLenderName: null,
+                repaymentType: RepaymentType::PrincipalAndInterest,
+                gstOnProperty: '0.00',
+                stampDuty: '0.00',
             ),
             'data_source' => null,
         ]);
@@ -215,6 +221,7 @@ it('maps values from a loan calculator', function () {
         ->isCarLoan->toBeTrue()
         ->lctApplies->toBeFalse()
         ->isFuelEfficient->toBeTrue()
+        ->repaymentType->toBe(RepaymentType::PrincipalAndInterest)
         ->scheduledPayments->toHaveCount(3)
         ->scheduledPayments->get(0)->period->toBe(1)
         ->scheduledPayments->get(0)->date->toEqual(Date::today())
@@ -228,6 +235,70 @@ it('maps values from a loan calculator', function () {
         ->scheduledPayments->get(2)->date->toEqual(Date::today()->addMonths(36))
         ->scheduledPayments->get(2)->paymentAmount->toFloat()->toBe(1500.0)
         ->scheduledPayments->get(2)->plusRegularPayment->toBeFalse();
+});
+
+it('maps repayment type from a loan calculator for investment commercial property', function () {
+    Date::setTestNow('2024-01-01');
+
+    $application = Application::factory()
+        ->commercialEntity()
+        ->create();
+
+    $calculator = Calculator::factory()
+        ->create([
+            'type' => CalculatorType::AmortisationCalculator,
+            'input' => new AmortisationFormData(
+                name: 'Amortisation Calculator',
+                type: ProductType::InvestmentCommercialProperty,
+                estimatedSettlementDate: Date::today(),
+                purchaseAmountExGst: '500000.00',
+                isGstExempt: false,
+                purchaseAmount: '550000.00',
+                cashDeposit: '0.00',
+                tradeInAmount: '0.00',
+                payoutAmount: '0.00',
+                financedPolicies: '0.00',
+                isCarLoan: false,
+                lctApplies: false,
+                fuelEfficient: false,
+                gstFreeAmount: '0.00',
+                paymentTerms: PaymentTerm::inArrears(),
+                loanReason: '',
+                term: '360',
+                paymentFrequency: PaymentFrequency::Monthly,
+                wholesaleRate: '6.50',
+                balloon: new FixedPayment(method: FinancialMethod::Dollar, amount: '0.00', percentage: '0'),
+                originationFee: '0.00',
+                originationFeeFinanced: false,
+                lenderRebate: '0.00',
+                establishmentFee: '0.00',
+                establishmentFeeFinanced: false,
+                riskFee: '0.00',
+                riskFeeFinanced: false,
+                ppsrFee: '0.00',
+                ppsrFeeFinanced: false,
+                otherBankFees: '0.00',
+                otherBankFeesFinanced: false,
+                monthlyFee: '0.00',
+                brokerage: new FixedPayment(method: FinancialMethod::Dollar, amount: '0.00', percentage: '0'),
+                itcApplies: false,
+                structuredPayments: [],
+                regularRepaymentAdjustment: '0.00',
+                notes: '',
+                lender: null,
+                otherLenderName: null,
+                repaymentType: RepaymentType::InterestOnly,
+                gstOnProperty: '0.00',
+                stampDuty: '0.00',
+            ),
+            'data_source' => null,
+        ]);
+
+    expect(UpdateLoanDetailsData::fromApplication($application)
+        ->mergeWithLoanCalculator($calculator, app(CalculateStructuredPayments::class))
+    )
+        ->productType->toBe(ProductType::InvestmentCommercialProperty)
+        ->repaymentType->toBe(RepaymentType::InterestOnly);
 });
 
 it('rejects calculators that are not a loan calculator', function () {

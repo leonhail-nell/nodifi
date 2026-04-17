@@ -5,6 +5,7 @@ import {
   EnablementEnumsBrokerageMethod,
   EnumsApplicationsProductType,
   EnumsFinancialMethod,
+  EnumsRepaymentType,
   NodifiEnumValuesApplicationStatus,
   NodifiEnumValuesFrequency,
 } from '@nodifi/types';
@@ -24,7 +25,6 @@ import {
 import { useNotifications } from '../../../providers';
 import { EditLoanSpecificDetailsSchemaType, editLoanSpecificDetailsSchema } from '../../../schemas';
 import { BaseDrawer } from '../../common/BaseDrawer/BaseDrawer.component';
-import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { BalloonForm } from '../BalloonForm.component';
 import { FeesRequirements } from '../FeesRequirements/FeesRequirements.component';
 import { LenderLoanDetails } from '../LenderLoanDetails.component';
@@ -120,6 +120,7 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
         lenderNotes: '',
         paymentFrequency: CalculatorsStructuredPaymentsEnumsPaymentFrequency.Monthly,
         paymentTerm: '',
+        repaymentType: EnumsRepaymentType.PrincipalAndInterest,
         estimatedSettlement: null,
         paymentTermInMonths: '',
         settlementDate: null,
@@ -170,6 +171,7 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
             percentageExGst: loanDetails?.lenderDetailsData.brokerageExGst.percentage.toString() ?? '',
           },
           itcApplies: loanDetails?.itcApplies,
+          repaymentType: loanDetails?.repaymentType,
           paymentTerms: loanDetails?.lenderDetailsData.paymentTerms,
           monthlyAccountFees: loanDetails?.lenderDetailsData.monthlyAccountKeepingFee?.value ?? '',
           regularRepayment: loanDetails?.lenderDetailsData.regularRepayment?.value ?? '',
@@ -259,7 +261,8 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
     () =>
       productType !== EnumsApplicationsProductType.PersonalLoan &&
       productType !== EnumsApplicationsProductType.BusinessFunding &&
-      productType !== EnumsApplicationsProductType.InsurancePremiumFunding,
+      productType !== EnumsApplicationsProductType.InsurancePremiumFunding &&
+      productType !== EnumsApplicationsProductType.InvestmentCommercialProperty,
     [productType]
   );
 
@@ -331,11 +334,7 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
             </LoanDetailsSection>
 
             <LoanDetailsSection title="Fees and Requirements" subtitle="All fees are inclusive of GST">
-              <Stack spacing={2}>
-                <LayoutGrid columns={12} alignItems={'center'}>
-                  <FeesRequirements control={control} watch={watch} setValue={setValue} resetField={resetField} />
-                </LayoutGrid>
-              </Stack>
+              <FeesRequirements control={control} watch={watch} setValue={setValue} resetField={resetField} />
             </LoanDetailsSection>
 
             {paymentFrequency === NodifiEnumValuesFrequency.Structured && (

@@ -24,4 +24,19 @@ class InvalidInputException extends InvalidArgumentException
     {
         return new self("Unsupported product type `{$productType->value}`.");
     }
+
+    public static function interestOnlyNotSupportedForProductType(ProductType $productType): self
+    {
+        return new self("Interest only is not supported for product type `{$productType->value}`.");
+    }
+
+    public static function interestOnlyDoesNotSupportBalloon(): self
+    {
+        return new self('Interest only loans do not support balloon payments.');
+    }
+
+    public static function interestOnlyDoesNotSupportStructuredPayments(): self
+    {
+        return new self('Interest only loans do not support structured payments.');
+    }
 }

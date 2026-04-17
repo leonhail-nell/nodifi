@@ -1,7 +1,14 @@
 import { individuals as individualPaths } from '@nodifi/paths/shared/individuals.paths';
 import { CrmEnumsEntityType, EnumsApplicableEntityType, NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
-import { useAddPersonConsumer, useDebounce, useGetAvailableContacts, useGetDuplicateIndividuals } from '../../hooks';
+import {
+  useAddPersonConsumer,
+  useApplication,
+  useApplicationType,
+  useDebounce,
+  useGetAvailableContacts,
+  useGetDuplicateIndividuals,
+} from '../../hooks';
 import { AddPersonConsumerDrawerSchemaType } from '../../schemas';
 import { GetApplicableEntitySchemaType } from '../../schemas/GetApplicableEntity.schema';
 import { IndividualPartKind } from '../../types';
@@ -22,6 +29,8 @@ export const AddPersonConsumerDrawerContainer = ({
   onSuccess,
   canAccessCrm = false,
 }: AddPersonConsumerDrawerContainerProps) => {
+  const { isIndividualForBusiness, isIndividualNotForBusiness } = useApplicationType();
+  const { data: applicationData } = useApplication(application);
   const [filters, setFilters] = useState<GetApplicableEntitySchemaType>({});
   const debouncedFilters = useDebounce(filters, 400);
 
@@ -131,6 +140,9 @@ export const AddPersonConsumerDrawerContainer = ({
       displayWatchState
       partKind={individualPartKind}
       useNewCRM={canAccessCrm}
+      showIndividualRoles={isIndividualForBusiness || isIndividualNotForBusiness}
+      isIndividualForBusiness={isIndividualForBusiness}
+      productType={applicationData?.productType}
     />
   );
 };

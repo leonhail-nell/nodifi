@@ -9,6 +9,7 @@ use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Calculators\StructuredPayments\Requests\CalculateStructuredPaymentsRequest;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Enums\RepaymentType;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
@@ -136,6 +137,11 @@ final readonly class Input
         public Money $purchaseAmount = new Money(0),
         public Money $purchaseAmountExGst = new Money(0),
         public bool $isGstExempt = false,
+
+        public RepaymentType $repaymentType = RepaymentType::PrincipalAndInterest,
+
+        public Money $gstOnProperty = new Money(0),
+        public Money $stampDuty = new Money(0),
     ) {
         $this->balloonPercentage = BigDecimal::of($balloonPercentage);
         $this->brokeragePercentage = BigDecimal::of($brokeragePercentage);
@@ -202,12 +208,20 @@ final readonly class Input
             additionalPayments: $request->collect('structuredPayments')->map(AdditionalPayment::fromArray(...)),
             purchaseAmountExGst: $request->money('purchaseAmountExGst'),
             isGstExempt: $request->boolean('isGstExempt'),
+            repaymentType: $request->enum('repaymentType', RepaymentType::class) ?? RepaymentType::PrincipalAndInterest,
+            gstOnProperty: $request->money('gstOnProperty'),
+            stampDuty: $request->money('stampDuty'),
         );
     }
 
     public function hasAdditionalPayments(): bool
     {
         return $this->additionalPayments->isNotEmpty();
+    }
+
+    public function isInterestOnly(): bool
+    {
+        return $this->repaymentType === RepaymentType::InterestOnly;
     }
 
     private function calculateTotalFinancedAmount(): void
@@ -269,7 +283,9 @@ final readonly class Input
                 ->add(
                     $this->payoutAmount,
                     $this->financedFees,
-                    $this->type->supportsPolicyPurchases() ? $this->financedPolicies : Money::make(0)
+                    $this->type->supportsPolicyPurchases() ? $this->financedPolicies : Money::make(0),
+                    $this->gstOnProperty,
+                    $this->stampDuty,
                 )
                 ->minus($this->depositAmount)
                 ->minus($this->tradeInAmount)

@@ -11,6 +11,7 @@ use App\Enums\FinancialMethod;
 use App\Enums\GstMethod;
 use App\Enums\LenderSlug;
 use App\Enums\LoanTerm;
+use App\Enums\RepaymentType;
 use App\Enums\YesNo;
 use App\Models\Application\AmortisationSchedule;
 use App\Models\Application\Application;
@@ -1295,4 +1296,357 @@ it('deletes the amortisation schedule from the database when the loan details ar
     );
 
     expect($application->refresh()->loan->amortisationSchedule)->toHaveCount(0);
+});
+
+it('zeroes balloon for investment commercial property', function () {
+    $application = Application::factory()
+        ->withLoan([
+            'finance_for_business_purposes' => YesNo::Yes->value,
+        ])
+        ->create();
+
+    $loan = app(UpdateLoanDetails::class)->__invoke(
+        application: $application,
+        data: new UpdateLoanDetailsData(
+            productType: ProductType::InvestmentCommercialProperty,
+            requiredLoanAmount: null,
+            lender: null,
+            otherLender: null,
+            loanReference: null,
+            balloon: FixedPayment::amount(new Money(5_000), new Money(50_000)),
+            baseRate: null,
+            loanRate: null,
+            isEffectiveRateAdjusted: false,
+            brokerageMethod: BrokerageMethod::IncGstDollar,
+            brokerageAmountIncGst: new Money(),
+            brokerageAmountExGst: new Money(),
+            brokeragePercentageExGst: BigDecimal::zero(),
+            itcApplies: false,
+            paymentTerms: null,
+            regularRepayment: new Money(),
+            isRegularRepaymentAdjusted: false,
+            monthlyAccountFees: null,
+            saleType: null,
+            personalLoanReason: null,
+            lenderNotes: null,
+            establishmentFee: null,
+            establishmentFeeFinanced: null,
+            ppsrFee: null,
+            ppsrFeeFinanced: null,
+            riskFee: null,
+            riskFeeFinanced: null,
+            originationFee: null,
+            originationFeeFinanced: null,
+            otherBankFees: null,
+            otherBankFeesFinanced: null,
+            lenderRebate: null,
+            settlementDate: null,
+            estimatedSettlement: null,
+            paymentTerm: 60,
+            paymentFrequency: Frequency::monthly(),
+            isGstExempt: false,
+            gstFreeAmount: new Money(0),
+            isCarLoan: false,
+            lctApplies: false,
+            isFuelEfficient: false,
+        ),
+    );
+
+    expect($loan)
+        ->actual_balloon->toBeNull()
+        ->balloon_method->toBe(FinancialMethod::Dollar)
+        ->balloon_percentage->toBeNull();
+});
+
+it('zeroes origination fee for investment commercial property', function () {
+    $application = Application::factory()
+        ->withLoan([
+            'finance_for_business_purposes' => YesNo::Yes->value,
+        ])
+        ->create();
+
+    $loan = app(UpdateLoanDetails::class)->__invoke(
+        application: $application,
+        data: new UpdateLoanDetailsData(
+            productType: ProductType::InvestmentCommercialProperty,
+            requiredLoanAmount: null,
+            lender: null,
+            otherLender: null,
+            loanReference: null,
+            balloon: FixedPayment::amount(new Money(0), new Money(0)),
+            baseRate: null,
+            loanRate: null,
+            isEffectiveRateAdjusted: false,
+            brokerageMethod: BrokerageMethod::IncGstDollar,
+            brokerageAmountIncGst: new Money(),
+            brokerageAmountExGst: new Money(),
+            brokeragePercentageExGst: BigDecimal::zero(),
+            itcApplies: false,
+            paymentTerms: null,
+            regularRepayment: new Money(),
+            isRegularRepaymentAdjusted: false,
+            monthlyAccountFees: null,
+            saleType: null,
+            personalLoanReason: null,
+            lenderNotes: null,
+            establishmentFee: null,
+            establishmentFeeFinanced: null,
+            ppsrFee: null,
+            ppsrFeeFinanced: null,
+            riskFee: null,
+            riskFeeFinanced: null,
+            originationFee: Money::make('1000'),
+            originationFeeFinanced: true,
+            otherBankFees: null,
+            otherBankFeesFinanced: null,
+            lenderRebate: null,
+            settlementDate: null,
+            estimatedSettlement: null,
+            paymentTerm: 60,
+            paymentFrequency: Frequency::monthly(),
+            isGstExempt: false,
+            gstFreeAmount: new Money(0),
+            isCarLoan: false,
+            lctApplies: false,
+            isFuelEfficient: false,
+        ),
+    );
+
+    expect($loan)
+        ->actual_broker_fee->toBeNull()
+        ->origination_fee_financed->toBeFalse();
+});
+
+it('zeroes risk fee for investment commercial property', function () {
+    $application = Application::factory()
+        ->withLoan([
+            'finance_for_business_purposes' => YesNo::Yes->value,
+        ])
+        ->create();
+
+    $loan = app(UpdateLoanDetails::class)->__invoke(
+        application: $application,
+        data: new UpdateLoanDetailsData(
+            productType: ProductType::InvestmentCommercialProperty,
+            requiredLoanAmount: null,
+            lender: null,
+            otherLender: null,
+            loanReference: null,
+            balloon: FixedPayment::amount(new Money(0), new Money(0)),
+            baseRate: null,
+            loanRate: null,
+            isEffectiveRateAdjusted: false,
+            brokerageMethod: BrokerageMethod::IncGstDollar,
+            brokerageAmountIncGst: new Money(),
+            brokerageAmountExGst: new Money(),
+            brokeragePercentageExGst: BigDecimal::zero(),
+            itcApplies: false,
+            paymentTerms: null,
+            regularRepayment: new Money(),
+            isRegularRepaymentAdjusted: false,
+            monthlyAccountFees: null,
+            saleType: null,
+            personalLoanReason: null,
+            lenderNotes: null,
+            establishmentFee: null,
+            establishmentFeeFinanced: null,
+            ppsrFee: null,
+            ppsrFeeFinanced: null,
+            riskFee: Money::make('500'),
+            riskFeeFinanced: true,
+            originationFee: null,
+            originationFeeFinanced: null,
+            otherBankFees: null,
+            otherBankFeesFinanced: null,
+            lenderRebate: null,
+            settlementDate: null,
+            estimatedSettlement: null,
+            paymentTerm: 60,
+            paymentFrequency: Frequency::monthly(),
+            isGstExempt: false,
+            gstFreeAmount: new Money(0),
+            isCarLoan: false,
+            lctApplies: false,
+            isFuelEfficient: false,
+        ),
+    );
+
+    expect($loan)
+        ->actual_risk_fee->toBeNull()
+        ->risk_fee_financed->toBeFalse();
+});
+
+it('zeroes ppsr fee for investment commercial property', function () {
+    $application = Application::factory()
+        ->withLoan([
+            'finance_for_business_purposes' => YesNo::Yes->value,
+        ])
+        ->create();
+
+    $loan = app(UpdateLoanDetails::class)->__invoke(
+        application: $application,
+        data: new UpdateLoanDetailsData(
+            productType: ProductType::InvestmentCommercialProperty,
+            requiredLoanAmount: null,
+            lender: null,
+            otherLender: null,
+            loanReference: null,
+            balloon: FixedPayment::amount(new Money(0), new Money(0)),
+            baseRate: null,
+            loanRate: null,
+            isEffectiveRateAdjusted: false,
+            brokerageMethod: BrokerageMethod::IncGstDollar,
+            brokerageAmountIncGst: new Money(),
+            brokerageAmountExGst: new Money(),
+            brokeragePercentageExGst: BigDecimal::zero(),
+            itcApplies: false,
+            paymentTerms: null,
+            regularRepayment: new Money(),
+            isRegularRepaymentAdjusted: false,
+            monthlyAccountFees: null,
+            saleType: null,
+            personalLoanReason: null,
+            lenderNotes: null,
+            establishmentFee: null,
+            establishmentFeeFinanced: null,
+            ppsrFee: Money::make('100'),
+            ppsrFeeFinanced: true,
+            riskFee: null,
+            riskFeeFinanced: null,
+            originationFee: null,
+            originationFeeFinanced: null,
+            otherBankFees: null,
+            otherBankFeesFinanced: null,
+            lenderRebate: null,
+            settlementDate: null,
+            estimatedSettlement: null,
+            paymentTerm: 60,
+            paymentFrequency: Frequency::monthly(),
+            isGstExempt: false,
+            gstFreeAmount: new Money(0),
+            isCarLoan: false,
+            lctApplies: false,
+            isFuelEfficient: false,
+        ),
+    );
+
+    expect($loan)
+        ->actual_ppsr_fee->toBeNull()
+        ->ppsr_fee_financed->toBeFalse();
+});
+
+it('persists repayment type for investment commercial property', function () {
+    $application = Application::factory()
+        ->withLoan([
+            'finance_for_business_purposes' => YesNo::Yes->value,
+        ])
+        ->create();
+
+    $loan = app(UpdateLoanDetails::class)->__invoke(
+        application: $application,
+        data: new UpdateLoanDetailsData(
+            productType: ProductType::InvestmentCommercialProperty,
+            requiredLoanAmount: null,
+            lender: null,
+            otherLender: null,
+            loanReference: null,
+            balloon: FixedPayment::amount(new Money(0), new Money(0)),
+            baseRate: null,
+            loanRate: null,
+            isEffectiveRateAdjusted: false,
+            brokerageMethod: BrokerageMethod::IncGstDollar,
+            brokerageAmountIncGst: new Money(),
+            brokerageAmountExGst: new Money(),
+            brokeragePercentageExGst: BigDecimal::zero(),
+            itcApplies: false,
+            paymentTerms: null,
+            regularRepayment: new Money(),
+            isRegularRepaymentAdjusted: false,
+            monthlyAccountFees: null,
+            saleType: null,
+            personalLoanReason: null,
+            lenderNotes: null,
+            establishmentFee: null,
+            establishmentFeeFinanced: null,
+            ppsrFee: null,
+            ppsrFeeFinanced: null,
+            riskFee: null,
+            riskFeeFinanced: null,
+            originationFee: null,
+            originationFeeFinanced: null,
+            otherBankFees: null,
+            otherBankFeesFinanced: null,
+            lenderRebate: null,
+            settlementDate: null,
+            estimatedSettlement: null,
+            paymentTerm: 60,
+            paymentFrequency: Frequency::monthly(),
+            isGstExempt: false,
+            gstFreeAmount: new Money(0),
+            isCarLoan: false,
+            lctApplies: false,
+            isFuelEfficient: false,
+            repaymentType: RepaymentType::PrincipalAndInterest,
+        ),
+    );
+
+    expect($loan->repayment_type)->toBe(RepaymentType::PrincipalAndInterest);
+});
+
+it('does not persist repayment type for other product types', function () {
+    $application = Application::factory()
+        ->withLoan([
+            'finance_for_business_purposes' => YesNo::Yes->value,
+        ])
+        ->create();
+
+    $loan = app(UpdateLoanDetails::class)->__invoke(
+        application: $application,
+        data: new UpdateLoanDetailsData(
+            productType: ProductType::ChattelMortgageSSA,
+            requiredLoanAmount: null,
+            lender: null,
+            otherLender: null,
+            loanReference: null,
+            balloon: FixedPayment::amount(new Money(0), new Money(0)),
+            baseRate: null,
+            loanRate: null,
+            isEffectiveRateAdjusted: false,
+            brokerageMethod: BrokerageMethod::IncGstDollar,
+            brokerageAmountIncGst: new Money(),
+            brokerageAmountExGst: new Money(),
+            brokeragePercentageExGst: BigDecimal::zero(),
+            itcApplies: false,
+            paymentTerms: null,
+            regularRepayment: new Money(),
+            isRegularRepaymentAdjusted: false,
+            monthlyAccountFees: null,
+            saleType: null,
+            personalLoanReason: null,
+            lenderNotes: null,
+            establishmentFee: null,
+            establishmentFeeFinanced: null,
+            ppsrFee: null,
+            ppsrFeeFinanced: null,
+            riskFee: null,
+            riskFeeFinanced: null,
+            originationFee: null,
+            originationFeeFinanced: null,
+            otherBankFees: null,
+            otherBankFeesFinanced: null,
+            lenderRebate: null,
+            settlementDate: null,
+            estimatedSettlement: null,
+            paymentTerm: 60,
+            paymentFrequency: Frequency::monthly(),
+            isGstExempt: false,
+            gstFreeAmount: new Money(0),
+            isCarLoan: false,
+            lctApplies: false,
+            isFuelEfficient: false,
+            repaymentType: RepaymentType::InterestOnly,
+        ),
+    );
+
+    expect($loan->repayment_type)->toBeNull();
 });

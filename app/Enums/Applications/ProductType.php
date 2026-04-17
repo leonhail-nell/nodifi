@@ -32,6 +32,8 @@ enum ProductType: string
 
     case BusinessFunding = 'business-funding';
 
+    case InvestmentCommercialProperty = 'investment-commercial-property';
+
     public static function defaultForApplication(Application $application): ?self
     {
         return match ($application->application_form_type) {
@@ -103,6 +105,7 @@ enum ProductType: string
                 self::BusinessFunding,
                 self::InsurancePremiumFunding,
                 self::LeaseNovatedLease,
+                self::InvestmentCommercialProperty,
             ],
             [ApplicationFormType::Individual, false] => [
                 self::ConsumerLoan,
@@ -142,6 +145,7 @@ enum ProductType: string
             self::LeaseNovatedLease,
             self::RentalOperatingLease,
             self::InsurancePremiumFunding,
+            self::InvestmentCommercialProperty,
         ]);
     }
 
@@ -155,6 +159,7 @@ enum ProductType: string
             self::RentalOperatingLease => 'Rental / Operating Lease',
             self::InsurancePremiumFunding => 'Insurance Premium Funding',
             self::BusinessFunding => 'Business Funding',
+            self::InvestmentCommercialProperty => 'Investment - Commercial Property',
         };
     }
 
@@ -164,7 +169,8 @@ enum ProductType: string
             self::ChattelMortgageSSA,
             self::ConsumerLoan,
             self::LeaseNovatedLease,
-            self::RentalOperatingLease => LoanType::assetFinance(),
+            self::RentalOperatingLease,
+            self::InvestmentCommercialProperty => LoanType::assetFinance(),
             self::PersonalLoan,
             self::BusinessFunding,
             self::InsurancePremiumFunding => LoanType::unsecured(),
@@ -178,7 +184,8 @@ enum ProductType: string
             self::RentalOperatingLease,
             self::BusinessFunding,
             self::InsurancePremiumFunding,
-            self::LeaseNovatedLease => true,
+            self::LeaseNovatedLease,
+            self::InvestmentCommercialProperty => true,
             self::ConsumerLoan,
             self::PersonalLoan => false,
         };
@@ -190,6 +197,12 @@ enum ProductType: string
     public function supportedPaymentFrequencies(): array
     {
         return match ($this) {
+            self::InvestmentCommercialProperty => [
+                Frequency::monthly(),
+                Frequency::quarterly(),
+                Frequency::halfYearly(),
+                Frequency::annual(),
+            ],
             self::ChattelMortgageSSA,
             self::LeaseNovatedLease,
             self::RentalOperatingLease => [
@@ -227,8 +240,39 @@ enum ProductType: string
             self::ChattelMortgageSSA,
             self::ConsumerLoan,
             self::LeaseNovatedLease,
-            self::RentalOperatingLease => true,
+            self::RentalOperatingLease,
+            self::InvestmentCommercialProperty => true,
             default => false,
         };
+    }
+
+    public function supportsBalloon(): bool
+    {
+        return ! in_array($this, [
+            self::PersonalLoan,
+            self::BusinessFunding,
+            self::InsurancePremiumFunding,
+            self::InvestmentCommercialProperty,
+        ]);
+    }
+
+    public function supportsRepaymentType(): bool
+    {
+        return $this === self::InvestmentCommercialProperty;
+    }
+
+    public function supportsOriginationFee(): bool
+    {
+        return $this !== self::InvestmentCommercialProperty;
+    }
+
+    public function supportsPpsrFee(): bool
+    {
+        return $this !== self::InvestmentCommercialProperty;
+    }
+
+    public function supportsRiskFee(): bool
+    {
+        return $this !== self::InvestmentCommercialProperty;
     }
 }

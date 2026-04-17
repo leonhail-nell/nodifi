@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\LoanType;
 use Tests\TenantedTestCase;
@@ -48,6 +49,10 @@ it('maps amortisation calculator type to loan type', function (
         ProductType::InsurancePremiumFunding,
         fn () => LoanType::unsecured(),
     ],
+    'Investment Commercial Property' => [
+        ProductType::InvestmentCommercialProperty,
+        fn () => LoanType::assetFinance(),
+    ],
 ]);
 
 it('can resolve a default for all application types', function () {
@@ -82,6 +87,7 @@ it('resolves valid product types a application type and whether for business use
         ProductType::BusinessFunding,
         ProductType::InsurancePremiumFunding,
         ProductType::LeaseNovatedLease,
+        ProductType::InvestmentCommercialProperty,
     ]);
 
     expect(ProductType::validFor(
@@ -93,6 +99,7 @@ it('resolves valid product types a application type and whether for business use
         ProductType::BusinessFunding,
         ProductType::InsurancePremiumFunding,
         ProductType::LeaseNovatedLease,
+        ProductType::InvestmentCommercialProperty,
     ]);
 
     expect(ProductType::validFor(
@@ -133,6 +140,7 @@ it('resolves valid product types for an application', function () {
         ProductType::BusinessFunding,
         ProductType::InsurancePremiumFunding,
         ProductType::LeaseNovatedLease,
+        ProductType::InvestmentCommercialProperty,
     ]);
     expect(ProductType::validForApplication($business))->toEqual([
         ProductType::ChattelMortgageSSA,
@@ -140,6 +148,7 @@ it('resolves valid product types for an application', function () {
         ProductType::BusinessFunding,
         ProductType::InsurancePremiumFunding,
         ProductType::LeaseNovatedLease,
+        ProductType::InvestmentCommercialProperty,
     ]);
     expect(ProductType::validForApplication($commercial))->toEqual([]);
     expect(ProductType::validForApplication($noStructure))->toEqual([]);
@@ -179,6 +188,10 @@ it('returns whether a product type is for business purposes', function (
         ProductType::InsurancePremiumFunding,
         true,
     ],
+    'Investment Commercial Property' => [
+        ProductType::InvestmentCommercialProperty,
+        true,
+    ],
 ]);
 
 it('identifies which product type from loan product', function (
@@ -204,3 +217,57 @@ it('identifies which product type from loan product', function (
         null,
     ],
 ]);
+
+it('returns whether a product type supports balloon', function (
+    ProductType $productType,
+    bool $expected,
+) {
+    expect($productType->supportsBalloon())->toBe($expected);
+})->with([
+    [ProductType::ChattelMortgageSSA, true],
+    [ProductType::ConsumerLoan, true],
+    [ProductType::PersonalLoan, false],
+    [ProductType::LeaseNovatedLease, true],
+    [ProductType::RentalOperatingLease, true],
+    [ProductType::InsurancePremiumFunding, false],
+    [ProductType::BusinessFunding, false],
+    [ProductType::InvestmentCommercialProperty, false],
+]);
+
+it('returns whether a product type supports structured payments', function (
+    ProductType $productType,
+    bool $expected,
+) {
+    expect($productType->supportsStructuredPayments())->toBe($expected);
+})->with([
+    [ProductType::ChattelMortgageSSA, true],
+    [ProductType::ConsumerLoan, true],
+    [ProductType::PersonalLoan, true],
+    [ProductType::LeaseNovatedLease, true],
+    [ProductType::RentalOperatingLease, true],
+    [ProductType::InsurancePremiumFunding, true],
+    [ProductType::BusinessFunding, false],
+    [ProductType::InvestmentCommercialProperty, true],
+]);
+
+it('returns whether a product type supports repayment type', function (
+    ProductType $productType,
+    bool $expected,
+) {
+    expect($productType->supportsRepaymentType())->toBe($expected);
+})->with([
+    [ProductType::ChattelMortgageSSA, false],
+    [ProductType::ConsumerLoan, false],
+    [ProductType::InvestmentCommercialProperty, true],
+]);
+
+it('returns the correct supported payment frequencies for investment commercial property', function () {
+    $frequencies = ProductType::InvestmentCommercialProperty->supportedPaymentFrequencies();
+
+    expect($frequencies)->toEqual([
+        Frequency::monthly(),
+        Frequency::quarterly(),
+        Frequency::halfYearly(),
+        Frequency::annual(),
+    ]);
+});

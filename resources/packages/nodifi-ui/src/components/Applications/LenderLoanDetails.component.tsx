@@ -3,6 +3,7 @@ import {
   EnumsApplicationsProductType,
   EnumsFinancialMethod,
   EnumsLenderSlug,
+  EnumsRepaymentType,
   NodifiEnumValuesFrequency,
   TypeOfEnumsApplicationsProductType,
 } from '@nodifi/types';
@@ -22,6 +23,7 @@ import {
   personalLoanReasonOptions,
   productTypeOptionsForApplication,
 } from '../../constants';
+import { useFeatureAccess } from '../../hooks/useFeatureAccess';
 import { EditLoanSpecificDetailsSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
@@ -46,6 +48,7 @@ export const LenderLoanDetails = ({
   application,
 }: LenderLoanDetailsProps) => {
   const { errors } = useFormState({ control });
+  const { isAccessible } = useFeatureAccess();
 
   const productType = watch('productType');
 
@@ -136,6 +139,10 @@ export const LenderLoanDetails = ({
         setValue('isEffectiveRateAdjusted', true);
         setValue('structuredPayments', []);
       }
+
+      if (productType === EnumsApplicationsProductType.InvestmentCommercialProperty) {
+        setValue('repaymentType', EnumsRepaymentType.PrincipalAndInterest);
+      }
     },
     [setValue, getValues]
   );
@@ -162,7 +169,8 @@ export const LenderLoanDetails = ({
                   isOptionEqualToValue={(option, value) => option.value === value.value}
                   options={productTypeOptionsForApplication(
                     application?.applicationFormType,
-                    application?.isCommercial
+                    application?.isCommercial,
+                    { commercialInvestmentEnabled: isAccessible('commercialInvestmentProduct') }
                   )}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />

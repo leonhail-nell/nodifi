@@ -1,11 +1,19 @@
 import { Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
+import { EnumsApplicationsProductType, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
+import { useMemo } from 'react';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
 interface RequirementsTableProps {
   fundingRequirements: App.Enablement.Data.Responses.FundingRequirementsData;
+  productType?: TypeOfEnumsApplicationsProductType | null;
 }
 
-export const RequirementsTable = ({ fundingRequirements }: RequirementsTableProps) => {
+export const RequirementsTable = ({ fundingRequirements, productType }: RequirementsTableProps) => {
+  const isCommercialProperty = useMemo(
+    () => productType === EnumsApplicationsProductType.InvestmentCommercialProperty,
+    [productType]
+  );
+
   return (
     <TableContainer>
       <Table>
@@ -24,6 +32,18 @@ export const RequirementsTable = ({ fundingRequirements }: RequirementsTableProp
             <TableCell>Purchase Price</TableCell>
             <TableCell align={'right'}>{fundingRequirements.purchasePrice.currency}</TableCell>
           </StyledTableRow>
+          {isCommercialProperty && (
+            <StyledTableRow noCursor noHover>
+              <TableCell>GST</TableCell>
+              <TableCell align={'right'}>{fundingRequirements.gst.currency}</TableCell>
+            </StyledTableRow>
+          )}
+          {isCommercialProperty && (
+            <StyledTableRow noCursor noHover>
+              <TableCell>Stamp Duty</TableCell>
+              <TableCell align={'right'}>{fundingRequirements.stampDuty.currency}</TableCell>
+            </StyledTableRow>
+          )}
           <StyledTableRow noCursor noHover>
             <TableCell>Deposit</TableCell>
             <TableCell align={'right'}>{fundingRequirements.deposit.currency}</TableCell>

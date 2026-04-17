@@ -7,6 +7,7 @@ namespace App\Calculators\StructuredPayments\Requests;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Enums\RepaymentType;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Rules\AcceptedEnum;
@@ -215,6 +216,20 @@ class CalculateStructuredPaymentsRequest extends FormRequest
             'structuredPayments' => [
                 'nullable',
                 'array',
+            ],
+            'repaymentType' => [
+                'nullable',
+                Rule::enum(RepaymentType::class),
+            ],
+            'gstOnProperty' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'stampDuty' => [
+                'nullable',
+                'numeric',
+                'min:0',
             ],
         ];
     }

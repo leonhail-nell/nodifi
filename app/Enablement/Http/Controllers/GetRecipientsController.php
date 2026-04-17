@@ -17,12 +17,7 @@ final readonly class GetRecipientsController
     public function __invoke(
         Application $application,
     ): Collection {
-        $people = PartTree::make($application)->people();
-
-        if ($application->isCommercialIndividual()) {
-            $people = $people->filter->isPrimaryApplicant();
-        }
-
-        return $people->map(ContactInformationData::fromPerson(...));
+        return PartTree::make($application)->people()
+            ->map(ContactInformationData::fromPerson(...));
     }
 }

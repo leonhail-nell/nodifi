@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\CommercialScenarios\Requests\Facilities;
 
 use App\Enums\CommercialLending\FacilityType;
-use App\Enums\CommercialLending\RepaymentType;
+use App\Enums\RepaymentType;
 use Illuminate\Validation\Rule;
 
 final readonly class Ruleset

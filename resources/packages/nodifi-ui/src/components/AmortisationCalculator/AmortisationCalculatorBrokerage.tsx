@@ -1,8 +1,7 @@
 import { Box, Stack, ToggleButton } from '@mui/material';
-import { EnumsFinancialMethod, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
+import { EnumsApplicationsProductType, EnumsFinancialMethod, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
 import { itemExists } from '@nodifi/utils';
 import { Control, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
-import { ProductType } from '../../constants';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { CurrencyField } from '../Forms/CurrencyField.component';
@@ -61,7 +60,7 @@ export const AmortisationCalculatorBrokerage = ({ control, type, trigger }: Amor
             </Stack>
           )}
         />
-        {itemExists([ProductType.ChattelMortgageSSA], type) && (
+        {itemExists([EnumsApplicationsProductType.ChattelMortgageSSA], type) && (
           <FieldWrapper
             fieldId={'itcApplies'}
             label={'ITC Applies'}

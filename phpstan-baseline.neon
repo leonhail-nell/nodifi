@@ -1999,12 +1999,6 @@ parameters:
 			path: app/Calculators/StructuredPayments/AmortisationCalculator.php
 
 		-
-			message: '#^Method App\\Calculators\\StructuredPayments\\AmortisationCalculator\:\:fromInput\(\) should return static\(App\\Calculators\\StructuredPayments\\AmortisationCalculator\) but returns App\\Calculators\\StructuredPayments\\AmortisationCalculator\|App\\Calculators\\StructuredPayments\\BalancedAmortisationCalculator\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Calculators/StructuredPayments/AmortisationCalculator.php
-
-		-
 			message: '#^Parameter \$amount of class App\\Calculators\\StructuredPayments\\Data\\AdditionalPayment constructor expects App\\Nodifi\\Money\\Money, Brick\\Money\\Money given\.$#'
 			identifier: argument.type
 			count: 1

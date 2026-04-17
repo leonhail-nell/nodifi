@@ -261,6 +261,19 @@ describe(Input::class, function () {
             ->upfrontFees->toFloat()->toBe(30.00);
     });
 
+    it('includes GST on property and stamp duty in total financed amount', function () {
+        expect(new Input(
+            type: ProductType::ChattelMortgageSSA,
+            annualInterestRate: 8.54,
+            fundingAmount: Money::make(500_000),
+            depositAmount: Money::make(50_000),
+            gstOnProperty: Money::make(50_000),
+            stampDuty: Money::make(25_000),
+        ))
+            ->financedAmountExBrokerage->toEqual(Money::make(525_000))
+            ->totalFinancedAmount->toEqual(Money::make(525_000));
+    });
+
     it('excludes financed policies in total amount financed', function (
         ProductType $producType,
         Money $expected,
@@ -282,6 +295,7 @@ describe(Input::class, function () {
         ProductType::InsurancePremiumFunding->toLabel() => [fn () => ProductType::InsurancePremiumFunding, Money::make(37_000)],
         ProductType::BusinessFunding->toLabel() => [fn () => ProductType::BusinessFunding, Money::make(37_000)],
         ProductType::PersonalLoan->toLabel() => [fn () => ProductType::PersonalLoan, Money::make(37_000)],
+        ProductType::InvestmentCommercialProperty->toLabel() => [fn () => ProductType::InvestmentCommercialProperty, Money::make(42_000)],
     ]);
 });
 

@@ -8,7 +8,7 @@ use App\ApplicationForms\CommercialScenarios\Requests\Facilities\CreateOrUpdateS
 use App\Data\Data;
 use App\Enums\CommercialLending\FacilityType;
 use App\Enums\CommercialLending\Product;
-use App\Enums\CommercialLending\RepaymentType;
+use App\Enums\RepaymentType;
 use App\Nodifi\Money\Money;
 
 final class UpdateCommercialScenarioFacilityData extends Data

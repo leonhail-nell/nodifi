@@ -189,28 +189,35 @@
                     <td>Establishment Fee</td>
                     <td class="text-right">{{ $establishmentFee }}</td>
                     <td class="text-right">{{ $establishmentFeeFinanced }}</td>
-                    <td>Origination Fee</td>
-                    <td class="text-right">{{ $originationFee }}</td>
-                    <td class="text-right">{{ $originationFeeFinanced }}</td>
+
+                    @if ($supportsOriginationFee)
+                        <td>Origination Fee</td>
+                        <td class="text-right">{{ $originationFee }}</td>
+                        <td class="text-right">{{ $originationFeeFinanced }}</td>
+                    @endif
                 </tr>
 
-                <tr>
-                    <td>Risk Fee</td>
-                    <td class="text-right">{{ $riskFee }}</td>
-                    <td class="text-right">{{ $riskFeeFinanced }}</td>
-                    <td>Lender Rebate</td>
-                    <td class="text-right">{{ $lenderRebate }}</td>
-                    <td></td>
-                </tr>
+                @if ($supportsRiskFee)
+                    <tr>
+                        <td>Risk Fee</td>
+                        <td class="text-right">{{ $riskFee }}</td>
+                        <td class="text-right">{{ $riskFeeFinanced }}</td>
+                        <td>Lender Rebate</td>
+                        <td class="text-right">{{ $lenderRebate }}</td>
+                        <td></td>
+                    </tr>
+                @endif
 
-                <tr>
-                    <td>PPSR Fee</td>
-                    <td class="text-right">{{ $ppsrFee }}</td>
-                    <td class="text-right">{{ $ppsrFeeFinanced }}</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
+                @if ($supportsPpsrFee)
+                    <tr>
+                        <td>PPSR Fee</td>
+                        <td class="text-right">{{ $ppsrFee }}</td>
+                        <td class="text-right">{{ $ppsrFeeFinanced }}</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                @endif
 
                 <tr>
                     <td>Other Bank Fees</td>

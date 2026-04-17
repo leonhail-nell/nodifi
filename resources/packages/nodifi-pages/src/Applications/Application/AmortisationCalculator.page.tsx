@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, Stack } from '@mui/material';
-import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
+import { CalculatorsEnumsCalculatorType, EnumsApplicationsProductType } from '@nodifi/types';
 import {
   AmortisationCalculator as AmortisationCalculatorComponent,
   AmortisationCalculatorDefaultFormValues,
@@ -11,7 +11,6 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  ProductType,
   SplitButton,
   amortisationCalculatorFormSchema,
   fromApplicationProductType,
@@ -60,7 +59,9 @@ const AmortisationCalculator = () => {
       isApplicationSuccess && {
         values: {
           ...AmortisationCalculatorDefaultFormValues,
-          type: fromApplicationProductType(applicationData.productType ?? ProductType.ChattelMortgageSSA),
+          type: fromApplicationProductType(
+            applicationData.productType ?? EnumsApplicationsProductType.ChattelMortgageSSA
+          ),
           loanReason: applicationData.loan?.personalLoanReason ?? '',
         },
       }),

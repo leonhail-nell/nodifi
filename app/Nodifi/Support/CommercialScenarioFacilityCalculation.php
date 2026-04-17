@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\Support;
 
 use App\Calculators\Constants;
-use App\Enums\CommercialLending\RepaymentType;
+use App\Enums\RepaymentType;
 use App\Models\Application\CommercialScenarioFacility;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;

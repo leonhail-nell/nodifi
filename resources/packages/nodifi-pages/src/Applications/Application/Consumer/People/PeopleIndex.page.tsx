@@ -13,7 +13,6 @@ import {
   PageTitle,
   PeopleContent,
   useApplicants,
-  useApplication,
   useApplicationType,
   useCurrentUser,
   useEquifaxIntegration,
@@ -32,7 +31,6 @@ const PeopleIndex = () => {
   const { application } = useValidatedParams('application');
   const [tabValue, setCurrentTab] = useState<string | false>(person ?? false);
   const { data: applicants } = useApplicants(application);
-  const { data: applicationData } = useApplication(application);
   const { data: orphans } = useOrphanEntities(application);
   const { handleOpenEquifaxDrawer, showEquifaxButton } = useEquifaxIntegration(Modal.EquifaxPersonReportDrawer);
 
@@ -53,10 +51,7 @@ const PeopleIndex = () => {
     }
   }, [isLinkedToContact, openPreviewDrawer, openLinkDrawer]);
 
-  const canAddApplicant = useMemo(
-    () => applicants && applicants?.length < 2 && !applicationData?.isCommercial,
-    [applicants, applicationData?.isCommercial]
-  );
+  const canAddApplicant = useMemo(() => applicants && applicants?.length < 2, [applicants]);
 
   const checkApplicantExists = useCallback(
     (person: string | false) => applicants?.find((applicant) => applicant.entity.id === person)?.entity.id ?? false,

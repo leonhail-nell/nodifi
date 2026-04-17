@@ -2,7 +2,7 @@ import DataObjectOutlined from '@mui/icons-material/DataObjectOutlined';
 import ExploreOutlined from '@mui/icons-material/ExploreOutlined';
 import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
-import { EnumsApplicationsProductType, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
+import { EnumsApplicationsProductType, EnumsRepaymentType, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router';
 import {
@@ -14,6 +14,7 @@ import {
   PrimaryScenarioDetailsTabs,
 } from '../constants';
 import { DetailsTab } from '../types';
+import { useGetLoanSpecificDetails } from './Applications/useGetLoanSpecificDetails';
 import { usePrimaryScenario } from './CommercialLending/Scenarios/usePrimaryScenario';
 import { useApplication } from './useApplication';
 import { useApplicationType } from './useApplicationType';
@@ -27,6 +28,7 @@ export const useApplicationTabs = (): DetailsTab[] => {
     enabled: isCommercial,
   });
   const { isStandalone, isNewCrm } = useCurrentUser();
+  const { data: loanDetails } = useGetLoanSpecificDetails(application);
 
   const summaryTab = useMemo(() => {
     if (!isNewCrm) {
@@ -78,8 +80,11 @@ export const useApplicationTabs = (): DetailsTab[] => {
   );
 
   const includesAmortisation = useMemo(
-    () => applicationData?.productType !== EnumsApplicationsProductType.BusinessFunding,
-    [applicationData]
+    () =>
+      applicationData?.productType !== EnumsApplicationsProductType.BusinessFunding &&
+      applicationData?.productType !== EnumsApplicationsProductType.RentalOperatingLease &&
+      loanDetails?.repaymentType !== EnumsRepaymentType.InterestOnly,
+    [applicationData, loanDetails]
   );
 
   const includeSubmissions = useMemo(() => applicationData && applicationData.hasLenderSubmissions, [applicationData]);

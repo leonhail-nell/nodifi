@@ -1,6 +1,8 @@
 import Delete from '@mui/icons-material/Delete';
 import Edit from '@mui/icons-material/Edit';
 import { Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import { EnumsApplicationsProductType } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { Modal, MuiColours } from '../../constants';
@@ -43,7 +45,11 @@ const QuoteRow = ({
       <TableCell>{lender}</TableCell>
       <TableCell>{productType}</TableCell>
       <TableCell>{loanAmount.currency}</TableCell>
-      <TableCell>{balloon.currency}</TableCell>
+      <TableCell>
+        {productType === t(EnumsApplicationsProductType.InvestmentCommercialProperty, { ns: 'applicationProductTypes' })
+          ? '-'
+          : balloon.currency}
+      </TableCell>
       <TableCell>{term}</TableCell>
       <TableCell>
         <Typography color="text.secondary" variant="small">

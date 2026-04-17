@@ -7,6 +7,7 @@ use App\Enablement\Enums\SmsDocuments;
 use App\Enablement\Http\Controllers\GetRecipientsController;
 use App\Models\Application\Application;
 use App\Models\Application\BrokerAcknowledgement;
+use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
 use Illuminate\Testing\TestResponse;
@@ -84,6 +85,39 @@ describe(GetRecipientsController::class, function () {
                     ->toHaveDataStructureInCollection(ContactInformationData::class)
                     ->and($response->json())
                     ->toHaveCount(3);
+            });
+    });
+
+    it('returns all applicants for commercial individual applications', function () {
+        $application = Application::factory()->commercialIndividual()->create([
+            'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+        ]);
+
+        $loan = $application->loan;
+
+        $secondPerson = $application->people()->save(
+            Person::factory()->secondaryPerson()->make()
+        );
+
+        $part = $application->parts()->save(
+            Part::factory()->individualPriority2()->make()
+        );
+
+        $part->parent()->associate($loan);
+        $part->child()->associate($secondPerson);
+        $part->save();
+
+        Passport::actingAs($actor);
+
+        getJson(route('api.v2.applications.enablement.privacy-recipients', [
+            'application' => $application->guid,
+        ]))
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response)
+                    ->toHaveDataStructureInCollection(ContactInformationData::class)
+                    ->and($response->json())
+                    ->toHaveCount(2);
             });
     });
 

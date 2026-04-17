@@ -1,7 +1,7 @@
 import { Divider, Stack, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
+import { EnumsApplicationsProductType } from '@nodifi/types';
 import { useNavigate } from 'react-router';
-import { ProductType } from '../../constants';
 import { useGetSecurities, useValidatedParams } from '../../hooks';
 import { QuotePurchaseTotals } from '../../types';
 import { BaseDialog, BaseDialogProps } from '../common/BaseDialog/BaseDialog.component';
@@ -76,7 +76,7 @@ export const EditPurchasesPromptDialog = ({
           </Typography>
 
           <Stack divider={<Divider sx={{ borderColor: 'grey.300' }} />} spacing={1} mt={1} mx={-3}>
-            {type === ProductType.RentalOperatingLease && (
+            {type === EnumsApplicationsProductType.RentalOperatingLease && (
               <Stack direction="row" px={3}>
                 <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} spacing={1} flexGrow={1}>
                   <Typography>Cost of Goods Ex GST</Typography>
@@ -85,7 +85,7 @@ export const EditPurchasesPromptDialog = ({
               </Stack>
             )}
 
-            {type !== ProductType.LeaseNovatedLease && (
+            {type !== EnumsApplicationsProductType.LeaseNovatedLease && (
               <>
                 <Stack direction="row" px={3}>
                   <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} spacing={1} flexGrow={1}>
@@ -114,7 +114,7 @@ export const EditPurchasesPromptDialog = ({
               </>
             )}
 
-            {type === ProductType.LeaseNovatedLease && (
+            {type === EnumsApplicationsProductType.LeaseNovatedLease && (
               <>
                 <Stack direction="row" px={3}>
                   <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} spacing={1} flexGrow={1}>

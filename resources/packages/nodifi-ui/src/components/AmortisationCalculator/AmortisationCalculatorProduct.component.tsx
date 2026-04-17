@@ -1,14 +1,10 @@
 import { Autocomplete, Box, TextField } from '@mui/material';
-import { EnumsLenderSlug, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
+import { EnumsApplicationsProductType, EnumsLenderSlug, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
 import { itemExists } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Control, Controller, UseFormRegister, useFormState, UseFormWatch } from 'react-hook-form';
-import {
-  AmortisationCalculatorProductOptions,
-  personalLoanReasonOptions,
-  ProductType,
-  TypeOfProductType,
-} from '../../constants';
+import { amortisationCalculatorProductOptions, personalLoanReasonOptions } from '../../constants';
+import { useFeatureAccess } from '../../hooks/useFeatureAccess';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
@@ -18,7 +14,7 @@ type AmortisationCalculatorDetailsProps = {
   lenders?: App.Data.LenderData[];
   type: TypeOfEnumsApplicationsProductType;
   onLenderChange?: (value: string) => void;
-  onChangeType: (value: TypeOfProductType) => void;
+  onChangeType: (value: TypeOfEnumsApplicationsProductType) => void;
   showLenderDropdown: boolean;
   disableLoanFields: boolean;
   register: UseFormRegister<AmortisationCalculatorFormSchemaType>;
@@ -37,6 +33,14 @@ export const AmortisationCalculatorProduct = ({
   watch,
 }: AmortisationCalculatorDetailsProps) => {
   const { errors } = useFormState({ control });
+  const { isAccessible } = useFeatureAccess();
+  const productOptions = useMemo(
+    () =>
+      amortisationCalculatorProductOptions({
+        commercialInvestmentEnabled: isAccessible('commercialInvestmentProduct'),
+      }),
+    [isAccessible]
+  );
 
   const selectedLender = watch('lender');
   const isOtherLender = useMemo(
@@ -63,19 +67,16 @@ export const AmortisationCalculatorProduct = ({
                   }}
                   disabled={disableLoanFields}
                   disableClearable
-                  value={
-                    AmortisationCalculatorProductOptions.find((o) => o.value === value) ??
-                    AmortisationCalculatorProductOptions[0]
-                  }
+                  value={productOptions.find((o) => o.value === value) ?? productOptions[0]}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
-                  options={AmortisationCalculatorProductOptions}
+                  options={productOptions}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
               )}
             />
           )}
         />
-        {itemExists([ProductType.PersonalLoan], type) && (
+        {itemExists([EnumsApplicationsProductType.PersonalLoan], type) && (
           <FieldWrapper
             fieldId={'loanReason'}
             label={'Personal Loan Reason'}

@@ -7,6 +7,7 @@ import {
   EnumsQuoteAssetTypeOtherEquipment,
   EnumsQuoteElectricVehicle,
   EnumsQuoteTermRequested,
+  EnumsRepaymentType,
   NodifiEnumValuesCondition,
   NodifiEnumValuesCreditStatus,
   NodifiEnumValuesEmploymentJobStatus,
@@ -612,4 +613,5 @@ export const EditLoanCalculatorFormDefaults = {
   itcApplies: false,
   structuredPayments: [],
   notes: '',
+  repaymentType: EnumsRepaymentType.PrincipalAndInterest,
 };

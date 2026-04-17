@@ -32,6 +32,7 @@ it('returns the user', function () {
                 'canCreateReferral' => false,
                 'nodifiInsightsConsole' => false,
                 'canAccessBusinessDashboard' => false,
+                'commercialInvestmentProduct' => false,
             ],
         ]);
 });

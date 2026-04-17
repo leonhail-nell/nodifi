@@ -47,10 +47,20 @@ class ChangeApplicationTypeRequest extends FormRequest
             'secondaryPersonRole' => [
                 'nullable',
                 'required_with:secondaryPerson',
-                Rule::in([
-                    Kinds\Part::applicant()->value,
-                    Kinds\Part::nonBorrowingSpouse()->value,
-                ]),
+                Rule::when(
+                    $this->boolean('isForBusinessUse'),
+                    rules: [
+                        Rule::in([
+                            Kinds\Part::applicant()->value,
+                        ]),
+                    ],
+                    defaultRules: [
+                        Rule::in([
+                            Kinds\Part::applicant()->value,
+                            Kinds\Part::nonBorrowingSpouse()->value,
+                        ]),
+                    ],
+                ),
             ],
         ];
     }

@@ -1,5 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
-import { EnumsCommercialLendingProduct, EnumsCommercialLendingRepaymentType } from '@nodifi/types';
+import { EnumsCommercialLendingProduct, EnumsRepaymentType } from '@nodifi/types';
 import { useMutation } from '@tanstack/react-query';
 import { SaveScenarioFacilitySchemaType } from '../../../schemas';
 
@@ -12,7 +12,7 @@ const transformRequest = (form: SaveScenarioFacilitySchemaType): CreateScenarioF
     product: form.existing.product ?? EnumsCommercialLendingProduct.Other,
     lender: form.existing.lender ?? '',
     term: form.existing.term ?? 60,
-    repaymentType: form.existing.repaymentType ?? EnumsCommercialLendingRepaymentType.PrincipalAndInterest,
+    repaymentType: form.existing.repaymentType ?? EnumsRepaymentType.PrincipalAndInterest,
     interestRate: form.existing.interestRate ?? '0',
     interestRateBuffer: form.existing.interestRateBuffer ?? '0',
     loanReference: form.existing.loanReference ?? '',
@@ -27,7 +27,7 @@ const transformRequest = (form: SaveScenarioFacilitySchemaType): CreateScenarioF
     product: form.proposed.product ?? EnumsCommercialLendingProduct.Other,
     lender: form.proposed.lender ?? '',
     term: form.proposed.term ?? 60,
-    repaymentType: form.proposed.repaymentType ?? EnumsCommercialLendingRepaymentType.PrincipalAndInterest,
+    repaymentType: form.proposed.repaymentType ?? EnumsRepaymentType.PrincipalAndInterest,
     interestRate: form.proposed.interestRate ?? '0',
     interestRateBuffer: form.proposed.interestRateBuffer ?? '0',
     hasManualRepaymentsCalculation: form.proposed.hasManualRepaymentsCalculation,

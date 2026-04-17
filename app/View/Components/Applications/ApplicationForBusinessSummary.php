@@ -77,10 +77,13 @@ class ApplicationForBusinessSummary extends BaseLoanDetailsSummary
 
             'establishmentFee' => Money::make($loan?->actual_bank_fees)->toDollars(),
             'establishmentFeeFinanced' => YesNo::fromBooleanValue($loan?->bank_fees_financed)?->value ?: '-',
+            'supportsOriginationFee' => $this->application->loanOrFail()->product_type?->supportsOriginationFee() ?? false,
             'originationFee' => Money::make($loan?->actual_broker_fee)->toDollars(),
             'originationFeeFinanced' => YesNo::fromBooleanValue($loan?->origination_fee_financed)?->value ?: '-',
+            'supportsRiskFee' => $this->application->loanOrFail()->product_type?->supportsRiskFee() ?? false,
             'riskFee' => Money::make($loan?->actual_risk_fee)->toDollars(),
             'riskFeeFinanced' => YesNo::fromBooleanValue($loan?->risk_fee_financed)?->value ?: '-',
+            'supportsPpsrFee' => $this->application->loanOrFail()->product_type?->supportsPpsrFee() ?? false,
             'ppsrFee' => Money::make($loan?->actual_ppsr_fee)->toDollars(),
             'ppsrFeeFinanced' => YesNo::fromBooleanValue($loan?->ppsr_fee_financed)?->value ?: '-',
             'otherBankFees' => Money::make($loan?->actual_other_bank_fees)->toDollars(),
@@ -113,6 +116,7 @@ class ApplicationForBusinessSummary extends BaseLoanDetailsSummary
     {
         return match ($productType) {
             ProductType::ChattelMortgageSSA => $this->chattelMortgageSSALoanSpecificDetails(),
+            ProductType::InvestmentCommercialProperty => $this->investmentCommercialPropertyLoanSpecificDetails(),
             ProductType::LeaseNovatedLease => $this->leaseNovatedLeaseLoanSpecificDetails(),
             ProductType::RentalOperatingLease => $this->rentalOperatingLeaseLoanSpecificDetails(),
             ProductType::InsurancePremiumFunding => $this->insurancePremiumFundingLoanSpecificDetails(),
@@ -221,10 +225,31 @@ class ApplicationForBusinessSummary extends BaseLoanDetailsSummary
         ]);
     }
 
+    private function investmentCommercialPropertyLoanSpecificDetails(): Collection
+    {
+        return collect([
+            new Detail('Product Type', $this->productType()),
+            new Detail('Lender', $this->lender()),
+            new Detail('Loan Reference', $this->loanReference()),
+            new Detail('Finance For Business Purposes', $this->financeForBusinessPurposes()),
+            new Detail('Amount Financed Ex Brokerage', $this->amountFinancedExBrokerage()),
+            new Detail('Amount Financed Inc Brokerage', $this->amountFinancedIncBrokerage()),
+            new Detail('Loan Term', $this->loanTerm()),
+            new Detail('Wholesale Rate', $this->wholesaleRate()),
+            new Detail('Effective Rate', $this->effectiveRate()),
+            new Detail('Repayment Type', $this->repaymentType()),
+            new Detail('Brokerage (Inc GST)', $this->brokerageIncGst()),
+            new Detail('Brokerage (Ex GST)', $this->brokerageExGst()),
+            new Detail('Estimated Settlement', $this->estimatedSettlement()),
+            new Detail('Estimated Maturity', $this->estimatedMaturity()),
+        ]);
+    }
+
     private function paymentDetails(ProductType $productType): Collection
     {
         return match ($productType) {
-            ProductType::ChattelMortgageSSA => $this->chattelMortgageSSAPaymentDetails(),
+            ProductType::ChattelMortgageSSA,
+            ProductType::InvestmentCommercialProperty => $this->chattelMortgageSSAPaymentDetails(),
             ProductType::LeaseNovatedLease,
             ProductType::BusinessFunding,
             ProductType::InsurancePremiumFunding,

@@ -1,6 +1,7 @@
 import {
   EnumsApplicationsProductType,
   EnumsFinancialMethod,
+  EnumsRepaymentType,
   NodifiEnumValuesFrequency,
   NodifiEnumValuesPaymentTerm,
 } from '@nodifi/types';
@@ -12,7 +13,7 @@ export const amortisationCalculatorFormSchema = z
     name: z.string(),
     lender: z.string().nullable(),
     otherLenderName: z.string(),
-    type: z.nativeEnum(EnumsApplicationsProductType),
+    type: z.enum(EnumsApplicationsProductType),
     estimatedSettlementDate: z.date().transform(dateInUtc).nullable(),
     purchaseAmountExGst: z.string(),
     isGstExempt: z.boolean(),
@@ -25,7 +26,7 @@ export const amortisationCalculatorFormSchema = z
     lctApplies: z.boolean(),
     fuelEfficient: z.boolean(),
     gstFreeAmount: z.string(),
-    paymentTerms: z.nativeEnum(NodifiEnumValuesPaymentTerm),
+    paymentTerms: z.enum(NodifiEnumValuesPaymentTerm),
     loanReason: z.string(),
     term: z.string().refine((value) => Number(value) > 0, { error: 'Term must be greater than 0' }),
     paymentFrequency: z.union([
@@ -73,6 +74,7 @@ export const amortisationCalculatorFormSchema = z
       })
     ),
     notes: z.string(),
+    repaymentType: z.enum(EnumsRepaymentType),
   })
   .superRefine(
     ({ type, purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, financedPolicies, balloon, brokerage }, ctx) => {

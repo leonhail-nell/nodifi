@@ -1,8 +1,4 @@
-import {
-  EnumsCommercialLendingFacilityType,
-  EnumsCommercialLendingProduct,
-  EnumsCommercialLendingRepaymentType,
-} from '@nodifi/types';
+import { EnumsCommercialLendingFacilityType, EnumsCommercialLendingProduct, EnumsRepaymentType } from '@nodifi/types';
 import z from 'zod';
 
 export const saveScenarioFacilitySchema = z.object({
@@ -15,7 +11,7 @@ export const saveScenarioFacilitySchema = z.object({
     product: z.nativeEnum(EnumsCommercialLendingProduct).optional(),
     lender: z.string().optional(),
     term: z.number().int().optional(),
-    repaymentType: z.nativeEnum(EnumsCommercialLendingRepaymentType).optional(),
+    repaymentType: z.nativeEnum(EnumsRepaymentType).optional(),
     interestRate: z.string().optional(),
     interestRateBuffer: z.string().optional(),
     loanReference: z.string().optional(),
@@ -30,7 +26,7 @@ export const saveScenarioFacilitySchema = z.object({
     product: z.nativeEnum(EnumsCommercialLendingProduct).optional(),
     lender: z.string().optional(),
     term: z.number().int().optional(),
-    repaymentType: z.nativeEnum(EnumsCommercialLendingRepaymentType).optional(),
+    repaymentType: z.nativeEnum(EnumsRepaymentType).optional(),
     interestRate: z.string().optional(),
     interestRateBuffer: z.string().optional(),
     hasManualRepaymentsCalculation: z.boolean(),

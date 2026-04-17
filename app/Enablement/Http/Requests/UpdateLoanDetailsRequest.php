@@ -7,6 +7,7 @@ namespace App\Enablement\Http\Requests;
 use App\Enablement\Enums\BrokerageMethod;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Enums\RepaymentType;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -22,6 +23,7 @@ class UpdateLoanDetailsRequest extends FormRequest
     {
         $isUnsecured = $this->application->loan->isUnsecured();
         $isNotPersonalLoan = ! ($this->application->loan->isConsumer() && $isUnsecured);
+        $productType = ProductType::tryFrom($this->string('productType')->toString());
 
         return [
             'productType' => [
@@ -86,6 +88,11 @@ class UpdateLoanDetailsRequest extends FormRequest
                 'present_if:brokerage.method,'.BrokerageMethod::ExGstPercentage->value,
                 'numeric',
             ],
+            'repaymentType' => Rule::when(
+                $productType?->supportsRepaymentType() ?? false,
+                ['present', 'nullable', Rule::enum(RepaymentType::class)],
+                'exclude',
+            ),
             'itcApplies' => [
                 'nullable',
                 'boolean',

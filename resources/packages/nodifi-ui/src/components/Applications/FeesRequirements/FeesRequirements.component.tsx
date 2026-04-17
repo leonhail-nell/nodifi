@@ -1,6 +1,7 @@
 import { Divider, Stack } from '@mui/material';
-import { useEffect } from 'react';
-import { Control, UseFormResetField, UseFormSetValue, UseFormWatch, useFormState } from 'react-hook-form';
+import { EnumsApplicationsProductType } from '@nodifi/types';
+import { useEffect, useMemo } from 'react';
+import { Control, UseFormResetField, UseFormSetValue, UseFormWatch, useFormState, useWatch } from 'react-hook-form';
 import { EditLoanSpecificDetailsSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { CurrencyField } from '../../Forms/CurrencyField.component';
@@ -16,6 +17,13 @@ type FeesRequirementsProps = {
 
 export const FeesRequirements = ({ control, watch, setValue, resetField }: FeesRequirementsProps) => {
   const { errors } = useFormState({ control });
+
+  const type = useWatch({
+    control,
+    name: 'productType',
+  });
+
+  const showAllFees = useMemo(() => type !== EnumsApplicationsProductType.InvestmentCommercialProperty, [type]);
 
   useEffect(() => {
     const subscription = watch((value, { name, type }) => {
@@ -55,13 +63,15 @@ export const FeesRequirements = ({ control, watch, setValue, resetField }: FeesR
     <Stack spacing={2} divider={<Divider />}>
       <Stack spacing={2}>
         <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, lg: 4 }}>
-          <FeeFinancedRow
-            control={control}
-            currencyFieldName={'feeRequirements.originationFee'}
-            checkboxFieldName={'feeRequirements.originationFeeFinanced'}
-            fieldId={'originationFee'}
-            label={'Origination Fee'}
-          />
+          {showAllFees && (
+            <FeeFinancedRow
+              control={control}
+              currencyFieldName={'feeRequirements.originationFee'}
+              checkboxFieldName={'feeRequirements.originationFeeFinanced'}
+              fieldId={'originationFee'}
+              label={'Origination Fee'}
+            />
+          )}
 
           <FieldWrapper
             fieldId={'lenderRebate'}
@@ -92,21 +102,25 @@ export const FeesRequirements = ({ control, watch, setValue, resetField }: FeesR
             label={'Establishment Fee'}
           />
 
-          <FeeFinancedRow
-            control={control}
-            currencyFieldName={'feeRequirements.riskFee'}
-            checkboxFieldName={'feeRequirements.riskFeeFinanced'}
-            fieldId={'riskFee'}
-            label={'Risk Fee'}
-          />
+          {showAllFees && (
+            <FeeFinancedRow
+              control={control}
+              currencyFieldName={'feeRequirements.riskFee'}
+              checkboxFieldName={'feeRequirements.riskFeeFinanced'}
+              fieldId={'riskFee'}
+              label={'Risk Fee'}
+            />
+          )}
 
-          <FeeFinancedRow
-            control={control}
-            currencyFieldName={'feeRequirements.ppsrFee'}
-            checkboxFieldName={'feeRequirements.ppsrFeeFinanced'}
-            fieldId={'ppsrFee'}
-            label={'PPSR Fee'}
-          />
+          {showAllFees && (
+            <FeeFinancedRow
+              control={control}
+              currencyFieldName={'feeRequirements.ppsrFee'}
+              checkboxFieldName={'feeRequirements.ppsrFeeFinanced'}
+              fieldId={'ppsrFee'}
+              label={'PPSR Fee'}
+            />
+          )}
 
           <FeeFinancedRow
             control={control}

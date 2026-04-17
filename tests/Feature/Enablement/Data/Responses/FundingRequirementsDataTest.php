@@ -106,6 +106,28 @@ it('calculates the total upfront and financed policies', function () {
         ->financedPolicies->toDecimal()->toBe('9000.00');
 });
 
+it('returns gst and stamp duty from purchases', function () {
+    $loan = Loan::factory()
+        ->for(Application::factory())
+        ->create();
+
+    $loan->application
+        ->purchases()
+        ->save(
+            Purchase::factory()
+                ->make([
+                    'purchase_price' => 500000,
+                    'gst_on_property' => 50000,
+                    'stamp_duty' => 25000,
+                ])
+        );
+
+    expect(FundingRequirementsData::from($loan))
+        ->toBeInstanceOf(FundingRequirementsData::class)
+        ->gst->toDecimal()->toBe('50000.00')
+        ->stampDuty->toDecimal()->toBe('25000.00');
+});
+
 it('excludes non-policy purchases from total policies', function () {
     $application = Application::factory()->withLoan()->create();
     $application->purchases()->save(

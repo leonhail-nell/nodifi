@@ -16,6 +16,8 @@ class FundingRequirementsData extends Data
     public function __construct(
         public ?SaleType $saleType,
         public Money $purchasePrice,
+        public Money $gst,
+        public Money $stampDuty,
         public Money $deposit,
         public Money $tradeInAmount,
         public Money $payoutAmount,
@@ -31,6 +33,8 @@ class FundingRequirementsData extends Data
         return new self(
             saleType: SaleType::tryFrom($loan->sale_type),
             purchasePrice: Money::make($loan->application?->purchase_price),
+            gst: Money::make($application?->purchase_gst),
+            stampDuty: Money::make($application?->purchase_stamp_duty),
             deposit: Money::make($application?->purchase_deposit),
             tradeInAmount: Money::make($application?->purchase_trade_in_amount),
             payoutAmount: Money::make($application?->purchase_payout_amount),

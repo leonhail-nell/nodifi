@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
+use App\Features\CommercialInvestmentProduct;
 use App\Features\FinancialAnalysisCommentary;
 use App\Features\FinancialScorecardImport;
 use App\Features\NodifiInsightsConsole;
@@ -28,6 +29,7 @@ class UserFeatureData
         public bool $financialAnalysisCommentary,
         public bool $financialScorecardImport,
         public bool $canAccessBusinessDashboard,
+        public bool $commercialInvestmentProduct,
     ) {}
 
     public static function fromUser(User $user): self
@@ -46,6 +48,7 @@ class UserFeatureData
             financialAnalysisCommentary: $user->features()->active(FinancialAnalysisCommentary::class),
             financialScorecardImport: $user->features()->active(FinancialScorecardImport::class),
             canAccessBusinessDashboard: $user->hasRole([RoleName::GroupAppManager]),
+            commercialInvestmentProduct: $user->features()->active(CommercialInvestmentProduct::class),
         );
     }
 }

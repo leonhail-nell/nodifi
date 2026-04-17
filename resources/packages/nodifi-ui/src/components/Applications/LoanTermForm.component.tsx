@@ -1,6 +1,6 @@
-import { Autocomplete, InputAdornment, TextField } from '@mui/material';
+import { Autocomplete, InputAdornment, TextField, ToggleButton } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { NodifiEnumValuesFrequency } from '@nodifi/types';
+import { EnumsApplicationsProductType, EnumsRepaymentType, NodifiEnumValuesFrequency } from '@nodifi/types';
 import { removeNonNumeric } from '@nodifi/utils';
 import { useMemo } from 'react';
 import { Control, Controller, useFormState, useWatch } from 'react-hook-form';
@@ -11,6 +11,7 @@ import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 import { DatePickerField } from '../Forms/DatePickerField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
 interface LoanTermFormProps {
   control: Control<EditLoanSpecificDetailsSchemaType>;
@@ -20,9 +21,10 @@ interface LoanTermFormProps {
 export const LoanTermForm = ({ control, isClosedWon }: LoanTermFormProps) => {
   const { errors } = useFormState({ control });
 
-  const paymentTermInMonths = useWatch({ control, name: 'paymentTermInMonths' });
-  const paymentFrequency = useWatch({ control, name: 'paymentFrequency' });
-  const type = useWatch({ control, name: 'productType' });
+  const [paymentTermInMonths, paymentFrequency, type] = useWatch({
+    control,
+    name: ['paymentTermInMonths', 'paymentFrequency', 'productType'],
+  });
 
   const termEndLabel = useMemo(() => {
     const baseLabel = t(paymentFrequency ?? NodifiEnumValuesFrequency.Monthly, { ns: 'frequencySuffix' });
@@ -36,6 +38,8 @@ export const LoanTermForm = ({ control, isClosedWon }: LoanTermFormProps) => {
 
     return baseLabel;
   }, [paymentFrequency, paymentTermInMonths]);
+
+  const showRepaymentType = useMemo(() => type === EnumsApplicationsProductType.InvestmentCommercialProperty, [type]);
 
   return (
     <>
@@ -124,8 +128,23 @@ export const LoanTermForm = ({ control, isClosedWon }: LoanTermFormProps) => {
           />
         </LayoutGridItem>
 
+        {showRepaymentType && (
+          <LayoutGridItem size={{ xs: 12, sm: 6, xl: 4 }}>
+            <FieldWrapper
+              fieldId={'repaymentType'}
+              label={'Repayment Type'}
+              renderField={(_, id) => (
+                <ToggleButtonField control={control} name={'repaymentType'} id={id}>
+                  <ToggleButton value={EnumsRepaymentType.PrincipalAndInterest}>Principal & Interest</ToggleButton>
+                  <ToggleButton value={EnumsRepaymentType.InterestOnly}>Interest Only</ToggleButton>
+                </ToggleButtonField>
+              )}
+            />
+          </LayoutGridItem>
+        )}
+
         <LayoutGridItem size={{ xs: 12, sm: 6, xl: 4 }}>
-          {isClosedWon && (
+          {isClosedWon ? (
             <FieldWrapper
               fieldId={'settlementDate'}
               label={'Settlement'}
@@ -142,9 +161,7 @@ export const LoanTermForm = ({ control, isClosedWon }: LoanTermFormProps) => {
                 />
               )}
             />
-          )}
-
-          {!isClosedWon && (
+          ) : (
             <FieldWrapper
               fieldId={'estimatedSettlement'}
               label={'Estimated Settlement'}

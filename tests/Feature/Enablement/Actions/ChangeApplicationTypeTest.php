@@ -173,7 +173,7 @@ it('will create a new secondary person with a role of non borrowing spouse when 
     assertEquals($application->secondaryPerson()->parentParts()->first()->kind_id, KindsPart::nonBorrowingSpouse());
 });
 
-it('will not create a secondary person when the application is for business use', function () {
+it('will not create a non-borrowing spouse when the application is for business use', function () {
     $application = Application::factory()->{'commercialIndividual'}()->create();
 
     app(ChangeApplicationType::class)->__invoke(
@@ -186,6 +186,22 @@ it('will not create a secondary person when the application is for business use'
     );
 
     assertEmpty($application->secondaryPerson());
+});
+
+it('will create a secondary applicant when the application is for business use', function () {
+    $application = Application::factory()->{'commercialIndividual'}()->create();
+
+    app(ChangeApplicationType::class)->__invoke(
+        application: $application,
+        type: ApplicationFormType::Individual,
+        isForBusinessUse: true,
+        primaryPerson: $application->primaryApplicant(),
+        secondaryPerson: Person::make(['kind_id' => Kinds\Person::individual()]),
+        secondaryPersonRole: KindsPart::applicant(),
+    );
+
+    assertNotEmpty($application->secondaryPerson());
+    assertEquals($application->secondaryPerson()->parentParts()->first()->kind_id, KindsPart::applicant());
 });
 
 it('will void current privacy for people', function () {

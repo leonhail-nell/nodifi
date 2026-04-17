@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Enums\CommercialLending\RepaymentType;
+use App\Enums\RepaymentType;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\CommercialScenarioFacilityCalculation;
 use Tests\TestCase;

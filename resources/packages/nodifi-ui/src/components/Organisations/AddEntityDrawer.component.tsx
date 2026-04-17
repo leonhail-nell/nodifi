@@ -2,6 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import LinkIcon from '@mui/icons-material/Link';
 import OpenInNew from '@mui/icons-material/OpenInNew';
 import {
+  Alert,
+  AlertTitle,
   Autocomplete,
   CircularProgress,
   Collapse,
@@ -19,17 +21,19 @@ import {
 import { t } from '@nodifi/i18n';
 import {
   CrmEnumsEntityType,
+  EnumsApplicationsProductType,
   EnumsTrustType,
   NodifiEnumKindsBusiness,
   NodifiEnumKindsPart,
   TypeOfCrmEnumsEntityType,
+  TypeOfEnumsApplicationsProductType,
 } from '@nodifi/types';
 import { formatAbn, formatAcn, formatPhoneWithPattern } from '@nodifi/utils';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useOnInView } from 'react-intersection-observer';
 import { BaseDrawerSizes } from '../../constants';
-import { useApplicationType } from '../../hooks';
+import { useFeatureAccess } from '../../hooks';
 import { getApplicableEntitySchema, GetApplicableEntitySchemaType } from '../../schemas/GetApplicableEntity.schema';
 import { EntityStructurePartKind, IndividualPartKind } from '../../types';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
@@ -76,6 +80,9 @@ type AddEntityDrawerProps = {
   errorText?: string;
   partKind?: EntityStructurePartKind | IndividualPartKind;
   useNewCRM?: boolean;
+  showIndividualRoles?: boolean;
+  isIndividualForBusiness?: boolean;
+  productType?: TypeOfEnumsApplicationsProductType | null;
 };
 
 export const AddEntityDrawer = ({
@@ -102,18 +109,31 @@ export const AddEntityDrawer = ({
   errorText,
   partKind,
   useNewCRM = false,
+  showIndividualRoles = false,
+  isIndividualForBusiness = false,
+  productType,
 }: AddEntityDrawerProps) => {
-  const { isIndividualNotForBusiness } = useApplicationType();
+  const { isAccessible } = useFeatureAccess();
   const [selectedEntity, setSelectedEntity] = useState('');
   const [isCreatingNew, setIsCreatingNew] = useState(false);
   const showRequiredLabels = useMemo(() => isCreatingNew && useNewCRM, [isCreatingNew, useNewCRM]);
 
-  const showConsumerRoles = useMemo(
+  const roleOptions = useMemo(
     () =>
-      isIndividualNotForBusiness &&
-      (partKind === NodifiEnumKindsPart.Applicant || partKind === NodifiEnumKindsPart.NonBorrowingSpouse),
-    [partKind, isIndividualNotForBusiness]
+      isIndividualForBusiness
+        ? individualRoleOptions.filter((option) => option.value === NodifiEnumKindsPart.Applicant)
+        : individualRoleOptions,
+    [isIndividualForBusiness]
   );
+
+  const showMultipleApplicantsAlert = useMemo(
+    () =>
+      isIndividualForBusiness &&
+      isAccessible('commercialInvestmentProduct') &&
+      productType !== EnumsApplicationsProductType.InvestmentCommercialProperty,
+    [productType, isIndividualForBusiness, isAccessible]
+  );
+
   const showPurposeField = useMemo(
     () => partKind === NodifiEnumKindsPart.SpecialPurposeVehicle || partKind === NodifiEnumKindsPart.Guarantor,
     [partKind]
@@ -128,15 +148,15 @@ export const AddEntityDrawer = ({
   } = useForm<GetApplicableEntitySchemaType>({
     resolver: zodResolver(getApplicableEntitySchema),
     defaultValues: {
-      ...(showConsumerRoles && { partKind: NodifiEnumKindsPart.Applicant }),
+      ...(showIndividualRoles && { partKind: NodifiEnumKindsPart.Applicant }),
     },
   });
 
   useEffect(() => {
-    reset({ ...(showConsumerRoles && { partKind: NodifiEnumKindsPart.Applicant }), ...defaultValues });
+    reset({ ...(showIndividualRoles && { partKind: NodifiEnumKindsPart.Applicant }), ...defaultValues });
     setSelectedEntity('');
     setIsCreatingNew(false);
-  }, [open, reset, defaultValues, showConsumerRoles]);
+  }, [open, reset, defaultValues, showIndividualRoles]);
 
   useEffect(() => {
     if (!!onCreateNew && contacts.length === 0 && !isLoading && !isFetchingNextPage) {
@@ -296,8 +316,19 @@ export const AddEntityDrawer = ({
       disableContentPadding
     >
       <Stack sx={{ height: '100%', overflow: 'auto' }}>
-        <Stack px={3} pb={2}>
-          {showConsumerRoles && (
+        <Stack px={3} pb={2} spacing={2}>
+          {showMultipleApplicantsAlert && productType && (
+            <Alert severity={'warning'}>
+              <AlertTitle sx={{ fontSize: 16 }} color={'inherit'}>
+                Multiple applicants not supported.
+              </AlertTitle>
+              <Typography color={'inherit'}>
+                The current product type, "{t(productType, { ns: 'applicationProductTypes' })}" does not support
+                multiple applicants when submitting the application.
+              </Typography>
+            </Alert>
+          )}
+          {showIndividualRoles && (
             <LayoutGrid container rowSpacing={1} columnSpacing={2} breakPoints={{ xs: 12, sm: 6 }}>
               <FieldWrapper
                 fieldId={'role'}
@@ -309,9 +340,10 @@ export const AddEntityDrawer = ({
                     render={({ field: { ref, onChange, value, ...field } }) => (
                       <Autocomplete
                         id={id}
+                        disabled={roleOptions.length <= 1}
                         onChange={(_, data) => onChange(data?.value ?? null)}
-                        value={individualRoleOptions.find((o) => o.value === value) ?? null}
-                        options={individualRoleOptions}
+                        value={roleOptions.find((o) => o.value === value) ?? null}
+                        options={roleOptions}
                         renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                       />
                     )}

@@ -156,7 +156,24 @@ it('doesnt allow more than two people', function () {
     expect($this->application->people)->toHaveCount(2);
 });
 
-it('doesnt allow adding a person when application is for business purposes', function () {
+it('doesnt allow adding a person to a non-individual application', function () {
+    $this->application = Application::factory()->withLoan()->commercialLending()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    postJson(
+        uri: route('api.v2.applications.forms.people.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'partKind' => Part::applicant()->value,
+        ]
+    )
+        ->assertUnprocessable()
+        ->assertValidationFields('person');
+});
+
+it('allows adding a second person as applicant to an individual for business application', function () {
     $this->application = Application::factory()->consumerIndividual()->create([
         'owner_user_id' => $this->actor->id,
     ]);
@@ -173,8 +190,30 @@ it('doesnt allow adding a person when application is for business purposes', fun
             'partKind' => Part::applicant()->value,
         ]
     )
+        ->assertCreated();
+
+    expect($this->application->people)->toHaveCount(2);
+});
+
+it('does not allow adding a non-borrowing spouse to an individual for business application', function () {
+    $this->application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    $this->application->loan->update([
+        'finance_for_business_purposes' => YesNo::Yes->value,
+    ]);
+
+    postJson(
+        uri: route('api.v2.applications.forms.people.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'partKind' => Part::nonBorrowingSpouse()->value,
+        ]
+    )
         ->assertUnprocessable()
-        ->assertValidationFields('person');
+        ->assertValidationFields('partKind');
 
     expect($this->application->people)->toHaveCount(1);
 });

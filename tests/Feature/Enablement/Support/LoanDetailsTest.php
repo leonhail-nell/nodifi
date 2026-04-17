@@ -30,6 +30,8 @@ function loanDetails(): LoanDetails
         tradeInOfPurchases: new Money(),
         payoutOfPurchases: new Money(),
         priceOfFinancedPolicies: new Money(0),
+        gstOfCommercialInvestmentProperties: new Money(),
+        stampDutyOfCommercialInvestmentProperties: new Money(),
         requestedLoanAmount: new Money(200_000),
         ppsrFeeFinanced: false,
         riskFeeFinanced: false,
@@ -170,6 +172,8 @@ it('calculated brokerage', function (
         tradeInOfPurchases: new Money(),
         payoutOfPurchases: new Money(),
         priceOfFinancedPolicies: new Money(),
+        gstOfCommercialInvestmentProperties: new Money(),
+        stampDutyOfCommercialInvestmentProperties: new Money(),
         requestedLoanAmount: new Money($loanAmount),
         ppsrFeeFinanced: true,
         riskFeeFinanced: false,
@@ -404,6 +408,8 @@ it('calculates the regular and monthly repayments for a novated lease', function
         tradeInOfPurchases: new Money(),
         payoutOfPurchases: new Money(),
         priceOfFinancedPolicies: new Money(0),
+        gstOfCommercialInvestmentProperties: new Money(),
+        stampDutyOfCommercialInvestmentProperties: new Money(),
         requestedLoanAmount: new Money(20_000.00),
         ppsrFeeFinanced: false,
         riskFeeFinanced: false,
@@ -510,4 +516,70 @@ it('calculates brokerage percentages for loans', function () {
     expect(LoanDetails::fromApplication($loan->application)->brokerageExGst())
         ->percentage->toFloat()->toBe(0.025)
         ->asPercent()->toFloat()->toBe(2.5);
+});
+
+it('calculates the security totals for investment commercial property', function () {
+    $value = tap(loanDetails(), function ($dto) {
+        $dto->productType = ProductType::InvestmentCommercialProperty;
+        $dto->priceOfPurchases = new Money(100_000);
+        $dto->requestedLoanAmount = new Money(110_000);
+        $dto->cashDepositOfPurchases = new Money(1_000);
+        $dto->tradeInOfPurchases = new Money(2_000);
+        $dto->payoutOfPurchases = new Money(4_000);
+    });
+
+    expect($value)
+        ->amountRequired()->toFloat()->toBe(101_000.00)
+        ->cashDeposit()->toFloat()->toBe(1_000.00)
+        ->tradeIn()->toFloat()->toBe(2_000.00)
+        ->payout()->toFloat()->toBe(4_000.00);
+});
+
+it('includes GST and stamp duty in the amount required for a secured loan', function () {
+    $value = tap(loanDetails(), function ($dto) {
+        $dto->productType = ProductType::ChattelMortgageSSA;
+        $dto->priceOfPurchases = new Money(100_000);
+        $dto->cashDepositOfPurchases = new Money();
+        $dto->tradeInOfPurchases = new Money();
+        $dto->payoutOfPurchases = new Money();
+        $dto->gstOfCommercialInvestmentProperties = new Money(10_000);
+        $dto->stampDutyOfCommercialInvestmentProperties = new Money(5_000);
+    });
+
+    expect($value->amountRequired()->toFloat())->toBe(115_000.00);
+});
+
+it('does not include GST and stamp duty in the amount required for an unsecured loan', function () {
+    $value = tap(loanDetails(), function ($dto) {
+        $dto->productType = ProductType::BusinessFunding;
+        $dto->requestedLoanAmount = new Money(200_000);
+        $dto->gstOfCommercialInvestmentProperties = new Money(10_000);
+        $dto->stampDutyOfCommercialInvestmentProperties = new Money(5_000);
+    });
+
+    expect($value->amountRequired()->toFloat())->toBe(200_000.00);
+});
+
+it('includes GST and stamp duty in the amount required for investment commercial property', function () {
+    $value = tap(loanDetails(), function ($dto) {
+        $dto->productType = ProductType::InvestmentCommercialProperty;
+        $dto->priceOfPurchases = new Money(500_000);
+        $dto->cashDepositOfPurchases = new Money(50_000);
+        $dto->tradeInOfPurchases = new Money();
+        $dto->payoutOfPurchases = new Money();
+        $dto->gstOfCommercialInvestmentProperties = new Money(50_000);
+        $dto->stampDutyOfCommercialInvestmentProperties = new Money(25_000);
+    });
+
+    expect($value->amountRequired()->toFloat())->toBe(525_000.00);
+});
+
+it('calculates the lender rebate for investment commercial property', function () {
+    $loan = Loan::factory()->withApplication()->create([
+        'product_type' => ProductType::InvestmentCommercialProperty,
+        'actual_lender_rebate' => 123.45,
+    ]);
+
+    expect(LoanDetails::fromApplication($loan->application)->lenderRebate())
+        ->toFloat()->toBe(123.45);
 });

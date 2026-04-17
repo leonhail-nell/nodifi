@@ -8,7 +8,7 @@ use App\ApplicationForms\CommercialScenarios\Data\Facilities\CalculateScenarioFa
 use App\ApplicationForms\CommercialScenarios\Data\Facilities\CalculateScenarioFacilityRepaymentsData;
 use App\ApplicationForms\CommercialScenarios\Requests\Facilities\CalculateScenarioFacilityRepaymentsRequest;
 use App\Enums\CommercialLending\FacilityType;
-use App\Enums\CommercialLending\RepaymentType;
+use App\Enums\RepaymentType;
 use App\Models\Application\Application;
 use App\Models\Application\CommercialScenario;
 use App\Models\Application\CommercialScenarioEntity;

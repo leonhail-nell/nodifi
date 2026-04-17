@@ -7,7 +7,8 @@ import {
 
 export function validProductTypes(
   applicationFormType: TypeOfEnumsApplicationsApplicationFormType,
-  isForBusinessPurposes: boolean
+  isForBusinessPurposes: boolean,
+  options?: { commercialInvestmentEnabled?: boolean }
 ): TypeOfEnumsApplicationsProductType[] {
   if (applicationFormType === EnumsApplicationsApplicationFormType.Commercial) {
     return [];
@@ -17,11 +18,17 @@ export function validProductTypes(
     return [EnumsApplicationsProductType.ConsumerLoan, EnumsApplicationsProductType.PersonalLoan];
   }
 
-  return [
+  const types: TypeOfEnumsApplicationsProductType[] = [
     EnumsApplicationsProductType.ChattelMortgageSSA,
     EnumsApplicationsProductType.RentalOperatingLease,
     EnumsApplicationsProductType.BusinessFunding,
     EnumsApplicationsProductType.InsurancePremiumFunding,
     EnumsApplicationsProductType.LeaseNovatedLease,
   ];
+
+  if (options?.commercialInvestmentEnabled) {
+    types.push(EnumsApplicationsProductType.InvestmentCommercialProperty);
+  }
+
+  return types;
 }

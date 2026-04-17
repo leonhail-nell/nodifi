@@ -82,10 +82,7 @@ export const SetPeopleDialog = ({ onSubmit, isForBusinessUse }: SetPeopleDialogP
     close();
   }, [handleSubmit, onSubmit, close]);
 
-  const showAddPersonButton = useMemo(
-    () => !isForBusinessUse && !showSecondaryPerson,
-    [showSecondaryPerson, isForBusinessUse]
-  );
+  const showAddPersonButton = useMemo(() => !showSecondaryPerson, [showSecondaryPerson]);
 
   const handleCancel = useCallback(() => {
     removeSecondaryPerson();
@@ -195,29 +192,33 @@ export const SetPeopleDialog = ({ onSubmit, isForBusinessUse }: SetPeopleDialogP
               error={!!errors?.secondaryPersonRole}
               errorMessage={errors?.secondaryPersonRole?.message}
               disableHelperText
-              renderField={(error) => (
-                <Controller
-                  control={control}
-                  name={`secondaryPersonRole`}
-                  render={({ field: { ref, onChange, ...field } }) => (
-                    <Select
-                      inputRef={ref}
-                      error={error}
-                      {...field}
-                      onChange={(e) => {
-                        onChange(e.target.value);
-                      }}
-                    >
-                      <MenuItem value={NodifiEnumKindsPart.Applicant}>
-                        {t(NodifiEnumKindsPart.Applicant, { ns: 'kinds' })}
-                      </MenuItem>
-                      <MenuItem value={NodifiEnumKindsPart.NonBorrowingSpouse}>
-                        {t(NodifiEnumKindsPart.NonBorrowingSpouse, { ns: 'kinds' })}
-                      </MenuItem>
-                    </Select>
-                  )}
-                />
-              )}
+              renderField={(error) =>
+                isForBusinessUse ? (
+                  <TextField disabled value={'Applicant'} />
+                ) : (
+                  <Controller
+                    control={control}
+                    name={`secondaryPersonRole`}
+                    render={({ field: { ref, onChange, ...field } }) => (
+                      <Select
+                        inputRef={ref}
+                        error={error}
+                        {...field}
+                        onChange={(e) => {
+                          onChange(e.target.value);
+                        }}
+                      >
+                        <MenuItem value={NodifiEnumKindsPart.Applicant}>
+                          {t(NodifiEnumKindsPart.Applicant, { ns: 'kinds' })}
+                        </MenuItem>
+                        <MenuItem value={NodifiEnumKindsPart.NonBorrowingSpouse}>
+                          {t(NodifiEnumKindsPart.NonBorrowingSpouse, { ns: 'kinds' })}
+                        </MenuItem>
+                      </Select>
+                    )}
+                  />
+                )
+              }
             />
             <Button variant="text" onClick={() => removeSecondaryPerson()} sx={{ minWidth: 'auto', p: 0 }}>
               <DeleteOutlineSharp fontSize="small" color="error" />

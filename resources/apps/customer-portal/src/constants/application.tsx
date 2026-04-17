@@ -12,4 +12,5 @@ export const ProductTypeIcon = {
   [EnumsApplicationsProductType.LeaseNovatedLease]: <LocalShipping />,
   [EnumsApplicationsProductType.BusinessFunding]: <RequestQuote />,
   [EnumsApplicationsProductType.InsurancePremiumFunding]: <RequestQuote />,
+  [EnumsApplicationsProductType.InvestmentCommercialProperty]: <RequestQuote />,
 };

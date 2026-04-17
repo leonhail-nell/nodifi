@@ -63,6 +63,21 @@ class AmortisationCalculator
             InvalidInputException::unsupportedProductType($input->type),
         );
 
+        throw_if(
+            $input->isInterestOnly() && ! $input->type->supportsRepaymentType(),
+            InvalidInputException::interestOnlyNotSupportedForProductType($input->type),
+        );
+
+        throw_if(
+            $input->isInterestOnly() && $input->balloonAmount->isPositive(),
+            InvalidInputException::interestOnlyDoesNotSupportBalloon(),
+        );
+
+        throw_if(
+            $input->isInterestOnly() && $input->hasAdditionalPayments(),
+            InvalidInputException::interestOnlyDoesNotSupportStructuredPayments(),
+        );
+
         $this->aggregateAdditionalPayments();
         $this->calculateRepaymentPeriods();
         $this->calculateStandardPayment();
@@ -77,10 +92,10 @@ class AmortisationCalculator
         $this->calculateAmortisationSchedule();
     }
 
-    public static function fromInput(Input $input): static
+    public static function fromInput(Input $input): self
     {
         return match (true) {
-            $input->additionalPayments->isNotEmpty() => new BalancedAmortisationCalculator(
+            $input->additionalPayments->isNotEmpty() && ! $input->isInterestOnly() => new BalancedAmortisationCalculator(
                 input: $input,
                 adjustedBalancedPayment: $input->standardPaymentAdjustment,
             ),
@@ -100,7 +115,9 @@ class AmortisationCalculator
     {
         $this->totalAmountPayable = $this->balancedPayment
             ->multipliedBy($this->periodCount)
-            ->plus($this->input->balloon->amount);
+            ->plus($this->input->isInterestOnly()
+                ? $this->input->totalFinancedAmount
+                : $this->input->balloon->amount);
     }
 
     protected function principalPaid(): Money
@@ -135,6 +152,16 @@ class AmortisationCalculator
     {
         if ($this->standardPayment->isZero()) {
             $this->effectiveRate = $this->effectiveRatePerPeriod = BigDecimal::zero()->toScale(5);
+
+            return;
+        }
+
+        if ($this->input->isInterestOnly()) {
+            $this->effectiveRatePerPeriod = $this->input->interestRatePerPeriod;
+
+            $this->effectiveRate = $this->effectiveRatePerPeriod
+                ->multipliedBy($this->input->paymentFrequency->annualMultiplier())
+                ->toScale(Constants::DEFAULT_SCALE, RoundingMode::HALF_EVEN);
 
             return;
         }
@@ -197,13 +224,15 @@ class AmortisationCalculator
 
     private function calculateStandardPayment(): void
     {
-        $this->standardPayment = Money::make(Finance::pmt(
-            rate: $this->input->interestRatePerPeriod->toFloat(),
-            periods: $this->periodCount,
-            present_value: $this->input->totalFinancedAmount->negated()->toFloat(),
-            future_value: $this->input->balloon->amount->toFloat(),
-            beginning: $this->input->paymentTerm->isInAdvance(),
-        ));
+        $this->standardPayment = $this->input->isInterestOnly()
+            ? $this->input->totalFinancedAmount->multipliedBy($this->input->interestRatePerPeriod)
+            : Money::make(Finance::pmt(
+                rate: $this->input->interestRatePerPeriod->toFloat(),
+                periods: $this->periodCount,
+                present_value: $this->input->totalFinancedAmount->negated()->toFloat(),
+                future_value: $this->input->balloon->amount->toFloat(),
+                beginning: $this->input->paymentTerm->isInAdvance(),
+            ));
 
         if ($this->balancedPayment->isZero()) {
             $this->balancedPayment = $this->standardPayment;
