@@ -29,7 +29,7 @@ final class GetIntroducerContactsForAccountAction extends SalesforceAction
         ));
 
         return vsprintf(
-            "SELECT %s FROM AccountContactRelation WHERE AccountId = '%s' AND Contact.IsIntroducer__c = true",
+            "SELECT %s FROM AccountContactRelation WHERE AccountId = '%s'",
             [$contactFields, $accountId]
         );
     }
@@ -38,6 +38,7 @@ final class GetIntroducerContactsForAccountAction extends SalesforceAction
     {
         return [
             'Id',
+            'LastModifiedDate',
             'NodifiID__c',
             'Owner.NodifiUserId__c',
             'Owner.BrokerGroupId__c',

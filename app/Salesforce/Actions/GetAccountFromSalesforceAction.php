@@ -6,6 +6,7 @@ namespace App\Salesforce\Actions;
 
 use App\Salesforce\Data\AccountData;
 use App\Salesforce\Enums\SalesforceObject;
+use Illuminate\Support\Collection;
 
 class GetAccountFromSalesforceAction extends SalesforceAction
 {
@@ -33,11 +34,27 @@ class GetAccountFromSalesforceAction extends SalesforceAction
     }
 
     /**
+     * @return Collection<int, AccountData>
+     */
+    public function findAllByOwnerBrokerGroupId(string $brokerGroupId, array $fields = []): Collection
+    {
+        $fields = array_unique($fields ?: $this->defaultFields());
+        $fieldList = implode(', ', $fields);
+
+        $response = $this->executeQueryRaw(
+            vsprintf("SELECT Id, %s FROM Account WHERE Owner.BrokerGroupId__c = '%s'", [$fieldList, $brokerGroupId])
+        );
+
+        return collect($response['records'] ?? [])->map(AccountData::fromArray(...));
+    }
+
+    /**
      * @return string[]
      */
     protected function defaultFields(): array
     {
         return [
+            'LastModifiedDate',
             'Owner.NodifiUserId__c',
             'Owner.BrokerGroupId__c',
             'OwnerBrokerGroup__c',

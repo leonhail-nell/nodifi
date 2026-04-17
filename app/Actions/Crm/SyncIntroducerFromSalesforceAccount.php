@@ -7,6 +7,7 @@ namespace App\Actions\Crm;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Individuals\Actions\AddIntroducerToIndividual;
 use App\Crm\Individuals\Exceptions\IntroducerException;
+use App\Data\Crm\SyncIntroducerStats;
 use App\Enums\Platform;
 use App\Models\Application\Group;
 use App\Models\Crm\Individual;
@@ -15,6 +16,8 @@ use App\Salesforce\Actions\GetAccountFromSalesforceAction;
 use App\Salesforce\Actions\GetIntroducerContactsForAccountAction;
 use App\Salesforce\Data\AccountData;
 use App\Salesforce\Data\ContactData;
+use Carbon\CarbonInterface;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
 final readonly class SyncIntroducerFromSalesforceAccount
@@ -22,114 +25,208 @@ final readonly class SyncIntroducerFromSalesforceAccount
     public function __construct(
         private GetAccountFromSalesforceAction $getAccount,
         private GetIntroducerContactsForAccountAction $getIntroducerContacts,
-        private SyncOrganisationFromNodifiCrmAccount $syncOrganisation,
-        private SyncIndividualFromNodifiCrmContact $syncIndividual,
         private AddIntroducerToIndividual $addIntroducerToIndividual,
+        private SyncIntroducerStats $stats,
     ) {}
 
-    public function __invoke(string $groupId): void
+    public function __invoke(string $groupId, bool $commit = false): SyncIntroducerStats
     {
-        $account = $this->getAccount->findByNodifiId($groupId);
+        $brokerGroup = Group::query()->nodifiCrm()->find($groupId);
 
-        if ($account->introducer === null) {
-            Log::info('Account is not an introducer, skipping.', ['groupId' => $groupId]);
+        if ($brokerGroup === null) {
+            Log::warning('Broker group not found for Salesforce sync.', ['groupId' => $groupId]);
 
-            return;
+            return $this->stats;
         }
 
-        if (is_null($brokerGroup = Group::query()->nodifiCrm()->find($account->brokerGroupId))) {
-            Log::warning('Broker group not found for SF Account.', [
-                'groupId' => $groupId,
-                'brokerGroupId' => $account->brokerGroupId,
+        // Load every Organisation and Individual owned by the broker group once,
+        // keyed by external_id, so per-Account / per-Contact lookups become an
+        // in-memory `->get($id)` instead of an N+1 of `firstWhere` queries.
+        // Thin select: we only need columns that downstream logic actually reads.
+        // `external_id IS NULL` records can never match a Salesforce row, so we
+        // skip them at the database - saves memory on records we'd never look up.
+        $organisations = $brokerGroup->organisations()
+            ->whereNotNull('external_id')
+            ->select(['id', 'external_id', 'updated_at', 'introducer_group_id', 'legal_name'])
+            ->get()
+            ->keyBy('external_id');
+
+        $individuals = $brokerGroup->individuals()
+            ->whereNotNull('external_id')
+            ->select(['id', 'external_id', 'updated_at', 'first_name', 'last_name', 'email', 'phone'])
+            ->get()
+            ->keyBy('external_id');
+
+        $this->getAccount->findAllByOwnerBrokerGroupId($groupId)
+            ->each(function (AccountData $account) use ($brokerGroup, $organisations, $individuals, $commit) {
+                $this->stats->accountsProcessed++;
+                $this->processAccount($account, $brokerGroup, $organisations, $individuals, $commit);
+            });
+
+        return $this->stats;
+    }
+
+    /**
+     * @param  Collection<string, Organisation>  $organisations
+     * @param  Collection<string, Individual>  $individuals
+     */
+    private function processAccount(
+        AccountData $account,
+        Group $brokerGroup,
+        Collection $organisations,
+        Collection $individuals,
+        bool $commit,
+    ): void {
+        $organisation = $organisations->get($account->id);
+
+        if ($organisation === null) {
+            $this->stats->organisationsUnmatched++;
+            Log::warning('No matching Nodifi Organisation for Salesforce Account.', [
+                'accountId' => $account->id,
+                'brokerGroupId' => $brokerGroup->id,
             ]);
 
             return;
         }
 
-        $organisation = $this->resolveOrganisation($account, $brokerGroup);
+        $this->syncOrganisationMetadata($organisation, $account, $commit);
 
-        if (is_null($organisation)) {
-            return;
-        }
-
-        $this->ensureIntroducerGroup($organisation, $account, $brokerGroup);
+        $wouldHaveIntroducerGroup = $this->ensureIntroducerGroup($organisation, $account, $brokerGroup, $commit);
 
         $contacts = $this->getIntroducerContacts->__invoke($account->id);
 
-        $organisation->refresh();
-
         foreach ($contacts as $contact) {
-            $individual = $this->resolveIndividual($contact, $brokerGroup);
+            $this->stats->contactsProcessed++;
+            $this->processContact($contact, $individuals, $organisation, $wouldHaveIntroducerGroup, $commit);
+        }
+    }
 
-            if (is_null($individual)) {
-                continue;
-            }
+    private function syncOrganisationMetadata(Organisation $organisation, AccountData $account, bool $commit): void
+    {
+        if ($account->introducer === null) {
+            return;
+        }
 
-            if ($organisation->introducerGroup) {
+        if ($this->localRecordIsNewer($organisation->updated_at, $account->lastModifiedDate)) {
+            $this->stats->organisationsSkippedNewer++;
+
+            return;
+        }
+
+        if ($commit) {
+            $organisation->update($account->introducer->toArray());
+        }
+
+        $this->stats->organisationsUpdated++;
+    }
+
+    /**
+     * @param  Collection<string, Individual>  $individuals
+     */
+    private function processContact(
+        ContactData $contact,
+        Collection $individuals,
+        Organisation $organisation,
+        bool $wouldHaveIntroducerGroup,
+        bool $commit,
+    ): void {
+        if ($contact->introducer === null) {
+            $this->stats->contactsSkippedNotIntroducer++;
+
+            return;
+        }
+
+        $individual = $individuals->get($contact->id);
+
+        if ($individual === null) {
+            $this->stats->individualsUnmatched++;
+            Log::warning('No matching Nodifi Individual for Salesforce Contact.', [
+                'contactId' => $contact->id,
+                'organisationId' => $organisation->id,
+            ]);
+
+            return;
+        }
+
+        $this->syncIndividualMetadata($individual, $contact, $commit);
+
+        if ($wouldHaveIntroducerGroup) {
+            if ($commit && $organisation->introducerGroup) {
                 try {
                     $this->addIntroducerToIndividual->__invoke($individual, $organisation->introducerGroup);
                 } catch (IntroducerException $e) {
                     throw_unless($e->duplicate, $e);
-                    // Already an introducer for this group — idempotent, continue.
+                    // Already an introducer for this group - idempotent, continue.
                 }
             }
+
+            $this->stats->introducerUsersAttached++;
         }
     }
 
-    private function resolveOrganisation(AccountData $account, Group $brokerGroup): ?Organisation
+    private function syncIndividualMetadata(Individual $individual, ContactData $contact, bool $commit): void
     {
-        $organisation = $brokerGroup->organisations()->firstWhere('external_id', $account->id);
-
-        if ($organisation !== null) {
-            if ($account->introducer !== null) {
-                $organisation->update($account->introducer->toArray());
-            }
-
-            return $organisation->refresh();
+        if ($contact->introducer === null) {
+            return;
         }
 
-        return $this->syncOrganisation->__invoke($account);
-    }
+        if ($this->localRecordIsNewer($individual->updated_at, $contact->lastModifiedDate)) {
+            $this->stats->individualsSkippedNewer++;
 
-    private function resolveIndividual(ContactData $contact, Group $brokerGroup): ?Individual
-    {
-        if ($contact->nodifiId !== null) {
-            $individual = $brokerGroup->individuals()->firstWhere('external_id', $contact->id);
-
-            if ($individual === null) {
-                Log::warning('Pre-existing SF Contact has NodifiID__c but no matching Individual found — manual review required', [
-                    'contactId' => $contact->id,
-                ]);
-
-                return null;
-            }
-
-            if ($contact->introducer !== null) {
-                $individual->update($contact->introducer->toArray());
-            }
-
-            return $individual->refresh();
+            return;
         }
 
-        return $this->syncIndividual->__invoke($contact);
+        if ($commit) {
+            $individual->update($contact->introducer->toArray());
+        }
+
+        $this->stats->individualsUpdated++;
     }
 
-    private function ensureIntroducerGroup(Organisation $organisation, AccountData $account, Group $brokerGroup): void
-    {
+    /**
+     * True when the local Nodifi record has been updated more recently than the Salesforce
+     * source - in which case we preserve the Nodifi data as the source of truth.
+     */
+    private function localRecordIsNewer(
+        ?CarbonInterface $localUpdatedAt,
+        ?CarbonInterface $salesforceLastModified,
+    ): bool {
+        if ($localUpdatedAt === null || $salesforceLastModified === null) {
+            return false;
+        }
+
+        return $localUpdatedAt->greaterThan($salesforceLastModified);
+    }
+
+    /**
+     * Ensures (or would ensure) that an introducer Group is associated with the Organisation.
+     * Returns true when an introducer Group is (or would be) attached - used by callers to
+     * decide whether to count introducer User attachments for each Contact.
+     */
+    private function ensureIntroducerGroup(
+        Organisation $organisation,
+        AccountData $account,
+        Group $brokerGroup,
+        bool $commit,
+    ): bool {
         $agreementType = $account->introducer?->agreementType;
 
-        match ($agreementType) {
+        return match ($agreementType) {
             IntroducerAgreementType::PrivatePaid,
-            IntroducerAgreementType::PrivateUnpaid => $this->ensurePrivateIntroducerGroup($organisation, $account, $brokerGroup),
-            IntroducerAgreementType::AFX => $this->resolveAfxGroup($organisation, $account),
-            default => null, // None or null — no introducer group needed
+            IntroducerAgreementType::PrivateUnpaid => $this->ensurePrivateIntroducerGroup($organisation, $account, $brokerGroup, $commit),
+            IntroducerAgreementType::AFX => $this->resolveAfxGroup($organisation, $account, $commit),
+            default => false, // None or null - no introducer group needed
         };
     }
 
-    private function ensurePrivateIntroducerGroup(Organisation $organisation, AccountData $account, Group $brokerGroup): void
+    private function ensurePrivateIntroducerGroup(Organisation $organisation, AccountData $account, Group $brokerGroup, bool $commit): bool
     {
         if ($organisation->introducer_group_id !== null) {
-            return;
+            return true;
+        }
+
+        if (! $commit) {
+            return true;
         }
 
         $introducerGroup = $brokerGroup->partners()->forceCreate([
@@ -139,32 +236,40 @@ final readonly class SyncIntroducerFromSalesforceAccount
             'crm' => null,
         ]);
 
-        $organisation->update(['introducer_group_id' => $introducerGroup->id]);
+        $organisation->update([
+            'introducer_group_id' => $introducerGroup->id,
+        ]);
+
+        return true;
     }
 
-    private function resolveAfxGroup(Organisation $organisation, AccountData $account): void
+    private function resolveAfxGroup(Organisation $organisation, AccountData $account, bool $commit): bool
     {
         if ($account->nodifiId === null) {
-            Log::warning('LMG Account missing NodifiID__c — cannot resolve AFX group', [
+            Log::warning('LMG Account missing NodifiID__c - cannot resolve AFX group', [
                 'accountId' => $account->id,
             ]);
 
-            return;
+            return false;
         }
 
         $afxGroup = Group::find($account->nodifiId);
 
         if ($afxGroup === null) {
-            Log::warning('LMG Account NodifiID__c does not match a known Group — manual review required', [
+            Log::warning('LMG Account NodifiID__c does not match a known Group - manual review required', [
                 'accountId' => $account->id,
                 'nodifiId' => $account->nodifiId,
             ]);
 
-            return;
+            return false;
         }
 
-        if ($organisation->introducer_group_id !== $afxGroup->id) {
-            $organisation->update(['introducer_group_id' => $afxGroup->id]);
+        if ($commit && $organisation->introducer_group_id !== $afxGroup->id) {
+            $organisation->update([
+                'introducer_group_id' => $afxGroup->id,
+            ]);
         }
+
+        return true;
     }
 }

@@ -7,6 +7,8 @@ namespace App\Salesforce\Data;
 use App\Crm\Data\IntroducerData;
 use App\Crm\Enums\IntroducerAgreementType;
 use App\Crm\Enums\IntroducerCategory;
+use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
 
 final readonly class AccountData
 {
@@ -25,6 +27,7 @@ final readonly class AccountData
         public ?string $acn,
         public ?string $nodifiId = null,
         public ?IntroducerData $introducer = null,
+        public ?CarbonInterface $lastModifiedDate = null,
     ) {}
 
     public static function fromArray(array $parameters): static
@@ -55,6 +58,7 @@ final readonly class AccountData
                 bankAccountBsb: $parameters['BSB_Number__c'] ?? null,
                 bankAccountNumber: $parameters['Bank_Account_Number__c'] ?? null,
             ) : null,
+            lastModifiedDate: ($date = $parameters['LastModifiedDate'] ?? null) ? Date::parse($date) : null,
         );
     }
 }

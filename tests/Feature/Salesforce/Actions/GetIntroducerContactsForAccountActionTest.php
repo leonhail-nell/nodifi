@@ -60,7 +60,7 @@ describe(GetIntroducerContactsForAccountAction::class, function () {
             ->bankAccountNumber->toBeNull();
     });
 
-    it('returns empty array when no introducer contacts exist', function () {
+    it('returns empty array when no contacts exist for the account', function () {
         Saloon::fake([
             LoginApiUser::class => new SalesforceFixture('salesforce/account_contact_relation/auth'),
             ExecuteQuery::class => MockResponse::fixture('salesforce/account_contact_relation/query_empty'),
@@ -69,21 +69,5 @@ describe(GetIntroducerContactsForAccountAction::class, function () {
         $contacts = app(GetIntroducerContactsForAccountAction::class)->__invoke('0019200000jDcahAAC');
 
         expect($contacts)->toBeEmpty();
-    });
-
-    it('sends a SOQL query that filters to introducer contacts only', function () {
-        Saloon::fake([
-            LoginApiUser::class => new SalesforceFixture('salesforce/account_contact_relation/auth'),
-            ExecuteQuery::class => MockResponse::make(['totalSize' => 0, 'done' => true, 'records' => []], 200),
-        ]);
-
-        app(GetIntroducerContactsForAccountAction::class)->__invoke('0019200000jDcahAAC');
-
-        Saloon::mockClient()->assertSent(
-            fn (ExecuteQuery $request) => str_contains(
-                $request->query()->get('q'),
-                'Contact.IsIntroducer__c = true'
-            )
-        );
     });
 });

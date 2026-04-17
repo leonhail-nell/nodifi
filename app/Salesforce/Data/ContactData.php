@@ -42,6 +42,7 @@ final readonly class ContactData
         public ?string $website = null,
         public ?string $nodifiId = null,
         public ?IntroducerData $introducer = null,
+        public ?CarbonInterface $lastModifiedDate = null,
     ) {}
 
     public static function fromArray(array $parameters): static
@@ -79,6 +80,7 @@ final readonly class ContactData
                 bankAccountBsb: $parameters['Account']['BSB_Number__c'] ?? null,
                 bankAccountNumber: $parameters['Account']['Bank_Account_Number__c'] ?? null,
             ) : null,
+            lastModifiedDate: ($date = $parameters['LastModifiedDate'] ?? null) ? Date::parse($date) : null,
         );
     }
 
