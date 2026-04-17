@@ -64,6 +64,10 @@ const DetailsLayout = (): ReactElement => {
           label: 'Broker',
           route: dashboard.dashboard.broker.path,
         },
+        {
+          label: 'Introducer',
+          route: dashboard.dashboard.introducer.path,
+        },
       ],
     }),
     [applicationTabs, individualTabs, isAccessible, organisationTabs]
