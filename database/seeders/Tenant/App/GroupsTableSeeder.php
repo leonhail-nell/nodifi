@@ -4,6 +4,7 @@ namespace Database\Seeders\Tenant\App;
 
 use App\Enums\AuState;
 use App\Enums\CreditLicenseSource;
+use App\Enums\Crm;
 use App\Enums\Platform;
 use Database\Seeders\Tenant\GroupSeeder;
 
@@ -15,6 +16,8 @@ class GroupsTableSeeder extends GroupSeeder
             [
                 'name' => 'Nodifi',
                 'slug' => 'nodifi',
+                'crm' => Crm::NewCRM->value,
+                'platform' => Platform::Nodifi->value,
                 'themes' => [1],
                 'credit_license_source' => CreditLicenseSource::Other->value,
             ],
@@ -26,6 +29,8 @@ class GroupsTableSeeder extends GroupSeeder
                 'state' => AuState::QLD->value,
                 'abn' => '12345678901',
                 'credit_license_source' => CreditLicenseSource::Other->value,
+                'crm' => Crm::NewCRM->value,
+                'platform' => Platform::Nodifi->value,
                 'email' => 'admin@lmgasset.broker',
             ],
             [
@@ -37,7 +42,8 @@ class GroupsTableSeeder extends GroupSeeder
                 'suburb' => 'Brisbane City',
                 'state' => AuState::QLD->value,
                 'abn' => '12345678901',
-                'platform' => null,
+                'crm' => Crm::NewCRM->value,
+                'platform' => Platform::Nodifi->value,
                 'credit_license_source' => CreditLicenseSource::Other->value,
             ],
             [
@@ -49,7 +55,8 @@ class GroupsTableSeeder extends GroupSeeder
                 'suburb' => 'Adelaide',
                 'state' => AuState::SA->value,
                 'abn' => '12345678901',
-                'platform' => null,
+                'crm' => Crm::NewCRM->value,
+                'platform' => Platform::Nodifi->value,
                 'credit_license_source' => CreditLicenseSource::Other->value,
             ],
             [
@@ -61,7 +68,8 @@ class GroupsTableSeeder extends GroupSeeder
                 'suburb' => 'Brisbane City',
                 'state' => AuState::QLD->value,
                 'abn' => '12345678901',
-                'platform' => Platform::Afx,
+                'crm' => null,
+                'platform' => Platform::Afx->value,
                 'credit_license_source' => CreditLicenseSource::Other->value,
             ],
         ];

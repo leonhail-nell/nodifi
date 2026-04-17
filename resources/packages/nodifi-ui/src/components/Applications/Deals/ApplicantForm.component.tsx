@@ -146,8 +146,8 @@ export const ApplicantForm = ({ control, register, setValue, isSubmitting, error
         trustType: null,
         abn: '',
         acn: '',
-        legalName: '',
-        businessName: inputValue ?? '',
+        legalName: inputValue ?? '',
+        businessName: '',
       });
     },
     [setValue]
