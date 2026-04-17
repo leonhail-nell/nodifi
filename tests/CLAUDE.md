@@ -1,7 +1,5 @@
 # Testing Patterns
 
-Backend testing conventions for the Nodifi Data Platform. Uses Pest PHP exclusively for all new tests.
-
 ## Commands
 
 ```bash
@@ -10,83 +8,59 @@ composer test tests/Feature/MyTest.php    # Run specific test file
 composer ptest                            # Parallel tests (faster, excludes Central group)
 ```
 
-## Test Organisation
+## Structure
 
-| Directory                | Purpose                          |
-| ------------------------ | -------------------------------- |
-| `tests/Feature/`         | Integration tests                |
-| `tests/Unit/`            | Unit tests                       |
-| `tests/Concerns/`        | Shared test traits               |
-| `tests/Fixtures/Saloon/` | HTTP mock fixtures for API tests |
+- `tests/Feature/` integration, `tests/Unit/` unit, `tests/Concerns/` shared traits, `tests/Fixtures` mock fixtures
+- Available actors via `resolveActor()`: `'user'`, `'admin'`, `'app-viewer'`, `'group_app_manager'`, etc.
 
-## Base Classes
+## Syntax
 
-- **`TenantedTestCase`** - Use for most tests (provides actor resolution and tenant context)
-- **`TestCase`** - Standard Laravel test case (use when tenant context is not needed)
+- Function-style imports: `use function Pest\Laravel\{actingAs, getJson, postJson, patchJson, deleteJson};`
+- `uses(TenantedTestCase::class);` at file level when a populated database is required for testing
+- Flat `it()` blocks — no `describe` wrapper needed
 
-Available actors via `$this->resolveActor()`: `'user'`, `'admin'`, `'app-viewer'`, etc.
-
-## Pest Test Pattern
+**Authentication** — `actingAs` from Pest helpers with `resolveActor` and explicit group attachment:
 
 ```php
-<?php
-
-declare(strict_types=1);
-
-use App\Http\Controllers\Api\Feature\FeatureController;
-use App\Models\Feature;
-use Laravel\Passport\Passport;
-use Tests\TenantedTestCase;
-
-use function Pest\Laravel\getJson;
-use function Pest\Laravel\postJson;
-
-uses(TenantedTestCase::class);
-
-beforeEach(function () {
-    Passport::actingAs($this->actor = $this->resolveActor('user'));
-});
-
-describe(FeatureController::class, function () {
-    it('authorises the endpoint', function () {
-        getJson(route('api.v2.feature.index'))
-            ->assertForbidden();
-    });
-
-    it('returns the expected data', function () {
-        $feature = Feature::factory()->create();
-
-        getJson(route('api.v2.feature.show', $feature))
-            ->assertOk()
-            ->assertJsonStructure(['id', 'name']);
-    });
-});
+$brokerGroup = Group::factory()->newcrm()->create();
+$user = resolveActor('user');
+$user->groups()->attach($brokerGroup);
+$user->defaultGroup()->associate($brokerGroup);
+actingAs($user);
 ```
 
-## API Authentication in Tests
-
-Always use Passport for API tests:
+Alternative — chain `actingAs` per-request when auth varies between tests:
 
 ```php
-use Laravel\Passport\Passport;
-
-beforeEach(function () {
-    Passport::actingAs($this->actor = $this->resolveActor('user'));
-});
+actingAs($user)
+    ->postJson(route('api.v2.individuals.notes.store', [...]), [...])
+    ->assertCreated();
 ```
 
-Use `actingAs` from Pest helpers for simpler auth scenarios:
+**Factories** — chain methods on separate lines:
 
 ```php
-use function Pest\Laravel\actingAs;
-
-actingAs($this->actor = $this->resolveActor('user'));
+Individual::factory()
+    ->ownedBy($user)
+    ->ownedByBrokerGroup($brokerGroup)
+    ->create();
 ```
 
-## Key Conventions
+- `Date::setTestNow('2025-01-01')` for time-dependent ordering tests
+- `forceCreate()` when precise control of guarded/timestamp fields is needed
+
+**Routes** — always `route('api.v2.resource.action', ['param' => $value])`, never raw URLs. Query params passed as route array: `route('...', ['sort' => 'name', 'order' => 0])`
+
+**Authorisation** — cross-group isolation: create entity in a different group, attempt access, assert `403`. Unauthenticated: hit endpoint without `actingAs`, assert `401`.
+
+**Actions** — invoke explicitly: `app(ActionClass::class)->__invoke(named: $args)` — never `$action()`
+
+**Faking** — `Saloon::fake([...])` for HTTP client mocking with `MockResponse::fixture()` and `MockResponse::make()`
+
+## Conventions
 
 - All new tests must use **Pest syntax** (not PHPUnit class-based style)
-- Use `describe()` blocks to group tests by controller or feature
 - Use Australian English in test descriptions (e.g. "authorises" not "authorizes")
+- Descriptions are lowercase present-tense: `'can create an individual'`, `'validates required fields'`
+- Negatives use `'does not'`, `'will not'`, `'rejects'`, `'prevents'`
 - Test file naming: `*Test.php`
-- Place API contract tests in `tests/Feature/Api/Contracts/`
