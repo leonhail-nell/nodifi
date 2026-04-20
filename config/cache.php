@@ -1,12 +1,6 @@
 <?php
 
 use App\Autograb\Data\FacetItemData;
-use App\Data\GlassGuide\AutoDetailsData;
-use App\Data\GlassGuide\AutoDetailsSpecificationData;
-use App\Data\GlassGuide\KilometersAdjustmentData;
-use App\Data\GlassGuide\ManufacturerData;
-use App\Data\GlassGuide\ModelData;
-use App\Data\GlassGuide\VariantData;
 use App\Equifax\OrganisationIdentification\Data\AsicReport;
 use App\Equifax\OrganisationIdentification\Data\AustralianBusinessRegisterReport;
 use App\Equifax\OrganisationIdentification\Data\OrganisationResult;
@@ -158,14 +152,6 @@ return [
     'serializable_classes' => [
         // Autograb
         FacetItemData::class,
-
-        // GlassGuide
-        ManufacturerData::class,
-        ModelData::class,
-        VariantData::class,
-        AutoDetailsData::class,
-        AutoDetailsSpecificationData::class,
-        KilometersAdjustmentData::class,
 
         // Google Places
         Place::class,

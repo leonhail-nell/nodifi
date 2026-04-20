@@ -26,7 +26,6 @@ use App\Http\Controllers\Api\Integrations\CreatePrivacyDisclosureController;
 use App\Http\Controllers\Api\KycSearchController;
 use App\Http\Controllers\Api\MyCrmApplicationController;
 use App\Http\Controllers\Api\Proxies\Nodifi\AbnController;
-use App\Http\Controllers\Api\Proxies\Nodifi\GlassesGuideController;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
 use App\Http\Controllers\Api\ServiceabilityCalculatorController;
 use App\Http\Controllers\Api\TransferApplicationController;
@@ -209,7 +208,6 @@ Route::prefix('api')->group(function () {
                 Route::prefix('run')->group(function () {
                     // These endpoints are proxied through to the Lightning platform API
                     Route::post('quote', [QuoteController::class, 'run'])->name('run-quote');
-                    Route::post('glasses-guide', [GlassesGuideController::class, 'run'])->name('run-glasses-guide');
                     Route::post('abn-lookup', [AbnController::class, 'run'])->name('run-abn-lookup');
 
                     Route::middleware('feature:broker_bible')->prefix('broker-bible')->group(function () {

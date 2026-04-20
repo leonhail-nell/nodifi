@@ -988,7 +988,6 @@
         "Tests\\Feature\\Services\\ConnectorTypesTest": 0.1406,
         "Tests\\Feature\\Services\\ConnectorsTest": 13.3057,
         "Tests\\Feature\\Services\\Connectors\\PlentiConnectorsTest": 10.3784,
-        "Tests\\Feature\\Services\\GlassesGuideServiceTest": 0.2163,
         "Tests\\Feature\\Services\\LenderSubmitServiceTest": 3.2423,
         "Tests\\Feature\\Services\\LixiTransactionValidationTest": 3.0919,
         "Tests\\Feature\\Services\\LixiTransaction\\IncomeTest": 1.8848,

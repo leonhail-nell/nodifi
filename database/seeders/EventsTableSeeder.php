@@ -95,10 +95,6 @@ class EventsTableSeeder extends Seeder
                 'name' => 'run.abnLookup',
             ],
             [
-                'id' => 16,
-                'name' => 'run.glassesGuide',
-            ],
-            [
                 'id' => 17,
                 'name' => 'run.quote',
             ],
@@ -161,10 +157,6 @@ class EventsTableSeeder extends Seeder
             [
                 'id' => 33,
                 'name' => 'lenderhub.view',
-            ],
-            [
-                'id' => 34,
-                'name' => 'glassesguide.view',
             ],
             [
                 'id' => 35,

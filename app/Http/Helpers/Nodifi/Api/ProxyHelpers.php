@@ -65,20 +65,6 @@ class ProxyHelpers
 
                     break;
 
-                case 'glasses-guides':
-
-                    $config = config('mapColumns.glassesGuides');
-                    $endPoint = $payloadData['attributes']['input']['end-point'];
-
-                    $inputs = [
-                        'endPoint' => $endPoint,
-                        'params' => self::sanitizeGGInputKeys($payloadData['attributes']['input']['params'], $config, $endPoint),
-                    ];
-
-                    return $inputs;
-
-                    break;
-
                 case 'abn-lookups':
 
                     $endPoint = $payloadData['attributes']['input']['end-point'];
@@ -140,7 +126,6 @@ class ProxyHelpers
             }
         } else {
             switch ($apiRoute) {
-                case 'glasses-guides':
                 case 'abn-lookups':
                     return [
                         'data' => [
@@ -171,18 +156,6 @@ class ProxyHelpers
                     break;
             }
         }
-    }
-
-    public static function sanitizeGGInputKeys($array, $config, $endPoint)
-    {
-        $keys = [];
-
-        foreach ($array as $key => $value) {
-            $newKey = (isset($config[$endPoint][$key])) ? $config[$endPoint][$key] : $key;
-            $keys[$newKey] = $value;
-        }
-
-        return $keys;
     }
 
     public static function isNotExclude($column)

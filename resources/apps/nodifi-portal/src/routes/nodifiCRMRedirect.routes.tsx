@@ -5,11 +5,6 @@ import { LoaderFunctionArgs, redirect } from 'react-router';
 
 export const nodifiCRMRedirectRoutes = () => [
   {
-    path: '/glass-guide',
-    loader: ({ request }: LoaderFunctionArgs) =>
-      redirect(`${paths.tools.autograb.href()}${getSearchParamsFromRequest(request)}`),
-  },
-  {
     path: '/autograb',
     loader: ({ request }: LoaderFunctionArgs) =>
       redirect(`${paths.tools.autograb.href()}${getSearchParamsFromRequest(request)}`),

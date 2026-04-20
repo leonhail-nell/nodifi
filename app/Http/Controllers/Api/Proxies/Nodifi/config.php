@@ -219,62 +219,6 @@ $quotes = [
     ],
 ];
 
-$glassesGuides = [
-    'GetListOfYears' => [
-        'model-type-code' => 'ModelTypeCode',
-    ],
-
-    'GetListOfMakesYearFromTo' => [
-        'model-type-code' => 'ModelTypeCode',
-        'year-from' => 'YearFrom',
-        'year-to' => 'YearTo',
-    ],
-
-    'GetListOfModelsYearFromTo' => [
-        'model-type-code' => 'ModelTypeCode',
-        'year-from' => 'YearFrom',
-        'year-to' => 'YearTo',
-        'manufacturer-code' => 'ManufacturerCode',
-    ],
-
-    'GetListOfSeriesYearFromTo' => [
-        'model-type-code' => 'ModelTypeCode',
-        'year-from' => 'YearFrom',
-        'year-to' => 'YearTo',
-        'manufacturer-code' => 'ManufacturerCode',
-        'familycode' => 'Familycode',
-        'variant-name' => 'VariantName',
-    ],
-
-    'GetListOfVariants' => [
-        'model-type-code' => 'ModelTypeCode',
-        'manufacturer-code' => 'ManufacturerCode',
-        'family-code' => 'FamilyCode',
-        'year-create' => 'YearCreate',
-    ],
-
-    'GetAutoDetailsSpeByMake' => [
-        'model-type-code' => 'ModelTypeCode',
-        'keyword' => 'Keyword',
-        'make' => 'make',
-        'model' => 'model',
-        'series' => 'series',
-        'variant-name' => 'variantName',
-        'year-create' => 'yearCreate',
-    ],
-
-    'GetAutoDetailsSpecification' => [
-        'nvic' => 'NVIC',
-    ],
-
-    'GetKilometerAdjustment' => [
-        'model-type-code' => 'ModelTypeCode',
-        'actual-km' => 'ActualKM',
-        'average-km' => 'AverageKM',
-        'nvic' => 'NVIC',
-    ],
-];
-
 // LIST DOWN ONLY THE FIELDS AND VALUES THAT NEEDS MAPPING TO NOD : DAT (KEY) | NOD (VALUE)
 
 $dropdown = [
@@ -306,7 +250,6 @@ $dropdown = [
 return [
     'mapColumns' => [
         'quotes' => $quotes,
-        'glassesGuides' => $glassesGuides,
         'dropdown' => $dropdown,
     ],
 

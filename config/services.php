@@ -262,13 +262,6 @@ return [
         'user_id' => env('CAPITAL_API_USER_ID'),
     ],
 
-    'glassguide' => [
-        'base_url' => env('GLASS_GUIDE_API_URL'),
-        'username' => env('GLASS_GUIDE_API_USERNAME'),
-        'password' => env('GLASS_GUIDE_API_PASSWORD'),
-        'data_ttl' => env('GLASS_GUIDE_DATA_TTL', 86400), // seconds
-    ],
-
     'autograb' => [
         'base_url' => env('AUTOGRAB_API_URL', 'https://api.autograb.com.au'),
         'api_key' => env('AUTOGRAB_API_KEY'),

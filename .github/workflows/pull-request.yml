@@ -234,9 +234,6 @@ jobs:
           MONEY_PLACE_API_KEY: ${{secrets.MONEY_PLACE_API_KEY}}
           MONEY_PLACE_PARTNER_CODE: ${{secrets.MONEY_PLACE_PARTNER_CODE}}
           MONEY_PLACE_BROKER_CODE: ${{secrets.MONEY_PLACE_BROKER_CODE}}
-          GLASS_GUIDE_API_URL: https://www.eurotaxglasswebservices.com.au/GeneralGGWebService.asmx?WSDL
-          GLASS_GUIDE_API_USERNAME: ${{secrets.GLASS_GUIDE_API_USERNAME}}
-          GLASS_GUIDE_API_PASSWORD: ${{secrets.GLASS_GUIDE_API_PASSWORD}}
           FINANCE_ONE_URL: https://sandbox.api.financeone.com.au/api/v1
           FINANCE_ONE_API_KEY_NODIFI: ${{secrets.FINANCE_ONE_API_KEY_NODIFI}}
           FINANCE_ONE_API_KEY_LMG: ${{secrets.FINANCE_ONE_API_KEY_LMG}}

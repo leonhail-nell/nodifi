@@ -138,7 +138,6 @@ use App\Http\Controllers\Api\Document\TaxInvoiceRequest\GetCustomerController;
 use App\Http\Controllers\Api\GetFormulasController;
 use App\Http\Controllers\Api\GetLendersController;
 use App\Http\Controllers\Api\GetSystemNotificationsController;
-use App\Http\Controllers\Api\GlassGuide\GlassGuideController;
 use App\Http\Controllers\Api\Google\AddressDetailsController;
 use App\Http\Controllers\Api\Google\AutocompleteController;
 use App\Http\Controllers\Api\Groups\TeamMembersController;
@@ -1040,16 +1039,6 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::post('/business', SubmitApplicationBusinessReportController::class)->name('business.create');
             Route::get('/business/{equifaxReport}', GetApplicationBusinessReportController::class)->name('business.show');
         });
-    });
-
-    Route::prefix('glass-guide')->name('glass-guide.')->group(function () {
-        Route::get('/years', [GlassGuideController::class, 'years'])->name('years');
-        Route::get('/manufacturers', [GlassGuideController::class, 'manufacturers'])->name('manufacturers');
-        Route::get('/models', [GlassGuideController::class, 'models'])->name('models');
-        Route::get('/variants', [GlassGuideController::class, 'variants'])->name('variants');
-        Route::get('/auto-details', [GlassGuideController::class, 'autoDetails'])->name('auto-details');
-        Route::get('/vehicle-specification', [GlassGuideController::class, 'vehicleSpecification'])->name('vehicle-specification');
-        Route::get('/kilometer-adjustment', [GlassGuideController::class, 'kilometerAdjustment'])->name('kilometer-adjustment');
     });
 
     Route::prefix('autograb')->name('autograb.')->group(function () {
