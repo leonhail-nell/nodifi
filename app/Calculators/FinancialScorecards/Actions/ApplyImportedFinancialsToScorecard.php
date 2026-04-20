@@ -24,7 +24,7 @@ final readonly class ApplyImportedFinancialsToScorecard
     public function __invoke(
         Calculator $financialScorecard,
         Collection $data,
-    ): void {
+    ): Scorecard {
         throw_unless(
             condition: $financialScorecard->isFinancialScorecard(),
             exception: 'Calculator must be a financial scorecard.',
@@ -82,6 +82,7 @@ final readonly class ApplyImportedFinancialsToScorecard
             periods: Period::collect(
                 items: $newPeriods
                     ->filter($isNewPeriod(...))
+                    ->sortBy->year
                     ->values()
                     ->all(),
                 into: DataCollection::class,
@@ -89,15 +90,14 @@ final readonly class ApplyImportedFinancialsToScorecard
             collectedPeriods: Period::collect(
                 items: $newPeriods
                     ->reject($isNewPeriod(...))
+                    ->sortBy->year
                     ->values()
                     ->all(),
                 into: DataCollection::class,
             ),
         );
 
-        $financialScorecard->update([
-            'input' => $newInput,
-        ]);
+        return $newInput;
     }
 
     private function numberOfMonthsForYear(

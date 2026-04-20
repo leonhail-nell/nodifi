@@ -38,15 +38,15 @@ it('maps input data to scorecard categories', function () {
         ),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input->periods->toCollection())
+    expect($result->periods->toCollection())
         ->toHaveCount(1)
         ->get(0)->operatingRevenue->toFloat()->toBe(1_234.56)
         ->get(0)->year->toBe('2025')
         ->get(0)->numberOfMonths->toBe('12');
 
-    expect($scorecard->input)
+    expect($result)
         ->toYear->toBe('2025')
         ->numberOfPeriods->toBe('1');
 });
@@ -69,15 +69,15 @@ it('sums input data in scorecard categories', function () {
         ),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input->periods->toCollection())
+    expect($result->periods->toCollection())
         ->toHaveCount(1)
         ->get(0)->operatingRevenue->toFloat()->toBe(2_234.56)
         ->get(0)->year->toBe('2025')
         ->get(0)->numberOfMonths->toBe('12');
 
-    expect($scorecard->input)
+    expect($result)
         ->toYear->toBe('2025')
         ->numberOfPeriods->toBe('1');
 });
@@ -147,16 +147,16 @@ it('merges new data into existing data in scorecard periods', function () {
         ),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input->periods->toCollection())
+    expect($result->periods->toCollection())
         ->toHaveCount(1)
         ->get(0)->operatingRevenue->toFloat()->toBe(2_234.56) // Overridden.
         ->get(0)->costOfGoodsSold->toFloat()->toBe(8_144_361.0) // Not overridden.
         ->get(0)->year->toBe('2025')
         ->get(0)->numberOfMonths->toBe('12');
 
-    expect($scorecard->input)
+    expect($result)
         ->toYear->toBe('2025')
         ->numberOfPeriods->toBe('1');
 });
@@ -210,9 +210,9 @@ it('maps all income statement categories to a new period', function () {
         ),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input->periods->toCollection()->get(0))
+    expect($result->periods->toCollection()->get(0))
         ->year->toBe('2025')
         ->operatingRevenue->toFloat()->toBe(100_000.0)
         ->costOfGoodsSold->toFloat()->toBe(40_000.0)
@@ -276,9 +276,9 @@ it('maps all balance sheet categories to a new period', function () {
         ),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input->periods->toCollection()->get(0)->balanceSheet)
+    expect($result->periods->toCollection()->get(0)->balanceSheet)
         ->cash->toFloat()->toBe(50_000.0)
         ->accountsReceivable->toFloat()->toBe(120_000.0)
         ->inventory->toFloat()->toBe(80_000.0)
@@ -308,9 +308,9 @@ it('maps lending categories to a new period', function () {
         ),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input->periods->toCollection()->get(0)->lending)
+    expect($result->periods->toCollection()->get(0)->lending)
         ->currentLoans->toFloat()->toBe(75_000.0)
         ->nonCurrentLoans->toFloat()->toBe(350_000.0);
 });
@@ -360,9 +360,9 @@ it('preserves existing income statement values not present in the imported data'
         ),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input->periods->toCollection()->get(0))
+    expect($result->periods->toCollection()->get(0))
         ->operatingRevenue->toFloat()->toBe(999_000.0)
         ->costOfGoodsSold->toFloat()->toBe(40_000.0)
         ->netProfitBeforeTax->toFloat()->toBe(30_000.0)
@@ -430,9 +430,9 @@ it('preserves existing balance sheet values not present in the imported data', f
         ),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input->periods->toCollection()->get(0)->balanceSheet)
+    expect($result->periods->toCollection()->get(0)->balanceSheet)
         ->cash->toFloat()->toBe(99_000.0)
         ->accountsReceivable->toFloat()->toBe(20_000.0)
         ->inventory->toFloat()->toBe(30_000.0)
@@ -492,9 +492,9 @@ it('preserves existing lending values not present in the imported data', functio
         ),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input->periods->toCollection()->get(0)->lending)
+    expect($result->periods->toCollection()->get(0)->lending)
         ->currentLoans->toFloat()->toBe(75_000.0)
         ->nonCurrentLoans->toFloat()->toBe(200_000.0);
 });
@@ -553,9 +553,9 @@ it('preserves incomeExpenseAdjustments from the existing period', function () {
         ),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input->periods->toCollection()->get(0)->incomeExpenseAdjustments->toCollection())
+    expect($result->periods->toCollection()->get(0)->incomeExpenseAdjustments->toCollection())
         ->toHaveCount(1)
         ->get(0)->id->toBe('adjustment-1')
         ->get(0)->amount->toFloat()->toBe(8_000.0);
@@ -605,9 +605,9 @@ it('does not override toYear or numberOfPeriods when the existing scorecard is m
         ),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input)
+    expect($result)
         ->toYear->toBe('2026')
         ->numberOfPeriods->toBe('3');
 });
@@ -656,9 +656,9 @@ it('updates toYear and numberOfPeriods when the imported data has a more recent 
         ),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input)
+    expect($result)
         ->toYear->toBe('2025')
         ->numberOfPeriods->toBe('1');
 });
@@ -707,9 +707,9 @@ it('limits numberOfPeriods to 4 when more than 4 years are imported', function (
         new FinancialScorecardImportData(year: '2025', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(50_000)),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input)
+    expect($result)
         ->toYear->toBe('2025')
         ->numberOfPeriods->toBe('4');
 });
@@ -756,9 +756,9 @@ it('creates a period for each distinct imported year', function () {
         new FinancialScorecardImportData(year: '2025', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(50_000)),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    $periods = $scorecard->refresh()->input->periods->toCollection();
+    $periods = $result->periods->toCollection();
 
     expect($periods)->toHaveCount(3);
     expect($periods->firstWhere('year', '2023'))->operatingRevenue->toFloat()->toBe(30_000.0);
@@ -810,11 +810,10 @@ it('moves periods outside the toYear range to collectedPeriods', function () {
         new FinancialScorecardImportData(year: '2025', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(50_000)),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    $freshInput = $scorecard->refresh()->input;
-    $periods = $freshInput->periods->toCollection();
-    $collectedPeriods = $freshInput->collectedPeriods->toCollection();
+    $periods = $result->periods->toCollection();
+    $collectedPeriods = $result->collectedPeriods->toCollection();
 
     expect($periods)
         ->toHaveCount(4)
@@ -873,9 +872,9 @@ it('sets numberOfMonths to partial months for the current financial year', funct
         ),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input->periods->toCollection())
+    expect($result->periods->toCollection())
         ->toHaveCount(1)
         ->get(0)->year->toBe('2026')
         ->get(0)->numberOfMonths->toBe('6');
@@ -925,9 +924,9 @@ it('sets numberOfMonths to partial months for the current calendar year', functi
         ),
     ]);
 
-    app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($scorecard->refresh()->input->periods->toCollection())
+    expect($result->periods->toCollection())
         ->toHaveCount(1)
         ->get(0)->year->toBe('2026')
         ->get(0)->numberOfMonths->toBe('1');

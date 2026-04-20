@@ -195,6 +195,7 @@ export { useAddBusiness } from './CommercialLending/Discovery/useAddBusiness';
 export { useAddPerson } from './CommercialLending/Discovery/useAddPerson';
 export { useAddress } from './CommercialLending/Discovery/useAddress';
 export { useAddSpv } from './CommercialLending/Discovery/useAddSpv';
+export { useApplyFinancialScorecardImport } from './CommercialLending/Discovery/useApplyFinancialScorecardImport';
 export { useBusiness } from './CommercialLending/Discovery/useBusiness';
 export { useBusinessDetails } from './CommercialLending/Discovery/useBusinessDetails';
 export { useBusinessOrCommercialLayoutRoute } from './CommercialLending/Discovery/useBusinessOrCommercialLayoutRoute';
