@@ -8,6 +8,7 @@ import {
   EnumsApplicationsProductType,
   EnumsCommercialLendingDebtServicingMethod,
   EnumsCommercialLendingFacilityType,
+  EnumsCrm,
   EnumsKind,
   EnumsReferralType,
   EquifaxEnumsCollateralClass,
@@ -511,6 +512,12 @@ export default {
   },
   state: {
     adjectives: state.stateAdjectives,
+  },
+  crm: {
+    [EnumsCrm.MyCRM]: "MyCRM",
+    [EnumsCrm.NewCRM]: "NodifiCRM",
+    [EnumsCrm.NodifiCRM]: "Salesforce",
+    [EnumsCrm.PSP]: "Positive Salary Package",
   },
   clientPortal: {
     toggleButton_true: "Locked",
