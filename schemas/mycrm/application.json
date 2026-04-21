@@ -228,6 +228,9 @@
             null
           ]
         },
+        "lender-other": {
+          "type": ["string", "null"]
+        },
         "purchase-price": {
           "type": ["number", "null"]
         },

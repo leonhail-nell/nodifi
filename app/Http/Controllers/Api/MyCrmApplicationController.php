@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\LenderSlug;
 use App\Enums\MyCRM;
 use App\Http\Requests\MyCRM\UpdateApplicationRequest;
 use App\Http\Resources\MyCrm\Application as ApplicationResource;
@@ -80,17 +81,18 @@ class MyCrmApplicationController
             'actual_bank_fees' => $request->json('data.lender-fees'),
             'actual_base_rate' => $request->json('data.base-rate'),
             'actual_writing_rate' => $request->json('data.writing-rate'),
-            'actual_repament_terms' => $request->json('data.repayment-terms'),
+            'actual_payment_terms' => $request->json('data.repayment-terms'),
             'lead_purpose' => $request->json('data.purpose'),
             'actual_total_amount_financed' => $request->json('data.loan-amount'),
             'actual_monthly_payments' => $request->json('data.repayment-amount'),
             'actual_payment_frequency' => $request->json('data.repayment-frequency'),
-            'actual_repayment_terms' => $request->json('data.loan-term'),
+            'actual_term_months' => $request->json('data.loan-term'),
             'actual_partner_split' => $request->json('data.referrer-comission'),
             'estimated_settlement' => ! $status?->isClosedWon() ?
                 $request->json('data.settlement-date') : $application->loan?->estimated_settlement,
         ])->filter()->merge([
-            'actual_lender_id' => Lender::firstWhere('slug', $request->json('data.lender'))?->id,
+            'actual_lender_id' => ($lender = Lender::firstWhere('slug', $request->json('data.lender')))?->id,
+            'other_lender_name' => $lender?->slug === LenderSlug::Other->value ? $request->json('data.lender-other') : null,
             'actual_lender_reference' => $request->json('data.lender-reference'),
         ])->all())->save();
 

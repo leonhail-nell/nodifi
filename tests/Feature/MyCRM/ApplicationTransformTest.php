@@ -812,4 +812,79 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertSame('2022-01-01', $application->fresh()->settlement_date->format('Y-m-d'));
         $this->assertNull($application->loan->estimated_settlement);
     }
+
+    #[Test]
+    public function it_can_set_other_lender(): void
+    {
+        Passport::actingAs($actor = $this->resolveActor('admin'));
+
+        $user = User::factory()->create();
+
+        $application = Application::factory()->owned($actor)->withLoan([
+            'actual_lender_id' => null,
+            'other_lender_name' => null,
+        ])->create();
+
+        $this->putJson(route('mycrm.application.update', $application), [
+            'data' => [
+                'lender' => 'other',
+                'lender-other' => 'the-bank-of-dad',
+            ],
+        ])->assertOk();
+
+        $application->loan->fresh();
+
+        $this->assertSame(Lender::where('slug', 'other')->value('id'), $application->loan->actual_lender_id);
+        $this->assertSame('the-bank-of-dad', $application->loan->other_lender_name);
+    }
+
+    #[Test]
+    public function it_can_set_panel_lender(): void
+    {
+        Passport::actingAs($actor = $this->resolveActor('admin'));
+
+        $user = User::factory()->create();
+
+        $application = Application::factory()->owned($actor)->withLoan([
+            'actual_lender_id' => null,
+            'other_lender_name' => null,
+        ])->create();
+
+        $this->putJson(route('mycrm.application.update', $application), [
+            'data' => [
+                'lender' => 'pepper',
+                'lender-other' => 'the-bank-of-dad',
+            ],
+        ])->assertOk();
+
+        $application->loan->fresh();
+
+        $this->assertSame(Lender::where('slug', 'pepper')->value('id'), $application->loan->actual_lender_id);
+        $this->assertNull($application->loan->other_lender_name);
+    }
+
+    #[Test]
+    public function it_can_set_payment_terms(): void
+    {
+        Passport::actingAs($actor = $this->resolveActor('admin'));
+
+        $user = User::factory()->create();
+
+        $application = Application::factory()->owned($actor)->withLoan([
+            'actual_payment_terms' => null,
+            'actual_term_months' => null,
+        ])->create();
+
+        $this->putJson(route('mycrm.application.update', $application), [
+            'data' => [
+                'repayment-terms' => 'In Arrears',
+                'loan-term' => 84,
+            ],
+        ])->assertOk();
+
+        $application->loan->fresh();
+
+        $this->assertSame('In Arrears', $application->loan->actual_payment_terms);
+        $this->assertSame(84, $application->loan->actual_term_months);
+    }
 }
