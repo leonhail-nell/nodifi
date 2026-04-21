@@ -4,9 +4,17 @@ import { StyledTableRow } from '../Tables/StyledTableRow.component';
 
 interface FinancialScorecardReadOnlyProps {
   scorecardData?: App.Calculators.FinancialScorecards.Data.Scorecard;
+  hideHeader?: boolean;
+  hideDataType?: boolean;
+  hideNumberOfMonths?: boolean;
 }
 
-export const FinancialScorecardReadOnly = ({ scorecardData }: FinancialScorecardReadOnlyProps) => {
+export const FinancialScorecardReadOnly = ({
+  scorecardData,
+  hideHeader = false,
+  hideDataType = false,
+  hideNumberOfMonths = false,
+}: FinancialScorecardReadOnlyProps) => {
   const periods = scorecardData?.periods.toSorted((a, b) => b.year.localeCompare(a.year)) ?? [];
 
   return (
@@ -15,36 +23,42 @@ export const FinancialScorecardReadOnly = ({ scorecardData }: FinancialScorecard
       stickyHeader
       sx={{ '& .MuiTableRow-root': { cursor: 'auto', '&:hover': { background: 'transparent' } } }}
     >
-      <TableHead>
-        <TableRow>
-          <TableCell width={500}></TableCell>
-          {!!periods.length &&
-            periods.map((period, index) => (
-              <TableCell key={`period-${index}`} width={DEFAULT_COLUMN_WIDTH} align={'right'}>
-                {period.year}
-              </TableCell>
-            ))}
-        </TableRow>
-      </TableHead>
+      {!hideHeader && (
+        <TableHead>
+          <TableRow>
+            <TableCell width={500}></TableCell>
+            {!!periods.length &&
+              periods.map((period, index) => (
+                <TableCell key={`period-${index}`} width={DEFAULT_COLUMN_WIDTH} align={'right'}>
+                  {period.year}
+                </TableCell>
+              ))}
+          </TableRow>
+        </TableHead>
+      )}
 
       <TableBody>
-        <TableRow>
-          <TableCell>Data Type</TableCell>
-          {periods.map((p, index) => (
-            <TableCell key={`data-type-${index}`} width={DEFAULT_COLUMN_WIDTH}>
-              <Typography align="right">{p.dataType}</Typography>
-            </TableCell>
-          ))}
-        </TableRow>
+        {!hideDataType && (
+          <TableRow>
+            <TableCell>Data Type</TableCell>
+            {periods.map((p, index) => (
+              <TableCell key={`data-type-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+                <Typography align="right">{p.dataType}</Typography>
+              </TableCell>
+            ))}
+          </TableRow>
+        )}
 
-        <TableRow>
-          <TableCell>Number of Months</TableCell>
-          {periods.map((period, index) => (
-            <TableCell key={`number-of-months-${index}`} width={DEFAULT_COLUMN_WIDTH}>
-              <Typography align="right">{period.numberOfMonths}</Typography>
-            </TableCell>
-          ))}
-        </TableRow>
+        {!hideNumberOfMonths && (
+          <TableRow>
+            <TableCell>Number of Months</TableCell>
+            {periods.map((period, index) => (
+              <TableCell key={`number-of-months-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+                <Typography align="right">{period.numberOfMonths}</Typography>
+              </TableCell>
+            ))}
+          </TableRow>
+        )}
 
         <TableRow>
           <TableCell colSpan={periods?.length + 1}>

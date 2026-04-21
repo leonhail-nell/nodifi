@@ -221,7 +221,7 @@ class Period extends Data
     {
         $fn = function (FinancialScorecardImportCategory $category) use ($data) {
             $values = $data
-                ->filter(fn ($item) => (string) $item->year === $this->year && $item->category === $category)
+                ->filter(fn ($item) => $item->isYear($this->year) && $item->category === $category)
                 ->map->value
                 ->values();
 
@@ -263,12 +263,15 @@ class Period extends Data
         );
     }
 
-    public function withYearAndMonths(string $year, string $months): self
-    {
+    public function withYearAndMonths(
+        ?string $year,
+        ?string $months,
+        ?DataType $type,
+    ): self {
         return new self(
-            year: $year,
-            dataType: $this->dataType,
-            numberOfMonths: $months,
+            year: $year ?: $this->year,
+            dataType: $type ?: $this->dataType,
+            numberOfMonths: $months ?: $this->numberOfMonths,
             operatingRevenue: $this->operatingRevenue,
             costOfGoodsSold: $this->costOfGoodsSold,
             taxPaid: $this->taxPaid,

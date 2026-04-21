@@ -7,11 +7,9 @@ namespace App\Calculators\FinancialScorecards\Actions;
 use App\Calculators\Data\FinancialScorecardImportData;
 use App\Calculators\FinancialScorecards\Data\Period;
 use App\Calculators\FinancialScorecards\Data\Scorecard;
-use App\Calculators\FinancialScorecards\Enums\PeriodType;
 use App\Concerns\FinancialYears;
 use App\Models\Application\Calculator;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\DataCollection;
 
 final readonly class ApplyImportedFinancialsToScorecard
@@ -47,13 +45,22 @@ final readonly class ApplyImportedFinancialsToScorecard
             ->concat($existing->collectedPeriods?->all() ?: []);
         $newPeriods = $oldPeriods
             ->map(fn (Period $period) => $period
-                ->withYearAndMonths($period->year, $this->numberOfMonthsForYear($period->year, $existing->periodType))
-                ->applyImported($data))
+                ->withYearAndMonths(
+                    $data->first->isYear($period->year)?->year,
+                    $data->first->isYear($period->year)?->numberOfMonths,
+                    $data->first->isYear($period->year)?->dataType,
+                )
+                ->applyImported($data)
+            )
             ->concat($data
                 ->reject(fn ($item) => in_array($item->year, $oldPeriods->map->year->all()))
                 ->groupBy->year
                 ->map(fn ($items, $year) => Period::blank()
-                    ->withYearAndMonths((string) $year, $this->numberOfMonthsForYear($year, $existing->periodType))
+                    ->withYearAndMonths(
+                        (string) $year,
+                        $items->first()?->numberOfMonths,
+                        $items->first()?->dataType,
+                    )
                     ->applyImported($items))
                 ->values()
             );
@@ -92,30 +99,12 @@ final readonly class ApplyImportedFinancialsToScorecard
                     ->reject($isNewPeriod(...))
                     ->sortBy->year
                     ->values()
+                    ->mapWithKeys(fn ($period) => [$period->year => $period])
                     ->all(),
                 into: DataCollection::class,
             ),
         );
 
         return $newInput;
-    }
-
-    private function numberOfMonthsForYear(
-        string|int $year,
-        PeriodType $type,
-    ): string {
-        $now = Date::now()->toImmutable();
-        $isCurrent = $now->format('Y') === (string) $year;
-        $monthsSinceStartOfYear = (int) $now->diffInMonths($now->startOfYear());
-        $monthsSinceStartOfFinancialYear = (int) self::startOfFinancialYear($now)->diffInMonths($now);
-
-        // If the year is current, the number of months is the months that
-        // have passed since the start of the year.
-        return match ($type) {
-            PeriodType::Financial => $isCurrent && $monthsSinceStartOfFinancialYear <= 12 ? $monthsSinceStartOfFinancialYear : 12,
-            PeriodType::Calendar => $isCurrent && $monthsSinceStartOfYear <= 12 ? $monthsSinceStartOfYear : 12,
-        }
-        |> (fn ($months) => max(1, $months))
-        |> strval(...);
     }
 }

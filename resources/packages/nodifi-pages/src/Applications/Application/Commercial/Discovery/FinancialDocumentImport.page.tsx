@@ -3,12 +3,13 @@ import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import Refresh from '@mui/icons-material/Refresh';
 import { Alert, Box, Button, Container, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { applications as paths } from '@nodifi/paths/shared/applications.paths';
+import { CalculatorsFinancialScorecardsEnumsDataType } from '@nodifi/types';
 import {
   ContentLoader,
   financialDocumentImportFormSchema,
   FinancialDocumentImportFormSchemaType,
+  FinancialScorecardImportYearForm,
   FinancialScorecardMappingTable,
-  FinancialScorecardReadOnly,
   FormulaDrawer,
   Modal,
   NavigationBack,
@@ -20,9 +21,7 @@ import {
   PageTitleActionButtons,
   UploadFiles,
   useApplyFinancialScorecardImport,
-  useDebounce,
   useEditFinancialScorecardCalculator,
-  useFinancialScorecard,
   useGetFinancialScorecardCalculator,
   useImportFinancialScorecard,
   useModal,
@@ -32,10 +31,10 @@ import {
   useValidatedParams,
 } from '@nodifi/ui';
 import { getServerError } from '@nodifi/utils';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import { useFieldArray, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
-import { addScorecardToCalculator, addScorecardToInput, findScorecardPathForValue } from './financialDocumentImport';
+import { addScorecardToCalculator, findScorecardPathForValue } from './financialDocumentImport';
 
 const FinancialDocumentImport = () => {
   const { application, structure, node } = useValidatedParams(['application', 'structure', 'node']);
@@ -54,40 +53,45 @@ const FinancialDocumentImport = () => {
   const calculator = useMemo(() => nodeData?.meta.financialScorecardId, [nodeData]);
 
   const [formData, setFormData] = useState<FinancialDocumentImportFormSchemaType>();
-  const debouncedFormData = useDebounce(formData, 400);
-  const { data: scorecardData, isSuccess: isAppliedScorecardSuccess } = useApplyFinancialScorecardImport(
+  const { data: scorecardData, isFetching: isAppliedScorecardFetching } = useApplyFinancialScorecardImport(
     application,
     calculator,
-    debouncedFormData
+    formData
   );
 
   const { mutate: importFinancialScorecard, error: importError } = useImportFinancialScorecard();
   const { mutate: editCalculator, isPending: isEditCalculatorPending } = useEditFinancialScorecardCalculator();
   const { data: calculatorData } = useGetFinancialScorecardCalculator(application, calculator);
-  const { data: calculatedData, isSuccess: isFinancialScorecardSuccess } = useFinancialScorecard(
-    scorecardData && calculatorData ? { input: addScorecardToInput(scorecardData, calculatorData) } : undefined
-  );
 
-  const { setValue, watch, handleSubmit } = useForm<FinancialDocumentImportFormSchemaType>({
+  const { setValue, watch, handleSubmit, control } = useForm<FinancialDocumentImportFormSchemaType>({
     resolver: zodResolver(financialDocumentImportFormSchema),
     defaultValues: {
       years: [],
     },
   });
   const years = watch('years');
+  const { fields } = useFieldArray({
+    name: 'years',
+    control,
+  });
 
   const [selectedYear, setSelectedYear] = useState<string>('');
-  const selectedYearData = useMemo(() => years?.find((y) => y.year === selectedYear) ?? '', [selectedYear, years]);
+  const selectedYearData = useMemo(() => years?.find((year) => year.year === selectedYear), [selectedYear, years]);
   const calculatedForYear = useMemo(() => {
-    const period = calculatedData?.periods.find((period) => period.year === selectedYear);
+    const period = [
+      ...(scorecardData?.periods ?? []),
+      // The collected periods are actually returned as an object keyed by
+      // year. We just want the values here.
+      ...Object.values(scorecardData?.collectedPeriods ?? []),
+    ].find((period) => period.year === selectedYearData?.mappedYear);
 
-    return calculatedData && !!period
+    return scorecardData && !!period
       ? {
-          ...calculatedData,
+          ...scorecardData,
           periods: [period],
         }
       : undefined;
-  }, [selectedYear, calculatedData]);
+  }, [selectedYearData?.mappedYear, scorecardData]);
 
   const isImportDisabled = useMemo(() => {
     return !nodeData || !calculatorData || !scorecardData;
@@ -99,7 +103,15 @@ const FinancialDocumentImport = () => {
         { application, file },
         {
           onSuccess: (data) => {
-            setValue('years', data.years);
+            setValue(
+              'years',
+              data.years.map((year) => ({
+                ...year,
+                mappedYear: year.year,
+                mappedNumberOfMonths: '12',
+                mappedDataType: CalculatorsFinancialScorecardsEnumsDataType.Finalised,
+              }))
+            );
             setSelectedYear(data.years[0]?.year);
             changeState('mapping');
           },
@@ -282,11 +294,20 @@ const FinancialDocumentImport = () => {
                 )}
               </Box>
 
-              <Box sx={{ width: 400, overflow: 'auto', minHeight: 100 }}>
-                {isAppliedScorecardSuccess && isFinancialScorecardSuccess && !!calculatedForYear ? (
-                  <FinancialScorecardReadOnly scorecardData={scorecardData} />
-                ) : (
-                  <ContentLoader isLoading />
+              <Box sx={{ width: 400, minHeight: 100 }}>
+                {fields.map(
+                  (data, index) =>
+                    data.year === selectedYear && (
+                      <Fragment key={data.id}>
+                        <FinancialScorecardImportYearForm
+                          control={control}
+                          setValue={setValue}
+                          index={index}
+                          scorecard={calculatedForYear}
+                          isLoading={isAppliedScorecardFetching}
+                        />
+                      </Fragment>
+                    )
                 )}
               </Box>
             </Stack>

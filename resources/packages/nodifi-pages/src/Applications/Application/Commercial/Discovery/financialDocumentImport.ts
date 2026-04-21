@@ -77,7 +77,7 @@ export const addScorecardToInput = (
     numberOfPeriods: scorecard.numberOfPeriods || NumberOfPeriodsOptions[0],
     periodType: scorecard.periodType || CalculatorsFinancialScorecardsEnumsPeriodType.Financial,
     periods: scorecard.periods.map((period) => transformPeriodResponseData(period)) || [],
-    collectedPeriods: scorecard.collectedPeriods?.reduce(
+    collectedPeriods: Object.values(scorecard.collectedPeriods ?? []).reduce(
       (acc, period) => ({ ...acc, [period.year]: transformPeriodResponseData(period) }),
       {}
     ),

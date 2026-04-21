@@ -1,4 +1,7 @@
-import { CalculatorsEnumsFinancialScorecardImportCategory } from '@nodifi/types';
+import {
+  CalculatorsEnumsFinancialScorecardImportCategory,
+  CalculatorsFinancialScorecardsEnumsDataType,
+} from '@nodifi/types';
 import { z } from 'zod';
 
 const categorySchema = z.object({
@@ -20,6 +23,9 @@ export const financialDocumentImportFormSchema = z.object({
   years: z.array(
     z.object({
       year: z.string(),
+      mappedYear: z.string(),
+      mappedDataType: z.enum(CalculatorsFinancialScorecardsEnumsDataType),
+      mappedNumberOfMonths: z.string(),
       categories: z.array(categorySchema),
     })
   ),

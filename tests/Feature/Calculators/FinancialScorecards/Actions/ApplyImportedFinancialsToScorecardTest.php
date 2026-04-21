@@ -33,6 +33,8 @@ it('maps input data to scorecard categories', function () {
     $input = collect([
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::OperatingRevenue,
             value: new Money(1_234.56),
         ),
@@ -59,11 +61,15 @@ it('sums input data in scorecard categories', function () {
     $input = collect([
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::OperatingRevenue,
             value: new Money(1_234.56),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::OperatingRevenue,
             value: new Money(1_000.00),
         ),
@@ -137,11 +143,15 @@ it('merges new data into existing data in scorecard periods', function () {
     $input = collect([
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::OperatingRevenue,
             value: new Money(1_234.56),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::OperatingRevenue,
             value: new Money(1_000.00),
         ),
@@ -175,36 +185,50 @@ it('maps all income statement categories to a new period', function () {
     $input = collect([
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::OperatingRevenue,
             value: new Money(100_000),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::CostOfGoodsSold,
             value: new Money(40_000),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::NetProfitBeforeTax,
             value: new Money(30_000),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::TaxPaid,
             value: new Money(9_000),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::InterestPaid,
             value: new Money(5_000),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::DepreciationAndAmortisation,
             value: new Money(3_500),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::Dividends,
             value: new Money(12_000),
         ),
@@ -231,46 +255,64 @@ it('maps all balance sheet categories to a new period', function () {
     $input = collect([
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::Cash,
             value: new Money(50_000),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::AccountsReceivable,
             value: new Money(120_000),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::Inventory,
             value: new Money(80_000),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::FixedAssets,
             value: new Money(200_000),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::TotalAssets,
             value: new Money(500_000),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::TotalCurrentAssets,
             value: new Money(250_000),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::AccountsPayable,
             value: new Money(60_000),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::TotalLiabilities,
             value: new Money(180_000),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::TotalCurrentLiabilities,
             value: new Money(90_000),
         ),
@@ -298,11 +340,15 @@ it('maps lending categories to a new period', function () {
     $input = collect([
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::LoansCurrent,
             value: new Money(75_000),
         ),
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::LoansNonCurrent,
             value: new Money(350_000),
         ),
@@ -355,6 +401,8 @@ it('preserves existing income statement values not present in the imported data'
     $input = collect([
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::OperatingRevenue,
             value: new Money(999_000),
         ),
@@ -425,6 +473,8 @@ it('preserves existing balance sheet values not present in the imported data', f
     $input = collect([
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::Cash,
             value: new Money(99_000),
         ),
@@ -487,6 +537,8 @@ it('preserves existing lending values not present in the imported data', functio
     $input = collect([
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::LoansCurrent,
             value: new Money(75_000),
         ),
@@ -548,6 +600,8 @@ it('preserves incomeExpenseAdjustments from the existing period', function () {
     $input = collect([
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::OperatingRevenue,
             value: new Money(100_000),
         ),
@@ -600,6 +654,8 @@ it('does not override toYear or numberOfPeriods when the existing scorecard is m
     $input = collect([
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::OperatingRevenue,
             value: new Money(50_000),
         ),
@@ -651,6 +707,8 @@ it('updates toYear and numberOfPeriods when the imported data has a more recent 
     $input = collect([
         new FinancialScorecardImportData(
             year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::OperatingRevenue,
             value: new Money(100_000),
         ),
@@ -700,11 +758,11 @@ it('limits numberOfPeriods to 4 when more than 4 years are imported', function (
     ]);
 
     $input = collect([
-        new FinancialScorecardImportData(year: '2021', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(10_000)),
-        new FinancialScorecardImportData(year: '2022', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(20_000)),
-        new FinancialScorecardImportData(year: '2023', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(30_000)),
-        new FinancialScorecardImportData(year: '2024', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(40_000)),
-        new FinancialScorecardImportData(year: '2025', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(50_000)),
+        new FinancialScorecardImportData(year: '2021', numberOfMonths: '12', dataType: DataType::Finalised, category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(10_000)),
+        new FinancialScorecardImportData(year: '2022', numberOfMonths: '12', dataType: DataType::Finalised, category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(20_000)),
+        new FinancialScorecardImportData(year: '2023', numberOfMonths: '12', dataType: DataType::Finalised, category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(30_000)),
+        new FinancialScorecardImportData(year: '2024', numberOfMonths: '12', dataType: DataType::Finalised, category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(40_000)),
+        new FinancialScorecardImportData(year: '2025', numberOfMonths: '12', dataType: DataType::Finalised, category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(50_000)),
     ]);
 
     $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
@@ -751,9 +809,9 @@ it('creates a period for each distinct imported year', function () {
     ]);
 
     $input = collect([
-        new FinancialScorecardImportData(year: '2023', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(30_000)),
-        new FinancialScorecardImportData(year: '2024', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(40_000)),
-        new FinancialScorecardImportData(year: '2025', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(50_000)),
+        new FinancialScorecardImportData(year: '2023', numberOfMonths: '12', dataType: DataType::Finalised, category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(30_000)),
+        new FinancialScorecardImportData(year: '2024', numberOfMonths: '12', dataType: DataType::Finalised, category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(40_000)),
+        new FinancialScorecardImportData(year: '2025', numberOfMonths: '12', dataType: DataType::Finalised, category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(50_000)),
     ]);
 
     $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
@@ -803,11 +861,11 @@ it('moves periods outside the toYear range to collectedPeriods', function () {
     ]);
 
     $input = collect([
-        new FinancialScorecardImportData(year: '2021', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(10_000)),
-        new FinancialScorecardImportData(year: '2022', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(20_000)),
-        new FinancialScorecardImportData(year: '2023', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(30_000)),
-        new FinancialScorecardImportData(year: '2024', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(40_000)),
-        new FinancialScorecardImportData(year: '2025', category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(50_000)),
+        new FinancialScorecardImportData(year: '2021', numberOfMonths: '12', dataType: DataType::Finalised, category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(10_000)),
+        new FinancialScorecardImportData(year: '2022', numberOfMonths: '12', dataType: DataType::Finalised, category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(20_000)),
+        new FinancialScorecardImportData(year: '2023', numberOfMonths: '12', dataType: DataType::Finalised, category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(30_000)),
+        new FinancialScorecardImportData(year: '2024', numberOfMonths: '12', dataType: DataType::Finalised, category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(40_000)),
+        new FinancialScorecardImportData(year: '2025', numberOfMonths: '12', dataType: DataType::Finalised, category: FinancialScorecardImportCategory::OperatingRevenue, value: new Money(50_000)),
     ]);
 
     $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
@@ -828,7 +886,7 @@ it('moves periods outside the toYear range to collectedPeriods', function () {
         ->contains(fn ($p) => $p->year === '2021')->toBeTrue();
 });
 
-it('sets numberOfMonths to partial months for the current financial year', function () {
+it('uses the months and data type of the first mapping item when there are multiple for an existing period', function () {
     $scorecard = Calculator::factory()
         ->financialScorecard()
         ->create();
@@ -840,13 +898,13 @@ it('sets numberOfMonths to partial months for the current financial year', funct
             periodType: PeriodType::Financial,
             description: '',
             numberOfPeriods: '1',
-            toYear: '2019',
+            toYear: '2025',
             collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
             collectedOtherIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
             periods: Period::collect(
                 items: [
                     new Period(
-                        year: '2019',
+                        year: '2025',
                         dataType: DataType::Finalised,
                         numberOfMonths: '12',
                         operatingRevenue: Money::make(0),
@@ -866,21 +924,29 @@ it('sets numberOfMonths to partial months for the current financial year', funct
 
     $input = collect([
         new FinancialScorecardImportData(
-            year: '2026',
+            year: '2025',
+            numberOfMonths: '6',
+            dataType: DataType::Interim,
             category: FinancialScorecardImportCategory::OperatingRevenue,
-            value: new Money(60_000),
+            value: new Money(100_000),
+        ),
+        new FinancialScorecardImportData(
+            year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
+            category: FinancialScorecardImportCategory::CostOfGoodsSold,
+            value: new Money(40_000),
         ),
     ]);
 
     $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($result->periods->toCollection())
-        ->toHaveCount(1)
-        ->get(0)->year->toBe('2026')
-        ->get(0)->numberOfMonths->toBe('6');
+    expect($result->periods->toCollection()->get(0))
+        ->numberOfMonths->toBe('6')
+        ->dataType->toBe(DataType::Interim);
 });
 
-it('sets numberOfMonths to partial months for the current calendar year', function () {
+it('uses the months and data type of the existing period when there are no mapping items for that year', function () {
     $scorecard = Calculator::factory()
         ->financialScorecard()
         ->create();
@@ -889,18 +955,18 @@ it('sets numberOfMonths to partial months for the current calendar year', functi
         'input' => new Scorecard(
             businessName: 'Test',
             businessId: '',
-            periodType: PeriodType::Calendar,
+            periodType: PeriodType::Financial,
             description: '',
-            numberOfPeriods: '1',
-            toYear: '2019',
+            numberOfPeriods: '2',
+            toYear: '2025',
             collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
             collectedOtherIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collect([], DataCollection::class),
             periods: Period::collect(
                 items: [
                     new Period(
-                        year: '2019',
-                        dataType: DataType::Finalised,
-                        numberOfMonths: '12',
+                        year: '2025',
+                        dataType: DataType::Interim,
+                        numberOfMonths: '9',
                         operatingRevenue: Money::make(0),
                         costOfGoodsSold: Money::make(0),
                         netProfitBeforeTax: Money::make(0),
@@ -918,16 +984,46 @@ it('sets numberOfMonths to partial months for the current calendar year', functi
 
     $input = collect([
         new FinancialScorecardImportData(
-            year: '2026',
+            year: '2024',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
             category: FinancialScorecardImportCategory::OperatingRevenue,
-            value: new Money(60_000),
+            value: new Money(100_000),
         ),
     ]);
 
     $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
 
-    expect($result->periods->toCollection())
-        ->toHaveCount(1)
-        ->get(0)->year->toBe('2026')
-        ->get(0)->numberOfMonths->toBe('1');
+    expect($result->periods->toCollection()->firstWhere('year', '2025'))
+        ->numberOfMonths->toBe('9')
+        ->dataType->toBe(DataType::Interim);
+});
+
+it('uses the months and data type of the first mapping item when there are multiple for a new period', function () {
+    $scorecard = Calculator::factory()
+        ->financialScorecard()
+        ->create();
+
+    $input = collect([
+        new FinancialScorecardImportData(
+            year: '2025',
+            numberOfMonths: '6',
+            dataType: DataType::Interim,
+            category: FinancialScorecardImportCategory::OperatingRevenue,
+            value: new Money(100_000),
+        ),
+        new FinancialScorecardImportData(
+            year: '2025',
+            numberOfMonths: '12',
+            dataType: DataType::Finalised,
+            category: FinancialScorecardImportCategory::CostOfGoodsSold,
+            value: new Money(40_000),
+        ),
+    ]);
+
+    $result = app(ApplyImportedFinancialsToScorecard::class)->__invoke($scorecard, $input);
+
+    expect($result->periods->toCollection()->get(0))
+        ->numberOfMonths->toBe('6')
+        ->dataType->toBe(DataType::Interim);
 });
