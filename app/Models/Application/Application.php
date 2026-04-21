@@ -791,6 +791,14 @@ class Application extends Model
         return $this->hasMany(DocumentCollectionRequest::class);
     }
 
+    /**
+     * @return HasMany<ApplicationStatusChange, $this>
+     */
+    public function statusChanges(): HasMany
+    {
+        return $this->hasMany(ApplicationStatusChange::class)->oldest();
+    }
+
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()

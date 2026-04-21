@@ -2,12 +2,15 @@
 
 namespace App\Nodifi\Enum;
 
+use App\Casts\SpatieEnumCast;
 use BadMethodCallException;
+use Illuminate\Contracts\Database\Eloquent\Castable;
+use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Spatie\Enum\Enum as BaseEnum;
 
-abstract class Enum extends BaseEnum
+abstract class Enum extends BaseEnum implements Castable
 {
     private static array $definitionCache = [];
 
@@ -27,6 +30,14 @@ abstract class Enum extends BaseEnum
 
         $this->value = $definition->value;
         $this->label = $definition->label;
+    }
+
+    /**
+     * @param  array<int, mixed>  $arguments
+     */
+    public static function castUsing(array $arguments): CastsAttributes
+    {
+        return new SpatieEnumCast(static::class);
     }
 
     /**

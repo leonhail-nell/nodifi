@@ -112,4 +112,54 @@ describe(ApplicationObserver::class, function () {
         expect($application->settlement_date->toDateTimeString())
             ->toBe(Date::createFromTimeString('2025-06-04 00:00:00')->toDateTimeString());
     });
+
+    it('records an initial status change with out_of null and into new when an application is created', function () {
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->create();
+
+        expect($application->statusChanges)->toHaveCount(1);
+
+        $change = $application->statusChanges->first();
+
+        expect($change->out_of)->toBeNull()
+            ->and($change->into)->toEqual(ApplicationStatus::new());
+    });
+
+    it('records a status change row for each status transition', function () {
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->create();
+
+        $application->update(['status' => ApplicationStatus::draft()]);
+        $application->update(['status' => ApplicationStatus::review()]);
+        $application->update(['status' => ApplicationStatus::submitted()]);
+
+        $changes = $application->statusChanges()->get();
+
+        expect($changes)
+            ->toHaveCount(4)
+            ->and($changes->get(0))
+            ->out_of->toBeNull()
+            ->into->toEqual(ApplicationStatus::new())
+            ->and($changes->get(1))
+            ->out_of->toEqual(ApplicationStatus::new())
+            ->into->toEqual(ApplicationStatus::draft())
+            ->and($changes->get(2))
+            ->out_of->toEqual(ApplicationStatus::draft())
+            ->into->toEqual(ApplicationStatus::review())
+            ->and($changes->get(3))
+            ->out_of->toEqual(ApplicationStatus::review())
+            ->into->toEqual(ApplicationStatus::submitted());
+    });
+
+    it('does not record a status change when the status is unchanged', function () {
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->create();
+
+        $application->update(['enquiry_reference' => 'ZZ-2345']);
+
+        expect($application->statusChanges()->count())->toBe(1);
+    });
 });

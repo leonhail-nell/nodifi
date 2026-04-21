@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Observers\Application;
 
 use App\Actions\Applications\GenerateEnquiryReference;
+use App\Actions\Applications\RecordStatusChange;
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\Crm\Actions\SendApplicationAssignedNotification;
 use App\Models\Application\Application;
@@ -24,6 +25,7 @@ class ApplicationObserver
     public function __construct(
         private readonly GenerateEnquiryReference $generateEnquiryReference,
         private readonly SendApplicationAssignedNotification $sendApplicationAssignedNotification,
+        private readonly RecordStatusChange $recordStatusChange,
     ) {}
 
     public function creating(Application $application): void
@@ -42,6 +44,8 @@ class ApplicationObserver
 
     public function created(Application $application): void
     {
+        $this->recordStatusChange->__invoke($application);
+
         if (is_null($application->box)) {
             Log::info('Dispatching `CreateFoldersForApplication` job for `{application}` from `{class}`.', [
                 'application' => $application->guid,
@@ -61,6 +65,10 @@ class ApplicationObserver
 
     public function updated(Application $application): void
     {
+        if ($application->wasChanged('status')) {
+            $this->recordStatusChange->__invoke($application);
+        }
+
         if ($application->isDirty(['status', 'stage'])) {
             $application->flowStatuses()->completed()->notb2c()->update([
                 'completed' => 0,
