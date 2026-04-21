@@ -539,6 +539,7 @@ class Group extends Model implements LodataReadonly
         return match (true) {
             $this->referralHub?->available => $this->referralHub
                 ->agreements
+                ->loadMissing(['group'])
                 ->filter->isActive()
                 ->values()
                 ->map(fn (ReferralHubAgreement $agreement) => $agreement->group),

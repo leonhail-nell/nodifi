@@ -148,6 +148,7 @@ class ReferralHubAgreement extends Model
         return [
             'id' => 'string',
             'group_id' => 'string',
+            'referral_hub_id' => 'string',
             'referral_hub_agreement_terms_id' => 'string',
             'created_by_id' => 'string',
             'executed_by_id' => 'string',

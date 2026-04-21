@@ -16,5 +16,7 @@ final class FinancialYearReportData extends Data
         public readonly CategoricalData $settlements,
         public readonly CategoricalData $amountFinanced,
         public readonly CategoricalData $commission,
+        public readonly ?CategoricalData $partnerSplit = null,
+        public readonly ?CategoricalData $netCommission = null,
     ) {}
 }

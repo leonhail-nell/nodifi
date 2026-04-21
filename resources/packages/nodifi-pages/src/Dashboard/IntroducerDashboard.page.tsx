@@ -202,7 +202,11 @@ const IntroducerDashboard = () => {
             onLastMonthChange={(value) => setFilters({ lastMonth: value })}
           />
 
-          <FinancialYearSection isLoading={isFetchingFinancialYear} data={financialYear} />
+          <FinancialYearSection
+            isLoading={isFetchingFinancialYear}
+            data={financialYear}
+            includeIntroducerReports={true}
+          />
         </Stack>
       </PageContent>
     </PageContainer>

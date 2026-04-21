@@ -8,7 +8,9 @@ use App\Data\Data;
 use App\Data\LenderData;
 use App\Enablement\Support\LoanDetails;
 use App\Models\Application\Application;
+use App\Models\Application\ReferralHubAgreement;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\SplitCalculator;
 use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -35,7 +37,7 @@ final class PipelineIntroducerExpandedDealData extends Data
         public readonly ?Money $netCommission,
     ) {}
 
-    public static function fromApplication(Application $application, bool $isAfx): self
+    public static function fromApplication(Application $application, bool $isAfx, ?ReferralHubAgreement $agreement = null): self
     {
         $loan = $application->loanOrFail();
         $loanDetails = LoanDetails::fromLoan($loan);
@@ -43,7 +45,7 @@ final class PipelineIntroducerExpandedDealData extends Data
         $totalCommission = $loan->total_commissions->removeGst();
 
         $partnerSplit = $isAfx
-            ? Money::make($application->actual_partner_split)->removeGst()
+            ? SplitCalculator::fromLoanAndAgreement($loan, $agreement)->toMoney()->removeGst()
             : null;
 
         return new self(

@@ -7,9 +7,14 @@ import { FinancialYearChart } from './FinancialYearChart.component';
 interface FinancialYearSectionProps {
   data: App.Crm.Dashboard.Data.Responses.FinancialYearReportData | undefined;
   isLoading: boolean;
+  includeIntroducerReports?: boolean;
 }
 
-export const FinancialYearSection = ({ data, isLoading }: FinancialYearSectionProps) => {
+export const FinancialYearSection = ({
+  data,
+  isLoading,
+  includeIntroducerReports = false,
+}: FinancialYearSectionProps) => {
   return (
     <Stack spacing={2}>
       <Typography variant="h3">This Financial Year</Typography>
@@ -31,6 +36,24 @@ export const FinancialYearSection = ({ data, isLoading }: FinancialYearSectionPr
           yTooltipFormatter={(val) => formatCurrency(val, 0)}
           isLoading={isLoading}
         />
+        {includeIntroducerReports && data?.partnerSplit && (
+          <FinancialYearChart
+            title="Partner Splits Ex GST"
+            data={data?.partnerSplit}
+            yAxisFormatter={formatCurrencyCompact}
+            yTooltipFormatter={(val) => formatCurrency(val, 0)}
+            isLoading={isLoading}
+          />
+        )}
+        {includeIntroducerReports && data?.netCommission && (
+          <FinancialYearChart
+            title="Net Commission Ex GST"
+            data={data?.netCommission}
+            yAxisFormatter={formatCurrencyCompact}
+            yTooltipFormatter={(val) => formatCurrency(val, 0)}
+            isLoading={isLoading}
+          />
+        )}
       </LayoutGrid>
     </Stack>
   );

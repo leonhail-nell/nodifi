@@ -66,7 +66,7 @@ describe(GetOwnedReferralHubAgreements::class, function () {
             ->__invoke($groupAppManager))
             ->toHaveCount(1)
             ->first()
-            ->referral_hub_id->toBe((int) $hub->id);
+            ->referral_hub_id->toBe($hub->id);
     });
 
     it('can filter the list of agreements by group name', function () {

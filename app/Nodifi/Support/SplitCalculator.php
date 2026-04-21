@@ -18,11 +18,17 @@ final readonly class SplitCalculator
 {
     public function __construct(
         private Loan $loan,
+        private ?ReferralHubAgreement $agreement = null,
     ) {}
 
     public static function fromLoan(Loan $loan): self
     {
         return new self($loan);
+    }
+
+    public static function fromLoanAndAgreement(Loan $loan, ?ReferralHubAgreement $agreement): self
+    {
+        return new self($loan, $agreement);
     }
 
     public function toFloat(): float
@@ -37,11 +43,15 @@ final readonly class SplitCalculator
 
     public function totalSplit(): Money
     {
-        return match (true) {
-            filled($this->loan->actual_partner_split) => Money::make($this->loan->actual_partner_split),
-            filled($agreement = $this->loan->application?->associated_referral_hub_agreement) => $this->calculatePartnerSplitFromAgreement($agreement),
-            default => Money::make(0),
-        };
+        if (filled($this->loan->actual_partner_split)) {
+            return Money::make($this->loan->actual_partner_split);
+        }
+
+        $agreement = $this->agreement ?: $this->loan->application?->associated_referral_hub_agreement;
+
+        return filled($agreement)
+            ? $this->calculatePartnerSplitFromAgreement($agreement)
+            : Money::make(0);
     }
 
     public function aggregatorSplit(): Money

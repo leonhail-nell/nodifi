@@ -10,6 +10,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\RoleName;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\ReferralHubs\Actions\BulkResolveReferralHubAgreementsForApplications;
 use App\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -17,6 +18,10 @@ use Illuminate\Support\Facades\Date;
 
 final readonly class GetPipelineSettlementsIntroducerExpanded
 {
+    public function __construct(
+        private BulkResolveReferralHubAgreementsForApplications $resolveAgreements,
+    ) {}
+
     /**
      * @param  Collection<Group>  $introducerGroups
      * @return Collection<PipelineIntroducerExpandedDealData>
@@ -45,9 +50,9 @@ final readonly class GetPipelineSettlementsIntroducerExpanded
     ): Collection {
         $inMonth = $lastMonth ? Date::now()->subMonthNoOverflow() : Date::now();
 
-        return $inBrokerGroup
+        $applications = $inBrokerGroup
             ->applications()
-            ->with(['loan.actualLender', 'referredBy.defaultGroup', 'owner'])
+            ->with(['loan.actualLender', 'referredBy.defaultGroup', 'referredTo', 'owner'])
             ->whereNotNull('applications.referred_by_id')
             ->when($isAfx, fn (Builder $query) => $query->whereNotNull('applications.referred_to_id'))
             ->when(! $isAfx, fn (Builder $query) => $query->whereNull('applications.referred_to_id'))
@@ -61,7 +66,14 @@ final readonly class GetPipelineSettlementsIntroducerExpanded
                 $inMonth->startOfMonth(),
                 $inMonth->endOfMonth(),
             ])
-            ->get()
-            ->map(fn (Application $application) => PipelineIntroducerExpandedDealData::fromApplication($application, isAfx: $isAfx));
+            ->get();
+
+        $agreements = $isAfx ? $this->resolveAgreements->__invoke($applications) : null;
+
+        return $applications->map(fn (Application $application) => PipelineIntroducerExpandedDealData::fromApplication(
+            application: $application,
+            isAfx: $isAfx,
+            agreement: $agreements?->get($application->id),
+        ));
     }
 }

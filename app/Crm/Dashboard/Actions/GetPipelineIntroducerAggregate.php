@@ -11,6 +11,8 @@ use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\RoleName;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\SplitCalculator;
+use App\ReferralHubs\Actions\BulkResolveReferralHubAgreementsForApplications;
 use App\User;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
@@ -20,6 +22,10 @@ use stdClass;
 
 final readonly class GetPipelineIntroducerAggregate
 {
+    public function __construct(
+        private BulkResolveReferralHubAgreementsForApplications $resolveAgreements,
+    ) {}
+
     /**
      * @param  Collection<Group>  $introducerGroups
      * @return Collection<PipelineIntroducerAggregateResult>
@@ -47,7 +53,7 @@ final readonly class GetPipelineIntroducerAggregate
         PipelineIntroducerAggregateFilter $filter,
         ?User $user,
     ): Collection {
-        return $inBrokerGroup
+        $applications = $inBrokerGroup
             ->applications()
             ->with(['loan', 'referredBy.defaultGroup', 'referredTo', 'group'])
             ->whereNotNull('applications.referred_by_id')
@@ -59,14 +65,18 @@ final readonly class GetPipelineIntroducerAggregate
             )
             ->tap(fn (EloquentBuilder $query) => $filter->applyToAfxGroups($lastMonth, $query))
             ->get()
-            ->filter(fn (Application $application) => filled($application->referredBy))
+            ->filter(fn (Application $application) => filled($application->referredBy));
+
+        $agreements = $this->resolveAgreements->__invoke($applications);
+
+        return $applications
             ->groupBy(function (Application $application): string {
                 /** @var User $referredBy */
                 $referredBy = $application->referredBy;
 
                 return $referredBy->defaultGroupOrFail()->id;
             })
-            ->map(function (Collection $applications): PipelineIntroducerAggregateResult {
+            ->map(function (Collection $applications) use ($agreements): PipelineIntroducerAggregateResult {
                 /** @var Application $application */
                 $application = $applications->first();
 
@@ -75,15 +85,17 @@ final readonly class GetPipelineIntroducerAggregate
                 $introducerGroup = $referredBy->defaultGroupOrFail();
 
                 $totalCommissions = $applications->reduce(
-                    fn (Money $carry, Application $app) => $carry->add(
-                        $app->loan?->total_commissions ?: Money::make(0)
+                    fn (Money $carry, Application $application) => $carry->add(
+                        $application->loan?->total_commissions ?: Money::make(0)
                     ),
                     Money::make(0)
                 );
 
                 $totalPartnerSplits = $applications->reduce(
-                    fn (Money $carry, Application $app) => $carry->add(
-                        Money::make($app->actual_partner_split)
+                    fn (Money $carry, Application $application) => $carry->add(
+                        filled($application->loan)
+                            ? SplitCalculator::fromLoanAndAgreement($application->loan, $agreements->get($application->id))->toMoney()
+                            : Money::make(0)
                     ),
                     Money::make(0)
                 );
