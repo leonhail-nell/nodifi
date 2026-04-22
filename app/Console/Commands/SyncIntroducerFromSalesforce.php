@@ -78,6 +78,7 @@ final class SyncIntroducerFromSalesforce extends Command
                 ['Individuals skipped (Nodifi newer)', number_format($stats->individualsSkippedNewer)],
                 ['Individuals unmatched', number_format($stats->individualsUnmatched)],
                 ['Introducer users attached', number_format($stats->introducerUsersAttached)],
+                ['Introducer users skipped (AFX)', number_format($stats->introducerUsersSkippedAfx)],
             ],
         );
     }

@@ -34,17 +34,13 @@ final readonly class SyncIntroducerFromSalesforceAccount
         $brokerGroup = Group::query()->nodifiCrm()->find($groupId);
 
         if ($brokerGroup === null) {
-            Log::warning('Broker group not found for Salesforce sync.', ['groupId' => $groupId]);
+            Log::warning('Introducer sync: broker group not found.', ['groupId' => $groupId]);
 
             return $this->stats;
         }
 
-        // Load every Organisation and Individual owned by the broker group once,
-        // keyed by external_id, so per-Account / per-Contact lookups become an
-        // in-memory `->get($id)` instead of an N+1 of `firstWhere` queries.
-        // Thin select: we only need columns that downstream logic actually reads.
-        // `external_id IS NULL` records can never match a Salesforce row, so we
-        // skip them at the database - saves memory on records we'd never look up.
+        Log::info('Introducer sync: starting.', ['groupId' => $groupId, 'commit' => $commit]);
+
         $organisations = $brokerGroup->organisations()
             ->whereNotNull('external_id')
             ->select(['id', 'external_id', 'updated_at', 'introducer_group_id', 'legal_name'])
@@ -62,6 +58,11 @@ final readonly class SyncIntroducerFromSalesforceAccount
                 $this->stats->accountsProcessed++;
                 $this->processAccount($account, $brokerGroup, $organisations, $individuals, $commit);
             });
+
+        Log::info('Introducer sync: complete.', [
+            'groupId' => $groupId,
+            'stats' => (array) $this->stats,
+        ]);
 
         return $this->stats;
     }
@@ -81,7 +82,7 @@ final readonly class SyncIntroducerFromSalesforceAccount
 
         if ($organisation === null) {
             $this->stats->organisationsUnmatched++;
-            Log::warning('No matching Nodifi Organisation for Salesforce Account.', [
+            Log::warning('Introducer sync: no matching organisation for Salesforce account.', [
                 'accountId' => $account->id,
                 'brokerGroupId' => $brokerGroup->id,
             ]);
@@ -89,15 +90,30 @@ final readonly class SyncIntroducerFromSalesforceAccount
             return;
         }
 
+        $agreementType = $account->introducer?->agreementType;
+
+        Log::debug('Introducer sync: processing account.', [
+            'accountId' => $account->id,
+            'organisationId' => $organisation->id,
+            'agreementType' => $agreementType?->value,
+        ]);
+
         $this->syncOrganisationMetadata($organisation, $account, $commit);
 
         $wouldHaveIntroducerGroup = $this->ensureIntroducerGroup($organisation, $account, $brokerGroup, $commit);
+
+        Log::debug('Introducer sync: introducer group resolution.', [
+            'organisationId' => $organisation->id,
+            'wouldHaveIntroducerGroup' => $wouldHaveIntroducerGroup,
+            'introducerGroupId' => $organisation->introducer_group_id,
+            'agreementType' => $agreementType?->value,
+        ]);
 
         $contacts = $this->getIntroducerContacts->__invoke($account->id);
 
         foreach ($contacts as $contact) {
             $this->stats->contactsProcessed++;
-            $this->processContact($contact, $individuals, $organisation, $wouldHaveIntroducerGroup, $commit);
+            $this->processContact($contact, $individuals, $organisation, $wouldHaveIntroducerGroup, $agreementType, $commit);
         }
     }
 
@@ -128,6 +144,7 @@ final readonly class SyncIntroducerFromSalesforceAccount
         Collection $individuals,
         Organisation $organisation,
         bool $wouldHaveIntroducerGroup,
+        ?IntroducerAgreementType $agreementType,
         bool $commit,
     ): void {
         if ($contact->introducer === null) {
@@ -140,7 +157,7 @@ final readonly class SyncIntroducerFromSalesforceAccount
 
         if ($individual === null) {
             $this->stats->individualsUnmatched++;
-            Log::warning('No matching Nodifi Individual for Salesforce Contact.', [
+            Log::warning('Introducer sync: no matching individual for Salesforce contact.', [
                 'contactId' => $contact->id,
                 'organisationId' => $organisation->id,
             ]);
@@ -148,20 +165,43 @@ final readonly class SyncIntroducerFromSalesforceAccount
             return;
         }
 
+        Log::debug('Introducer sync: processing contact.', [
+            'contactId' => $contact->id,
+            'individualId' => $individual->id,
+            'organisationId' => $organisation->id,
+            'agreementType' => $agreementType?->value,
+        ]);
+
         $this->syncIndividualMetadata($individual, $contact, $commit);
 
-        if ($wouldHaveIntroducerGroup) {
-            if ($commit && $organisation->introducerGroup) {
-                try {
-                    $this->addIntroducerToIndividual->__invoke($individual, $organisation->introducerGroup);
-                } catch (IntroducerException $e) {
-                    throw_unless($e->duplicate, $e);
-                    // Already an introducer for this group - idempotent, continue.
-                }
-            }
-
-            $this->stats->introducerUsersAttached++;
+        if (! $wouldHaveIntroducerGroup) {
+            return;
         }
+
+        if ($agreementType === IntroducerAgreementType::AFX) {
+            $this->stats->introducerUsersSkippedAfx++;
+            Log::debug('Introducer sync: skipping user creation for AFX introducer.', [
+                'individualId' => $individual->id,
+                'organisationId' => $organisation->id,
+            ]);
+
+            return;
+        }
+
+        if ($commit && $organisation->introducerGroup) {
+            try {
+                $this->addIntroducerToIndividual->__invoke($individual, $organisation->introducerGroup);
+            } catch (IntroducerException $e) {
+                throw_unless($e->duplicate, $e);
+
+                Log::debug('Introducer sync: individual already attached, skipping.', [
+                    'individualId' => $individual->id,
+                    'introducerGroupId' => $organisation->introducerGroup->id,
+                ]);
+            }
+        }
+
+        $this->stats->introducerUsersAttached++;
     }
 
     private function syncIndividualMetadata(Individual $individual, ContactData $contact, bool $commit): void
@@ -246,8 +286,9 @@ final readonly class SyncIntroducerFromSalesforceAccount
     private function resolveAfxGroup(Organisation $organisation, AccountData $account, bool $commit): bool
     {
         if ($account->nodifiId === null) {
-            Log::warning('LMG Account missing NodifiID__c - cannot resolve AFX group', [
+            Log::warning('Introducer sync: LMG account missing NodifiID__c, cannot resolve AFX group.', [
                 'accountId' => $account->id,
+                'organisationId' => $organisation->id,
             ]);
 
             return false;
@@ -256,13 +297,21 @@ final readonly class SyncIntroducerFromSalesforceAccount
         $afxGroup = Group::find($account->nodifiId);
 
         if ($afxGroup === null) {
-            Log::warning('LMG Account NodifiID__c does not match a known Group - manual review required', [
+            Log::warning('Introducer sync: LMG account NodifiID__c does not match a known group.', [
                 'accountId' => $account->id,
                 'nodifiId' => $account->nodifiId,
+                'organisationId' => $organisation->id,
             ]);
 
             return false;
         }
+
+        Log::debug('Introducer sync: resolved AFX group.', [
+            'accountId' => $account->id,
+            'afxGroupId' => $afxGroup->id,
+            'afxGroupPlatform' => $afxGroup->platform?->value,
+            'organisationId' => $organisation->id,
+        ]);
 
         if ($commit && $organisation->introducer_group_id !== $afxGroup->id) {
             $organisation->update([

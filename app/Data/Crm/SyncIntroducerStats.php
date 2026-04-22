@@ -17,5 +17,6 @@ final class SyncIntroducerStats
         public int $individualsSkippedNewer = 0,
         public int $individualsUnmatched = 0,
         public int $introducerUsersAttached = 0,
+        public int $introducerUsersSkippedAfx = 0,
     ) {}
 }

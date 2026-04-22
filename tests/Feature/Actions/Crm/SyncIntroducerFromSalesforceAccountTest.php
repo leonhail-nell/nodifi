@@ -239,7 +239,7 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
 
     it('resolves AFX group from NodifiID__c for LMG accounts', function () {
         $afxGroup = Group::factory()->create([
-            'platform' => Platform::IntroducerPortal,
+            'platform' => Platform::Afx,
             'destination_group_id' => $this->brokerGroup->id,
         ]);
 
@@ -261,6 +261,38 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             ->not->toBeNull()
             ->introducer_group_id->toBe($afxGroup->id)
             ->introducer_agreement_type->toBe(IntroducerAgreementType::AFX);
+    });
+
+    it('skips introducer user creation for AFX contacts and counts them separately', function () {
+        $afxGroup = Group::factory()->create([
+            'platform' => Platform::Afx,
+            'destination_group_id' => $this->brokerGroup->id,
+        ]);
+
+        seedOrganisation('SF_ACCOUNT_AFX_CONTACTS', ['legal_name' => 'AFX Introducer Pty Ltd']);
+        seedIndividual('SF_CONTACT_AFX');
+
+        fakeSingleAccount(
+            accountOverrides: [
+                'Id' => 'SF_ACCOUNT_AFX_CONTACTS',
+                'AgreementType__c' => 'LMG',
+                'NodifiID__c' => (string) $afxGroup->id,
+            ],
+            contactRecords: [contactRecord($this->brokerGroup, $this->owner, [
+                'Contact' => ['Id' => 'SF_CONTACT_AFX'],
+            ])],
+        );
+
+        $userCountBefore = User::count();
+
+        $stats = app(SyncIntroducerFromSalesforceAccount::class)->__invoke((string) $this->brokerGroup->id, commit: true);
+
+        expect(User::count())->toBe($userCountBefore)
+            ->and($stats)
+            ->contactsProcessed->toBe(1)
+            ->individualsUpdated->toBe(1)
+            ->introducerUsersAttached->toBe(0)
+            ->introducerUsersSkippedAfx->toBe(1);
     });
 
     it('skips accounts that are not introducers', function () {
@@ -381,7 +413,7 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             ->organisationsUpdated->toBe(0)
             ->organisationsUnmatched->toBe(1);
 
-        Log::shouldHaveReceived('warning')->withArgs(fn ($message) => str_contains($message, 'No matching Nodifi Organisation'));
+        Log::shouldHaveReceived('warning')->withArgs(fn ($message) => str_contains($message, 'no matching organisation'));
     });
 
     it('counts individualsUnmatched when there is no local Individual for an introducer Contact', function () {
@@ -405,7 +437,7 @@ describe(SyncIntroducerFromSalesforceAccount::class, function () {
             ->individualsUnmatched->toBe(1)
             ->introducerUsersAttached->toBe(0);
 
-        Log::shouldHaveReceived('warning')->withArgs(fn ($message) => str_contains($message, 'No matching Nodifi Individual'));
+        Log::shouldHaveReceived('warning')->withArgs(fn ($message) => str_contains($message, 'no matching individual'));
     });
 
     it('counts contactsSkippedNotIntroducer when a contact is not an introducer', function () {
