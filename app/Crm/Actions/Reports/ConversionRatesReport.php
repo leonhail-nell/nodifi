@@ -96,38 +96,31 @@ class ConversionRatesReport
         ?Collection $brokers,
         ?Collection $introducerGroups,
     ): int {
-        return DB::query()->fromSub(
-            query: DB::table('applications')
-                // Filters.
-                ->where('group_id', $brokerGroup->id)
-                ->whereIn('status', $areCurrentlyInStatuses)
-                ->when(filled($brokers), fn ($q) => $q->whereIn('owner_user_id', $brokers?->pluck('id')))
-                ->when(! is_null($introducerGroups), fn (Builder $q) => $q
-                    ->leftJoin('users as introducer_users', 'introducer_users.id', '=', 'applications.referred_by_id')
-                    ->leftJoin('groups as introducer_groups', 'introducer_groups.id', '=', 'introducer_users.default_group_id')
-                    ->whereIn('introducer_groups.id', $introducerGroups?->pluck('id'))
-                )
-
-                // Moved into their current status in the last 90 days.
-                ->join('activity_log', 'activity_log.subject_id', '=', 'applications.id')
-                ->where('activity_log.event', 'updated')
-                ->where('activity_log.created_at', '>=', now()->subDays(90))
-                ->whereIn(DB::raw("json_unquote(json_extract(`activity_log`.`properties`, '$.attributes.status'))"), $areCurrentlyInStatuses)
-
-                // Has moved through the given statuses.
-                ->whereExists(fn (Builder $query) => $query
-                    ->select('a2.id')
-                    ->from('applications', 'a2')
-                    ->join('activity_log', 'activity_log.subject_id', '=', 'a2.id')
-                    ->where('activity_log.event', 'updated')
-                    ->whereIn(DB::raw("json_unquote(json_extract(`activity_log`.`properties`, '$.attributes.status'))"), $haveMovedThroughStatuses)
-                    ->whereRaw('applications.id = a2.id')
-                )
-
-                // Group.
-                ->select('applications.id')
-                ->groupBy('applications.id'),
-            as: 'aggregate'
-        )->count();
+        return DB::table('applications')
+            ->where('group_id', $brokerGroup->id)
+            ->whereIn('status', $areCurrentlyInStatuses)
+            ->when(filled($brokers), fn (Builder $q) => $q
+                ->whereIn('owner_user_id', $brokers?->pluck('id'))
+            )
+            ->when(! is_null($introducerGroups), fn (Builder $q) => $q
+                ->leftJoin('users as introducer_users', 'introducer_users.id', '=', 'applications.referred_by_id')
+                ->leftJoin('groups as introducer_groups', 'introducer_groups.id', '=', 'introducer_users.default_group_id')
+                ->whereIn('introducer_groups.id', $introducerGroups?->pluck('id'))
+            )
+            // Moved into current status in the last 90 days.
+            ->whereExists(fn (Builder $q) => $q
+                ->from('application_status_changes')
+                ->whereColumn('application_status_changes.application_id', 'applications.id')
+                ->whereIn('application_status_changes.into', $areCurrentlyInStatuses)
+                ->where('application_status_changes.created_at', '>=', now()->subDays(90))
+            )
+            // Has moved through the given statuses at some point.
+            ->whereExists(fn (Builder $q) => $q
+                ->from('application_status_changes')
+                ->whereColumn('application_status_changes.application_id', 'applications.id')
+                ->whereIn('application_status_changes.into', $haveMovedThroughStatuses)
+            )
+            ->distinct()
+            ->count('applications.id');
     }
 }
