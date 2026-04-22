@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace App\Ai\Agents;
 
 use App\Ai\Concerns\DefaultMiddleware;
+use App\Ai\Contracts\MocksAgentCalls;
+use App\Ai\Fake\FakeStructuredAgentResponse;
 use App\Calculators\Enums\FinancialScorecardImportCategory;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
+use Illuminate\Support\Collection;
 use Laravel\Ai\Attributes\MaxSteps;
 use Laravel\Ai\Attributes\Provider;
 use Laravel\Ai\Attributes\Temperature;
@@ -24,7 +27,7 @@ use Stringable;
 #[MaxSteps(1)]
 // https://ai.google.dev/gemini-api/docs/gemini-3#temperature
 #[Temperature(1)]
-class FinancialDocumentToScorecardCategoriesMapper implements Agent, HasMiddleware, HasStructuredOutput
+class FinancialDocumentToScorecardCategoriesMapper implements Agent, HasMiddleware, HasStructuredOutput, MocksAgentCalls
 {
     use DefaultMiddleware;
     use Promptable;
@@ -81,5 +84,13 @@ class FinancialDocumentToScorecardCategoriesMapper implements Agent, HasMiddlewa
                 ]))->required(),
             ]))->required(),
         ];
+    }
+
+    public function mockResponses(): Collection
+    {
+        return collect([
+            FakeStructuredAgentResponse::fromFixture('tests/Fixtures/ai/financial-document-to-scorecard-categories-mapper-example-a.json'),
+            FakeStructuredAgentResponse::fromFixture('tests/Fixtures/ai/financial-document-to-scorecard-categories-mapper-example-b.json'),
+        ]);
     }
 }

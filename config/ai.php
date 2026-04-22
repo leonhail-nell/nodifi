@@ -3,6 +3,21 @@
 return [
     /*
     |--------------------------------------------------------------------------
+    | Mocked Ai Agent Calls
+    |--------------------------------------------------------------------------
+    |
+    | Here you may specify which of the AI agents are mocked with fake
+    | response data. If an agent is mocked with fake data, it will
+    | return this data instead of making a call to the provider.
+    |
+    */
+    'mocked' => [
+        App\Ai\Agents\FinancialDocumentToScorecardCategoriesMapper::class => env('AI_MOCK_SCORECARD_CATEGORIES_MAPPER', false),
+        App\Ai\Agents\FinancialAnalysisCommentaryGenerator::class => env('AI_MOCK_FINANCIAL_ANALYSIS_COMMENTARY_GENERATOR', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Default AI Provider Names
     |--------------------------------------------------------------------------
     |
