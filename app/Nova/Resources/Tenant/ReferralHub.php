@@ -125,6 +125,10 @@ class ReferralHub extends Resource
                 ->default(false)
                 ->required(),
 
+            Boolean::make('Enterprise Receives Notifications')
+                ->default(false)
+                ->required(),
+
             Multiselect::make('Enterprise', 'enterprise_ids')
                 ->nullable()
                 ->options(Group::enterprise()->pluck('name', 'enterprise_id')),

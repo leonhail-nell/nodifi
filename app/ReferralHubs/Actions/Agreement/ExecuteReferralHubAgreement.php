@@ -117,8 +117,9 @@ class ExecuteReferralHubAgreement
     {
         /** @var ReferralHub $referralHub */
         $referralHub = $referralHubAgreement->referralHub;
+        $skipNotification = ($referralHub->automatically_create_default_agreement || $referralHub->only_enterprise_accessible) && ! $referralHub->enterprise_receives_notifications;
 
-        if ($firstTimeAgreement && ($referralHub->automatically_create_default_agreement || $referralHub->only_enterprise_accessible)) {
+        if ($firstTimeAgreement && $skipNotification) {
             return;
         }
 

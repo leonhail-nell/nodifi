@@ -163,6 +163,7 @@ class ReferralHub extends Model
             'enterprise_ids' => 'array',
             'requires_credit_licensing' => 'boolean',
             'priority' => 'integer',
+            'enterprise_receives_notifications' => 'boolean',
         ];
     }
 

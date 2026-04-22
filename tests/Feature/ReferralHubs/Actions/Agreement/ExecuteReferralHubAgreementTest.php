@@ -66,6 +66,7 @@ beforeEach(function () {
 
     $this->hub->group->groupAppManagers()->first()->update([
         'active' => 1,
+        'enterprise_receives_notifications' => true,
     ]);
 });
 
@@ -372,6 +373,29 @@ describe(ExecuteReferralHubAgreement::class, function () {
     it('will not dispatch the mailable if a first time agreement for a enterprise only hub', function () {
         $this->hub->update([
             'only_enterprise_accessible' => true,
+        ]);
+
+        $terms = ReferralHubAgreementTerms::factory()->available()->create();
+
+        expect(app(ExecuteReferralHubAgreement::class)
+            ->__invoke($this->user, $this->hub)
+        )->toBeInstanceOf(ReferralHubAgreement::class)
+            ->group_id->toBe($this->user->defaultGroup->id)
+            ->referral_hub_agreement_terms_id->toBe($terms->id)
+            ->created_by_id->toBe($this->user->id)
+            ->executed_by_id->toBe($this->user->id)
+            ->executed_at->toBeInstanceOf(CarbonInterface::class);
+
+        Mail::assertNotQueued(NewReferralAgreementAcceptedMailable::class);
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
+
+    it('will not dispatch the mailable if has default agreement and notification is disabled', function () {
+        $this->hub->update([
+            'automatically_create_default_agreement' => true,
+            'enterprise_receives_notifications' => false,
         ]);
 
         $terms = ReferralHubAgreementTerms::factory()->available()->create();
