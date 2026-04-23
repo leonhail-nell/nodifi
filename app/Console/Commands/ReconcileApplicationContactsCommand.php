@@ -284,9 +284,10 @@ class ReconcileApplicationContactsCommand extends Command
             $this->line('');
             $this->line('<fg=yellow>Ambiguous People (manual review required)</>');
             $this->table(
-                ['Person ID', 'Name', 'Candidate Individual IDs'],
+                ['Person ID', 'Application ID', 'Name', 'Candidate Individual IDs'],
                 $ambiguousPeople->map(fn ($item) => [
                     $item['person']->id,
+                    $item['person']->application_id,
                     trim("{$item['person']->first_name} {$item['person']->last_name}"),
                     $item['candidates']->pluck('id')->implode(', '),
                 ])->toArray()
@@ -297,9 +298,10 @@ class ReconcileApplicationContactsCommand extends Command
             $this->line('');
             $this->line('<fg=yellow>Ambiguous Businesses (manual review required)</>');
             $this->table(
-                ['Business ID', 'Name', 'Candidate Organisation IDs'],
+                ['Business ID', 'Application ID', 'Name', 'Candidate Organisation IDs'],
                 $ambiguousBusinesses->map(fn ($item) => [
                     $item['business']->id,
+                    $item['business']->application_id,
                     (string) ($item['business']->business_legal_name ?? ''),
                     $item['candidates']->pluck('id')->implode(', '),
                 ])->toArray()

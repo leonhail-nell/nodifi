@@ -361,6 +361,7 @@ describe(ReconcileApplicationContactsCommand::class, function () {
                 '--commit' => true,
             ])
                 ->expectsOutputToContain('Ambiguous People')
+                ->expectsOutputToContain((string) $application->id)
                 ->assertExitCode(0);
 
             // Person must not have been linked
@@ -615,6 +616,7 @@ describe(ReconcileApplicationContactsCommand::class, function () {
                 '--commit' => true,
             ])
                 ->expectsOutputToContain('Ambiguous Businesses')
+                ->expectsOutputToContain((string) $application->id)
                 ->assertExitCode(0);
 
             expect($business->fresh()->organisation_id)->toBeNull();
